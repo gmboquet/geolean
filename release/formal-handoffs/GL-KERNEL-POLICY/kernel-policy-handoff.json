@@ -1,0 +1,622 @@
+{
+  "actual_replay_outcome": {
+    "direct_control_results": {
+      "exactProof": "ACCEPTED",
+      "kernelResourceLimit": "RESOURCE_LIMIT",
+      "namedForbiddenAxiom": "INPUT_AXIOM_POLICY"
+    },
+    "iteration_rejections": {
+      "changed_source": {
+        "changed_original_proof": {
+          "bytes": 4450,
+          "path": "Proof.lean",
+          "sha256": "sha256:dd4ab9168220a5ece8f5a92afb92d00399b3cf611386989acd6448cb2c05c0f5"
+        },
+        "status": "INPUT_KERNEL_REJECTED"
+      },
+      "wrong_result": {
+        "changed_original_proof": {
+          "bytes": 4441,
+          "path": "Proof.lean",
+          "sha256": "sha256:a03b29b536dff6749b238ad95224977b792fcb0e2a11b245b5b1846bcfee3dd7"
+        },
+        "status": "INPUT_KERNEL_REJECTED"
+      }
+    },
+    "iteration_results": {
+      "for_accumulation": "ACCEPTED",
+      "while_bound_once": "ACCEPTED",
+      "while_exhaustion": "ACCEPTED"
+    },
+    "retained_direct_control_replay": {
+      "bytes": 30268,
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/kernel-policy-native-controls.json",
+      "sha256": "sha256:4e879651884c1fb81f9bcfd96c39b84b535ec41a40929cdf57b2e50ea61e57b8"
+    },
+    "retained_iteration_replay": {
+      "bytes": 60068,
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/kernel-policy-iteration-replay.json",
+      "sha256": "sha256:0199fe0543dd7ad0c1ef0a33ca769943a7317cb67d2deb6a1d1bf2a047014f58"
+    },
+    "targeted_runtime_tests": {
+      "diagnostics": {
+        "bytes": 99,
+        "path": "frozen-policy-tests.log",
+        "sha256": "sha256:215363c36cb4dc1adc11ebc3d552ce2c5d2b1d31715c0be79b7c40593e9442c4"
+      },
+      "passed": 20
+    }
+  },
+  "compiler_import_environment_and_object_identity": {
+    "accepted_proof_objects": {
+      "for_accumulation": {
+        "bytes": 592088,
+        "path": "Proof.olean",
+        "sha256": "sha256:c431d214d30a213b92ecda5ae6ab46991aa170db989ddbd89e78052e5f621cc8"
+      },
+      "while_bound_once": {
+        "bytes": 538248,
+        "path": "Proof.olean",
+        "sha256": "sha256:267469174806accef1dc91d445d73c8de322b119ca94054233f685b1a638ed6f"
+      },
+      "while_exhaustion": {
+        "bytes": 456792,
+        "path": "Proof.olean",
+        "sha256": "sha256:fdbb5e40b60218a8c845d3f24dea9b5d3fa973b6ea769da788662cb4e58511d2"
+      }
+    },
+    "compiler": {
+      "bytes": 49968,
+      "path": "toolchain/bin/lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "configuration": [
+      {
+        "bytes": 25,
+        "path": "lean-toolchain",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      },
+      {
+        "bytes": 3530,
+        "path": "lake-manifest.json",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      {
+        "bytes": 407,
+        "path": "lakefile.toml",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      }
+    ],
+    "direct_accepted_proof_object_sha256": "sha256:d0e0283decfbcea8f3270740b24e38e9bd76d2feeefa19230001300de91a127e",
+    "environment": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 5175024865,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 48892,
+      "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+      "platform": {
+        "machine": "arm64",
+        "system": "Darwin"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    },
+    "import_inventory_manifest": {
+      "bytes": 9858088,
+      "path": "manifest.json",
+      "sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407"
+    },
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    }
+  },
+  "consumer_task": "GEOLEAN-IN-KERNEL-POLICY",
+  "depends_on": [
+    "GL-KERNEL-POLICY-AUDIT"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "accepted_custody": "The stored proof source and fresh regular object are measured under the exact compiler and import inventory. The runtime accepts the requested Lean declarations after observing a successful bounded invocation and permitted axioms.",
+    "direct_kernel_statement": "theorem kernelPolicyExact : (2 : Nat) * 3 = 6 := rfl",
+    "premises": [
+      "Compiler and imported modules are measured binaries in the trusted base.",
+      "The measured host administrator avoids concurrent mutation of the selected proof environment.",
+      "Hardened deployment, cross-platform capacity and current installed release selection require the independent system consumer."
+    ],
+    "retained_fixture_statement_sources": {
+      "for_accumulation": [
+        "theorem source_bytes : layoutValid original ir = true := by decide +kernel",
+        "theorem typed_translation : sourceProgram original syntaxRows marks = some ir := by decide +kernel",
+        "theorem ir_replay : execute limits ir = some expected := by decide +kernel",
+        "theorem meaning_preservation : (sourceProgram original syntaxRows marks >>= execute limits) = execute limits ir :=",
+        "theorem source_replay : (sourceProgram original syntaxRows marks >>= execute limits) = some expected :="
+      ],
+      "while_bound_once": [
+        "theorem source_bytes : layoutValid original ir = true := by decide +kernel",
+        "theorem typed_translation : sourceProgram original syntaxRows marks = some ir := by decide +kernel",
+        "theorem ir_replay : execute limits ir = some expected := by decide +kernel",
+        "theorem meaning_preservation : (sourceProgram original syntaxRows marks >>= execute limits) = execute limits ir :=",
+        "theorem source_replay : (sourceProgram original syntaxRows marks >>= execute limits) = some expected :="
+      ],
+      "while_exhaustion": [
+        "theorem source_bytes : layoutValid original ir = true := by decide +kernel",
+        "theorem typed_translation : sourceProgram original syntaxRows marks = some ir := by decide +kernel",
+        "theorem ir_replay : execute limits ir = some expected := by decide +kernel",
+        "theorem meaning_preservation : (sourceProgram original syntaxRows marks >>= execute limits) = execute limits ir :=",
+        "theorem source_replay : (sourceProgram original syntaxRows marks >>= execute limits) = some expected :="
+      ]
+    }
+  },
+  "fixture_and_command": {
+    "direct_control_command": "PYTHONPATH=\"$CHECKOUT\" python3 -B \"$FIXTURE/check_native_controls.py\" \"$OUTPUT\" \"$BUNDLE\" \"$MANIFEST_PIN\"",
+    "direct_control_source": "import json\nfrom pathlib import Path\nimport sys\n\nfrom geolean.core.budget import Budget, Limits\nfrom geolean.core.codec import raw_digest\nfrom geolean.core.errors import VerificationError\nfrom geolean.core.identity import build_identity\nfrom geolean.core.lean_bridge import LeanInstallation\nfrom geolean.core.lean_audit import audit\nfrom geolean.core.owned_kernel import check_owned_source\n\nhome = Path(sys.argv[1])\nbundle = Path(sys.argv[2])\nexpected = sys.argv[3]\noutputs = home / 'probe'\ndata = bundle / 'data'\nselection = LeanInstallation(\n    data / 'toolchain/bin/lean', data / 'project/.lake/packages', environment_root=data,\n    environment_manifest=bundle/'manifest.json', expected_environment=expected, timeout=90, measure_compiler=True,\n)\n\nmethod = \"GeoLean.Language.V1.CompilerIteration\"\n\ncases = {\n    'exactProof': (\n        'kernelPolicyExact',\n        'import Std\\ntheorem kernelPolicyExact : (2 : Nat) * 3 = 6 := rfl\\n#print axioms kernelPolicyExact\\n',\n        'ACCEPTED',\n    ),\n    'namedForbiddenAxiom': (\n        'kernelPolicyDependent',\n        'import Std\\naxiom policyFixturePremise : (2 : Nat) * 3 = 6\\n'\n        'theorem kernelPolicyDependent : (2 : Nat) * 3 = 6 := policyFixturePremise\\n#print axioms kernelPolicyDependent\\n',\n        'INPUT_AXIOM_POLICY',\n    ),\n    'kernelResourceLimit': (\n        'kernelPolicyResource',\n        'import Std\\nset_option maxHeartbeats 1 in\\n'\n        'theorem kernelPolicyResource : (List.range 100000).reverse.reverse.length = 100000 := by decide +kernel\\n'\n        '#print axioms kernelPolicyResource\\n',\n        'RESOURCE_LIMIT',\n    ),\n}\nresults = {}\nwith selection.session():\n    for label, (declaration, source, expected_result) in cases.items():\n        # Observe the same raw diagnostic that the owned verifier used, including\n        # the Lean-emitted named failure. This wrapper keeps compiler behavior intact.\n        run_compiler = selection.run_compiler\n        diagnostics = []\n        def observe(*args, **kwargs):\n            process, measurement = run_compiler(*args, **kwargs)\n            if kwargs['kind'] == 'input':\n                diagnostics.append(process.stdout + process.stderr)\n            return process, measurement\n        selection.run_compiler = observe\n        path = outputs / label / 'Proof.lean'\n        proof = None\n        failure = None\n        try:\n            proof = check_owned_source(selection, [method], [method + '.translation_preserves'],\n                                       [declaration], source, path, Budget(Limits(seconds=90)))\n        except VerificationError as error:\n            failure = error.diagnostic()\n        finally:\n            selection.run_compiler = run_compiler\n        actual = failure['code'] if failure else 'ACCEPTED'\n        assert actual == expected_result, (label, failure, diagnostics)\n        assert len(diagnostics) == 1\n        named = audit(diagnostics[0], [declaration])\n        if label == 'namedForbiddenAxiom':\n            assert named[declaration] == {'passed': False, 'printed': True, 'axioms': ['policyFixturePremise']}\n        if label == 'kernelResourceLimit':\n            assert 'maximum number of heartbeats' in diagnostics[0].lower()\n        execution = selection.compiler_measurements[-1]\n        assert execution['source_sha256'] == raw_digest(source.encode())\n        results[label] = {\n            'task_fixture': label, 'original_source': source, 'source_sha256': execution['source_sha256'],\n            'declaration': declaration, 'status': actual, 'diagnostics': diagnostics[0],\n            'named_axioms': named, 'selected_checker_proof': proof, 'refusal': failure, 'compiler_measurement': execution,\n        }\n\nreport = {\n    'format': 'geolean-native-kernel-controls/1',\n    'checker_build': build_identity(),\n    'compiler': selection.version,\n    'trust': selection.proof_environment.receipt(),\n    'cases': results,\n}\n(home/'native-controls.json').write_text(json.dumps(report, indent=2, sort_keys=True)+'\\n')\nprint(json.dumps({key: value['status'] for key,value in results.items()}))\n",
+    "direct_control_source_sha256": "sha256:3a87e8f6ad69070d85b36329db3e9522a6e0ceecc271d53c3c5b5cd6974facec",
+    "iteration_command": "python3 -B tools/replay_bounded_iteration.py --bundle \"$BUNDLE\" --expected \"$MANIFEST_PIN\" --destination \"$OUTPUT\" --seconds 240",
+    "materialization": "Check out the exact GeoLean candidate and select the exact measured Darwin arm64 bundle by its recorded manifest pin. Run the repository fixture command in a fresh destination. Save direct_control_source as check_native_controls.py for the separate controlled run.",
+    "runtime_regressions": "python3 -B -m pytest -q -rs tests/test_lean_process_policy.py tests/test_lean_audit.py"
+  },
+  "format": "geolean-kernel-policy-handoff/1",
+  "geolean_source_revision_and_proof_input": {
+    "candidate_revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+    "checker_build": "sha256:c103b88eee357d365e1c31c8a76e24f4f077abb2b430f95f1b2052e8805c9dbd",
+    "method_imports": {
+      "GeoLean/Language/V1/CompilerIteration.lean": "sha256:6058da16eddfb6fd2a19d1ed145b368da203b7a40debbc55db25b8e7a0867c0f",
+      "GeoLean/Language/V1/CompilerNative.lean": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f"
+    },
+    "source_roster": [
+      {
+        "bytes": 13803,
+        "path": "geolean/core/lean_bridge.py",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:b8f3dc9cfe62b8ac36eafe71619d530e85cc5bb77de04db81567c435313eff39"
+      },
+      {
+        "bytes": 1044,
+        "path": "geolean/core/lean_audit.py",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13"
+      },
+      {
+        "bytes": 5951,
+        "path": "geolean/core/owned_kernel.py",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:bdbf3fcc43c24afb2fb8b93615855f0407d365626d74a8667ffedfdd7b66bab1"
+      },
+      {
+        "bytes": 11893,
+        "path": "geolean/core/proof_environment.py",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:ce64a76dc05e5e5fcec53b7e374f3384e9009e899d4b7e9e6f79afa189dd5b30"
+      },
+      {
+        "bytes": 21707,
+        "path": "geolean/core/owned_library.py",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:722c0f5e4b9bba392c67875d91b8b1af1ddc9d8de0ca45b3da89c203c12b2e9a"
+      },
+      {
+        "bytes": 1265,
+        "path": "geolean/core/budget.py",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:24ce347846f6706129e928a08c3dbd1f2403fd7499f476143f710ae2985aba16"
+      },
+      {
+        "bytes": 6974,
+        "path": "tools/replay_bounded_iteration.py",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:0695df2b5293d6528ba33e5046cc28efe4c3852375dedb9dc09c72725ca83a91"
+      },
+      {
+        "bytes": 5169,
+        "path": "tests/test_lean_process_policy.py",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:8aa12b26dd614c875c52a788be60188a23b7cd96b699206db40190ee3e083b56"
+      },
+      {
+        "bytes": 1170,
+        "path": "tests/test_lean_audit.py",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:a09bccc7bfd237acdce35e69a8721f14404281927e448aa000c56c7dca180602"
+      },
+      {
+        "bytes": 25,
+        "path": "lean-toolchain",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      },
+      {
+        "bytes": 3530,
+        "path": "lake-manifest.json",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      {
+        "bytes": 407,
+        "path": "lakefile.toml",
+        "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      }
+    ]
+  },
+  "input_and_request_identity": {
+    "checker_build": "sha256:c103b88eee357d365e1c31c8a76e24f4f077abb2b430f95f1b2052e8805c9dbd",
+    "historical_environment": {
+      "bytes": 9858088,
+      "path": "manifest.json",
+      "sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407"
+    },
+    "named_invocation_controls": {
+      "exactProof": {
+        "declaration": "kernelPolicyExact",
+        "source_sha256": "sha256:84d84bd6873a313088c567e3e021dbd826eb83026d9dd1051f22fe90cdde0132"
+      },
+      "kernelResourceLimit": {
+        "declaration": "kernelPolicyResource",
+        "source_sha256": "sha256:bd604c80deca9d66be031c2ea3eca9e17bc02e4c5561692e04c86b28b3550f9c"
+      },
+      "namedForbiddenAxiom": {
+        "declaration": "kernelPolicyDependent",
+        "source_sha256": "sha256:1d499df5894aa4d08085f6defb715d52af01096a99dab6b49c790c5129bff313"
+      }
+    },
+    "original_case_replays": {
+      "for_accumulation": {
+        "compiler_invocation": {
+          "arguments": [
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-o",
+            "<proof-object>",
+            "<proof-source>"
+          ],
+          "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+          "returncode": 0
+        },
+        "owned_library_binding": "sha256:cde2f07fb9f1e82cbf5ea925e22bf46eb993509799fd1c51d69437089240eee2",
+        "owned_library_manifest_sha256": "sha256:e61dc422c44b561f2cdd5a1f2cbc894b120d149dddfea5d7b5f6077ee8a2cb98",
+        "owned_library_origin": "fresh-local-build",
+        "owned_proof": {
+          "bytes": 4450,
+          "path": "Proof.lean",
+          "sha256": "sha256:1ce28a3f3964f0a2322e1ec94e5be85da37043122bc0c2d02538109b1dfb097b"
+        },
+        "owned_proof_object": {
+          "bytes": 592088,
+          "path": "Proof.olean",
+          "sha256": "sha256:c431d214d30a213b92ecda5ae6ab46991aa170db989ddbd89e78052e5f621cc8"
+        },
+        "reference": {
+          "bytes": 3520,
+          "path": "reference.json",
+          "sha256": "sha256:3ea19ae13138d021686de9326708459b2dc47611d631e6033abbe3c79c8c9e82"
+        },
+        "source": {
+          "bytes": 235,
+          "path": "source.sci",
+          "sha256": "sha256:c52e389a555373c4c98ff628a37214a67f87a00386eeb1ee5d0c0dba24ff6ec3"
+        }
+      },
+      "while_bound_once": {
+        "compiler_invocation": {
+          "arguments": [
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-o",
+            "<proof-object>",
+            "<proof-source>"
+          ],
+          "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+          "returncode": 0
+        },
+        "owned_library_binding": "sha256:cde2f07fb9f1e82cbf5ea925e22bf46eb993509799fd1c51d69437089240eee2",
+        "owned_library_manifest_sha256": "sha256:e61dc422c44b561f2cdd5a1f2cbc894b120d149dddfea5d7b5f6077ee8a2cb98",
+        "owned_library_origin": "local-cohort-reuse",
+        "owned_proof": {
+          "bytes": 4391,
+          "path": "Proof.lean",
+          "sha256": "sha256:2fbe65aae14a3d4f419ce0dfe97b8dfc8572b20cb4e3b8c094b8acb508b7ea92"
+        },
+        "owned_proof_object": {
+          "bytes": 538248,
+          "path": "Proof.olean",
+          "sha256": "sha256:267469174806accef1dc91d445d73c8de322b119ca94054233f685b1a638ed6f"
+        },
+        "reference": {
+          "bytes": 3432,
+          "path": "reference.json",
+          "sha256": "sha256:690a03f5e5b7209f7fca035159f06cd308c2b77fba030fd5d9a82811412883d2"
+        },
+        "source": {
+          "bytes": 190,
+          "path": "source.sci",
+          "sha256": "sha256:1a558a6771e4b1e2087c4280697cbce0914699e838f15b7eaa7526290bb288b2"
+        }
+      },
+      "while_exhaustion": {
+        "compiler_invocation": {
+          "arguments": [
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-o",
+            "<proof-object>",
+            "<proof-source>"
+          ],
+          "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+          "returncode": 0
+        },
+        "owned_library_binding": "sha256:cde2f07fb9f1e82cbf5ea925e22bf46eb993509799fd1c51d69437089240eee2",
+        "owned_library_manifest_sha256": "sha256:e61dc422c44b561f2cdd5a1f2cbc894b120d149dddfea5d7b5f6077ee8a2cb98",
+        "owned_library_origin": "local-cohort-reuse",
+        "owned_proof": {
+          "bytes": 3808,
+          "path": "Proof.lean",
+          "sha256": "sha256:7f38f6b24851b777fb8d1c81cf3b2d7dcfdcef29a44af2952613a3bdea7fd116"
+        },
+        "owned_proof_object": {
+          "bytes": 456792,
+          "path": "Proof.olean",
+          "sha256": "sha256:fdbb5e40b60218a8c845d3f24dea9b5d3fa973b6ea769da788662cb4e58511d2"
+        },
+        "reference": {
+          "bytes": 3517,
+          "path": "reference.json",
+          "sha256": "sha256:3f83524da6c77a45e976ffbda25d4cd4a2916414b08cccc0091cd64e52af05bc"
+        },
+        "source": {
+          "bytes": 156,
+          "path": "source.sci",
+          "sha256": "sha256:b4da3fe5267ba8141a4b669558a226f9b9f898b051094ac669a5a0ce171210d5"
+        }
+      }
+    },
+    "upstream_fixture_archive": {
+      "bytes": 20936702,
+      "path": "archive/upstream-proof-sources.tar.gz",
+      "revision": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+      "sha256": "sha256:352d5e4d6f4ad9774a5e9327fc23eff66e4d7b53e8f9fe629c6cc309915d4a9f"
+    }
+  },
+  "known_limits": [
+    "Historical Darwin arm64 measured-binary approval and a trusted local administrator are the scope of this formal producer result.",
+    "Imported binaries, compiler, Python, system loader and host hardware remain trusted premises.",
+    "The consuming installed release still needs independent environment approval, hard isolation and cross-platform capacity checks.",
+    "Rejected diagnostics and measured object identities are evidence of refusal. The rejected proof objects carry no accepted input authority."
+  ],
+  "named_axiom_audit": {
+    "accepted_iteration_input_declarations": 15,
+    "allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "direct_controls": {
+      "exactProof": {
+        "kernelPolicyExact": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "kernelResourceLimit": {
+        "kernelPolicyResource": {
+          "axioms": [],
+          "passed": false,
+          "printed": false
+        }
+      },
+      "namedForbiddenAxiom": {
+        "kernelPolicyDependent": {
+          "axioms": [
+            "policyFixturePremise"
+          ],
+          "passed": false,
+          "printed": true
+        }
+      }
+    },
+    "iteration_cases": {
+      "for_accumulation": {
+        "input": {
+          "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "methods": {
+          "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        }
+      },
+      "while_bound_once": {
+        "input": {
+          "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "methods": {
+          "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        }
+      },
+      "while_exhaustion": {
+        "input": {
+          "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "methods": {
+          "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        }
+      }
+    }
+  },
+  "requirement_or_profile": {
+    "controls": [
+      "W05-BASE",
+      "W50-A01",
+      "W50-A03",
+      "W50-A04"
+    ],
+    "formal_audit": {
+      "bytes": 23056,
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/local-compiler-output.json",
+      "sha256": "sha256:e92d129f1aedc6b9f04b5e701742c1214fb353fe86db681e8544c3e30d0a3961"
+    },
+    "profile": "GeoLean fixed owned proof runtime with measured dependency imports and named Lean declaration audit",
+    "scope": {
+      "bytes": 2660,
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/local-kernel-policy-scope.json",
+      "sha256": "sha256:f01b5579e6dcc1776eb01f397f2529be848643900c1fe61e254d681f3d4b0571"
+    }
+  },
+  "status": "published_local_measured_binary_scope",
+  "task": "GL-KERNEL-POLICY-HANDOFF"
+}
