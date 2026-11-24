@@ -1,0 +1,53 @@
+{
+  "candidate_baseline": "96b42a299ccf48cc6809b8f79bd971e80076e399",
+  "depends_on": [],
+  "editable_source": {
+    "path": "lean/GeoLean/RecordedRun.lean",
+    "revision": "96b42a299ccf48cc6809b8f79bd971e80076e399",
+    "sha256": "sha256:565df46e02f33ee492af0885dcbab873fbf507f4064f712703a8140f13c6d2ac"
+  },
+  "format": "geolean-local-cross-pilot-scope/1",
+  "input_contract": {
+    "admission": "GeoLean.RecordedRun.FixedCampaign.replayProtected",
+    "checked_source_roles": [
+      "sample observation identity",
+      "raw exposure source identity",
+      "each declared exposure parent identity"
+    ],
+    "projection": "geolean-fixed-campaign-projection/1",
+    "protected_sources": "The host-pinned roster of confirmation and protected ancestral source identities across linked pilots. A separate selected withdrawal list is also retained."
+  },
+  "named_obligation": "GeoLean.RecordedRun.protected_pilot_campaign_excludes_confirmation_credit",
+  "next": "Add the scoped reward selection and prove exclusion for a registered confirmation row or selected cross-pilot ancestor using the existing accepted campaign reward uniqueness theorem.",
+  "obligation": "For a member row of an accepted protected candidate campaign, exclude its reward identity when the row belongs to confirmation or its declared observation/source/parent identity is in the authenticated cross-pilot confirmation roster. Preserve existing completed-only and withdrawal checks and use accepted reward uniqueness.",
+  "registered_replay_waits_for": [
+    "GL-W13-AUDIT",
+    "GL-W07-A01-AUDIT"
+  ],
+  "remaining_premises": [
+    "The host must authenticate prospective issue-time forcing snapshots, exact frozen pilot partitions and all measured original attempts, withdrawals and checkpoint ancestry for the linked pilots.",
+    "The protection roster must cover aliases and transitive data/model ancestry under the selected source identity policy. The theorem checks declared identities against that selected roster.",
+    "Applicable sampling law, independent domain groups and scientific/RSI approval are separately required for training or promotion."
+  ],
+  "retained_local_fixture": {
+    "changed_input": "Add the exact fit observation source0 to the separately selected protected cross-pilot roster. Keep the original bytes, protocol, generation, attempts and withdrawal selection fixed.",
+    "clean_protected_sources": [
+      "source2"
+    ],
+    "collision_protected_sources": [
+      "source2",
+      "source0"
+    ],
+    "expected_clean": [
+      "reward0"
+    ],
+    "expected_collision": [],
+    "original": {
+      "path": "tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json",
+      "revision": "96b42a299ccf48cc6809b8f79bd971e80076e399",
+      "sha256": "sha256:8636b9a4e6f2bb19dfc81bf4c5873721f1a4f35b1daaf77380659547d5bb46f9"
+    }
+  },
+  "status": "scoped",
+  "task": "GL-W49-PIL01-SCOPE"
+}
