@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackTransport
+import GeoLean.Coupling.WaterCarbonFeedbackContinuation
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -351,6 +351,69 @@ private def pathStop (segment : Segment) : Option (Stop × Nat × Option ℚ) :=
 
 #eval "Water–Carbon verified complete original paths, chained radii, the retained domain failure, and typed first stops"
 
+open GeoLean.Coupling.WaterCarbonFeedbackComparison (component scale segmentReference)
+open GeoLean.Coupling.WaterCarbonFeedbackContinuation
+  (EquationInBox SegmentEnclosure interiorTube_encloses onSegment segmentReference_zero shared_knot_error)
+open GeoLean.Coupling.WaterCarbonFeedbackDefect (Defects slope)
+open GeoLean.Coupling.WaterCarbonFeedbackRuns (RealPoint)
+open GeoLean.Coupling.WaterCarbonFeedbackTransport (duration stageReport)
+
+private def reconstructedModel : Model :=
+  ⟨⟨(0,100),2⟩, ⟨(0,100),3⟩, [⟨1,0,1 / 3600⟩,⟨0,1,-1 / 3600⟩], [⟨1,0,1 / 3600⟩,⟨0,1,-1 / 3600⟩]⟩
+
+private def first : Segment := ⟨(0, 1800), (10, 7), (23 / 2, 17 / 2)⟩
+private def second : Segment := ⟨(1800, 3600), (23 / 2, 17 / 2), (13, 10)⟩
+
+private def sameOriginalReference : Option Bool := do
+  let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
+  return decide (registered.model = reconstructedModel ∧ registered.paths .baseline = [first, second])
+
+#guard sameOriginalReference = some true
+
+private def firstStability : WaterCarbonFeedbackStability.Checked reconstructedModel :=
+  ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩, by decide, by decide⟩
+
+private def firstDefects : Defects reconstructedModel first := ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+private noncomputable def baselinePath (t : ℝ) : RealPoint := (10 + t / 1200, 7 + t / 1200)
+
+private theorem baseline_field (t : ℝ) : reconstructedModel.rhsReal (baselinePath t) = (1 / 1200, 1 / 1200) := by
+  apply Prod.ext <;>
+    norm_num [reconstructedModel, Model.rhsReal, Term.evalReal, baselinePath] <;> ring
+
+private theorem baseline_equation : EquationInBox reconstructedModel baselinePath (duration first : ℝ) := by
+  refine ⟨?_, ?_⟩
+  · apply Continuous.continuousOn
+    unfold baselinePath
+    fun_prop
+  · intro t _ _
+    rw [baseline_field]
+    have rate := (hasDerivAt_id t).div_const (1200 : ℝ)
+    have derivative := (rate.const_add 10).prodMk (rate.const_add 7)
+    exact derivative.hasDerivWithinAt
+
+theorem original_baseline_cannot_exit_the_first_tube :
+    SegmentEnclosure reconstructedModel first ⟨0, 0⟩ (onSegment baselinePath first) := by
+  have same : onSegment baselinePath first = baselinePath := by
+    funext t
+    simp [onSegment, first]
+  rw [same]
+  have rounded : step? (upper reconstructedModel) (duration first) 0
+      (weightedRadius reconstructedModel firstDefects.radii) = some ⟨0, 0⟩ := by decide +kernel
+  have inside : (stageReport firstDefects 0 ⟨0, 0⟩).interior reconstructedModel = true := by decide +kernel
+  apply interiorTube_encloses firstStability firstDefects rounded inside baselinePath baseline_equation
+  intro axis
+  cases axis <;>
+    norm_num [component, scale, segmentReference_zero, Point.real, reconstructedModel, baselinePath, first]
+
+theorem original_baseline_carries_the_endpoint_error_to_the_next_knot
+    (axis : WaterCarbonFeedbackStock.State) :
+    |component axis (onSegment baselinePath second 0 - segmentReference second 0)| ≤
+      scale reconstructedModel axis * (0 : ℝ) := by
+  have inherited := shared_knot_error (after := second) (by decide +kernel) rfl rfl
+    original_baseline_cannot_exit_the_first_tube axis
+  simpa only [Rat.cast_zero] using inherited
+
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Checked.original
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Model.rhs_cast
 #print axioms selected_original_model_recovers_exact_rhs
@@ -387,5 +450,10 @@ private def pathStop (segment : Segment) : Option (Stop × Nat × Option ℚ) :=
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackTransport.Sound.complete_covers
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackTransport.physicalTube_contains
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackTransport.Stage.tube_strict
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackContinuation.no_first_exit
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackContinuation.interiorTube_encloses
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackContinuation.shared_knot_error
+#print axioms original_baseline_cannot_exit_the_first_tube
+#print axioms original_baseline_carries_the_endpoint_error_to_the_next_knot
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
