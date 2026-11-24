@@ -142,6 +142,9 @@ theorem transport_sound {water carbon original} (registered : Registered water c
     Sound registered.model (registered.paths role) 0 (transport registered role) :=
   advance_sound stability (registered.paths role) le_rfl
 
+theorem transportPath_sound {model : Model} (stability : Checked model) (path : List Segment) :
+    Sound model path 0 (transportPath model path) := advance_sound stability path le_rfl
+
 theorem Sound.complete_covers {model : Model} {path : List Segment} {incoming : ℚ} {result : Transport}
     (certificate : Sound model path incoming result) (complete : result.stop = .complete) :
     result.stages.map Stage.segment = path ∧ ∀ stage ∈ result.stages, stage.interior model = true := by
