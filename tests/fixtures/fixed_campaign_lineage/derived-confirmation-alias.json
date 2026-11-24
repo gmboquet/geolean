@@ -1,0 +1,24 @@
+[
+  "geolean-fixed-campaign-projection/1",
+  ["protocol", "generation", "f", "c", "q", 3, 0, 1, 2, 12, 18],
+  [
+    [
+      {"index": 0, "specimen": "spec0", "observation": "source0", "partition": "fit"},
+      ["run0", "event0", "protocol", "generation", 0, "spec0", 3, 10],
+      ["exposure0", "run0", "event0", "generation", "source0", [], 6, 7, 20],
+      ["feedback0", "run0", "exposure0", "reward0", "COMPLETED", 12, 13, 30]
+    ],
+    [
+      {"index": 1, "specimen": "spec1", "observation": "source1", "partition": "calibration"},
+      ["run1", "event1", "protocol", "generation", 1, "spec1", 4, 10],
+      ["exposure1", "run1", "event1", "generation", "source1", [], 8, 9, 20],
+      ["feedback1", "run1", "exposure1", "reward1", "FAILED", 14, 15, 30]
+    ],
+    [
+      {"index": 2, "specimen": "spec2", "observation": "source2", "partition": "confirmation"},
+      ["run2", "event2", "protocol", "generation", 2, "spec2", 5, 10],
+      ["exposure2", "run2", "event2", "generation", "source2", ["source0"], 10, 11, 20],
+      ["feedback2", "run2", "exposure2", "reward2", "ABORTED", 16, 17, 30]
+    ]
+  ]
+]
