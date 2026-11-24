@@ -1,0 +1,68 @@
+{
+  "build": {
+    "axioms": {
+      "GeoLean.Validation.PilotAssayCalibration.Checked.adverse_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Validation.PilotAssayCalibration.Checked.concentration_in_band": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Validation.PilotAssayCalibration.Checked.within_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.Validation.PilotAssayCalibration",
+    "compiler": {
+      "bytes": 49968,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "diagnostics": {
+      "bytes": 75264,
+      "path": "/private/tmp/geolean-w46-pil01-assay.gHSLNa/results/source.log",
+      "sha256": "sha256:1e359d388ccdee7cab8ece8c4623f277cfafc24c0f5089c7a7391aeaf881f289"
+    },
+    "environment_manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "exit_code": 0,
+    "object": {
+      "bytes": 963552,
+      "path": "/private/tmp/geolean-w46-pil01-assay.gHSLNa/project/.lake/build/lib/lean/GeoLean/Validation/PilotAssayCalibration.olean",
+      "sha256": "sha256:b4815238ac9e0082d72d750c756610adcea3ba04f0c0e0f3dcfdacfc635a349c"
+    }
+  },
+  "depends_on": [
+    "GL-W46-PIL01-SCOPE"
+  ],
+  "format": "geolean-local-proof-source/1",
+  "implemented": "The original plan and released nondetect must bind the exact specimen, support, unit, analyte, calibration, instrument and clock, with a nonnegative width and a positive gain. The independently selected availability must follow acquisition and occur by the prospective cutoff. The concentration band follows from the adopted linear measurement relation, and a favorable threshold decision requires the entire band and its width.",
+  "imports": [
+    {
+      "bytes": 8849,
+      "path": "lean/GeoLean/Validation/SharedBiasOriginals.lean",
+      "sha256": "sha256:6e0b32b2995879c44dea514b48a4f043fa375a437beafff22716471395e08dae"
+    }
+  ],
+  "method": "GeoLean.Validation.PilotAssayCalibration.Checked.concentration_in_band",
+  "next": "Replay the exact configured specimen and nondetect. Change only availability after cutoff while retaining earlier acquisition. Independent adopted calibration, response fidelity and physical evidence remain external.",
+  "scope": {
+    "bytes": 4032,
+    "path": "release/formal-handoffs/GL-W46-PIL01/local-scope.json",
+    "sha256": "sha256:75490508dfa49786d1a7a3c2fa546fcf2175d752307f557948c369db681d8502"
+  },
+  "source": {
+    "bytes": 8975,
+    "path": "lean/GeoLean/Validation/PilotAssayCalibration.lean",
+    "sha256": "sha256:20340c563ad5e3b6f784d1461e59d7d2fd8c69fa72509a0340ac1e178614e1a2"
+  },
+  "task": "GL-W46-PIL01-CHANGE-01"
+}
