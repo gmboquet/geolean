@@ -54,6 +54,15 @@ def certifyTaylorBound (argument : Rat) (degree : Nat) (lower : Rat) :
     else none
   else none
 
+/-- Acceptance matches the degree, domain and exact rational bound in the owned profile. -/
+theorem certifyTaylorBound_isSome_iff (argument : Rat) (degree : Nat) (lower : Rat) :
+    (certifyTaylorBound argument degree lower).isSome = true ↔
+      degree ≤ 128 ∧ 0 ≤ argument ∧ lower ≤ rationalExpLower argument degree := by
+  by_cases bounded : degree ≤ 128 <;>
+    by_cases nonnegative : 0 ≤ argument <;>
+    by_cases sufficient : lower ≤ rationalExpLower argument degree <;>
+    simp [certifyTaylorBound, bounded, nonnegative, sufficient]
+
 structure ConcentrationCertificate {entries reference} (p : ProcedureView entries reference) where
   degree : Nat
   degreeBound : degree ≤ 128
@@ -84,11 +93,8 @@ theorem rationalExpLower_cast (argument : Rat) (degree : Nat) :
   simp only [rationalExpLower,Rat.cast_sum,Rat.cast_div,Rat.cast_pow,Rat.cast_natCast]
 
 theorem TaylorBound.sound {argument degree lower} (certificate : TaylorBound argument degree lower) :
-    (lower : ℝ) ≤ Real.exp (argument : ℝ) := by
-  apply GeoLean.Analysis.taylor_exp_lower _ _ degree
-  · exact_mod_cast certificate.nonnegative
-  · rw [← rationalExpLower_cast]
-    exact_mod_cast certificate.bound
+    (lower : ℝ) ≤ Real.exp (argument : ℝ) :=
+  GeoLean.Analysis.taylor_exp_lower_rat argument lower degree certificate.nonnegative certificate.bound
 
 theorem MeanTailCompatible.sound {count lower upper radius failure argument bound degree}
     (compatible : MeanTailCompatible count lower upper radius failure argument bound)

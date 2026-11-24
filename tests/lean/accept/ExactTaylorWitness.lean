@@ -39,11 +39,15 @@ theorem zero_degree_at_positive_argument :
 theorem exact_partial_sum :
     (inspect r#"{"argument":"1/2","degree":3,"lower":"79/48"}"#).isSome = true := by decide +kernel
 
+theorem exact_partial_sum_value : rationalExpLower (1/2) 3 = 79/48 := by decide +kernel
+
 theorem inflated_lower_refused :
     (inspect r#"{"argument":"1/2","degree":3,"lower":"5/3"}"#).isNone = true := by decide +kernel
 
 theorem insufficient_degree_refused :
     (inspect r#"{"argument":"1/2","degree":2,"lower":"79/48"}"#).isNone = true := by decide +kernel
+
+theorem degree_two_exact_partial_sum : rationalExpLower (1/2) 2 = 13/8 := by decide +kernel
 
 theorem negative_argument_refused :
     (inspect r#"{"argument":"-1/2","degree":0,"lower":"1/1"}"#).isNone = true := by decide +kernel
@@ -59,8 +63,10 @@ theorem degree_outside_profile_refused :
 #print axioms zero_degree_at_zero
 #print axioms zero_degree_at_positive_argument
 #print axioms exact_partial_sum
+#print axioms exact_partial_sum_value
 #print axioms inflated_lower_refused
 #print axioms insufficient_degree_refused
+#print axioms degree_two_exact_partial_sum
 #print axioms negative_argument_refused
 #print axioms degree_outside_profile_refused
 

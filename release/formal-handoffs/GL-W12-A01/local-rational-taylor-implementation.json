@@ -1,0 +1,181 @@
+{
+  "changes": [
+    "Lift a rational partial-sum inequality to the real exponential in Analysis and reuse the bridge in TaylorBound.sound.",
+    "Characterize the existing verifier acceptance by its degree limit, nonnegative argument and exact partial sum.",
+    "Expose the independently expected degree-three and degree-two rational sums in the native fixture."
+  ],
+  "depends_on": [
+    "GL-W12-A01-SCOPE"
+  ],
+  "format": "geolean-w12-rational-taylor-implementation/1",
+  "next_registered_step": "Freeze both exact fixture selections and replay the versioned candidate in the pinned environment.",
+  "observed_development": {
+    "build_completed_jobs": 3318,
+    "logs": [
+      {
+        "bytes": 60359,
+        "path": "/private/tmp/geolean-w12-registered.02LRVj/development-build.log",
+        "sha256": "sha256:55c6010fe06cb25cdc6398f329a92a359fa7cc08762f33a5feba4045f994a9dc"
+      },
+      {
+        "bytes": 1473,
+        "path": "/private/tmp/geolean-w12-registered.02LRVj/development-fixture.log",
+        "sha256": "sha256:d09752d106d339c0dd92336857736ed42793ae411f7e14511f270ebb2a43b07e"
+      }
+    ],
+    "named_fixture_axioms": {
+      "GeoLean.ExactTaylorFixture.degree_outside_profile_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.degree_two_exact_partial_sum": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.exact_partial_sum": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.exact_partial_sum_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.inflated_lower_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.insufficient_degree_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.negative_argument_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_procedure_radius_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_radius_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_tail_parameters": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.zero_degree_at_positive_argument": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.zero_degree_at_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "proof_fixture": {
+      "bytes": 88672,
+      "path": "/private/tmp/geolean-w12-registered.02LRVj/development-fixture.olean",
+      "sha256": "sha256:41690572fbb11416b3131e4ab5f5b0bf681d5a7ec11322e7eaf71fc6ba93ce9b"
+    }
+  },
+  "scope": {
+    "bytes": 2691,
+    "path": "release/formal-handoffs/GL-W12-A01/local-rational-taylor-scope.json",
+    "revision": "52a2a5946b1c28695af4ab0ec0d80f618bb4dbb3",
+    "sha256": "sha256:8a451fefbcc3e2a350222da7dbbe43fa8dc484f2f8b22ab3e289c6e87587bfdb"
+  },
+  "sources": [
+    {
+      "bytes": 6132,
+      "path": "lean/GeoLean/Analysis.lean",
+      "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+    },
+    {
+      "bytes": 6709,
+      "path": "lean/GeoLean/Wire/Scientific/Predicates/Concentration.lean",
+      "sha256": "sha256:05720b768232ae4d7feaa6c92163afc8c9b4cd0f9b6a2f17865318588c07bb1e"
+    },
+    {
+      "bytes": 2964,
+      "path": "tests/lean/accept/ExactTaylorWitness.lean",
+      "sha256": "sha256:22613e9dcec18904ff9509ff7b183fa081b9c9dae0149e1c5e56dd0adb1f17e2"
+    }
+  ],
+  "status": "compiled_rational_bridge_and_exact_acceptance_characterization",
+  "targets": [
+    "GeoLean.Analysis.taylor_exp_lower_rat",
+    "GeoLean.Scientific.Predicates.certifyTaylorBound_isSome_iff",
+    "GeoLean.Scientific.Predicates.TaylorBound.sound"
+  ],
+  "task": "GL-W12-A01-CHANGE-01"
+}
