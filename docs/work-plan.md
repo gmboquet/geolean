@@ -1167,6 +1167,14 @@ formal consumers and preserve original theorem statements and provenance.
   with the common 950 BP atom and a one-reading `1/1600` shift as a zero-mass
   control. Record the named audit and source pins with the local chronology
   evidence. Candidate-bound spatial fields and installed study replay remain open.
+- `GL-W38-E2E01-CHANGE-25` depends on CHANGE-24 and
+  `GL-E2E-FORWARD-UQ-REPLAY-POSITIVE`. Use the original FEM request and
+  forcing registration checked by the existing forward replay. Identify
+  its real load almost everywhere on each selected triangle, then
+  integrate using the exact area of each cell. Replay the archived loads
+  1 and 2 and total 3/2. Change one mesh coordinate in the separate
+  request and require rejection. Record the scoped replay and leave field
+  units and installed study binding open.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

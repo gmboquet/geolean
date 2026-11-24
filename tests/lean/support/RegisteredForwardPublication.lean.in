@@ -20,6 +20,32 @@ theorem certified : ∃ replayed, result = some replayed ∧ FromOriginal {} 819
   have accepted : result = some replayed := Option.eq_some_of_isSome checked
   exact ⟨replayed, accepted, replayBytes_sound accepted⟩
 
+open MeasureTheory
+open GeoLean.FEM.E2ETwoCellBalance (mesh)
+open GeoLean.FEM.MixedSquareProblem (Point source)
+
+theorem registeredSpatialLoad :
+    ∃ replayed, result = some replayed ∧
+      let load := (source replayed.fem.packet : Point → ℝ)
+      (load =ᵐ[volume.restrict (mesh.cell 0).domain] fun _ => (1 : ℝ)) ∧
+      (load =ᵐ[volume.restrict (mesh.cell 1).domain] fun _ => (2 : ℝ)) ∧
+      (∫ point, load point ∂GeoLean.FEM.MixedSquareProblem.measure) = 3/2 := by
+  have selected : result.map (fun replayed => replayed.registration.loads) =
+      some [1, 2] := by decide +kernel
+  obtain ⟨replayed, accepted, certified⟩ := certified
+  rw [accepted] at selected
+  have loads : replayed.registration.loads = [1, 2] := Option.some.inj selected
+  obtain ⟨onCell, total⟩ := certified.registered_spatial_load
+  refine ⟨replayed, accepted, ?_, ?_, ?_⟩
+  · simpa [loads] using onCell 0
+  · simpa [loads] using onCell 1
+  · norm_num [loads, Fin.sum_univ_two] at total ⊢
+    exact total
+
+theorem changedMeshRefused :
+    (replayBytes {} 8192 pins {original with request := changedMesh} bounds).isNone = true :=
+  by decide +kernel
+
 theorem wrongTerminalRefused :
     (replayBytes {} 8192 pins {original with publication := changedTerminal} bounds).isNone = true :=
   by decide +kernel
@@ -34,6 +60,8 @@ theorem wrongFEMRequestRefused :
 
 #print axioms checked
 #print axioms certified
+#print axioms registeredSpatialLoad
+#print axioms changedMeshRefused
 #print axioms wrongTerminalRefused
 #print axioms observationUseRefused
 #print axioms wrongFEMRequestRefused

@@ -295,6 +295,9 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.FEM.MixedSquareQoI.continuous_qoi_enclosure
 #print axioms GeoLean.FEM.MixedSquareReplay.original_enclosures
 #print axioms GeoLean.FEM.MixedSquareReplay.replay_sound
+#print axioms GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_spatial_load
+#print axioms GeoLean.FEM.MixedSquareReplay.ResolvedContext.load_integral
+#print axioms GeoLean.FEM.MixedSquareReplay.ResolvedContext.load_on_cell
 #print axioms GeoLean.Dynamics.ForcedMultirateHistory.decoded_enclosure_sound
 #print axioms GeoLean.Dynamics.ForcedMultirateHistory.decoded_retained_enclosure_sound
 #print axioms GeoLean.Dynamics.ForcedMultirateHistory.checkChain_cover

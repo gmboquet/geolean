@@ -277,6 +277,10 @@ private theorem flux_memLp (packet : Packet) :
 def source (packet : Packet) : Values :=
   (load_memLp packet).toLp (E2ETwoCellBalance.volumeLoad packet)
 
+theorem source_ae (packet : Packet) :
+    (source packet : Point → ℝ) =ᵐ[measure] E2ETwoCellBalance.volumeLoad packet :=
+  (load_memLp packet).coeFn_toLp
+
 def flux (packet : Packet) : Gradients :=
   (flux_memLp packet).toLp (fun x => CartesianBridge.toVector 1 (E2ETwoCellBalance.assembledFlux packet x))
 
@@ -299,7 +303,7 @@ private theorem raw_equilibrium (packet : Packet) (checked : E2ETwoCellBalance.C
   let q := E2ETwoCellBalance.assembledFlux packet
   let b := E2ETwoCellBalance.volumeLoad packet
   have balance := E2ETwoCellBalance.mixed_balance packet checked f smooth trace
-  have loadAgrees : (source packet : Point → ℝ) =ᵐ[measure] b := (load_memLp packet).coeFn_toLp
+  have loadAgrees : (source packet : Point → ℝ) =ᵐ[measure] b := source_ae packet
   have derivativeAgrees : (g : Point → Vector) =ᵐ[measure] smoothGradient f := gAgrees
   have valueAgrees : (v : Point → ℝ) =ᵐ[measure] f := vAgrees
   have agrees :
