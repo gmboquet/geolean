@@ -42,6 +42,7 @@ import GeoLean.OneStrata.R01.ProtectedProxyLossSource
 #print axioms GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_prefix_error
 #print axioms GeoLean.Flooding.R01.GroundwaterDirections.Checked.exact_gross_directions
 #print axioms GeoLean.Flooding.R01.GroundwaterDirections.Checked.conserves_realized_internal_transfer
+#print axioms GeoLean.Flooding.R01.GroundwaterDirections.CheckedOriginals.exact_source_documents
 #print axioms GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood
 #print axioms GeoLean.Proof.OneStrataUseGraph.CheckedRoot.originals
 #print axioms GeoLean.Proof.OneStrataUseGraph.Results.adverse_anchor_preserved
