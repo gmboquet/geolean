@@ -1,0 +1,76 @@
+{
+  "build": "lake build +GeoLean.Language.V1.WaterBudget",
+  "bundle": {
+    "lake_dependency_lock": {
+      "path": "lake-manifest.json",
+      "revision": "a5f210431a63ec70c0380b03da776a83d08805cd",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W52-LANG01/local-water-budget-scope.json",
+      "revision": "81ca21cbcb1190a44d8bddc55a0d80eadddeb647",
+      "sha256": "sha256:42cdec03fe7a36027cef1e4c6e492c871eec41252213674dbf478950b5e70f4d",
+      "task": "GL-W52-LANG01-SCOPE"
+    }
+  ],
+  "format": "geolean-local-water-budget-implementation/1",
+  "method_object": {
+    "bytes": 369888,
+    "sha256": "sha256:ac1fe04a9b5bceabf385f7d430157bdd61f8449c7864d6c97deeaeec184754c1"
+  },
+  "method_source": {
+    "bytes": 4892,
+    "path": "lean/GeoLean/Language/V1/WaterBudget.lean",
+    "sha256": "sha256:e4785c2332f119cd482397ae69e2a6a2c11b7e6d07a7d62b3778f80891b2309e"
+  },
+  "named_axioms": {
+    "GeoLean.Language.V1.CompilerPipeline.sequence_preserves": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Language.V1.WaterBudget.Checked.original_compiled_balance": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "next": "Run the independently selected two-stage source positive and the one-byte inflow exponent change under the exact same compiler limits.",
+  "selected_statement": "@GeoLean.Language.V1.WaterBudget.Checked.original_compiled_balance : ∀\n  {original sourceDigest : GeoLean.Language.V1.CompilerLinked.Bytes}\n  {limits : GeoLean.Language.V1.CompilerNative.Limits} {budget : GeoLean.Language.V1.WaterBudget.Budget}\n  (checked : GeoLean.Language.V1.WaterBudget.Checked original sourceDigest limits budget),\n  (GeoLean.Language.V1.WaterBudget.program sourceDigest budget).bytes = original ∧\n    GeoLean.Language.V1.CompilerPipeline.prepare [GeoLean.Language.V1.WaterBudget.program sourceDigest budget] =\n        some checked.prepared ∧\n      budget.Valid ∧\n        GeoLean.Language.V1.CompilerPipeline.fromSource limits checked.prepared =\n            GeoLean.Language.V1.CompilerPipeline.fromIR limits checked.prepared.functions\n              (List.map GeoLean.Language.V1.CompilerPipeline.Stage.lower checked.prepared.stages) ∧\n          (GeoLean.Language.V1.CompilerPipeline.fromSource limits checked.prepared).status =\n              GeoLean.Language.V1.CompilerNative.Status.success ∧\n            (GeoLean.Language.V1.CompilerPipeline.fromSource limits checked.prepared).value =\n              some\n                (GeoLean.Language.V1.CompilerNative.Value.quantity\n                  (budget.opening.volume + budget.inflow.volume - budget.outflow.volume)\n                  GeoLean.Language.V1.WaterBudget.cubicMetre.dimension)",
+  "source_behavior": "Bind the original canonical functions and call bytes to a typed two-call pipeline. Enforce dimensional and nonnegative input/output scope. Require equality of complete source and typed results and the exact normalised closing volume. Refuse an unmatched original, failed type preparation, invalid physical balance or runtime discrepancy.",
+  "statement_check": {
+    "exit_code": 0,
+    "object": {
+      "bytes": 20184,
+      "sha256": "sha256:f1ea11447bcef1106255da98f3aa742ba2bddd731b4fad8fe37867b6f02bf01d"
+    },
+    "output_sha256": "sha256:14cc389795acf34d31dbb28bae5cb55999a1af8e97acfb2b933ad919358783ed",
+    "program": {
+      "bytes": 350,
+      "sha256": "sha256:13928723f33bba9ec4464c10bff4dca7221920ee4ca84aa0f2d546ef16cba743"
+    }
+  },
+  "status": "kernel-checked",
+  "task": "GL-W52-LANG01-CHANGE-01"
+}
