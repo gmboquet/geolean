@@ -1,0 +1,103 @@
+{
+  "candidate_revision": "114f3233e678eed9f453d53c4f70f674cd91e40c",
+  "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/AdaptiveRiskIssuanceNegative.olean tests/lean/accept/AdaptiveRiskIssuanceNegative.lean",
+  "depends_on": [
+    "GL-W44-A03-REPLAY-POSITIVE",
+    "GL-W44-A03-FIXTURE-NEGATIVE"
+  ],
+  "diagnostics_sha256": "sha256:752057c412793971a3123242b75eef3e050f7273a21d7270ebe5a6a59b8c1500",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2722,
+    "path": "tests/lean/accept/AdaptiveRiskIssuanceNegative.lean",
+    "sha256": "sha256:d3cebef8bcbf8f520061c8a25a864270ff70704955daf505ded7fedab734af0e"
+  },
+  "format": "geolean-adaptive-risk-negative-replay/1",
+  "named_audits": {
+    "GeoLean.AdaptiveRiskIssuanceNegativeFixture.certificate_issuance_requires_completed_receipt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.AdaptiveRiskIssuanceNegativeFixture.withheld_attempt_cannot_issue": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "negative_fixture": {
+    "bytes": 2600,
+    "path": "release/formal-handoffs/GL-W44-A03/local-negative-fixture.json",
+    "sha256": "sha256:59fe99486f302a4a85e73b363e6258e96e71141a72327c1a5dbda5898a2da618"
+  },
+  "object_sha256": "sha256:88b85f5538df7adb94a4546a9d7594f8f9715dd4ddbb757baf098dd81ee9ef3a",
+  "observed": {
+    "changed_report_refusal": "AdaptiveRiskUseSource.Failure.issuanceMismatch",
+    "formal_support": "A checked certificate naming an issued attempt entails a completed receipt for that exact attempt. The pinned three-receipt roster has no completed receipt for the withheld attempt.",
+    "guard_count": 2,
+    "original_acceptance": true,
+    "scope": "The two exact replay guards admitted completed issuance and refused issuance for the withheld repeat. The report declaration, risk, original event, method, inputs, receipt references and receipt statuses are unchanged."
+  },
+  "positive_replay": {
+    "bytes": 17627,
+    "path": "release/formal-handoffs/GL-W44-A03/local-positive-replay.json",
+    "sha256": "sha256:2626c8b46306769a8970ad545890d7ca9c09ff1fc4ed48ad540278b6b0f14114"
+  },
+  "report_pair": {
+    "changed_report": {
+      "bytes": 4251,
+      "path": "tests/fixtures/adaptive_risk_use/issued-report-withheld.json",
+      "sha256": "sha256:6ddcb5c808bca0a57f47466dd543516d53e3144f53cd4d7aadbf69e5915f4b53"
+    },
+    "field_change": {
+      "original": {
+        "bytes": 56,
+        "sha256": "sha256:8ff22fa42cd0d831c116006a64cfaad84cad03f82b29589754fe1e0a2b3ae46f"
+      },
+      "path": "/issued",
+      "replacement": {
+        "bytes": 63,
+        "sha256": "sha256:f52e08c4358c1d416ec6b76f37becda896449b966d84546094c99751313f03fa"
+      }
+    },
+    "original_report": {
+      "bytes": 4251,
+      "path": "tests/fixtures/adaptive_risk_use/issued-report.json",
+      "sha256": "sha256:6d4d31fd712fcfd197b99bf83873199cf423436546f41f22f0e0bde54e83918e"
+    },
+    "request_after": {
+      "bytes": 3383,
+      "path": "tests/fixtures/adaptive_risk_use/request.json",
+      "sha256": "sha256:2bb67ca888ed963163eb6af1c123dc69e553001ed54f384c868f30e6ebd7e135"
+    },
+    "request_before": {
+      "bytes": 3383,
+      "path": "tests/fixtures/adaptive_risk_use/request.json",
+      "sha256": "sha256:2bb67ca888ed963163eb6af1c123dc69e553001ed54f384c868f30e6ebd7e135"
+    }
+  },
+  "same_imports": {
+    "external_bundle_matches": 3236,
+    "external_count": 3236,
+    "external_inventory_sha256": "sha256:5ea0094392b9b4cbe5560cc1023cec1490e6ab1139bbe663f4e67625d69c810a",
+    "owned_count": 68,
+    "owned_inventory_sha256": "sha256:0681eef100754b48be1a10886a96381b8a78e8d3d6fe83e3d976477fd67843f3",
+    "owned_rebuilt_count": 1
+  },
+  "task": "GL-W44-A03-REPLAY-NEGATIVE"
+}
