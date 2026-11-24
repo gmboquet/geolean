@@ -1,0 +1,322 @@
+{
+  "candidate_base": "9d8e93c9eb95c1e444d3f46db9972b7d58e68892",
+  "compiler_and_environment": {
+    "candidate_configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "compiled_method": {
+      "bytes": 467632,
+      "path": ".lake/build/lib/lean/GeoLean/Scientific/NormSource.olean",
+      "sha256": "sha256:ebd00b12e1314e9d0fd783cca2edbcd4660d6cccba092d9ad32e18c58474e7b8"
+    },
+    "compiler": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "imports": {
+      "bytes": 2739124,
+      "counts": {
+        "measured-binary-tcb": 4976,
+        "owned": 233
+      },
+      "sha256": "sha256:7f6b2c05e6474805bc22f70d1071d2c8052b3b74e67df640261993542c9d1a37"
+    },
+    "network_denied": true,
+    "w04_shared_term_wire": {
+      "handoff": {
+        "bytes": 33039,
+        "path": "release/formal-handoffs/GL-W04-A01/current-typed-symbol-handoff.json",
+        "revision": "d261554a650b5788adfa843a917940591491ad3c",
+        "sha256": "sha256:c569ec6fa96cbe0c9383fd6cec73a70ed986f1e19320a928d73cfba92bc3f0dd"
+      },
+      "object": {
+        "bytes": 6490680,
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/TermWire.olean",
+        "sha256": "sha256:d1885ea208e4e87a41398b6a65b400f340a468310f7a18091b622d2925e00c9c"
+      }
+    }
+  },
+  "depends_on": [
+    "GL-W38-A01-CHANGE-46",
+    "GL-W38-A01-CHANGE-52",
+    "GL-W38-A01-CHANGE-91",
+    "GL-W38-A04-CHANGE-17"
+  ],
+  "format": "geolean-w38-original-norm-carrier/1",
+  "implementation": {
+    "bytes": 11986,
+    "path": "lean/GeoLean/Scientific/NormSource.lean",
+    "sha256": "sha256:1f26c2c87bf17aa71452a676ef23bee33e0fe7c7e36896371df7efd5feb844fc"
+  },
+  "library_entry_point": {
+    "bytes": 5556,
+    "path": "lean/GeoLean.lean",
+    "sha256": "sha256:e633817007e8e28555b59b71c4b41bf2c411cbb20b3be4fea8951c98c45854d9"
+  },
+  "native_archive": {
+    "bytes": 865310,
+    "members": {
+      "OriginalFunctionNorm.olean": {
+        "bytes": 187544,
+        "sha256": "sha256:8740a127a9cfba48b73c9488257e806984150c3e741a4578fe325cc4b32278b3"
+      },
+      "W38NormAudit.lean": {
+        "bytes": 1980,
+        "sha256": "sha256:a4dd0eeb8e56ef03db436a7daa799f1464995685b46512006902970592e3c9f4"
+      },
+      "build.log": {
+        "bytes": 243390,
+        "sha256": "sha256:8bd6417eec461e0ee90a4a3ae1ef8a305d0c06d955cadf5208178af1170d4f28"
+      },
+      "checked-imports.json": {
+        "bytes": 2739124,
+        "sha256": "sha256:7f6b2c05e6474805bc22f70d1071d2c8052b3b74e67df640261993542c9d1a37"
+      },
+      "fixture.log": {
+        "bytes": 1010,
+        "sha256": "sha256:907e57d7d0e6b9d6a49dc8b194ba2848512ae8c6adae0f0ab869fdd31ac90593"
+      },
+      "imports.log": {
+        "bytes": 1109816,
+        "sha256": "sha256:b02c9481f93dd10aba908f68e4d9034b2d0173df29b6d07554f21ac0297e1ac7"
+      },
+      "lean/GeoLean/Scientific/NormSource.lean": {
+        "bytes": 11986,
+        "sha256": "sha256:1f26c2c87bf17aa71452a676ef23bee33e0fe7c7e36896371df7efd5feb844fc"
+      },
+      "objects/GeoLean.Scientific.NormSource.olean": {
+        "bytes": 467632,
+        "sha256": "sha256:ebd00b12e1314e9d0fd783cca2edbcd4660d6cccba092d9ad32e18c58474e7b8"
+      },
+      "tests/fixtures/w38-norm-source/carrier-request.json": {
+        "bytes": 286,
+        "sha256": "sha256:1b2ec18641b9d7cca3f0a74e66dae00c750793d7319f893807f6e7a6f1c5f186"
+      },
+      "tests/fixtures/w38-norm-source/carrier.json": {
+        "bytes": 185,
+        "sha256": "sha256:adfd391c09e62ac066c55924c3609e7324a73759fcbe8b2be4029f867850e1af"
+      },
+      "tests/fixtures/w38-norm-source/norm-request.json": {
+        "bytes": 286,
+        "sha256": "sha256:3f27f8fa63640e2f7089b848df61ec95ad388300ee707ed02bc329a8f4b5a6e9"
+      },
+      "tests/fixtures/w38-norm-source/norm.json": {
+        "bytes": 149,
+        "sha256": "sha256:5328f23af6f397122b73b022428fd188a3b86757d47794e04be44f1486f5e7e2"
+      },
+      "tests/lean/accept/OriginalFunctionNorm.lean": {
+        "bytes": 5907,
+        "sha256": "sha256:e781d5edd318534b71150292ae183b7e2ec703a8831ee71fea21fd100ebb7387"
+      }
+    },
+    "path": "release/formal-handoffs/GL-W38-A01/original-norm-carrier-native-evidence.tar.gz",
+    "sha256": "sha256:7ae89b0f303f7c4412febcbd42b3ec90bf65841d6b31c64b0228ec037bde7b43"
+  },
+  "prior_original_vector_and_tensor_replay": {
+    "bytes": 8040,
+    "path": "release/formal-handoffs/GL-W38-A01/local-named-vector-tensor-bytes.json",
+    "revision": "8c2ee8ba429ee9d2d1451ac5970614c0316c8a15",
+    "sha256": "sha256:4e9cca87983ae1d09eef9724cb1876c1eebe72a7f5a6dda383a03405e0dde009"
+  },
+  "remaining": [
+    "Independently approved installed original constructor requests, field/domain/vector/measure declarations, any necessary regularity and integrability witnesses, and matching installed upstream inputs remain necessary for the consumer handoff.",
+    "The verifier independently measures the original source hashes and owns the selected requests and reference lookups. The Lean replay checks their correspondence with the exact supplied declarations.",
+    "The scoped energy result expresses the original weight on the supplied operator, gradient and measure. It does not certify their physical interpretation or scientific applicability."
+  ],
+  "replay": {
+    "accepted": {
+      "carrier": "fixture-carrier",
+      "energy": "Two times the quadratic diffusion integral for the supplied measure, operator and gradient.",
+      "kind": "energy/v1",
+      "regularity": "sobolev-h1/v1",
+      "weight": "2/1"
+    },
+    "build": "lake build +GeoLean.Scientific.NormSource",
+    "checked_source_statements": {
+      "GeoLean.General.ScientificTypeSource.OriginalNormCertificate.resolveOriginalFunctionNorm_energy": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.Scientific.NormSource",
+        "statement": "GeoLean.General.ScientificTypeSource.OriginalNormCertificate.resolveOriginalFunctionNorm_energy\n  {normBytes normRequestBytes : List UInt8} {normLimits : GeoLean.Wire.Limits} {width : \u2115} {normDigest : String}\n  {norm : GeoLean.General.ScientificTypeSource.NormDeclaration}\n  {normRequest : GeoLean.General.ScientificTypeSource.ChartRequest}\n  (original :\n    GeoLean.General.ScientificTypeSource.OriginalNormCertificate normBytes normRequestBytes normLimits width normDigest\n      norm normRequest)\n  {carrierBytes carrierRequestBytes : List UInt8} {carrierLimits : GeoLean.Wire.Limits} {carrierDigest : String}\n  {carrier : GeoLean.General.ScientificTypeSource.FunctionSpaceDeclaration}\n  {carrierRequest : GeoLean.General.ScientificTypeSource.ChartRequest}\n  (originalCarrier :\n    GeoLean.General.ScientificTypeSource.OriginalFunctionSpaceCertificate carrierBytes carrierRequestBytes carrierLimits\n      carrierDigest carrier carrierRequest)\n  {selected : GeoLean.General.ScientificTypeSource.FunctionNormSelection}\n  {resolveDomain : String \u2192 Option GeoLean.General.Domain} {resolveValue : String \u2192 Option GeoLean.General.VectorType}\n  {space : GeoLean.General.FunctionSpace} {result : GeoLean.General.FunctionNorm space} {weight : \u211a}\n  (accepted :\n    original.resolveOriginalFunctionNorm originalCarrier selected resolveDomain resolveValue space = some result)\n  (energy : selected.formula = GeoLean.General.NormKind.energy) (originalWeight : norm.weight = some weight)\n  (measure : MeasureTheory.Measure (Fin 2 \u2192 \u211d)) (operator : (Fin 2 \u2192 \u211d) \u2192 Matrix (Fin 2) (Fin 2) \u211d)\n  (gradient : (Fin 2 \u2192 \u211d) \u2192 Fin 2 \u2192 \u211d) :\n  result.energySquaredValue measure operator gradient =\n    some\n      (\u2191weight *\n        \u222b (point : Fin 2 \u2192 \u211d), (GeoLean.General.quadraticDiffusionFields operator gradient).density point \u2202measure)"
+      },
+      "GeoLean.General.ScientificTypeSource.OriginalNormCertificate.resolveOriginalFunctionNorm_exact": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.Scientific.NormSource",
+        "statement": "GeoLean.General.ScientificTypeSource.OriginalNormCertificate.resolveOriginalFunctionNorm_exact\n  {normBytes normRequestBytes : List UInt8} {normLimits : GeoLean.Wire.Limits} {width : \u2115} {normDigest : String}\n  {norm : GeoLean.General.ScientificTypeSource.NormDeclaration}\n  {normRequest : GeoLean.General.ScientificTypeSource.ChartRequest}\n  (original :\n    GeoLean.General.ScientificTypeSource.OriginalNormCertificate normBytes normRequestBytes normLimits width normDigest\n      norm normRequest)\n  {carrierBytes carrierRequestBytes : List UInt8} {carrierLimits : GeoLean.Wire.Limits} {carrierDigest : String}\n  {carrier : GeoLean.General.ScientificTypeSource.FunctionSpaceDeclaration}\n  {carrierRequest : GeoLean.General.ScientificTypeSource.ChartRequest}\n  (originalCarrier :\n    GeoLean.General.ScientificTypeSource.OriginalFunctionSpaceCertificate carrierBytes carrierRequestBytes carrierLimits\n      carrierDigest carrier carrierRequest)\n  {selected : GeoLean.General.ScientificTypeSource.FunctionNormSelection}\n  {resolveDomain : String \u2192 Option GeoLean.General.Domain} {resolveValue : String \u2192 Option GeoLean.General.VectorType}\n  {space : GeoLean.General.FunctionSpace} {result : GeoLean.General.FunctionNorm space}\n  (accepted :\n    original.resolveOriginalFunctionNorm originalCarrier selected resolveDomain resolveValue space = some result) :\n  selected.Matches normDigest normBytes.length carrierDigest carrierBytes.length norm carrier normRequest carrierRequest\n      resolveDomain resolveValue space \u2227\n    result.source = selected.normSource \u2227\n      result.kind = selected.formula \u2227\n        result.weight = norm.weight \u2227\n          (result.kind = GeoLean.General.NormKind.energy \u2192 space.regularity = GeoLean.General.Regularity.sobolevH1)"
+      },
+      "GeoLean.General.ScientificTypeSource.replayOriginalFunctionNorm_eq_resolve": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.Scientific.NormSource",
+        "statement": "GeoLean.General.ScientificTypeSource.replayOriginalFunctionNorm_eq_resolve {normBytes normRequestBytes : List UInt8}\n  {normLimits : GeoLean.Wire.Limits} {width : \u2115} {norm : GeoLean.General.ScientificTypeSource.NormDeclaration}\n  {normRequest : GeoLean.General.ScientificTypeSource.ChartRequest} {carrierBytes carrierRequestBytes : List UInt8}\n  {carrierLimits : GeoLean.Wire.Limits} {carrier : GeoLean.General.ScientificTypeSource.FunctionSpaceDeclaration}\n  {carrierRequest : GeoLean.General.ScientificTypeSource.ChartRequest}\n  {selected : GeoLean.General.ScientificTypeSource.FunctionNormSelection}\n  {resolveDomain : String \u2192 Option GeoLean.General.Domain} {resolveValue : String \u2192 Option GeoLean.General.VectorType}\n  {space : GeoLean.General.FunctionSpace}\n  (original :\n    GeoLean.General.ScientificTypeSource.OriginalNormCertificate normBytes normRequestBytes normLimits width\n      selected.normSource.digest norm normRequest)\n  (originalCarrier :\n    GeoLean.General.ScientificTypeSource.OriginalFunctionSpaceCertificate carrierBytes carrierRequestBytes carrierLimits\n      selected.carrierSource.digest carrier carrierRequest) :\n  GeoLean.General.ScientificTypeSource.replayOriginalFunctionNorm normBytes normRequestBytes carrierBytes\n      carrierRequestBytes normLimits carrierLimits width selected resolveDomain resolveValue space =\n    original.resolveOriginalFunctionNorm originalCarrier selected resolveDomain resolveValue space"
+      },
+      "GeoLean.General.ScientificTypeSource.replayOriginalFunctionNorm_sound": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.Scientific.NormSource",
+        "statement": "GeoLean.General.ScientificTypeSource.replayOriginalFunctionNorm_sound\n  {normBytes normRequestBytes carrierBytes carrierRequestBytes : List UInt8}\n  {normLimits carrierLimits : GeoLean.Wire.Limits} {width : \u2115}\n  {selected : GeoLean.General.ScientificTypeSource.FunctionNormSelection}\n  {resolveDomain : String \u2192 Option GeoLean.General.Domain} {resolveValue : String \u2192 Option GeoLean.General.VectorType}\n  {space : GeoLean.General.FunctionSpace} {result : GeoLean.General.FunctionNorm space}\n  (accepted :\n    GeoLean.General.ScientificTypeSource.replayOriginalFunctionNorm normBytes normRequestBytes carrierBytes\n        carrierRequestBytes normLimits carrierLimits width selected resolveDomain resolveValue space =\n      some result) :\n  \u2203 norm normRequest carrier carrierRequest,\n    \u2203 (original :\n      GeoLean.General.ScientificTypeSource.OriginalNormCertificate normBytes normRequestBytes normLimits width\n        selected.normSource.digest norm normRequest)\n      (originalCarrier :\n      GeoLean.General.ScientificTypeSource.OriginalFunctionSpaceCertificate carrierBytes carrierRequestBytes\n        carrierLimits selected.carrierSource.digest carrier carrierRequest),\n      original.resolveOriginalFunctionNorm originalCarrier selected resolveDomain resolveValue space = some result"
+      }
+    },
+    "fixture": {
+      "bytes": 5907,
+      "path": "tests/lean/accept/OriginalFunctionNorm.lean",
+      "sha256": "sha256:e781d5edd318534b71150292ae183b7e2ec703a8831ee71fea21fd100ebb7387"
+    },
+    "fixture_axiom_audit": {
+      "GeoLean.W38OriginalNormFixture.original_norm_and_carrier_are_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38OriginalNormFixture.original_norm_retains_formula_and_weight": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38OriginalNormFixture.original_norm_scales_the_selected_energy_integral": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38OriginalNormFixture.same_norm_and_carrier_bytes_refuse_a_foreign_carrier": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38OriginalNormFixture.same_norm_and_carrier_bytes_refuse_another_request_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38OriginalNormFixture.same_norm_and_carrier_bytes_refuse_another_weight": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38OriginalNormFixture.same_norm_and_carrier_bytes_refuse_reindexed_vector_contents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "fixture_command": "lake env lean -j 1 --tstack=65536 -o OriginalFunctionNorm.olean tests/lean/accept/OriginalFunctionNorm.lean",
+    "fixture_object": {
+      "bytes": 187544,
+      "sha256": "sha256:8740a127a9cfba48b73c9488257e806984150c3e741a4578fe325cc4b32278b3"
+    },
+    "import_audit": "lake env lean -j 1 --tstack=65536 .lake/W38NormAudit.lean",
+    "originals": {
+      "carrier-request.json": {
+        "bytes": 286,
+        "path": "tests/fixtures/w38-norm-source/carrier-request.json",
+        "sha256": "sha256:1b2ec18641b9d7cca3f0a74e66dae00c750793d7319f893807f6e7a6f1c5f186"
+      },
+      "carrier.json": {
+        "bytes": 185,
+        "path": "tests/fixtures/w38-norm-source/carrier.json",
+        "sha256": "sha256:adfd391c09e62ac066c55924c3609e7324a73759fcbe8b2be4029f867850e1af"
+      },
+      "norm-request.json": {
+        "bytes": 286,
+        "path": "tests/fixtures/w38-norm-source/norm-request.json",
+        "sha256": "sha256:3f27f8fa63640e2f7089b848df61ec95ad388300ee707ed02bc329a8f4b5a6e9"
+      },
+      "norm.json": {
+        "bytes": 149,
+        "path": "tests/fixtures/w38-norm-source/norm.json",
+        "sha256": "sha256:5328f23af6f397122b73b022428fd188a3b86757d47794e04be44f1486f5e7e2"
+      }
+    },
+    "refused_controls": [
+      "Foreign carrier source with the same byte count",
+      "Changed complete vector declaration under the same source index",
+      "Another selected target for the unchanged original request",
+      "Another selected weight for the unchanged original norm"
+    ],
+    "request_selections": {
+      "carrier": {
+        "assumptions": [],
+        "authority": "mathematical",
+        "target": "sha256:e62f030b742f1d7209cc33b17dba7822d65cff11568d937042e0ba09a8490355"
+      },
+      "norm": {
+        "assumptions": [],
+        "authority": "mathematical",
+        "target": "sha256:c17434322ae4d5250995fbfb9d4a9bd64baae6177ad56984863ddc08da25d0bf"
+      }
+    }
+  },
+  "scope": "The bounded byte replay requires both exact original declarations and their separately selected requests, then resolves the complete approved domain and finite vector declaration on the typed space before checking the original norm formula and weight.",
+  "status": "scoped_native_evidence_ready_installed_handoff_open",
+  "task": "GL-W38-A01-CHANGE-92"
+}

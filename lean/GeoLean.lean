@@ -42,6 +42,7 @@ import GeoLean.Scientific.PhysicalChartReplay
 import GeoLean.General.TemporalAverageSource
 import GeoLean.Scientific.VariationalTargetSource
 import GeoLean.Scientific.VariationalTransportSource
+import GeoLean.Scientific.NormSource
 import GeoLean.General.SolverCertificates
 import GeoLean.General.SolverSource
 import GeoLean.General.SolverReplay
