@@ -1,0 +1,331 @@
+{
+  "build_jobs": 25,
+  "candidate_revision": "93ddac05603c13b17948d466d38095afa14c9417",
+  "commands": {
+    "build": "lake build +GeoLean.Wire.CanonicalSource",
+    "file_and_value_api": "python3 -m pytest -q tests/test_codec.py",
+    "proof": "lake env lean -j 1 --tstack=65536 tests/lean/accept/CanonicalSourceDomain.lean"
+  },
+  "compiler": {
+    "compiler": {
+      "bytes": 49968,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "path": "lake-manifest.json",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "path": "lakefile.toml",
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "path": "lean-toolchain",
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "depends_on": [
+    "GL-W02-A01-READY",
+    "GL-W02-A01-FIXTURE-POSITIVE"
+  ],
+  "fixture_audit": {
+    "GeoLean.CanonicalSourceDomainFixture.same_geolean_domain_retains_meaning": {
+      "axioms": [
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.CanonicalSourceDomainFixture.same_legacy_domain_retains_meaning": {
+      "axioms": [
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "format": "geolean-w02-canonical-domain-positive-replay/1",
+  "import_inventory": {
+    "bytes": 847503,
+    "modules": 1753,
+    "owned": 22,
+    "sha256": "sha256:7bf0ad4265da68940878c6f75b6c35d4c30b94ccda29fcfba54c955dda1e64bb"
+  },
+  "named_source_audit": {
+    "GeoLean.Wire.Canonical.CheckedSource.selected_preimage_meaning_iff": {
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "origin": "GeoLean.Wire.CanonicalSource",
+      "statement": "@GeoLean.Wire.Canonical.CheckedSource.selected_preimage_meaning_iff : \u2200 {a b : List UInt8}\n  {limitsA limitsB : GeoLean.Wire.Limits} (first : GeoLean.Wire.Canonical.CheckedSource a limitsA)\n  (second : GeoLean.Wire.Canonical.CheckedSource b limitsB) (left right : GeoLean.Wire.Canonical.DigestDomain),\n  first.preimage left = second.preimage right \u2194 left = right \u2227 GeoLean.Wire.Canonical.Same first.value second.value"
+    },
+    "GeoLean.Wire.Canonical.DigestDomain.of_preimage_eq": {
+      "axioms": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "origin": "GeoLean.Wire.CanonicalSource",
+      "statement": "@GeoLean.Wire.Canonical.DigestDomain.of_preimage_eq : \u2200 {left right : GeoLean.Wire.Canonical.DigestDomain}\n  {a b : List UInt8}, left.preimage a = right.preimage b \u2192 left = right"
+    }
+  },
+  "native_evidence": {
+    "bytes": 395576,
+    "members": {
+      "build.log": {
+        "bytes": 29311,
+        "sha256": "sha256:1186aa7c3e0fa558ce873ed53c41fa9e41b87f9e58649995cb48718b8531b06f"
+      },
+      "canonical-source.olean": {
+        "bytes": 227672,
+        "sha256": "sha256:10012382c49ddb1755f414f1d5aa460baff761de05e7993ea2c5b54f6ff7a617"
+      },
+      "fixture.log": {
+        "bytes": 207,
+        "sha256": "sha256:7fdc7f23469985ea2cb712d910825a8e406d4f7d767ff483085b2f52325e92ec"
+      },
+      "fixture.olean": {
+        "bytes": 65560,
+        "sha256": "sha256:0cbd36c0592f37c3f27fdf8984302303c8a980b06f38c2331c6674c6f5ae8955"
+      },
+      "imports.json": {
+        "bytes": 847503,
+        "sha256": "sha256:7bf0ad4265da68940878c6f75b6c35d4c30b94ccda29fcfba54c955dda1e64bb"
+      },
+      "python-codec.log": {
+        "bytes": 99,
+        "sha256": "sha256:c3788640522b7a73a8a63ce1a35822e59814788116a50e7dc72a1c192363d3f2"
+      },
+      "retained.log": {
+        "bytes": 1639,
+        "sha256": "sha256:5ce5eb38637efc651221c8e503440c7c3faee4f9eee168d1bc3fa42e0b6bb2ea"
+      },
+      "retained.olean": {
+        "bytes": 149376,
+        "sha256": "sha256:0a8f64bbe0729016e80ad4fd85265b841330a18d628efde5120c34fa3b722c34"
+      },
+      "selected-probe.lean": {
+        "bytes": 1230,
+        "sha256": "sha256:9e1a9e8f7902030b14dd53fb4bb68ddd1136d4afe134c4601e9b262207ae8eb6"
+      },
+      "selected-probe.log": {
+        "bytes": 366788,
+        "sha256": "sha256:d12370a2f12424571d9ca286d85694fbfeb0f7999c3676983be3ac9e5451be4a"
+      },
+      "selected-probe.olean": {
+        "bytes": 190048,
+        "sha256": "sha256:6dce151a22207a619e92ad01b7b241e20b291c694bee3855017c6be21942d479"
+      }
+    },
+    "path": "release/formal-handoffs/GL-W02-A01/canonical-domain-native-replay.tar.gz",
+    "sha256": "sha256:9b0b28920fc2eddd10d0311c346b2ce125cb89b8c572f36fba901731bf435e1f"
+  },
+  "observed_result": {
+    "file_and_value_api_tests_passed": 17,
+    "same_geolean_domain": [
+      true,
+      true
+    ],
+    "same_legacy_domain": [
+      true,
+      true
+    ]
+  },
+  "offline": true,
+  "originals": [
+    {
+      "bytes": 34,
+      "path": "tests/fixtures/canonical_source/domain-left.json",
+      "revision": "93ddac05603c13b17948d466d38095afa14c9417",
+      "sha256": "sha256:aa653f2a37162e4be12530c7656f83dfdb7252c8a21c063908c1c14a6aad6f68"
+    },
+    {
+      "bytes": 24,
+      "path": "tests/fixtures/canonical_source/domain-right.json",
+      "revision": "93ddac05603c13b17948d466d38095afa14c9417",
+      "sha256": "sha256:46ab75759aa338cc8640458dfce95609222c4674f0ced31b870fcc9ee9993279"
+    }
+  ],
+  "owning_module": {
+    "kind": "owned",
+    "object": {
+      "bytes": 227672,
+      "path": ".lake/build/lib/lean/GeoLean/Wire/CanonicalSource.olean",
+      "sha256": "sha256:10012382c49ddb1755f414f1d5aa460baff761de05e7993ea2c5b54f6ff7a617"
+    },
+    "source": {
+      "bytes": 5639,
+      "path": "lean/GeoLean/Wire/CanonicalSource.lean",
+      "sha256": "sha256:50e3ffd8bfd2faf78a8b08d8547b2a922fd38ca9d4aeb1ecc9486701433a2540"
+    }
+  },
+  "readiness": {
+    "bytes": 4326,
+    "path": "release/formal-handoffs/GL-W02-A01/local-canonical-domain-ready.json",
+    "revision": "eb134e670f32dc08f2b403e336ca586dc59bd8bd",
+    "sha256": "sha256:d0efca12600d88e7f25d5fd709b91aa22eb1a31f8f424feb5e6a1367bc2f3342"
+  },
+  "retained_fixture": {
+    "named_audit": {
+      "GeoLean.CanonicalSourceFixture.bom_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.bundle_shape_refused_in_both_forms": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.duplicate_key_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.empty_nested_container_refused_in_both_forms": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.excessive_depth_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.float_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.integer_overflow_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.invalid_utf8_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.negative_zero_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.non_ascii_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_bundle_root": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_canonical_escapes": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_empty": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_order_and_integer_bounds": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.surrogate_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.tightened_byte_limit_refuses_both_original_paths": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.tightened_node_limit_refuses_both_original_paths": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.well_keyed_object_reopens_under_the_same_limits": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "bytes": 5354,
+      "path": "tests/lean/accept/CanonicalSourceReplay.lean",
+      "sha256": "sha256:13dd5e5f5f3524c0984b3754fc946617e05ff1024e0fac6b917a1abcd9ef1578"
+    }
+  },
+  "selected_fixture": {
+    "bytes": 1320,
+    "path": "tests/lean/accept/CanonicalSourceDomain.lean",
+    "revision": "b6ed2704988df847747815dac7a305778efe88df",
+    "sha256": "sha256:647936e2d6494db6d1964db95e104f0e8e70be55b7c4522aae56ccade7063887"
+  },
+  "status": "observed_equivalent_originals_in_each_exact_namespace",
+  "task": "GL-W02-A01-REPLAY-POSITIVE"
+}
