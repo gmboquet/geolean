@@ -1,0 +1,70 @@
+{
+  "declarations": [
+    "GeoLean.MineralsR04TailingsFixture.exact_report_preserves_release_exceedance",
+    "GeoLean.MineralsR04TailingsFixture.nominal_balance_closes_at_the_same_adverse_release",
+    "GeoLean.MineralsR04TailingsFixture.every_admitted_released_load_exceeds"
+  ],
+  "expected": {
+    "accepted": true,
+    "combined_external_residual_kg": [
+      "-1",
+      "0"
+    ],
+    "environmental_load_kg": [
+      "4",
+      "5"
+    ],
+    "groundwater_residual_kg": [
+      "-2",
+      "1"
+    ],
+    "release_kg_at_exact_balance": "4",
+    "response": "exceeds",
+    "route_kg_at_exact_balance": "3",
+    "solid_residual_kg": "0",
+    "tailings_residual_kg": [
+      "-1",
+      "1"
+    ]
+  },
+  "fixture": {
+    "bytes": 2403,
+    "path": "tests/lean/support/MineralsR04TailingsRelease.lean",
+    "sha256": "sha256:29c3e5bbb397dddd94e8e5b0a6aa1e79fce26400d47f2cfbf4563a02f983937d"
+  },
+  "format": "geolean-minerals-r04-tailings-release-positive/1",
+  "remaining": "The declared support and constituent values are synthetic. Actual custody, independent measured chemistry and domain threshold adoption remain open.",
+  "selection": {
+    "boundaries": [
+      "tailings",
+      "groundwater"
+    ],
+    "external_inputs_kg": [
+      "0",
+      "0",
+      "2"
+    ],
+    "external_release_concentration_kg_m3": [
+      "1",
+      "5/4"
+    ],
+    "external_release_volume_m3": "4",
+    "internal_conversion_kg": "5",
+    "load_limit_kg": "3",
+    "routed_concentration_kg_m3": [
+      "1/2",
+      "1"
+    ],
+    "routed_volume_m3": "4",
+    "stock_changes_kg": [
+      "-5",
+      "2",
+      "1"
+    ],
+    "window_seconds": [
+      0,
+      120
+    ]
+  },
+  "task": "GL-PILOT-MINERALS-R04-FIXTURE-POSITIVE"
+}
