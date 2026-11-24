@@ -1,0 +1,258 @@
+{
+  "archive": {
+    "bytes": 877395,
+    "members": {
+      "ExactTaylorWitness.lean": {
+        "bytes": 2964,
+        "sha256": "sha256:22613e9dcec18904ff9509ff7b183fa081b9c9dae0149e1c5e56dd0adb1f17e2"
+      },
+      "ExactTaylorWitness.olean": {
+        "bytes": 88672,
+        "sha256": "sha256:41690572fbb11416b3131e4ab5f5b0bf681d5a7ec11322e7eaf71fc6ba93ce9b"
+      },
+      "W12TaylorInventory.lean": {
+        "bytes": 1785,
+        "sha256": "sha256:0142d4b16b3cd5331d33078486180a29130a6853a2a59c5805302d07b97c7850"
+      },
+      "build.log": {
+        "bytes": 60297,
+        "sha256": "sha256:3398602bf9fda6b72d7217ab49a250429420a2f6ea890f18a9f534969f3a935f"
+      },
+      "checked-imports.json": {
+        "bytes": 2649875,
+        "sha256": "sha256:44c7a9bf16d42198b32f14fa289cbc35bd308e003d8f1e781d688c83daf77327"
+      },
+      "fixture.log": {
+        "bytes": 1473,
+        "sha256": "sha256:d09752d106d339c0dd92336857736ed42793ae411f7e14511f270ebb2a43b07e"
+      },
+      "inventory.log": {
+        "bytes": 1058196,
+        "sha256": "sha256:263b5b56d1c62cebc7591e4570e93b3bef386dc6cab9cbbe4264657ad6fc46b7"
+      },
+      "objects/GeoLean.Analysis.olean": {
+        "bytes": 237856,
+        "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+      },
+      "objects/GeoLean.Wire.Scientific.Predicates.Concentration.olean": {
+        "bytes": 298144,
+        "sha256": "sha256:315bd98b9f7e3e0843a418b0d93bc14908375630a994fbd06e565d1e1a6e89ea"
+      },
+      "objects/GeoLean.Wire.Scientific.Roots.TaylorWitness.olean": {
+        "bytes": 178312,
+        "sha256": "sha256:1372699edeb3eca44d5397d99312a467e35f2287b81088ed8b1808dcb7c9657b"
+      }
+    },
+    "path": "release/formal-handoffs/GL-W12-A01/rational-taylor-native-evidence.tar.gz",
+    "sha256": "sha256:89f78bfabec7ca7aedf8a18f46d9bfb4eaa7450841caeda07325b600ea5c78cd"
+  },
+  "candidate_revision": "5c7703a39016d2ad88e2df64bdfe188c911ec8a3",
+  "commands": [
+    "\"$LAKE\" build +GeoLean.Analysis +GeoLean.Wire.Scientific.Roots.TaylorWitness",
+    "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/ExactTaylorWitness.olean\" tests/lean/accept/ExactTaylorWitness.lean",
+    "\"$LAKE\" env lean -j 1 --tstack=65536 .lake/W12TaylorInventory.lean"
+  ],
+  "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "depends_on": [
+    "GL-W12-A01-READY",
+    "GL-W12-A01-FIXTURE-POSITIVE"
+  ],
+  "environment": {
+    "compiler": {
+      "bytes": 49968,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "dependency_lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "fixture": {
+    "bytes": 2760,
+    "path": "release/formal-handoffs/GL-W12-A01/local-rational-taylor-fixture-positive.json",
+    "revision": "e1291af7aa192ae6f8b9ba9625dbb56ac1a5f212",
+    "sha256": "sha256:b0645a1926c5f0ca59a245ce259dc29583a605dc30294519fe395d092dbb1704"
+  },
+  "format": "geolean-w12-rational-taylor-replay-positive/1",
+  "observed": {
+    "accepted_cases": {
+      "GeoLean.ExactTaylorFixture.exact_partial_sum": {
+        "expected_accepted": true,
+        "input": {
+          "bytes": 45,
+          "sha256": "sha256:c9203a46a7f3ad3e357a11a0d9acf56dadd70328c87010fcb9414cfef197f9f0"
+        },
+        "original_ascii_json": "{\"argument\":\"1/2\",\"degree\":3,\"lower\":\"79/48\"}",
+        "rational_partial_sum": "79/48"
+      },
+      "GeoLean.ExactTaylorFixture.retained_accepted": {
+        "expected_accepted": true,
+        "input": {
+          "bytes": 55,
+          "sha256": "sha256:e880b970d42608586c9184e54ebdf1832430cdeda329643c0c0fa19d7df793e4"
+        },
+        "original_ascii_json": "{\"argument\":\"165649/31250\",\"degree\":20,\"lower\":\"200/1\"}",
+        "rational_partial_sum": "2057679096713605260537826849284427303968598398914577567004330557865698545121208242644142902433626405621872123/10263215403659046499872402238157098608439810050185769796371459960937500000000000000000000000000000000000000"
+      },
+      "GeoLean.ExactTaylorFixture.zero_degree_at_positive_argument": {
+        "expected_accepted": true,
+        "input": {
+          "bytes": 43,
+          "sha256": "sha256:db63c6f2e1214bb2a71aed6842f8c8d2b9d2d9b2f9e1da6783575e63a7bf59de"
+        },
+        "original_ascii_json": "{\"argument\":\"1/2\",\"degree\":0,\"lower\":\"1/1\"}",
+        "rational_partial_sum": "1"
+      },
+      "GeoLean.ExactTaylorFixture.zero_degree_at_zero": {
+        "expected_accepted": true,
+        "input": {
+          "bytes": 43,
+          "sha256": "sha256:745bcfe07898190e45cb9771e1907756a92146fdcdb0cd38bab182ab65de6a4b"
+        },
+        "original_ascii_json": "{\"argument\":\"0/1\",\"degree\":0,\"lower\":\"1/1\"}",
+        "rational_partial_sum": "1"
+      }
+    },
+    "named_axioms": {
+      "GeoLean.ExactTaylorFixture.exact_partial_sum": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.exact_partial_sum_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_procedure_radius_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_radius_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_tail_parameters": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.zero_degree_at_positive_argument": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.zero_degree_at_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "selected_radius": {
+      "claimed_lower": "200",
+      "count": 10000,
+      "exponent": "165649/31250",
+      "radius": "407/50000",
+      "risk": "1/100",
+      "support": [
+        "0",
+        "1/2"
+      ]
+    }
+  },
+  "readiness": {
+    "bytes": 4148,
+    "path": "release/formal-handoffs/GL-W12-A01/local-rational-taylor-ready.json",
+    "revision": "bd566f80cfc5ec23bcf0e2270f0d1b6558b019b3",
+    "sha256": "sha256:fd0d3f84e9f84484cef37a7632daee42fbe6ed70a19aed8fa13a7db1839ada52"
+  },
+  "source_and_objects": {
+    "GeoLean.Analysis": {
+      "kind": "owned",
+      "object": {
+        "bytes": 237856,
+        "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+        "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+      },
+      "source": {
+        "bytes": 6132,
+        "path": "lean/GeoLean/Analysis.lean",
+        "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+      }
+    },
+    "GeoLean.Wire.Scientific.Predicates.Concentration": {
+      "kind": "owned",
+      "object": {
+        "bytes": 298144,
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Predicates/Concentration.olean",
+        "sha256": "sha256:315bd98b9f7e3e0843a418b0d93bc14908375630a994fbd06e565d1e1a6e89ea"
+      },
+      "source": {
+        "bytes": 6709,
+        "path": "lean/GeoLean/Wire/Scientific/Predicates/Concentration.lean",
+        "sha256": "sha256:05720b768232ae4d7feaa6c92163afc8c9b4cd0f9b6a2f17865318588c07bb1e"
+      }
+    },
+    "GeoLean.Wire.Scientific.Roots.TaylorWitness": {
+      "kind": "owned",
+      "object": {
+        "bytes": 178312,
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Roots/TaylorWitness.olean",
+        "sha256": "sha256:1372699edeb3eca44d5397d99312a467e35f2287b81088ed8b1808dcb7c9657b"
+      },
+      "source": {
+        "bytes": 1892,
+        "path": "lean/GeoLean/Wire/Scientific/Roots/TaylorWitness.lean",
+        "sha256": "sha256:a6e8be1ba4779140b48e0f8fee64c83e18f4eb123d2ce6f8ffb46507fcd74710"
+      }
+    }
+  },
+  "status": "observed_zero_degree_exact_sum_and_retained_radius",
+  "task": "GL-W12-A01-REPLAY-POSITIVE"
+}
