@@ -1,0 +1,36 @@
+{
+  "axiom_driver_sha256": "sha256:fd831aa24a95ef7b54017e24550f1a1819997574bf9c68250d82bf42546f9c22",
+  "configuration": {
+    "lake-manifest.json": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lakefile.toml": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "lean-toolchain": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  },
+  "format": "geolean-formal-review-selection/1",
+  "owned_import_inventory_sha256": "sha256:7e3d77f33c1e25b3b14aa936c00b5643874c9d7f23515c95d7079570a74706b2",
+  "roles": [
+    {
+      "declaration": "GeoLean.Coupling.TimeGeology.support_exact",
+      "module": "GeoLean.Coupling.TimeGeology",
+      "role": "mathematical",
+      "source_sha256": "sha256:a0d2a58d7138b0660ddacc9c87cdfdf44674ea86bf22c5597331a8ad8c91db1a"
+    },
+    {
+      "declaration": "GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_prefix_error",
+      "module": "GeoLean.Coupling.WaterCarbonPrefix",
+      "role": "numerical",
+      "source_sha256": "sha256:7bca3d292f00e5fde215af16a46b3b1ac6148c2f256aa66310f84b1155f2b910"
+    },
+    {
+      "declaration": "GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood",
+      "module": "GeoLean.Foundation.FrozenE2EProducer",
+      "role": "statistical",
+      "source_sha256": "sha256:329988d624cd8c8bdb7d5e4c4b040d4c0fef6aaa56524e0100b9bf52e8e46cac"
+    },
+    {
+      "declaration": "GeoLean.Proof.OneStrataUseGraph.CheckedRoot.originals",
+      "module": "GeoLean.Proof.OneStrataUseGraph",
+      "role": "domain",
+      "source_sha256": "sha256:d84847be8a135bd532cbd6b19206a8aa0d885c8159c7180a62334158dec1c98c"
+    }
+  ]
+}
