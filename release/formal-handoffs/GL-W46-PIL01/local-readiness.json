@@ -1,0 +1,111 @@
+{
+  "candidate_revision": "0d188e5422cf4e47016876ab149c3e900740e68e",
+  "commands": {
+    "build": "lake --no-cache --rehash --no-ansi build +GeoLean.Validation.PilotAssayCalibration",
+    "negative": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/LatePilotAssayCalibration.olean tests/lean/accept/LatePilotAssayCalibration.lean",
+    "positive": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/OriginalPilotAssayCalibration.olean tests/lean/accept/OriginalPilotAssayCalibration.lean"
+  },
+  "depends_on": [
+    "GL-W46-PIL01-CHANGE-01"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "expected": {
+    "negative": "Original still decodes and retains acquisition 110. The result was unavailable at cutoff, so the exact original plan must return unavailable.",
+    "positive": {
+      "acquired_at": 110,
+      "available_at": 115,
+      "closed_concentration": [
+        "0",
+        "1/8"
+      ],
+      "cutoff": 120,
+      "limit": "3/20",
+      "result": "within",
+      "useful_width": "1/8"
+    }
+  },
+  "format": "geolean-local-pilot-assay-readiness/1",
+  "implementation": {
+    "record": {
+      "bytes": 3068,
+      "path": "release/formal-handoffs/GL-W46-PIL01/local-source-implementation.json",
+      "sha256": "sha256:ea46b9107f831011f04bf9885d3d35407ac98cfd3a519de98779e3fd44ef29dd"
+    },
+    "revision": "1aff2edd6509e592dee22e7fa4d946417b1cb1d0"
+  },
+  "negative_fixture": {
+    "record": {
+      "bytes": 1604,
+      "path": "release/formal-handoffs/GL-W46-PIL01/local-negative-fixture.json",
+      "sha256": "sha256:df6735a946950cfcca1d1f4f2b136adf8cfcc7a1cfe18beaa8114f3bb9d22286"
+    },
+    "revision": "0d188e5422cf4e47016876ab149c3e900740e68e"
+  },
+  "positive_fixture": {
+    "record": {
+      "bytes": 3114,
+      "path": "release/formal-handoffs/GL-W46-PIL01/local-positive-fixture.json",
+      "sha256": "sha256:3266d4b4fc5e14aa25138fb8e57e4f1eab1652c9b50ae65467f4a4ac1d066794"
+    },
+    "revision": "0c353847264770ed699e636cb0c595d620c90ff5"
+  },
+  "remaining": [
+    "Authentically selected assay plan, independent lawful calibration and holdout result with specimen, timing, instrument and support provenance.",
+    "Empirical applicability of the declared affine response and nondetect limit, signed quality flags and residual uncertainty over the actual sample.",
+    "Actual model-to-observation conversion, independent discrepancy and joint calibration budget, selection/missingness controls and sufficient sample size and power.",
+    "Species evidence and wider pilot claims, the approved installed candidate and compatible GL-W38-A01-HANDOFF."
+  ],
+  "scope": {
+    "record": {
+      "bytes": 4032,
+      "path": "release/formal-handoffs/GL-W46-PIL01/local-scope.json",
+      "sha256": "sha256:75490508dfa49786d1a7a3c2fa546fcf2175d752307f557948c369db681d8502"
+    },
+    "revision": "08951aedf8f1758f558bd143e1487d9d7ac4b9d5"
+  },
+  "selected_sources": {
+    "GeoLean.Validation.PilotAssayCalibration": {
+      "bytes": 8975,
+      "path": "lean/GeoLean/Validation/PilotAssayCalibration.lean",
+      "sha256": "sha256:20340c563ad5e3b6f784d1461e59d7d2fd8c69fa72509a0340ac1e178614e1a2"
+    },
+    "GeoLean.Validation.SharedBiasOriginals": {
+      "bytes": 8849,
+      "path": "lean/GeoLean/Validation/SharedBiasOriginals.lean",
+      "sha256": "sha256:6e0b32b2995879c44dea514b48a4f043fa375a437beafff22716471395e08dae"
+    }
+  },
+  "task": "GL-W46-PIL01-READY",
+  "upstream_replay_prerequisite": {
+    "archived_task_record": {
+      "bytes": 167895,
+      "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+      "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+    },
+    "candidate_revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+    "checked_signature_fixture": {
+      "bytes": 3352,
+      "path": "tests/lean/accept/StatementFuelSignatures.lean",
+      "sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151"
+    },
+    "fresh_candidate_evidence": {
+      "bytes": 35969,
+      "path": "release/formal-handoffs/GL-W38-A01/local-consumer-candidate.json",
+      "sha256": "sha256:f0b80be3235d53ccc9fdd30507b19cf9e9b981bc576edd01d95ce27a40581111"
+    },
+    "fresh_record_obj": {
+      "bytes": 38008,
+      "name": "W38A01PackageAudit.olean",
+      "sha256": "sha256:db25f9fb88867d62c20897fad0d833acd33e3d57919f426922728811d438caad"
+    },
+    "meaning": "The current assay adapter uses W38\u2019s audited original bytes, exact typing and bounded rational reader. Physical assay membership in the adopted error law is a separate premise.",
+    "task": "GL-W38-A01-AUDIT"
+  }
+}
