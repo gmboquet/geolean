@@ -1,0 +1,166 @@
+{
+  "depends_on": [
+    "GL-W40-PIL01-REPLAY-POSITIVE",
+    "GL-W40-PIL01-FIXTURE-NEGATIVE"
+  ],
+  "development_revision": "a87e358eb96a399c6f9cfa8fca80f2220ff5d371",
+  "format": "geolean-local-development-handoff/1",
+  "identical_fixture_values_and_positive_proofs_sha256": "sha256:dfb8a9d938a8b37d3c413f44cc4a951fb385437c5bf7524e869c2b49676f66d8",
+  "observed_fixture": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/PilotMethodAdmissionNegative.olean\" tests/lean/accept/PilotMethodAdmission.lean",
+    "compiled_object_sha256": "sha256:4a266818c30e3281ed7078d653f4b3c6945884f4744f5c13465217966195454e",
+    "diagnostics_sha256": "sha256:06097eae4c7d033fa6084895da438be0c00ddc0d5863922a3f31e45c4224d105",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.PilotMethodAdmissionFixture.admitted_transfer_keeps_applicability_and_conservation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.changed_closure_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.changed_domain_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.changed_regime_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.excessive_flux_has_no_checked_applicability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.original_transfer_exact_projected_masses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.reordered_assumption_roster_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.withdrawn_scope_refused_with_same_checked_transfer": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "path": "tests/lean/accept/PilotMethodAdmission.lean",
+      "revision": "f50832bbb7fd44aab4422dd1c18e722b60d08977",
+      "sha256": "sha256:0c4af6a833bbc85189202317fcbe04d00a5b6e1404622c369191244905075252"
+    }
+  },
+  "observed_runtime": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/PilotMethodAdmissionNegativeRuntime.olean\" tests/lean/accept/PilotMethodAdmissionNegativeRuntime.lean",
+    "compiled_object_sha256": "sha256:90ef30a294765a82779983dda3bb95d6cb2100f2ae9917246ed8f5a4cb1a095b",
+    "diagnostics_sha256": "sha256:c6a77726b2a659dc71ec7fc1fb01fc58e53c04d72d32cbf666958a50166eeaa6",
+    "exact_checks_returned_true": 6,
+    "exit_code": 0,
+    "observed": {
+      "changed_closure": {
+        "checked_expression": "(checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with closures := [⟨\"other-transfer-closure\", 97⟩]}}} originalProof).isNone",
+        "checked_expression_sha256": "sha256:9489bffb21af565b6da65477715098757ae459ed77f7565f79f49e28c32bc93c",
+        "observed": "none"
+      },
+      "changed_domain": {
+        "checked_expression": "(checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with domain := ⟨\"different-interior-interface\", 89⟩}}} originalProof).isNone",
+        "checked_expression_sha256": "sha256:6b6839d7f620cedfd51b57caa13af24146ca031f3fc996909abf143e3d311c17",
+        "observed": "none"
+      },
+      "changed_regime": {
+        "checked_expression": "(checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with regime := ⟨\"one-step-free-surface-regime-v2\", 83⟩}}} originalProof).isNone",
+        "checked_expression_sha256": "sha256:69b14228ceb95f33bc4658d0731d77e11e43b34349b6fc0463d03daab03e1a93",
+        "observed": "none"
+      },
+      "excessive_flux": {
+        "kernel_refusal_theorem": "GeoLean.PilotMethodAdmissionFixture.excessive_flux_has_no_checked_applicability",
+        "observed": "no applicable proof",
+        "sent_to_checker": false,
+        "verified_flux_and_cap_expression": "decide (invalidTransfer.claim.transferred = 3 ∧ invalidTransfer.claim.sending = 5 / 2 ∧ ¬ (invalidTransfer.claim.transferred ≤ invalidTransfer.claim.sending))",
+        "verified_flux_and_cap_expression_sha256": "sha256:6c88805f84080fdb6cf1491f610790950a01050873bf5d7c028a730721b8d1ae"
+      },
+      "reordered_assumptions": {
+        "checked_expression": "(checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with assumptions := scope.assumptions.reverse}}} originalProof).isNone",
+        "checked_expression_sha256": "sha256:18f2b12247064ab4309af74b30c7eda3db694632e76d84ddd1b351877c88a169",
+        "observed": "none"
+      },
+      "withdrawn_current_scope": {
+        "checked_expression": "(checkMethod (fun _ _ => false) original originalProof).isNone",
+        "checked_expression_sha256": "sha256:babf18b498a24e76e65a2003982eeb8928f60eca0754309c62a026a9db23868e",
+        "observed": "none"
+      }
+    },
+    "source_generation": {
+      "append": "\n#eval (checkMethod (fun _ _ => false) original originalProof).isNone\n#eval (checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with regime := ⟨\"one-step-free-surface-regime-v2\", 83⟩}}} originalProof).isNone\n#eval (checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with domain := ⟨\"different-interior-interface\", 89⟩}}} originalProof).isNone\n#eval (checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with closures := [⟨\"other-transfer-closure\", 97⟩]}}} originalProof).isNone\n#eval (checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with assumptions := scope.assumptions.reverse}}} originalProof).isNone\n#eval decide (invalidTransfer.claim.transferred = 3 ∧ invalidTransfer.claim.sending = 5 / 2 ∧ ¬ (invalidTransfer.claim.transferred ≤ invalidTransfer.claim.sending))\n",
+      "basis_sha256": "sha256:0c4af6a833bbc85189202317fcbe04d00a5b6e1404622c369191244905075252",
+      "generated_source_sha256": "sha256:70711b16167ee1816385dc7fcbe7ecde5358e1ec00128a46388394da80681719",
+      "insert_before": "end GeoLean.PilotMethodAdmissionFixture"
+    }
+  },
+  "original_fixture": {
+    "path": "tests/lean/accept/PilotMethodAdmission.lean",
+    "revision": "4cc56a74944f410a9da6b81dba7d3e4b9360a066",
+    "sha256": "sha256:d44aa6e6cd51e41167c019f5304faa72111914d9587130672ee2bbcd08bfc48f"
+  },
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W40-PIL01/local-pilot-method-admission-replay-positive.json",
+    "revision": "316e201a5a8affd4d02482ae08e252cef053b0be",
+    "sha256": "sha256:6612f56f789377fd5fde88e79e354c8386198ad86fc07ace7a687c2ae4ef3b88",
+    "task": "GL-W40-PIL01-REPLAY-POSITIVE"
+  },
+  "retained_premises": [
+    "GL-W39-A01-HANDOFF and exact independent installation and current authority originals.",
+    "Domain adoption, applicability and checked obligations for each independently selected operational regime.",
+    "A physical solver, numerical error, actual mesh and field qualification remain separate from the exact-rational transfer fixture."
+  ],
+  "same_environment_sha256": "sha256:ab3330e2e7d0aeafa152f829f8c77ef812bb8a7ee027cbf91e45a2f535e1e1f9",
+  "status": "COMPLETE_SCOPED_NEGATIVE_REPLAY",
+  "task": "GL-W40-PIL01-REPLAY-NEGATIVE",
+  "verified_ready": {
+    "path": "release/formal-handoffs/GL-W40-PIL01/local-pilot-method-admission-ready.json",
+    "revision": "f16dc808cff4a78d8be0e849fac735f988043af6",
+    "sha256": "sha256:7412f3dfa4ec6e80d4c3219025276f467079f17b603bdb9746f25a7b1510f29c",
+    "task": "GL-W40-PIL01-READY"
+  }
+}
