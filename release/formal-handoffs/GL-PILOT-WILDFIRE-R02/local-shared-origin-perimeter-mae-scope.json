@@ -27,7 +27,7 @@
   },
   "fixture_plan": {
     "positive": "Use two synthetic comparison rows with signed errors -6 and +2 GIS acres, a shared origin radius of 3, combined target error radius 1, and tolerance 2. Retain the nominal MAE of 4 and the conditional adverse bound [3,6].",
-    "negative": "Replace only the reported common-origin lower MAE bound with zero, the value that independent per-row origin offsets could suggest in this construction. Give the changed report its own synthetic pin. Require the verifier to refuse the changed original."
+    "negative": "Replace only the reported common-origin lower MAE bound with one, the lower MAE obtained by giving the two rows independent origin shifts. Give the changed report its own synthetic pin. Require the verifier to refuse the changed original."
   },
   "remaining_premises": [
     "The pinned case is proposed. This is a retrospective fixed-origin area comparison only, with the exact two original-shape rows and an in-range midpoint. No genuine original observation attachment is used by the local fixture.",
