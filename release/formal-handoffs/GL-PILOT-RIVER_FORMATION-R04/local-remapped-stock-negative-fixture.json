@@ -1,0 +1,67 @@
+{
+  "control": {
+    "bytes": 616,
+    "path": "tests/fixtures/river_formation_r04_remapped_stock/unsupported-overlap-v1.json",
+    "sha256": "sha256:704135526dc7b0438265903e19dbf27e0b623283c5b0f1dd41b4c986443f2134"
+  },
+  "expected": {
+    "accepted_under_original": false,
+    "accepted_under_reselection": false,
+    "receiver_eligible_for_donor": false,
+    "receiver_registered": true,
+    "recomputed_combined_residual_kg": 0,
+    "recomputed_receiver_residuals_kg": [
+      7,
+      -7
+    ],
+    "same_receivers_donor_stocks_and_routes": true
+  },
+  "format": "geolean-local-river-formation-r04-remapped-stock-negative-fixture/1",
+  "originals": {
+    "bytes": 2525,
+    "path": "tests/fixtures/river_formation_r04_remapped_stock/transition-v1.json",
+    "sha256": "sha256:5fe36887d7b412556b2d4b8ca4eba7bda9030fb68a08f2ca3afa6163574190fa"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-negative.log",
+      "bytes": 407,
+      "sha256": "sha256:4f4cae3a134f480b803d8f82f26164374e63c219bd256142ed35fad8cc34c2d0"
+    },
+    "named_axioms": {
+      "GeoLean.RemappedStockFixture.registered_receiver_without_eligibility_refused_on_reselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RemappedStockFixture.unchanged_boundaries_and_combined_balance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RemappedStockFixture.unsupported_overlap_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "RemappedStockFixtureNegative.olean",
+      "bytes": 90520,
+      "sha256": "sha256:b83972565354fc802575fe26aa8df537949ee53f3ed7946b5eaf1a806eed9ebb"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 1958,
+    "path": "tests/lean/support/river_formation_r04_remapped_stock/RemappedStockFixtureNegative.lean",
+    "sha256": "sha256:315e60a481f4a7e602f6992e179e4b731d1faf59fab76d860f4a89dc80e91bb3"
+  },
+  "scope": {
+    "bytes": 3037,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-scope.json",
+    "sha256": "sha256:41ea29863e111ed40a1ccdc9116746011eaaf1a11f869c3b97974a4ff823e418"
+  },
+  "scope_note": "One route swaps to a registered destination outside its donor support. Its report still balances in aggregate using unchanged boundary and measurement inputs. It is refused under both selections.",
+  "task": "GL-PILOT-RIVER_FORMATION-R04-FIXTURE-NEGATIVE"
+}
