@@ -1,0 +1,177 @@
+{
+  "build": {
+    "command": "lake build +GeoLean.HAB.R01.AssayAlignment",
+    "diagnostics": {
+      "bytes": 43274,
+      "sha256": "sha256:be2d30a614fcc661cd29c3419f31dc77b1df120853ab0ddd65f3a68576d972ae"
+    },
+    "status": 0
+  },
+  "candidate_revision": "74fbde2e41a3a803415cad8b18ae96351a0107e2",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "74fbde2e41a3a803415cad8b18ae96351a0107e2",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "fixture": {
+    "bytes": 1411,
+    "path": "release/formal-handoffs/GL-PILOT-HAB-R01/local-r01-assay-alignment-fixture-positive.json",
+    "revision": "c32166f0ea503a49bbaff201433b6139f5aab526",
+    "sha256": "sha256:82acde9a1d8b97888773a51bfa8a448e2687899edddb0a7c31cb54358d4af941"
+  },
+  "format": "geolean-hab-r01-assay-alignment-positive-replay/1",
+  "imports": {
+    "counts": {
+      "candidate_modules": 10,
+      "candidate_parts": 10,
+      "package_modules": 3074,
+      "package_parts": 3074,
+      "toolchain_modules": 1732,
+      "toolchain_parts": 6928
+    },
+    "inventory_sha256": "sha256:78b2737abddf02fefedd5e341fe90701cf8429d4bfe8e57637a62c7a79999488",
+    "modules": 4816,
+    "object_parts": 10012,
+    "owned_main_objects": {
+      "GeoLean.FEM.CoerciveProblem": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/CoerciveProblem.olean",
+        "sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "path": ".lake/build/lib/lean/GeoLean/Foundation/LaxMilgram.olean",
+        "sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "path": ".lake/build/lib/lean/GeoLean/General/PhysicalChart.olean",
+        "sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+        "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+      },
+      "GeoLean.HAB.R01.AssayAlignment": {
+        "path": ".lake/build/lib/lean/GeoLean/HAB/R01/AssayAlignment.olean",
+        "sha256": "sha256:fcbd8ec7e4b7f055d144bc958b9be3de0349952a3ca1029c0054905afdba06c2"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Dimensions.olean",
+        "sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229"
+      },
+      "GeoLean.Scientific.Measures": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Measures.olean",
+        "sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/UnitScales.olean",
+        "sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/VariationalTransport.olean",
+        "sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349"
+      },
+      "GeoLean.Units": {
+        "path": ".lake/build/lib/lean/GeoLean/Units.olean",
+        "sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570"
+      }
+    },
+    "source_reproduced_package_objects": {},
+    "unmatched_bundle_objects": 0,
+    "unverified_objects": 0
+  },
+  "observed": {
+    "command": "lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/HabR01AssayAlignment.olean\" tests/lean/support/HabR01AssayAlignment.lean",
+    "diagnostics": {
+      "bytes": 259,
+      "sha256": "sha256:12101bac4a0103fa54e49949ceea7f2781e40276281ed6d4153d3625613d0e68"
+    },
+    "fixture_object": {
+      "bytes": 114312,
+      "sha256": "sha256:6cfacc58101093cc2af0bed9fd4887262b2ffbfd58f13cb4e6fadbe9a17175fd"
+    },
+    "named_axioms": {
+      "GeoLean.HabR01AssayFixture.exact_independent_assay_pair_is_admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.HabR01AssayFixture.same_support_retains_both_bound_roles": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "result": {
+      "accepted": true,
+      "distinct_original_identities": true,
+      "shared_support": true,
+      "two_separate_assay_roles": true
+    },
+    "status": 0
+  },
+  "original_fixture_input": {
+    "bytes": 2028,
+    "path": "tests/lean/support/HabR01AssayAlignment.lean",
+    "revision": "74fbde2e41a3a803415cad8b18ae96351a0107e2",
+    "sha256": "sha256:f69c8e3813edc186e4f9522b7d94f10235e256acb2222c8ebf46f2dc8ed60a0a"
+  },
+  "readiness": {
+    "bytes": 4751,
+    "path": "release/formal-handoffs/GL-PILOT-HAB-R01/local-r01-assay-alignment-ready.json",
+    "revision": "d46bc2617fbd20729c3d574a038af95e2abc1d77",
+    "sha256": "sha256:8d68ec762613dfd129078c60133302d7bd79556e402540423da66cbc8379e65d"
+  },
+  "source": {
+    "bytes": 4839,
+    "path": "lean/GeoLean/HAB/R01/AssayAlignment.lean",
+    "revision": "74fbde2e41a3a803415cad8b18ae96351a0107e2",
+    "sha256": "sha256:ea513e0c4b8c4693016885cf5efd3fb4c648041171b3d5c07fe02d4e4ddbc2c9"
+  },
+  "source_object": {
+    "bytes": 994024,
+    "path": ".lake/build/lib/lean/GeoLean/HAB/R01/AssayAlignment.olean",
+    "sha256": "sha256:fcbd8ec7e4b7f055d144bc958b9be3de0349952a3ca1029c0054905afdba06c2"
+  },
+  "task": "GL-PILOT-HAB-R01-REPLAY-POSITIVE",
+  "upstream": [
+    {
+      "named_scoped_support": "GeoLean.General.ForecastRoster.check_source",
+      "receipt": {
+        "bytes": 8815,
+        "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+        "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+        "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309"
+      },
+      "retained_meaning": "Original chronology source and exact milestone order",
+      "task": "GL-W38-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.FloodingR03SurveyGraphProofFixture.exact_edge_composes_depth_comparison",
+      "receipt": {
+        "bytes": 47724,
+        "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+        "revision": "5278685f0806cef4317330973a7c62d58d486138",
+        "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b"
+      },
+      "retained_meaning": "Exact predecessor and scoped endpoint composition",
+      "task": "GL-W48-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.Foundation.HydraulicWitnessApplicability.Checked.applies_to_endpoint",
+      "receipt": {
+        "bytes": 31873,
+        "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+        "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+        "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a"
+      },
+      "retained_meaning": "Original applicability and narrow scientific authority",
+      "task": "GL-W51-PIL01-AUDIT"
+    }
+  ]
+}
