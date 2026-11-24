@@ -1,0 +1,1 @@
+Synthetic control fixture equations: dV/dt = Q_in - Q_out + water_source; dS/dt = sediment_in - sediment_out + sediment_source. Final depth is an assumed cell-average output; this file makes no solver or physical-enclosure claim.

@@ -1,0 +1,124 @@
+{
+  "candidate": "1ddf86b86bcd627f22e969ac8cadb9b013fd87be",
+  "depends_on": [
+    "GL-PILOT-FLOODING-R03-SCOPE"
+  ],
+  "expected": "MEETS_REGISTERED_EFFECT with directed interval [1/4,1/2]",
+  "fixture": "tests/lean/accept/R03ChangedFinalDepth.lean",
+  "fixture_command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_OUT/fixture.olean",
+    "tests/lean/accept/R03ChangedFinalDepth.lean"
+  ],
+  "fixture_object_sha256": "sha256:f4da0623509df07d9c3ce10b682cf27f8a402c15ba4285bfd3b53a3a028a617a",
+  "fixture_sha256": "sha256:f956180320346ea0de1ff47d11f97b264661666d386b535b5339b3687d79f861",
+  "fixture_stdout": "'GeoLean.R03ChangedFinalDepthFixture.minimum_is_met_at_lower_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "independent_check": {
+    "baseline_depth_m": [
+      "3/4",
+      "3/4"
+    ],
+    "cell": "channel",
+    "changed_depth_m": [
+      "1/4",
+      "1/2"
+    ],
+    "changed_minus_baseline_m": [
+      "-1/2",
+      "-1/4"
+    ],
+    "minimum_m": "1/4",
+    "signal": "At equality of the lower bound and threshold, the decreasing control meets. Reversing direction puts the upper bound strictly below the threshold."
+  },
+  "mode": "Fixture preparation only. Simulated original digests and signed-plan time, separately computed interval endpoints and no candidate execution or physical coverage claim.",
+  "named_fixture_audit": {
+    "GeoLean.R03ChangedFinalDepthFixture.minimum_is_met_at_lower_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_exit_status": 0,
+  "observed_log_sha256": "sha256:0adf7118d550b22cab594c952d10803d33004ba61b1bd7581fb0aa7f85fd3144",
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/changed-endpoint.json": {
+      "bytes": 533,
+      "sha256": "sha256:cffb06daa8074d071fdc2e7e82f8dd2fc5448cca766ab5ad754f0cf125debe14"
+    },
+    "release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/changed-observer.json": {
+      "bytes": 1441,
+      "sha256": "sha256:cb42de01a51cb01df3524528b0739d7173641d30a6e49c4dcb2934bac643935d"
+    },
+    "release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/changed-run.json": {
+      "bytes": 1205,
+      "sha256": "sha256:d24d41c00e63b3c2219088290b0c9af2a61567a4c275247186af9f8182cae732"
+    },
+    "release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/changed-witness-v2.json": {
+      "bytes": 955,
+      "sha256": "sha256:e8be208c6008341387724ebfeb947f989ecc388245a0586f025a87c3bd541981"
+    },
+    "release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/decrease-plan.json": {
+      "bytes": 503,
+      "sha256": "sha256:9e49977cf314dc18a271e6d50e649246fe351acd2d9fddd737342cafe585f742"
+    },
+    "release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/fixture-equations.txt": {
+      "bytes": 230,
+      "sha256": "sha256:3d53dbe3605cf5b99fdfb6702a87286b8f40062a3a712752b566d15abb1fb553"
+    },
+    "release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/target-map.json": {
+      "bytes": 738,
+      "sha256": "sha256:4312579c73450f2a3c8d101c518a0faded148e9d3bc77f0f024fed6f13c9b2b9"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/endpoint.json": {
+      "bytes": 533,
+      "sha256": "sha256:811ba463fefb1f36f7abce3771b7fdba7ad217cecb4af92926a72f2fbcdb909e"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/observer.json": {
+      "bytes": 1427,
+      "sha256": "sha256:7e6e5f565f1545fe1e0f089f909d679de021310fd7ab1e2cd02c72abefa7af2e"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/registered.json": {
+      "bytes": 1191,
+      "sha256": "sha256:eb9311d90839d66e6dac6560d2fc49e635064e1875de1dae3fa1c7d17e97105d"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/witness-v2.json": {
+      "bytes": 955,
+      "sha256": "sha256:eedd314dac6edceb55a2bfc7987a55877cb754e10d80a41af5c39639b4a9d948"
+    },
+    "tests/lean/accept/R03ChangedFinalDepthPair.lean": {
+      "bytes": 5206,
+      "sha256": "sha256:66c7515a1442c28e5384f4240116c7e9ea4c677a4abde5eee02e7167f289fa23"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R03/local-final-depth-control-scope.json",
+    "revision": "578bdc263956910b177178bbc22abef6dd1a0134",
+    "sha256": "sha256:c79fe0d16932b0adfd8d8ae7c5ce6dc205d045b6206ebde5fd788af568a0e462",
+    "task": "GL-PILOT-FLOODING-R03-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "support_command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_LIB/GeoLean/Flooding/R03/ChangedInputFixture.olean",
+    "tests/lean/accept/R03ChangedFinalDepthPair.lean"
+  ],
+  "support_object_sha256": "sha256:b6cc24d1fde1310bfb6e2816891a57f50931d695fb9ae583b07a2d8c4b22c006",
+  "task": "GL-PILOT-FLOODING-R03-FIXTURE-POSITIVE"
+}
