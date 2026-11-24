@@ -1,0 +1,113 @@
+{
+  "expected": {
+    "accepted": true,
+    "exact_report": {
+      "allReachesWithinTolerance": false,
+      "networkResidual": 0,
+      "networkWithinTolerance": true,
+      "reaches": [
+        {
+          "id": "upper-bedrock",
+          "netInternal": -6,
+          "residual": -1,
+          "withinTolerance": false
+        },
+        {
+          "id": "alluvial-tributary",
+          "netInternal": -2,
+          "residual": 0,
+          "withinTolerance": true
+        },
+        {
+          "id": "alluvial-main",
+          "netInternal": 8,
+          "residual": 1,
+          "withinTolerance": false
+        }
+      ]
+    },
+    "external_flux_and_stock_totals_kg": {
+      "boundaryIn": 5,
+      "boundaryOut": 4,
+      "closing": 15,
+      "localSupply": 4,
+      "opening": 10
+    },
+    "internal_net_total_kg": 0,
+    "reach_roster": [
+      "upper-bedrock",
+      "alluvial-tributary",
+      "alluvial-main"
+    ]
+  },
+  "format": "geolean-local-river-formation-r02-network-sediment-positive-fixture/1",
+  "originals": {
+    "bytes": 1877,
+    "path": "tests/fixtures/river_formation_r02_network_sediment/network-v1.json",
+    "sha256": "sha256:bac097463c196d9ac3146784e2bd405d79704bd465bb93a833cb1ac716ddd763"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-positive.log",
+      "bytes": 510,
+      "sha256": "sha256:d475346210bb15240b7890bf4ed61587ed6698dc8377722c504e1d5c4fb3aac6"
+    },
+    "named_axioms": {
+      "GeoLean.NetworkSedimentFixture.exact_local_transfers_and_adverse_decisions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.NetworkSedimentFixture.exact_network_admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.NetworkSedimentFixture.exact_open_boundary_and_stock_totals": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "NetworkSedimentFixture.olean",
+      "bytes": 129480,
+      "sha256": "sha256:e5f2ddab0945c07d573904414e1988071b744e3ea703a78c229eaaf89cf71fe4"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 2881,
+    "path": "tests/lean/support/river_formation_r02_network_sediment/NetworkSedimentFixture.lean",
+    "sha256": "sha256:b972e90d8ca0e600607762d2fa5e4242f13b0c0526a0489ea10c5af53243d657"
+  },
+  "role_pins": {
+    "chart": {
+      "bytes": 108,
+      "sha256": "sha256:2fccc499797e80bdcb17ffb019d3493b799acf396f822c2233103ee714e77fe5"
+    },
+    "faces": {
+      "bytes": 267,
+      "sha256": "sha256:784151eead7ae5fe955378568f8b017201b2eeed4e1a3ac1e566ec2bc322afd0"
+    },
+    "report": {
+      "bytes": 683,
+      "sha256": "sha256:607c4c7a30a41b2b897cd77304ab68c1d5e0558fcef915951418a44e7650d3f5"
+    },
+    "roster": {
+      "bytes": 243,
+      "sha256": "sha256:6b35706ed8b8e95550065fbcb1a668c6a1dec9fc7d038ff8b7f3732ae917e901"
+    },
+    "stockAndBoundary": {
+      "bytes": 436,
+      "sha256": "sha256:77b1c5ddda162a67352ee6570293e1fa1cc86bd54073c61492ba1cc51c2c2f70"
+    }
+  },
+  "scope": {
+    "bytes": 3021,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R02/local-network-sediment-scope.json",
+    "sha256": "sha256:75d4ab81943531df8718b2bf4ff74a238e9dc2d18b2fb4a4a81eaf0fdaa2daeb"
+  },
+  "scope_note": "Two internal faces cancel over two upstream reaches and their common receiver. The network residual is zero, with two adverse local residuals still visible.",
+  "task": "GL-PILOT-RIVER_FORMATION-R02-FIXTURE-POSITIVE"
+}
