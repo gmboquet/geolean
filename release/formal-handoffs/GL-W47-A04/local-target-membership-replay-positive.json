@@ -1,0 +1,573 @@
+{
+  "authority_regression": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/TargetMembershipAuthority.olean\" tests/lean/accept/AuthorityTransport.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:a29ce67a18f94c805bff22b75c1e27ed030c2fe1b8e529091e8d852dbb772680",
+    "named_axioms": {
+      "GeoLean.AuthorityTransportFixture.changed_cache_or_migration_receipt_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.each_operation_accepts_the_unchanged_receipt": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.erased_empirical_premises_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.exact_operation_sequence_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.foreign_conclusion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.mathematical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.original_empirical_authority_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.unconditional_physical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:e7b53d792f0a60b693946846843b5a04632035b6b5febe8c65c8065fdad73ee5",
+    "path": "tests/lean/accept/AuthorityTransport.lean",
+    "source_sha256": "sha256:9036e703afa3d4368b6f41dd267305f1e60f3141649b1297a8b7f86504507e24"
+  },
+  "builds": [
+    {
+      "command": "\"$LAKE\" build +GeoLean.General.AuthorityEffects",
+      "exit_code": 0,
+      "log_sha256": "sha256:98f74cff9d82288bb3b908b3a3ee0bbce77dc98b5c52262bf1b67b9ac0127ffb",
+      "module": "GeoLean.General.AuthorityEffects"
+    },
+    {
+      "command": "\"$LAKE\" build +GeoLean.Historical.IdentificationWarrant",
+      "exit_code": 0,
+      "log_sha256": "sha256:e67552a59436490702c5e978b29f1040ba5317bf5ab50375e20279b7477763be",
+      "module": "GeoLean.Historical.IdentificationWarrant"
+    }
+  ],
+  "candidate_revision": "b22fd0a23e4d358caf85954d63c66dd34849a0c4",
+  "contract": "geolean-finite-target-map/1",
+  "depends_on": [
+    "GL-W47-A04-READY",
+    "GL-W47-A04-FIXTURE-POSITIVE",
+    "GL-W07-A01-AUDIT",
+    "GL-W38-A02-AUDIT"
+  ],
+  "environment_sha256": "sha256:e5132cb10b335725a01cf5fbea757042121bd71e5f8d85f42fc88b294be9a843",
+  "fixture": {
+    "input_pins": {
+      "destination": {
+        "bytes": 45,
+        "exact_synthetic_pin_preimage": "synthetic selected destination state model v1",
+        "sha256": "sha256:03dd3a378cdd494a242fe8229430a3fec42743a9e80333bfdb8297e1e87738ca"
+      },
+      "source": {
+        "bytes": 40,
+        "exact_synthetic_pin_preimage": "synthetic selected source state model v1",
+        "sha256": "sha256:48036114dd6fed231a912217a7cc617f464a05af9610f134fbe524411b7cf1fc"
+      }
+    },
+    "path": "tests/lean/accept/TargetMembershipTransport.lean",
+    "receipt": {
+      "path": "release/formal-handoffs/GL-W47-A04/local-target-membership-fixture-positive.json",
+      "revision": "e751cd81c5da4075d093bee7c2b34910cac2a0d0",
+      "sha256": "sha256:fe45eb65de1987e3f1a9744b151bceb48ef48d521aa862275a454253ddd3c8ff",
+      "task": "GL-W47-A04-FIXTURE-POSITIVE"
+    },
+    "required_names": [
+      "GeoLean.TargetMembershipTransportFixture.selected_assumptions_determine_actual_outputs",
+      "GeoLean.TargetMembershipTransportFixture.approved_map_accepts_actual_source_value",
+      "GeoLean.TargetMembershipTransportFixture.checked_target_membership_and_complete_image",
+      "GeoLean.TargetMembershipTransportFixture.actual_invariance_is_admitted"
+    ],
+    "sha256": "sha256:0279f04de84346868f18a7af1c6b12f5cd7c5ed19f7f24ace57cd71cb57ac6de"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "identification_regression": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/TargetMembershipIdentification.olean\" tests/lean/accept/IdentificationWarrant.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:cd5e9d8c5bd4c701ea95327917f41dab7455a12494a5ef67ea4db0fcbbc69607",
+    "named_axioms": {
+      "IdentificationWarrantFixture.ambiguous_set_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.causal_overclaim_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_has_no_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.point_authority_refused_when_both_worlds_realize_targets": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.reused_fit_source_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.unsupported_point_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:a7769c70430eb834e5cc0cb5e1dbc704e884214dce967b4d91e4c42c0abdd5db",
+    "path": "tests/lean/accept/IdentificationWarrant.lean",
+    "source_sha256": "sha256:d965c7e5b71379b54f38157982374a6c0ed4404e22016b0557a23fa2e5e3807f"
+  },
+  "observed": {
+    "admitted_destination_states": [
+      6,
+      12
+    ],
+    "admitted_source_states": [
+      2,
+      4
+    ],
+    "exact_destination_image": [
+      26,
+      32
+    ],
+    "mode": "modelConditional",
+    "pointwise_identity_invariance_also_checked": true,
+    "protected_projections": {
+      "destination_state": 12,
+      "selected_source_value": 14,
+      "source_state": 4,
+      "target_member": 32
+    },
+    "raw_destination_roster": [
+      6,
+      12,
+      15
+    ],
+    "raw_source_roster": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "selected_assumption": "both independent model rosters allow even states",
+    "source_target": [
+      12,
+      14
+    ]
+  },
+  "predecessor_audits": {
+    "GL-W07-A01-AUDIT": {
+      "application": "The archived checked circular cut retains its source-bound hypothesis. The checked finite source admission likewise requires independently selected premises and derives actual available members.",
+      "audit_entry": "formal_audit",
+      "evidence_sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f",
+      "method_original_source": "sha256:f5ede9b690847b771531478f05630dc3f0e98a69962997ed43dd2f3eee37ae1b",
+      "named_axioms": {
+        "GeoLean.AssumptionKernel.checkedCircularSource": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.AssumptionKernel.circularContextRetained": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+      "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+      "source_revision": "3e8f5d8ee7583e86fc15c07aa33175dadbd373d1",
+      "verified_executions": {
+        "accepted": 5,
+        "rejected": 8
+      }
+    },
+    "GL-W38-A02-AUDIT": {
+      "application": "The audited target/world discipline requires actual supports and selected premises. The finite transport checks membership and the whole output image over the selected state rosters.",
+      "audit_entry": "scoped_audit",
+      "evidence_sha256": "sha256:7349b9c79bf476757847bf77b8d20c19d44373e121f1c70634dfc6b8dd99662c",
+      "named_axioms": {
+        "GeoLean.VariationalTargetSignature.actualState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.distinctOutputs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.noSolution": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.worldOutput": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.worldState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W38-A02/local-variational-target.json",
+      "revision": "0de7d18447385baf743359dc3c4c4a387d90725c",
+      "same_declarations_in_current_scientific_types": {
+        "def TargetMode.Valid": "sha256:33abf7348e1b0a3f9ff4c44751436110be6be9125f76d2622278c8538facebd7",
+        "theorem ResolvedVariationalTarget.nonunique_requires_setValued": "sha256:e00e8a6fc9418d6b43f365af1f42d63cf03c75dbf0836a77e323979ddc8a2fca"
+      },
+      "signature_sha256": "sha256:d9ae0aec900736f10f78f3c7884d6db54cd76b5bdd25d76ede2e6acc201a1404",
+      "source_revision": "4d857080108ebdaa0022b30b16ab3d65027d4bbc"
+    }
+  },
+  "proof": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/TargetMembershipPositive.olean\" tests/lean/accept/TargetMembershipTransport.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:df7e2a5ca2798c34260c3ff9b4d8f413e3962488b23b5a70d2152ed44a0d7d79",
+    "named_axioms": {
+      "GeoLean.TargetMembershipTransportFixture.actual_invariance_is_admitted": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.approved_map_accepts_actual_source_value": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.checked_target_membership_and_complete_image": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.selected_assumptions_determine_actual_outputs": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:7e462a15d839dda519747d7305c99fbac62bdc403a1072ba7231621ea6259274",
+    "path": "tests/lean/accept/TargetMembershipTransport.lean",
+    "source_sha256": "sha256:0279f04de84346868f18a7af1c6b12f5cd7c5ed19f7f24ace57cd71cb57ac6de"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W47-A04/local-target-membership-ready.json",
+    "revision": "2a3be913e01a5aeb724f50ab0e196c7dddd665f5",
+    "sha256": "sha256:9fc5e360bb71bafc5406a717835e1f2bc3178abdbfe899f16315f3d41a736410",
+    "task": "GL-W47-A04-READY"
+  },
+  "remaining": [
+    "Authenticate the actual original finite models, exhaustive state rosters, selected premise evaluations, output coordinates and exact source and destination pins.",
+    "Independently establish any proposed causal or physical map or applicability and install production bindings for the adopted route.",
+    "Use matching installed GL-W07-A01 and GL-W38-A02 handoffs on the same selected candidate."
+  ],
+  "scoped_transport_regression": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/TargetMembershipTransport.olean\" tests/lean/accept/ScientificTransport.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:3f2aeb113a3f4e5295e5e72a41ccf1162b48157f2f47c5296f68a6c3ca7699a4",
+    "named_axioms": {
+      "GeoLean.ScientificTransportFixture.checked_transport_preserves_scope_and_established_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.invalid_empirical_authority_refused_in_matching_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.invalid_numeric_domains_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.over_cap_bounds_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scope_substitutions_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scoped_transport_accepts_conservative_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.tightened_bounds_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.transport_at_exact_approved_caps_is_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:e715da0c780d55af1d7e1cc17b7f7c15c3e487bb330b73b86cd21a2542f1d468",
+    "path": "tests/lean/accept/ScientificTransport.lean",
+    "source_sha256": "sha256:e49dfb6426f068bcefb05a328c6d0a84dabcb113510edb6706901f901bd63cf5"
+  },
+  "source_audit": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/TargetMembershipDeclarations.olean\" .lake/w47-a04/TargetMembershipDeclarations.lean",
+    "declaration_signatures": "GeoLean.General.FiniteTarget.mem_admittedStates_iff.{u_1, u_2} {State : Type u_1} {Value : Type u_2}\n  {target : GeoLean.General.FiniteTarget State Value} {state : State} :\n  state ∈ target.admittedStates ↔ state ∈ target.states ∧ ∀ holds ∈ target.assumptions, holds state = true\nGeoLean.General.FiniteTarget.mem_values_iff.{u_1, u_2} {State : Type u_1} {Value : Type u_2}\n  {target : GeoLean.General.FiniteTarget State Value} {value : Value} :\n  value ∈ target.values ↔ ∃ state ∈ target.admittedStates, target.output state = value\nGeoLean.General.FiniteTargetMap.check_accepts.{u_1, u_2, u_3} {SourceState : Type u_1} {DestinationState : Type u_2}\n  {Value : Type u_3} [DecidableEq DestinationState] [DecidableEq Value]\n  {mapping : GeoLean.General.FiniteTargetMap SourceState DestinationState Value}\n  {source : GeoLean.General.FiniteTarget SourceState Value}\n  {destination : GeoLean.General.FiniteTarget DestinationState Value} {selected : Value} :\n  mapping.check source destination selected = true ↔ mapping.Admissible source destination selected\nGeoLean.General.FiniteTargetMap.check_invariant.{u_1, u_2, u_3} {SourceState : Type u_1} {DestinationState : Type u_2}\n  {Value : Type u_3} [DecidableEq DestinationState] [DecidableEq Value]\n  {mapping : GeoLean.General.FiniteTargetMap SourceState DestinationState Value}\n  {source : GeoLean.General.FiniteTarget SourceState Value}\n  {destination : GeoLean.General.FiniteTarget DestinationState Value} {selected : Value}\n  (accepted : mapping.check source destination selected = true)\n  (invariant : mapping.claim = GeoLean.General.FiniteTargetMapClaim.invariant) (value : Value) :\n  value ∈ source.values → mapping.outputMap value = value\nGeoLean.General.FiniteTargetMap.check_member_and_image.{u_1, u_2, u_3} {SourceState : Type u_1}\n  {DestinationState : Type u_2} {Value : Type u_3} [DecidableEq DestinationState] [DecidableEq Value]\n  {mapping : GeoLean.General.FiniteTargetMap SourceState DestinationState Value}\n  {source : GeoLean.General.FiniteTarget SourceState Value}\n  {destination : GeoLean.General.FiniteTarget DestinationState Value} {selected : Value}\n  (accepted : mapping.check source destination selected = true) :\n  (∃ state ∈ source.admittedStates,\n      source.output state = selected ∧\n        mapping.stateMap state ∈ destination.admittedStates ∧\n          destination.output (mapping.stateMap state) = mapping.outputMap selected) ∧\n    ∀ (value : Value), value ∈ destination.values ↔ ∃ original ∈ source.values, mapping.outputMap original = value",
+    "exit_code": 0,
+    "log_sha256": "sha256:f977d4d2c116c2b83c84de308792716a3276d7e8e7fca135ef74bedbb63bbcc5",
+    "named_axioms": {
+      "GeoLean.General.FiniteTarget.mem_admittedStates_iff": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.FiniteTarget.mem_values_iff": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.FiniteTargetMap.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.FiniteTargetMap.check_invariant": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.FiniteTargetMap.check_member_and_image": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:6ae63f32ae58d3617d134614dce29494652b75a3b38b16a1bd95bcc60c493d10",
+    "source": "import GeoLean.General.AuthorityEffects\n\n#check GeoLean.General.FiniteTarget.mem_admittedStates_iff\n#check GeoLean.General.FiniteTarget.mem_values_iff\n#check GeoLean.General.FiniteTargetMap.check_accepts\n#check GeoLean.General.FiniteTargetMap.check_invariant\n#check GeoLean.General.FiniteTargetMap.check_member_and_image\n\n#print axioms GeoLean.General.FiniteTarget.mem_admittedStates_iff\n#print axioms GeoLean.General.FiniteTarget.mem_values_iff\n#print axioms GeoLean.General.FiniteTargetMap.check_accepts\n#print axioms GeoLean.General.FiniteTargetMap.check_invariant\n#print axioms GeoLean.General.FiniteTargetMap.check_member_and_image\n",
+    "source_sha256": "sha256:7db60322a33dfb216c46d35b1f3818ee3476b8197cdbdf8b7a6d32769b5221b4"
+  },
+  "status": "COMPLETE_SCOPED_POSITIVE_TARGET_MEMBERSHIP_REPLAY",
+  "task": "GL-W47-A04-REPLAY-POSITIVE"
+}
