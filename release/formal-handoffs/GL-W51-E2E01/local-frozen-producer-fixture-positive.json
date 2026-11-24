@@ -1,0 +1,83 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "private/prepare-positive/fixture.olean",
+    "tests/lean/accept/FrozenE2EProducer.lean"
+  ],
+  "depends_on": [
+    "GL-W51-E2E01-SCOPE"
+  ],
+  "exit_status": 0,
+  "expected": "Accepted exact selected fixture with 4 successes, 1 failure, and producer and reference likelihood 1/32",
+  "fixture": "tests/lean/accept/FrozenE2EProducer.lean",
+  "fixture_object_sha256": "sha256:62959aeb96ffc08c62dd7f2e451b0fe0da95f2010eae81ba7d652e94bbc2f5d5",
+  "fixture_sha256": "sha256:27acccd2634e7c1da3c200b0ba23301a868f81687157f5945a694ca1ec134796",
+  "independent_calculation": {
+    "failures": 1,
+    "ordered_path": "(1/2) (1/2) (1/2) (1/2) (1/2) = 1/32",
+    "probability": "1/2",
+    "successes": 4,
+    "sufficient_statistic": "(1/2)^4 (1 - 1/2)^1 = 1/32",
+    "values": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  "named_fixture_audit": {
+    "GeoLean.FrozenE2EProducerFixture.applies_to_the_frozen_fixture": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_log_sha256": "sha256:c9e86d246fd5304e9905bc40b851a0f926fa02ca8ef2e7d65be7819c8e4c52c9",
+  "originals": {
+    "release/formal-handoffs/GL-W51-E2E01/fixtures/base-producer_output.json": {
+      "bytes": 2377,
+      "sha256": "sha256:d5bb8ef551855dffe2a6f1d7da890ca8fce36d01cffb58f898ac638ba063fe8d"
+    },
+    "release/formal-handoffs/GL-W51-E2E01/fixtures/base-reference_output.json": {
+      "bytes": 2402,
+      "sha256": "sha256:5ea337c872656a9f4ac55af71b7f074599e3fe519695ca661ec5c20a7dc5fa4c"
+    },
+    "release/formal-handoffs/GL-W51-E2E01/fixtures/base-samples.json": {
+      "bytes": 1075,
+      "sha256": "sha256:529a43271ea0dc39b54d1ebd013a0d2ed9c5d0d123e2207681bc27d6bba8f732"
+    },
+    "release/formal-handoffs/GL-W51-E2E01/fixtures/base-seed_stream.json": {
+      "bytes": 1061,
+      "sha256": "sha256:61f5255766782ad70fea775cd0c8b407b20abd11485affa55423d90eef659ea1"
+    },
+    "release/formal-handoffs/GL-W51-E2E01/fixtures/base-source.json": {
+      "bytes": 247,
+      "sha256": "sha256:55fbb62d6e6984104f059f630c638113c395c65f46d7c358e851bfc26d3e2f94"
+    },
+    "release/formal-handoffs/GL-W51-E2E01/fixtures/request.json": {
+      "bytes": 3389,
+      "sha256": "sha256:4fde9a377816f5899ac11a2faa9a556bd26d91516346d11f1de0779bc4986ed9"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": "Synthetic originals generated in a private reference calculation with canonical fixture hashes. The separate claimed runtime identity is a fixture value. No producer service or installed workflow ran. The controlled source, local stream, samples and measured outputs are the only input documents. Confirmation is a protected identity with no corresponding bytes.",
+  "scope_ref": {
+    "path": "release/formal-handoffs/GL-W51-E2E01/local-frozen-producer-scope.json",
+    "revision": "ebab6004641f7c133238f78342016618ad4a13fb",
+    "sha256": "sha256:103701a55e245ea94ded286094e9d0c825ae803dcb7fae3f3d766d91ca5c68f8",
+    "task": "GL-W51-E2E01-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "task": "GL-W51-E2E01-FIXTURE-POSITIVE"
+}
