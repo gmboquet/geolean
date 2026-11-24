@@ -1,0 +1,360 @@
+{
+  "assertion_fixture": {
+    "path": "release/formal-handoffs/GL-W42-A04/W42ResolvedContextAssertions.lean",
+    "sha256": "sha256:5fed97aa5a2fe85f9c6c1bba0e2784fca40e58406c4f4874da607c96da217c18"
+  },
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.FEM.MixedSquareReplay +GeoLean.Wire.DocumentAssembly",
+    "expected_modules": [
+      "GeoLean.FEM.MixedSquareReplay",
+      "GeoLean.Wire.DocumentAssembly"
+    ]
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "document_generator": {
+      "path": "geolean/core/wire_document_native.py",
+      "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+      "sha256": "sha256:5e474e7548622a821def4e8ff127eef0ef60805a479d6bb26a42b11d838fdf53"
+    },
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+    "source": {
+      "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+      "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+      "sha256": "sha256:deba1f0fd646e35ed32de427e44ee12f0d28d10a49cd0d25e93b090c9235bb57"
+    }
+  },
+  "depends_on": [
+    "GL-W42-A04-CHANGE-01"
+  ],
+  "fixed_positive_expectations": {
+    "boundary_kinds": [
+      "0–1 Dirichlet",
+      "1–3 Neumann",
+      "2–3 Neumann",
+      "0–2 Dirichlet"
+    ],
+    "cell_loads": [
+      "3/1",
+      "9/4"
+    ],
+    "continuum_lower": "-125/64",
+    "continuum_upper": "131/64",
+    "coordinate_radius": "3/16",
+    "exact_discrete_output": "3/32",
+    "materials": "both identity tensors",
+    "measure": "Actual volume restricted to the same retained mesh domain."
+  },
+  "format": "geolean-local-development-handoff/1",
+  "historical_source_prerequisites": {
+    "GL-W41-A04-CHANGE-04": {
+      "implementation": {
+        "depends_on": [
+          "GL-W41-A04-CHANGE-03",
+          "GL-W41-A03-CHANGE-02"
+        ],
+        "historic_named_declarations": 2,
+        "path": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+        "revision": "92021f606b844e7dc3ce09f4a7d2279ba9ed656f",
+        "sha256": "sha256:6f1320dfbe6fe382f22de5b869d269cc0e9591f22cfee47651e3a56431d03437"
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W41-A04/local-scientific-assembly-audit.json",
+        "revision": "658aebd0af385fc274234223e686e85447a712d3",
+        "sha256": "sha256:46f4b36d35d426c9a08c0f7f5c06e25fb61694845634338bae5a26ccd5ba553d"
+      }
+    },
+    "GL-W42-A02-CHANGE-02": {
+      "implementation": {
+        "path": "lean/GeoLean/FEM/SourceWire.lean",
+        "revision": "cedcef534e048d28211627139ff81b5a7aecdade",
+        "sha256": "sha256:ae9e84a9bee4c3139ff819a6676ca490dc63e3414c79a56b48fd7a5d0902e350"
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W42-A02/local-general-simplex-replay.json",
+        "revision": "508b7c9a8a6d2724263fc201471bb68dd146b5a3",
+        "sha256": "sha256:4e7f3665da8d180baa5abf03f9a07f56af15e86801b716c6bd70b196b94ac7a7"
+      }
+    }
+  },
+  "input_generation": {
+    "command": "python3 -B \"$SCRATCH/generate.py\" \"$SCRATCH\"",
+    "generated_fixtures": {
+      "controls": {
+        "changed_request_boundary": {
+          "generated_source_sha256": "sha256:8918359e042e7be0678cf3e9f20e0a0698783217f2ee2d844262d0bb504742f1",
+          "request_sha256": "sha256:acc3a01d402ffd0f5253f1c23347410b0b9247446d2c67184187d9b50d15540a",
+          "source": "W42ChangedBoundary.lean"
+        },
+        "changed_request_material": {
+          "generated_source_sha256": "sha256:e57be893c7b7f760e00f7e47e520e28549f05125f7544ae7a9dad8093e656997",
+          "request_sha256": "sha256:208c52696105002b36a37036f2ada041c2228678c648f8b75871dd29c7b94938",
+          "source": "W42ChangedMaterial.lean"
+        },
+        "changed_request_qoi_weights": {
+          "generated_source_sha256": "sha256:9218f9b85ade57003e16fed4ff56da1be89e5bc1ee1ddc34cde72036d3f70e72",
+          "request_sha256": "sha256:dd1ca9bfd761c1464d2f4374615ffc53a7c6a2c15285596103cb2cf8d9411892",
+          "source": "W42ChangedQoI.lean"
+        }
+      },
+      "generated_source_sha256": "sha256:31b3ce2ac43066625bd44e92f6920d0a39303f8d6beaa444226fddc2ce4e8c39",
+      "report_sha256": "sha256:0eb53500ca6e98ad4a68f24c2e90434dde5bc22b05e2bc05d1a131a59a76530b",
+      "request_sha256": "sha256:a2ac87d7d7d36907b7bbdaae7b9ada10c587d530598be9f2094e98f2c4fce1f8"
+    },
+    "generator": {
+      "path": "geolean/core/mixed_square_native.py",
+      "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+      "sha256": "sha256:061d000e102a0f3f0f9c047459a546cf91fcad4bd659a4920a6dc098ced0c313"
+    },
+    "runner": {
+      "path": "tools/replay_mixed_square.py",
+      "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+      "sha256": "sha256:617438e89a9df7e0ae7a7d83946846239aeae36c8d48a0f60d2a4a1bd30e9bea"
+    },
+    "source": "from fractions import Fraction\nimport json\nfrom pathlib import Path\nimport runpy\nimport sys\n\nproject=Path.cwd()\nsys.path.insert(0,str(project))\nfrom geolean.core.budget import Budget\nfrom geolean.core.codec import raw_digest\nfrom geolean.core.mixed_square_native import render_source\n\nscratch=Path(sys.argv[1])\nfixture=project/'tests/fixtures/e2e_two_cell'\nreport=(fixture/'numerical_result.json').read_bytes()\nrequest=(fixture/'request.json').read_bytes()\nrunner=runpy.run_path(str(project/'tools/replay_mixed_square.py'))\nassert raw_digest(report)==runner['REPORT_SHA'] and raw_digest(request)==runner['REQUEST_SHA']\n\ndef generated(goal):\n    return render_source(report,goal,coordinate_radius=Fraction(3,16),discrete_output=Fraction(3,32),\n                         lower=Fraction(-125,64),upper=Fraction(131,64),budget=Budget()).encode('utf-8')\n\npositive=scratch/'positive/W42ResolvedOriginalProof.lean'\npositive.write_bytes(generated(request))\ncontrols={}\nnames={\n    'changed_request_material':'W42ChangedMaterial',\n    'changed_request_boundary':'W42ChangedBoundary',\n    'changed_request_qoi_weights':'W42ChangedQoI',\n}\nfor role,data in runner['_request_controls'](request):\n    if role not in names:\n        continue\n    output=scratch/'negative'/role\n    output.mkdir(exist_ok=True)\n    file=output/(names[role]+'.lean')\n    file.write_bytes(generated(data))\n    (output/'request.json').write_bytes(data)\n    controls[role]={'request_sha256':raw_digest(data),'generated_source_sha256':raw_digest(file.read_bytes()),'source':file.name}\ninfo={'report_sha256':raw_digest(report),'request_sha256':raw_digest(request),\n      'generated_source_sha256':raw_digest(positive.read_bytes()),'controls':controls}\n(scratch/'generated.json').write_text(json.dumps(info,sort_keys=True,indent=2)+'\\n')\nprint(json.dumps(info,sort_keys=True))\n",
+    "source_sha256": "sha256:1688724d00e74670e9252378bc5bab558a416d4d32c719968df34bd518d687c1"
+  },
+  "open_handoff": {
+    "depends_on": [
+      "GL-W42-A04-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "missing": [
+      "Independent signed selection of the installed scientific context and exact original model and proof request.",
+      "Full candidate field geometry, material and mixed-boundary profiles beyond the selected two-cell original.",
+      "Upstream GL-W41-A01 and GL-W38-A01 formal handoffs."
+    ],
+    "procedure": "Run the exact installed composed proof under the independent current approval and complete the selected source-context input publication.",
+    "status": "open",
+    "task": "GL-W42-A04-HANDOFF"
+  },
+  "originals": {
+    "numerical_result": {
+      "path": "tests/fixtures/e2e_two_cell/numerical_result.json",
+      "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+      "sha256": "sha256:0eb53500ca6e98ad4a68f24c2e90434dde5bc22b05e2bc05d1a131a59a76530b"
+    },
+    "request": {
+      "path": "tests/fixtures/e2e_two_cell/request.json",
+      "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+      "sha256": "sha256:a2ac87d7d7d36907b7bbdaae7b9ada10c587d530598be9f2094e98f2c4fce1f8"
+    }
+  },
+  "replay": {
+    "negative": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$CASE_OUTPUT\" -o \"$CASE_OUTPUT/Control.olean\" \"$CASE_OUTPUT/$CASE_SOURCE\"",
+      "expected_controls": [
+        "changed_request_boundary",
+        "changed_request_material",
+        "changed_request_qoi_weights"
+      ],
+      "expected_diagnostic": "error: decodeRequest: kernel confirmed request substitution",
+      "expected_exit": 1,
+      "task": "GL-W42-A04-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "assertion_command": "\"$LAKE\" env sh -c 'export LEAN_PATH=\"$POSITIVE_OUTPUT:$LEAN_PATH\"; exec lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/W42ResolvedContextAssertions.olean\" \"$POSITIVE_OUTPUT/W42ResolvedContextAssertions.lean\"'",
+      "expected_assertion_axioms": {
+        "GeoLean.ResolvedMixedContextFixture.absolute_bound_and_exact_scientific_inputs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ResolvedMixedContextFixture.resolved_original_report_and_request": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ResolvedMixedContextFixture.same_actual_measure_and_continuum_enclosure": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_original_axioms": {
+        "MixedSquareInput.certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MixedSquareInput.originalReportValid": [
+          "Quot.sound",
+          "propext"
+        ],
+        "MixedSquareInput.originalRequestValid": [
+          "Quot.sound",
+          "propext"
+        ],
+        "MixedSquareInput.resolved": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "original_command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/W42ResolvedOriginalProof.olean\" \"$POSITIVE_OUTPUT/W42ResolvedOriginalProof.lean\"",
+      "task": "GL-W42-A04-REPLAY-POSITIVE"
+    }
+  },
+  "retained_records": {
+    "path": "release/formal-handoffs/GL-W42-A04/local-resolved-fem-context.json",
+    "revision": "27ffe1a690e464881b2820d0e89c5d4d0423396f",
+    "sha256": "sha256:a41a752d92299f3c2253a83782f2d0dc4577effe85a19984bfc4c1f77086f7a8"
+  },
+  "scope": {
+    "contracts": [
+      "scicert-e2e-two-cell-numerics-result/0.1",
+      "geolean-mixed-square-fem-replay/1"
+    ],
+    "obligation": "From exact original mixed FEM report and separate request, compose the actual selected mesh, material, assembled reduced solver, boundary and loads in one physical domain measure and continuum QoI. Scope must hold at the exact same original context and field values.",
+    "remaining": [
+      "Other materials, boundary forms and matched computational geometry require their own independently checked mathematical realization.",
+      "Exact installed candidate and independent scientific approval remain open."
+    ],
+    "source_delta": "The current MixedSquareReplay extends ResolvedContext with cell-load lemmas while preserving all earlier statements. The current registered Python path factors the producer digest helper. The exact selected mixed-square generator is unchanged."
+  },
+  "status": "ready_for_scoped_standalone_replay",
+  "task": "GL-W42-A04-READY",
+  "upstream_replay_audits": {
+    "GL-W38-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+        "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+      },
+      "named_declarations": 8,
+      "section": "scoped_audit",
+      "signature_source": {
+        "path": "tests/lean/accept/StatementFuelSignatures.lean",
+        "revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+        "sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151"
+      },
+      "verified_replays": {
+        "negative": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "insufficient_byte_limit": 128,
+            "insufficient_fuel": 3,
+            "outcome": "Refused all six negative cases in the source-bound candidate."
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        },
+        "positive": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "accepted_fuel": 4,
+            "outcome": "Accepted original bytes, logical elaboration and exact reference.",
+            "syntax_height": 3
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        }
+      }
+    },
+    "GL-W41-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "named_declarations": 7,
+      "scoped_proposition": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+      "verified_replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-negative.json",
+          "revision": "4508871bc208a7208b6e73ec2f7f08718b0ac582",
+          "sha256": "sha256:70552b73e746d32d37251edca070d8369cad1ffe43f4ce0d420fc694c7fb6bdd",
+          "task": "GL-W41-A01-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-positive.json",
+          "revision": "98b65606ab69cf7fbbff05d351921218925ed0e2",
+          "sha256": "sha256:37fc6e08d9391668ebb80a35fabb00792ae34b25d6f12db47f827a973e63647b",
+          "task": "GL-W41-A01-REPLAY-POSITIVE"
+        }
+      }
+    }
+  },
+  "verified_stages": {
+    "GL-W42-A04-CHANGE-01": {
+      "depends_on": [
+        "GL-W42-A04-SCOPE"
+      ],
+      "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+      "revision": "70aad0bb71b666cdcce557db0d66234a0a4af1b3",
+      "sha256": "sha256:3a1dd8e16834cb910cb0cc52ca7048c81672a353014e74af49a76a7116f13aa8"
+    },
+    "GL-W42-A04-CHANGE-02": {
+      "depends_on": [
+        "GL-W42-A04-CHANGE-01"
+      ],
+      "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+      "revision": "5596bb8fe4aa78d3930dad106c23eab68283db5a",
+      "sha256": "sha256:bbc1d62773a89d0f8bbc5d00aaca29cd6ad710fb3119fa3bba54cd06b4bc07a4"
+    },
+    "GL-W42-A04-CHANGE-03": {
+      "depends_on": [
+        "GL-W42-A04-CHANGE-02"
+      ],
+      "generators": {
+        "geolean/core/mixed_square_native.py": {
+          "current": {
+            "path": "geolean/core/mixed_square_native.py",
+            "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+            "sha256": "sha256:061d000e102a0f3f0f9c047459a546cf91fcad4bd659a4920a6dc098ced0c313"
+          },
+          "retained": {
+            "path": "geolean/core/mixed_square_native.py",
+            "revision": "bb7ce126ec3aed16b649675bcdaf184f958f4ac7",
+            "sha256": "sha256:061d000e102a0f3f0f9c047459a546cf91fcad4bd659a4920a6dc098ced0c313"
+          }
+        },
+        "geolean/core/registered_fem_native.py": {
+          "current": {
+            "path": "geolean/core/registered_fem_native.py",
+            "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+            "sha256": "sha256:304ff27944338388cf7cbbc94338954f3e5fa797816a7ba619d1679687f86b55"
+          },
+          "retained": {
+            "path": "geolean/core/registered_fem_native.py",
+            "revision": "bb7ce126ec3aed16b649675bcdaf184f958f4ac7",
+            "sha256": "sha256:9c08469ff784c17ff40a7f1ea47ab59cd16d2873bb6665e322eb05c67f440faa"
+          }
+        }
+      },
+      "retained_named_declarations": 4
+    },
+    "GL-W42-A04-FIXTURE-NEGATIVE": {
+      "fixture_runner": {
+        "path": "tools/replay_mixed_square.py",
+        "revision": "a030e283098c33827fc06e2b065bc786dabd1416",
+        "sha256": "sha256:617438e89a9df7e0ae7a7d83946846239aeae36c8d48a0f60d2a4a1bd30e9bea"
+      },
+      "record_revision": "02334dbbdbded524fc7c204651abaa55551377e4",
+      "retained_control_count": 3
+    },
+    "GL-W42-A04-FIXTURE-POSITIVE": {
+      "generated_source_sha256": "sha256:31b3ce2ac43066625bd44e92f6920d0a39303f8d6beaa444226fddc2ce4e8c39",
+      "record_revision": "ba5131fdb46f8cc497fc697d72c195a080cf22d1",
+      "retained_named_declarations": 3
+    },
+    "GL-W42-A04-SCOPE": {
+      "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+      "revision": "929cd96978ce71d7596eb30734f349529835f6bf",
+      "sha256": "sha256:7cce418b42a544037fe85ce7c7aa53db8c32e97ff6c826d028ac15a77720d964"
+    }
+  }
+}
