@@ -1255,6 +1255,24 @@ with locally matched fields. Installed physical applicability requires
 independently approved originals.
 [Original physical chart replay](../release/formal-handoffs/GL-W38-A05/local-original-chart-rectangles.json)
 
+### Original temporal averages
+
+```sh
+"$LAKE" build +GeoLean.General.TemporalAverageSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/TemporalTargetSource.lean
+```
+
+The average names the canonical identity of the original instantaneous
+target. The selected operator and loss contract bind the actual uniform
+mean, the interpreted canonical-time field, and the exact point and window.
+Lean proves the bound from an integrable field and its almost-everywhere
+deviation on the window. On the fixture, the original instantaneous value
+is `9` and the uniform mean is `7`. Conversion from BP to years CE
+preserves the same approval and actual difference. The verifier resolves
+the original point identity and supplies independent approval and loss
+evidence for an installed case.
+[Original temporal average replay](../release/formal-handoffs/GL-W38-SCI01/local-original-temporal-average.json)
+
 ## Original composed proof programs
 
 `GeoLean.Proof.Replay.replay` reads the original `scicert-proof-program/0.5`

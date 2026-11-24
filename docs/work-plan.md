@@ -1060,8 +1060,26 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-SCI01-CHANGE-28` depends on CHANGE-12, CHANGE-24,
   CHANGE-26 and CHANGE-27. The scoped audit records exact temporal
   and age-depth originals and the checked real timed frame maps.
-  Publication requires geological calibration and compatibility with
-  the W04 handoff.
+- `GL-W38-SCI01-CHANGE-29` depends on CHANGE-28. The original
+  instantaneous and averaged target bytes must agree with the selected
+  point identity, window and named averaging operator. They retain the
+  same original axis, dimension and scale.
+- `GL-W38-SCI01-CHANGE-30` depends on CHANGE-29. Lean proves the
+  instantaneous target denotes a singleton and the averaged target has
+  a distinct identity. An independently approved uniform mean and
+  an integrable field within the stated loss bound on the window give
+  that bound on the actual difference between mean and point reading.
+- `GL-W38-SCI01-CHANGE-31` depends on CHANGE-30 and CHANGE-12.
+  The original axis conversions preserve both target identities, the
+  approved averaging map, the bound and the actual difference.
+- `GL-W38-SCI01-CHANGE-32` depends on CHANGE-31 and
+  `GL-W04-A01-AUDIT`. The BP and CE fixtures retain point value
+  `9`, mean `7` and loss bound `2`. A foreign point identity,
+  loss contract or window and an unsupported bound of `1` are refused.
+  [Original temporal average replay](../release/formal-handoffs/GL-W38-SCI01/local-original-temporal-average.json)
+- `GL-W38-SCI01-HANDOFF` has matching W04 imports. The matching
+  installed originals, interpreted field, and independent geological
+  calibration and loss evidence remain open.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
