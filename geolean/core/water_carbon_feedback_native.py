@@ -47,10 +47,16 @@ DECLARATIONS = (
     "WaterCarbonFeedbackInput.checkedClaim",
 )
 PROJECTED_DECLARATION = "WaterCarbonFeedbackInput.checkedProjectedClaim"
+CONTROLLED_FEEDBACK_DECLARATION = "WaterCarbonFeedbackInput.checkedControlledFeedback"
+CONTROLLED_FEEDBACK_FORMAT = "geolean-water-carbon-controlled-feedback-statement/1"
+CONTROLLED_FEEDBACK_ROLE = "controlled_feedback"
+CONTROLLED_FEEDBACK_FILENAME = "claim-" + CONTROLLED_FEEDBACK_ROLE
 MAX_ORIGINAL_BYTES = 1_048_576
+MAX_FEEDBACK_STATEMENT_BYTES = 2 * MAX_ORIGINAL_BYTES
 _PIN = re.compile(r"sha256:[0-9a-f]{64}")
 _STATUS_LINE = re.compile(r"(?m)^GEOLEAN_WATER_CARBON_STATUS=(WITHIN_TOLERANCE|REJECTED|OPEN)$")
 _PROJECTED_CLAIM_PREFIX = "GEOLEAN_WATER_CARBON_PROJECTED_CLAIM="
+_CONTROLLED_FEEDBACK_PREFIX = "GEOLEAN_WATER_CARBON_CONTROLLED_FEEDBACK_STATEMENT="
 _FIELD_KEYS = {
     "measurement_series_sha256", "measurement_procedure_sha256", "source_original_sha256",
     "field_observer", "shared_calibration_basis",
@@ -118,6 +124,17 @@ class SelectedFiles:
     claim: bytes
 
 
+@dataclass(frozen=True)
+class ControlledFeedbackBinding:
+    publication: str
+    proof_request: str
+    link_graph: str
+    published_approval: str
+    candidate: tuple[str, str, str]
+    original: bytes
+    claim: bytes
+
+
 def read_selected(approval_path, approval_pin, directory, claim_path, claim_pin, *, budget):
     """Read only the fixed role paths and the independently pinned claim."""
     directory = Path(directory)
@@ -148,7 +165,7 @@ def {axis}ControlAdmission : {{ admitted : Bool // {axis}Trials.isSome = admitte
 """
 
 
-def _render(selected, budget, *, project=False):
+def _render(selected, budget, *, project=False, statement=None):
     limits = budget.limits
     approved = _approved(selected.approval, limits)
     pins = approved["originals"]
@@ -278,7 +295,7 @@ theorem checkedLedgerAndReport :
 
 """
     if project:
-        return source + _projected_tail(bits)
+        return source + _projected_tail(limits, statement)
     return source + f"""def reportMatch {{α : Type}} [DecidableEq α] (project : WaterCarbonFeedbackBalance.Review → α) : Bool :=
   reportProjectionMatches stagedReplay claimResult project
 
@@ -328,8 +345,9 @@ end WaterCarbonFeedbackInput
 """
 
 
-def _projected_tail(bits):
-    return f"""abbrev ReplayProjection := Σ fresh : Replayed wireLimits approval sources,
+def _projected_tail(limits, statement):
+    bits = limits.arithmetic_bits
+    source = f"""abbrev ReplayProjection := Σ fresh : Replayed wireLimits approval sources,
   ProjectedClaim wireLimits {bits} fresh.report
 
 def projections : Option ReplayProjection := do
@@ -346,19 +364,46 @@ def checkedProjectedClaim : {{ accepted : Accepted wireLimits {bits} approval so
     verifyBytes wireLimits {bits} approval sources emittedClaim = some accepted }} :=
   ProjectedClaim.accepted (replayed := projection.1) projection.2
 #print axioms checkedProjectedClaim
+"""
+    if statement is not None:
+        source += _controlled_feedback_proof(statement)
+    emit_statement = ""
+    if statement is not None:
+        emit_statement = f'  IO.println ("{_CONTROLLED_FEEDBACK_PREFIX}" ++ String.fromUTF8! ⟨emittedFeedbackStatement.toArray⟩)\n'
+    return source + f"""
 
 #eval do
   IO.println ("{_PROJECTED_CLAIM_PREFIX}" ++ String.fromUTF8! ⟨emittedClaim.toArray⟩)
-  IO.println ("GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName checkedProjectedClaim.val.claim.decision)
+{emit_statement}  IO.println ("GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName checkedProjectedClaim.val.claim.decision)
 end WaterCarbonFeedbackInput
 """
 
 
+def _controlled_feedback_proof(statement):
+    publication, proof_request, link_graph, published_approval, source, build, registry = (
+        json.dumps(_pin(pin)) for pin in (statement.publication, statement.proof_request, statement.link_graph,
+                                         statement.published_approval, *statement.candidate)
+    )
+    return f"""
+def feedbackContext : ControlledFeedbackContext :=
+  ⟨{publication}, {proof_request}, {link_graph}, {published_approval}, approvalSha256,
+    ({source}, {build}, {registry})⟩
+def emittedFeedbackStatement := controlledFeedbackBytes feedbackContext approval.model emittedClaim
+
+def checkedControlledFeedback :=
+  ControlledFeedbackStatement.ofProjection feedbackContext projection.1 projection.2
+#print axioms checkedControlledFeedback
+"""
+
+
+def _emitted_bytes(output, prefix, code):
+    lines = [line.removeprefix(prefix) for line in output.splitlines() if line.startswith(prefix)]
+    require(len(lines) == 1, code)
+    return lines[0].encode("utf-8")
+
+
 def _projected_output(output, status, selected, budget):
-    lines = [line.removeprefix(_PROJECTED_CLAIM_PREFIX) for line in output.splitlines()
-             if line.startswith(_PROJECTED_CLAIM_PREFIX)]
-    require(len(lines) == 1, "WATER_CARBON_PROJECTED_REPORT")
-    raw = lines[0].encode("utf-8")
+    raw = _emitted_bytes(output, _PROJECTED_CLAIM_PREFIX, "WATER_CARBON_PROJECTED_REPORT")
     available = budget.limits.bytes - len(selected.approval) - sum(map(len, selected.originals))
     require(0 < len(raw) <= min(available, MAX_ORIGINAL_BYTES), "WATER_CARBON_INPUT_BYTES")
     value = decode(raw, budget.limits)
@@ -368,8 +413,8 @@ def _projected_output(output, status, selected, budget):
     return raw
 
 
-def _replay(selected, installation, stage, budget, *, project):
-    generated = _render(selected, budget, project=project)
+def _replay(selected, installation, stage, budget, *, project, statement=None):
+    generated = _render(selected, budget, project=project, statement=statement)
     (stage / "approval.json").write_bytes(selected.approval)
     claim_path = stage / "claim.json"
     if project:
@@ -384,6 +429,8 @@ def _replay(selected, installation, stage, budget, *, project):
     if project:
         methods = (*methods, MODULE + ".ProjectedClaim.accepted")
         declarations = (*_REPLAY_DECLARATIONS, PROJECTED_DECLARATION)
+    if statement is not None:
+        declarations = (*declarations, CONTROLLED_FEEDBACK_DECLARATION)
     receipt = check_owned_source(
         installation, (MODULE,), methods, declarations, generated, stage / "Proof.lean", budget,
         helpers=(Path(__file__),),
@@ -397,9 +444,18 @@ def _replay(selected, installation, stage, budget, *, project):
     claim_metadata = {}
     if project:
         claim = _projected_output(output, statuses[0], selected, budget)
+        if statement is not None:
+            code = "WATER_CARBON_SIGNED_FEEDBACK_STATEMENT"
+            emitted = _emitted_bytes(output, _CONTROLLED_FEEDBACK_PREFIX, code)
+            require(emitted == statement.original and claim == statement.claim, code)
+            with (stage / CONTROLLED_FEEDBACK_FILENAME).open("xb") as stream:
+                stream.write(emitted)
+            claim_metadata["controlled_feedback_statement"] = {
+                "declaration": CONTROLLED_FEEDBACK_DECLARATION, "statement_sha256": raw_digest(emitted),
+            }
         with claim_path.open("xb") as stream:
             stream.write(claim)
-        claim_metadata = {"claim_origin": "projected_from_kernel_replay", "claim_declaration": PROJECTED_DECLARATION}
+        claim_metadata.update(claim_origin="projected_from_kernel_replay", claim_declaration=PROJECTED_DECLARATION)
     else:
         claim = selected.claim
     return {
@@ -421,6 +477,6 @@ def replay(selected, installation, stage, *, budget):
     return _replay(selected, installation, stage, budget, project=False)
 
 
-def replay_projected(selected, installation, stage, *, budget):
+def replay_projected(selected, installation, stage, *, budget, statement=None):
     """Certify and emit the kernel's canonical claim from the measured roles."""
-    return _replay(selected, installation, stage, budget, project=True)
+    return _replay(selected, installation, stage, budget, project=True, statement=statement)
