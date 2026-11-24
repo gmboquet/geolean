@@ -1,0 +1,91 @@
+{
+  "candidate_revision": "af8c1ce889749e65f78150cf2aa553d6e9b038af",
+  "control": {
+    "changed": "late",
+    "changed_report": {
+      "bytes": 3042,
+      "path": "tests/fixtures/coupled_mode_approximation/controls/swapped-mode-result/report.json",
+      "sha256": "sha256:9df318a1a115fd06580a2b6ee401ba25879b4dcc25584aac5b1912b06a9b2313"
+    },
+    "expected": "rowCorrespondenceMismatch",
+    "field": "results[0].mode",
+    "original": "early",
+    "original_report": {
+      "bytes": 3043,
+      "path": "tests/fixtures/coupled_mode_approximation/report.json",
+      "sha256": "sha256:2ad766f896589f19034085d99c7cc6a1063a2f6571297ba986f4f092ee267fa5"
+    }
+  },
+  "depends_on": [
+    "GL-W45-SCI01-REPLAY-POSITIVE",
+    "GL-W45-SCI01-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "fixture_record": {
+    "bytes": 3461,
+    "path": "release/formal-handoffs/GL-W45-SCI01/local-negative-fixture.json",
+    "sha256": "sha256:35b1a4c82c78c37bb4caebf15828438a1db9f9ef2c5d2f78f715fc2d6b70af7f"
+  },
+  "format": "geolean-mode-order-original-replay/1",
+  "guard_input": {
+    "guard_count": 2,
+    "original_fixture": {
+      "bytes": 38561,
+      "path": "tests/lean/accept/CoupledModeApproximationSource.lean",
+      "sha256": "sha256:2c91723a00dac468ceb2525a4f648e23d40dfb060c949932d2aec7074f9a6b5c"
+    },
+    "selected_guard_sha256": "sha256:e06bd3116a3898381ed83b9f29fcc315c441de67ce5cb7e7db2f06ab9c2707db",
+    "source_sha256": "sha256:34e8ead9dba324502aa33641283546514a2eb94bd9ae9986de678fe99307a651"
+  },
+  "original_fixture": {
+    "bytes": 38561,
+    "path": "tests/lean/accept/CoupledModeApproximationSource.lean",
+    "sha256": "sha256:2c91723a00dac468ceb2525a4f648e23d40dfb060c949932d2aec7074f9a6b5c"
+  },
+  "positive_replay": {
+    "bytes": 25831,
+    "path": "release/formal-handoffs/GL-W45-SCI01/local-positive-replay.json",
+    "sha256": "sha256:b0dddc64e423eba57db15d86c94351680ed373fd93b6802f1691e1dcdaadd419"
+  },
+  "proof": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ScopedModeOrderNegative.olean tests/lean/accept/ScopedModeOrderNegative.lean",
+    "diagnostics_sha256": "sha256:d83c86452143fa38b9bf536f148bd861a4b02a7eaafbe1bc0d10baf23154fd9b",
+    "exit_code": 0,
+    "object_sha256": "sha256:7b7ec4cdaddd6854ba3dd6ad1c8dde858c247b2be377edd34a22620fd07b9315",
+    "observed_original_guard": true,
+    "observed_selected_refusal": "rowCorrespondenceMismatch"
+  },
+  "readiness": {
+    "bytes": 14031,
+    "path": "release/formal-handoffs/GL-W45-SCI01/local-readiness.json",
+    "sha256": "sha256:85f242b6147b88d17f7b8752240cabe994967183e98cf1d915219521d9b377d9"
+  },
+  "task": "GL-W45-SCI01-REPLAY-NEGATIVE",
+  "unchanged_chronology": {
+    "bytes": 681,
+    "path": "tests/fixtures/coupled_mode_approximation/chronology.json",
+    "sha256": "sha256:5e0e3c40a31cd9174259809a10740850fc6459b55c5d7337ba412f995056c84a"
+  },
+  "unchanged_estimates": {
+    "bytes": 3025,
+    "path": "tests/fixtures/coupled_mode_approximation/estimates.json",
+    "sha256": "sha256:911c6e2400da4dfa2c8e65cbfd2a25a9bb45fa9a1e93ae19ca18aeec4eace20c"
+  },
+  "unchanged_model": {
+    "bytes": 387,
+    "path": "tests/fixtures/coupled_mode_approximation/model.json",
+    "sha256": "sha256:77949efe5017d2f9f7d410ac56d52c5d8aa4d05d74d24fe0a80f4429890342a8"
+  },
+  "unchanged_request": {
+    "bytes": 517,
+    "path": "tests/fixtures/coupled_mode_approximation/request.json",
+    "sha256": "sha256:2565f2face8252169a2e77f0db64efb93527f992a241ffdff86176b3e12b4920"
+  }
+}
