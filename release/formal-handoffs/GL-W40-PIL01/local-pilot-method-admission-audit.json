@@ -1,0 +1,426 @@
+{
+  "admission_prerequisite": {
+    "GL-W40-A01-AUDIT": {
+      "matched_current_compiled_import": {
+        "object_sha256": "sha256:23eaadecb841a081d111a47f5918031383e112d83277f1ca2b18ac0c44afad1a",
+        "source": "lean/GeoLean/General/AuthorityEffects.lean",
+        "source_sha256": "sha256:e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb"
+      },
+      "named_axioms": {
+        "GeoLean.General.ProfileAdmission.check_accepts": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.General.ProfileAdmission.check_preserves_origin": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.General.profileOrigin_preserves_admission": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W40-A01/local-origin-independent-admission-audit.json",
+      "revision": "8e4b43b10007991a20f3272c61d8f57a5e7f0600",
+      "sha256": "sha256:fc90c4eab39592a25ea0697db21bb8654019d588fe984282f39e0d5f58392aed",
+      "task": "GL-W40-A01-AUDIT"
+    },
+    "GL-W40-LANG01-AUDIT": {
+      "matched_current_compiled_import": {
+        "object_sha256": "sha256:23eaadecb841a081d111a47f5918031383e112d83277f1ca2b18ac0c44afad1a",
+        "source": "lean/GeoLean/General/AuthorityEffects.lean",
+        "source_sha256": "sha256:e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb"
+      },
+      "named_axioms": {
+        "GeoLean.General.ProfileAdmission.bindProofConsumer_accepts": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W40-LANG01/local-proof-consumer-binding-audit.json",
+      "revision": "a87e358eb96a399c6f9cfa8fca80f2220ff5d371",
+      "sha256": "sha256:c855bebddd2baf84d51226d43527b6025ac99165c6832d2354a62c261cb1a8f8",
+      "task": "GL-W40-LANG01-AUDIT"
+    }
+  },
+  "audited_names": {
+    "module": {
+      "GeoLean.General.ProfileAdmission.admitPilotMethod_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "negative": {
+      "GeoLean.PilotMethodAdmissionFixture.admitted_transfer_keeps_applicability_and_conservation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.changed_closure_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.changed_domain_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.changed_regime_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.excessive_flux_has_no_checked_applicability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.original_transfer_exact_projected_masses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.reordered_assumption_roster_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.withdrawn_scope_refused_with_same_checked_transfer": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "positive": {
+      "GeoLean.PilotMethodAdmissionFixture.admitted_transfer_keeps_applicability_and_conservation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.original_transfer_exact_projected_masses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "checked_claim": {
+    "module": {
+      "object_sha256": "sha256:23eaadecb841a081d111a47f5918031383e112d83277f1ca2b18ac0c44afad1a",
+      "source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "source_sha256": "sha256:e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb"
+    },
+    "premises": "Accept a formally checked pilot method only for the independently selected family, source regime, domain, version, ordered closure and assumption rosters, exact typed obligation, and current host authority.",
+    "signature": "GeoLean.General.ProfileAdmission.admitPilotMethod_accepts {Statement : Type} [DecidableEq Statement]\n  {authenticated : GeoLean.General.ProfileApproval → Prop} {verifier : GeoLean.General.SourceIndex}\n  {application : GeoLean.General.ProfileApplication} {approval : GeoLean.General.ProfileApproval}\n  (admitted : GeoLean.General.ProfileAdmission authenticated verifier application approval)\n  (applicable obligation : GeoLean.General.PilotMethodTarget Statement → Prop)\n  (isCurrent : GeoLean.General.ProfileContract → GeoLean.General.PilotMethodScope → Bool)\n  (expected supplied : GeoLean.General.ProofConsumerBinding (GeoLean.General.PilotMethodTarget Statement))\n  (proof : GeoLean.General.PilotMethodTarget.satisfies applicable obligation supplied.target) :\n  (admitted.admitPilotMethod applicable obligation isCurrent expected supplied proof).isSome = true ↔\n    isCurrent application.contract expected.target.scope = true ∧\n      expected.consumer = application.contract ∧ supplied = expected\nGeoLean.General.CheckedPilotMethod.current {Statement : Type}\n  {applicable obligation : GeoLean.General.PilotMethodTarget Statement → Prop}\n  {isCurrent : GeoLean.General.ProfileContract → GeoLean.General.PilotMethodScope → Bool}\n  {contract : GeoLean.General.ProfileContract}\n  {expected : GeoLean.General.ProofConsumerBinding (GeoLean.General.PilotMethodTarget Statement)}\n  (self : GeoLean.General.CheckedPilotMethod applicable obligation isCurrent contract expected) :\n  isCurrent contract expected.target.scope = true"
+  },
+  "compiler_and_imports": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Analysis": {
+        "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+        "source": "lean/GeoLean/Analysis.lean",
+        "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+        "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+        "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+        "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+        "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      },
+      "GeoLean.General.AuthorityEffects": {
+        "object_sha256": "sha256:23eaadecb841a081d111a47f5918031383e112d83277f1ca2b18ac0c44afad1a",
+        "source": "lean/GeoLean/General/AuthorityEffects.lean",
+        "source_sha256": "sha256:e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+        "source": "lean/GeoLean/General/PhysicalChart.lean",
+        "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "source": "lean/GeoLean/General/ScientificTypes.lean",
+        "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+        "source": "lean/GeoLean/Scientific/Dimensions.lean",
+        "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      },
+      "GeoLean.Scientific.Measures": {
+        "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+        "source": "lean/GeoLean/Scientific/Measures.lean",
+        "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+        "source": "lean/GeoLean/Scientific/UnitScales.lean",
+        "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+        "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+        "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      },
+      "GeoLean.Units": {
+        "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+        "source": "lean/GeoLean/Units.lean",
+        "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lakefile_sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d",
+    "toolchain_file_sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  },
+  "depends_on": [
+    "GL-W40-PIL01-REPLAY-POSITIVE",
+    "GL-W40-PIL01-REPLAY-NEGATIVE"
+  ],
+  "development_revision": "a87e358eb96a399c6f9cfa8fca80f2220ff5d371",
+  "external_import_evidence_sha256": "sha256:2235a3351711f13796aef90afa9b81d63cf9e52f95e3242952c73192244eabb2",
+  "format": "geolean-local-development-handoff/1",
+  "historical_local_audit": {
+    "path": "release/formal-handoffs/GL-W40-PIL01/local-pilot-method-admission.json",
+    "scope": "The historical local audit established fixture development and the exact binding obligation. The registered audit checks the paired actual replays, common import environment, and exact W39 prerequisite.",
+    "sha256": "sha256:aeb20cf6bd19074ac8dcc187cd18cb04e504ce14eb9b2aff91ac4147246478c8",
+    "source_revision": "c301094f8334c548e2c468421221a9bb8aba3f6c"
+  },
+  "observed_outcomes": {
+    "negative": {
+      "changed_closure": {
+        "checked_expression": "(checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with closures := [⟨\"other-transfer-closure\", 97⟩]}}} originalProof).isNone",
+        "checked_expression_sha256": "sha256:9489bffb21af565b6da65477715098757ae459ed77f7565f79f49e28c32bc93c",
+        "observed": "none"
+      },
+      "changed_domain": {
+        "checked_expression": "(checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with domain := ⟨\"different-interior-interface\", 89⟩}}} originalProof).isNone",
+        "checked_expression_sha256": "sha256:6b6839d7f620cedfd51b57caa13af24146ca031f3fc996909abf143e3d311c17",
+        "observed": "none"
+      },
+      "changed_regime": {
+        "checked_expression": "(checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with regime := ⟨\"one-step-free-surface-regime-v2\", 83⟩}}} originalProof).isNone",
+        "checked_expression_sha256": "sha256:69b14228ceb95f33bc4658d0731d77e11e43b34349b6fc0463d03daab03e1a93",
+        "observed": "none"
+      },
+      "excessive_flux": {
+        "kernel_refusal_theorem": "GeoLean.PilotMethodAdmissionFixture.excessive_flux_has_no_checked_applicability",
+        "observed": "no applicable proof",
+        "sent_to_checker": false,
+        "verified_flux_and_cap_expression": "decide (invalidTransfer.claim.transferred = 3 ∧ invalidTransfer.claim.sending = 5 / 2 ∧ ¬ (invalidTransfer.claim.transferred ≤ invalidTransfer.claim.sending))",
+        "verified_flux_and_cap_expression_sha256": "sha256:6c88805f84080fdb6cf1491f610790950a01050873bf5d7c028a730721b8d1ae"
+      },
+      "reordered_assumptions": {
+        "checked_expression": "(checkMethod hostAuthorizes {original with target := {original.target with scope := {scope with assumptions := scope.assumptions.reverse}}} originalProof).isNone",
+        "checked_expression_sha256": "sha256:18f2b12247064ab4309af74b30c7eda3db694632e76d84ddd1b351877c88a169",
+        "observed": "none"
+      },
+      "withdrawn_current_scope": {
+        "checked_expression": "(checkMethod (fun _ _ => false) original originalProof).isNone",
+        "checked_expression_sha256": "sha256:babf18b498a24e76e65a2003982eeb8928f60eca0754309c62a026a9db23868e",
+        "observed": "none"
+      }
+    },
+    "positive": {
+      "admitted_exact_transfer": true,
+      "applicability_and_conservation_proof_retained": true,
+      "closure_roster": [
+        "flux-limited-interior-transfer"
+      ],
+      "conserved_total_mass": "3/1",
+      "domain": "closed-pair-interior-transfer",
+      "family": "freeSurfaceConservation",
+      "initial_receiving_mass": "1/2",
+      "initial_sending_mass": "5/2",
+      "ordered_assumptions": [
+        "nonnegative-initial-receiver",
+        "nonnegative-bounded-oriented-flux"
+      ],
+      "profile": "bounded-conservative-cell-transfer@1.0.0",
+      "projected_receiving_mass": "5/4",
+      "projected_sending_mass": "7/4",
+      "regime": "one-step-free-surface-regime-v1",
+      "scope": "The retained typed fixture proves applicability, nonnegativity and conservation for this exact two-cell transfer. Authentication and current authorization are local fixture predicates and are selected independently for an installed operational case.",
+      "transferred_mass": "3/4"
+    }
+  },
+  "open_handoff": {
+    "depends_on": [
+      "GL-W40-PIL01-AUDIT",
+      "GL-W39-A01-HANDOFF"
+    ],
+    "missing": [
+      "GL-W39-A01-HANDOFF and exact independent installation and current authority originals.",
+      "Domain adoption, applicability and checked obligations for each independently selected operational regime.",
+      "A physical solver, numerical error, actual mesh and field qualification remain separate from the exact-rational transfer fixture."
+    ],
+    "procedure": "Select the current independent installed approval and approve operational regimes and closures with exact applicability and proof obligations. Replay the owned method for the selected inputs.",
+    "remaining": [
+      "GL-W39-A01-HANDOFF and exact independent installation and current authority originals.",
+      "Domain adoption, applicability and checked obligations for each independently selected operational regime.",
+      "A physical solver, numerical error, actual mesh and field qualification remain separate from the exact-rational transfer fixture."
+    ],
+    "status": "open",
+    "task": "GL-W40-PIL01-HANDOFF"
+  },
+  "replays": [
+    {
+      "path": "release/formal-handoffs/GL-W40-PIL01/local-pilot-method-admission-replay-positive.json",
+      "revision": "316e201a5a8affd4d02482ae08e252cef053b0be",
+      "sha256": "sha256:6612f56f789377fd5fde88e79e354c8386198ad86fc07ace7a687c2ae4ef3b88",
+      "task": "GL-W40-PIL01-REPLAY-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W40-PIL01/local-pilot-method-admission-replay-negative.json",
+      "revision": "ca0dd91335d37be32771463bef240855eb9ee31f",
+      "sha256": "sha256:13591179036992e153f070421e81e204167430188bbe144f4e4bffd27bd20ffd",
+      "task": "GL-W40-PIL01-REPLAY-NEGATIVE"
+    }
+  ],
+  "retained_upstream_audits": [
+    {
+      "applicability": "The W39 mean report proves the denotation of its own exact selected source and stored assumptions. The W40 pilot gate preserves the exact admitted profile and proof binding and requires current authorization for the exact selected regime, closure, domain and assumption roster independently of the proof.",
+      "candidate_revision": "c52160c7564d16d0884ae998c62e74ac0e0be883",
+      "current_replay_refs": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-negative-replay.json",
+          "sha256": "sha256:addc4c7f582689d9e896d231ce77353d69af8db2d0960acf592d3e197401ba3f"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-positive-replay.json",
+          "sha256": "sha256:c05327bade1b9eb6b03ee43f9152ef37a5258e41bb78d0f80d531a255c2d67e9"
+        },
+        "readiness": {
+          "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-readiness.json",
+          "sha256": "sha256:4015e7b8754b8ad388f5ab78a174db1281a390b94dc6b9eca33bf907db351f54"
+        }
+      },
+      "named_axioms": {
+        "GeoLean.Proof.Source.OriginalCertificate.meanReport_denotation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.Source.OriginalCertificate.original_request_input": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "MeanReportAudit.exact_mean_report_and_request": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_completion": {
+        "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-audit.json",
+        "revision": "926d26bef50685c6994d62022a1cfff9a71abf41",
+        "sha256": "sha256:2992111e138bd8bc51ad69c3a8861b9b44a03c46769ff785825d809aa169dfd7",
+        "task": "GL-W39-A01-AUDIT"
+      },
+      "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-audit.json",
+      "revision": "6be428d72d457dafb53f0f6a21e34e2c110530c6",
+      "scoped_proposition": "When the selected original certificate requests the exact mean report, the admitted original program and separate request satisfy the grammar and resource limits. The source identity and checked node match the requested report atom. Its real mean report denotation follows under the exact original selected assumptions.",
+      "selected_mean_report_objects": {
+        "GeoLean.Proof.Program": "sha256:93fa430a7c89c3b8b184c7fd3fd9ff43c4dc5d61d9ac7e668dd52843acd4f174",
+        "GeoLean.Proof.Source": "sha256:cbfb27a07a2f354fdda975c6e78c3e4efa03a2cd8b2e6731394ef3fe964badc5",
+        "GeoLean.Statistics.MeanReportSource": "sha256:8d0befac7e8f50f3f224d6cd1f0dd789faab3acaa4e35df538d46dbe43b38600",
+        "GeoLean.Wire.CanonicalRuntime": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e"
+      },
+      "sha256": "sha256:49046f885ea9f2608b259d8617d36e7f44e87703d9797bd900f1421da7d0e259",
+      "shared_scientific_types_import": {
+        "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "source": "lean/GeoLean/General/ScientificTypes.lean",
+        "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "task": "GL-W39-A01-AUDIT",
+      "verified_upstream_object_reference": {
+        "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+      }
+    }
+  ],
+  "status": "COMPLETE_SCOPED_FORMAL_AUDIT",
+  "task": "GL-W40-PIL01-AUDIT",
+  "verified_method_identity": {
+    "compiled_object_sha256": "sha256:23eaadecb841a081d111a47f5918031383e112d83277f1ca2b18ac0c44afad1a",
+    "development_source_revision": "a87e358eb96a399c6f9cfa8fca80f2220ff5d371",
+    "scope": "The installed-independent source replay matches both the original pilot-method implementation bytes and the historically recorded scoped object.",
+    "selected_source_revision": "7f6f35589efcd0cff91e82995aa63fa726304655",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb"
+  }
+}
