@@ -1,0 +1,300 @@
+{
+  "actual_replay": {
+    "for_accumulation": {
+      "compiler_command": {
+        "arguments": [
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "<proof-object>",
+          "<proof-source>"
+        ],
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "returncode": 0
+      },
+      "library_origin": "fresh-local-build",
+      "named_input_axioms": {
+        "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "named_method_axioms": {
+        "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_source_sha256": "sha256:c52e389a555373c4c98ff628a37214a67f87a00386eeb1ee5d0c0dba24ff6ec3",
+      "proof_object_sha256": "sha256:c431d214d30a213b92ecda5ae6ab46991aa170db989ddbd89e78052e5f621cc8",
+      "proof_source_sha256": "sha256:1ce28a3f3964f0a2322e1ec94e5be85da37043122bc0c2d02538109b1dfb097b"
+    },
+    "while_bound_once": {
+      "compiler_command": {
+        "arguments": [
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "<proof-object>",
+          "<proof-source>"
+        ],
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "returncode": 0
+      },
+      "library_origin": "local-cohort-reuse",
+      "named_input_axioms": {
+        "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "named_method_axioms": {
+        "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_source_sha256": "sha256:1a558a6771e4b1e2087c4280697cbce0914699e838f15b7eaa7526290bb288b2",
+      "proof_object_sha256": "sha256:267469174806accef1dc91d445d73c8de322b119ca94054233f685b1a638ed6f",
+      "proof_source_sha256": "sha256:2fbe65aae14a3d4f419ce0dfe97b8dfc8572b20cb4e3b8c094b8acb508b7ea92"
+    },
+    "while_exhaustion": {
+      "compiler_command": {
+        "arguments": [
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "<proof-object>",
+          "<proof-source>"
+        ],
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "returncode": 0
+      },
+      "library_origin": "local-cohort-reuse",
+      "named_input_axioms": {
+        "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "named_method_axioms": {
+        "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_source_sha256": "sha256:b4da3fe5267ba8141a4b669558a226f9b9f898b051094ac669a5a0ce171210d5",
+      "proof_object_sha256": "sha256:fdbb5e40b60218a8c845d3f24dea9b5d3fa973b6ea769da788662cb4e58511d2",
+      "proof_source_sha256": "sha256:7f38f6b24851b777fb8d1c81cf3b2d7dcfdcef29a44af2952613a3bdea7fd116"
+    }
+  },
+  "actual_transport": {
+    "destination": "/private/tmp/geolean-macos-lock.Oc9OeL/restored/data",
+    "entries": 46422,
+    "file_bytes": 4866252655,
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "network_used": false,
+    "passed": true,
+    "project_configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "replay_established": false
+  },
+  "candidate_revision": "2f48930de985ec192a96a9e6770ee3509d95099a",
+  "checker_build": "sha256:ce9ec9b46c46c605a43bee955908c17b646aa54670138b338575bc1a4611690a",
+  "commands": {
+    "fresh_replay": "python3 -B tools/replay_bounded_iteration.py --bundle \"$RESTORED\" --expected \"$MANIFEST_PIN\" --destination \"$REPLAY\" --seconds 240",
+    "negative": "python3 -B tools/proof_environment.py restore --bundle \"$BUNDLE\" --expected \"$MANIFEST_PIN\" --lock-project \"$CHANGED\" --destination \"$DESTINATION\"",
+    "restore": "python3 -B tools/proof_environment.py restore --bundle \"$BUNDLE\" --expected \"$MANIFEST_PIN\" --lock-project \"$SELECTED\" --destination \"$FRESH_DESTINATION\""
+  },
+  "depends_on": [
+    "GL-ENV-MACOS-READY",
+    "GL-ENV-MACOS-FIXTURE-POSITIVE",
+    "GL-KERNEL-POLICY-AUDIT",
+    "GL-LIBRARY-LEASE-AUDIT"
+  ],
+  "fixture": {
+    "bytes": 2921,
+    "path": "release/formal-handoffs/GL-ENV-MACOS/local-macos-lock-fixture-positive.json",
+    "sha256": "sha256:45a80dcb07fbe370dfe6c2b51a83b59a48bcf445b88babca41fd6cd5be83b5cc"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "iteration_refusals": {
+    "changed_source": "INPUT_KERNEL_REJECTED",
+    "wrong_result": "INPUT_KERNEL_REJECTED"
+  },
+  "known_limits": [
+    "Independent current release approval and approved second clean matching host",
+    "Selected artifact identity and installed SciCert qualification on the supported platform",
+    "Source rebuild and compiled-artifact reproducibility under an independently approved offline release configuration"
+  ],
+  "raw_replay": {
+    "bytes": 60075,
+    "path": "release/formal-handoffs/GL-ENV-MACOS/macos-lock-native-iteration-replay.json",
+    "sha256": "sha256:1e939f25e8ad35f891b85e1af27ff41e1673570dd552f12465a9b00fb6c2618d"
+  },
+  "readiness": {
+    "bytes": 5830,
+    "path": "release/formal-handoffs/GL-ENV-MACOS/local-macos-lock-ready.json",
+    "sha256": "sha256:62a3a5a04bc84308afa93a3747001624ba2a65a773e93724c53b66120a3506de"
+  },
+  "registered_restore_stdout_sha256": "sha256:82522491772b5b0cbf9e3c694608b4e5eed5d391b50dcfcb4e1a48846a45aacb",
+  "scope": "A fresh local offline restore under the selected Darwin arm64 manifest and all three exact initial project configuration originals, followed by actual Lean replay using the restored compiler and import data.",
+  "task": "GL-ENV-MACOS-REPLAY-POSITIVE",
+  "upstream_audits": [
+    {
+      "bytes": 23056,
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/local-compiler-output.json",
+      "revision": "2f48930de985ec192a96a9e6770ee3509d95099a",
+      "sha256": "sha256:e92d129f1aedc6b9f04b5e701742c1214fb353fe86db681e8544c3e30d0a3961",
+      "task": "GL-KERNEL-POLICY-AUDIT"
+    },
+    {
+      "bytes": 9758,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-audit.json",
+      "revision": "2f48930de985ec192a96a9e6770ee3509d95099a",
+      "sha256": "sha256:4dac7e66d3e74f53a4aa08c2dc78bf9a7f4c16b3ad12f745cae10bca5839f33d",
+      "task": "GL-LIBRARY-LEASE-AUDIT"
+    }
+  ]
+}
