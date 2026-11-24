@@ -25,7 +25,9 @@ def test_guarded_receipt_names_exact_scope_and_selected_profile():
     assert measured == {role: raw_digest(raw) for role, raw in originals.items()}
     assert scope["law"]["model_premises"] == ["unit-support", "first-moment-one-half"]
     assert scope["evidence"]["assumptions"] == ["global-quadratic-residual-reference"]
-    assert "selected_sound selected_scope" in source
+    assert "selected_scope_authority selected_scope" in source
+    assert "c.declaredLaw.sourceDigest = originals.lawDigest ∧ c.surrogate.Resolved" in source
+    assert "theorem certified : ∃ c, selected = some c ∧ c.scope = scope ∧ c.Claim" in source
     failure, _, failure_scope = uq_guarded_native.render_source(
         profile, originals, pin, budget=Budget(), refusal=True,
     )
