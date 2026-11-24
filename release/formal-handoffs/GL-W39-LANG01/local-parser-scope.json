@@ -267,5 +267,64 @@
       "task": "GL-W39-LANG01-FIXTURE-NEGATIVE",
       "subgoal": "Keep the original 89 bytes, limits, versions and all AST data except the host let-declaration column. Change that one field from 1 to 2 and prove checked host admission returns none while the original bytes still parse."
     }
+  },
+  "negative_fixture": {
+    "task": "GL-W39-LANG01-FIXTURE-NEGATIVE",
+    "depends_on": [
+      "GL-W39-LANG01-SCOPE"
+    ],
+    "positive_fixture_revision": "096dc69af8bfbdeccd4018483be7909f63fa30e9",
+    "fixture": "tests/lean/accept/OriginalParserResult.lean",
+    "baseline_original_sha256": "sha256:b7449c88829952b6f26c83e80355541ab80561435dd9f5b1ce81701609eb1f58",
+    "changed_field": {
+      "path": "HostModule.declarations[0].location.column",
+      "original": 1,
+      "adverse": 2
+    },
+    "expected": "The original source still parses as the same expected native AST. Checked host admission rejects the changed host span. The control derives the host from the positive fixture with one field update, keeping the original bytes, limits, versions and all other AST fields fixed.",
+    "verification": {
+      "command": "LEAN_PATH=VERIFIED_OLEANS:PINNED_IMPORTS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=tests/lean/accept -o PRIVATE_OUTPUT/OriginalParserResult.olean tests/lean/accept/OriginalParserResult.lean",
+      "actual_result": "Lean proved the unchanged native parse and the changed-host none result. Both positive declarations also passed in the same compilation.",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "compiler_flags": [
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "24576"
+      ],
+      "diagnostics_sha256": "sha256:fb8f41d29e89477e4f9be047b3a2cbbf34d36d96dfa43402b3663f7dda8d03f5",
+      "fixture_object_sha256": "sha256:663e1f0c127845f9a53aeed9134412a6f5d75652f5bbf132e3d750a3426e7bfb",
+      "fixture_sha256": "sha256:fa5b39cfd82b35bc688b1682eee3231bffff63d00fdce46d69ed3cb080fdee59",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "named_axiom_audit": {
+        "GeoLean.OriginalParserResultFixture.exact_module_returned": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.OriginalParserResultFixture.exact_original_admitted": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.OriginalParserResultFixture.wrong_host_declaration_column_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "parser_soundness_object_sha256": "sha256:db9218a7ce19897948e74c7d473c4032c88b6f165fa3a0176c66462bc78a1b00"
+    },
+    "next": {
+      "task": "GL-W39-LANG01-READY",
+      "subgoal": "Verify the exact scoped theorem, source identities and fixture commands before local replay. Keep the candidate-bound request open pending the original publication."
+    }
   }
 }
