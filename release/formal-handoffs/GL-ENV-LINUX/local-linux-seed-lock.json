@@ -1,0 +1,87 @@
+{
+  "candidate": "ca260f4447e87820429df95edff344c6668a3091",
+  "checker_build": "sha256:ae3227e4369b153a2ef3b7e4945d3f5f82ce61db18d04f51f3953f5662a67e8e",
+  "compiler_asset_and_binary_hashes": {
+    "bytes": 314,
+    "path": "native-digests",
+    "sha256": "sha256:acba0bdae8b3a6893d70044a45f010d9540dce6a46f4d5e8aa6ce5e4f86d3d2f"
+  },
+  "format": "geolean-linux-seed-lock-check/1",
+  "locks": [
+    {
+      "bytes": 25,
+      "path": "lean-toolchain",
+      "revision": "ca260f4447e87820429df95edff344c6668a3091",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "ca260f4447e87820429df95edff344c6668a3091",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    {
+      "bytes": 407,
+      "path": "lakefile.toml",
+      "revision": "ca260f4447e87820429df95edff344c6668a3091",
+      "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+    }
+  ],
+  "native_isolation": {
+    "network": "loopback-only network namespace",
+    "network_evidence": {
+      "bytes": 323,
+      "path": "build-network.log",
+      "sha256": "sha256:dcee31fcbec3e6c05cc28dd7f68c6ce4dd33ec6c92104c80ecac9d1aac3f79c0"
+    },
+    "platform": "Linux aarch64"
+  },
+  "negative_preflight": {
+    "destination_created": false,
+    "diagnostic": "Environment does not match selected project configuration: lake-manifest.json",
+    "diagnostic_measurement": {
+      "bytes": 1375,
+      "path": "negative.log",
+      "sha256": "sha256:27ac2419c4b2ff0bc331e74b81f609611a8fccdca2477cbdead5d09fcd4113fd"
+    },
+    "fixture": {
+      "bytes": 1205,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-fixture-negative.json",
+      "sha256": "sha256:87383342ed90bf183d3c6ef8af751b9aca0979419690bea9f7323a1b93e91f0f"
+    },
+    "scope": "Local bootstrap compatibility preflight"
+  },
+  "next": "Build GeoLean and GeoLeanExamples with the native pinned seed and exact source, then verify and export the completed selected standalone candidate.",
+  "observed_command": "python3 -B tools/proof_environment.py verify --bundle \"$LINUX_SEED\" --expected \"$SEED_MANIFEST_PIN\" --lock-project \"$CANDIDATE\"",
+  "original_fixture": {
+    "bytes": 4225,
+    "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-fixture-positive.json",
+    "sha256": "sha256:abb552f143171f940c33c3982cdf5b54fa7828b16f0cf85d423ac2e592fd551d"
+  },
+  "original_native_bundle": {
+    "entries": 77092,
+    "file_bytes": 8912283773,
+    "manifest_sha256": "sha256:496320963b10b3e33fb8489578781e9e586128ec0a397436db18a19acbdfd2a7",
+    "passed": true,
+    "project_configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    }
+  },
+  "source": {
+    "bytes": 4683,
+    "path": "tools/replay_linux_environment.py",
+    "sha256": "sha256:63af9cd31ca1087871d5e274d15d597221483119574f02f0928311b5fb72e3fc"
+  },
+  "task": "GL-ENV-LINUX-CHANGE-02"
+}
