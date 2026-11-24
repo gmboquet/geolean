@@ -35,4 +35,19 @@ theorem agreeing_hash_functions_preserve_view : compareViews = true := by decide
 
 #print axioms agreeing_hash_functions_preserve_view
 
+private def changedDigest (input : List UInt8) : String :=
+  if input = vectorPreimage then space.digest else digestFor "" input
+
+private def refusesUnselectedChange : Bool :=
+  match checkOrderedPacketRoot original limits ⟨0, space⟩ inventory 16,
+        confirmPacketRoot changedDigest original limits ⟨0, space⟩ inventory 16 with
+  | .ok view, .error .hashMismatch => decide (view.order = [space] ∧
+      view.requests.map HashRequest.declaredDigest = [space.digest] ∧
+      changedDigest spacePreimage = space.digest ∧ changedDigest vectorPreimage ≠ vector.digest)
+  | _, _ => false
+
+theorem changed_unselected_digest_refuses_confirmation : refusesUnselectedChange = true := by decide +kernel
+
+#print axioms changed_unselected_digest_refuses_confirmation
+
 end GeoLean.ConfirmedGraphHashScopeFixture

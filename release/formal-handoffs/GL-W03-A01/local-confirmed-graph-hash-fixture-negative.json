@@ -1,0 +1,88 @@
+{
+  "depends_on": [
+    "GL-W03-A01-SCOPE"
+  ],
+  "development_compilation": {
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.ConfirmedGraphHashScopeFixture.agreeing_hash_functions_preserve_view": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphHashScopeFixture.changed_unselected_digest_refuses_confirmation": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object": {
+      "bytes": 143912,
+      "sha256": "sha256:148cb4af082daf7ba802d63df900cd2c2590630ef46343e4e8dac68e3d660137"
+    }
+  },
+  "expected": {
+    "changed_only": "Return the already valid space digest for the exact vector preimage after selecting the same original packet.",
+    "decision": "The graph still returns the space view. Whole-inventory confirmation returns hashMismatch.",
+    "independently_measured_digests": [
+      "sha256:ddf491f9216eaaed8bc746c667cca322a0bd2f0a79358c393060c181dc00759f",
+      "sha256:5e01cb9c4f816ef28d70289dc705f57f1facd7cf7cab1aeaf4bf7e540f5ad6ad"
+    ],
+    "packet_object_count": 2,
+    "selected_request_count": 1,
+    "selected_root": {
+      "digest": "sha256:ddf491f9216eaaed8bc746c667cca322a0bd2f0a79358c393060c181dc00759f",
+      "kind": "space",
+      "schema_version": "0.2"
+    }
+  },
+  "fixture": {
+    "bytes": 2665,
+    "path": "tests/lean/accept/ConfirmedGraphHashScope.lean",
+    "sha256": "sha256:eae798e768a72aa18ab95859f2e9d439fe8bc4c1e3ae5458fdca896345dc6252"
+  },
+  "format": "geolean-w03-whole-inventory-hash-fixture/1",
+  "frozen_originals": [
+    {
+      "bytes": 868,
+      "path": "tests/fixtures/graph_confirmation/full-inventory.json",
+      "sha256": "sha256:dac461e6d51ef731d33bd45e638f49f7027da8bd4aa0b5c2c77e0312ab766a5f"
+    },
+    {
+      "bytes": 160,
+      "path": "tests/fixtures/graph_confirmation/space-object.json",
+      "sha256": "sha256:798562ca6719fce169fd520dad49d94d3acbab95afb6dc4802d4726dc1af0f7e"
+    },
+    {
+      "bytes": 200,
+      "path": "tests/fixtures/graph_confirmation/vector-object.json",
+      "sha256": "sha256:47d82bb03ad0d6ec3ea803df2ce2f1f256a73d3e3aa5688b417d0762c8dcbf5b"
+    }
+  ],
+  "implementation": {
+    "bytes": 3492,
+    "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph-hash-implementation.json",
+    "revision": "cbbbc39c6721d60c9527145e0d4ff44b61f07aeb",
+    "sha256": "sha256:66991ab186f38c22b9b0ee7f5e3bf46c1447f03465fa3a724138fed992e37a3c"
+  },
+  "positive_fixture": {
+    "bytes": 2469,
+    "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph-hash-fixture-positive.json",
+    "revision": "03036396a0ec958377772ba7e3e0bef31bb49c50",
+    "sha256": "sha256:5e35f49e8a4097bf765f71132ea2c978d4ce6210c0ff0721194f40ee3544dc5d"
+  },
+  "scope": {
+    "bytes": 3680,
+    "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph-hash-scope.json",
+    "revision": "823e81ebe8823e1eed6d7de393812ffb5b137425",
+    "sha256": "sha256:21587a1cd3e65f849ace0cfc8e1d459e052078ac1c1ef104cdc093dfca8922ae"
+  },
+  "status": "selected_original_whole_inventory_fixture",
+  "task": "GL-W03-A01-FIXTURE-NEGATIVE"
+}
