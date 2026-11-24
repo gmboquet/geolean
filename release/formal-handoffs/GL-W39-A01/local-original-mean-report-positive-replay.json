@@ -105,11 +105,11 @@
   },
   "readiness": {
     "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-readiness.json",
-    "sha256": "sha256:60466c9e4f92f23c5a7fcd7b7b91e6f70e2c7e903dcb7d9a1479cd7fab1bdb76"
+    "sha256": "sha256:4015e7b8754b8ad388f5ab78a174db1281a390b94dc6b9eca33bf907db351f54"
   },
   "remaining": [
     "Candidate-bound original proof, exact request and independent verification of the actual hash provider and leaf records.",
-    "Completion of GL-W06-HANDOFF and GL-W07-A01-HANDOFF and evidence for other scopes."
+    "Match the published GL-W06 and GL-W07-A01 handoffs to the same selected candidate, original request and independently verified environment."
   ],
   "scope": {
     "denotation": "GeoLean.Statistics.MeanReport.Claim.denotation",
