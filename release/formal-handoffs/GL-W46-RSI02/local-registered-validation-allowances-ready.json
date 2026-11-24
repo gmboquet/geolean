@@ -1,0 +1,1119 @@
+{
+  "commands": {
+    "negative": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/RegisteredAllowanceNegative.olean\" tests/lean/accept/RegisteredAllowanceReplay.lean",
+    "owner_build": "\"$LAKE\" build +GeoLean.Validation.RegisteredAllowanceCriteria",
+    "positive": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/RegisteredAllowancePositive.olean\" tests/lean/accept/RegisteredAllowanceReplay.lean",
+    "reader_build": "\"$LAKE\" build +GeoLean.Validation.RegisteredAllowanceReplay",
+    "source_audit": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/RegisteredAllowanceNamed.olean\" .lake/w46-rsi02/RegisteredAllowanceNamed.lean"
+  },
+  "depends_on": [
+    "GL-W46-RSI02-CHANGE-01"
+  ],
+  "development_revision": "dd72fd3368829df5f340859700522119fd379499",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Analysis": {
+        "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+        "source": "lean/GeoLean/Analysis.lean",
+        "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+      },
+      "GeoLean.EventBounds": {
+        "object_sha256": "sha256:b13e3444a71822c446f57a64296d8cb97c81bdd77c59ae711540af4b4fa01410",
+        "source": "lean/GeoLean/EventBounds.lean",
+        "source_sha256": "sha256:b60dd6974a77c2dbed638ba7b95feed280dae53b45535994d0d8292dbce084b9"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+        "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+        "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+        "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+        "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+        "source": "lean/GeoLean/General/PhysicalChart.lean",
+        "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "source": "lean/GeoLean/General/ScientificTypes.lean",
+        "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "GeoLean.Scientific.DimensionSource": {
+        "object_sha256": "sha256:b8067f7c92eb7df62d7d36b681125ba213bf60eeb7c0f4e730276372134f049a",
+        "source": "lean/GeoLean/Scientific/DimensionSource.lean",
+        "source_sha256": "sha256:786b160b0be51f813477494280cd4ea5a89c6eb20a83a483233e644551a9c350"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+        "source": "lean/GeoLean/Scientific/Dimensions.lean",
+        "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      },
+      "GeoLean.Scientific.MeasureCalculation": {
+        "object_sha256": "sha256:f24c1af95f8da3a208934e872263c3cfacfb34dc39c90d9c3ee61d40f5dfe314",
+        "source": "lean/GeoLean/Scientific/MeasureCalculation.lean",
+        "source_sha256": "sha256:1e54b5e2e1690b94050aab3beb5610aafd661f100bd78ec5db66306d41ce5f3e"
+      },
+      "GeoLean.Scientific.MeasureSource": {
+        "object_sha256": "sha256:86f1e08faecf31fd27bde2baad359157e1968f3bf1b30629d3f3ee24f392be89",
+        "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+        "source_sha256": "sha256:0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18"
+      },
+      "GeoLean.Scientific.Measures": {
+        "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+        "source": "lean/GeoLean/Scientific/Measures.lean",
+        "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+        "source": "lean/GeoLean/Scientific/UnitScales.lean",
+        "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+        "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+        "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      },
+      "GeoLean.Statistics.DependentRiskSource": {
+        "object_sha256": "sha256:f825eb463cac3ff0cc0b8db8daf83dfeed3b0186542783120b955266debb1931",
+        "source": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+        "source_sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+      },
+      "GeoLean.Statistics.JointProxyInference": {
+        "object_sha256": "sha256:53f5e176f85c32987b965d2164f0aae319076ef16513ebe73c7ce8f6447f100f",
+        "source": "lean/GeoLean/Statistics/JointProxyInference.lean",
+        "source_sha256": "sha256:38ed1bc7e944e73da08da3ed245da6da34d915506aca235cfb9e1bdecc360b52"
+      },
+      "GeoLean.Statistics.Risk": {
+        "object_sha256": "sha256:de419a72ed03b959a3f9b02194862d0a30fa11021bed59c35fe7c80f0ec4b73e",
+        "source": "lean/GeoLean/Statistics/Risk.lean",
+        "source_sha256": "sha256:92d4a13bb312ccd71216ad7b39994c80f0d0acbe73ee533630f8872d3946f425"
+      },
+      "GeoLean.Statistics.StatisticalProgram": {
+        "object_sha256": "sha256:3d154f4d7e59d0cd5460b6d11a1bb6ab8e321460b320a678e0a4301af3a4e090",
+        "source": "lean/GeoLean/Statistics/StatisticalProgram.lean",
+        "source_sha256": "sha256:4cd9ab565f9c341007638348606fe507695e6657c58f77f61c1e1002eda879d5"
+      },
+      "GeoLean.Statistics.StatisticalProgramMeaning": {
+        "object_sha256": "sha256:cd732789da17d34f5e89622cf20ecaadf2902cb87f68faffa4311b7057032b7c",
+        "source": "lean/GeoLean/Statistics/StatisticalProgramMeaning.lean",
+        "source_sha256": "sha256:4811f882c09a6fc8b44ec2d55e7464b763ba12e1e84dc7e8e0b11ae2125a5b35"
+      },
+      "GeoLean.Statistics.StatisticalProgramReplay": {
+        "object_sha256": "sha256:3fe1a8b75bb3beb16bf664da891efaa1154ccca7f101af2fed4d3b092045aa70",
+        "source": "lean/GeoLean/Statistics/StatisticalProgramReplay.lean",
+        "source_sha256": "sha256:33df2b81b2d1b4b1a0cb490b4a12104804e22643e91edfb3f92d58499e40cd5f"
+      },
+      "GeoLean.Units": {
+        "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+        "source": "lean/GeoLean/Units.lean",
+        "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      },
+      "GeoLean.Validation.AdoptedValidationSource": {
+        "object_sha256": "sha256:24f089ab5e9f9ce1faf02779bc3d2930e032310a2ae2e9fe6e623baf14f47172",
+        "source": "lean/GeoLean/Validation/AdoptedValidationSource.lean",
+        "source_sha256": "sha256:855f4d6489cd4c1dcddefb21e5953a1d286f56fcc1c89c4d31574a8f16aa1e1d"
+      },
+      "GeoLean.Validation.CovarianceFactorReplay": {
+        "object_sha256": "sha256:6d9f0c0c5611a0c6c52c1d554cd7b99f8c2edd5574eab02e8da311febe8b9b25",
+        "source": "lean/GeoLean/Validation/CovarianceFactorReplay.lean",
+        "source_sha256": "sha256:6a1c1983db89defe74c9e9c2af2c259488ca5e5367003000947ea6cc1f05898d"
+      },
+      "GeoLean.Validation.QuantitativeValidationSource": {
+        "object_sha256": "sha256:2dd5f3e0ec1289b69699bee03f2d54c79d6c08a05beab7be30d6f40346af1eff",
+        "source": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+        "source_sha256": "sha256:8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1"
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria": {
+        "object_sha256": "sha256:cfea6238752a2ca41641ee6f2b6c2de7342f565baebbac7326615d8a2ce28670",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+        "source_sha256": "sha256:c5938b6618ded4f49e21755e81b7c9af983b880ccf03a89726fd29003dc7c244"
+      },
+      "GeoLean.Validation.RegisteredAllowanceEvaluation": {
+        "object_sha256": "sha256:e1c7516bbbd1448670188a00d2642b640633f2614c31549cfe321f056ab0da74",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceEvaluation.lean",
+        "source_sha256": "sha256:85b2e3ac6ba045d50dcc3ff13a6dbf8bbc000e81e1a725aeb1300a7282d41945"
+      },
+      "GeoLean.Validation.RegisteredAllowanceEvidence": {
+        "object_sha256": "sha256:21e73f7289927a403866a1a4ddc0d0d29fd34fa0f59ecf034f9551cb89631de0",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceEvidence.lean",
+        "source_sha256": "sha256:18e8d5487963cec0742587d83e77425d2176f7a168ef2e3ada07f2fae6146a9b"
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals": {
+        "object_sha256": "sha256:d70ec1a0d1e839d0b5bfb248c8cd6a462cfdafdf74a363a3515fb64345f11526",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceOriginals.lean",
+        "source_sha256": "sha256:12cb794ee16bf132d3502ae8c314782c1c8a20161b18d3deb0cebaf817da82f3"
+      },
+      "GeoLean.Validation.RegisteredAllowanceOutcome": {
+        "object_sha256": "sha256:376baf34aec50f14e0a8fa6bd940234153a2958c5c8c3bb8700d4c19adc20e79",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceOutcome.lean",
+        "source_sha256": "sha256:143ae2301fd55e3b509cb4440bfca65879d31244bbfdcbcf2b43ec8f0d8a1299"
+      },
+      "GeoLean.Validation.RegisteredAllowanceReplay": {
+        "object_sha256": "sha256:7df87537134cef8353ab45bbc5ec4a8f1803d8f21e0111c0c664d983abb2bf6d",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceReplay.lean",
+        "source_sha256": "sha256:eeb717ce5cfee8f6fdb6bbe928b57a4cf95b2a2b7788ec3747da3575328d9f59"
+      },
+      "GeoLean.Validation.RegisteredAllowanceRevision": {
+        "object_sha256": "sha256:a786385a7fc1acee1bf013a410d62db1f8c3de993a2b5abb6414c5bc92b63ccb",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceRevision.lean",
+        "source_sha256": "sha256:4764b5ab1e32578becc2eb10f846b6be283dc72cf0432a45711db3ed8d2c97a3"
+      },
+      "GeoLean.Validation.RegisteredAllowanceRisk": {
+        "object_sha256": "sha256:e6f58537d014d85ebaaf666152237fc66f0cf085276f60b5de894dfeb1e56632",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceRisk.lean",
+        "source_sha256": "sha256:57b7e1e73402fceedd54f0c77313fe0ee8d5da64e242ea1e14ab65a435244b19"
+      },
+      "GeoLean.Validation.SharedBiasIntersection": {
+        "object_sha256": "sha256:17515ee1283e906aa9a0c2a5581eeaf0cd6caf850598e241e93310e2d7bcb37c",
+        "source": "lean/GeoLean/Validation/SharedBiasIntersection.lean",
+        "source_sha256": "sha256:e607433358be3e07caafb9130f08b7a00c706fd247afac9da55beccdc1a53b45"
+      },
+      "GeoLean.Validation.SharedBiasOriginals": {
+        "object_sha256": "sha256:75fc6d86083e484184c8eabf0affbe976e015fa07bba36bc8800cac83ce86cd6",
+        "source": "lean/GeoLean/Validation/SharedBiasOriginals.lean",
+        "source_sha256": "sha256:6e0b32b2995879c44dea514b48a4f043fa375a437beafff22716471395e08dae"
+      },
+      "GeoLean.Validation.SharedBiasWitness": {
+        "object_sha256": "sha256:1b8cad1ba17bfc2d5b82432832885f58486fdf08cc884e6c6898432725bee6cb",
+        "source": "lean/GeoLean/Validation/SharedBiasWitness.lean",
+        "source_sha256": "sha256:d6030c997da288f66d69053492da0eaa57294631257c588a62c3c7f3e79535a8"
+      },
+      "GeoLean.Validation.SharedBiasWorld": {
+        "object_sha256": "sha256:df7998819f612056ad2d6d7846cfbcb963cf474ef1bccca87a30b02f01688b33",
+        "source": "lean/GeoLean/Validation/SharedBiasWorld.lean",
+        "source_sha256": "sha256:09569bf3e7dbf76e0362c6bb96e132bf60b3eaf8a94393280e67f820f4c115b4"
+      },
+      "GeoLean.Validation.SharedSystematicConsistency": {
+        "object_sha256": "sha256:32ad14481cc921fdd1aa5df60e12b5c0bb9f740c9ca38e7c939c385259c78048",
+        "source": "lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+        "source_sha256": "sha256:1e245006a724b0f2aebf5e832c633f3c8fbd9dd4e877fc9db7668fad2f93ef56"
+      },
+      "GeoLean.Wire.CompletenessSupport": {
+        "object_sha256": "sha256:55206c32d5a0e5ea803c050d0b0f07e709c8121045bd3290ebac3fa4a4c5ed4f",
+        "source": "lean/GeoLean/Wire/CompletenessSupport.lean",
+        "source_sha256": "sha256:81304a16682acc61fb9a5c86af967a2bd8554ba2dabe72c01fb9f73731d5aee2"
+      },
+      "GeoLean.Wire.ContainerCompleteness": {
+        "object_sha256": "sha256:1431ce177384a4dc38027cea6e466a8cfd1054b5089dbf0f923b0244e2e76864",
+        "source": "lean/GeoLean/Wire/ContainerCompleteness.lean",
+        "source_sha256": "sha256:b6028a423d61ba242e6a05d6c64b30a757f112faed977223cbb9b09394dc6b65"
+      },
+      "GeoLean.Wire.Fields": {
+        "object_sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+        "source": "lean/GeoLean/Wire/Fields.lean",
+        "source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+      },
+      "GeoLean.Wire.FormalGrammar": {
+        "object_sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+        "source": "lean/GeoLean/Wire/FormalGrammar.lean",
+        "source_sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+      },
+      "GeoLean.Wire.GrammarCompleteness": {
+        "object_sha256": "sha256:7e983e2036b328ce31dd265e81e75ccda163fe46b9ea7aae5cf698b615c63992",
+        "source": "lean/GeoLean/Wire/GrammarCompleteness.lean",
+        "source_sha256": "sha256:e9a0e95cedd33ba38b02c961bb71c783b69672cff57ef94a463fb9064607f2d5"
+      },
+      "GeoLean.Wire.GrammarLemmas": {
+        "object_sha256": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+        "source": "lean/GeoLean/Wire/GrammarLemmas.lean",
+        "source_sha256": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+      },
+      "GeoLean.Wire.LexicalCompleteness": {
+        "object_sha256": "sha256:74ef1faae8fc95ea98d265c4e92cfd01e347ab1d984fc709ad06db8c96a909d2",
+        "source": "lean/GeoLean/Wire/LexicalCompleteness.lean",
+        "source_sha256": "sha256:27a0b9bb52a4c0735503914ec2268434031bc62cac6585a434548a3650f9c50d"
+      },
+      "GeoLean.Wire.ParserSoundness": {
+        "object_sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+        "source": "lean/GeoLean/Wire/ParserSoundness.lean",
+        "source_sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+      },
+      "GeoLean.Wire.RationalText": {
+        "object_sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+        "source": "lean/GeoLean/Wire/RationalText.lean",
+        "source_sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+      },
+      "GeoLean.Wire.RecursiveSoundness": {
+        "object_sha256": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+        "source": "lean/GeoLean/Wire/RecursiveSoundness.lean",
+        "source_sha256": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+      },
+      "GeoLean.Wire.ResourceSoundness": {
+        "object_sha256": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+        "source": "lean/GeoLean/Wire/ResourceSoundness.lean",
+        "source_sha256": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+      },
+      "GeoLean.Wire.StrictJson": {
+        "object_sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+        "source": "lean/GeoLean/Wire/StrictJson.lean",
+        "source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "direct_external_imports": {
+      "Mathlib.Algebra.BigOperators.Group.List.Basic": {
+        "object_sha256": "sha256:2bb0f04347ee70d436378fcbc58a69c2b66bfd5ccf854b7ddc6b72320ea60f7d"
+      },
+      "Mathlib.Analysis.Calculus.FDeriv.Comp": {
+        "object_sha256": "sha256:62cad1ca09ed23e34be549ff8c774d2452a9af96e63caf08255f5584fe45ea16"
+      },
+      "Mathlib.Analysis.Calculus.FDeriv.Linear": {
+        "object_sha256": "sha256:f07a30a09ec67527b8ce81b4b9b27e86bc76c08b2e68e1a90f948b91103e2a7e"
+      },
+      "Mathlib.Analysis.Complex.Exponential": {
+        "object_sha256": "sha256:acde8ef4c913eff0ff73c873f3e7ab7bd39010bfea0c06a34abec66e7237a9a6"
+      },
+      "Mathlib.Analysis.InnerProductSpace.Dual": {
+        "object_sha256": "sha256:58deb111ffd85e816105547da2efac2163c58a2eda2596a98d7c1c90e7e0b7d4"
+      },
+      "Mathlib.Analysis.InnerProductSpace.PiL2": {
+        "object_sha256": "sha256:5a3e7ff702bb42597fb46c148be3339a52d038d1a03ffee9f3ba2df00bc9a3a4"
+      },
+      "Mathlib.Analysis.Normed.Module.Basic": {
+        "object_sha256": "sha256:5a02352d0da053438e160053d1106039d8c89272b8659920ae762b99d5a3d263"
+      },
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real": {
+        "object_sha256": "sha256:57a183f597474121558adc705897239bfe14e01904e3e4f73063290199995cf8"
+      },
+      "Mathlib.Data.List.Dedup": {
+        "object_sha256": "sha256:e4df36a4768589463a810242ed9bb6a9e9d1d3c86671a8000b19b42196c9a8d0"
+      },
+      "Mathlib.Data.List.Forall2": {
+        "object_sha256": "sha256:1cdf6398c4749af5e5411b39153428c2d45bbf6c67154de3fe8b5c0ccb5ee135"
+      },
+      "Mathlib.Data.List.Perm.Basic": {
+        "object_sha256": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4"
+      },
+      "Mathlib.Data.Rat.Cast.Defs": {
+        "object_sha256": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4"
+      },
+      "Mathlib.Data.Rat.Cast.Order": {
+        "object_sha256": "sha256:fc59c7bb1977e165cb19d9496d8113213ffbf63ef826efa95450dbf15424c8f9"
+      },
+      "Mathlib.Data.Rat.Defs": {
+        "object_sha256": "sha256:f622d27f848ba45eb8cdccd44bc51f1613154056902868593cdbdf4ffe6ba48f"
+      },
+      "Mathlib.Data.Real.Basic": {
+        "object_sha256": "sha256:478dd2568150d38ac061bfdb65b24a71aa79fd0f2dc2cbb45c57ed9ac969bb83"
+      },
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic": {
+        "object_sha256": "sha256:08c6a8d70a448f09ee3cc01627b8259c9e886cd86c30fd26c79b3d9262eae6c5"
+      },
+      "Mathlib.MeasureTheory.Constructions.BorelSpace.Real": {
+        "object_sha256": "sha256:6650e96d464f67aa0ea60a38c4b8e45a407b879c01c0c4e6e25fd691fca44fb2"
+      },
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic": {
+        "object_sha256": "sha256:6598929c75be339e8f2a617ab5f854f89820c71f63f21570dff367af7bbd3200"
+      },
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": {
+        "object_sha256": "sha256:2297e59c9aac4f87e9cdb19882186d79b958a32a2521ac83f0a16b3787d68460"
+      },
+      "Mathlib.MeasureTheory.Measure.Map": {
+        "object_sha256": "sha256:46061b98a84c2932a830ab0dc92582709a480aafd7138373cea60d8337ef3b44"
+      },
+      "Mathlib.Order.Interval.Set.Basic": {
+        "object_sha256": "sha256:b2541f6b33eed7e9aaa5d1adaf09f4bd81fee8683a69adb6fd5d0177c4e7c7d9"
+      },
+      "Mathlib.Probability.Independence.Basic": {
+        "object_sha256": "sha256:c0abc448820e202bcae44bad587ba3717a0b2c42b30bb7e13b0e5d9fb7b7e314"
+      },
+      "Mathlib.Probability.Moments.SubGaussian": {
+        "object_sha256": "sha256:9251236339789f8782c3cd7312df40604d3501abb27a160919e62771a4d81575"
+      },
+      "Mathlib.Probability.Process.Stopping": {
+        "object_sha256": "sha256:170b42cb42a2f1a7c799ef7c8ef30c8d4c9e44d72624719725771c352d3dde18"
+      },
+      "Mathlib.Tactic": {
+        "object_sha256": "sha256:a834c90f55fe9a5870665245d35116b0d5c3674f680a098b5992b06196f64b6a"
+      },
+      "Mathlib.Tactic.Linarith": {
+        "object_sha256": "sha256:2a2bea5f573f67fc75cca3ecdd4d9075427d61ee64e1f8ab9260cae201025005"
+      },
+      "Mathlib.Topology.Instances.Real.Lemmas": {
+        "object_sha256": "sha256:f4a95e4a8951141f8200963b646078fa89eb83d49dbcb57f2af0c6c183159aba"
+      },
+      "Std": {
+        "object_sha256": "sha256:4c2742fb32b6ae4d6f57e1c39b3d1eb47aa161dc265be6d1126630e8acfcec3f"
+      }
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d"
+  },
+  "fixture_preparations": {
+    "negative": {
+      "recorded_as": "GL-W46-RSI02-CHANGE-10",
+      "retained_scope": {
+        "verified_refusals": 25
+      },
+      "satisfies_registered_preparation": "GL-W46-RSI02-FIXTURE-NEGATIVE",
+      "source": "tests/lean/accept/RegisteredAllowanceReplay.lean",
+      "source_revision": "ccc54bb583ab37b533b3f93af4264ed8fb661ecf",
+      "source_sha256": "sha256:50b648d2321faaf7c36d4bbabbb0cb96e76e0b11e9474b2f3feddb68c1544dca"
+    },
+    "positive": {
+      "recorded_as": "GL-W46-RSI02-CHANGE-09",
+      "retained_scope": {
+        "original": {
+          "missing": "unresolved",
+          "rejection_interval": [
+            "2",
+            "3"
+          ],
+          "straddling_interval": [
+            "0",
+            "2"
+          ],
+          "threshold": "1",
+          "threshold_equality_interval": [
+            "0",
+            "1"
+          ],
+          "total_allowance": "2"
+        },
+        "revision": {
+          "conditional_risk_upper": "1/10",
+          "conditional_success_lower": "9/10",
+          "events": 1,
+          "total_allowance": "5",
+          "uses": 2,
+          "within_interval": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "satisfies_registered_preparation": "GL-W46-RSI02-FIXTURE-POSITIVE",
+      "source": "tests/lean/accept/RegisteredAllowanceReplay.lean",
+      "source_revision": "e98109e1ab8263446e868bf87ad197fab36c765e",
+      "source_sha256": "sha256:1145dae9c238b2d67af1b4b08832486d78149beefb8286ec504a27faa2a9cd40"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "historical_evidence": {
+    "archived_record": {
+      "path": "release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances.json",
+      "sha256": "sha256:f87a104e4ff259337772565406f786e5c3700f23d2b9180d37190b3a3d1affdd"
+    },
+    "exact_prior_suite": {
+      "accepted_proofs": 112,
+      "axiom_audits": 369,
+      "candidate": "539a6d8f7e57e59a031415e31dd6a6709cb996f8",
+      "evidence_revision": "00b4d7391716dc600fb097042dd75ad468eb2c64",
+      "expected_rejections": 17,
+      "log_sha256": "sha256:ae956a0c259c53c9260fba69450f98972edb3805745b0bd16f1b72cd7941112a",
+      "status": "passed"
+    },
+    "resolved_historical_phases": [
+      {
+        "artifact": "release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances.json",
+        "revision": "82ea071ad51ae1857922098a74a30cdfb313fad7",
+        "sha256": "sha256:43121194ec18af6428c06981a1d33216c2d9c87baffb72bd70370572fe3d3472",
+        "task": "GL-W46-RSI02-SCOPE"
+      },
+      {
+        "evidence_entry": "scalar_criteria",
+        "retained_scope": "On an ordered released observation interval, strict rejection means every exact residual after the adopted total allowance exceeds the same threshold. Within means every such residual is at or below the threshold. Missing and threshold-straddling intervals stay unresolved. Measurement and discrepancy keep their separate typed original warrants.",
+        "revision": "fb531baed77e3acd9732a748edbee15c1e5eafb2",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+        "source_sha256": "sha256:c5938b6618ded4f49e21755e81b7c9af983b880ccf03a89726fd29003dc7c244",
+        "task": "GL-W46-RSI02-CHANGE-01"
+      },
+      {
+        "evidence_entry": "allowance_risk",
+        "retained_scope": "Each probabilistic role matches its exact event and marginal warrant under the one declared law. On the complement of the joint failure event, both conditional radius bounds apply with coverage at least one minus the frozen family budget. A deterministic warrant applies to every supported world. Reused event identities are charged once by the named risk calculus.",
+        "revision": "66890081d7992459b81a4ef38ca4101b55ab5563",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceRisk.lean",
+        "source_sha256": "sha256:57b7e1e73402fceedd54f0c77313fe0ee8d5da64e242ea1e14ab65a435244b19",
+        "task": "GL-W46-RSI02-CHANGE-02"
+      },
+      {
+        "evidence_entry": "frozen_adoption",
+        "retained_scope": "The original bounded adoption bytes must match the authenticated host selection for protocol, exact candidate/quantity/unit/support/clock/partition, independent evaluation and its opening clock. Successful preflight over the same original bytes can only recover the same four criteria and warrant types. Standard deviation is outside the admitted warrant grammar.",
+        "revision": "6305811dddbee12dca872771cc7ab53f549f4a66",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceOriginals.lean",
+        "source_sha256": "sha256:12cb794ee16bf132d3502ae8c314782c1c8a20161b18d3deb0cebaf817da82f3",
+        "task": "GL-W46-RSI02-CHANGE-03"
+      },
+      {
+        "evidence_entry": "criterion_evidence",
+        "retained_scope": "The exact adopted basis restates the same scope, protocol and criteria before adoption. Its ordered proof sources include each deterministic warrant or law/event/marginal triple and the separate tolerance and threshold rationales. Exact roster checking preserves the host-measured role identity and byte length for every occurrence.",
+        "revision": "6c2e5e92fda923484d7e886c4fcb000dac331855",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceEvidence.lean",
+        "source_sha256": "sha256:18e8d5487963cec0742587d83e77425d2176f7a168ef2e3ada07f2fae6146a9b",
+        "task": "GL-W46-RSI02-CHANGE-04"
+      },
+      {
+        "evidence_entry": "prospective_evaluation",
+        "retained_scope": "The evaluation plan selected by the frozen original matches the same candidate and protocol scope and was registered before adoption. An admitted plan has a nonempty and nonduplicated held-out roster with no original group digest used for fitting. Physical correctness of declared group identities remains a review premise.",
+        "revision": "41d5f604717a4e10eefe1fd0ebecdc8cc1994f53",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceEvaluation.lean",
+        "source_sha256": "sha256:85b2e3ac6ba045d50dcc3ff13a6dbf8bbc000e81e1a725aeb1300a7282d41945",
+        "task": "GL-W46-RSI02-CHANGE-05"
+      },
+      {
+        "evidence_entry": "independent_revision",
+        "retained_scope": "A root plan must omit a previous adoption. A revision names the exact preceding original, advances its clock, uses fresh adoption and evaluation digests, and reserves groups excluded from all fitting and held-out exposure in the checked lineage.",
+        "revision": "e71757ffa22d04b6c8fe2e0aa070ad156da660d0",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceRevision.lean",
+        "source_sha256": "sha256:4764b5ab1e32578becc2eb10f846b6be283dc72cf0432a45711db3ed8d2c97a3",
+        "task": "GL-W46-RSI02-CHANGE-06"
+      },
+      {
+        "evidence_entry": "original_outcome",
+        "retained_scope": "The authenticated scope and clock metadata are checked before admission. The same exact adopted, forecast and released bytes then produce the same scalar decision across any admissible parser limits. Rejection under that contract cannot produce a within-threshold result by applying a different allowance.",
+        "revision": "825ac9d183d3af8f7a22c9fa3d72cace05e7b83d",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceOutcome.lean",
+        "source_sha256": "sha256:143ae2301fd55e3b509cb4440bfca65879d31244bbfdcbcf2b43ec8f0d8a1299",
+        "task": "GL-W46-RSI02-CHANGE-07"
+      },
+      {
+        "evidence_entry": "phased_replay",
+        "retained_scope": "The exported prepare operation requires the same exact original adoption, evidence basis and prospective evaluation before outcome admission. The shared prepared scope is proved with the role-specific frozen criteria. The original lineage, authenticated metadata, and forecast and observation bodies are subsequent inputs.",
+        "revision": "5c7996df87754fc25b297ee64933184cb20764a2",
+        "source": "lean/GeoLean/Validation/RegisteredAllowanceReplay.lean",
+        "source_sha256": "sha256:eeb717ce5cfee8f6fdb6bbe928b57a4cf95b2a2b7788ec3747da3575328d9f59",
+        "task": "GL-W46-RSI02-CHANGE-08"
+      },
+      {
+        "evidence_entry": "original_cases",
+        "retained_scope": {
+          "original": {
+            "missing": "unresolved",
+            "rejection_interval": [
+              "2",
+              "3"
+            ],
+            "straddling_interval": [
+              "0",
+              "2"
+            ],
+            "threshold": "1",
+            "threshold_equality_interval": [
+              "0",
+              "1"
+            ],
+            "total_allowance": "2"
+          },
+          "revision": {
+            "conditional_risk_upper": "1/10",
+            "conditional_success_lower": "9/10",
+            "events": 1,
+            "total_allowance": "5",
+            "uses": 2,
+            "within_interval": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        "revision": "e98109e1ab8263446e868bf87ad197fab36c765e",
+        "source": "tests/lean/accept/RegisteredAllowanceReplay.lean",
+        "source_sha256": "sha256:1145dae9c238b2d67af1b4b08832486d78149beefb8286ec504a27faa2a9cd40",
+        "task": "GL-W46-RSI02-CHANGE-09"
+      },
+      {
+        "evidence_entry": "refusal_controls",
+        "retained_scope": 25,
+        "revision": "ccc54bb583ab37b533b3f93af4264ed8fb661ecf",
+        "source": "tests/lean/accept/RegisteredAllowanceReplay.lean",
+        "source_sha256": "sha256:50b648d2321faaf7c36d4bbabbb0cb96e76e0b11e9474b2f3feddb68c1544dca",
+        "task": "GL-W46-RSI02-CHANGE-10"
+      },
+      {
+        "evidence_entry": "suite_audits",
+        "retained_scope": {
+          "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceCriteria.Radius.bound_outside_failure": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceOriginals.Frozen.criteria_unique": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceOriginals.Planned.excluded_fitting_groups": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.RegisteredAllowanceOriginals.originalsBind_pairwise": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "revision": "539a6d8f7e57e59a031415e31dd6a6709cb996f8",
+        "source": "tests/lean/AxiomAudit.lean",
+        "source_sha256": "sha256:c2ee103d2ef2cee5bf3f0702af897b9441a08871c82b1b06ceee13f80f296500",
+        "task": "GL-W46-RSI02-CHANGE-11"
+      }
+    ]
+  },
+  "observed_preflight": {
+    "exit_code": 0,
+    "log_sha256": "sha256:4f5c7c7a3078244df7c3cf9d99bf364f04758379122bca58eca701e448bfb3ef",
+    "named_source_declarations": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Radius.bound_outside_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Frozen.criteria_unique": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Planned.excluded_fitting_groups": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.groupsDisjoint_sound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.originalsBind_pairwise": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "originals": {
+    "checked_internal_references": 421,
+    "exact_inventory": {
+      "tests/fixtures/registered_allowance/context/candidate.json": {
+        "bytes": 111,
+        "sha256": "sha256:c3c772541d807da02b306a6f3bcae1677a8aab62a88060fecb30ab8c31aea81b"
+      },
+      "tests/fixtures/registered_allowance/context/clock.json": {
+        "bytes": 112,
+        "sha256": "sha256:0ce56fb297dbde6f62f617e828726acc7df686f7583c64b584d2d43cf56802b3"
+      },
+      "tests/fixtures/registered_allowance/context/event.json": {
+        "bytes": 128,
+        "sha256": "sha256:659b28967e40d2719238dbb31e11454967ad3645e9ef7ee1554840979694f1e4"
+      },
+      "tests/fixtures/registered_allowance/context/fit-group.json": {
+        "bytes": 105,
+        "sha256": "sha256:1d0af56d7407e4be1f5e7e7fa7247d8a797849117faf66a66d1ac069ace1c55f"
+      },
+      "tests/fixtures/registered_allowance/context/kilogram.json": {
+        "bytes": 85,
+        "sha256": "sha256:668a8dd12ec3d1f7db4e7327fc7dfc5ada2438a9f66a9bdafd86f225978f4cdd"
+      },
+      "tests/fixtures/registered_allowance/context/law.json": {
+        "bytes": 139,
+        "sha256": "sha256:dfdafad562ad42da5145509714a246871f1b6ee1108024b5f7979226d8f4446d"
+      },
+      "tests/fixtures/registered_allowance/context/marginal.json": {
+        "bytes": 121,
+        "sha256": "sha256:dc807ced4423dd1fb15d3809775a1cd6035b99cb12a93ce3824cf2d30def7b0d"
+      },
+      "tests/fixtures/registered_allowance/context/original-group.json": {
+        "bytes": 116,
+        "sha256": "sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"
+      },
+      "tests/fixtures/registered_allowance/context/original-partition.json": {
+        "bytes": 110,
+        "sha256": "sha256:a16140cf03c16cb7cd8f90c983ea9acdced097de44a47b32b204aee507c1d3b2"
+      },
+      "tests/fixtures/registered_allowance/context/protocol.json": {
+        "bytes": 114,
+        "sha256": "sha256:adb1b6864beca8a009755765cb8dfe8765b401841a6799b1553d6ec7ee3c5f3a"
+      },
+      "tests/fixtures/registered_allowance/context/quantity.json": {
+        "bytes": 103,
+        "sha256": "sha256:aa59e6b80dfe6538379806ea4507a268b800f79a9e6afc27b7ca5d5022c02b48"
+      },
+      "tests/fixtures/registered_allowance/context/reach.json": {
+        "bytes": 130,
+        "sha256": "sha256:ebb3877837633d184aee9242c131e4a3c39dc844927b284448618fabc14bafc5"
+      },
+      "tests/fixtures/registered_allowance/context/revised-group.json": {
+        "bytes": 116,
+        "sha256": "sha256:2810d6d9a9000eca2fb76e0d78fd659a5646a74ea9defd36e2ecfb2e5deedef8"
+      },
+      "tests/fixtures/registered_allowance/context/revised-partition.json": {
+        "bytes": 111,
+        "sha256": "sha256:45645329f198c571f244742b92b38f4f3b095276cb6913f5d40cbe16778ad93f"
+      },
+      "tests/fixtures/registered_allowance/context/sensor.json": {
+        "bytes": 121,
+        "sha256": "sha256:9aae24f762a716be3dc698a507e76c0ebb1d36718a91ebcf5d84739e341f725a"
+      },
+      "tests/fixtures/registered_allowance/context/threshold.json": {
+        "bytes": 112,
+        "sha256": "sha256:297c8476658b470cf66466d8fef6bbdb30db7596f92512e5546670230750cf91"
+      },
+      "tests/fixtures/registered_allowance/context/tolerance.json": {
+        "bytes": 109,
+        "sha256": "sha256:e8f73c9959b2dd8b5b2309a6ab5460a403e6fca098302980a7c148daceaab1a8"
+      },
+      "tests/fixtures/registered_allowance/context/transfer.json": {
+        "bytes": 125,
+        "sha256": "sha256:4fb5a0d4fcbb59d58bdf27e11a5f063409c10de6e639c5c3bc0d9c1c90147f45"
+      },
+      "tests/fixtures/registered_allowance/controls/duplicate-marginals.json": {
+        "bytes": 2836,
+        "sha256": "sha256:45836ebc116db0acaaaad24689c25e344d1ea0e4aefa58ad89148a9503ece767"
+      },
+      "tests/fixtures/registered_allowance/controls/duplicate-plan-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:c4ffa0c8b412d9b63c31ec5c2f276e59057a53699d28d829e532553cb7c41aa7"
+      },
+      "tests/fixtures/registered_allowance/controls/duplicate-plan.json": {
+        "bytes": 1163,
+        "sha256": "sha256:72dea79673add71ac4db1febca5bf4289689cb95ed54867b3be17eb344056e8a"
+      },
+      "tests/fixtures/registered_allowance/controls/empty-plan-adoption.json": {
+        "bytes": 1520,
+        "sha256": "sha256:63b342eaea62c64738f79b5dc1cb1bb9f43d70c699a868b90b77e78a7b343099"
+      },
+      "tests/fixtures/registered_allowance/controls/empty-plan.json": {
+        "bytes": 970,
+        "sha256": "sha256:8e1741a42dc521b6ac051432dde312d00f11a1a0d579928d780650f8b9b52bfc"
+      },
+      "tests/fixtures/registered_allowance/controls/fit-group-release.json": {
+        "bytes": 1097,
+        "sha256": "sha256:6efae6e5c818473f31f84c9fa0f616fd344ac4ac914b41d84d540e43fea4622b"
+      },
+      "tests/fixtures/registered_allowance/controls/foreign-predecessor.json": {
+        "bytes": 2608,
+        "sha256": "sha256:782f362a7a340bb67e29fdbfd721fc87e3802dfb638826a8b0bff5d074574a9d"
+      },
+      "tests/fixtures/registered_allowance/controls/foreign-risk.json": {
+        "bytes": 2608,
+        "sha256": "sha256:2867623ada4964e97f960b6c51611bae7bccf2b7f06a0edfc849867fff5c08ec"
+      },
+      "tests/fixtures/registered_allowance/controls/late-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:c1d93d1339e9a4845129d6c0dbca9beb65ba1bff397af0e6d648fabb1a34cf9c"
+      },
+      "tests/fixtures/registered_allowance/controls/late-basis-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:154f407870746bcf6a754f5ab7e7bd79a8f913b2ea6cf387e9469b406af53dab"
+      },
+      "tests/fixtures/registered_allowance/controls/late-basis.json": {
+        "bytes": 1492,
+        "sha256": "sha256:2d5ec7305a9639543164e2616d4c1e202c569ca9743401e356cdf177c25349ad"
+      },
+      "tests/fixtures/registered_allowance/controls/late-metadata-release.json": {
+        "bytes": 1097,
+        "sha256": "sha256:fdcf3e1f67cdf48874b3c003bac1d50dd023374648398cb82b7dd76d369f98a2"
+      },
+      "tests/fixtures/registered_allowance/controls/late-plan-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:6eb3268eb8dc4a344d95031a3c52c924e086a1cb0d6c049b9a37cea6a2f793fd"
+      },
+      "tests/fixtures/registered_allowance/controls/late-plan.json": {
+        "bytes": 1067,
+        "sha256": "sha256:b560c4175acc4f3581c0e9e4f0683cee6a1d940eccb8b1e41ef3a69607197019"
+      },
+      "tests/fixtures/registered_allowance/controls/negative-tolerance.json": {
+        "bytes": 1522,
+        "sha256": "sha256:bd92488504da57877cbc684389fb341f17bbb513f6e92ca1f5fe985a6594648e"
+      },
+      "tests/fixtures/registered_allowance/controls/other-law.json": {
+        "bytes": 124,
+        "sha256": "sha256:9f357a0b35cd7c8726f657eedb9334765b3e5f1aaee2ea09bdffb811a302bdc8"
+      },
+      "tests/fixtures/registered_allowance/controls/overlap-plan-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:7f582ae8e658b3c642962ece595fc450e58c07bd1d44f44ad49d0f50703bd59a"
+      },
+      "tests/fixtures/registered_allowance/controls/overlap-plan.json": {
+        "bytes": 1066,
+        "sha256": "sha256:b3b8b92334e15eddc528021c753f6027528a17ae7194f670c07d11d7293c0dc1"
+      },
+      "tests/fixtures/registered_allowance/controls/reused-revision-adoption.json": {
+        "bytes": 2608,
+        "sha256": "sha256:58ba5b8fcde719d7bad202e88a4d09418921cd8f0d12b88d8cc89fe4be6913c2"
+      },
+      "tests/fixtures/registered_allowance/controls/reused-revision-plan.json": {
+        "bytes": 1067,
+        "sha256": "sha256:29f69a32f5e22bd7f2bd691f55ca4d3b5a41e13f76cc8ac103a0385fcde68e2a"
+      },
+      "tests/fixtures/registered_allowance/controls/reversed-release.json": {
+        "bytes": 1097,
+        "sha256": "sha256:23469ba497b04cd9db84b64cab350684a5ef02230ab7bf1eb0a52060089efad8"
+      },
+      "tests/fixtures/registered_allowance/controls/standard-deviation.json": {
+        "bytes": 1511,
+        "sha256": "sha256:87e3460b218744db9e40242a95ea7c44fbbebfefda0a83d601555257b5e7132d"
+      },
+      "tests/fixtures/registered_allowance/controls/wrong-basis-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:c4a69081f5c56bdbfbdafef881bbb5db05808e586bfeb7d8817df2903a7f829e"
+      },
+      "tests/fixtures/registered_allowance/controls/wrong-basis.json": {
+        "bytes": 1491,
+        "sha256": "sha256:ead1705116c0518874646317991faa3fd37ab3ee333171c247591bb096be5e69"
+      },
+      "tests/fixtures/registered_allowance/controls/wrong-unit-forecast.json": {
+        "bytes": 851,
+        "sha256": "sha256:1b2d30bf83193ff4f251813528c8f3a2df80f01f1a2c5ae3e6a0bbe6b4db2cb5"
+      },
+      "tests/fixtures/registered_allowance/original/adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"
+      },
+      "tests/fixtures/registered_allowance/original/basis.json": {
+        "bytes": 1491,
+        "sha256": "sha256:bea78ec9b3eaf9d50844e2de9acd5cff95af1a9d1bdf27775395b68c718012df"
+      },
+      "tests/fixtures/registered_allowance/original/evaluation.json": {
+        "bytes": 1066,
+        "sha256": "sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"
+      },
+      "tests/fixtures/registered_allowance/original/forecast.json": {
+        "bytes": 850,
+        "sha256": "sha256:606cae0476a38e7fbb73609acd2b1ae1bdb3add4a95abd225d7cf8529386079d"
+      },
+      "tests/fixtures/registered_allowance/original/release-missing.json": {
+        "bytes": 1072,
+        "sha256": "sha256:a8bd00e14e136a1679202aadab623e59816e461a6744e0388252dc36c39fb246"
+      },
+      "tests/fixtures/registered_allowance/original/release-rejected.json": {
+        "bytes": 1097,
+        "sha256": "sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"
+      },
+      "tests/fixtures/registered_allowance/original/release-threshold-equality.json": {
+        "bytes": 1097,
+        "sha256": "sha256:805fed5ca5ea73c97afad21ab7b8ddd567fdf2675464cab27ddfc5be48fd5898"
+      },
+      "tests/fixtures/registered_allowance/original/release-unresolved.json": {
+        "bytes": 1097,
+        "sha256": "sha256:49438e696a54c1cce7f6fd440ebcc35ce9d37f046a68a45fa29d45a75e9c6005"
+      },
+      "tests/fixtures/registered_allowance/revised/adoption.json": {
+        "bytes": 2608,
+        "sha256": "sha256:09f885aa729d8071db05fc49c104ef6298a00dc0cea06764512f54c2ac06205d"
+      },
+      "tests/fixtures/registered_allowance/revised/basis.json": {
+        "bytes": 1920,
+        "sha256": "sha256:b184d08ea8ec928923bf1a84148ae57a5d77b25af7e79c07c9bee16508c9e224"
+      },
+      "tests/fixtures/registered_allowance/revised/evaluation.json": {
+        "bytes": 1067,
+        "sha256": "sha256:58f06d5fc7121d22b418f97717a3a14e76abdd5316c10c3cd5f946176ca35232"
+      },
+      "tests/fixtures/registered_allowance/revised/forecast.json": {
+        "bytes": 850,
+        "sha256": "sha256:ad852b9b377e345b1055ac961a226970c6ac80bbf41a96ff585085dbbc78742c"
+      },
+      "tests/fixtures/registered_allowance/revised/release.json": {
+        "bytes": 1097,
+        "sha256": "sha256:31b52a28bfa483637c7177d9a7f90aeef1b65c13db13cb5bdf10c1af9591c15e"
+      }
+    },
+    "identity_recipe": "Read every pinned original as bytes and verify length and SHA-256. For each exact bytes-and-sha256 pair in the JSON tree, require that it matches a retained original document.",
+    "original_paths": 56
+  },
+  "remaining": [
+    "Original signed pre-outcome allowance adoption in the exact physical units, candidate and support.",
+    "Independently selected real measurement and structural witnesses, and any genuinely adopted probability law and risk.",
+    "Fresh independently adopted evaluation if a validation criterion is revised.",
+    "Candidate-bound external receiver input, or a named absence of adopted field and release originals."
+  ],
+  "scope": {
+    "contract": "geolean-registered-validation-allowances/1",
+    "method": "Reuse the original adopted scalar excess arithmetic. Check deterministic and model-conditional probabilistic radii as distinct registered warrant types with same-law risk accounting. Reopening the old contract requires the exact originally adopted criteria. A revision requires a different selected original and independent subsequent evaluation.",
+    "owner_source": "lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/AdoptedValidationSource.lean": {
+        "declarations": [
+          "replay",
+          "excessBand",
+          "excessBand_sound"
+        ],
+        "sha256": "sha256:5298d98099d7d8b0b516fd6e58a8858ad35e990ffa4e391d6f795d16d72cfca5"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Original signed pre-outcome allowance adoption in the exact physical units, candidate and support.",
+      "Independently selected real measurement and structural witnesses, and any genuinely adopted probability law and risk.",
+      "Fresh independently adopted evaluation if a validation criterion is revised."
+    ],
+    "target": "The selected original validation criterion binds each measurement and discrepancy radius, tolerance, decision threshold and physical support before held-out availability."
+  },
+  "status": "READY_FOR_SCOPED_FORMAL_REPLAY",
+  "task": "GL-W46-RSI02-READY",
+  "upstream_replay_audit": {
+    "matched_adopted_criterion_predecessor": {
+      "object_sha256": "sha256:24f089ab5e9f9ce1faf02779bc3d2930e032310a2ae2e9fe6e623baf14f47172",
+      "source": "lean/GeoLean/Validation/AdoptedValidationSource.lean",
+      "source_sha256": "sha256:855f4d6489cd4c1dcddefb21e5953a1d286f56fcc1c89c4d31574a8f16aa1e1d"
+    },
+    "registered_replay_audit": {
+      "applicability": "The exact W38 original-byte and dependent lookup audit supplies a scoped parser and reference precedent. The separate W46 registered source proves the exact frozen quantitative criteria and independent later evaluation on selected local originals.",
+      "audit_entry": "scoped_audit",
+      "named_signature_audits": {
+        "GeoLean.W38StatementSignature.children": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.codec": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.graphLogical": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.graphRead": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.logical": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.originalBytes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.proposition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.statement": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+      "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+      "scope": "The original byte, syntax, graph lookup, and reference-free logical elaboration statements match their checked signatures. The exact dependent typing index is preserved for the selected logical statement.",
+      "scoped_source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639",
+      "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5",
+      "shared_byte_decoder_source": {
+        "GeoLean.Wire.Fields": {
+          "audited_source_sha256": "sha256:bf3b085406a52c1e3df200965768310bf56ad11be053b91940a8add412c2be28",
+          "current_source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
+          "source": "lean/GeoLean/Wire/Fields.lean",
+          "unchanged_decodeBytes_and_soundness_sha256": "sha256:38b531e1410aff6f8527f7f750df5172305ac830d3e9bc2a923fef6a2cdc01bb"
+        },
+        "GeoLean.Wire.FormalGrammar": {
+          "sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+          "source": "lean/GeoLean/Wire/FormalGrammar.lean"
+        },
+        "GeoLean.Wire.ParserSoundness": {
+          "sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+          "source": "lean/GeoLean/Wire/ParserSoundness.lean"
+        },
+        "GeoLean.Wire.RationalText": {
+          "sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+          "source": "lean/GeoLean/Wire/RationalText.lean"
+        }
+      },
+      "signature_source_revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+      "task": "GL-W38-A01-AUDIT"
+    }
+  }
+}
