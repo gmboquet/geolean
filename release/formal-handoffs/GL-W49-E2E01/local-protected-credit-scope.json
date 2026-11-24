@@ -1,0 +1,112 @@
+{
+  "base_revision": "bee38eb03f9c4a82ce2c6df803206ae0ddb61263",
+  "continuation": {
+    "action": "Compose the exact protected-byte replay and declared validity with existing partition, exposure, idempotence and withdrawal theorems. Preserve subsequent original-custody proof routes.",
+    "build_command": "lake build +GeoLean.RecordedRun",
+    "depends_on": [
+      "GL-W49-E2E01-SCOPE"
+    ],
+    "expected": "Compile and audit the selected theorem and exercise the retained historical archive and exact synthetic replay and withdrawal.",
+    "source": "lean/GeoLean/RecordedRun.lean",
+    "task": "GL-W49-E2E01-CHANGE-01"
+  },
+  "depends_on": [],
+  "fixture_selection": {
+    "historical": {
+      "archive": {
+        "path": "tests/fixtures/fixed_campaign_lineage/retained-ledger.tar.xz",
+        "sha256": "sha256:ad04c659dc972aa9661d66a735f01873e8948ae7d21124d39d19bcddbf0ce5f6"
+      },
+      "audit_events": 3844,
+      "original_sha256": {
+        "sample_and_exposure_ledger.json": "sha256:6c1a69fc9f19522e9456f015f492278a87b6142b8f5da4e9f0a62be7bb84ae95",
+        "sample_and_exposure_ledger.sqlite": "sha256:a8823be15636a0c9f18da24586c99f86bad60cb7cc4be00721cd1e708aeb0c53"
+      },
+      "prior_local_replay": {
+        "path": "release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json",
+        "sha256": "sha256:7cfbc9872cb19456c16735bcb78d1109304ef34a107ff5043d63815f8ebaa9c3"
+      },
+      "projection_sha256": "sha256:1b950f970f376c22b9e10a999c824edf693306f6f838286053d3f94eec4ff0c2",
+      "records": 768,
+      "slots_per_partition": 256
+    },
+    "paired_control": "Change only the confirmation exposure's parents array from empty to the original fit observation source0. The native checker must refuse this derived-source alias at protected projection admission.",
+    "synthetic": {
+      "after_withdrawal": [],
+      "expected_reward_identities": [
+        "reward0"
+      ],
+      "expected_sample_identities": [
+        "source0",
+        "source1",
+        "source2"
+      ],
+      "expected_statuses_in_order": [
+        "COMPLETED",
+        "FAILED",
+        "ABORTED"
+      ],
+      "path": "tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json",
+      "sha256": "sha256:8636b9a4e6f2bb19dfc81bf4c5873721f1a4f35b1daaf77380659547d5bb46f9",
+      "withdraw_key": "source0"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_contract": {
+    "host_boundary": "The verifier selects and authenticates the original recorder bytes and the current withdrawal list. The Lean result is scoped to the exact decoded declared campaign.",
+    "lean_projection": "geolean-fixed-campaign-projection/1",
+    "protected_profile": "FixedCampaign.replayProtected",
+    "recorded_protocol": "scicert-controlled-fixed-n-protocol/0.1",
+    "recorded_report": "scicert-e2e-controlled-fixed-n-ledger-report/0.1"
+  },
+  "proposition": {
+    "name": "GeoLean.RecordedRun.protected_campaign_replay_retains_declared_credit",
+    "proof_inputs": [
+      "GeoLean.RecordedRun.FixedCampaign.replayProtected_sound",
+      "GeoLean.RecordedRun.FixedCampaign.replay_sound",
+      "GeoLean.RecordedRun.FixedCampaign.protected_feedback_follows_every_exposure",
+      "GeoLean.RecordedRun.FixedCampaign.replay_no_new_samples",
+      "GeoLean.RecordedRun.FixedCampaign.replay_no_new_credit",
+      "GeoLean.RecordedRun.FixedCampaign.noncompleted_excludes_credit",
+      "GeoLean.RecordedRun.FixedCampaign.withdrawn_excludes_credit"
+    ],
+    "statement": "An accepted original-byte protected campaign has distinct declared partition identities and every declared exposure before all declared feedback. Repeating its rows leaves the recorded sample identities and retained completed reward identities unchanged for any supplied withdrawal list. A registered noncompleted row has no retained reward. For a declared row whose credit inputs include a supplied withdrawn key, its reward remains absent even after replay.",
+    "status": "selected for CHANGE-01"
+  },
+  "remaining_premises": [
+    "SciCert's campaign recorder and acquisition owners must supply the actual selected current frozen generation, signed chronological ledger, original observations and held-out request. A recorded seed or word transcript alone leaves current independent acquisition and sampling validity open.",
+    "Independent source-family authority must establish exposure and lineage beyond the selected projection, including transformed aliases and any undeclared retries or crashes. The installed shared-FEM candidate and release trust remain separate prerequisites."
+  ],
+  "retained_implementation_continuations": {
+    "GL-W49-E2E01-CHANGE-02": {
+      "path": "release/formal-handoffs/GL-W49-E2E01/local-archived-attestations.json",
+      "sha256": "sha256:ee99a6107ab7c78a384f71d494e1fb35f7deb634e9301de5903dcbc2fae39378"
+    },
+    "GL-W49-E2E01-CHANGE-03": {
+      "path": "release/formal-handoffs/GL-W49-E2E01/local-protected-feedback-boundary.json",
+      "sha256": "sha256:b02482c6ae3a5724e2d5ad75fade5408f03a2c10064899484e00710528a50473"
+    },
+    "GL-W49-E2E01-CHANGE-04": {
+      "path": "release/formal-handoffs/GL-W49-E2E01/local-witnessed-chronology.json",
+      "sha256": "sha256:c276c311cc9495962d4d02d8b045ea00d79eb97de645c470e67ad75e61a3c420"
+    },
+    "GL-W49-E2E01-CHANGE-05": {
+      "path": "release/formal-handoffs/GL-W49-E2E01/local-confirmation-words.json",
+      "sha256": "sha256:ef1e8db3fcd9fe16f50ce60137ad5acd0be8fb81ef8e18a53ee0cacb0cb6bf6c"
+    },
+    "GL-W49-E2E01-CHANGE-06": {
+      "path": "release/formal-handoffs/GL-W49-E2E01/local-witnessed-original-intake.json",
+      "sha256": "sha256:8cb0e5de14e85875e499459cbf058504ac4788a2eecfe585c0a0cc5a324cc75e"
+    }
+  },
+  "scope": "Replay the fixed-count recorded E2E realization under the protected feedback profile. Preserve the separate declared fit, calibration and confirmation identities, exposure before feedback and exact replay idempotence. Apply withdrawal to the same declared credit inputs.",
+  "source": "lean/GeoLean/RecordedRun.lean",
+  "source_sha256": {
+    "lean/GeoLean/RecordedRun.lean": "sha256:86d98cdbe267f5956e1ee87af5f800be00c1b74ac472ade60cf8cd029d4617ee",
+    "lean/GeoLean/RecordedRun/FixedCampaign.lean": "sha256:9fefbf40b1c9df94d9cd0fedd2f523b5cded02acf776c44b604a9509c5174f79",
+    "tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json": "sha256:8636b9a4e6f2bb19dfc81bf4c5873721f1a4f35b1daaf77380659547d5bb46f9",
+    "tests/lean/accept/FixedCampaignLineage.lean": "sha256:4416809f25626fad1cc7b64f2fc9212ee8aee5a1a7dc69aa1e05a3290c08e276",
+    "tools/replay_fixed_campaign.py": "sha256:fd84d61b8075c0db9797a110b5a326403b011cde43f605003c8e8e51c0a1db69"
+  },
+  "task": "GL-W49-E2E01-SCOPE"
+}
