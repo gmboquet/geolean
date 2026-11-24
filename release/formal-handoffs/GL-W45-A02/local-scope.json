@@ -1,0 +1,181 @@
+{
+  "declaration": "GeoLean.UQ.PosteriorSource.OriginalCertificate.approximate_expectation_eq",
+  "depends_on": [],
+  "editable_source_before_change": {
+    "bytes": 24814,
+    "path": "lean/GeoLean/UQ/PosteriorSource.lean",
+    "sha256": "sha256:f2c95a3107501741113497697a25889242e9435233167de2508d338d58fab8ff"
+  },
+  "format": "geolean-local-task-scope/1",
+  "historical_record": {
+    "bytes": 57556,
+    "path": "release/formal-handoffs/GL-W45-A02/local-continuous-uq.json",
+    "sha256": "sha256:2098c100ce7b2ffe1ebea4e73f876e0bc7af800b541e5dd153cfb66066db6899"
+  },
+  "historical_record_commit": "60246a196b4b963e1da8d73a834b1463275dc35b",
+  "input_contract": {
+    "likelihood": "scicert-uq-source-artifact/0.2 likelihood/v2",
+    "prior": "scicert-uq-source-artifact/0.2 input-law/v2",
+    "rational_bit_limit": 256,
+    "request": "scicert-uq-request/0.2 continuous-posterior/v2",
+    "source": "scicert-uq-certificate/0.1 continuous-posterior/v2"
+  },
+  "obligation": "For the same typed Application and original certificate as the admitted continuous posterior, the actual test expectation under the normalized approximate likelihood equals the original approximate unnormalized first moment divided by its positive original normalizer.",
+  "originals": {
+    "dual": {
+      "bytes": 456,
+      "sha256": "sha256:b5339e73be60e7c29bb2bf1bf8b842790e72b19bfed95ec00b9d604b525f8c6b"
+    },
+    "endpointDual": {
+      "bytes": 455,
+      "sha256": "sha256:0441169d3cabf3cbdc2036afb58e6dda95c4f1aa3ee8f88c6ff07c41e077ccaa"
+    },
+    "endpointRequest": {
+      "bytes": 299,
+      "sha256": "sha256:de972e4f4340086d3638a951d26ce31db3b4300048d1e80d79a009c9e972df4b"
+    },
+    "endpointSource": {
+      "bytes": 1313,
+      "sha256": "sha256:ffef4287f6fc6c6be98409878a8ad14e34de2c9275e6c0c071d850a130403945"
+    },
+    "likelihood": {
+      "bytes": 499,
+      "sha256": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90"
+    },
+    "posteriorLaw": {
+      "bytes": 253,
+      "sha256": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"
+    },
+    "posteriorRequest": {
+      "bytes": 300,
+      "sha256": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72"
+    },
+    "posteriorSource": {
+      "bytes": 1463,
+      "sha256": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+    },
+    "robustLaw": {
+      "bytes": 262,
+      "sha256": "sha256:83bee42f404191727693c4aed6678050d5808bfd0163c7d954622d33c1bc533f"
+    },
+    "robustRequest": {
+      "bytes": 299,
+      "sha256": "sha256:4e02721b75cee9edb37cfba5b0f5627c06631d4de8a60f8e9bbe4191b84575e8"
+    },
+    "robustSource": {
+      "bytes": 1314,
+      "sha256": "sha256:2a54b394c53de53621e319f114bb497c3f9ae6c7d19e13569884d9ecaec73326"
+    },
+    "zeroRequest": {
+      "bytes": 300,
+      "sha256": "sha256:41746cea488df51043f6e17ad82fbfaf824700b95a6c412523fdb26f34da824b"
+    },
+    "zeroSource": {
+      "bytes": 1463,
+      "sha256": "sha256:66603ac9ee9685701522eef0c61d3626d53723558607fef649ea27c754148054"
+    }
+  },
+  "registered_local_case": {
+    "approximate_normalizer": "1",
+    "approximate_unnormalized_first_moment": "1/2",
+    "atomless": true,
+    "computed": "51/100",
+    "domain": [
+      "0",
+      "1"
+    ],
+    "exact_error": "13/6300",
+    "exact_mean": "32/63",
+    "exact_normalizer": "21/20",
+    "exact_unnormalized_first_moment": "8/15",
+    "requested_upper": "3/25"
+  },
+  "remaining_premises": [
+    "Independently select the actual prior, exact and approximate likelihoods, and test; establish nonnegativity, positive normalization, integrability and all four projection integrals on that prior.",
+    "Bind the verified computed approximation and both numerical channel contributions to the actual producer run, including the exact W41 solver correspondence.",
+    "The continuous robust profile independently needs an adopted objective, compact domain, exact affine moment level, and their applicability to the chosen population law.",
+    "Obtain the installed SciCert candidate, signed original application and compatible GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF before external formal delivery."
+  ],
+  "retained_fixture": {
+    "bytes": 22570,
+    "path": "tests/lean/accept/ContinuousUQ.lean",
+    "sha256": "sha256:de7d116024ec6f2ac5411b4903863b44ad42c827fb136cb7b6ca6fc2f593da3a"
+  },
+  "retained_global_cases": {
+    "partitioned": {
+      "attained": {
+        "dual_upper": "1/2",
+        "end_to_end_upper": "11/20",
+        "feasible": "1/2",
+        "gap": "0",
+        "moment": "1/2",
+        "residual_samples": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2"
+            ]
+          ],
+          [
+            [
+              "1/2",
+              "1/2"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "weight_sum": "1"
+      },
+      "feasible": {
+        "dual_upper": "1/2",
+        "end_to_end_upper": "11/20",
+        "feasible": "0",
+        "gap": "1/2",
+        "moment": "1/2",
+        "residual_samples": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2"
+            ]
+          ],
+          [
+            [
+              "1/2",
+              "1/2"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "weight_sum": "1"
+      }
+    },
+    "single_quadratic": {
+      "attaining_law": "Dirac at 1/2",
+      "domain": [
+        "0",
+        "1"
+      ],
+      "exact_global_dual_upper": "0",
+      "feasible_value": "0",
+      "fixed_first_moment": "1/2",
+      "requested_upper": "1/100",
+      "uniform_law_objective": "-1/12"
+    }
+  },
+  "task": "GL-W45-A02-SCOPE"
+}
