@@ -62,7 +62,7 @@ private def requireOriginal (hash : Hasher) (blocked : List String) (pin : Strin
   guard (raw.length ≤ 1048576 ∧ Pinned hash raw pin)
   return raw
 
-private def criteria? (value : Value) : Option Criteria := do
+def criteria? (value : Value) : Option Criteria := do
   let fields ← Fields.object? ["raw_tolerance_bp_years", "adjusted_tolerance_bp_years",
     "maximum_reported_interval_width_bp_years"] value
   let raw ← fields.lookup "raw_tolerance_bp_years" >>= Fields.rational? 4096
@@ -111,7 +111,16 @@ private structure AnchorInput where
   releaseRow : ReleaseRow
   criteria : Criteria
 
+structure Context where
+  profile : String
+  releaseId : String
+  chronologyDigest : String
+  calibrationDigest : String
+  timeRegistration : Value
+  depthRegistration : Value
+
 private structure Prepared where
+  context : Context
   chart : Chart
   anchors : List AnchorInput
   nonwithheld : List ControlRef
@@ -159,7 +168,9 @@ private def prepare (hash : Hasher) (limits : Limits) (permit : Admission) (orig
     "events", "contrasts"]) originals.chronology limits
   literalAt chronology "format" "scicert-joint-chronology-request/1"
   let _ ← chronology.lookup "request_id" >>= identifier?
-  let chart ← chart? (← registration.lookup "time_registration") (← registration.lookup "depth_registration")
+  let timeRegistration ← registration.lookup "time_registration"
+  let depthRegistration ← registration.lookup "depth_registration"
+  let chart ← chart? timeRegistration depthRegistration
   let anchors ← registration.lookup "anchors" >>= Fields.array? anchor?
   let names := anchors.map Anchor.control
   guard (0 < anchors.length ∧ anchors.length ≤ 64 ∧ names.Nodup ∧ (anchors.map Anchor.position).Nodup)
@@ -219,7 +230,8 @@ private def prepare (hash : Hasher) (limits : Limits) (permit : Admission) (orig
   guard (families.Nodup ∧ (families.all fun family => !(permit.exposedFamilies ++ eventFamilies).contains family))
   guard ((controls ++ worksheets).all (fun pin => !blocked.contains pin) &&
     worksheets.all (fun pin => !controls.contains pin))
-  return ⟨chart, inputs, nonwithheld, partition, method⟩
+  return ⟨⟨profile, releaseId, chronologyPin, calibration, timeRegistration, depthRegistration⟩,
+    chart, inputs, nonwithheld, partition, method⟩
 
 structure Comparison where
   control : String
@@ -235,6 +247,7 @@ structure Comparison where
   original : Position
   calendar : Position
   observed : Interval
+  criteria : Criteria
   result : Score
 
 private def producerRow {hash selected request sectionRaw service limits}
@@ -256,14 +269,16 @@ private def projection (chart : Chart) (input : AnchorInput) (row : Position)
   let shifted := chart.calendarPosition row
   return ⟨input.source.name, input.source.source, input.releaseRow.worksheet, dated.location.family,
     dated.calibrationGroup, chart.sectionName, chart.sourceDatum, chart.targetDatum, input.anchor.side, depth,
-    row, shifted, dated.observation, score shifted dated.observation input.criteria⟩
+    row, shifted, dated.observation, input.criteria, score shifted dated.observation input.criteria⟩
 
 structure CheckedAnchors (hash : Hasher) (permit : Admission) (originals : Originals) where
   rootsPinned : ∀ root ∈ originals.proofRoots permit, Pinned hash root.1 root.2
+  context : Context
   comparisons : List Comparison
 
 private structure Preflight (hash : Hasher) (permit : Admission) (originals : Originals) where
   rootsPinned : ∀ root ∈ originals.proofRoots permit, Pinned hash root.1 root.2
+  context : Context
   chart : Chart
   anchors : List (AnchorInput × Position)
 
@@ -286,7 +301,7 @@ private def preflight {hash selected request sectionRaw service limits}
     return dated
   let fitFamilies := fitted.map (·.location.family)
   guard (plan.anchors.all fun input => !fitFamilies.contains input.selection.family)
-  return ⟨fun root present => (rootsPinned root present).2, plan.chart, plan.anchors.zip rows⟩
+  return ⟨fun root present => (rootsPinned root present).2, plan.context, plan.chart, plan.anchors.zip rows⟩
 
 /-- Permit the exact withheld originals only after validating original
 forecast evidence. The pairs are the dating record and worksheet digests. -/
@@ -308,7 +323,7 @@ def compareOriginals {hash selected request sectionRaw service limits}
     let dated ← get input.source.source >>= fun raw => Fields.decodeBytes datedControl? raw limits
     let _ ← get input.releaseRow.worksheet
     projection ready.chart input row dated
-  return ⟨ready.rootsPinned, output⟩
+  return ⟨ready.rootsPinned, ready.context, output⟩
 
 theorem compareOriginals_requires_permit {hash selected request sectionRaw service limits}
     (checked : CheckedSection hash selected request sectionRaw service limits)
