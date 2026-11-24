@@ -1,0 +1,58 @@
+{
+  "baseline": {
+    "path": "release/formal-handoffs/GL-W46-LANG01/local-scientific-layer-fixture-positive.json",
+    "revision": "7d5d0d95e4170189606e90c354f2561985383425",
+    "sha256": "sha256:d146ce1db9509230f944288cc34a9174ebfd6d5c03eea878e35512f526ce8353",
+    "task": "GL-W46-LANG01-FIXTURE-POSITIVE"
+  },
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "private/prepare-negative/fixture.olean",
+    "tests/lean/accept/ScientificLayerReceiptNegative.lean"
+  ],
+  "contrast": {
+    "all_other_bytes_preserved": true,
+    "field": "evidence.verification.results.local_censored_assessment.empirical_qualification_established",
+    "original": false,
+    "variant": true
+  },
+  "depends_on": [
+    "GL-W46-LANG01-SCOPE"
+  ],
+  "exit_status": 0,
+  "expected": "none",
+  "fixture": "tests/lean/accept/ScientificLayerReceiptNegative.lean",
+  "fixture_object_sha256": "sha256:3e25486644eec2b473f5b1074a35351453924e688e5a9701bc44358e2aa8d1dc",
+  "fixture_sha256": "sha256:8c8b6d4bec685efd2cd519b6a6099d9c7878d95bfd364732d2391d92a292dc5a",
+  "named_audit": {
+    "GeoLean.ScientificLayerReceiptNegativeFixture.rejects_replay_promoted_to_qualification": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_log_sha256": "sha256:717a73a7eaf4f4ba52232a2e5d6679eb4806d26a1bee6ea52189400e7ec4ba11",
+  "original": "release/formal-handoffs/GL-W46-LANG01/fixtures/forged-qualification.json",
+  "original_bytes": 3275,
+  "original_sha256": "sha256:feb2aeab9611209eb5f397b44f67cca84747359466b8e1e4707250afc692e2aa",
+  "schema": "geolean-local-formal-task/1",
+  "scope": "Local native one-field refusal of a positive empirical qualification flag inside the selected finding. The simulated rerun, verified decision, censoring and all pins remain available. The variant is deliberately passed to the kernel separately from an installed host content-identity check.",
+  "scope_ref": {
+    "path": "release/formal-handoffs/GL-W46-LANG01/local-scientific-layer-scope.json",
+    "revision": "13426a349b148ca5113ca78478df728592bd50d4",
+    "sha256": "sha256:695c9b75b5c4821dd40db306f943e113f5e1c645e21bc781735a195effde8bda",
+    "task": "GL-W46-LANG01-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "task": "GL-W46-LANG01-FIXTURE-NEGATIVE"
+}
