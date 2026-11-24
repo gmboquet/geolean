@@ -1,0 +1,117 @@
+{
+  "expected": {
+    "accepted": true,
+    "minimum_effective_normal_forces": [
+      "90",
+      "66",
+      "56"
+    ],
+    "patch": "synthetic-contact",
+    "stage_assessments": [
+      {
+        "margin": [
+          "10",
+          "12"
+        ],
+        "stageId": "first-cut",
+        "verdict": "positiveMargin"
+      },
+      {
+        "margin": [
+          "-2",
+          "1"
+        ],
+        "stageId": "supported-cut",
+        "verdict": "unresolved"
+      },
+      {
+        "margin": [
+          "-7",
+          "-3"
+        ],
+        "stageId": "final-cut",
+        "verdict": "negativeMargin"
+      }
+    ],
+    "sum_stage_lower_bounds": "1",
+    "unit": "N",
+    "window_s": [
+      0,
+      3
+    ]
+  },
+  "format": "geolean-local-minerals-r02-excavation-contact-positive-fixture/1",
+  "originals": {
+    "bytes": 2015,
+    "path": "tests/fixtures/minerals_r02_excavation_contact/stages-v1.json",
+    "sha256": "sha256:bb9eb5d2d972dab7b5a50fb7cafe12b81a3e590b80ae3fe9b6b042e7badecbde"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-positive.log",
+      "bytes": 500,
+      "sha256": "sha256:02241322de225da0605aaf0a419135b7535d1f4e115ab5314324b48915377770"
+    },
+    "named_axioms": {
+      "GeoLean.ExcavationContactFixture.exact_stages_admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ExcavationContactFixture.exact_three_stage_margins": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ExcavationContactFixture.positive_lower_sum_retains_negative_stage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "ExcavationContactFixture.olean",
+      "bytes": 133320,
+      "sha256": "sha256:1fa6b68dea7bde526da241efbcb2c9af354cadae547914b1ff17e64be9c2b4f4"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 2432,
+    "path": "tests/lean/support/minerals_r02_excavation_contact/ExcavationContactFixture.lean",
+    "sha256": "sha256:981b5e0b901b3da8a784449a2744886aa716ca845713275e384f58f725475676"
+  },
+  "role_pins": {
+    "assessment": {
+      "bytes": 572,
+      "sha256": "sha256:2b7e8f901c34aa56257c14fc7309929a7e9da8c4ebe362350c2f2e25254ebeed"
+    },
+    "chart": {
+      "bytes": 120,
+      "sha256": "sha256:423fffc16581cf2d11f6070ed4cfe17c8a16e268ab21cc221a9d65eafe3e1b1f"
+    },
+    "law": {
+      "bytes": 240,
+      "sha256": "sha256:e11b36cdd5b999e6fc02964de11260a3895c3b6b91e93213b1934bb8ccdbc443"
+    },
+    "loadHistory": {
+      "bytes": 491,
+      "sha256": "sha256:237ab1114e15bb5d0a5ad1020e0a029a455fe35f34d3e761db3f3a893e3935e8"
+    },
+    "porePressure": {
+      "bytes": 243,
+      "sha256": "sha256:51c0487a70cc23485f9a69b31ef31f1a7ae3a71e9d8b7d97dfc464cb4c70e958"
+    },
+    "stageRoster": {
+      "bytes": 196,
+      "sha256": "sha256:d614d4b3fd3621e5664fda17690bb5293d4036a5aee608c82837fb09ed16347b"
+    }
+  },
+  "scope": {
+    "bytes": 3123,
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R02/local-excavation-contact-scope.json",
+    "sha256": "sha256:576a20efcf1bfab189c67354590b153af59a7f215b0326d16013445be3a1409c"
+  },
+  "scope_note": "The three original stage pressure bands yield a positive, unresolved and negative margin in order despite a positive sum of three stage lower bounds. Each sign stays in the exact stage report.",
+  "task": "GL-PILOT-MINERALS-R02-FIXTURE-POSITIVE"
+}
