@@ -447,5 +447,121 @@
       "task": "GL-W48-A02-FIXTURE-NEGATIVE",
       "subgoal": "Change only the requested statistical risk from 1/20 to 1/10. Verify that the changed bytes still decode as a valid request for the same graph and root, and that certify refuses the changed exact proposition."
     }
+  },
+  "negative_fixture": {
+    "task": "GL-W48-A02-FIXTURE-NEGATIVE",
+    "depends_on": [
+      "GL-W48-A02-SCOPE"
+    ],
+    "positive_fixture_revision": "aefc1b60ca8cc7421db7fbdce0ab4a024456c175",
+    "fixture": "tests/lean/accept/OriginalFEMBoxMean.lean",
+    "original_request_sha256": "sha256:678e839f49a3df82c3a3e49ac5f225c09f77e9ddc748c25efc8e8695c2fd2233",
+    "changed_request": {
+      "path": "tests/fixtures/w48_fem_box_mean/changed-risk-request.json",
+      "bytes": 1298,
+      "sha256": "sha256:ffbe3509e2eb8ea9f8b728f64ae736d348c465a827647c910c995188b6ee368c"
+    },
+    "changed_field": {
+      "path": "claim.claim.base.statistics.risk",
+      "original": "1/20",
+      "adverse": "1/10"
+    },
+    "unchanged_selection": {
+      "program_sha256": "sha256:7412fe127b4d1834ce7b946903f5cb96d35fff182227aa1ab22266a4363ca617",
+      "index": 0,
+      "root_certificate": "sha256:422aaf1d7fd8ac43fc2d3d6f6d682df9a7f20b9894cef260d27ffc36c7c53a92",
+      "attachment_and_assumption_roster": "Same six archived leaf inputs and empty original request assumptions."
+    },
+    "expected": "The changed original bytes still decode to the same program, root index, certificate and empty assumptions. Their typed proposition differs only in requested risk. Selecting the proof graph succeeds. The exact root certifier refuses the changed proposition.",
+    "verification": {
+      "command": "LEAN_PATH=VERIFIED_OWNED_IMPORTS:PINNED_PACKAGE_IMPORTS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=tests/lean/accept -o PRIVATE_OUTPUT/OriginalFEMBoxMean.olean tests/lean/accept/OriginalFEMBoxMean.lean",
+      "actual_result": "Pinned Lean proved the changed request decodes, the original graph selects the same root, and certify returns none. All original meanings and checks passed in the same fresh compile.",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "owned_import_inventory_sha256": "sha256:9d1075df94388e25d922c036a3cc0e3376670a136714271948fbf8c2c458cd8c",
+      "source_module_object_sha256": "sha256:6200f609fe39449872142852162b4ce7b69996023b9f7d5ea55440cc5923d673",
+      "fixture_sha256": "sha256:1aea0c8e08dec7d79fa8790b6ced6bd7240fb1ac743c80cf7a672e2221357c63",
+      "fixture_object_sha256": "sha256:ca3eb6f974cf38003706223a9971330f47bb5798c6aebefee388573640a5d8c6",
+      "diagnostics_sha256": "sha256:ea09efdbf935644f2c1ef092ad4e30878bc2ecddb0fd9605252bd3b862801371",
+      "named_axiom_audit": {
+        "GeoLean.OriginalFEMBoxMeanFixture.original_request_decodes": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_program_decodes": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_root_replayed": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_box_and_statistics": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_box_mean_denotation": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.changed_risk_request_decodes": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.changed_risk_selects_same_root": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.changed_claim_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      }
+    },
+    "next": {
+      "task": "GL-W48-A02-READY",
+      "subgoal": "Match the scoped theorem, original fixtures and current build pins. Record exact replay commands and the three separate upstream audit requirements."
+    }
   }
 }
