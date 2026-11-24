@@ -11,6 +11,7 @@ import GeoLean.Scientific.VariationalTargetSource
 import GeoLean.Scientific.VariationalTransportSource
 import GeoLean.Wire.CanonicalSource
 import GeoLean.Wire.DocumentLimits
+import GeoLean.Wire.Scientific.TermWire
 import GeoLean.Statistics.E2ETrajectoryReadout
 import GeoLean.Statistics.E2ERegisteredPosterior
 import GeoLean.Statistics.RegisteredJointConfirmation
@@ -231,6 +232,7 @@ import GeoLean.OneStrata.R01.ProtectedProxyLossSource
 #print axioms GeoLean.Wire.Graph.checked_presentation_bytes_grammar
 
 #print axioms GeoLean.Scientific.typing_iff_elaboration
+#print axioms GeoLean.Scientific.decodeTerm_increase_fuel
 #print axioms GeoLean.Scientific.infer_complete
 #print axioms GeoLean.Scientific.denote_noninterference
 #print axioms GeoLean.Scientific.safe_noninterference
