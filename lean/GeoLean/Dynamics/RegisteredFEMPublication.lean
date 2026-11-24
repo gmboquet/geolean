@@ -144,6 +144,41 @@ theorem replay_sound {bits resultBits registrationDigest affineDigest numerical 
     simp [guard, wrong] at transferred
   · simpa using published
 
+private theorem checkChain_original_stages {model degree slowForcing previous stages trace}
+    (checked : checkChain model degree slowForcing previous stages = some trace) :
+    trace.map (fun step => (step.stage, step.forcing)) = stages := by
+  induction stages generalizing previous trace with
+  | nil =>
+    have empty : ([] : List TraceStep) = trace := by simpa only [checkChain, Option.some.injEq] using checked
+    subst trace
+    rfl
+  | cons entry rest ih =>
+    obtain ⟨stage, forcing⟩ := entry
+    simp only [checkChain] at checked
+    obtain ⟨next, _, continued⟩ := Option.bind_eq_some_iff.mp checked
+    obtain ⟨tail, replayed, retained⟩ := Option.bind_eq_some_iff.mp continued
+    have exactTrace : ⟨previous, stage, forcing, next⟩ :: tail = trace := Option.some.inj retained
+    subst trace
+    exact congrArg (List.cons (stage, forcing)) (ih replayed)
+
+/-- Recover every registered stage and forcing pair in order. The trajectory
+includes the original initial point and ends at the last checked state. -/
+theorem Checks.original_stage_roster {bits resultBits registrationDigest affineDigest numerical registration affine
+    history publication packet claim r}
+    (checked : Checks bits resultBits registrationDigest affineDigest
+      numerical registration affine history publication packet claim r) :
+    r.trace.map (fun step => (step.stage, step.forcing)) = r.input.history.stages ∧
+      r.result.trajectory = (r.input.history.initial.time, r.input.history.initial.value) ::
+        r.trace.map (fun step => (step.next.time, step.next.value)) ∧
+      ∃ last, r.trace.getLast? = some last ∧ r.result.final = last.next := by
+  obtain ⟨_, chain, last, observations, terminal, _, result⟩ :=
+    History.trace_view (OriginalHistory.replayTrace_checked checked.trace)
+  refine ⟨checkChain_original_stages chain, ?_, last, terminal, ?_⟩
+  · rw [← result]
+    rfl
+  · rw [← result]
+    rfl
+
 /-- Bind the actual continuum QoI, every published output, and the disposition
 to the six byte documents. The ODE and initial-state premises remain explicit. -/
 def FromOriginal (bits resultBits : Nat) (registrationDigest affineDigest : String)
@@ -182,6 +217,7 @@ theorem original_publication {bits resultBits registrationDigest affineDigest nu
     disposition, couple fem.enclosures.continuumOutput (History.checked_enclosure_sound enclosed) checked.transfer⟩
 
 #print axioms replay_sound
+#print axioms Checks.original_stage_roster
 #print axioms original_publication
 
 end GeoLean.Dynamics.RegisteredFEMPublication

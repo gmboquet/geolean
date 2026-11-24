@@ -1,0 +1,44 @@
+{
+  "argument": "Induct over the original stage and forcing roster. A successful checkChain outputs exactly one trace step for each original pair. Recover the initial point, all next-state points and terminal state from the same checked original report.",
+  "build": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.Dynamics.RegisteredFEMPublication +GeoLean.Wire.DocumentAssembly",
+    "diagnostics_sha256": "sha256:30fc3a7f6ad85b42bd2654edc638e21d7bcecd75c4968c805606509d5c9170b8",
+    "exit_code": 0,
+    "object_sha256": "sha256:fae4dc42bd4bcb16228a99e6c936e1990536448edc23443a6f3350e9e9e9c4f4"
+  },
+  "checked_signature": "@GeoLean.Dynamics.RegisteredFEMPublication.Checks.original_stage_roster : \u2200 {bits resultBits : \u2115}\n  {registrationDigest affineDigest : String} {numerical registration affine history publication : GeoLean.Wire.Value}\n  {packet : GeoLean.FEM.AnisotropicSource.Packet} {claim : GeoLean.FEM.MixedSquareReplay.Claim}\n  {r : GeoLean.Dynamics.RegisteredFEMPublication.Replay},\n  GeoLean.Dynamics.RegisteredFEMPublication.Checks bits resultBits registrationDigest affineDigest numerical\n      registration affine history publication packet claim r \u2192\n    List.map (fun step => (step.stage, step.forcing)) r.trace = r.input.history.stages \u2227\n      r.result.trajectory =\n          (r.input.history.initial.time, r.input.history.initial.value) ::\n            List.map (fun step => (step.next.time, step.next.value)) r.trace \u2227\n        \u2203 last, r.trace.getLast? = some last \u2227 r.result.final = last.next",
+  "declaration": "GeoLean.Dynamics.RegisteredFEMPublication.Checks.original_stage_roster",
+  "depends_on": [
+    "GL-E2E-COUPLED-DYNAMICS-SCOPE"
+  ],
+  "format": "geolean-local-coupled-dynamics-implementation/1",
+  "module": "GeoLean.Dynamics.RegisteredFEMPublication",
+  "next": "Reopen the exact six-document archive, render the full original Lean fixture and keep the short original zero-gain registration control. Fresh coupled proof requires both named predecessor audits.",
+  "scope": {
+    "bytes": 4733,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-scope.json",
+    "sha256": "sha256:ab0eec51bdc65d5ecb3040d912c010b193375627a976c23d8be7c845cb3918a6"
+  },
+  "source": {
+    "bytes": 12871,
+    "path": "lean/GeoLean/Dynamics/RegisteredFEMPublication.lean",
+    "sha256": "sha256:b4c10615cd7901b2c6c71d864d92073d58f79515770fffef614699699a868c13"
+  },
+  "source_audit": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/RegisteredStagesAudit.olean RegisteredStagesAudit.lean",
+    "diagnostics_sha256": "sha256:302a63d079020ec027556b9ebfea07ee822bcc10a0a4bd244ddf00e66bffe61f",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.Dynamics.RegisteredFEMPublication.Checks.original_stage_roster": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "task": "GL-E2E-COUPLED-DYNAMICS-CHANGE-01"
+}
