@@ -40,7 +40,13 @@ def _rebind(originals, source, evidence=None):
 
 def cases():
     forward = _documents("ForwardExecution.lean", ("sourceText", "requestText", "lawBytes", "pushBytes"))
-    posterior = _documents("ContinuousUQ.lean", ("posteriorSource", "posteriorRequest", "posteriorLaw", "likelihood"))
+    fixture = ROOT / "tests/fixtures/continuous_uq"
+    posterior = {
+        "source": (fixture / "posterior-source.json").read_bytes(),
+        "request": (fixture / "posterior-request.json").read_bytes(),
+        "law": (fixture / "input-law.json").read_bytes(),
+        "evidence": (fixture / "likelihood.json").read_bytes(),
+    }
     robust = _documents("ContinuousUQ.lean", ("robustSource", "robustRequest", "robustLaw", "dual"))
 
     diagnostics = decode(posterior["source"])

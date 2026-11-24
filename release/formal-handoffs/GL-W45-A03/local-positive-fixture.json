@@ -1,0 +1,200 @@
+{
+  "claim_profile": "continuous-posterior/v2",
+  "depends_on": [
+    "GL-W45-A03-SCOPE"
+  ],
+  "driver": {
+    "bytes": 9467,
+    "path": "tools/replay_uq_guards.py",
+    "sha256": "sha256:292672c73f68a91bc8c93c0eb3c9e6ebc367bca22a26bc2dfdcd6b127b92a317"
+  },
+  "driver_boundary": "The historical fixture driver now opens the four same independently versioned posterior bytes. The 10 retained original requests and all case digests are unchanged.",
+  "expected": {
+    "claim": "Selected conditional posterior transport with exact declared inputs and model premises.",
+    "law_digest": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+    "surrogate_is_resolved": true,
+    "surrogate_radius": "0/1"
+  },
+  "expected_scope": {
+    "evidence": {
+      "assumptions": [
+        "uniform-affine-integral-reference"
+      ],
+      "origin": "synthetic-fixture"
+    },
+    "law": {
+      "assumptions": [
+        "uniform-unit-prior"
+      ],
+      "family": "continuous-nonfinite/v1",
+      "model_premises": [
+        "uniform-unit-prior"
+      ],
+      "origin": "synthetic-fixture"
+    },
+    "surrogate_basis": "fixture-exact-error"
+  },
+  "fixture": {
+    "bytes": 1970,
+    "path": "tests/lean/accept/GuardedUQOriginalScope.lean",
+    "sha256": "sha256:68c0787a7d105e540226bafeb56dc3cac05c910f2fba7a2e8e122e37386d0201"
+  },
+  "format": "geolean-guarded-uq-positive-fixture/1",
+  "originals": {
+    "evidence": {
+      "bytes": 499,
+      "path": "tests/fixtures/continuous_uq/likelihood.json",
+      "sha256": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90"
+    },
+    "law": {
+      "bytes": 253,
+      "path": "tests/fixtures/continuous_uq/input-law.json",
+      "sha256": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"
+    },
+    "request": {
+      "bytes": 300,
+      "path": "tests/fixtures/continuous_uq/posterior-request.json",
+      "sha256": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72"
+    },
+    "source": {
+      "bytes": 1463,
+      "path": "tests/fixtures/continuous_uq/posterior-source.json",
+      "sha256": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+    }
+  },
+  "preparation": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/GuardedUQOriginalScope.olean tests/lean/accept/GuardedUQOriginalScope.lean",
+    "diagnostics_sha256": "sha256:7f5dd22512869cff9be43d4d9c0e196711a4fea8c81ab680c8826dfbad2bc9b1",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.GuardedUQOriginalScopeFixture.original_posterior_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GuardedUQOriginalScopeFixture.original_scope_checks": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:b071181cb1e4b2d462468a1a6f54786e774f5c17d00d38f46414dbbd476c22f9"
+  },
+  "qualification": "Synthetic theorem-selection control; actual likelihood projection, model suitability and coverage remain separate scientific premises.",
+  "retained_case_identities": {
+    "changed-model-premises": {
+      "expected": "refused",
+      "profile": "forward/v2",
+      "sha256": {
+        "evidence": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35",
+        "law": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f",
+        "request": "sha256:dce78aa0d2b31fe3c8c4fc1f234f39d8d0fe0502dd4becf87314054beb91ec58",
+        "source": "sha256:2355d5407ecabcf74f8a225e0c1246e58ce56ed67fa046ad48f431f89219b4a7"
+      }
+    },
+    "conditional-posterior": {
+      "expected": "conditional-formal-result",
+      "profile": "continuous-posterior/v2",
+      "sha256": {
+        "evidence": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90",
+        "law": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+        "request": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72",
+        "source": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+      }
+    },
+    "coverage-overclaim": {
+      "expected": "refused",
+      "profile": "forward/v2",
+      "sha256": {
+        "evidence": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35",
+        "law": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f",
+        "request": "sha256:39510cfcfa995abafd74948cb3700806f9c66046e6644fdb5534de373647af98",
+        "source": "sha256:ffcbf3f8f09726a609df0061a7eee26b77bf63e0516416f30874c90427ad13d5"
+      }
+    },
+    "forward-enclosure": {
+      "expected": "conditional-formal-result",
+      "profile": "forward/v2",
+      "sha256": {
+        "evidence": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35",
+        "law": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f",
+        "request": "sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7",
+        "source": "sha256:bde123a2bf5edfd33d8c9c90540c2a18dad7c36463612f6cfda98b130d5f7bb4"
+      }
+    },
+    "global-dual": {
+      "expected": "conditional-formal-result",
+      "profile": "robust-global-dual/v2",
+      "sha256": {
+        "evidence": "sha256:b5339e73be60e7c29bb2bf1bf8b842790e72b19bfed95ec00b9d604b525f8c6b",
+        "law": "sha256:83bee42f404191727693c4aed6678050d5808bfd0163c7d954622d33c1bc533f",
+        "request": "sha256:4e02721b75cee9edb37cfba5b0f5627c06631d4de8a60f8e9bbe4191b84575e8",
+        "source": "sha256:2a54b394c53de53621e319f114bb497c3f9ae6c7d19e13569884d9ecaec73326"
+      }
+    },
+    "local-optimum": {
+      "expected": "refused",
+      "profile": "robust-global-dual/v2",
+      "sha256": {
+        "evidence": "sha256:b5339e73be60e7c29bb2bf1bf8b842790e72b19bfed95ec00b9d604b525f8c6b",
+        "law": "sha256:83bee42f404191727693c4aed6678050d5808bfd0163c7d954622d33c1bc533f",
+        "request": "sha256:c2f4a80231e354f139118ca9cec8f86dca3ae2d78f58d168f0c757d5b4cd797e",
+        "source": "sha256:ca0bb9f33f04894b087cacd607e5bd42b82bb15a2cdac18ddd07bfc1c22a7941"
+      }
+    },
+    "optimistic-diagnostics": {
+      "expected": "conditional-formal-result",
+      "profile": "continuous-posterior/v2",
+      "sha256": {
+        "evidence": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90",
+        "law": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+        "request": "sha256:20acf90a47636c7b8ec3352d6eb6280b4faed73abfe6b3c972062afb6c545408",
+        "source": "sha256:7eba6b16a1a75c265cc44a47bcbd21b8f1356c2fdf3a9423b318fa9fb09a9b75"
+      }
+    },
+    "sample-only": {
+      "expected": "refused",
+      "profile": "continuous-posterior/v2",
+      "sha256": {
+        "evidence": "sha256:2e41c84a611ec3faecd81738daded7575cf5199eb90621d4dcdd2c410f288bb8",
+        "law": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+        "request": "sha256:6db73cc695335ed8e750e452a77f5affaf3574e0080c666312d2c9d85194ae62",
+        "source": "sha256:19b74a7c8609f0672473f33448e4ab0654c52c6eb16f41a2c2af76b2ca5a5b07"
+      }
+    },
+    "unresolved-fit": {
+      "expected": "refused",
+      "profile": "robust-global-dual/v2",
+      "sha256": {
+        "evidence": "sha256:b5339e73be60e7c29bb2bf1bf8b842790e72b19bfed95ec00b9d604b525f8c6b",
+        "law": "sha256:83bee42f404191727693c4aed6678050d5808bfd0163c7d954622d33c1bc533f",
+        "request": "sha256:2a43d035bfb611c9543ede70565750f6a91cb0632aa16a92cd322e4d33724c45",
+        "source": "sha256:de016c5fd353b8bd1ee931bd0c30d2fd3fe3c2091736d6d061b17d73a9aac20b"
+      }
+    },
+    "wrong-request-profile": {
+      "expected": "refused",
+      "profile": "forward/v2",
+      "sha256": {
+        "evidence": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90",
+        "law": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+        "request": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72",
+        "source": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+      }
+    }
+  },
+  "scope": {
+    "bytes": 3277,
+    "path": "release/formal-handoffs/GL-W45-A03/local-scope.json",
+    "sha256": "sha256:d0359769dd07a6992b7c115ce5d18e59b07da747920383a18894d484a9dbba78"
+  },
+  "task": "GL-W45-A03-FIXTURE-POSITIVE"
+}
