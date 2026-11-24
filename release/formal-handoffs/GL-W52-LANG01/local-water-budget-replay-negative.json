@@ -1,0 +1,181 @@
+{
+  "candidate_revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+  "changed_source": {
+    "path": "tests/fixtures/language_v1_earth_water_budget/wrong-inflow-dimension.sci",
+    "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+    "sha256": "sha256:416cd42b6ca4a33bedbed01204755608a2adbc8d992d26d53db1f6577e735be6"
+  },
+  "commands": {
+    "audit": "Check the named fixture result and exact original compiled balance theorem in independent Lean processes with the measured bundle. Keep the complete accepted trace and the separately measured original changed unit.",
+    "build": "$LAKE build +GeoLean.Language.V1.WaterBudget",
+    "fixture": "$LAKE env lean -j 1 --tstack=65536 -o \"$OUT/EarthWaterBudgetSource.olean\" tests/lean/accept/EarthWaterBudgetSource.lean"
+  },
+  "compiled_checker": {
+    "object": {
+      "path": ".lake/build/lib/lean/GeoLean/Language/V1/WaterBudget.olean",
+      "sha256": "sha256:ac1fe04a9b5bceabf385f7d430157bdd61f8449c7864d6c97deeaeec184754c1"
+    },
+    "source": {
+      "path": "lean/GeoLean/Language/V1/WaterBudget.lean",
+      "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+      "sha256": "sha256:e4785c2332f119cd482397ae69e2a6a2c11b7e6d07a7d62b3778f80891b2309e"
+    }
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W52-LANG01/local-water-budget-replay-positive.json",
+      "revision": "c016cba86ce8656bf5ae28b0bee055f4235f5929",
+      "sha256": "sha256:1985a304a8b2f8a582d49d5b219a8c44499c4dba7812f2f44844b5e7b6bb3984",
+      "task": "GL-W52-LANG01-REPLAY-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W52-LANG01/local-water-budget-negative-fixture.json",
+      "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+      "sha256": "sha256:6f184dc5d9ba4f0ba37b61d29e16bd06092e0b9bc61de49d895d0c5756841fa6",
+      "task": "GL-W52-LANG01-FIXTURE-NEGATIVE"
+    }
+  ],
+  "environment": {
+    "imports": {
+      "counts": {
+        "candidate_modules": 5,
+        "candidate_parts": 5,
+        "toolchain_modules": 1559,
+        "toolchain_parts": 6236
+      },
+      "inventory_sha256": "sha256:ca00c0ce3c553383bd4d57803c98a836c9d0ce140f4d533e533ffa78b4e3614b",
+      "modules": 1564,
+      "object_parts": 6241,
+      "unverified_objects": 0
+    },
+    "instrumentation": "Import inventory explicitly includes Lean meta support for the closure observer.",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "local_sources_and_objects": {
+      "GeoLean.Language.V1.CompilerCalls": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Language/V1/CompilerCalls.olean",
+          "sha256": "sha256:3fd2d3bf948c2441a1969057ae2094b757095c16be0dd360ffc0fa9987a15cff"
+        },
+        "source": {
+          "path": "lean/GeoLean/Language/V1/CompilerCalls.lean",
+          "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+          "sha256": "sha256:75edc34706192e9cd9c26400100e809b98038ae3d6421961daaeaa1e5a6cc832"
+        }
+      },
+      "GeoLean.Language.V1.CompilerLinked": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Language/V1/CompilerLinked.olean",
+          "sha256": "sha256:2441b8e64af11488631587f8a00a7625dbfef6062a8767b01036d576b7263192"
+        },
+        "source": {
+          "path": "lean/GeoLean/Language/V1/CompilerLinked.lean",
+          "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+          "sha256": "sha256:4a1a8d2f8fcc6e6f758fbb2b8ee8cb94eabdf57db641a3ef508511477b2306cf"
+        }
+      },
+      "GeoLean.Language.V1.CompilerNative": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Language/V1/CompilerNative.olean",
+          "sha256": "sha256:e479e1518a04c79e534ebaca6e56a1458b60a4c9e337208dcdcba7856d0f526f"
+        },
+        "source": {
+          "path": "lean/GeoLean/Language/V1/CompilerNative.lean",
+          "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+          "sha256": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f"
+        }
+      },
+      "GeoLean.Language.V1.CompilerPipeline": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Language/V1/CompilerPipeline.olean",
+          "sha256": "sha256:ff07c33a17394f56bee9f5230deb111d70ea0036673c57d7a96fea17634411e2"
+        },
+        "source": {
+          "path": "lean/GeoLean/Language/V1/CompilerPipeline.lean",
+          "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+          "sha256": "sha256:9b4dc5e6c8069c8c345dc27ad25b74e0d68fe91843481e9af122ab65ac9737c9"
+        }
+      },
+      "GeoLean.Language.V1.WaterBudget": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Language/V1/WaterBudget.olean",
+          "sha256": "sha256:ac1fe04a9b5bceabf385f7d430157bdd61f8449c7864d6c97deeaeec184754c1"
+        },
+        "source": {
+          "path": "lean/GeoLean/Language/V1/WaterBudget.lean",
+          "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+          "sha256": "sha256:e4785c2332f119cd482397ae69e2a6a2c11b7e6d07a7d62b3778f80891b2309e"
+        }
+      }
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "path_override_sha256": "sha256:ea9d22309c76c63b9b2c720fc70c7664a9bb4ff1c5234de4aab76ae220f93a5a",
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "fixture": {
+    "diagnostic_sha256": "sha256:a39f754fd6048ec1fb070fecb22753e32eecdb65f288654e1ebf3ad95783088f",
+    "exit_code": 0,
+    "object": {
+      "bytes": 125416,
+      "sha256": "sha256:c35f37548bf080cfa68e8b3201e90e7b0f9bbc44d8abecfc9333c1ee3cdea722"
+    },
+    "source": {
+      "path": "tests/lean/accept/EarthWaterBudgetSource.lean",
+      "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+      "sha256": "sha256:373cd820e59e9348b67cfc4cb826c70df680b7058f8f2fa1f0c3de1b30baf7be"
+    }
+  },
+  "format": "geolean-local-water-budget-negative-replay/1",
+  "named_kernel_result": {
+    "axiom_audit": {
+      "GeoLean.EarthWaterBudgetSourceFixture.area_inflow_refused_at_typed_lowering": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "diagnostic_sha256": "sha256:b15b2e8cbba98dd9ff4c7094d46974819bc5ee4783b823d67f60b3eb32893857",
+    "exit_code": 0,
+    "object": {
+      "bytes": 19968,
+      "sha256": "sha256:bbaffffc9659b4278384c8652db02e3b88e6416a5ec8b4c5792f0105da02eef8"
+    },
+    "source": {
+      "bytes": 204,
+      "sha256": "sha256:bcfd0e5eaa64bcb8ee41489194de94328dc4d45b9b04ebd4665ec98fb47579e4"
+    },
+    "statement": "GeoLean.EarthWaterBudgetSourceFixture.area_inflow_refused_at_typed_lowering :\n  (GeoLean.Language.V1.WaterBudget.program GeoLean.EarthWaterBudgetSourceFixture.changedDigest✝\n          GeoLean.EarthWaterBudgetSourceFixture.areaBudget✝).bytes =\n      GeoLean.EarthWaterBudgetSourceFixture.changedSource✝ ∧\n    GeoLean.EarthWaterBudgetSourceFixture.refusedAtCompilation✝ = true"
+  },
+  "observed": {
+    "execution": "No source or IR execution proceeds after typed preparation refuses volume plus area.",
+    "result": "Refusal.compilation",
+    "source_matches_typed_projection": true
+  },
+  "one_byte_difference": {
+    "after": "2",
+    "before": "3",
+    "changed_byte_offset": 338,
+    "field": "inflow unit exponent"
+  },
+  "status": "scoped wrong inflow dimension refused at typed lowering",
+  "task": "GL-W52-LANG01-REPLAY-NEGATIVE",
+  "unmutated_original_source": {
+    "path": "tests/fixtures/language_v1_earth_water_budget/accounting.sci",
+    "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+    "sha256": "sha256:31a8c50ffccef7d9755135e0ef1b0f5fefb019c969d6c42621683a76b7f0e42e"
+  }
+}
