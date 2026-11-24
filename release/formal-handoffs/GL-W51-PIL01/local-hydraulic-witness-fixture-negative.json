@@ -1,0 +1,76 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "private/prepare-negative/fixture.olean",
+    "tests/lean/accept/HydraulicWitnessApplicabilityNegative.lean"
+  ],
+  "contrast": {
+    "all_other_bytes_preserved": true,
+    "authorization_in_fixture": "Both fixture selections use the independently measured digest of their own payload.",
+    "changed": "sha256:03f3dbd7d057aacec97b4eb1896457a518bfc279926c7d1b3146c4952e04fb7f",
+    "changed_observer_sha256": "sha256:72326903bb138937a12b4b922685abd762a5e9fd118452735639c2db041a7fc1",
+    "field": "inputs.forcing",
+    "original": "sha256:ac5e29bb0aa4aa040321baee7ab8b42b125383e436c2c438f048c5bdd44d2fb4",
+    "positive_observer_sha256": "sha256:7e6e5f565f1545fe1e0f089f909d679de021310fd7ab1e2cd02c72abefa7af2e"
+  },
+  "depends_on": [
+    "GL-W51-PIL01-SCOPE"
+  ],
+  "exit_status": 0,
+  "expected": "Typed inputsMismatch refusal",
+  "fixture": "tests/lean/accept/HydraulicWitnessApplicabilityNegative.lean",
+  "fixture_object_sha256": "sha256:81e527f5d075512a352dca2ab8b346a052ee378cc04e2c8ac412272721bf64a0",
+  "fixture_sha256": "sha256:c68ebc7de06436e4e178d62d1dacae271ae4522adb018a3001510c9ad1d21b39",
+  "named_fixture_audit": {
+    "GeoLean.HydraulicWitnessApplicabilityNegativeFixture.rejects_observer_forcing_substitution": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_log_sha256": "sha256:af21ed5f362b5d64e076e74df0b0d030956dbab3df5177459c3f8b7e19e22684",
+  "originals": {
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/endpoint.json": {
+      "bytes": 533,
+      "sha256": "sha256:811ba463fefb1f36f7abce3771b7fdba7ad217cecb4af92926a72f2fbcdb909e"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/observer-changed-forcing.json": {
+      "bytes": 1427,
+      "sha256": "sha256:72326903bb138937a12b4b922685abd762a5e9fd118452735639c2db041a7fc1"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/registered.json": {
+      "bytes": 1191,
+      "sha256": "sha256:eb9311d90839d66e6dac6560d2fc49e635064e1875de1dae3fa1c7d17e97105d"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/witness-v2.json": {
+      "bytes": 955,
+      "sha256": "sha256:eedd314dac6edceb55a2bfc7987a55877cb754e10d80a41af5c39639b4a9d948"
+    }
+  },
+  "paired_baseline": {
+    "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-fixture-positive.json",
+    "revision": "c74e1b9d9ab747e94be3f3d1d7dbf5e9a4d253d3",
+    "sha256": "sha256:a7c731ac193b338fe13fdc2b3c00fc3511e7979db7b312224b6236dc48075e5d",
+    "task": "GL-W51-PIL01-FIXTURE-POSITIVE"
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": "Independently re-pin the changed observer payload to reach the native role comparison. All other original bytes, model, mesh, producer, endpoint witness and declared chronology remain the same.",
+  "scope_ref": {
+    "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-scope.json",
+    "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+    "sha256": "sha256:128aaee172cb99d76e2811b47927b5dc4fe8eacd3d3c18b921d04d6c88648142",
+    "task": "GL-W51-PIL01-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "task": "GL-W51-PIL01-FIXTURE-NEGATIVE"
+}
