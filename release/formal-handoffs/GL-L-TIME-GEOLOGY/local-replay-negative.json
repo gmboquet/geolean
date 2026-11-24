@@ -1,0 +1,107 @@
+{
+  "baseline_fixture_object": {
+    "bytes": 319648,
+    "file": "TimeGeologySupport.olean",
+    "sha256": "sha256:2a8f9d2d218a888341d3924d24724ddfa7d960da983766848bfb4d9492df34d0"
+  },
+  "baseline_input": {
+    "bytes": 3262,
+    "path": "tests/lean/support/TimeGeologySupport.lean",
+    "revision": "981999cc300c181b29b312ed6169ddb423ca00b4",
+    "sha256": "sha256:602ef7d0e1d985a2064d9dd7a7e7dd2a40b280bf862f79f98ce188cdd06c040f"
+  },
+  "candidate_revision": "981999cc300c181b29b312ed6169ddb423ca00b4",
+  "changed_input": {
+    "bytes": 1531,
+    "path": "tests/lean/support/TimeGeologySupportControl.lean",
+    "revision": "981999cc300c181b29b312ed6169ddb423ca00b4",
+    "sha256": "sha256:bfca383ef88a521d6ac9c159d1c01383468d6723ca11c84c0a5ef18962de272e"
+  },
+  "compilation": {
+    "code": 0,
+    "command": "LEAN_PATH=\"$GEOLEAN_PROOF_OUTPUT\" lake env lean -j 1 --tstack=65536 -o \"$GEOLEAN_PROOF_OUTPUT/TimeGeologySupportControl.olean\" tests/lean/support/TimeGeologySupportControl.lean",
+    "diagnostics": {
+      "bytes": 244,
+      "sha256": "sha256:26ba9e0c3784a9983f1b5cc4f70ff22853213eb9f37decba108dbe0292a2d54f"
+    },
+    "fixture_object": {
+      "bytes": 103208,
+      "file": "TimeGeologySupportControl.olean",
+      "sha256": "sha256:efcf5200bb640b8a06a82903c4db8fddee791d9a6138e6dd8428b07c6a172f22"
+    },
+    "named_axioms": {
+      "GeoLean.TimeGeologyControl.mixed_snapshot_outside_joint_hull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.TimeGeologyControl.single_mixed_coordinate_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "selected_fixture_import_diagnostics": {
+      "bytes": 90,
+      "sha256": "sha256:e30d9c806cfc47a50420c3fe4d1737173a7420d29c29dd933e057af3860c2d17"
+    }
+  },
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_manifest": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lakefile": {
+      "bytes": 407,
+      "path": "lakefile.toml",
+      "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+    },
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_toolchain": {
+      "bytes": 25,
+      "path": "lean-toolchain",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    }
+  },
+  "fixture": {
+    "bytes": 1355,
+    "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-negative-fixture.json",
+    "revision": "981999cc300c181b29b312ed6169ddb423ca00b4",
+    "sha256": "sha256:9f2dbd315f38cf935f6cb2cd9a22c0cd9f69d0bd8db51ae36fc6daeb7218914a"
+  },
+  "format": "geolean-time-geology-negative-replay/1",
+  "import_inventory_sha256": "sha256:79dbd4bf407349d93da5a090c9695e419df4d5ad1dddb1f57fe626f4605387ff",
+  "module_object": {
+    "bytes": 484680,
+    "path": ".lake/build/lib/lean/GeoLean/Coupling/TimeGeology.olean",
+    "sha256": "sha256:54ce940ec23a93d8a1bee6a1e6807795c56ef70e761aa7f491dc43088cb9bb5a"
+  },
+  "observed": {
+    "mixed_report_accepted": false,
+    "mixed_snapshot_in_joint_convex_support": false,
+    "substituted_carbon_is_valid_at_different_common_coordinate": true
+  },
+  "only_mutation": {
+    "baseline": "149",
+    "path": "/baseline/0/quantities/retained_carbon_kg/present",
+    "preserved": "Original source model and vertex roster, age values, durations and every other stock output.",
+    "substituted": "153"
+  },
+  "positive_replay": {
+    "bytes": 5961,
+    "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-replay-positive.json",
+    "revision": "642053dad5241061ef5b81f4f679c29f66bc02d3",
+    "sha256": "sha256:3b4a0fa2ffa8ccc48fdcb8b121680470f3295a41585ef283473e55938029683b"
+  },
+  "source": {
+    "bytes": 5963,
+    "path": "lean/GeoLean/Coupling/TimeGeology.lean",
+    "revision": "981999cc300c181b29b312ed6169ddb423ca00b4",
+    "sha256": "sha256:a0d2a58d7138b0660ddacc9c87cdfdf44674ea86bf22c5597331a8ad8c91db1a"
+  },
+  "task": "GL-L-TIME-GEOLOGY-REPLAY-NEGATIVE"
+}
