@@ -1,0 +1,72 @@
+{
+  "dependency_candidate_revision": "105336de2cd8cabf963716bba5e23405de9732b9",
+  "format": "geolean-local-river-formation-r04-remapped-stock-implementation/1",
+  "next": "Replay synthetic before and after stocks, then redirect only one retained allocation to a registered but ineligible receiver after exact report recomputation.",
+  "proof_object": {
+    "artifact": "RemappedStock.olean",
+    "bytes": 1016032,
+    "module": "GeoLean.RiverFormation.R04.RemappedStock",
+    "sha256": "sha256:4438e1a4eff2dca1f9462093b6b5a077dbb67beb8cb2b3d77866c5637ebbe0fc"
+  },
+  "scope": {
+    "bytes": 3037,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-scope.json",
+    "sha256": "sha256:41ea29863e111ed40a1ccdc9116746011eaaf1a11f869c3b97974a4ff823e418"
+  },
+  "scope_result": "Donor allocations and declared removals exhaust each original mass. A receiver uses only permitted allocations and its own added mass when compared with observed closing stock. The sum of local residuals equals the independent opening, closing, removal and addition totals.",
+  "selected_origin_type_source": {
+    "bytes": 86502,
+    "path": "lean/GeoLean/General/ScientificTypes.lean",
+    "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+  },
+  "source": {
+    "bytes": 9431,
+    "path": "lean/GeoLean/RiverFormation/R04/RemappedStock.lean",
+    "sha256": "sha256:5b1c6e7256583597f1d2bb524deea0eb6714edf9e07853b476622f279a060e3a"
+  },
+  "task": "GL-PILOT-RIVER_FORMATION-R04-CHANGE-01",
+  "verification": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.RiverFormation.R04.RemappedStock",
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "toolchain": "leanprover/lean4:v4.24.0"
+    },
+    "exit_code": 0,
+    "log": {
+      "artifact": "build.log",
+      "bytes": 44433,
+      "sha256": "sha256:af8af9561fda047289dc22aaf69401768a9ad9a9b76f24d7099436ef456cd1ad"
+    },
+    "named_axioms": {
+      "GeoLean.RiverFormation.R04.RemappedStock.Checked.local_residual_retained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R04.RemappedStock.Checked.receiver_residual_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R04.RemappedStock.check_accepts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R04.RemappedStock.donor_stock_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R04.RemappedStock.sum_registered_credits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}
