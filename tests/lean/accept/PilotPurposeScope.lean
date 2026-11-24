@@ -146,10 +146,64 @@ theorem wildfire_forecast_retains_preissue_inputs :
     PilotUseScope.check_forecast_timing checked purpose
   exact ⟨timing, original, ordered, chronological, eligible⟩
 
+theorem ambiguous_geology_refuses_point_and_incomplete_set :
+    strata.check (evidence strata none) models (.identifiedPoint 4) = false ∧
+    strata.check (evidence strata none) models (.identifiedSet [4]) = false ∧
+    strata.check (evidence strata none) {models with assumptions := [fun _ => false]}
+      (.identifiedSet []) = false := by decide +kernel
+
+private def checkedAs (selected supplied : PilotUseScope) (timing : Option PilotForecastTiming) : Bool :=
+  selected.check (evidence supplied timing) models setClaim
+
+private def unconditional (scope : PilotUseScope) : PilotUseScope :=
+  {scope with science := {scope.science with authority :=
+    {scope.science.authority with unconditionalPhysical := true}}}
+
+theorem retrospective_fit_and_unconditional_guarantees_refused :
+    checkedAs wildfire {wildfire with purpose := reconstruction} (some forecast) = false ∧
+    checkedAs hab {hab with purpose := reconstruction} (some forecast) = false ∧
+    checkedAs (unconditional flooding) (unconditional flooding) (some forecast) = false ∧
+    checkedAs (unconditional carbon) (unconditional carbon) none = false := by decide +kernel
+
+theorem formation_and_purpose_substitutions_refused :
+    checkedAs river {river with process := .fixedChannelRouting} none = false ∧
+    checkedAs reservoir {reservoir with process := .productionHistoryMatching} none = false ∧
+    checkedAs oil {oil with purpose := operational} none = false ∧
+    checkedAs strata {strata with purpose := change} none = false ∧
+    checkedAs river {river with purpose := .counterfactual inventoryPin designPin} none = false := by
+  decide +kernel
+
+theorem changed_method_and_scientific_scope_refused :
+    checkedAs river {river with method := {river.method with domain := modelPin}} none = false ∧
+    checkedAs river {river with horizon := availabilityPin} none = false ∧
+    checkedAs river {river with science := {river.science with model := worldPin}} none = false ∧
+    checkedAs river {river with method := {river.method with assumptions := []}} none = false := by
+  decide +kernel
+
+theorem independent_endpoint_substitutions_refused :
+    let reused := {river with endpoint := {premisePin with bytes := premisePin.bytes + 1}}
+    hab.check {evidence hab (some forecast) with endpoint := endpointPin} models setClaim = false ∧
+      checkedAs reused reused none = false := by decide +kernel
+
+theorem forecast_requires_exact_original_timing :
+    ([none, some {forecast with inputs := [boundary, forcing]},
+      some {forecast with inputs := [{forcing with coordinate := 4}, boundary]},
+      some {forecast with target := {forecast.target with coordinate := 3}},
+      some {forecast with target := {forecast.target with clock := archivePin}},
+      some {forecast with target := {forecast.target with source := endpointPin}}] :
+        List (Option PilotForecastTiming)).all (fun timing => !checkedAs wildfire wildfire timing) = true := by
+  decide +kernel
+
 #print axioms synthetic_nine_process_cases_preserve_exact_use
 #print axioms equivalent_geological_models_retain_both_values
 #print axioms separately_selected_disambiguation_realizes_point
 #print axioms counterfactual_proof_preserves_exact_empirical_scope
 #print axioms wildfire_forecast_retains_preissue_inputs
+#print axioms ambiguous_geology_refuses_point_and_incomplete_set
+#print axioms retrospective_fit_and_unconditional_guarantees_refused
+#print axioms formation_and_purpose_substitutions_refused
+#print axioms changed_method_and_scientific_scope_refused
+#print axioms independent_endpoint_substitutions_refused
+#print axioms forecast_requires_exact_original_timing
 
 end GeoLean.PilotPurposeScopeFixture
