@@ -34,11 +34,11 @@ def text? : Value → Option String
   | .string value => some value
   | _ => none
 
-private def integer? : Value → Option Int
+def integer? : Value → Option Int
   | .integer value => some value
   | _ => none
 
-private def period? (bits : Nat) (value : Value) : Option (ℚ × ℚ) := do
+def period? (bits : Nat) (value : Value) : Option (ℚ × ℚ) := do
   let .array [opening, closing] := value | none
   return (← rational? bits opening, ← rational? bits closing)
 
