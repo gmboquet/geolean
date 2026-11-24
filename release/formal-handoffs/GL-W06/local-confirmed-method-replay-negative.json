@@ -1,0 +1,116 @@
+{
+  "candidate_revision": "776c2550d795bc42716291b62bb496750f047f1f",
+  "command": "python3 tools/replay_exact_method_request.py --lake <pinned lake> --destination <fresh output>",
+  "depends_on": [
+    "GL-W06-REPLAY-POSITIVE",
+    "GL-W06-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "compiler": {
+      "bytes": 49968,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "path": "lake-manifest.json",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "path": "lakefile.toml",
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "path": "lean-toolchain",
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "fixture": {
+    "bytes": 3500,
+    "path": "release/formal-handoffs/GL-W06/local-confirmed-method-fixture-negative.json",
+    "revision": "776c2550d795bc42716291b62bb496750f047f1f",
+    "sha256": "sha256:00c8148d7a985e1bd80781ebddfa036fceb30bac294b3c0246259d458aa7669d"
+  },
+  "format": "geolean-w06-confirmed-method-negative-replay/1",
+  "observed": {
+    "changed_requests": {
+      "changed-argument": {
+        "accepted": false,
+        "canonical_sha256": "sha256:fb19effac01229458f03130aff4c6ffe62ace06187090ad5dbd2f037e04cfdaa",
+        "original_sha256": "sha256:fb19effac01229458f03130aff4c6ffe62ace06187090ad5dbd2f037e04cfdaa"
+      },
+      "changed-context": {
+        "accepted": false,
+        "canonical_sha256": "sha256:5f3831827224eeb255785307e5db2598c400b986f5e8515811fc095c1cc4334b",
+        "original_sha256": "sha256:5f3831827224eeb255785307e5db2598c400b986f5e8515811fc095c1cc4334b"
+      },
+      "changed-lower": {
+        "accepted": false,
+        "canonical_sha256": "sha256:3890d8ff55a1dec3cd1379d1c231b190a89b690bc8640f8ad7dc586a069a49f0",
+        "original_sha256": "sha256:3890d8ff55a1dec3cd1379d1c231b190a89b690bc8640f8ad7dc586a069a49f0"
+      },
+      "changed-symbol": {
+        "accepted": false,
+        "canonical_sha256": "sha256:4307c52533a56e6d9f032510515772a88335e5c80da811a76ad25a33d2c4ae4a",
+        "original_sha256": "sha256:4307c52533a56e6d9f032510515772a88335e5c80da811a76ad25a33d2c4ae4a"
+      },
+      "changed-unit": {
+        "accepted": false,
+        "canonical_sha256": "sha256:499d0c240b595fcafbe3d0e452c282761159b8d339bea45aae16035fa5045ea5",
+        "original_sha256": "sha256:499d0c240b595fcafbe3d0e452c282761159b8d339bea45aae16035fa5045ea5"
+      },
+      "foreign-selector": {
+        "accepted": false,
+        "canonical_sha256": "sha256:52c96a5222979e9cabcfc87d88cbf320668eb44f6d85dc4f90f753af19a46177",
+        "original_sha256": "sha256:52c96a5222979e9cabcfc87d88cbf320668eb44f6d85dc4f90f753af19a46177"
+      }
+    },
+    "unchanged_original_with_wrong_host_hash": "graph.hashMismatch"
+  },
+  "originals": [
+    {
+      "bytes": 2080,
+      "path": "tests/fixtures/exact_method_request/bundle.json",
+      "sha256": "sha256:0c7b1e8407a3476a0736c166902347ca644a15c7a8ec02131627b912b3386fdc"
+    },
+    {
+      "bytes": 248,
+      "path": "tests/fixtures/exact_method_request/request.json",
+      "sha256": "sha256:52c96a5222979e9cabcfc87d88cbf320668eb44f6d85dc4f90f753af19a46177"
+    }
+  ],
+  "owning_module": {
+    "kind": "owned",
+    "object": {
+      "bytes": 1505576,
+      "path": ".lake/build/lib/lean/GeoLean/General/SourceCorrespondence.olean",
+      "sha256": "sha256:996ce41e59c629f504ce1b2b6cbafb15c41729c334b9abaeccbd4ccd10f05684"
+    },
+    "source": {
+      "bytes": 40698,
+      "path": "lean/GeoLean/General/SourceCorrespondence.lean",
+      "sha256": "sha256:0dabccdebcbb83616f1f145e4d73a8b263ebc20ee34359cf37e37eebff1df611"
+    }
+  },
+  "positive_replay": {
+    "bytes": 12680,
+    "path": "release/formal-handoffs/GL-W06/local-confirmed-method-replay-positive.json",
+    "revision": "e32e421dfd1c5c9ff4578448544616cb4bf1d27c",
+    "sha256": "sha256:eef720ac19ccef6f17b13e6dcb9472301f96259900ffb5cdbabc65cdce22e7f4"
+  },
+  "same_paired_native_report": {
+    "bytes": 5484,
+    "sha256": "sha256:1354ab8649821fd7e1422ffc9e27923585fe6db4249e615b5b67866bb0ca5ebd"
+  },
+  "status": "observed_statement_root_and_hash_refusals",
+  "task": "GL-W06-REPLAY-NEGATIVE"
+}
