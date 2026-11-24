@@ -1,0 +1,31 @@
+{
+  "format": "geolean-local-minerals-r02-excavation-contact-scope/1",
+  "task": "GL-PILOT-MINERALS-R02-SCOPE",
+  "source": "lean/GeoLean/Minerals/R02/ExcavationContact.lean",
+  "module": "GeoLean.Minerals.R02.ExcavationContact",
+  "contract": {
+    "inspected_scicert_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "formal_task_manifest_sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e",
+    "pilot_support_sha256": "sha256:c2c8f3280835f81d9f7bec80ac9e84b42301e6291663d53b5a36d28fcb06a902",
+    "case_registry_sha256": "sha256:f950d0e7f56ceb2301b52f39fc51d464a54d2790e3158d609444dad8d9cd0020",
+    "case_contract": "scicert-w52-pilot-case-contract/0.1",
+    "case_contract_sha256": "sha256:403f9eb3087db78510781ce6e1dfea57116f3f3f2cedf994f21450b7f4035c90",
+    "regime": "staged_excavation_contact_support_and_failure",
+    "endpoints": ["displacement_stability", "mass_work_balance"],
+    "candidate_request_task": "PROOF-REQUEST-PILOT-MINERALS-R02",
+    "candidate_witness_task": "PILOT-MINERALS-R02-WITNESS",
+    "local_fixture_contract": "geolean-minerals-r02-excavation-contact-fixture/1",
+    "adoption": "PROPOSED_NOT_ADOPTED"
+  },
+  "obligation": {
+    "name": "GeoLean.Minerals.R02.ExcavationContact.Checked.stage_margin_sound",
+    "support": "Select one declared contact patch with distinct ordered stage IDs and contiguous time windows. Retain exact chart, model, stage roster, compressive and driving load histories, support and cohesion resultants, pore pressure bands and reported stage margins. Require positive effective compression over each complete admitted pressure band so the conditional fixed-contact model applies.",
+    "calculation": "For each independently submitted pressure band, effective normal force is normal force minus pore pressure times projected area. Under a fixed nonnegative friction coefficient, the shear margin is cohesion plus support plus friction times effective normal force minus driving force. Enclose the exact force margin over the band and retain positive, negative and unresolved signs per stage.",
+    "negative_control": "Keep the late stage, its pressure input, both load projections, geometry, support, the exact negative margin band and every other stage fixed. Substitute a positive verdict for the strictly negative late-stage verdict. Require rejection on both the original selection and reselection."
+  },
+  "remaining": [
+    "The proposed MINERALS case describes the target roster. Actual R02 constitutive/contact equations, mapped control surfaces, adopted staging and supports, producer witness format, and domain adoption remain open.",
+    "The selected finite model assumes compressive planar contact, a scalar effective normal force, fixed stage projections and exact pressure enclosures. Establish calibrated groundwater, load and support correspondence to actual geometry independently.",
+    "Displacement, dynamic failure or loss of contact, moving-geometry mass and work closure, reference and field comparisons, and compatible installed W38, W48 and W51 returns remain separate requirements."
+  ]
+}
