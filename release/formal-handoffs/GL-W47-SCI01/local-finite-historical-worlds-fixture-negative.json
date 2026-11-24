@@ -1,0 +1,217 @@
+{
+  "check": {
+    "compiled_object_sha256": "sha256:a397cc8da49b03e2f52fc41d284eb79f9738dde2d926a8a5b10266c0f8557f3c",
+    "exit_code": 0,
+    "log_sha256": "sha256:2d48276fa9736c604ccebeeef607259c67614077522254bda03e740130b0f231",
+    "named_axioms": {
+      "GeoLean.FiniteHistoricalWorldsFixture.contradictory_or_empty_worlds_cannot_qualify": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.duplicate_fitted_role_identity_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.foreign_reused_and_uninformative_readings_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.missing_or_wrong_intervention_evidence_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.precedence_and_fit_do_not_qualify_point_or_causality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "contract": "geolean-finite-historical-worlds/1",
+  "depends_on": [
+    "GL-W47-SCI01-SCOPE"
+  ],
+  "fixture": {
+    "path": "tests/lean/accept/FiniteHistoricalWorlds.lean",
+    "sha256": "sha256:70f867eec8e7cf593d97449d30f94434f6e9869a0afb0cf6ceb05bbfa1df23dc"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_pins": {
+    "chronology": {
+      "bytes": 41,
+      "exact_synthetic_pin_preimage": "synthetic selected chronology original v1",
+      "sha256": "sha256:bc4f102e8ba4cfa990906cabe8ded0090734d8f386349e4cbdd14a44ed6d1a33"
+    },
+    "design": {
+      "bytes": 39,
+      "exact_synthetic_pin_preimage": "synthetic selected controlled design v1",
+      "sha256": "sha256:f5de3e278039c898565152a9d7df51563407f854f97350bf24322a93db0bba5b"
+    },
+    "held_out": {
+      "bytes": 37,
+      "exact_synthetic_pin_preimage": "synthetic selected held-out marker v1",
+      "sha256": "sha256:173a5eee73fc60433463adbe24b7c24391337c3ab183c979be0150340281bda3"
+    },
+    "observation": {
+      "bytes": 41,
+      "exact_synthetic_pin_preimage": "synthetic selected fitting observation v1",
+      "sha256": "sha256:026d592ab1bb17fb9eedccea4512f8fa433cbd94d5fba465d485794113b0ad14"
+    },
+    "physics": {
+      "bytes": 38,
+      "exact_synthetic_pin_preimage": "synthetic selected physics original v1",
+      "sha256": "sha256:042ab636f3a59579415d10a80c6dbd0e61546ed60e27f0d1b6237575f8b82506"
+    },
+    "sampling": {
+      "bytes": 39,
+      "exact_synthetic_pin_preimage": "synthetic selected sampling original v1",
+      "sha256": "sha256:e1206d7b4c975a52dbccaedb59a693beb56d6538b2c599cb997e2d4837db6de5"
+    },
+    "study": {
+      "bytes": 35,
+      "exact_synthetic_pin_preimage": "synthetic selected history study v1",
+      "sha256": "sha256:d33651720d8ba70cd71d0f4098f8c539b7dcb343a6cd43cf3d53a92315c8ed04"
+    },
+    "warrant": {
+      "bytes": 48,
+      "exact_synthetic_pin_preimage": "synthetic selected independent design warrant v1",
+      "sha256": "sha256:3ef5454d1d0c7c73ef7b1136101b9ddacadd96c8a3c633e0d92339382f033aa7"
+    }
+  },
+  "observed_protected_field_changes": [
+    {
+      "changes": [
+        {
+          "accepted": false,
+          "changed_to": "point 4 while both original worlds remain",
+          "field": "identified_set"
+        },
+        {
+          "accepted": false,
+          "changed_to": "climate from precedence and fit alone",
+          "field": "preference"
+        },
+        {
+          "accepted": false,
+          "changed_to": "controlled warrant without distinguishing reading",
+          "field": "intervention"
+        }
+      ],
+      "proved_group": "GeoLean.FiniteHistoricalWorldsFixture.precedence_and_fit_do_not_qualify_point_or_causality"
+    },
+    {
+      "changes": [
+        {
+          "accepted": false,
+          "changed_to": "foreign study",
+          "field": "reading.study"
+        },
+        {
+          "accepted": false,
+          "changed_to": "reuse fitted observation with altered byte count",
+          "field": "reading.source.digest"
+        },
+        {
+          "accepted": false,
+          "changed_to": "same held-out prediction for both worlds",
+          "field": "reading.predicted"
+        }
+      ],
+      "proved_group": "GeoLean.FiniteHistoricalWorldsFixture.foreign_reused_and_uninformative_readings_refused"
+    },
+    {
+      "changes": [
+        {
+          "accepted": false,
+          "changed_to": "missing controlled design",
+          "field": "intervention"
+        },
+        {
+          "accepted": false,
+          "changed_to": "foreign design",
+          "field": "intervention.design"
+        },
+        {
+          "accepted": false,
+          "changed_to": "false on survivor",
+          "field": "intervention.applies"
+        },
+        {
+          "accepted": false,
+          "changed_to": "unchanged control outcome",
+          "field": "intervention.treated"
+        },
+        {
+          "accepted": false,
+          "changed_to": "reuse held-out evidence as intervention warrant",
+          "field": "intervention.warrant"
+        }
+      ],
+      "proved_group": "GeoLean.FiniteHistoricalWorldsFixture.missing_or_wrong_intervention_evidence_refused"
+    },
+    {
+      "changes": [
+        {
+          "accepted": false,
+          "changed_to": "requires world 1 under chronology requiring world 0",
+          "field": "sampling.holds"
+        },
+        {
+          "accepted": false,
+          "changed_to": "99 makes fitted support empty",
+          "field": "reading.observed"
+        }
+      ],
+      "proved_group": "GeoLean.FiniteHistoricalWorldsFixture.contradictory_or_empty_worlds_cannot_qualify"
+    },
+    {
+      "changes": [
+        {
+          "accepted": false,
+          "changed_to": "duplicate chronology source",
+          "field": "physics.source"
+        }
+      ],
+      "proved_group": "GeoLean.FiniteHistoricalWorldsFixture.duplicate_fitted_role_identity_refused"
+    }
+  ],
+  "positive_fixture": {
+    "path": "release/formal-handoffs/GL-W47-SCI01/local-finite-historical-worlds-fixture-positive.json",
+    "revision": "ea0c59e1c48172b1cc912e0f37af2b4089fbc6e7",
+    "sha256": "sha256:62b42e0b12b31697a431e898b929cacaa617c6b3d3a245d7243c24d3d725c71a",
+    "task": "GL-W47-SCI01-FIXTURE-POSITIVE"
+  },
+  "scope": {
+    "path": "release/formal-handoffs/GL-W47-SCI01/local-finite-historical-worlds-scope.json",
+    "revision": "5db3f97fe93bae674aceb8b84807066aa0a697b5",
+    "sha256": "sha256:3b0168ec9106222edf8d17021d9716bb4dab9df4b2e02e56da034798213f9bbe",
+    "task": "GL-W47-SCI01-SCOPE"
+  },
+  "status": "COMPILED_FIXED_HISTORICAL_WORLD_FIXTURE",
+  "task": "GL-W47-SCI01-FIXTURE-NEGATIVE",
+  "unchanged_original_fixture_prefix_sha256": "sha256:e9a39dd44fbcd1754c558b331308aaf3f9c9ad4496eb9262bfdbd103237a7603"
+}
