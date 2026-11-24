@@ -1,0 +1,93 @@
+{
+  "candidate_revision": "7bc66b7024a002435bfc9b3e0ea70bf5fb0984d2",
+  "command": "Prepend OUTPUT/original to the pinned Lake LEAN_PATH and run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/translated/RecoverySedimentFixtureNegative.olean tests/lean/support/wildfire_r04_recovery_sediment/RecoverySedimentFixtureNegative.lean",
+  "depends_on": [
+    "GL-PILOT-WILDFIRE-R04-REPLAY-POSITIVE",
+    "GL-PILOT-WILDFIRE-R04-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2436,
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R04/local-recovery-sediment-negative-fixture.json",
+    "sha256": "sha256:5792dd290ac91b88d90a74eade0b78dc23c10459e7715658872b8dcdc7adb78c"
+  },
+  "fixture_object": {
+    "artifact": "RecoverySedimentFixtureNegative.olean",
+    "bytes": 80864,
+    "sha256": "sha256:428df6673a2dceba1e5e67ae1915dbf56ccd7072d7ffa42fa073796f6f4644fc"
+  },
+  "format": "geolean-local-wildfire-r04-recovery-sediment-replay/1",
+  "log": {
+    "artifact": "replay-negative.log",
+    "bytes": 390,
+    "sha256": "sha256:d19665e939452f3b6b5d01141e1c3f8b81c9f5f03f4b52327c90b78411b70de7"
+  },
+  "named_axioms": {
+    "GeoLean.RecoverySedimentFixture.recomputed_report_retains_fluxes_and_terminal_stocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.RecoverySedimentFixture.stock_gap_refused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.RecoverySedimentFixture.stock_gap_refused_under_reselection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed": {
+    "accepted_under_original": false,
+    "accepted_under_reselection": false,
+    "changed_coordinate": {
+      "field": "opening",
+      "new": 9,
+      "old": 8,
+      "role": "stocks",
+      "window": "window-2"
+    },
+    "changed_fixture": {
+      "bytes": 552,
+      "path": "tests/fixtures/wildfire_r04_recovery_sediment/discontinuous-opening-v1.json",
+      "sha256": "sha256:04e246373bf3660890341854244ab2f5c5d7d66185e57fb5a9d450521cf50eab"
+    },
+    "changed_opening_stock_kg": 9,
+    "failed_obligation": "The changed reopening stock disagrees with the preceding closing stock. The reported arithmetic recomputes from the changed input, but the selected time and stock chain still refuses the discontinuity.",
+    "preceding_closing_stock_kg": 8,
+    "recomputed_horizon_residual_kg": 1,
+    "recomputed_report_matches_nominal_rows": true,
+    "same_terminal_stocks_and_fluxes": true
+  },
+  "positive": {
+    "bytes": 14255,
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R04/local-recovery-sediment-positive-replay.json",
+    "sha256": "sha256:2e6b01638bbc21f6721844cb83ee33b31ad028892b877da6b06b94774eec878d"
+  },
+  "readiness": {
+    "bytes": 5175,
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R04/local-recovery-sediment-readiness.json",
+    "sha256": "sha256:8f893c54bcf363c13fb8e58db2352bb8bb144e5093003a5c64b9c550c355d81e"
+  },
+  "selected_originals": {
+    "bytes": 1705,
+    "path": "tests/fixtures/wildfire_r04_recovery_sediment/ledger-v1.json",
+    "sha256": "sha256:a9f4575bae980483ce4951d1a4b069a6db248bbeea7215157a1cc7905c0faa74"
+  },
+  "source_module": {
+    "artifact": "RecoverySediment.olean",
+    "bytes": 827784,
+    "sha256": "sha256:5871900ceb499263f88b579c59a41ed8810f55b66330b61d75727423d86681ee"
+  },
+  "task": "GL-PILOT-WILDFIRE-R04-REPLAY-NEGATIVE"
+}
