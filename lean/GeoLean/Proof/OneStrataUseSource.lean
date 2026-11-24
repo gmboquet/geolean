@@ -245,6 +245,91 @@ theorem CheckedSection.original_identity {hash selected request sectionRaw servi
   exact ⟨checked.requestPinned, checked.sectionPinned, checked.servicePinned,
     Option.bind_eq_some_iff.mp checked.sectionRead, Option.bind_eq_some_iff.mp checked.serviceRead, checked.subject⟩
 
+def Interval.contains (band : Interval) (value : ℚ) : Bool :=
+  decide (band.lower ≤ value ∧ value ≤ band.upper)
+
+inductive TrajectoryIssue where
+  | decreasingHeight (position : Nat)
+  | adjustedReversal (position : Nat)
+  | pointOutsideInterval (position : Nat)
+  | outsideDomain (position : Nat)
+  | sectionRangeMismatch
+  deriving DecidableEq
+
+def TrajectoryIssue.position : TrajectoryIssue → Option Nat
+  | .decreasingHeight position | .adjustedReversal position | .pointOutsideInterval position
+  | .outsideDomain position => some position
+  | .sectionRangeMismatch => none
+
+def TrajectoryIssue.code : TrajectoryIssue → String
+  | .decreasingHeight _ => "DECREASING_HEIGHT"
+  | .adjustedReversal _ => "ADJUSTED_AGE_REVERSAL"
+  | .pointOutsideInterval _ => "POINT_OUTSIDE_REPORTED_INTERVAL"
+  | .outsideDomain _ => "AGE_OUTSIDE_ADVERTISED_DOMAIN"
+  | .sectionRangeMismatch => "SECTION_RANGE_MISMATCH"
+
+private def rowChecks (domain : Interval) (before : Option Position) (row : Position) :
+    List (TrajectoryIssue × Bool) :=
+  let ordered := before.toList.flatMap fun previous =>
+    [(.decreasingHeight row.index, decide (previous.height ≤ row.height)),
+      (.adjustedReversal row.index, decide (row.adjustedAge ≤ previous.adjustedAge))]
+  ordered ++ [(.pointOutsideInterval row.index, row.reportedInterval.contains row.adjustedAge),
+    (.outsideDomain row.index, domain.contains row.reportedInterval.lower &&
+      domain.contains row.reportedInterval.upper && domain.contains row.rawAge && domain.contains row.adjustedAge)]
+
+private def positionRange (first : Position) (rest : List Position) (project : Position → ℚ) : Interval :=
+  rest.foldl (fun range row => ⟨min range.lower (project row), max range.upper (project row)⟩)
+    ⟨project first, project first⟩
+
+structure Trajectory where
+  checks : List (TrajectoryIssue × Bool)
+  rawReversals : List Nat
+  windowMisses : List Nat
+  positions : Nat
+  validWindows : Nat
+  rawRange : Interval
+  adjustedRange : Interval
+  heightRange : Interval
+
+def Trajectory.issues (observation : Trajectory) : List TrajectoryIssue :=
+  observation.checks.filterMap fun (issue, satisfied) => if satisfied then none else some issue
+
+def Trajectory.passes (observation : Trajectory) : Bool :=
+  observation.checks.all Prod.snd
+
+theorem Trajectory.passes_iff (observation : Trajectory) : observation.passes = true ↔
+    ∀ check ∈ observation.checks, check.2 = true := List.all_eq_true
+
+/-- The axis is Ma with older ages increasing. As reported height increases,
+    an adjusted age increase is therefore recorded as a reversal. -/
+def evaluateTrajectory (observed : Section) (producer : Service) : Option Trajectory := do
+  let first :: rest := observed.positions | none
+  let observations := (none :: observed.positions.map some).zip observed.positions
+  let checks := observations.flatMap fun (previous, current) => rowChecks producer.domain previous current
+  let rawReversals := (observed.positions.zip rest).filterMap fun (previous, current) =>
+    if previous.rawAge < current.rawAge then some current.index else none
+  let windowMisses := observed.positions.filterMap fun position => do
+    let window ← position.suppliedWindow
+    if window.contains position.adjustedAge then none else some position.index
+  let adjusted := positionRange first rest Position.adjustedAge
+  let checks := checks ++ [(.sectionRangeMismatch, adjusted == observed.reportedAgeRange)]
+  some ⟨checks, rawReversals, windowMisses, observed.positions.length, observed.suppliedWindows,
+    positionRange first rest Position.rawAge, adjusted, positionRange first rest Position.height⟩
+
+def CheckedSection.trajectory {hash selected request sectionRaw service limits}
+    (checked : CheckedSection hash selected request sectionRaw service limits) : Option Trajectory :=
+  evaluateTrajectory checked.observed checked.producer
+
+theorem CheckedSection.trajectory_originals {hash selected request sectionRaw service limits}
+    (checked : CheckedSection hash selected request sectionRaw service limits) {result : Trajectory}
+    (evaluated : checked.trajectory = some result) :
+    Pinned hash request selected ∧ Pinned hash sectionRaw checked.target.sectionDigest ∧
+    Pinned hash service checked.target.metadataDigest ∧
+    evaluateTrajectory checked.observed checked.producer = some result :=
+  ⟨checked.requestPinned, checked.sectionPinned, checked.servicePinned, evaluated⟩
+
 #print axioms CheckedSection.original_identity
+#print axioms CheckedSection.trajectory_originals
+#print axioms Trajectory.passes_iff
 
 end GeoLean.Proof.OneStrataUseSource
