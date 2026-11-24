@@ -1,0 +1,82 @@
+{
+  "application_boundary": "The widened area is the exact signed value for the larger common survey interval. The selected request, support and tolerance remain the earlier exact originals, so selecting the updated variant digest reaches semantic score refusal.",
+  "audit_log_sha256": "sha256:4ee82e074b929a9fb5665633a1445f09f089e28a350eb45b35256ebf51bdd343",
+  "audit_stdout": "GeoLean.RiverFormation.R01.ClippedProfileAreaFixture.Outcome.rejected\n  (GeoLean.RiverFormation.R01.ClippedProfileArea.Failure.scoreMismatch)\n",
+  "baseline_fixture": {
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/local-clipped-profile-area-fixture-positive.json",
+    "revision": "22a3bbc75121c7c7f201cf28c8afc1b0c7842495",
+    "sha256": "sha256:a54ad17d2e01f8517f3e6660a9004d1af58c8b09d125cfdabab593dde41e8e09",
+    "task": "GL-PILOT-RIVER_FORMATION-R01-FIXTURE-POSITIVE"
+  },
+  "candidate": "bec41566d541d308b4ab06640f9ff361a232843a",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_OUT/Rejected.olean",
+    "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/fixtures/RejectWiderFootprint.lean"
+  ],
+  "depends_on": [
+    "GL-PILOT-RIVER_FORMATION-R01-SCOPE"
+  ],
+  "fixture": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/fixtures/RejectWiderFootprint.lean",
+  "negative_contrast": {
+    "all_other_bytes_preserved": true,
+    "field": "river_morphology.observed_net_infill_m2",
+    "original": "41/2",
+    "original_digest": "sha256:d7e2192e1782dd89a3310db29e6b95f139bd9b7093f80bb940ab4d66b57d6675",
+    "unchanged_registered_interval_m": [
+      "41/4",
+      "41/2"
+    ],
+    "variant": "189/2",
+    "variant_digest": "sha256:23188019b17556f344efe3ec18f7d16f1c3dbd1735d015e92dac274a9c4f4b6c",
+    "wider_shared_interval_m": [
+      "0/1",
+      "189/4"
+    ]
+  },
+  "object_sha256": "sha256:c36db776f78fe22a6742bb7f0114c6f7ece9cbf222e0482d8740b9b1ba0bbe7c",
+  "observed_exit": 0,
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/fixtures/ClippedProfileAreaFixture.lean": {
+      "bytes": 1824,
+      "sha256": "sha256:4a2e44d00deb4e51ad22d9c9760d10a71357e7fc5cd9100abfdeb59f9ec18851"
+    },
+    "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/fixtures/RejectWiderFootprint.lean": {
+      "bytes": 525,
+      "sha256": "sha256:2f0dcabce0db3e161e157a3e12fe480e6aeac563dbd74a0d4ce266cddabc5608"
+    },
+    "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/fixtures/request.json": {
+      "bytes": 527,
+      "sha256": "sha256:c46c88eb93c080a3ecf1afd58f663e8b7254e2a69580276ec09af88b6a01ada8"
+    },
+    "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/fixtures/result-wider-footprint.json": {
+      "bytes": 1290,
+      "sha256": "sha256:23188019b17556f344efe3ec18f7d16f1c3dbd1735d015e92dac274a9c4f4b6c"
+    },
+    "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/fixtures/result.json": {
+      "bytes": 1289,
+      "sha256": "sha256:d7e2192e1782dd89a3310db29e6b95f139bd9b7093f80bb940ab4d66b57d6675"
+    },
+    "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/fixtures/survey-stations.txt": {
+      "bytes": 2868,
+      "sha256": "sha256:b86616e7f21ff4d42d0e6f9e171c51c26e3bdb0d76027f95c5f62e180a7b9881"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/local-clipped-profile-area-scope.json",
+    "revision": "345c5f533eec50d1494e5cdc30957cdd1d7f62f9",
+    "sha256": "sha256:8216494486fd77c68fb4bca0acf6c2b69507168b4027e44fa2a49c8d193593a4",
+    "task": "GL-PILOT-RIVER_FORMATION-R01-SCOPE"
+  },
+  "status": "WIDER_AREA_IN_REGISTERED_FOOTPRINT_REFUSED",
+  "support_object_sha256": "sha256:ff0d24bc96a42cbfc01e1d2805331be5aa74272d665ca51900db2a271ee6b375",
+  "task": "GL-PILOT-RIVER_FORMATION-R01-FIXTURE-NEGATIVE",
+  "typed_refusal": "scoreMismatch"
+}
