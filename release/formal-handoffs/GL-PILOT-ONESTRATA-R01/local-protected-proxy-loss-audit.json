@@ -1,0 +1,142 @@
+{
+  "actual_replays": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/local-protected-proxy-loss-replay-negative.json",
+      "revision": "3fdc94d49dd48cd6ec07d49b01ce484974f197be",
+      "sha256": "sha256:ea2c0e8867fc6513da2a571f4e6720a00228b4cc1280ddc50b4ffa2f4dbf1d28",
+      "task": "GL-PILOT-ONESTRATA-R01-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/local-protected-proxy-loss-replay-positive.json",
+      "revision": "e16e691273c2d8796b37406c8e4cedc557d96ace",
+      "sha256": "sha256:b5b1fea65a0c712e9ef4926bdd8a4ae016b74b3ef324856bf2a40ca65b3504ba",
+      "task": "GL-PILOT-ONESTRATA-R01-REPLAY-POSITIVE"
+    }
+  },
+  "candidate": "3e5f70a23d1f3dd69e7f03af858016541b01ec1b",
+  "depends_on": [
+    "GL-PILOT-ONESTRATA-R01-REPLAY-POSITIVE",
+    "GL-PILOT-ONESTRATA-R01-REPLAY-NEGATIVE"
+  ],
+  "fixture_comparison": {
+    "exact_mutation": {
+      "after": "3/4",
+      "all_other_endpoint_bytes_preserved": true,
+      "before": "1/1",
+      "field": "candidate_normalized_error[1]",
+      "positive_pin": "sha256:2eb1f535ea6cdfbf7fec60bceaa4382d93c427ee39911fca28d545d0ce5cda33",
+      "variant_pin": "sha256:85e67e6403aabb5f2722b68b794d057c94b244652157cf9e84fb90453b08d4f9"
+    },
+    "negative_fixture_object_sha256": "sha256:122ca3f7deb132fe02e6bbd856af8de2d64bde719cfdfdbe0004c7d79cae5f95",
+    "negative_refusal": "endpointMismatch",
+    "positive": {
+      "candidate_full_event_loss": [
+        "1/4",
+        "1/1"
+      ],
+      "missing_units": [
+        "core-missing"
+      ],
+      "observed_subset_likelihood_difference": [
+        "-1/4",
+        "5/8"
+      ],
+      "reference_full_event_loss": [
+        "1/2",
+        "1/1"
+      ],
+      "retained_units": [
+        "core-missing",
+        "core-observed"
+      ]
+    },
+    "positive_fixture_object_sha256": "sha256:a4ee4316e990257f4bd5094c57e11d72dc35470a98502fd8c9d8fd15025d19f4"
+  },
+  "interface_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+  "interface_source_sha256": {
+    "scicert/evidence/chronology_proxy.py": "sha256:db104ac1ce06f091c32756743c2aa822f30864bb4636aff255e70f8091d57154",
+    "scicert/evidence/onestrata_r01_endpoints.py": "sha256:6f7ec8d9dc37642da5516e8fe1dd8557912bfcf0203596319f8ea0f4a2cdca44",
+    "scicert/evidence/onestrata_r01_geolean_scope.py": "sha256:6b277f1b242e00e9dfe816efa3408092c86bb2231690fc475f034066b1d2abdc",
+    "scicert/evidence/onestrata_r01_preflight.py": "sha256:4305148696824d324af00371ba88edaf436a2e86e06ba16ccb809245e66e03bd"
+  },
+  "named_axioms": {
+    "GeoLean.OneStrata.R01.ProtectedProxyLossSource.Checked.reportedLoss_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.OneStrata.R01.ProtectedProxyLossSource.fullEventLoss_encloses": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "next_external_binding": {
+    "continuation": "Verify the signed installed selector, exact original fit chronology, producer and release artifact pins. Reopen the authorized scoped raw originals under renewed trust and run this proof-runtime only on the compatible declared scope. Separately discharge all remaining full proxy, chronology and field claims required by the actual request.",
+    "requires": [
+      "GL-W38-PIL01-HANDOFF",
+      "GL-W48-PIL01-HANDOFF",
+      "GL-W51-PIL01-HANDOFF",
+      "PROOF-REQUEST-PILOT-ONESTRATA-R01",
+      "PILOT-ONESTRATA-R01-WITNESS"
+    ],
+    "status": "OPEN",
+    "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/local-protected-proxy-loss-ready.json",
+    "revision": "e18ccc16033ed26ca38cb825f2733ec36787f05d",
+    "sha256": "sha256:0424c55d99e36aa6035f2547cd9809dfe02cba060cea6f4d91558ec4c092be8c",
+    "task": "GL-PILOT-ONESTRATA-R01-READY"
+  },
+  "remaining_application_premises": [
+    "Actual adopted scope and genuine protected acquisition originals remain with independent custodians.",
+    "Host approval authenticates original digests, the installed candidate, the protected roster, and provenance of the report and exact endpoint projection.",
+    "The physical sampling law, membership of the complete and observed scientific events, and the observed-subset likelihood enclosure for each selected history remain conditional.",
+    "Chronology fitting, the shared-process likelihood calculation, endpoint decision criteria, and the other formal claims have separate proof obligations.",
+    "The candidate-bound proof request and exact installed production and replay originals, plus W38/W48/W51 signed deliveries, are unavailable to this local scope."
+  ],
+  "reported_loss_equation": "If the complete event is contained in the observed event, the complete-event loss lies in [1 - observedLikelihoodUpper, 1]. If no observed-subset likelihood is available, the bound is [0, 1].",
+  "runner_integration": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/local-protected-proxy-loss-change-02.json",
+    "revision": "7aae133943903d5c90cd459a6a8bf50be4ec68ac",
+    "sha256": "sha256:e878b8291b2b2bbbae5bdc34a84ede8b11a6f70badda50c58b4dfd59ef10bd37",
+    "task": "GL-PILOT-ONESTRATA-R01-CHANGE-02"
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/local-protected-proxy-loss-scope.json",
+    "revision": "a03ca68d73f3784a5be1f7fb60a38909d8b3d48d",
+    "sha256": "sha256:39078da189b3996180233d0cf8f09f379c3e9b382da5f926b06e795f71819ac1",
+    "task": "GL-PILOT-ONESTRATA-R01-SCOPE"
+  },
+  "source": "lean/GeoLean/OneStrata/R01/ProtectedProxyLossSource.lean",
+  "source_and_imports": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "full_exact_import_roster": {
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/local-protected-proxy-loss-replay-positive.json",
+      "revision": "e16e691273c2d8796b37406c8e4cedc557d96ace",
+      "sha256": "sha256:b5b1fea65a0c712e9ef4926bdd8a4ae016b74b3ef324856bf2a40ca65b3504ba",
+      "task": "GL-PILOT-ONESTRATA-R01-REPLAY-POSITIVE"
+    },
+    "named_source_object_sha256": "sha256:ce60b30482136a5c67261bc78fdd736ca039fe023ae3a8ae288ecaf0e3318a01"
+  },
+  "source_sha256": "sha256:d9fdb70703691cc58030aa59f1d11e05bd2d9dab9d6b316c6da4bdf2ebef4fd9",
+  "status": "EXACT_SCOPED_ONESTRATA_PROXY_LOSS_AUDITED",
+  "task": "GL-PILOT-ONESTRATA-R01-AUDIT",
+  "theorem_scope": [
+    "GeoLean.OneStrata.R01.ProtectedProxyLossSource.fullEventLoss_encloses",
+    "GeoLean.OneStrata.R01.ProtectedProxyLossSource.Checked.reportedLoss_sound"
+  ]
+}
