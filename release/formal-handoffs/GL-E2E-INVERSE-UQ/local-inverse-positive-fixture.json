@@ -1,0 +1,151 @@
+{
+  "archived_run_expected": {
+    "independent_calculation": "The selected FEM claim is [-47/24,49/24]. At declared dyadic depth 2 its width 4 gives four adjacent width-1 cells. The exact original chronology has 3 groups, the raw count stream has 6 observations and the registered observation roster has 4 terms per observation. The retained checked trajectory has 32 macrosteps.",
+    "ordered_intervals_both_histories": [
+      "[-47/24,-23/24]",
+      "[-23/24,1/24]",
+      "[1/24,25/24]",
+      "[25/24,49/24]"
+    ],
+    "stdout": "RESOLVED: 3 age groups, 2 ordered histories, 4 exact cells per history, 6 observations, 24 count terms, 32 macrosteps"
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-scope.json",
+      "revision": "3efb348143acfd4c67bb2fbed702019baf794f26",
+      "sha256": "sha256:d7cf3b2111cbb7fffc2ade8f46221b7f579cf18160857d220b53f6a8323eb50b",
+      "task": "GL-E2E-INVERSE-UQ-SCOPE"
+    }
+  ],
+  "fixed_archived_originals": {
+    "affine.json": {
+      "bytes": 993,
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    "alignment.json": {
+      "bytes": 1617,
+      "sha256": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99"
+    },
+    "chronology.csv": {
+      "bytes": 379,
+      "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+    },
+    "context.json": {
+      "bytes": 24439,
+      "sha256": "sha256:bdcb563e3d9137db0d52a265d94b338dcd0c15dc47ccf05ca3e9339942827acf"
+    },
+    "fossils.csv": {
+      "bytes": 1185,
+      "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+    },
+    "history.json": {
+      "bytes": 152521,
+      "sha256": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74"
+    },
+    "numerical.json": {
+      "bytes": 4834,
+      "sha256": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80"
+    },
+    "observation-publication.json": {
+      "bytes": 2846,
+      "sha256": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65"
+    },
+    "protocol.json": {
+      "bytes": 13834,
+      "sha256": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953"
+    },
+    "publication.json": {
+      "bytes": 506119,
+      "sha256": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf"
+    },
+    "readouts.csv": {
+      "bytes": 3722,
+      "sha256": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d"
+    },
+    "registration.json": {
+      "bytes": 473,
+      "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+    },
+    "request.json": {
+      "bytes": 1031,
+      "sha256": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2"
+    }
+  },
+  "format": "geolean-local-inverse-positive-fixture/1",
+  "generated_fixtures": {
+    "ArchivedSharedAgeObservation.lean": {
+      "bytes": 176597,
+      "sha256": "sha256:3a6e6c533d8a75aba89d6668357401538983a6df048c1018ff0fa5ed3df83bb0"
+    },
+    "ScopedInverseInputs.lean": {
+      "bytes": 3996,
+      "sha256": "sha256:bf454026aa8462f54f7b6ab497d5fc05aa48fab86f09a3c80317ba32955c0502"
+    },
+    "TypedInverseReport.lean": {
+      "bytes": 43507,
+      "sha256": "sha256:5dcd090a7b3bff9109cb17f4221c8ef942e125651105efd99691d833eddfc2da"
+    }
+  },
+  "original_source_pins": [
+    {
+      "path": "tests/fixtures/e2e_registered_fem/development-inputs.tar.gz",
+      "revision": "3eead263728fd957445819d8227bb82182fb6377",
+      "sha256": "sha256:fd0d3501f4de82c3bd7a8011b753352b95a4fb75e92c53482787fc732cdefd11"
+    },
+    {
+      "path": "tests/fixtures/e2e_shared_age/alignment.json",
+      "revision": "3eead263728fd957445819d8227bb82182fb6377",
+      "sha256": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99"
+    },
+    {
+      "path": "tools/replay_e2e_inverse_inputs.py",
+      "revision": "3eead263728fd957445819d8227bb82182fb6377",
+      "sha256": "sha256:dd40e961aae13133c001d14b0df02bb2e7eeca8dc2203806e7bb59bb0fd79b94"
+    },
+    {
+      "path": "tests/lean/support/OriginalInverseInputs.lean.in",
+      "revision": "3eead263728fd957445819d8227bb82182fb6377",
+      "sha256": "sha256:c2ce456f566772aa342777dfa0533e84c1701502ebd559d423744fca698f4324"
+    }
+  ],
+  "separate_typed_report": {
+    "expected_bytes": 6284,
+    "expected_normalizer": {
+      "lower": "1/2",
+      "upper": "1/2"
+    },
+    "expected_sections": [
+      "fit_support",
+      "fitted_posterior",
+      "fitted_age_ordering_posterior",
+      "fitted_age_differences"
+    ],
+    "expected_sha256": "sha256:7a3d4751eb57092ddcd043bfb051a7f18ba940507fa47c74390f9b8f3680f6ee",
+    "expected_signed_age_union_bp_years": [
+      {
+        "lower": -1,
+        "upper": -1
+      }
+    ],
+    "fixture": {
+      "path": "tests/lean/accept/RegisteredSharedAge.lean",
+      "revision": "3eead263728fd957445819d8227bb82182fb6377",
+      "sha256": "sha256:3ef60732d8a85ca1cc2102a98cc15977fad4b60d2ae812107cab992748659dbd"
+    },
+    "premise": "A separate fixed typed two-history model proves its physical FEM output is 0. It has its own registered cells and independent count inputs."
+  },
+  "status": "prepared",
+  "task": "GL-E2E-INVERSE-UQ-FIXTURE-POSITIVE",
+  "versioned_control_sources": [
+    {
+      "bytes": 2293,
+      "path": "tools/prepare_e2e_inverse_scope.py",
+      "sha256": "sha256:b6b40e67330294a3faae3579b42ff853b207758a736ede548affb476ae21b975"
+    },
+    {
+      "bytes": 1636,
+      "path": "tests/lean/support/OriginalInverseScope.lean.in",
+      "sha256": "sha256:a97c4aab5574144a58ebe1920c0d77e5d1283ff8fe4fdc7903bce1ea4fec57a0"
+    }
+  ]
+}

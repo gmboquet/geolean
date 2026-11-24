@@ -1,0 +1,24 @@
+  let some numericalValue := (parseBytes numerical {}).toOption
+    | throw (IO.userError "Original FEM report did not decode")
+  let some requestValue := (parseBytes request {}).toOption
+    | throw (IO.userError "Original FEM request did not decode")
+  let fem := GeoLean.FEM.MixedSquareReplay.replay 4096 numericalValue requestValue witness.bounds
+  match resolve {} 4096 16384 pins original witness with
+  | none =>
+    unless fem.isNone do
+      throw (IO.userError "Inverse input resolved differently from the selected FEM guard")
+    IO.println "REFUSED: selected original FEM request failed the FEM replay"
+  | some accepted =>
+    let expected : List (ℚ × ℚ) := [(-47/24, -23/24), (-23/24, 1/24), (1/24, 25/24), (25/24, 49/24)]
+    unless fem.isSome && accepted.context.groups.length == 3 &&
+        accepted.observations.observations.length == 6 && accepted.observations.terms.length == 24 &&
+        accepted.trajectory.trace.length == 32 &&
+        accepted.histories.names == ["history_gradual", "history_pulsed"] &&
+        accepted.histories.first.cells.map (fun cell => cell.interval) == expected &&
+        accepted.histories.second.cells.map (fun cell => cell.interval) == expected do
+      throw (IO.userError "Resolved original roster or ordered intervals differ")
+    IO.println "RESOLVED: 3 age groups, 2 ordered histories, 4 exact cells per history, 6 observations, 24 count terms, 32 macrosteps"
+
+#print axioms GeoLean.Dynamics.SharedAgeInverseInputs.resolve_sound
+#print axioms GeoLean.Dynamics.SharedAgeInverseInputs.replay_ordered_cells
+#print axioms GeoLean.Dynamics.SharedAgeInverseInputs.replay_sound
