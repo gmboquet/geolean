@@ -1,0 +1,107 @@
+{
+  "approved_library": {
+    "bytes": 22307,
+    "path": "release/formal-handoffs/GL-LIBRARY-LEASE/owned-library-lease-handoff.json",
+    "revision": "dead4fec69f276ac2c261bf3991e95305692267c",
+    "sha256": "sha256:27a52547d04aaa6633d7292ef8d3fabfed7185140bffa11fd7b6ff08ff9b7906",
+    "task": "GL-LIBRARY-LEASE-HANDOFF"
+  },
+  "depends_on": [
+    "GL-LIBRARY-RELEASE-SCOPE"
+  ],
+  "frozen_source_revision": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+  "independent_method": "Read ordinary import header lines from the frozen selected roots and recompute source digests. Independently derive the expected complete deterministic module inventory and Lake target identities. The retained same-candidate compiled library supplies the named axiom report.",
+  "inventory": {
+    "compressed": {
+      "bytes": 54690,
+      "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/fixtures/source-import-inventory.json.gz",
+      "sha256": "sha256:33889beac0e952d5fc51b62ad4a35ec5383dbf4873c41c6ddcefa3a96c5ac0f4"
+    },
+    "original_canonical_sha256": "sha256:3bc2aa291fd9651bb6c37a17d4a76ee197c72117ff7700f1c24735eed62b0164"
+  },
+  "positive_outcome": {
+    "catalogue": {
+      "binding_sha256": "sha256:5ab2b002fe5fbbcb1a0e28d9365e3a6299fca9222f67700df31c8dd51368a0fd",
+      "catalog_sha256": "sha256:54d3b877d2e2b06f4e955c63473a3c8b11962851c89439fe96fbf1dce701d484",
+      "manifest_sha256": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c",
+      "named_axiom_audit": {
+        "GeoLean.Scientific.Shared.Logic.mem_merge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "objects": {
+        "GeoLean.Proof.Logic": {
+          "bytes": 973592,
+          "sha256": "sha256:8abc60b9bfcddcb24a1fb73a2d3fb944e4980e1db48d20818decafe35af4ffbf"
+        },
+        "GeoLean.Wire.StrictJson": {
+          "bytes": 1163824,
+          "sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+        }
+      }
+    },
+    "entrypoint": {
+      "declaration": "GeoLean.Scientific.Shared.Logic.mem_merge",
+      "module": "GeoLean.Proof.Logic",
+      "target": "GeoLean"
+    },
+    "external_import_names_count": 187,
+    "lake": {
+      "default_targets": [
+        "GeoLean"
+      ],
+      "package": "geolean",
+      "targets": [
+        {
+          "name": "GeoLean",
+          "src_dir": "lean"
+        },
+        {
+          "name": "GeoLeanExamples",
+          "src_dir": "lean"
+        }
+      ],
+      "version": "0.1.0"
+    },
+    "notices": {
+      "LICENSE": "sha256:d631217aad7842616482abf49d80fd3eaa6cf49403e536b942deda5e3f0f240f",
+      "LICENSES/mathlib-Apache-2.0.txt": "sha256:b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "LICENSES/physlib-Apache-2.0.txt": "sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "LICENSES/scilean-Apache-2.0.txt": "sha256:cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2"
+    },
+    "status": "PREPARATION_VERIFIED",
+    "target_counts": {
+      "GeoLean": 684,
+      "GeoLeanExamples": 704
+    }
+  },
+  "runtime_boundary": "This fixture verified archived objects already measured by the approved library lease. It did not run a new compile, offline installation or release build.",
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "bytes": 2456,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/local-proof-library-selection-scope.json",
+    "revision": "ca260f4447e87820429df95edff344c6668a3091",
+    "sha256": "sha256:5f07a5a33c7a4b52d141e6fb865f29a33153ccc3ddb85e8ed62848a55101576d",
+    "task": "GL-LIBRARY-RELEASE-SCOPE"
+  },
+  "selection": {
+    "bytes": 1894,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/fixtures/selection.json",
+    "sha256": "sha256:9c163573150b8909f2365230b063ebf42efcaeecc06766f411fd7ef11c70f4e8"
+  },
+  "status": "ACTUAL_SOURCE_AND_CATALOGUE_PREPARED",
+  "task": "GL-LIBRARY-RELEASE-FIXTURE-POSITIVE",
+  "tool": {
+    "bytes": 1690,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/local-proof-library-selection-change-01.json",
+    "revision": "97736de243f88ff26b37635fcb051d0a7c62fba9",
+    "sha256": "sha256:655c8193d8b3be22f1c05b0ff741385d8659847045289dd11e68c1f16af536d7",
+    "task": "GL-LIBRARY-RELEASE-CHANGE-01"
+  }
+}
