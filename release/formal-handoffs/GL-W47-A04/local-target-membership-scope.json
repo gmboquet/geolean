@@ -1,0 +1,32 @@
+{
+  "contract": "geolean-finite-target-map/1",
+  "depends_on": [],
+  "formal_obligation": "An admitted transport selects a value realized by an actual admitted source state, maps every such state to an admitted destination state consistent with its output map, and establishes that the full actual destination output set is exactly the mapped source image.",
+  "format": "geolean-local-development-handoff/1",
+  "predecessor_context": {
+    "release/formal-handoffs/GL-W47-A01/local-authority-operations-audit.json": "sha256:4b3ba1b68c60359626484c60be1a75ccfd2c4aa5b4a141646c8f01762c600d7d",
+    "release/formal-handoffs/GL-W47-A02/local-identification-warrants-audit.json": "sha256:2c60a49770c87959b0899b2ef0724816930b3487574cd96eef2855d0a9009023",
+    "release/formal-handoffs/GL-W47-A03/local-scientific-transport-audit.json": "sha256:bcafba7c320e8fd60cb52531c4685974ecb65c4cfd3bbd35f8f55c1e3fd8ba17"
+  },
+  "refusal_obligations": [
+    "An unrepresented source value, contradictory source or destination selected assumptions, or an inaccurate state/output map must fail.",
+    "A pointwise invariance label requires equality on every realized source output even when the output sets agree up to permutation.",
+    "Causal and physical claims require separate evidence and fail closed in this model-conditional contract."
+  ],
+  "remaining": [
+    "Authenticate the actual original finite models, exhaustive state rosters, selected premise evaluations, output coordinates and exact source and destination pins.",
+    "Independently establish any proposed causal or physical map or applicability and install production bindings for the adopted route.",
+    "Use matching installed GL-W07-A01 and GL-W38-A02 handoffs on the same selected candidate."
+  ],
+  "scope_revision": "fb4191e41ec131a6454784cdfa4d99b3dcc10e13",
+  "selected_inputs": {
+    "map": "exact source and destination pins, state and output functions, model-conditional or pointwise-invariant claim tag, selected source value",
+    "selection": "the rosters are exhaustive for the fixed finite models under the independently selected assumptions and coordinates",
+    "targets": "original independently selected finite rosters and source pins, exact assumption tests and output functions on each state roster"
+  },
+  "source": "lean/GeoLean/General/AuthorityEffects.lean",
+  "source_sha256_before_change": "sha256:f8d346b825b1b1526859fe580decbcd69f99844d05697f10b2d2f0bc286e9be1",
+  "status": "SCOPED_ACTUAL_TARGET_MEMBERSHIP_AND_IMAGE",
+  "target": "GeoLean.General.FiniteTargetMap.check_member_and_image",
+  "task": "GL-W47-A04-SCOPE"
+}
