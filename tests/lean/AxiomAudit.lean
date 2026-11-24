@@ -31,6 +31,13 @@ import GeoLean.UQ.GuardedSource
 import GeoLean.Historical.IdentificationWarrant
 import GeoLean.Historical.SharedStudyIdentification
 import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
+import GeoLean.Coupling.TimeGeology
+import GeoLean.Coupling.WaterCarbonPrefix
+import GeoLean.Foundation.FrozenE2EProducer
+
+#print axioms GeoLean.Coupling.TimeGeology.support_exact
+#print axioms GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_prefix_error
+#print axioms GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete

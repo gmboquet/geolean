@@ -20,13 +20,17 @@ def main():
     parser.add_argument("--packages", type=Path, help="Optional Lake package overrides")
     parser.add_argument("--lean", help="Replay with this Lean executable and the current LEAN_PATH")
     args = parser.parse_args()
+    audit_source = FIXTURES / "AxiomAudit.lean"
+    audit_text = audit_source.read_text()
     lake = [args.lake]
     if args.packages is not None:
         lake.append(f"--packages={args.packages.resolve()}")
     if args.lean is None:
-        # The trajectory and posterior audits import this separate analysis target.
+        roots = ["GeoLean", "GeoLeanExamples"]
+        imports = re.findall(r"^import ([A-Za-z]\w*(?:\.[A-Za-z_]\w*)*)$", audit_text, re.MULTILINE)
+        targets = [f"+{module}" for module in dict.fromkeys(imports) if module not in roots]
         subprocess.run(
-            [*lake, "build", "GeoLean", "GeoLeanExamples", "+GeoLean.Statistics.E2ERegisteredPosterior"],
+            [*lake, "build", *roots, *targets],
             cwd=ROOT, check=True,
         )
     compiler = [args.lean] if args.lean is not None else [*lake, "env", "lean"]
@@ -64,12 +68,11 @@ def main():
             if not passed:
                 failures.append(f"{path.name}\n{result.stdout}")
 
-    path = FIXTURES / "AxiomAudit.lean"
-    names = re.findall(r"^#print axioms ([^\s]+)", path.read_text(), re.MULTILINE)
-    result = replay(path)
+    names = re.findall(r"^#print axioms ([^\s]+)", audit_text, re.MULTILINE)
+    result = replay(audit_source)
     missing = [name for name, record in audit(result.stdout, names).items() if not record["passed"]]
     if result.returncode or not names or missing:
-        failures.append(f"{path.name}\nFailed audits: {', '.join(missing)}\n{result.stdout}")
+        failures.append(f"{audit_source.name}\nFailed audits: {', '.join(missing)}\n{result.stdout}")
 
     if failures:
         print("\n".join(failures), file=sys.stderr)
