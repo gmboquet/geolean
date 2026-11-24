@@ -128,6 +128,51 @@ theorem Checks.resolved_context {bits report request packet claim}
   measure_exact := by rw [MixedSquareProblem.measure, E2ETwoCellBalance.domain_eq_square]
   qoi_exact := checked.sameOutput
 
+open E2ETwoCellBalance (mesh)
+open MixedSquareProblem (Point source)
+
+/-- The resolved field agrees with the original request on each physical cell
+for the measure used in the weak equation. Shared edges are null sets. -/
+theorem ResolvedContext.load_on_cell {packet claim} (resolved : ResolvedContext packet claim)
+    (cell : Fin 2) :
+    (source packet : Point → ℝ) =ᵐ[volume.restrict (mesh.cell cell).domain]
+      fun _ => (claim.request.model.loads[cell.val]! : ℝ) := by
+  have subset : (mesh.cell cell).domain ⊆ mesh.domain := by
+    intro point member
+    exact Set.mem_iUnion.mpr ⟨cell, member⟩
+  have restricted : volume.restrict (mesh.cell cell).domain ≤ MixedSquareProblem.measure := by
+    rw [resolved.measure_exact]
+    exact Measure.restrict_mono subset le_rfl
+  have represented : (source packet : Point → ℝ) =ᵐ[volume.restrict (mesh.cell cell).domain]
+      E2ETwoCellBalance.volumeLoad packet := ae_mono restricted (MixedSquareProblem.source_ae packet)
+  rw [E2ETwoCellBalance.volumeLoad] at represented
+  refine represented.trans ?_
+  simpa only [resolved.cell_load] using
+    mesh.field_ae_cell (fun i _ => (E2ETwoCellBalance.cellLoad packet i : ℝ)) cell
+
+theorem ResolvedContext.load_integral {packet claim} (resolved : ResolvedContext packet claim) :
+    (∫ point, (source packet : Point → ℝ) point ∂MixedSquareProblem.measure) =
+      ∑ cell : Fin 2, (claim.request.model.loads[cell.val]! : ℝ) / 2 := by
+  have integrable (cell : Fin 2) :
+      IntegrableOn (source packet : Point → ℝ) (mesh.cell cell).domain := by
+    letI : IsFiniteMeasure (volume.restrict (mesh.cell cell).domain) := ⟨by
+      rw [Measure.restrict_apply_univ]
+      exact (mesh.cell cell).domain_compact.measure_lt_top⟩
+    have constant : IntegrableOn (fun _ : Point => (claim.request.model.loads[cell.val]! : ℝ))
+        (mesh.cell cell).domain := integrable_const _
+    exact constant.congr (resolved.load_on_cell cell).symm
+  calc
+    _ = (∫ point, (source packet : Point → ℝ) point ∂volume.restrict mesh.domain) :=
+      congrArg (fun μ : Measure Point => ∫ point, (source packet : Point → ℝ) point ∂μ)
+        resolved.measure_exact
+    _ = _ := ?_
+  rw [mesh.integral_sum _ integrable]
+  apply Finset.sum_congr rfl
+  intro cell _
+  rw [integral_congr_ae (resolved.load_on_cell cell), integral_const,
+    measureReal_restrict_apply_univ, SimplexIntegration.Cell.volume, E2ETwoCellBalance.jacobian_one]
+  norm_num [smul_eq_mul] <;> ring
+
 def FromOriginal (bits : Nat) (reportBytes requestBytes : List UInt8) (claim : Claim) : Prop :=
   ∃ report request packet,
     Grammar.ByteDocument reportBytes report ∧ Grammar.ByteDocument requestBytes request ∧

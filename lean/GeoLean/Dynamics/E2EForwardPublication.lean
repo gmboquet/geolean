@@ -379,6 +379,26 @@ def FromOriginal (limits : Limits) (bits : Nat) (pins : Custody) (raw : Original
       publication = some result.forward ∧
     Consequences source execution result.registration result.fem.packet result.forward
 
+open MeasureTheory
+open E2ETwoCellBalance (mesh)
+open MixedSquareProblem (Point source)
+
+/-- The actual source field of the forward FEM problem uses the registered
+cell loads on the original mesh, with its corresponding area integral. -/
+theorem FromOriginal.registered_spatial_load {limits bits pins raw result}
+    (original : FromOriginal limits bits pins raw result) :
+    (∀ cell : Fin 2,
+      (source result.fem.packet : Point → ℝ) =ᵐ[volume.restrict (mesh.cell cell).domain]
+        fun _ => (result.registration.loads[cell.val]! : ℝ)) ∧
+    (∫ point, (source result.fem.packet : Point → ℝ) point ∂MixedSquareProblem.measure) =
+      ∑ cell : Fin 2, (result.registration.loads[cell.val]! : ℝ) / 2 := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, fem, loads, _, _⟩ := original
+  have requestLoads : result.fem.claim.request.model.loads = result.registration.loads :=
+    (congrArg (fun model : AnisotropicSource.Model => model.loads) fem.sameModel).symm.trans loads
+  refine ⟨fun cell => ?_, ?_⟩
+  · simpa only [requestLoads] using fem.resolved_context.load_on_cell cell
+  · simpa only [requestLoads] using fem.resolved_context.load_integral
+
 private theorem original_document {raw limits value}
     (decoded : decodeBytes some raw limits = some value) :
     Grammar.ByteDocument raw value ∧ Grammar.Admissible limits raw value := by

@@ -527,9 +527,12 @@ The development command checks a forward report assembled from the archived
 registered FEM inputs and controlled protocol. It retains the original bytes,
 per-input proof source, compiled object and named axiom audits. An independent
 alternating series checks both continuum endpoints for each terminal interval.
-The adverse controls change a terminal endpoint, declare observation use, and
-substitute the separate FEM request. The SciCert proof request and independent
-candidate environment remain required for the formal handoff.
+The spatial proof recovers load 1 on the first original triangle and load
+2 on the second almost everywhere. Their half-unit areas give total load
+3/2. The adverse controls change a terminal endpoint, declare observation
+use, change the requested error radius, and move a vertex in the separate
+FEM request. The SciCert proof request and independent candidate environment
+remain required for the formal handoff.
 
 For the selected study, supply the original file inventory, the exact
 proof request and its role map, and a host-approved compiler bundle.
