@@ -1,0 +1,368 @@
+{
+  "format": "geolean-water-carbon-local-signed-nominal-inputs-evidence/1",
+  "task": "GL-L-WATER-CARBON-CHANGE-41",
+  "status": "local_signed_nominal_inputs_reconstructed",
+  "depends_on": [
+    "GL-L-WATER-CARBON-CHANGE-40"
+  ],
+  "base_revision": "f84615d2b891ec2373a46f3d3a9c7d6a1b201b70",
+  "predecessor": {
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-fixed-slab-weights.json",
+    "bytes": 21536,
+    "sha256": "sha256:4a74bcd98af878b980a44b28f3acd21aee933b20cfc0926aee26d46ceeebf938"
+  },
+  "scope": "Select the original signed Water–Carbon remap field and rates, receiver registration, and the observed stock configuration and output. Use the exact admitted per-slab geometry to reconstruct the signed nominal volumes and compare the original horizon and ordered whole-cell checkpoint functionals against the retained native projection.",
+  "wire": {
+    "projection": "geolean-water-carbon-nominal-replay-inputs/1",
+    "entry": "geolean.core.water_carbon_nominal_inputs.select_nominal_replay_inputs(inputs, budget=budget)",
+    "source_mean": "A signed extensive cell value has units m^3/s. Integrate over its active duration and divide by its measured cell area-time to obtain the nominal donor density in m/s.",
+    "mapped_amount": "Sum the signed donor density times each exact clipped overlap, retaining the separate cell and slab identities.",
+    "candidate_amount": "Multiply the original whole-cell mean discharge by its active duration. A checkpoint admits only complete receiver cells with an original registered duration coefficient and no split.",
+    "authority": "Match the exact native stock node and the digest of the retained native nominal comparison against the publication and independently reconstructed original amounts. These comparisons are host results."
+  },
+  "scicert_contract": {
+    "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "source_paths": [
+      "scicert/numerics/conservative_remap.py",
+      "scicert/evidence/pilot_carbon_response.py",
+      "scicert/evidence/pilot_carbon_water_projection.py",
+      "scicert/evidence/pilot_water_carbon_acceptance.py",
+      "scicert/evidence/pilot_water_carbon_publication_scope.py",
+      "scicert/proofs/SciCert/Carbon/StockContinuousSoundness.lean"
+    ]
+  },
+  "sources": [
+    {
+      "path": "geolean/core/water_carbon_nominal_inputs.py",
+      "bytes": 13076,
+      "sha256": "sha256:a222e3edbd3c1451e354bf2a1eee1286d1b7fce79f1b3e27a6d9419fddb6a7fd"
+    },
+    {
+      "path": "geolean/core/water_carbon_shared_support.py",
+      "bytes": 22316,
+      "sha256": "sha256:cc5589817de28e9d4a9c2bc917f7fc4fa504ad1094d7f98130d6a23ea8752f2c"
+    },
+    {
+      "path": "geolean/core/water_carbon_signed_feedback.py",
+      "bytes": 17301,
+      "sha256": "sha256:989d9641bb0ad07b2a9479cde51a40fd8b9e1bbd1e772dd78d294172659fe7b4"
+    },
+    {
+      "path": "geolean/core/water_carbon_slab_native.py",
+      "bytes": 4539,
+      "sha256": "sha256:8db06241f068aa799def364369ae03808b349e6bce2864b0ead27913b907d196"
+    },
+    {
+      "path": "tests/test_water_carbon_nominal_inputs.py",
+      "bytes": 11855,
+      "sha256": "sha256:c2925324939f3c8f538d8f9a71e37d394bbaab1672d69d9471abced10c48b1e6"
+    },
+    {
+      "path": "tests/test_water_carbon_shared_support.py",
+      "bytes": 18525,
+      "sha256": "sha256:ccc21255220b7b795786970c0e42b19fce9acd15f7c300661116e50cbc605760"
+    }
+  ],
+  "verification": {
+    "command": "python3 -B -m unittest discover -s tests -p 'test_water_carbon*' -v",
+    "tests_passed": 54,
+    "plan_check": "python3 -B tools/work_plan.py check",
+    "fixture_preparation": "Create a fresh archive using test_water_carbon_nominal_inputs._fixture(Path(HOST), variant) with PYTHONPATH=tests:. Then reopen HOST/request.json through open_signed_replay_inputs. The signed prism has one donor over the window, two temporally distinct receiving cells, and three selected geometry slabs.",
+    "fixtures": {
+      "exact": {
+        "request_sha256": "sha256:dbc1832ea12893528c1977214302bf19b46050c87feb4b0b7cd716973d4f97fc",
+        "publication_sha256": "sha256:0f91d7ae3d0b60e0c703cf89a6b8127140c0bcdda05151fe0145015c7671cf74",
+        "outcome": "HOST_RECONSTRUCTED",
+        "projection_emitted": true,
+        "projection_sha256": "sha256:ef05e1e8282cf430408df7b9fe675acd314c51cb2ea4e4d9ed564a5b91ea0201",
+        "slab_witness_sha256": "sha256:c92f93433e875235833c0a3355927307ced86a4e57ec0d39742e88ecff531d27",
+        "native_nominal_projection_sha256": "sha256:e6d70e06b962e1523c84b2dd8e39a1f684ad6198a25b8e319c5bed649b01665d",
+        "originals": {
+          "configuration": {
+            "bytes": 964,
+            "sha256": "sha256:8b9973f93921fa074ec3503b58f78d716bf18c1ba75f3767fab1d9ea7943f5ac"
+          },
+          "donor_field": {
+            "bytes": 416,
+            "sha256": "sha256:33a194a48240051f0beac2bc314c6d38437db4aee915a93e19701f07592f49c8"
+          },
+          "link": {
+            "bytes": 314,
+            "sha256": "sha256:12cb781c6c857463ac41154be561040891a92fe457ac8ccda01d6d07849c33c7"
+          },
+          "remap": {
+            "bytes": 1430,
+            "sha256": "sha256:d08fe597580b62db72cdb37942c270b87721af69b3ca7e8dad9a06d465c49fcd"
+          },
+          "stock_candidate": {
+            "bytes": 428,
+            "sha256": "sha256:f4edddc56c4239d598b92dc33aebb1357d2e2fb2e21f84999b0130164ed343ac"
+          },
+          "stock_output": {
+            "bytes": 863,
+            "sha256": "sha256:82696ad11489d3fef8fb22ac6f108f2a66a06808617bd0abd10d7f0acb829548"
+          },
+          "stock_registration": {
+            "bytes": 1583,
+            "sha256": "sha256:20360685e64e0540bfa888408ffd69f0b1a565f2f3517e86da747dfe41182f8e"
+          }
+        },
+        "fixed_weight_status": "UNAVAILABLE",
+        "slabs": [
+          {
+            "donor_density_m_s": {
+              "west": "-12/1"
+            },
+            "donor_nominal_volume_m3": {
+              "west": "-2/1"
+            },
+            "mapped_volume_by_receiver_m3": {
+              "down": "-2/1"
+            },
+            "receiver_cell_mean_discharge_m3_s": {
+              "down": "-6/1"
+            },
+            "slab_sha256": "sha256:515e126e3ca5341a064d5c9922aa494535b2de8f5702c377adb2d9585a87c51f",
+            "time_interval": [
+              "0/1",
+              "1/3"
+            ]
+          },
+          {
+            "donor_density_m_s": {
+              "west": "-12/1"
+            },
+            "donor_nominal_volume_m3": {
+              "west": "-1/1"
+            },
+            "mapped_volume_by_receiver_m3": {
+              "up": "-1/1"
+            },
+            "receiver_cell_mean_discharge_m3_s": {
+              "up": "-6/1"
+            },
+            "slab_sha256": "sha256:a22e6e7593b58839915e5106c0251bccd4b215257137f6caf7993d016c9f70cf",
+            "time_interval": [
+              "1/3",
+              "1/2"
+            ]
+          },
+          {
+            "donor_density_m_s": {
+              "west": "-12/1"
+            },
+            "donor_nominal_volume_m3": {
+              "west": "-3/1"
+            },
+            "mapped_volume_by_receiver_m3": {
+              "up": "-3/1"
+            },
+            "receiver_cell_mean_discharge_m3_s": {
+              "up": "-6/1"
+            },
+            "slab_sha256": "sha256:0b029bbadbabefcd2884f256f098f8514d10f2ee75ae18892bd0775e91a3ab00",
+            "time_interval": [
+              "1/2",
+              "1/1"
+            ]
+          }
+        ],
+        "horizon": {
+          "candidate_minus_mapped_m3": "0/1",
+          "candidate_volume_m3": "-6/1",
+          "mapped_nominal_volume_m3": "-6/1"
+        },
+        "checkpoints": [
+          {
+            "candidate_minus_mapped_m3": "0/1",
+            "candidate_volume_m3": "-2/1",
+            "closed_receivers": [
+              "down"
+            ],
+            "end_time_seconds": "1/3",
+            "mapped_nominal_volume_m3": "-2/1",
+            "slab_prefix_count": 1,
+            "water_functional": "water-first"
+          },
+          {
+            "candidate_minus_mapped_m3": "0/1",
+            "candidate_volume_m3": "-6/1",
+            "closed_receivers": [
+              "down",
+              "up"
+            ],
+            "end_time_seconds": "1/1",
+            "mapped_nominal_volume_m3": "-6/1",
+            "slab_prefix_count": 3,
+            "water_functional": "water-last"
+          }
+        ],
+        "all_nominal_amounts_conserved": true
+      },
+      "adverse": {
+        "request_sha256": "sha256:d0f09ee13b00441432f0be6538b8f2ac715ff40ee3153e657445116e69af3d3b",
+        "publication_sha256": "sha256:1e936b77eb64af34c4715a6bd96b467df5d745d9ed4584171901ea6950dfae2a",
+        "outcome": "HOST_RECONSTRUCTED",
+        "projection_emitted": true,
+        "projection_sha256": "sha256:1e2ce4ddd9ea2546c3ece6bf3f89b36eb40e1d1440fad369dca50968a4ca0e8d",
+        "slab_witness_sha256": "sha256:a61fc79e99dee16a96995c7bf1b3feb3bfc4e9f07c6b3accca16d3a0a49f016b",
+        "native_nominal_projection_sha256": "sha256:5bb2380464f1b23c7b8611ec68fe369fb671523f3de401d8fc381a0ff6896bb9",
+        "originals": {
+          "configuration": {
+            "bytes": 964,
+            "sha256": "sha256:977434eeac9408ad7d641b564f907d5dd1a36905afcbf1d70a1a9f167cfb06eb"
+          },
+          "donor_field": {
+            "bytes": 416,
+            "sha256": "sha256:33a194a48240051f0beac2bc314c6d38437db4aee915a93e19701f07592f49c8"
+          },
+          "link": {
+            "bytes": 314,
+            "sha256": "sha256:7db88aaa5f6acbd03fb38d73bdcdf7d55a4b28f89bab8f80e23f814c0633face"
+          },
+          "remap": {
+            "bytes": 1430,
+            "sha256": "sha256:78182add508c640032a4c1b44f25ba7077cd2e58293a93ae7301429ecece01eb"
+          },
+          "stock_candidate": {
+            "bytes": 428,
+            "sha256": "sha256:809ac05974f4c701b473b295416b44ebb1b0e1a359341552a5fc5699ecd22b9e"
+          },
+          "stock_output": {
+            "bytes": 863,
+            "sha256": "sha256:7440fde64be89325d8e0dcd334a236811ce34613ca7b4d20bbb3bbd8afefc755"
+          },
+          "stock_registration": {
+            "bytes": 1583,
+            "sha256": "sha256:6845f4a073ed12f0a5ffd0a8273689f99aaf4a548acd894c3b55a7c73648bf65"
+          }
+        },
+        "fixed_weight_status": "UNAVAILABLE",
+        "slabs": [
+          {
+            "donor_density_m_s": {
+              "west": "-12/1"
+            },
+            "donor_nominal_volume_m3": {
+              "west": "-2/1"
+            },
+            "mapped_volume_by_receiver_m3": {
+              "down": "-2/1"
+            },
+            "receiver_cell_mean_discharge_m3_s": {
+              "down": "-9/1"
+            },
+            "slab_sha256": "sha256:77e30a8a5748b26ab26e738812df4fa449c048f11d28f817ca136d16e52a7197",
+            "time_interval": [
+              "0/1",
+              "1/3"
+            ]
+          },
+          {
+            "donor_density_m_s": {
+              "west": "-12/1"
+            },
+            "donor_nominal_volume_m3": {
+              "west": "-1/1"
+            },
+            "mapped_volume_by_receiver_m3": {
+              "up": "-1/1"
+            },
+            "receiver_cell_mean_discharge_m3_s": {
+              "up": "-6/1"
+            },
+            "slab_sha256": "sha256:370175b8ae01b52d4652dedc2dc404d80e13e75efbe147a8575a69c963017e41",
+            "time_interval": [
+              "1/3",
+              "1/2"
+            ]
+          },
+          {
+            "donor_density_m_s": {
+              "west": "-12/1"
+            },
+            "donor_nominal_volume_m3": {
+              "west": "-3/1"
+            },
+            "mapped_volume_by_receiver_m3": {
+              "up": "-3/1"
+            },
+            "receiver_cell_mean_discharge_m3_s": {
+              "up": "-6/1"
+            },
+            "slab_sha256": "sha256:878767bdb173fee37a604b9491c9ca997010f64d995563e3d2b7fd5ff89edd78",
+            "time_interval": [
+              "1/2",
+              "1/1"
+            ]
+          }
+        ],
+        "horizon": {
+          "candidate_minus_mapped_m3": "-1/1",
+          "candidate_volume_m3": "-7/1",
+          "mapped_nominal_volume_m3": "-6/1"
+        },
+        "checkpoints": [
+          {
+            "candidate_minus_mapped_m3": "-1/1",
+            "candidate_volume_m3": "-3/1",
+            "closed_receivers": [
+              "down"
+            ],
+            "end_time_seconds": "1/3",
+            "mapped_nominal_volume_m3": "-2/1",
+            "slab_prefix_count": 1,
+            "water_functional": "water-first"
+          },
+          {
+            "candidate_minus_mapped_m3": "-1/1",
+            "candidate_volume_m3": "-7/1",
+            "closed_receivers": [
+              "down",
+              "up"
+            ],
+            "end_time_seconds": "1/1",
+            "mapped_nominal_volume_m3": "-6/1",
+            "slab_prefix_count": 3,
+            "water_functional": "water-last"
+          }
+        ],
+        "all_nominal_amounts_conserved": false
+      },
+      "split-checkpoint": {
+        "request_sha256": "sha256:cbc4545227e9f57d54c76f645349deed7ee771d0a3e56e6e0bbc303ef36c4086",
+        "publication_sha256": "sha256:fad52f167fbd6a8bf35c27d1d64b349e45dbfa7349e40a4f6b2a7b31cfd80068",
+        "outcome": "WATER_CARBON_NOMINAL_INPUTS_CHECKPOINT_SPLIT_CELL",
+        "projection_emitted": false
+      },
+      "changed-rate": {
+        "request_sha256": "sha256:87bf08d85de28189746a47091f28d8a7d74c259bed51a7c9069010dcd83f621b",
+        "publication_sha256": "sha256:68642547ae2e4b5d97a8526be43e050a2b38930c750af4b83f3b01bc3498b3af",
+        "outcome": "WATER_CARBON_NOMINAL_INPUTS_HORIZON_AMOUNT",
+        "projection_emitted": false
+      },
+      "wrong-functional": {
+        "request_sha256": "sha256:8243c32c8c1db88490ada8ca6667fb44d539a8a40f065ea3307e3ff986ff9127",
+        "publication_sha256": "sha256:f128316ae4d579573e097fa9210477819994cb02338ba5ed30277a2d442f67b5",
+        "outcome": "WATER_CARBON_NOMINAL_INPUTS_CHECKPOINT_FUNCTIONAL",
+        "projection_emitted": false
+      },
+      "wrong-native": {
+        "request_sha256": "sha256:87e104d03d07d94e39faaa7c081d18ba5218268c917fba9096c9c6090021455e",
+        "publication_sha256": "sha256:bfdfa09e23b76deea27664a0987e75829ba1211c7828959c3374537a9bae1233",
+        "outcome": "WATER_CARBON_NOMINAL_INPUTS_NATIVE_PROJECTION",
+        "projection_emitted": false
+      }
+    }
+  },
+  "remaining": [
+    {
+      "task": "GL-L-WATER-CARBON-CHANGE-42",
+      "depends_on": [
+        "GL-L-WATER-CARBON-CHANGE-41"
+      ],
+      "action": "Add the owned Lean signed-prefix theorem for time-indexed area-time overlaps. Permit different active donor and receiver rosters on each admitted slab. Derive exact signed conservation on each slab from its donor partition identities, then sum every ordered prefix without introducing a positive-rate premise or dividing by an absent receiver's area. Use the selected negative-rate scheduled prism to check the first cut and horizon, and verify refusal of a changed partition. Keep the original-byte rate decoder and the retained signed claim comparison as separate follow-up steps."
+    },
+    "The synthetic scheduled prism uses two whole receiving cells with different active intervals. Its fixed-weight certificate is unavailable while per-slab geometry remains exact. The next proof must cover that scheduled scope. The signed nominal statement, shared uncertainty, and the adopted candidate handoff are still open."
+  ]
+}
