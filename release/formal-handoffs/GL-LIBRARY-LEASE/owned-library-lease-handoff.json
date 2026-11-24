@@ -1,0 +1,465 @@
+{
+  "actual_replay_outcome": {
+    "altered_source_control": {
+      "copied_object_inventory_matched_before_refusal": true,
+      "diagnostic": {
+        "code": "LEAN_SOURCE_MISSING",
+        "message": "LEAN_SOURCE_MISSING",
+        "path": ""
+      },
+      "fresh_input_blocked": true,
+      "invalidated_cohort_removed": true,
+      "module": "GeoLean.Wire.StrictJson",
+      "original_approved_manifest_sha256": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c",
+      "original_source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43",
+      "same_checker_and_requested_binding": true,
+      "substitution": "Replace only the extra source path with a byte-identical outside symlink."
+    },
+    "fresh_input_measurements": [
+      {
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "diagnostics_sha256": "sha256:b9879b4ab5d6d41f50343da9dd82cb2ab43b149d311a59342c4eff349d5d9c80",
+        "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+        "execution_sha256": "sha256:0f1f629945304d9a8e61736b6840fe9746f46f86b531da54eb8e69121bba87c4",
+        "kind": "input",
+        "object_sha256": "sha256:5f22a5af4c0198eb009ba201bf17a0c9906a043d5b43c76cfcba4543d99d16ee",
+        "peak_memory_bytes": 1108148224,
+        "returncode": 0,
+        "sequence": 1,
+        "source_sha256": "sha256:9bfbb7af0acefdcf1ce70c956911844a0fd3354f807ae6f5c7774a27b9d10abc",
+        "system_cpu_nanoseconds": 360171000,
+        "timed_out": false,
+        "timeout_nanoseconds": 180000000000,
+        "user_cpu_nanoseconds": 389737000,
+        "wall_nanoseconds": 761030083
+      },
+      {
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "diagnostics_sha256": "sha256:b9879b4ab5d6d41f50343da9dd82cb2ab43b149d311a59342c4eff349d5d9c80",
+        "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+        "execution_sha256": "sha256:11ebfd3dbc0cbca34511c089229dbda3b7a0661a39d200a61409ed45e2653e6e",
+        "kind": "input",
+        "object_sha256": "sha256:544970ba512896d5d1189877532e275b4c1bf5542bf0b1a7c43b6cb39a0d9610",
+        "peak_memory_bytes": 1109000192,
+        "returncode": 0,
+        "sequence": 2,
+        "source_sha256": "sha256:9bfbb7af0acefdcf1ce70c956911844a0fd3354f807ae6f5c7774a27b9d10abc",
+        "system_cpu_nanoseconds": 323257000,
+        "timed_out": false,
+        "timeout_nanoseconds": 180000000000,
+        "user_cpu_nanoseconds": 380450000,
+        "wall_nanoseconds": 712586292
+      },
+      {
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "diagnostics_sha256": "sha256:b9879b4ab5d6d41f50343da9dd82cb2ab43b149d311a59342c4eff349d5d9c80",
+        "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+        "execution_sha256": "sha256:4f9a4b70a476a0c61dff4237e203984f21ef3d9f5fcb4e2d1bb44d8ec4fcd929",
+        "kind": "input",
+        "object_sha256": "sha256:2ec9a21dffbaa9a79b102f6b7f2322b2cea41bc5c21b14dec8ef0c19f56a8fe3",
+        "peak_memory_bytes": 1108000768,
+        "returncode": 0,
+        "sequence": 1,
+        "source_sha256": "sha256:9bfbb7af0acefdcf1ce70c956911844a0fd3354f807ae6f5c7774a27b9d10abc",
+        "system_cpu_nanoseconds": 322428000,
+        "timed_out": false,
+        "timeout_nanoseconds": 180000000000,
+        "user_cpu_nanoseconds": 375028000,
+        "wall_nanoseconds": 722058791
+      }
+    ],
+    "matches_kernel_policy_approved_environment": true,
+    "method_export_measurements": [
+      {
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "diagnostics_sha256": "sha256:1e47252e8b96496298bd94d35023d394042fad871e507663dc7952afb1ba8f2f",
+        "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+        "execution_sha256": "sha256:14716c75b26f79f3ff145f6eedbeb8307431e9853dae6d3663f339138bfda14a",
+        "kind": "method",
+        "object_sha256": "sha256:8abc60b9bfcddcb24a1fb73a2d3fb944e4980e1db48d20818decafe35af4ffbf",
+        "peak_memory_bytes": 1147011072,
+        "returncode": 0,
+        "sequence": 1,
+        "source_sha256": "sha256:259920515ea7de5600dfdeb5928ba4064365d98ea4d48acb67b639b0d4a4a552",
+        "system_cpu_nanoseconds": 343312000,
+        "timed_out": false,
+        "timeout_nanoseconds": 180000000000,
+        "user_cpu_nanoseconds": 608900000,
+        "wall_nanoseconds": 951724917
+      },
+      {
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "diagnostics_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+        "execution_sha256": "sha256:7c99f5e882e122dec8e737a127ed20d4d24b0af036f90c6cd3ae986c332561e0",
+        "kind": "method",
+        "object_sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+        "peak_memory_bytes": 529940480,
+        "returncode": 0,
+        "sequence": 2,
+        "source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43",
+        "system_cpu_nanoseconds": 151823000,
+        "timed_out": false,
+        "timeout_nanoseconds": 180000000000,
+        "user_cpu_nanoseconds": 361993000,
+        "wall_nanoseconds": 521391292
+      }
+    ],
+    "negative": {
+      "bytes": 14520,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-replay-negative.json",
+      "revision": "c31aa97c0e6b2d9465296973c50e84dea53eda72",
+      "sha256": "sha256:b5c066ffc95aa7dc2505d6ff3a56358a5858806ad14a9b3d026a1069c51058ca",
+      "task": "GL-LIBRARY-LEASE-REPLAY-NEGATIVE"
+    },
+    "observed_sources": [
+      "host-pinned-import",
+      "local-cohort-reuse",
+      "exact-catalog-host-import"
+    ],
+    "positive": {
+      "bytes": 27449,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-replay-positive.json",
+      "revision": "ccd196d38f9caa40b3668deaa1bcaf9f0f894ea1",
+      "sha256": "sha256:3de52e38f7744c993325d43d521e63bf21e1764123320ef8dca52c55c92e3502",
+      "task": "GL-LIBRARY-LEASE-REPLAY-POSITIVE"
+    }
+  },
+  "compiler_import_environment_and_object_identity": {
+    "catalog": {
+      "bytes": 206,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/catalog.json",
+      "sha256": "sha256:54d3b877d2e2b06f4e955c63473a3c8b11962851c89439fe96fbf1dce701d484"
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "environment": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 5175024865,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 48892,
+      "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+      "platform": {
+        "machine": "arm64",
+        "system": "Darwin"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    },
+    "library": {
+      "bytes": 2666,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/library-manifest.json",
+      "sha256": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c"
+    },
+    "method_objects": {
+      "GeoLean.Proof.Logic": {
+        "bytes": 973592,
+        "sha256": "sha256:8abc60b9bfcddcb24a1fb73a2d3fb944e4980e1db48d20818decafe35af4ffbf"
+      },
+      "GeoLean.Wire.StrictJson": {
+        "bytes": 1163824,
+        "sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+      }
+    },
+    "replay_object_transfer": {
+      "bytes": 656050,
+      "inventory": {
+        "catalog/2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c/manifest.json": {
+          "bytes": 2666,
+          "sha256": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c"
+        },
+        "catalog/2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c/objects/GeoLean/Proof/Logic.olean": {
+          "bytes": 973592,
+          "sha256": "sha256:8abc60b9bfcddcb24a1fb73a2d3fb944e4980e1db48d20818decafe35af4ffbf"
+        },
+        "catalog/2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c/objects/GeoLean/Wire/StrictJson.olean": {
+          "bytes": 1163824,
+          "sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+        },
+        "catalog/catalog.json": {
+          "bytes": 206,
+          "sha256": "sha256:54d3b877d2e2b06f4e955c63473a3c8b11962851c89439fe96fbf1dce701d484"
+        },
+        "observations/OriginalProof.lean": {
+          "bytes": 250,
+          "sha256": "sha256:9bfbb7af0acefdcf1ce70c956911844a0fd3354f807ae6f5c7774a27b9d10abc"
+        },
+        "observations/approved-input.olean": {
+          "bytes": 38592,
+          "sha256": "sha256:5f22a5af4c0198eb009ba201bf17a0c9906a043d5b43c76cfcba4543d99d16ee"
+        },
+        "observations/before-source-failure.olean": {
+          "bytes": 38592,
+          "sha256": "sha256:5f22a5af4c0198eb009ba201bf17a0c9906a043d5b43c76cfcba4543d99d16ee"
+        },
+        "observations/catalog-input.olean": {
+          "bytes": 38592,
+          "sha256": "sha256:2ec9a21dffbaa9a79b102f6b7f2322b2cea41bc5c21b14dec8ef0c19f56a8fe3"
+        },
+        "observations/reused-cohort-input.olean": {
+          "bytes": 38592,
+          "sha256": "sha256:544970ba512896d5d1189877532e275b4c1bf5542bf0b1a7c43b6cb39a0d9610"
+        }
+      },
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/owned-library-lease-objects.tar.gz",
+      "sha256": "sha256:c2086c1b2d3eeff4c1baa8ee70377a1ddfcadb00f51cdaa83373d3f77ab06aba",
+      "verified_archive_readback": {
+        "catalog_sha256": "sha256:54d3b877d2e2b06f4e955c63473a3c8b11962851c89439fe96fbf1dce701d484",
+        "checker_build": "sha256:ce9ec9b46c46c605a43bee955908c17b646aa54670138b338575bc1a4611690a",
+        "compiler": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "environment": {
+          "external_tcb": [
+            "Python runtime and dependencies",
+            "host OS, loader and hardware"
+          ],
+          "file_bytes": 5175024865,
+          "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+          "imported_binaries_in_tcb": true,
+          "inventory_entries": 48892,
+          "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+          "platform": {
+            "machine": "arm64",
+            "system": "Darwin"
+          },
+          "publisher_authentication_established": false,
+          "source_rebuild_established": false,
+          "trust_mode": "measured-binary-TCB",
+          "validation": "complete inventory before and after verification session"
+        },
+        "extracted_archive_entries_verified": [
+          "catalog/2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c/manifest.json",
+          "catalog/2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c/objects/GeoLean/Proof/Logic.olean",
+          "catalog/2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c/objects/GeoLean/Wire/StrictJson.olean",
+          "catalog/catalog.json",
+          "observations/OriginalProof.lean",
+          "observations/approved-input.olean",
+          "observations/before-source-failure.olean",
+          "observations/catalog-input.olean",
+          "observations/reused-cohort-input.olean"
+        ],
+        "library_manifest_sha256": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c",
+        "object_inventory_verified": {
+          "GeoLean.Proof.Logic": {
+            "bytes": 973592,
+            "sha256": "sha256:8abc60b9bfcddcb24a1fb73a2d3fb944e4980e1db48d20818decafe35af4ffbf"
+          },
+          "GeoLean.Wire.StrictJson": {
+            "bytes": 1163824,
+            "sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+          }
+        }
+      }
+    }
+  },
+  "consumer_task": "GEOLEAN-IN-LIBRARY-LEASE",
+  "depends_on": [
+    "GL-LIBRARY-LEASE-AUDIT",
+    "GL-KERNEL-POLICY-HANDOFF"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "native_statement": "theorem accepted : (2 : Nat) \u2208 merge [1] [2]",
+    "premises": [
+      "A separate installed consumer must authorize the current release and select this exact catalog or cohort, library objects, compiler, methods, supported platform and environment.",
+      "The formal KERNEL-POLICY handoff and compatible installed release tuple remain open. The archived measured-binary import trust and external operating system assumptions stay explicit. Local measurement does not establish candidate-wide B09 acceptance."
+    ],
+    "selected_local_approval": "The verifier supplies independent local approval pins for the fixed catalog or standalone export, compiler and dependency inventory. The named method audit, admitted source inventory, and exact compiled cohort are revalidated before and after each selected lease use.",
+    "whole_cohort_condition": "An approval for a complete owned-library cohort lends the whole copied import tree to a proof, including members beyond this recipe. Require the complete cohort source and compiler/configuration binding and the exact private object inventory before proof use, again at normal lease exit, and before preserving a cohort after an input rejection. Each input still gets a fresh kernel proof and named audit."
+  },
+  "fixture_and_command": {
+    "approval_pins": {
+      "bytes": 179,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/approval-pins.json",
+      "sha256": "sha256:e2247e6d3feca5a401a950632744ef1b028353b312c0f28b51c50d28f1f9e953"
+    },
+    "archive_location": "Extract the verified archive into a fresh private directory, selecting catalog as its catalog subdirectory. Resolve its sole library manifest from the independently recorded recipe and manifest pins.",
+    "commands": {
+      "negative": [
+        "python",
+        "-B",
+        "fixtures/replay.py",
+        "negative",
+        "--bundle",
+        "$BUNDLE",
+        "--environment",
+        "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+        "--proof",
+        "fixtures/OriginalProof.lean",
+        "--catalog",
+        "$PREPARED/catalog",
+        "--pins",
+        "fixtures/approval-pins.json",
+        "--out",
+        "$OUTPUT"
+      ],
+      "positive": [
+        "python",
+        "-B",
+        "fixtures/replay.py",
+        "positive",
+        "--bundle",
+        "$BUNDLE",
+        "--environment",
+        "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+        "--proof",
+        "fixtures/OriginalProof.lean",
+        "--catalog",
+        "$PREPARED/catalog",
+        "--pins",
+        "fixtures/approval-pins.json",
+        "--out",
+        "$OUTPUT"
+      ],
+      "targeted_python": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_owned_replay.py",
+        "tests/test_bounded_lean_replay.py"
+      ]
+    },
+    "control": {
+      "bytes": 766,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/negative-control.json",
+      "sha256": "sha256:0451254794a024c268f86482361a8b39fb0208dd2cdeceb09b938718fcb1b1aa"
+    },
+    "proof": {
+      "bytes": 250,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/OriginalProof.lean",
+      "sha256": "sha256:9bfbb7af0acefdcf1ce70c956911844a0fd3354f807ae6f5c7774a27b9d10abc"
+    },
+    "runner": {
+      "bytes": 9442,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/replay.py",
+      "sha256": "sha256:614a94a6ae95fb38966ed564662c8c83ffba0003b63ebe9c175fcc648f91579e"
+    }
+  },
+  "format": "geolean-owned-library-lease-handoff/1",
+  "geolean_source_revision_and_proof_input": {
+    "candidate_revision": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+    "checker_build": "sha256:ce9ec9b46c46c605a43bee955908c17b646aa54670138b338575bc1a4611690a",
+    "full_checker_source_roster": {
+      "bytes": 128855,
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/library-lease-compatibility/checker-sources.json",
+      "sha256": "sha256:524aef8d4ca197c6acc7a9a6aa5e603a8f237d95cc6afcb93fdd2f68e9ea20c2"
+    },
+    "local_scope": {
+      "bytes": 2647,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-scope.json",
+      "revision": "2468f359498a37a102fd8833eb4afdadc9d7e790",
+      "sha256": "sha256:4ae6a4815e6ea821b91d0eb0336891311bde25fa1c15fe322f9878547817a62b",
+      "task": "GL-LIBRARY-LEASE-SCOPE"
+    },
+    "named_method_sources": {
+      "GeoLean.Proof.Logic": "sha256:259920515ea7de5600dfdeb5928ba4064365d98ea4d48acb67b639b0d4a4a552",
+      "GeoLean.Wire.StrictJson": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+    },
+    "source_implementation": {
+      "bytes": 1614,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-change-01.json",
+      "revision": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+      "sha256": "sha256:4a0a1b1137b2b926d3c203982d87062cc7fb32d82854e42209c292144331dcc3",
+      "task": "GL-LIBRARY-LEASE-CHANGE-01"
+    },
+    "verifier_source": {
+      "bytes": 21972,
+      "path": "geolean/core/owned_library.py",
+      "sha256": "sha256:84176a70d3f1acbbef7f51779834ec25e7d824f28bc318aadac6ebfa1869c195"
+    }
+  },
+  "input_and_request_identity": {
+    "approved_library_and_catalog_pins": {
+      "catalog": "sha256:54d3b877d2e2b06f4e955c63473a3c8b11962851c89439fe96fbf1dce701d484",
+      "library": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c"
+    },
+    "candidate": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+    "checker_build": "sha256:ce9ec9b46c46c605a43bee955908c17b646aa54670138b338575bc1a4611690a",
+    "exact_same_checker_compatibility": {
+      "bytes": 10137,
+      "checker_source_roster": {
+        "bytes": 128855,
+        "path": "release/formal-handoffs/GL-KERNEL-POLICY/library-lease-compatibility/checker-sources.json",
+        "sha256": "sha256:524aef8d4ca197c6acc7a9a6aa5e603a8f237d95cc6afcb93fdd2f68e9ea20c2"
+      },
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/library-lease-compatibility/compatibility.json",
+      "raw_regenerated_iteration": {
+        "bytes": 60222,
+        "path": "release/formal-handoffs/GL-KERNEL-POLICY/library-lease-compatibility/iteration-replay.json",
+        "sha256": "sha256:6ea05ea56e54c45d2fdee690b1461b89ce20a56a54b2fb642ebc4f757d456903"
+      },
+      "revision": "bee12e3aef5c9893082423b6a4a7abdd193d7ed9",
+      "sha256": "sha256:b66dcce4d13b6e4e03901d47ce625ff510efc6e650efc06b32914af9c82b24a1"
+    },
+    "fixture_metadata": {
+      "bytes": 7650,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-fixture-positive.json",
+      "revision": "a19e0ea3b12d53411d85d58de80d369725d9d030",
+      "sha256": "sha256:4641fcaa915c0dec7c66336be049da008323becdde6faebba2e3461ea427f7ec",
+      "task": "GL-LIBRARY-LEASE-FIXTURE-POSITIVE"
+    },
+    "kernel_policy_upstream": {
+      "bytes": 27834,
+      "candidate": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/kernel-policy-handoff.json",
+      "revision": "13ba069b471cc535977f9e43d71d3b40b81ed245",
+      "separate_checker_build": "sha256:c103b88eee357d365e1c31c8a76e24f4f077abb2b430f95f1b2052e8805c9dbd",
+      "sha256": "sha256:2b380eadc168be5206156811ae58efbf161075fce2cf5e831f2a665ee59fa460",
+      "task": "GL-KERNEL-POLICY-HANDOFF"
+    },
+    "original_lean_proof": {
+      "bytes": 250,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/OriginalProof.lean",
+      "sha256": "sha256:9bfbb7af0acefdcf1ce70c956911844a0fd3354f807ae6f5c7774a27b9d10abc"
+    },
+    "registered_audit": {
+      "bytes": 9758,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-audit.json",
+      "revision": "f49f60af44fc6cdff005081a45237826b0e9f9f2",
+      "sha256": "sha256:4dac7e66d3e74f53a4aa08c2dc78bf9a7f4c16b3ad12f745cae10bca5839f33d",
+      "task": "GL-LIBRARY-LEASE-AUDIT"
+    },
+    "requested_subset_binding": "sha256:e92a32077848daac077dc4b3e5ce0cd13f10575b58254bbbdd66fe28dcbc73fd",
+    "whole_recipe_binding": "sha256:5ab2b002fe5fbbcb1a0e28d9365e3a6299fca9222f67700df31c8dd51368a0fd"
+  },
+  "known_limits": [
+    "Scope is one measured Darwin arm64 host, one two-module library and one named proof on the exact frozen library verifier candidate.",
+    "Consumer deployment still requires separate approved current release and environment selection, publisher authentication, hardened isolation, and cross-platform and candidate-wide B09 capacity evidence.",
+    "Method and compiler binaries, Python, operating system and loader are measured or external trusted premises. Replayed proof objects document the observations and each consumer input still requires fresh checking."
+  ],
+  "named_axiom_audit": {
+    "input": {
+      "GeoLeanOwnedLibraryFixture.accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "method": {
+      "GeoLean.Scientific.Shared.Logic.mem_merge": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "same_checker_kernel_named_input_audits": 15
+  },
+  "requirement_or_profile": "Local measured whole-cohort owned-library lease under exact Darwin arm64 compiler and dependency inventory",
+  "status": "published_local_measured_library_scope",
+  "task": "GL-LIBRARY-LEASE-HANDOFF"
+}
