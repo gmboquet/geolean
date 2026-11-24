@@ -1,0 +1,43 @@
+{
+  "candidate_revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+  "changed_sources": [
+    {
+      "bytes": 14803,
+      "path": "lean/GeoLean/Wire/Scientific/Methods/EnclosureMeanRules.lean",
+      "revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+      "sha256": "sha256:f8595f182e0a25f7ce3700c5b9acaa28403cd521ed5e22136611f4d208c67860"
+    },
+    {
+      "bytes": 3987,
+      "path": "lean/GeoLean/Wire/Scientific/Methods/RecordedReport.lean",
+      "revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+      "sha256": "sha256:406cb0626a77ea04c9bbbc3000514da23783248d0f21cf1b9582101183e8a55d"
+    }
+  ],
+  "format": "geolean-w10-bernoulli-change-01/1",
+  "implementation_revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+  "implemented": "Compute both Bernoulli bounds from the resolved residual certificate and adopted support. Reconstruct the checked recorded-run interval from the source model and each sealed draw disposition.",
+  "inherited_coordinate_kernel": {
+    "bytes": 7849,
+    "path": "lean/GeoLean/General/SolverCertificates.lean",
+    "revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+    "sha256": "sha256:1fc89a4a1ead3cddddec2466c40fe50675aaaf208908c02aacac0ffc34376a04"
+  },
+  "next": {
+    "build": "lake build +GeoLean.General.SolverCertificates +GeoLean.Wire.Scientific.Methods.EnclosureMeanRules +GeoLean.Wire.Scientific.Methods.RecordedReport",
+    "fixture": "lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/SourceBernoulliEnclosure.olean\" tests/lean/accept/SourceBernoulliEnclosure.lean"
+  },
+  "published_named_proof": {
+    "bytes": 27443,
+    "path": "release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json",
+    "revision": "2052efbca4329e5bd3453752f5f2917aa1f00362",
+    "sha256": "sha256:da413f0cb1a1d116c5e8452882c30514199b3c535ad52be1f0087ca6f764e3e4"
+  },
+  "scope": {
+    "bytes": 2589,
+    "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-scope.json",
+    "revision": "d3ee2464fce369153a48f99808fa12b5a4a7f200",
+    "sha256": "sha256:682a2ea1d3f7d835ecd1e9cda8e25b58e2d089104ac1ea139b8c978370973951"
+  },
+  "task": "GL-W10-A01-CHANGE-01"
+}
