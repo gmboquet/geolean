@@ -1,0 +1,47 @@
+{
+  "format": "geolean-time-geology-scope/1",
+  "remaining": [
+    "Adopt and authenticate the exact producer chronology and per-history facies, material, rate, target-epoch and modern assumption originals.",
+    "Bind separate baseline and changed roles, receiver decisions and support, withheld custody and adopted cross-endpoint signatures to the installed candidate.",
+    "Authentic W43 and W44 operational handoffs, observed producer and receiver executions, measured error or physical conservation, statistical covariance and field validity remain open.",
+    "Whole-history availability and field chronology ties remain separate from this single supported-cell obligation."
+  ],
+  "selected_obligation": {
+    "balance_and_dependence": "For a singly changed younger date at a common coordinate, derive the signed modern change as the difference between modern and historical rates times the date change. All three quantities use the same older-to-younger and younger-to-reference durations.",
+    "contract_reference": {
+      "files": [
+        {
+          "bytes": 12375,
+          "path": "scicert/evidence/pilot_time_geology.py",
+          "sha256": "sha256:fb45213f761ee5348a227b9941df8324b669003159e2ef56cedf562b9b82ea33"
+        },
+        {
+          "bytes": 7211,
+          "path": "scicert/evidence/pilot_time_geology_projection.py",
+          "sha256": "sha256:23c4af14c5462f3940868298216b9e25ba36006c6d7cdd5e4f50f4bc91b62a9b"
+        }
+      ],
+      "revision": "51274a03983f88b11254809a3ab0818d6a668778"
+    },
+    "declarations": [
+      "support_exact",
+      "accepted_support",
+      "QuantityLaw.modern_change"
+    ],
+    "input": "One explicitly selected present receiver, one supported history and one fitted calibration cell, with ordered rational calibration/deposition vertices, original older/younger BP1950 affines, opening quantities, historical and present accumulation rates, and separately selected modern reference age.",
+    "namespace": "GeoLean.Coupling.TimeGeology",
+    "premises": [
+      "Fitted cell, event dates, facies, per-history quantities and modern assumptions are authoritative typed projections supplied by the caller.",
+      "Reference age is at or after 1950 CE, dated durations are nonnegative, and all geological and modern values are nonnegative under this selected law."
+    ],
+    "target": "Require exact ordered projected vertices and nonnegative signed duration and quantities. Prove the joint convex support is precisely the affine image of the source support under one common coordinate, and extend validated vertex inequalities throughout that support.",
+    "wire_contracts": [
+      "scicert-time-geology-transfer-request/1",
+      "scicert-time-geology-materials/1",
+      "scicert-time-geology-present-transport/1",
+      "scicert-time-geology-receiver-input/1"
+    ]
+  },
+  "source": "lean/GeoLean/Coupling/TimeGeology.lean",
+  "task": "GL-L-TIME-GEOLOGY-SCOPE"
+}
