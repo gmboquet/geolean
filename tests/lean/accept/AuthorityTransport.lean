@@ -44,8 +44,37 @@ theorem original_empirical_authority_retained :
     extended.authority ≠ .mathematical ∧ extended.unconditionalPhysical = false :=
   AuthorityOperation.path_retains_empirical_scope checkedPath (by decide) (by decide)
 
+theorem mathematical_promotion_refused :
+    operations.all (fun operation => !operation.check extended
+      {extended with authority := .mathematical}) = true := by decide
+
+theorem unconditional_physical_promotion_refused :
+    operations.all (fun operation => !operation.check extended
+      {extended with unconditionalPhysical := true}) = true := by decide
+
+theorem erased_empirical_premises_refused :
+    let erased := {extended with empiricalPremises := []}
+    erased.Valid ∧ operations.all (fun operation => !operation.check extended erased) = true := by decide
+
+private def foreignConclusion : SourceIndex :=
+  ⟨"sha256:88aa0a27df4df565fe85ad3564fb7089d75af1e15c10857fa8dc56d40834a42e", 37⟩
+
+theorem foreign_conclusion_refused :
+    operations.all (fun operation => !operation.check extended
+      {extended with conclusion := foreignConclusion}) = true := by decide
+
+theorem changed_cache_or_migration_receipt_refused :
+    let reordered := {extended with empiricalPremises := [survey, gauge]}
+    AuthorityOperation.cache.check extended reordered = false ∧
+    AuthorityOperation.sourceMigration.check extended reordered = false := by decide
+
 #print axioms exact_operation_sequence_accepted
 #print axioms each_operation_accepts_the_unchanged_receipt
 #print axioms original_empirical_authority_retained
+#print axioms mathematical_promotion_refused
+#print axioms unconditional_physical_promotion_refused
+#print axioms erased_empirical_premises_refused
+#print axioms foreign_conclusion_refused
+#print axioms changed_cache_or_migration_receipt_refused
 
 end GeoLean.AuthorityTransportFixture
