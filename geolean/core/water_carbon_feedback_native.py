@@ -26,11 +26,14 @@ METHODS = (
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.original_roles",
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.stock_sound",
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.ControlAdmission.exact",
+    "GeoLean.Coupling.WaterCarbonFeedbackRuns.kernelSegments_exact",
+    "GeoLean.Coupling.WaterCarbonFeedbackRuns.Registered.fromPaths_exact",
 )
 DECLARATIONS = (
     "WaterCarbonFeedbackInput.checkedRolePins",
     "WaterCarbonFeedbackInput.checkedInputAdmissions",
     "WaterCarbonFeedbackInput.checkedControlAdmissions",
+    "WaterCarbonFeedbackInput.checkedRegisteredAdmission",
     "WaterCarbonFeedbackInput.checkedClaim",
 )
 MAX_ORIGINAL_BYTES = 1_048_576
@@ -127,8 +130,7 @@ def _control_admission(axis):
   | .ok _ => ControlAdmission.fromField (ctx := controlContext approval sources .{axis}) .{axis} fieldExact
 
 def {axis}Trials := {axis}Controls.map fun admitted =>
-  (⟨admitted.trial, @ControlAdmission.exact wireLimits approval sources .{axis} admitted⟩ :
-    {{ trial // checkControl wireLimits approval sources .{axis} = .ok trial }})
+  (⟨admitted.trial, @ControlAdmission.exact wireLimits approval sources .{axis} admitted⟩ : CheckedTrial .{axis})
 
 def {axis}ControlAdmission : {{ admitted : Bool // {axis}Trials.isSome = admitted }} := by closeAdmission
 """
@@ -168,8 +170,10 @@ def _render(selected, budget):
     return f"""import {MODULE}
 
 namespace WaterCarbonFeedbackInput
+open GeoLean.Coupling
 open GeoLean.Coupling.WaterCarbonFeedbackReplay
 open GeoLean.Coupling.WaterCarbonFeedbackOriginals (Original)
+open GeoLean.Coupling.WaterCarbonFeedbackStock (State)
 open GeoLean.Coupling.WaterCarbonFeedbackClaim
 set_option maxRecDepth 100000
 set_option maxHeartbeats 40000000
@@ -213,11 +217,26 @@ theorem checkedInputAdmissions :
   ⟨by decide +kernel, waterAdmission.property, carbonAdmission.property, claimAdmission.property⟩
 #print axioms checkedInputAdmissions
 
+abbrev CheckedTrial (axis : State) :=
+  {{ trial // checkControl wireLimits approval sources axis = .ok trial }}
+
 {controls}
 theorem checkedControlAdmissions :
     waterTrials.isSome = waterControlAdmission.val ∧ carbonTrials.isSome = carbonControlAdmission.val :=
   ⟨waterControlAdmission.property, carbonControlAdmission.property⟩
 #print axioms checkedControlAdmissions
+
+def registeredTrials :
+    Option (Σ water : CheckedTrial .water, Σ carbon : CheckedTrial .carbon,
+      {{ admitted // WaterCarbonFeedbackRuns.check water.val carbon.val sources.model = .ok admitted }}) := do
+  let water ← waterTrials
+  let carbon ← carbonTrials
+  let registered ← WaterCarbonFeedbackRuns.Registered.fromStages water.val carbon.val sources.model
+  return ⟨water, carbon, registered⟩
+
+def registeredAdmission : {{ admitted : Bool // registeredTrials.isSome = admitted }} := by closeAdmission
+theorem checkedRegisteredAdmission : registeredTrials.isSome = registeredAdmission.val := registeredAdmission.property
+#print axioms checkedRegisteredAdmission
 
 theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} approval sources claimBytes)
     (replayed : outcome = some accepted) :
@@ -229,7 +248,7 @@ theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} ap
   ⟨replayed, checkedRolePins, accepted.original_claim, accepted.rejects_adverse⟩
 #print axioms checkedClaim
 #eval if waterAdmission.val && carbonAdmission.val && claimAdmission.val &&
-    waterControlAdmission.val && carbonControlAdmission.val then
+    waterControlAdmission.val && carbonControlAdmission.val && registeredAdmission.val then
   (outcome.map (fun accepted =>
     "GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName accepted.claim.decision)).getD "GEOLEAN_WATER_CARBON_REFUSED"
 else "GEOLEAN_WATER_CARBON_REFUSED"
@@ -260,6 +279,7 @@ def replay(selected, installation, stage, *, budget):
         **receipt, "per_input_kernel_proof": False, "compiled_original_replay": True,
         "kernel_checked_original_admissions": [
             "role_roster", "water_field", "carbon_field", "claim_decoding", "water_control", "carbon_control",
+            "registered_vector_field", "registered_paths",
         ],
         "approval_sha256": raw_digest(selected.approval), "claim_sha256": raw_digest(selected.claim),
         "originals": dict(zip(ROLES, map(raw_digest, selected.originals), strict=True)),
