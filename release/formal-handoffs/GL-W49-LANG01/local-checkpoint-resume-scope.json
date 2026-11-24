@@ -1,0 +1,71 @@
+{
+  "baseline_revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+  "depends_on": [],
+  "expected": {
+    "attempts": 4,
+    "charged_risk": "1/15",
+    "dispositions": [
+      "failed",
+      "completed",
+      "withheld",
+      "completed"
+    ],
+    "issued": {
+      "bytes": 306,
+      "sha256": "sha256:1d7e0af613edff0c67a034304c8690b8b4d2dd1a65a0f702c8903495885d7f5d"
+    },
+    "negative": "Removing only the issued selection satisfies single-report admission and is refused as an unchanged resumption.",
+    "positive": "Matching original reports are admitted."
+  },
+  "format": "geolean-local-checkpoint-resume-scope/1",
+  "missing_operational_inputs": [
+    "Exact installed language execution and resume receipts from an authorized selected campaign.",
+    "Independent original instrument, clock, concurrency and training/selection approvals."
+  ],
+  "next": "Add the typed two-report resume route and original accounting equality behind the existing journal parser and replay. Keep the existing separately authorized issued/declined report paths available.",
+  "obligation": "Replay two accepted original reports under one independently selected immutable checkpoint journal. A resumed report may reuse the original accounting only when the full reported data agree. Preserve every ordered reservation, disposition and outcome identity and the issued decision and risk. A changed decision may have a separately authorized report.",
+  "owner_source": {
+    "path": "lean/GeoLean/RecordedRun.lean",
+    "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+    "sha256": "sha256:f49f3b319365d053e012fec64c34f7e88c07a20d6809adcac882e2de1b83ddd7"
+  },
+  "scope": {
+    "authority": "Resume admission checks announced scientific accounting only. The host owns execution identity, prior report selection, ancestry, acquisition and an atomic reservation or commit.",
+    "consumer": "GeoLean.RecordedRun.replayCheckpointResumption",
+    "report_contract": "geolean-checkpoint-campaign-report/1",
+    "request_contract": "geolean-checkpoint-campaign-request/1",
+    "workspace_scope": "Immutable completed journal replay is one local obligation in the broader SCL-110/111/112 workflow. The selected data includes a failed and a withheld attempt."
+  },
+  "selected_originals": {
+    "one_field_changed_report": {
+      "path": "tests/fixtures/checkpoint_campaign/declined-report.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:9702a141272a5a8aa5f3f350d79e3ad8a68f2eff5fcafdfc257b2998f03e3502"
+    },
+    "original_report": {
+      "path": "tests/fixtures/checkpoint_campaign/issued-report.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:ffc2cc780a0eb8802cdba1b2b76c107af316ae6debe4b04c47d3ff61cbb0de16"
+    },
+    "request": {
+      "path": "tests/fixtures/checkpoint_campaign/request.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:70d3dfb8b39cb223b6766ca110513b91918f5f52e6b5c2ed56e17a9740eb6371"
+    }
+  },
+  "status": "scoped",
+  "supports": {
+    "checkpoint_risk": {
+      "path": "release/formal-handoffs/GL-W44-RSI01/local-checkpoint-campaign-audit.json",
+      "revision": "b288af628376b6f632e1bd1ff851cc00445f0413",
+      "sha256": "sha256:6c3cf18efa9378e8a51ca7cea9c62ee4d933dec9a1073c6d163076359b69b22b"
+    },
+    "declared_checkpoint_charge": {
+      "path": "release/formal-handoffs/GL-W49-A04/local-declared-charge-audit.json",
+      "revision": "43d668a40c3158560c7153eb7bb5fe85073e49f7",
+      "sha256": "sha256:4cf9e89faa39b218bdc9aa5a1a73a9daa21c6e664a9879f0e4302810e478d0fc"
+    }
+  },
+  "task": "GL-W49-LANG01-SCOPE",
+  "theorem": "GeoLean.RecordedRun.CheckpointResumption.preserves_accounting"
+}
