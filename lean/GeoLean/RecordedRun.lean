@@ -108,6 +108,43 @@ theorem protected_campaign_replay_retains_declared_credit {original limits campa
     rw [replay_no_new_credit]
     exact withdrawn_excludes_credit valid withdrawn present input removed
 
+section CrossPilotCredit
+
+open FixedCampaign
+
+def declaredPilotSources (row : Row) : List String :=
+  row.sample.observation :: row.exposure.source :: row.exposure.parents
+
+/-- Credit from a protected pilot campaign keeps the existing completion and
+withdrawal checks. The host supplies the protected source identities and
+their ancestral closure across the selected pilots. -/
+def protectedPilotRewards (campaign : Campaign) (protectedSources withdrawn : List String) : Finset String :=
+  let eligible := campaign.rows.filter fun row =>
+    decide (row.sample.partition ≠ .confirmation) &&
+      (declaredPilotSources row).all (fun key => !protectedSources.contains key)
+  completedRewards campaign.header eligible withdrawn
+
+theorem protected_pilot_campaign_excludes_confirmation_credit {original limits campaign}
+    (accepted : replayProtected original limits = .ok campaign) (protectedSources withdrawn : List String)
+    {row : Row} (present : row ∈ campaign.rows)
+    (blocked : row.sample.partition = .confirmation ∨
+      ∃ key, key ∈ declaredPilotSources row ∧ key ∈ protectedSources) :
+    row.outcome.reward ∉ protectedPilotRewards campaign protectedSources withdrawn := by
+  have valid := (replay_sound (replayProtected_sound accepted).1).2
+  simp only [protectedPilotRewards, completedRewards, List.mem_toFinset, List.mem_map, List.mem_filter]
+  rintro ⟨other, ⟨⟨otherPresent, eligible⟩, _⟩, same⟩
+  cases exact_reward_identity valid otherPresent present same
+  obtain ⟨notConfirmation, allowed⟩ := Bool.and_eq_true_iff.mp eligible
+  rcases blocked with confirmation | ⟨key, declared, selected⟩
+  · exact (of_decide_eq_true notConfirmation) confirmation
+  · have absent : key ∉ protectedSources := by
+      simpa using List.all_eq_true.mp allowed key declared
+    exact absent selected
+
+#print axioms protected_pilot_campaign_excludes_confirmation_credit
+
+end CrossPilotCredit
+
 /-- Exact data retained for a mathematical report. Process chronology and origin
     are separate attestations, not fields that confer mathematical authority. -/
 structure Entry where
