@@ -1,0 +1,500 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.Dynamics.QuadraticReactionCoarseGraining",
+    "diagnostics_sha256": "sha256:cd5385704a7514bbd24cbefa07b1e447371921e2b20c155834d1635f70764d9c",
+    "exit_code": 0
+  },
+  "depends_on": [
+    "GL-W43-SCI02-READY",
+    "GL-W43-SCI02-FIXTURE-POSITIVE",
+    "GL-W41-A01-AUDIT",
+    "GL-W42-A03-AUDIT"
+  ],
+  "development_revision": "c76dfed977b3c761e87865ff52a2eb0cd31769ec",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Analysis": {
+        "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+        "source": "lean/GeoLean/Analysis.lean",
+        "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining": {
+        "object_sha256": "sha256:6be548ac04b2f27ff75fa7f83327d696fd6b8f60f10c1afae71c695882d5d4f8",
+        "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+        "source_sha256": "sha256:6d0bd9dde0328f9e2fb83824623860363eb70920341ea0ef0db08b3d375fa32c"
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport": {
+        "object_sha256": "sha256:72b97c10fd688972a39bc30d13d27367a9ee34c2814e8bfcd510c8d1b3378c33",
+        "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+        "source_sha256": "sha256:89dfc1bec5aeddb6488a5edaa01e7daac24c97aac68dfeedb4d455a4fadde81f"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+        "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+        "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      },
+      "GeoLean.FEM.FiniteVolumeTransport": {
+        "object_sha256": "sha256:7962fc94d190dd110e75eb8f4805eb9fe740eb1e63912e1d3002883fcba81c37",
+        "source": "lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+        "source_sha256": "sha256:ec0a82509e71d37ed49b07d8c88aede2d68026a1af5b323c171f5617dda661b7"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+        "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+        "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+        "source": "lean/GeoLean/General/PhysicalChart.lean",
+        "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "source": "lean/GeoLean/General/ScientificTypes.lean",
+        "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+        "source": "lean/GeoLean/Scientific/Dimensions.lean",
+        "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      },
+      "GeoLean.Scientific.Measures": {
+        "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+        "source": "lean/GeoLean/Scientific/Measures.lean",
+        "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+        "source": "lean/GeoLean/Scientific/UnitScales.lean",
+        "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+        "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+        "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      },
+      "GeoLean.Units": {
+        "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+        "source": "lean/GeoLean/Units.lean",
+        "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "direct_external_imports": {
+      "Mathlib.Analysis.Calculus.FDeriv.Comp": {
+        "object_sha256": "sha256:62cad1ca09ed23e34be549ff8c774d2452a9af96e63caf08255f5584fe45ea16"
+      },
+      "Mathlib.Analysis.Calculus.FDeriv.Linear": {
+        "object_sha256": "sha256:f07a30a09ec67527b8ce81b4b9b27e86bc76c08b2e68e1a90f948b91103e2a7e"
+      },
+      "Mathlib.Analysis.Complex.Exponential": {
+        "object_sha256": "sha256:acde8ef4c913eff0ff73c873f3e7ab7bd39010bfea0c06a34abec66e7237a9a6"
+      },
+      "Mathlib.Analysis.InnerProductSpace.Dual": {
+        "object_sha256": "sha256:58deb111ffd85e816105547da2efac2163c58a2eda2596a98d7c1c90e7e0b7d4"
+      },
+      "Mathlib.Analysis.InnerProductSpace.PiL2": {
+        "object_sha256": "sha256:5a3e7ff702bb42597fb46c148be3339a52d038d1a03ffee9f3ba2df00bc9a3a4"
+      },
+      "Mathlib.Analysis.Normed.Module.Basic": {
+        "object_sha256": "sha256:5a02352d0da053438e160053d1106039d8c89272b8659920ae762b99d5a3d263"
+      },
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real": {
+        "object_sha256": "sha256:57a183f597474121558adc705897239bfe14e01904e3e4f73063290199995cf8"
+      },
+      "Mathlib.Data.Rat.Cast.Order": {
+        "object_sha256": "sha256:fc59c7bb1977e165cb19d9496d8113213ffbf63ef826efa95450dbf15424c8f9"
+      },
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic": {
+        "object_sha256": "sha256:08c6a8d70a448f09ee3cc01627b8259c9e886cd86c30fd26c79b3d9262eae6c5"
+      },
+      "Mathlib.Logic.Equiv.Fin.Rotate": {
+        "object_sha256": "sha256:aa0a0f5b64078d15085b6cdc410eb1afafbfba1658f105ac7fa6927ad5df9149"
+      },
+      "Mathlib.MeasureTheory.Constructions.BorelSpace.Real": {
+        "object_sha256": "sha256:6650e96d464f67aa0ea60a38c4b8e45a407b879c01c0c4e6e25fd691fca44fb2"
+      },
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic": {
+        "object_sha256": "sha256:6598929c75be339e8f2a617ab5f854f89820c71f63f21570dff367af7bbd3200"
+      },
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": {
+        "object_sha256": "sha256:2297e59c9aac4f87e9cdb19882186d79b958a32a2521ac83f0a16b3787d68460"
+      },
+      "Mathlib.MeasureTheory.Measure.Map": {
+        "object_sha256": "sha256:46061b98a84c2932a830ab0dc92582709a480aafd7138373cea60d8337ef3b44"
+      },
+      "Mathlib.Probability.Moments.SubGaussian": {
+        "object_sha256": "sha256:9251236339789f8782c3cd7312df40604d3501abb27a160919e62771a4d81575"
+      },
+      "Mathlib.Tactic": {
+        "object_sha256": "sha256:a834c90f55fe9a5870665245d35116b0d5c3674f680a098b5992b06196f64b6a"
+      },
+      "Mathlib.Topology.Instances.Real.Lemmas": {
+        "object_sha256": "sha256:f4a95e4a8951141f8200963b646078fa89eb83d49dbcb57f2af0c6c183159aba"
+      },
+      "Std": {
+        "object_sha256": "sha256:4c2742fb32b6ae4d6f57e1c39b3d1eb47aa161dc265be6d1126630e8acfcec3f"
+      }
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lakefile_sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d",
+    "toolchain_file_sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "observed_fixture": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/QuadraticReactionCoarseGrainingPositive.olean\" tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+    "compiled_object_sha256": "sha256:e6bcc8e038af3379a29b4f87a3c988bbeb057c54dbc413cf0673ea030612acfc",
+    "diagnostics_sha256": "sha256:9baeee443192326a5c2bc2f9deef2b4677a0f107f27ad42b608a2c419b98f37f",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.actual_reduced_report_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.both_independent_resolved_endpoints_are_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.coarse_concentration_radius_retains_both_errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.compatible_outcomes_have_distinct_means": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "path": "tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+      "revision": "bfaafc7cb5fba7c84fa5a1e42592aa5b504f4162",
+      "sha256": "sha256:b1cbda8d02b16f8d08fc37b6a1b5f797ee558fdf5dfc47d112bb9b12c0d2e63d"
+    }
+  },
+  "observed_runtime": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/QuadraticReactionCoarseGrainingPositiveRuntime.olean\" tests/lean/accept/QuadraticReactionCoarseGrainingPositiveRuntime.lean",
+    "compiled_object_sha256": "sha256:ab36ff04cdd34ea263f6b61b65ab2f7046c5c42783c400429e7b7909ef63bf8e",
+    "diagnostics_sha256": "sha256:d2cb96b01241fe5a4df4b3b63065185853cc6e322e9305e23326229507b33874",
+    "exact_checks_returned_true": 3,
+    "exit_code": 0,
+    "observed": {
+      "absolute_errors": [
+        "0/1",
+        "1/41"
+      ],
+      "accepted_exact_reduction": true,
+      "aggregate_mass_radius": "33/128",
+      "closure_center_and_radius": "49/256",
+      "concentration_radius": "33/256",
+      "conserved_total": "29/4",
+      "paired_resolved_average_concentrations": [
+        "3/2",
+        "125/82"
+      ],
+      "prior_aggregate": {
+        "mobile": "17/4",
+        "product": "3/1",
+        "spread_upper": "7/4"
+      },
+      "report_mean": "3/2",
+      "scope": "The exact real Lean fixture proves both compatible fine priors and both resolved equations and verifies that the same report encloses them. Rational arithmetic independently reproduces the displayed fine outcomes and mass totals.",
+      "selected_maximum_mean_error": "13/100",
+      "solver_residual": "17/256"
+    },
+    "source_generation": {
+      "append": "\n#eval (CheckedReduction.check selected original report).toOption.isSome\n#eval decide (original.mobile = 17 / 4 ∧ original.product = 3 ∧ original.spreadUpper = 7 / 4 ∧ reaction.coefficient = 1 / 4 ∧ report.state.total = 29 / 4 ∧ report.state.concentration = 3 / 2)\n#eval decide (report.errors = original.outputErrors report.state.mobile ∧ report.errors.closureCenter = 49 / 256 ∧ report.errors.closureRadius = 49 / 256 ∧ report.errors.solverResidual = 17 / 256 ∧ report.errors.massRadius = 33 / 128 ∧ report.errors.concentrationRadius = 33 / 256 ∧ report.errors.concentrationRadius ≤ selected.maximumMeanError)\n",
+      "basis_sha256": "sha256:b1cbda8d02b16f8d08fc37b6a1b5f797ee558fdf5dfc47d112bb9b12c0d2e63d",
+      "generated_source_sha256": "sha256:92da8def0d6b1ef627d125d0047bb989b416a8f54a86a95cc88ea94d51478188",
+      "insert_before": "end GeoLean.QuadraticReactionCoarseGrainingFixture"
+    }
+  },
+  "reaction_implementation_prerequisite": {
+    "compiled_import": {
+      "object_sha256": "sha256:72b97c10fd688972a39bc30d13d27367a9ee34c2814e8bfcd510c8d1b3378c33",
+      "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+      "source_sha256": "sha256:89dfc1bec5aeddb6488a5edaa01e7daac24c97aac68dfeedb4d455a4fadde81f"
+    },
+    "current_matching_audit": {
+      "path": "release/formal-handoffs/GL-W43-SCI01/local-quadratic-reactive-transport-audit.json",
+      "revision": "ea015bb7f7dcd61766b4db8c3094ac14f04d096a",
+      "sha256": "sha256:567d91e942815309d5981928560e508c941289925dedd1ad73e90794295dfa22",
+      "task": "GL-W43-SCI01-AUDIT"
+    },
+    "historical_evidence": {
+      "entry": "unique_constrained_real_reaction",
+      "path": "release/formal-handoffs/GL-W43-SCI01/local-quadratic-reactive-transport.json",
+      "sha256": "sha256:b5a52fe0a8d4700a1fbc9a643c4083df4fe886fef41aad39eef97da163f2f08c"
+    },
+    "matched_exact_qualified_names": {
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.Equations.mobile_le_before": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.exists_unique": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "scope": "A unique nonnegative constrained real reaction state exists for every admitted substep and incoming nonnegative mobile and product mass. The root is bracketed from zero to the incoming mobile mass. The product closes mass and concentration is determined by the actual selected positive volume.",
+    "source_revision": "f9fbcce2416ccea2a6ffe6dd5e77d435dd025a76",
+    "task": "GL-W43-SCI01-CHANGE-02",
+    "unchanged_theorem_source_prefix_sha256": "sha256:e025abdda2e8a5c597c65e80d796beef09fe6c8a5a9daab199b2242b05270c86"
+  },
+  "ready": {
+    "path": "release/formal-handoffs/GL-W43-SCI02/local-quadratic-reaction-coarse-graining-ready.json",
+    "revision": "91291c250139352e30717310c51cb94b92046fe8",
+    "sha256": "sha256:44ea26d0f354ca53f61c65726af5c938a58eb5c114fec4e40caa187eadf3cfe4",
+    "task": "GL-W43-SCI02-READY"
+  },
+  "retained_premises": [
+    "Independent approval and original scientific case, common units, rate, exact original aggregate state and admitted spread evidence.",
+    "Unequal volumes or rates, successive memory and reconstructed fine states, scale separation and other continuum reduction premises.",
+    "Independent installed GeoLean proof and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+  ],
+  "source_audit": {
+    "checked_signature": "GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.encloses\n  {selected : GeoLean.Dynamics.QuadraticReactionCoarseGraining.Selection}\n  {submitted : GeoLean.Dynamics.QuadraticReactionCoarseGraining.Inputs}\n  {report : GeoLean.Dynamics.QuadraticReactionCoarseGraining.Report}\n  (proof : GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction selected submitted report)\n  {previous after : GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair ℝ}\n  (selectedPrior : selected.originals.Compatible previous)\n  (selectedModel :\n    GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations selected.originals.reaction previous after) :\n  GeoLean.Dynamics.QuadraticReactionCoarseGraining.Enclosure report after ∧\n    |↑report.state.concentration - after.averageConcentration| ≤ ↑selected.maximumMeanError\nGeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.real_reference\n  {selected : GeoLean.Dynamics.QuadraticReactionCoarseGraining.Selection}\n  {submitted : GeoLean.Dynamics.QuadraticReactionCoarseGraining.Inputs}\n  {report : GeoLean.Dynamics.QuadraticReactionCoarseGraining.Report}\n  (proof : GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction selected submitted report)\n  {previous : GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair ℝ}\n  (prior : selected.originals.Compatible previous) :\n  ∃ after,\n    GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations selected.originals.reaction previous after ∧\n      GeoLean.Dynamics.QuadraticReactionCoarseGraining.Enclosure report after ∧\n        |↑report.state.concentration - after.averageConcentration| ≤ ↑selected.maximumMeanError",
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/QuadraticReactionCoarseGrainingNamed.olean\" .lake/w43-sci02/QuadraticReactionCoarseGrainingNamed.lean",
+    "compiled_object_sha256": "sha256:fc6331e42faa167c40b0b163844476420a940c114ccb8cca4940f002cd56f367",
+    "diagnostics_sha256": "sha256:f93ad9e485366720af714bcec18cdd77b31628238aec681cfc82162a659e4f16",
+    "exit_code": 0,
+    "generated_source": "import GeoLean.Dynamics.QuadraticReactionCoarseGraining\n\n#check GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.encloses\n#check GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.real_reference\n\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.encloses\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.real_reference\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.retains_all_bounds\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.average_reconstructed\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.closure_enclosed\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.mass_conserved\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.mobile_balance\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.spread_contracts\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.spread_memory\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.resolved_mobile_error\n#print axioms GeoLean.Dynamics.QuadraticReactionCoarseGraining.resolved_output_errors\n",
+    "generated_source_sha256": "sha256:b114b27d5ad70b57c0a6ed29f873190572007feab9d3b158f10defbb24cd641a",
+    "named_axioms": {
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.retains_all_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.average_reconstructed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.closure_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.mass_conserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.mobile_balance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.spread_contracts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.spread_memory": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.resolved_mobile_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.resolved_output_errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "status": "COMPLETE_SCOPED_POSITIVE_REPLAY",
+  "task": "GL-W43-SCI02-REPLAY-POSITIVE",
+  "upstream_scoped_audits": [
+    {
+      "applicability": "The upstream enclosure uses independently selected original operator, right-hand side and candidate, with positive admitted stability and an explicit algebraic radius. The coarse reduction fixture uses exact nonlinear residual and compatible-prior reference conditions. The W41 algebraic bound can enter a broader application only after matching original operator and residual premises.",
+      "exact_local_proposition": {
+        "conclusion": "The original selected discrete system has a unique solution and every coordinate lies within the requested radius around the independently selected candidate.",
+        "declaration": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+        "kernel_signature": "GeoLean.General.SolverCertificate.encloses_requested_original_solution.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]\n  (certificate : GeoLean.General.SolverCertificate ι) (operator : ι → ι → ℝ) (rhs candidate : ι → ℝ) (radius : ℝ)\n  (operator_matches : certificate.operator = operator) (rhs_matches : certificate.rhs = rhs)\n  (candidate_matches : certificate.candidate = candidate)\n  (radius_covers : certificate.residualUpper / certificate.stabilityLower ≤ radius) :\n  ∃! solution,\n    GeoLean.MatrixBounds.applyMatrix operator solution = rhs ∧\n      ∀ (coordinate : ι), |solution coordinate - candidate coordinate| ≤ radius",
+        "premises": "A finite typed SolverCertificate supplies positive original stability, symmetry, diagonal dominance and the true residual bound. Its operator, RHS, and candidate must match the independently selected ones, and its derived algebraic radius must be at most the requested radius."
+      },
+      "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df",
+      "task": "GL-W41-A01-AUDIT",
+      "verified_shared_compiled_imports": {
+        "GeoLean.Analysis": {
+          "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+          "source": "lean/GeoLean/Analysis.lean",
+          "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+        }
+      }
+    },
+    {
+      "applicability": "The upstream audit composes independently selected solver, refinement and same-law statistical terms under the admitted risk and field premises. The W42 refinement audit retains separate solver, refinement and statistical allowances. The present finite two-cell reduction encloses compatible resolved means for one homogeneous step. Continuum and same-law conclusions require independently admitted bounds and model correspondence.",
+      "checked_positive_replay": {
+        "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-positive.json",
+        "revision": "f6a3f1e849e6199ad025a5778cea60fdb144a2ac",
+        "sha256": "sha256:e99dbddc97ea31522c487b3e49c8b10a2b6bf71bf81c688a6eaf77ff26834a3c",
+        "task": "GL-W42-A03-REPLAY-POSITIVE"
+      },
+      "declared_scope": {
+        "conclusion": "The finite adjacent, tail and solver allowances yield the numerical radius, widened by the selected statistical allowance. Under the two supplied same-law budgets, coverage is at least one minus the sum of both failure budgets. The conditional proof does not assume independence or future refinement.",
+        "contract": "geolean-refinement-qoi-coverage/1",
+        "kernel_signatures": {
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection} :\n  (GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check selected submitted).isSome = true ↔\n    submitted = selected ∧ selected.Valid",
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted) {index : ℕ}\n  (step : index < selected.radii.adjacent.length) :\n  index < selected.meshLevels.length ∧ index + 1 < selected.meshLevels.length",
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage.{u_1} {Ω : Type u_1} [MeasurableSpace Ω]\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (_checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted)\n  (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (evidence : GeoLean.FEM.RefinedQoICoverage.CoverageEvidence trace) (targetMeasurable : Measurable trace.target)\n  (reportMeasurable : Measurable trace.reported) :\n  evidence.lawSource = selected.law ∧\n    1 - evidence.numericalRisk - evidence.statisticalRisk ≤\n      evidence.law.measure.real (trace.coverageEvent targetMeasurable reportMeasurable).good",
+          "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered": "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) (statistical : trace.StatisticalAt world) : trace.CoveredAt world",
+          "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure": "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) :\n  |trace.target world - trace.solver world| ≤ ↑selected.radii.numerical",
+          "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure": "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure (values radius : ℕ → ℝ) (steps : ℕ)\n  (target delivered tail solver : ℝ) (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i)\n  (tailBound : |target - values steps| ≤ tail) (solverBound : |values 0 - delivered| ≤ solver) :\n  |target - delivered| ≤ tail + ∑ i ∈ Finset.range steps, radius i + solver",
+          "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping": "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping (values radius : ℕ → ℝ) (steps : ℕ)\n  (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i) :\n  |values steps - values 0| ≤ ∑ i ∈ Finset.range steps, radius i"
+        },
+        "premises": "The same selected original model, scalar target, chronological mesh roster, law, procedure and nonnegative radii match. Every adjacent change in the finite trace has an exact allowance, the fine target tail and coarse solver each have a separate allowance, and the reports and target are measurable. The pointwise numerical and statistical implications and both measured bad-event budgets refer to the same probability law."
+      },
+      "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-audit.json",
+      "revision": "5d19e48359daa074ae750db3413b3eb694db6bf3",
+      "sha256": "sha256:3c0d920219745b6b37041abcbed4d3b80d47211ef2206c2a793f30b9e95bd8aa",
+      "task": "GL-W42-A03-AUDIT",
+      "verified_shared_compiled_imports": {
+        "GeoLean.Analysis": {
+          "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+          "source": "lean/GeoLean/Analysis.lean",
+          "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+        },
+        "GeoLean.FEM.CoerciveProblem": {
+          "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+          "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+          "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+        },
+        "GeoLean.Foundation.LaxMilgram": {
+          "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+          "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+          "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+        },
+        "GeoLean.General.PhysicalChart": {
+          "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+          "source": "lean/GeoLean/General/PhysicalChart.lean",
+          "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+        },
+        "GeoLean.General.ScientificTypes": {
+          "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+          "source": "lean/GeoLean/General/ScientificTypes.lean",
+          "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        },
+        "GeoLean.Scientific.Dimensions": {
+          "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+          "source": "lean/GeoLean/Scientific/Dimensions.lean",
+          "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+        },
+        "GeoLean.Scientific.Measures": {
+          "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+          "source": "lean/GeoLean/Scientific/Measures.lean",
+          "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+        },
+        "GeoLean.Scientific.UnitScales": {
+          "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+          "source": "lean/GeoLean/Scientific/UnitScales.lean",
+          "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+        },
+        "GeoLean.Scientific.VariationalTransport": {
+          "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+          "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+          "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+        },
+        "GeoLean.Units": {
+          "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+          "source": "lean/GeoLean/Units.lean",
+          "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+        }
+      }
+    }
+  ]
+}
