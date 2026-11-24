@@ -1,0 +1,70 @@
+{
+  "byte_limit": 8192,
+  "changed_field": {
+    "original": {
+      "bytes": 56,
+      "sha256": "sha256:8ff22fa42cd0d831c116006a64cfaad84cad03f82b29589754fe1e0a2b3ae46f"
+    },
+    "path": "/issued",
+    "replacement": {
+      "bytes": 63,
+      "sha256": "sha256:f52e08c4358c1d416ec6b76f37becda896449b966d84546094c99751313f03fa"
+    }
+  },
+  "changed_report": {
+    "bytes": 4251,
+    "path": "tests/fixtures/adaptive_risk_use/issued-report-withheld.json",
+    "sha256": "sha256:6ddcb5c808bca0a57f47466dd543516d53e3144f53cd4d7aadbf69e5915f4b53"
+  },
+  "depends_on": [
+    "GL-W44-A03-SCOPE"
+  ],
+  "expected_refusal": "AdaptiveRiskUseSource.Failure.issuanceMismatch",
+  "expected_semantics": "The original explicitly issued completed attempt admits. Replacing only the issued attempt by its withheld repeat is refused. The shared event, warrant and method under the exact same law are preserved, together with the risk and receipt list.",
+  "fixture": {
+    "bytes": 2722,
+    "path": "tests/lean/accept/AdaptiveRiskIssuanceNegative.lean",
+    "sha256": "sha256:d3cebef8bcbf8f520061c8a25a864270ff70704955daf505ded7fedab734af0e"
+  },
+  "format": "geolean-adaptive-risk-negative-fixture/1",
+  "original_report": {
+    "bytes": 4251,
+    "path": "tests/fixtures/adaptive_risk_use/issued-report.json",
+    "sha256": "sha256:6d4d31fd712fcfd197b99bf83873199cf423436546f41f22f0e0bde54e83918e"
+  },
+  "positive_fixture": {
+    "bytes": 8171,
+    "path": "release/formal-handoffs/GL-W44-A03/local-positive-fixture.json",
+    "sha256": "sha256:041d85a89189249d870bb2a5e80e21aea168372297dbbeb9e14ee176c27e90d9"
+  },
+  "preparation_compile": {
+    "axioms": {
+      "GeoLean.AdaptiveRiskIssuanceNegativeFixture.certificate_issuance_requires_completed_receipt": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskIssuanceNegativeFixture.withheld_attempt_cannot_issue": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "diagnostics_sha256": "sha256:752057c412793971a3123242b75eef3e050f7273a21d7270ebe5a6a59b8c1500",
+    "exit_code": 0,
+    "object_sha256": "sha256:88b85f5538df7adb94a4546a9d7594f8f9715dd4ddbb757baf098dd81ee9ef3a"
+  },
+  "task": "GL-W44-A03-FIXTURE-NEGATIVE",
+  "unchanged_request": {
+    "bytes": 3383,
+    "path": "tests/fixtures/adaptive_risk_use/request.json",
+    "sha256": "sha256:2bb67ca888ed963163eb6af1c123dc69e553001ed54f384c868f30e6ebd7e135"
+  }
+}
