@@ -735,6 +735,152 @@
     "source_revision": "3bba374cd04473c64e6c6b475cd85f3fd9ff2e94",
     "task": "GL-W38-E2E01-CHANGE-23"
   },
+  "local_original_producer_readout_law": {
+    "archive_replay": {
+      "command": "python3 -B tools/replay_e2e_affine_modes.py --producer-context --lake LAKE --destination OUTPUT --seconds 480",
+      "confirmed": [
+        "Both readouts at each of 0, 1/8, 3/8 and 3/4 equal the original affine maps evaluated at the producer's sampled candidate states.",
+        "The original tolerance decision remains open because the replayed candidate carries the archived wider enclosure.",
+        "A changed first map offset and an independently changed first reported readout are refused when the same context is retained."
+      ],
+      "declarations": 15,
+      "fixture_audit": {
+        "changedProducerLawRefused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "changedProducerReadoutRefused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "exactProducerReadoutLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "inputs": {
+        "affine_observations": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+        "affine_source": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+        "changed_output_unit": "sha256:64b0b85a7f0fde502fc3af577634968a548fd22c958f2e73ef17e3f709aa1606",
+        "changed_readout": "sha256:ab6423cadb4ccadb0cfb20905915d0327fd2f449438ecb198342ed7ed2bbdb3c",
+        "changed_time_unit": "sha256:a59a9f1e1b0193a9ecd433c142772f5212b38cd213d4c97945a0bea7afee17d6",
+        "chronology": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+        "context": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc",
+        "fossils": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a",
+        "inverse_reference_fixture": "sha256:a90d0de2952e3dab26a25b01b096e8cba551d2af89ce19336c69f2b385539be9",
+        "inverse_reference_source": "sha256:ec968cb8f6a15f09584030855f623f4b03e1e41c2b5fcf0c7c4c9006477766dc",
+        "model_target": "sha256:e9c04af11c061e578d28394f9a95d53b7d0584dd56511cdf97b0cc4cab189d63",
+        "normalized_model": "sha256:82ed7d599f232fde72a9bdf72ce898064f566f2e753d7679fc500d6bbfe1cd12",
+        "observation_support": "sha256:be1589e94b52d59115dedddc4b05e5d6bba81e174a757779882249040a6b67cf",
+        "producer_history": "sha256:bfe10d455062a3e9e194373836ed29c22e43f1ed7e335090bdcd7e07d2a5e53e",
+        "protocol": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04",
+        "publication": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65"
+      },
+      "object_sha256": "sha256:a49c8bb8c7f2f09f6d8fca9becf1c4bb6d8aaeffbc50f3d84e79992e1d208935",
+      "report_sha256": "sha256:c9f9c84bdda9b8308b00d52ffd70d8194e9e6b6b81a4d3cf6d0a9498d8337600",
+      "source_sha256": "sha256:c8d1ee28e13b30bc1bbdbf307467419685c875fd008cf0c1d0d7625b377881f2"
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-27",
+      "GL-E2E-COUPLED-DYNAMICS-AUDIT"
+    ],
+    "matched_w04_handoff": {
+      "matching_imports": 9,
+      "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f",
+      "source": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json"
+    },
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "public_axiom_audit": {
+      "added_declarations": {
+        "GeoLean.Dynamics.ForcedMultirateHistory.OriginalHistory.replayEnclosure_centers": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Statistics.E2EAffineProducer.Replay.readouts_from_law": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Statistics.E2EAffineProducer.Replay.real_readouts_from_law": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Statistics.E2EAffineProducer.replay_original": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": "lake env lean -j 1 --tstack=65536 -o OUTPUT/AxiomAudit.olean tests/lean/AxiomAudit.lean",
+      "declarations": 690,
+      "diagnostics_sha256": "sha256:5acc76d1514a8fea91da695ff89647d8c880d1b5c35bf825c57eeb34877b9eea",
+      "object_sha256": "sha256:e10d5f2ead103a50c2bb3d6d57fdcfc2783f9aefbb0cf5894800fc4208389301"
+    },
+    "remaining": [
+      "Derive the scientific coordinate and FEM field-unit contract for the actual mesh and selected quantities.",
+      "Bind the exact installed candidate, originals, and consumer to the scoped chronology and field results.",
+      "Establish independently selected physical calibration and field premises where the candidate requires them."
+    ],
+    "scope": "The exact producer history has the same affine source and model identity as the normalized observation context. Its replayed sampled candidate fields give both readout channels by the original affine maps in rational and real arithmetic.",
+    "source_and_original_sha256": {
+      "geolean/core/registered_fem_native.py": "sha256:304ff27944338388cf7cbbc94338954f3e5fa797816a7ba619d1679687f86b55",
+      "lean/GeoLean.lean": "sha256:d9fc59f091c175eee9cb44b26b2ab47d8540b9c95587370848f4622354ea1600",
+      "lean/GeoLean/Dynamics/ForcedMultirateHistory.lean": "sha256:29b9cc40f57f5fe78c3ccd7ab937029b68408e51e6e47041f9b52223ca6b76b6",
+      "lean/GeoLean/Statistics/E2EAffineContext.lean": "sha256:fb20da4ceca103cf73211e5c0303b8e07ea3ab985e7e1525f6576c338e51462d",
+      "lean/GeoLean/Statistics/E2EAffineProducer.lean": "sha256:dcc41ff191f63dc43bfbb66a3e9d6a6f11ad3d94fd420af0bf3e123fa3e370da",
+      "lean/GeoLean/Statistics/E2EObservationReplay.lean": "sha256:5081583e64c0bbcc320b22e39bb4566abc4ced5739ca218555eb279c4afa71f1",
+      "tests/fixtures/e2e_observations/affine_observations.csv": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+      "tests/fixtures/e2e_observations/context.json": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc",
+      "tests/fixtures/e2e_observations/protocol.json": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04",
+      "tests/fixtures/e2e_registered_fem/development-inputs.tar.gz": "sha256:fd0d3501f4de82c3bd7a8011b753352b95a4fb75e92c53482787fc732cdefd11",
+      "tests/fixtures/e2e_trajectory/retained-history.json": "sha256:bfe10d455062a3e9e194373836ed29c22e43f1ed7e335090bdcd7e07d2a5e53e",
+      "tests/lean/AxiomAudit.lean": "sha256:dea9d14b12d00e2754d8035069f4b8afe0b3803fd964e7e9c37a97dd811176b2",
+      "tests/lean/support/ArchivedAffineContext.lean.in": "sha256:359b6e94cac837c2e0cfd977d9d5d6e3544ce6588980b7bb6b5f57218aca4be6",
+      "tests/lean/support/ArchivedAffineProducer.lean.in": "sha256:69eb29802a7785029f9056b67a884b293d69709115e8e3650424515c5afd784d",
+      "tools/replay_e2e_affine_modes.py": "sha256:ce51f03a4902cbf0dcfb4dd7afa2464380d165d415f2afb4ea684b4e09fa126e"
+    },
+    "source_revision": "1b6ce14ca5961c4f31bfe95dd0855de406b4a515",
+    "task": "GL-W38-E2E01-CHANGE-28",
+    "upstream_history_audit": {
+      "sha256": "sha256:3a1580c7896e3c4ea6653e534b9302c112b93ed247dc81c3109b41fa930e13fd",
+      "source": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-retained-history.json"
+    }
+  },
   "local_original_registered_spatial_load": {
     "archive_replay": {
       "command": "python3 -B tools/replay_e2e_forward.py --lake LAKE --destination OUTPUT --seconds 360",
