@@ -1,0 +1,239 @@
+{
+  "candidate_revision": "2720417c611ec151631fbaa4e227fc91b6a80136",
+  "commands": {
+    "build": "lake --no-cache --rehash --no-ansi build +GeoLean.General.SolverCertificates +GeoLean.General.SolverReplay +GeoLean.Statistics.DependentRiskSource +GeoLean.Statistics.UniformUnit +GeoLean.UQ.ForwardExecution +GeoLean.UQ.ForwardSource +GeoLean.UQ.ForwardJointExecution +GeoLean.UQ.ForwardJointSource",
+    "controls": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ForwardJointControls.olean tests/lean/accept/ForwardJointControls.lean",
+    "joint": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ForwardJointExecution.olean tests/lean/accept/ForwardJointExecution.lean",
+    "negative": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ForwardExecutionRequestMismatch.olean tests/lean/accept/ForwardExecutionRequestMismatch.lean",
+    "positive": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ForwardExecution.olean tests/lean/accept/ForwardExecution.lean",
+    "risk": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/DependentRiskSource.olean tests/lean/accept/DependentRiskSource.lean",
+    "solver": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/SolverRequestedOriginalSolution.olean tests/lean/accept/SolverRequestedOriginalSolution.lean"
+  },
+  "depends_on": [
+    "GL-W45-A01-CHANGE-01"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "expected": {
+    "build": "Exit zero for the selected pinned module and support closures.",
+    "controls": "Exit zero with all 19 expected semantic refusals from the unchanged joint fixture.",
+    "joint": "Exit zero with seven role uses, three unique charges and three numeric roles sharing one charge.",
+    "negative": "Exit zero as a proof that the base request accepts, the altered request decodes and is valid, and the original replay returns none for the altered request.",
+    "positive": "Exit zero with original replay, interval [-3/5,3/5], exact coverage 7/10 and original-request noncoverage bound 3/10.",
+    "risk": "Exit zero for the already audited original use list, once-charged events and continuous common-law witness.",
+    "solver": "Exit zero for the already audited selected finite original problem and requested algebraic radius."
+  },
+  "fixtures": {
+    "controls": {
+      "bytes": 11182,
+      "path": "tests/lean/accept/ForwardJointControls.lean",
+      "sha256": "sha256:a3c2caabe89489cf9d1514c7323126ebb9d7c7ec68e1ef25d897c18aaca6322d"
+    },
+    "joint": {
+      "bytes": 13944,
+      "path": "tests/lean/accept/ForwardJointExecution.lean",
+      "sha256": "sha256:e384dddadf6d35b4667d5bdd6d1ee5cacbdd9dbffea17d22ec1db7b86a3f3130"
+    },
+    "negative": {
+      "bytes": 1796,
+      "path": "tests/lean/accept/ForwardExecutionRequestMismatch.lean",
+      "sha256": "sha256:e4956ee67ea5fed3f3f7329aa2b3abc826228095486d13aad9b58fc4300e1493"
+    },
+    "positive": {
+      "bytes": 13389,
+      "path": "tests/lean/accept/ForwardExecution.lean",
+      "sha256": "sha256:0860596c8c43207e2cce71324254686458402c1ad1cdb985d95636be6ca64bb5"
+    },
+    "risk": {
+      "bytes": 8181,
+      "path": "tests/lean/accept/DependentRiskSource.lean",
+      "sha256": "sha256:cdb21ce5b9997ea1fb4b9a125a798ab58b1bf868ad61d8263c52b32bd45f797c"
+    },
+    "solver": {
+      "bytes": 5222,
+      "path": "tests/lean/accept/SolverRequestedOriginalSolution.lean",
+      "sha256": "sha256:87589013a3390a0e24eab2cd0612ad69720b89fc18db849f20d1f9f74418ab0b"
+    }
+  },
+  "format": "geolean-forward-execution-readiness/1",
+  "historical_continuations": {
+    "boundary": "The historic aggregate audit applies to its own candidate. Rebuild both current joint modules and recheck the exact retained companion and controls before crediting current replay.",
+    "candidate": "047cedc4374f7f8fa88cb404c9dfea83afed19e3",
+    "original_files_verified": 51,
+    "record": {
+      "bytes": 32691,
+      "path": "release/formal-handoffs/GL-W45-A01/local-forward-execution.json",
+      "sha256": "sha256:40a4a9bed0177a065e2dc198ebb6811fe62c873df149ab90a82c2e7bd09c0c3e"
+    },
+    "retained_full_standalone": {
+      "accepted_proofs": 103,
+      "axiom_audits": 301,
+      "candidate_commit": "047cedc4374f7f8fa88cb404c9dfea83afed19e3",
+      "diagnostic_sha256": "sha256:d42ffc33c1440b8fc980b78e8e2938e979888206923f355f4b07c74c6f1f6b53",
+      "expected_rejections": 17,
+      "snapshot_log_sha256": "sha256:b91c68c469225455286c5d11452d53de1be3ec4ac975bb1d729af10799ba6217",
+      "status": "passed",
+      "verified_git_blobs": 2353
+    },
+    "source_comparison": {
+      "lean/GeoLean/UQ/ForwardExecution.lean": {
+        "change": "2074229 extracted the six-increment lemma while preserving trace_error; the current base task adds the original-request failure corollary.",
+        "prior_sha256": "sha256:5ef0091925b8c24cfe2b5ebd18568992ec07bce2e7a0b995a815813d782b8b93",
+        "selected": {
+          "bytes": 11358,
+          "path": "lean/GeoLean/UQ/ForwardExecution.lean",
+          "sha256": "sha256:684ec100afc286e09f5cdf643c0cde31806414386c9ee6befbcf6e80f848d47d"
+        }
+      },
+      "lean/GeoLean/UQ/ForwardJointExecution.lean": {
+        "change": "7d399b0 added a role-coverage lemma for the pilot; the existing exact-role method remains a wrapper with its original statement.",
+        "prior_sha256": "sha256:045765692bbaf4d29dc0df2e0b4d45788c41b41f269052334617475a0b17016e",
+        "selected": {
+          "bytes": 5103,
+          "path": "lean/GeoLean/UQ/ForwardJointExecution.lean",
+          "sha256": "sha256:c3dcea7de9886041af7fb5fefb19cc0d775dc8aa751cd0abe6750c6e25c7467f"
+        }
+      },
+      "lean/GeoLean/UQ/ForwardJointSource.lean": {
+        "prior_sha256": "sha256:a114611537fdfcc73f7bbf7b3ec570cc1f4bfef3267ae4307e72c03f2356de5b",
+        "selected": {
+          "bytes": 12302,
+          "path": "lean/GeoLean/UQ/ForwardJointSource.lean",
+          "sha256": "sha256:a114611537fdfcc73f7bbf7b3ec570cc1f4bfef3267ae4307e72c03f2356de5b"
+        }
+      },
+      "tests/lean/accept/ForwardJointControls.lean": {
+        "prior_sha256": "sha256:a3c2caabe89489cf9d1514c7323126ebb9d7c7ec68e1ef25d897c18aaca6322d",
+        "selected": {
+          "bytes": 11182,
+          "path": "tests/lean/accept/ForwardJointControls.lean",
+          "sha256": "sha256:a3c2caabe89489cf9d1514c7323126ebb9d7c7ec68e1ef25d897c18aaca6322d"
+        }
+      },
+      "tests/lean/accept/ForwardJointExecution.lean": {
+        "prior_sha256": "sha256:e384dddadf6d35b4667d5bdd6d1ee5cacbdd9dbffea17d22ec1db7b86a3f3130",
+        "selected": {
+          "bytes": 13944,
+          "path": "tests/lean/accept/ForwardJointExecution.lean",
+          "sha256": "sha256:e384dddadf6d35b4667d5bdd6d1ee5cacbdd9dbffea17d22ec1db7b86a3f3130"
+        }
+      }
+    },
+    "typed_controls": 19
+  },
+  "implementation": {
+    "record": {
+      "bytes": 3290,
+      "path": "release/formal-handoffs/GL-W45-A01/local-implementation.json",
+      "sha256": "sha256:f4b039cb30dd189b45fd69ceff2a799bab7622f7db76709c121f56075deef3d0"
+    },
+    "revision": "2fe64573a4f3cc07660e67275c726d0ba8d7b975"
+  },
+  "negative_fixture": {
+    "record": {
+      "bytes": 3354,
+      "path": "release/formal-handoffs/GL-W45-A01/local-negative-fixture.json",
+      "sha256": "sha256:76224d1cfa1ef69d5d4fc14a11cc70ed6dbba9b962a5fd28a0ff86fdca36c4bc"
+    },
+    "revision": "2720417c611ec151631fbaa4e227fc91b6a80136"
+  },
+  "positive_fixture": {
+    "record": {
+      "bytes": 4506,
+      "path": "release/formal-handoffs/GL-W45-A01/local-positive-fixture.json",
+      "sha256": "sha256:26b497cac1e93791f1e9383db37a0ea68d975e54875808a336f5eaa07b6ca5ca"
+    },
+    "revision": "5f529f9fe60746d5732cddd7b5599576de40420d"
+  },
+  "remaining": "Installed candidate correspondence, authentic selected application and compatible upstream handoff roots are separate open steps.",
+  "scope": {
+    "record": {
+      "bytes": 3944,
+      "path": "release/formal-handoffs/GL-W45-A01/local-scope.json",
+      "sha256": "sha256:ad3506304300d9daa0abbdca7dd102658fad00d9dcc088745f38da20d336c1e6"
+    },
+    "revision": "4eaa86de31503f2e3447eb308c775d1ad4b141d2"
+  },
+  "scope_prerequisites": {
+    "GL-W41-A01-AUDIT": {
+      "application": "The certified residual/stability radius encloses the selected algebraic solution. Its applicability to the actual forward solver increment is a separate premise.",
+      "record": {
+        "bytes": 25604,
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "selected_theorem": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+      "source": {
+        "bytes": 9143,
+        "path": "lean/GeoLean/General/SolverCertificates.lean",
+        "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+      }
+    },
+    "GL-W44-A01-AUDIT": {
+      "application": "Use the exact same-law union and once-per-original-event accounting. The fixture does not supply evidence for a different execution law or its event probabilities.",
+      "record": {
+        "bytes": 21122,
+        "path": "release/formal-handoffs/GL-W44-A01/local-statistical-family-audit.json",
+        "sha256": "sha256:bde368c858c4cdf24191e00147bc9c0026907470b11a24c9e6c291261dc451d8"
+      },
+      "revision": "633f709db60866b3f62cba799d35c060ed854336",
+      "selected_theorem": "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals",
+      "source": {
+        "bytes": 11859,
+        "path": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+        "sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+      }
+    }
+  },
+  "selected_module": "GeoLean.UQ.ForwardExecution",
+  "selected_sources": {
+    "GeoLean.General.SolverCertificates": {
+      "bytes": 9143,
+      "path": "lean/GeoLean/General/SolverCertificates.lean",
+      "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+    },
+    "GeoLean.General.SolverReplay": {
+      "bytes": 11720,
+      "path": "lean/GeoLean/General/SolverReplay.lean",
+      "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+    },
+    "GeoLean.Statistics.DependentRiskSource": {
+      "bytes": 11859,
+      "path": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+      "sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+    },
+    "GeoLean.Statistics.UniformUnit": {
+      "bytes": 1649,
+      "path": "lean/GeoLean/Statistics/UniformUnit.lean",
+      "sha256": "sha256:31ef1250a3d73e517392838e645a45e6b592c48652b741f520212b08ffbadf5f"
+    },
+    "GeoLean.UQ.ForwardExecution": {
+      "bytes": 11358,
+      "path": "lean/GeoLean/UQ/ForwardExecution.lean",
+      "sha256": "sha256:684ec100afc286e09f5cdf643c0cde31806414386c9ee6befbcf6e80f848d47d"
+    },
+    "GeoLean.UQ.ForwardJointExecution": {
+      "bytes": 5103,
+      "path": "lean/GeoLean/UQ/ForwardJointExecution.lean",
+      "sha256": "sha256:c3dcea7de9886041af7fb5fefb19cc0d775dc8aa751cd0abe6750c6e25c7467f"
+    },
+    "GeoLean.UQ.ForwardJointSource": {
+      "bytes": 12302,
+      "path": "lean/GeoLean/UQ/ForwardJointSource.lean",
+      "sha256": "sha256:a114611537fdfcc73f7bbf7b3ec570cc1f4bfef3267ae4307e72c03f2356de5b"
+    },
+    "GeoLean.UQ.ForwardSource": {
+      "bytes": 20636,
+      "path": "lean/GeoLean/UQ/ForwardSource.lean",
+      "sha256": "sha256:7f0de91b7a9d7ff794ad3590e8c732b9ff6569e7613368d1567d737ae89f4387"
+    }
+  },
+  "task": "GL-W45-A01-READY"
+}
