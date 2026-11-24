@@ -1,0 +1,361 @@
+{
+  "audit_process": {
+    "command": "Prepend OUTPUT/original and OUTPUT/translated to the pinned Lake LEAN_PATH, then run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/AuditRemappedStockFixture.olean tests/lean/support/river_formation_r04_remapped_stock/AuditRemappedStockFixture.lean",
+    "exit_code": 0,
+    "log": {
+      "artifact": "audit.log",
+      "bytes": 8756,
+      "sha256": "sha256:0ba65832804ae804bf9e07f024c1fd421bf6847cc746fdb138b57d1365aa71d3"
+    },
+    "output": {
+      "artifact": "AuditRemappedStockFixture.olean",
+      "bytes": 69592,
+      "sha256": "sha256:5fca2633c040f10ca5e6f9fd0a4bbc9afea3432e44e8b4481efe55cce4b7aaf8"
+    },
+    "source": {
+      "bytes": 3352,
+      "path": "tests/lean/support/river_formation_r04_remapped_stock/AuditRemappedStockFixture.lean",
+      "sha256": "sha256:7e94e78bcc8f584862089682ec55e0108aa3d68af82ce2e095c67e9643e5eada"
+    }
+  },
+  "candidate_revision": "74ad6b1be1ca155cf891d3f6e425e0c1e1906d5e",
+  "declarations": {
+    "GeoLean.RemappedStockAudit.closed_combined_stock_retains_adverse_receiver": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RemappedStockAudit.closed_combined_stock_retains_adverse_receiver : GeoLean.RemappedStockFixture.original.report.combinedResidual =\n    0 \u2227\n  \u2203 row \u2208 GeoLean.RemappedStockFixture.original.report.receivers,\n    row.id = \"new-east\" \u2227 row.residual = 1 \u2227 row.withinTolerance = Bool.false"
+    },
+    "GeoLean.RemappedStockAudit.zero_aggregate_persists_in_refused_overlap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RemappedStockAudit.zero_aggregate_persists_in_refused_overlap : GeoLean.RemappedStockFixture.altered.report.combinedResidual =\n    GeoLean.RemappedStockFixture.original.report.combinedResidual \u2227\n  List.map GeoLean.RiverFormation.R04.RemappedStock.ReceiverReport.residual\n        GeoLean.RemappedStockFixture.altered.report.receivers \u2260\n      List.map GeoLean.RiverFormation.R04.RemappedStock.ReceiverReport.residual\n        GeoLean.RemappedStockFixture.original.report.receivers \u2227\n    (GeoLean.RiverFormation.R04.RemappedStock.check GeoLean.RemappedStockFixture.altered\n          GeoLean.RemappedStockFixture.altered).isNone =\n      Bool.true"
+    },
+    "GeoLean.RemappedStockFixture.exact_changed_support_admitted": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RemappedStockFixture.exact_changed_support_admitted : (GeoLean.RiverFormation.R04.RemappedStock.check\n      GeoLean.RemappedStockFixture.original GeoLean.RemappedStockFixture.original).isSome =\n  Bool.true"
+    },
+    "GeoLean.RemappedStockFixture.exact_combined_observed_boundaries": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RemappedStockFixture.exact_combined_observed_boundaries : (List.map\n        GeoLean.RiverFormation.R04.RemappedStock.Donor.opening GeoLean.RemappedStockFixture.original.donors).sum =\n    18 \u2227\n  (List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.removed GeoLean.RemappedStockFixture.original.donors).sum =\n      3 \u2227\n    (List.map GeoLean.RiverFormation.R04.RemappedStock.Receiver.added\n            GeoLean.RemappedStockFixture.original.receivers).sum =\n        3 \u2227\n      (List.map GeoLean.RiverFormation.R04.RemappedStock.Receiver.measuredClosing\n              GeoLean.RemappedStockFixture.original.receivers).sum =\n          18 \u2227\n        GeoLean.RemappedStockFixture.original.report.combinedResidual = 0"
+    },
+    "GeoLean.RemappedStockFixture.exact_receiver_credits_and_observed_discrepancies": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RemappedStockFixture.exact_receiver_credits_and_observed_discrepancies : List.map\n      GeoLean.RiverFormation.R04.RemappedStock.ReceiverReport.retained\n      GeoLean.RemappedStockFixture.original.report.receivers =\n    [11, 4] \u2227\n  List.map GeoLean.RiverFormation.R04.RemappedStock.ReceiverReport.residual\n        GeoLean.RemappedStockFixture.original.report.receivers =\n      [-1, 1] \u2227\n    List.map GeoLean.RiverFormation.R04.RemappedStock.ReceiverReport.withinTolerance\n        GeoLean.RemappedStockFixture.original.report.receivers =\n      [Bool.false, Bool.false]"
+    },
+    "GeoLean.RemappedStockFixture.registered_receiver_without_eligibility_refused_on_reselection": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RemappedStockFixture.registered_receiver_without_eligibility_refused_on_reselection : \"new-east\" \u2208\n    List.map GeoLean.RiverFormation.R04.RemappedStock.Receiver.id GeoLean.RemappedStockFixture.altered.receivers \u2227\n  Option.map GeoLean.RiverFormation.R04.RemappedStock.Donor.eligible GeoLean.RemappedStockFixture.altered.donors[0]? =\n      Option.some [\"new-west\"] \u2227\n    (GeoLean.RiverFormation.R04.RemappedStock.check GeoLean.RemappedStockFixture.altered\n          GeoLean.RemappedStockFixture.altered).isNone =\n      Bool.true"
+    },
+    "GeoLean.RemappedStockFixture.unchanged_boundaries_and_combined_balance": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RemappedStockFixture.unchanged_boundaries_and_combined_balance : List.map\n      GeoLean.RiverFormation.R04.RemappedStock.Donor.eligible GeoLean.RemappedStockFixture.altered.donors =\n    List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.eligible GeoLean.RemappedStockFixture.original.donors \u2227\n  List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.opening GeoLean.RemappedStockFixture.altered.donors =\n      List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.opening GeoLean.RemappedStockFixture.original.donors \u2227\n    List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.removed GeoLean.RemappedStockFixture.altered.donors =\n        List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.removed GeoLean.RemappedStockFixture.original.donors \u2227\n      GeoLean.RemappedStockFixture.altered.receivers = GeoLean.RemappedStockFixture.original.receivers \u2227\n        GeoLean.RemappedStockFixture.altered.report =\n            GeoLean.RiverFormation.R04.RemappedStock.summarize GeoLean.RemappedStockFixture.altered.donors\n              GeoLean.RemappedStockFixture.altered.receivers GeoLean.RemappedStockFixture.altered.tolerance \u2227\n          GeoLean.RemappedStockFixture.altered.report.combinedResidual = 0 \u2227\n            List.map GeoLean.RiverFormation.R04.RemappedStock.ReceiverReport.residual\n                GeoLean.RemappedStockFixture.altered.report.receivers =\n              [7, -7]"
+    },
+    "GeoLean.RemappedStockFixture.unsupported_overlap_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RemappedStockFixture.unsupported_overlap_refused : (GeoLean.RiverFormation.R04.RemappedStock.check\n      GeoLean.RemappedStockFixture.original GeoLean.RemappedStockFixture.altered).isNone =\n  Bool.true"
+    },
+    "GeoLean.RiverFormation.R04.RemappedStock.Checked.local_residual_retained": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "@GeoLean.RiverFormation.R04.RemappedStock.Checked.local_residual_retained : \u2200\n  {selected received : GeoLean.RiverFormation.R04.RemappedStock.Selection}\n  (checked : GeoLean.RiverFormation.R04.RemappedStock.Checked selected received)\n  {receiver : GeoLean.RiverFormation.R04.RemappedStock.Receiver},\n  receiver \u2208 selected.receivers \u2192\n    receiver.report (List.flatMap GeoLean.RiverFormation.R04.RemappedStock.Donor.allocations selected.donors)\n        selected.tolerance \u2208\n      received.report.receivers"
+    },
+    "GeoLean.RiverFormation.R04.RemappedStock.Checked.receiver_residual_identity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "@GeoLean.RiverFormation.R04.RemappedStock.Checked.receiver_residual_identity : \u2200\n  {selected received : GeoLean.RiverFormation.R04.RemappedStock.Selection}\n  (checked : GeoLean.RiverFormation.R04.RemappedStock.Checked selected received),\n  received.report.combinedResidual =\n    (List.map GeoLean.RiverFormation.R04.RemappedStock.Receiver.measuredClosing selected.receivers).sum -\n          (List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.opening selected.donors).sum +\n        (List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.removed selected.donors).sum -\n      (List.map GeoLean.RiverFormation.R04.RemappedStock.Receiver.added selected.receivers).sum"
+    },
+    "GeoLean.RiverFormation.R04.RemappedStock.check_accepts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RiverFormation.R04.RemappedStock.check_accepts : \u2200\n  (selected received : GeoLean.RiverFormation.R04.RemappedStock.Selection),\n  (GeoLean.RiverFormation.R04.RemappedStock.check selected received).isSome = Bool.true \u2194\n    received = selected \u2227 selected.Valid"
+    },
+    "GeoLean.RiverFormation.R04.RemappedStock.donor_stock_identity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RiverFormation.R04.RemappedStock.donor_stock_identity : \u2200\n  (donors : List GeoLean.RiverFormation.R04.RemappedStock.Donor),\n  (\u2200 donor \u2208 donors, donor.Balanced) \u2192\n    (List.map GeoLean.RiverFormation.R04.RemappedStock.Allocation.mass\n          (List.flatMap GeoLean.RiverFormation.R04.RemappedStock.Donor.allocations donors)).sum =\n      (List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.opening donors).sum -\n        (List.map GeoLean.RiverFormation.R04.RemappedStock.Donor.removed donors).sum"
+    },
+    "GeoLean.RiverFormation.R04.RemappedStock.sum_registered_credits": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RiverFormation.R04.RemappedStock.sum_registered_credits : \u2200 (roster : List String)\n  (allocated : List GeoLean.RiverFormation.R04.RemappedStock.Allocation),\n  roster.Nodup \u2192\n    (\u2200 item \u2208 allocated, item.receiver \u2208 roster) \u2192\n      (List.map (GeoLean.RiverFormation.R04.RemappedStock.retained allocated) roster).sum =\n        (List.map GeoLean.RiverFormation.R04.RemappedStock.Allocation.mass allocated).sum"
+    }
+  },
+  "depends_on": [
+    "GL-PILOT-RIVER_FORMATION-R04-REPLAY-POSITIVE",
+    "GL-PILOT-RIVER_FORMATION-R04-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "formal_meaning": [
+    "Each old support cell accounts for its opening mass with eligible retained allocations and a declared removal. Unique receiver cells receive each retained quantity once.",
+    "An independent observed closing mass is compared per receiver with retained plus added mass. The sum of exact receiver residuals equals measured closing minus old opening plus removed minus added mass.",
+    "The synthetic 18 kg opening and measured closing masses and matched 3 kg removal and addition totals give a zero combined residual. Separate receiver residuals of -1 and +1 kg remain outside half-kilogram tolerance.",
+    "The changed recipient is a registered receiver outside this donor\u2019s eligible set. Its recomputed local residuals are +7 and -7 kg with the same zero combined residual, so aggregate closure alone would miss the invalid overlap. Original and reselected checking refuse the change."
+  ],
+  "format": "geolean-local-river-formation-r04-remapped-stock-audit/1",
+  "imports": {
+    "external_bundle_matches": 3074,
+    "external_count": 3074,
+    "external_inventory_sha256": "sha256:786b775310911b883bd8e4d17f2d65c6a6a614552d98a8441a4ed6a5efc2225a",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory.",
+    "owned_count": 10,
+    "owned_inventory_sha256": "sha256:1dc7aafabe36add75bf85aeea2202007a03b653571da396531ca42c87660c1c9",
+    "owned_rebuilt_count": 1,
+    "target_identities": {
+      "GeoLean.General.ScientificTypes": {
+        "import_module_count": 3082,
+        "object": {
+          "bytes": 4778904,
+          "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+          "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+        },
+        "setup_import_roster_sha256": "sha256:83437f0a586d7e93a41bf0b9d83a3bc3565c8936c6a8d8842adbf2c65c727275",
+        "source": {
+          "bytes": 86502,
+          "path": "lean/GeoLean/General/ScientificTypes.lean",
+          "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        }
+      },
+      "GeoLean.RiverFormation.R04.RemappedStock": {
+        "import_module_count": 3083,
+        "object": {
+          "bytes": 1016032,
+          "path": ".lake/build/lib/lean/GeoLean/RiverFormation/R04/RemappedStock.olean",
+          "sha256": "sha256:4438e1a4eff2dca1f9462093b6b5a077dbb67beb8cb2b3d77866c5637ebbe0fc"
+        },
+        "setup_import_roster_sha256": "sha256:4b33496260286f86dc1bcf57a02af921360b4ff78097f5a6732f266c9cd51d78",
+        "source": {
+          "bytes": 9431,
+          "path": "lean/GeoLean/RiverFormation/R04/RemappedStock.lean",
+          "sha256": "sha256:5b1c6e7256583597f1d2bb524deea0eb6714edf9e07853b476622f279a060e3a"
+        }
+      }
+    }
+  },
+  "observed": {
+    "selected_original": {
+      "accepted": true,
+      "donor_roster": [
+        "old-west",
+        "old-east"
+      ],
+      "exact_report": {
+        "allReceiversWithinTolerance": false,
+        "combinedResidual": 0,
+        "combinedWithinTolerance": true,
+        "receivers": [
+          {
+            "added": 1,
+            "id": "new-west",
+            "measuredClosing": 11,
+            "residual": -1,
+            "retained": 11,
+            "withinTolerance": false
+          },
+          {
+            "added": 2,
+            "id": "new-east",
+            "measuredClosing": 7,
+            "residual": 1,
+            "retained": 4,
+            "withinTolerance": false
+          }
+        ]
+      },
+      "receiver_roster": [
+        "new-west",
+        "new-east"
+      ],
+      "stock_and_boundary_totals_kg": {
+        "added": 3,
+        "measuredClosing": 18,
+        "opening": 18,
+        "removed": 3
+      }
+    },
+    "single_receipt_control": {
+      "accepted_under_original": false,
+      "accepted_under_reselection": false,
+      "changed_coordinate": {
+        "donor": "old-west",
+        "field": "receiver",
+        "new": "new-east",
+        "old": "new-west",
+        "role": "allocationMasses",
+        "slot": 0
+      },
+      "changed_fixture": {
+        "bytes": 616,
+        "path": "tests/fixtures/river_formation_r04_remapped_stock/unsupported-overlap-v1.json",
+        "sha256": "sha256:704135526dc7b0438265903e19dbf27e0b623283c5b0f1dd41b4c986443f2134"
+      },
+      "failed_obligation": "The changed allocation receiver is registered but ineligible for this donor. The substituted report recomputes with a zero aggregate but the selected overlap roster still refuses the allocation.",
+      "receiver_eligible_for_donor": false,
+      "receiver_registered": true,
+      "recomputed_combined_residual_kg": 0,
+      "recomputed_receiver_residuals_kg": [
+        7,
+        -7
+      ],
+      "same_receivers_donor_stocks_and_routes": true
+    }
+  },
+  "prerequisite_audits": {
+    "clock_scope": "The selected compiler, bundle and offline manifest match the W38 audit. Forecast chronology remains a separately authenticated premise.",
+    "overlapping_import_objects": {
+      "GL-W48-PIL01-AUDIT": {
+        "external": {
+          "Mathlib.Algebra.BigOperators.Group.List.Basic": "sha256:2bb0f04347ee70d436378fcbc58a69c2b66bfd5ccf854b7ddc6b72320ea60f7d",
+          "Mathlib.Analysis.Calculus.FDeriv.Comp": "sha256:62cad1ca09ed23e34be549ff8c774d2452a9af96e63caf08255f5584fe45ea16",
+          "Mathlib.Analysis.Calculus.FDeriv.Linear": "sha256:f07a30a09ec67527b8ce81b4b9b27e86bc76c08b2e68e1a90f948b91103e2a7e",
+          "Mathlib.Analysis.Complex.Exponential": "sha256:acde8ef4c913eff0ff73c873f3e7ab7bd39010bfea0c06a34abec66e7237a9a6",
+          "Mathlib.Analysis.InnerProductSpace.Dual": "sha256:58deb111ffd85e816105547da2efac2163c58a2eda2596a98d7c1c90e7e0b7d4",
+          "Mathlib.Analysis.InnerProductSpace.PiL2": "sha256:5a3e7ff702bb42597fb46c148be3339a52d038d1a03ffee9f3ba2df00bc9a3a4",
+          "Mathlib.Analysis.Normed.Module.Basic": "sha256:5a02352d0da053438e160053d1106039d8c89272b8659920ae762b99d5a3d263",
+          "Mathlib.Analysis.SpecialFunctions.Pow.Real": "sha256:57a183f597474121558adc705897239bfe14e01904e3e4f73063290199995cf8",
+          "Mathlib.Data.List.Dedup": "sha256:e4df36a4768589463a810242ed9bb6a9e9d1d3c86671a8000b19b42196c9a8d0",
+          "Mathlib.Data.List.Forall2": "sha256:1cdf6398c4749af5e5411b39153428c2d45bbf6c67154de3fe8b5c0ccb5ee135",
+          "Mathlib.Data.List.Perm.Basic": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4",
+          "Mathlib.Data.Rat.Cast.Defs": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4",
+          "Mathlib.Data.Rat.Cast.Order": "sha256:fc59c7bb1977e165cb19d9496d8113213ffbf63ef826efa95450dbf15424c8f9",
+          "Mathlib.Data.Rat.Defs": "sha256:f622d27f848ba45eb8cdccd44bc51f1613154056902868593cdbdf4ffe6ba48f",
+          "Mathlib.Data.Real.Basic": "sha256:478dd2568150d38ac061bfdb65b24a71aa79fd0f2dc2cbb45c57ed9ac969bb83",
+          "Mathlib.LinearAlgebra.Matrix.Determinant.Basic": "sha256:08c6a8d70a448f09ee3cc01627b8259c9e886cd86c30fd26c79b3d9262eae6c5",
+          "Mathlib.MeasureTheory.Constructions.BorelSpace.Real": "sha256:6650e96d464f67aa0ea60a38c4b8e45a407b879c01c0c4e6e25fd691fca44fb2",
+          "Mathlib.MeasureTheory.Integral.Bochner.Basic": "sha256:6598929c75be339e8f2a617ab5f854f89820c71f63f21570dff367af7bbd3200",
+          "Mathlib.MeasureTheory.Integral.Bochner.Set": "sha256:c08d108024522603a9f527e12dd0a4479037623e060b92ba54736c37e03e1215",
+          "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "sha256:2297e59c9aac4f87e9cdb19882186d79b958a32a2521ac83f0a16b3787d68460",
+          "Mathlib.MeasureTheory.Measure.Map": "sha256:46061b98a84c2932a830ab0dc92582709a480aafd7138373cea60d8337ef3b44",
+          "Mathlib.MeasureTheory.Measure.Real": "sha256:97a8d93f90ef10f91c2590e7cb6ffb8ebcc24bf6a28a9a70e6fa2a2d4a58c9fc",
+          "Mathlib.Order.Interval.Set.Basic": "sha256:b2541f6b33eed7e9aaa5d1adaf09f4bd81fee8683a69adb6fd5d0177c4e7c7d9",
+          "Mathlib.Tactic": "sha256:a834c90f55fe9a5870665245d35116b0d5c3674f680a098b5992b06196f64b6a",
+          "Mathlib.Tactic.Linarith": "sha256:2a2bea5f573f67fc75cca3ecdd4d9075427d61ee64e1f8ab9260cae201025005",
+          "Mathlib.Topology.Instances.Real.Lemmas": "sha256:f4a95e4a8951141f8200963b646078fa89eb83d49dbcb57f2af0c6c183159aba"
+        },
+        "owned": {
+          "GeoLean.FEM.CoerciveProblem": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+          "GeoLean.Foundation.LaxMilgram": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+          "GeoLean.General.PhysicalChart": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+          "GeoLean.General.ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+          "GeoLean.Scientific.Dimensions": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+          "GeoLean.Scientific.Measures": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+          "GeoLean.Scientific.UnitScales": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+          "GeoLean.Scientific.VariationalTransport": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+          "GeoLean.Units": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570"
+        }
+      },
+      "GL-W51-PIL01-AUDIT": {
+        "external": {
+          "Mathlib.Data.List.Perm.Basic": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4",
+          "Mathlib.Data.Rat.Cast.Defs": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4"
+        },
+        "owned": {}
+      }
+    },
+    "records": {
+      "GL-W38-PIL01-AUDIT": {
+        "bytes": 8815,
+        "named_declaration_count": 5,
+        "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+        "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+        "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309",
+        "use": "A common selected clock constrains forecast availability and target chronology. Adopter must supply the actual clock and forcing original correspondence."
+      },
+      "GL-W48-PIL01-AUDIT": {
+        "bytes": 47724,
+        "named_declaration_count": 2,
+        "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+        "revision": "5278685f0806cef4317330973a7c62d58d486138",
+        "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b",
+        "use": "An exact comparison retains separately selected support and original observed outputs. The hydraulic result does not establish sediment stock or observation correspondence across distinct supports."
+      },
+      "GL-W51-PIL01-AUDIT": {
+        "bytes": 31873,
+        "named_declaration_count": 3,
+        "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+        "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+        "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a",
+        "use": "Applicability requires original observed producer inputs and outputs. The hydraulic graph does not establish River Formation R04 sediment archival or measurement correspondence."
+      }
+    }
+  },
+  "readiness": {
+    "bytes": 4963,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-readiness.json",
+    "sha256": "sha256:92822cae1ab171e31c8be75c75370680f34e1b89ebb02d48de85af5e05f359ea"
+  },
+  "remaining": [
+    "Receive adopted before and after support and grain maps, original event and stock records, authorized transfer and boundary provenance, independent receiver originals and matching candidate request and witness.",
+    "Establish physical overlap and original-byte projection, uncertainty and remeshing/Exner applicability with independent observables. The present scope is nominal stock and route accounting.",
+    "Actual event and engineered-change attribution, independent field outcomes, and compatible W38, W48 and W51 installed returns remain open."
+  ],
+  "replays": {
+    "negative": {
+      "bytes": 4115,
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-negative-replay.json",
+      "sha256": "sha256:593bf5b664f8ee37d2daa914bafe66f226e5ca5ea879d578a39aeb42cad75081"
+    },
+    "positive": {
+      "bytes": 13428,
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-positive-replay.json",
+      "sha256": "sha256:765fe5b795850a3bab5c55b87ba7574c5d0da36ac385ec799a8188cfa1385027"
+    }
+  },
+  "scope": {
+    "bytes": 3037,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-scope.json",
+    "sha256": "sha256:41ea29863e111ed40a1ccdc9116746011eaaf1a11f869c3b97974a4ff823e418"
+  },
+  "task": "GL-PILOT-RIVER_FORMATION-R04-AUDIT"
+}
