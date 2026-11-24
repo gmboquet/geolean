@@ -46,7 +46,7 @@ private theorem field_component (model : Model) (axis : State) (point : RealPoin
     field (equation model axis) point = component axis (model.rhsReal point) := by
   cases axis <;> rfl
 
-private theorem scale_pos {model : Model} (stability : Checked model) (axis : State) : 0 < scale model axis := by
+theorem scale_pos {model : Model} (stability : Checked model) (axis : State) : 0 < scale model axis := by
   cases axis with
   | water =>
     change (0 : ℝ) < (model.water.scale : ℝ)
