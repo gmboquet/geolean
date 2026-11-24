@@ -1,0 +1,58 @@
+{
+  "command": "PYTHONPATH=. python -B -m pytest -p no:cacheprovider -q tests/test_shared_age_inverse_native.py -k \"paired_forward or paired_replay or forward_inventory_requires\"",
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-request.json",
+      "revision": "a4e3f75747d3ad7ebc792cb084a949def6f77381",
+      "sha256": "sha256:140860cb9650016a08ee1bbc43ad8b241a8e04372829e492bdf5b36365e5b0fe",
+      "task": "GL-E2E-INVERSE-UQ-CHANGE-02"
+    }
+  ],
+  "exact_source_snapshot": [
+    {
+      "path": "geolean/core/shared_age_inverse_native.py",
+      "revision": "3eead263728fd957445819d8227bb82182fb6377",
+      "sha256": "sha256:131edee9530abf67399806a24bab43bc5f5ede7f9a0805c86f4f2c78936966d0"
+    },
+    {
+      "path": "tests/test_shared_age_inverse_native.py",
+      "revision": "3eead263728fd957445819d8227bb82182fb6377",
+      "sha256": "sha256:2288323c3d8e59e1e34330720f4e979faacdcee25c46012706ce1e3f18f208c0"
+    },
+    {
+      "path": "tools/replay_e2e_inverse_inputs.py",
+      "revision": "3eead263728fd957445819d8227bb82182fb6377",
+      "sha256": "sha256:dd40e961aae13133c001d14b0df02bb2e7eeca8dc2203806e7bb59bb0fd79b94"
+    }
+  ],
+  "format": "geolean-local-inverse-forward-ingress/1",
+  "next": "After the standalone audit, acquire actual published forward and inverse inventories under independently selected task request and upstream handoff pins, then run the installed candidate replay.",
+  "observed": {
+    "diagnostic_sha256": "sha256:bccf091c5fe01474647b3c8d51c41061c9b53245719ed7359728fb954ee7596b",
+    "exit_code": 0,
+    "stdout": [
+      "..........                                                               [100%]",
+      "10 passed, 18 deselected in 0.49s"
+    ]
+  },
+  "paired_role_mapping": {
+    "execution": "protocol",
+    "numerical": "numerical",
+    "registration": "registration",
+    "request": "fem_request"
+  },
+  "pending_actual_candidate": true,
+  "prepared_request": {
+    "path": "tests/fixtures/e2e_shared_age/PROOF-REQUEST-E2E-INVERSE-UQ.shared-study.json",
+    "revision": "3eead263728fd957445819d8227bb82182fb6377",
+    "sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+  },
+  "retained_implementation": {
+    "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-request-ingress.json",
+    "revision": "77e9ca18bf7aeb9dc052682c2cb7e3e485f7c5b9",
+    "sha256": "sha256:1eb96556a35950cdaf12773331f64c90dd983bcee8329730ad746d4870084db1"
+  },
+  "scope": "Compared the four byte-exact source roles in the prepared forward and inverse inventories. The controls reject distinct candidate request pins, cross-study original changes, changes to the requested exact FEM functional, and omission of a separate forward inventory pin.",
+  "status": "checked development ingress",
+  "task": "GL-E2E-INVERSE-UQ-CHANGE-03"
+}
