@@ -111,6 +111,24 @@ theorem unique_continuousLinearEquivOfBilin (coercive : IsCoercive B) {v f : V}
     (is_lax_milgram : ∀ w, ⟪f, w⟫_ℝ = B v w) : f = (continuousLinearEquivOfBilin coercive) v :=
   unique_continuousLinearMapOfBilin B is_lax_milgram
 
+omit [CompleteSpace V] in
+/-- At a fixed bilinear form, a candidate that meets the first residual
+bound cannot meet the second if the loads are farther apart than the sum
+of the two bounds in the dual operator norm. -/
+theorem foreign_witness_refused_for_separated_load (firstLoad changedLoad : V →L[ℝ] ℝ)
+    (candidate : V) (firstRadius changedRadius : ℝ)
+    (firstCheck : ‖firstLoad - B candidate‖ ≤ firstRadius)
+    (separated : firstRadius + changedRadius < ‖firstLoad - changedLoad‖) :
+    ¬ ‖changedLoad - B candidate‖ ≤ changedRadius := by
+  intro changedCheck
+  have bound : ‖firstLoad - changedLoad‖ ≤ firstRadius + changedRadius := calc
+    ‖firstLoad - changedLoad‖ =
+        ‖(firstLoad - B candidate) - (changedLoad - B candidate)‖ := by
+      rw [sub_sub_sub_cancel_right]
+    _ ≤ ‖firstLoad - B candidate‖ + ‖changedLoad - B candidate‖ := norm_sub_le _ _
+    _ ≤ firstRadius + changedRadius := add_le_add firstCheck changedCheck
+  exact (not_lt_of_ge bound) separated
+
 end GeoLean.Foundation.Coercivity
 
 #print axioms GeoLean.Foundation.Coercivity.bounded_below
@@ -121,3 +139,4 @@ end GeoLean.Foundation.Coercivity
 #print axioms GeoLean.Foundation.Coercivity.continuousLinearEquivOfBilin
 #print axioms GeoLean.Foundation.Coercivity.continuousLinearEquivOfBilin_apply
 #print axioms GeoLean.Foundation.Coercivity.unique_continuousLinearEquivOfBilin
+#print axioms GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load

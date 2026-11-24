@@ -1,0 +1,167 @@
+{
+  "actual_run": {
+    "module": {
+      "axiom_results": {
+        "GeoLean.Foundation.Coercivity.antilipschitz": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.Coercivity.bounded_below": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.Coercivity.continuousLinearEquivOfBilin": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.Coercivity.continuousLinearEquivOfBilin_apply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.Coercivity.isClosed_range": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.Coercivity.ker_eq_bot": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.Coercivity.range_eq_top": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.Coercivity.unique_continuousLinearEquivOfBilin": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": "LEAN_PATH=IMPORTS LEAN -j 1 --tstack=65536 --root=lean -o OUTPUT/GeoLean/Foundation/LaxMilgram.olean lean/GeoLean/Foundation/LaxMilgram.lean",
+      "diagnostics_sha256": "sha256:8635c8a1029c9f7ef3b795f39a8d940e8c85774770ad81eb000abca5a283ad9a",
+      "exit_code": 0,
+      "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4"
+    },
+    "named_audit": {
+      "axiom_results": {
+        "GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": "LEAN_PATH=IMPORTS LEAN -j 1 --tstack=65536 --root=OUTPUT -o OUTPUT/ForeignLoadAudit.olean OUTPUT/ForeignLoadAudit.lean",
+      "diagnostics_sha256": "sha256:02be5f44a97dea4a576a7e71f41ca2bbdb87a6056fdbdcdffe9dd9714ad64988",
+      "exit_code": 0,
+      "object_sha256": "sha256:06c73e4fd8519adac74e6f2a8e01e2faa6174d852a235acff11d2829d4f9aa63",
+      "proof_source": "import GeoLean.Foundation.LaxMilgram\n\n#check GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load\n#print axioms GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load\n",
+      "proof_source_sha256": "sha256:55ea52b1a87f595a802b19f1d8ec3af2fb3d56b97e2249e79744072777840017"
+    }
+  },
+  "compiler_and_imports": {
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "scope": "Fresh local compilation with pinned dependencies from the verified standalone bundle. The foreign producer environment remains separate.",
+    "selected_direct_import": {
+      "bundle_relative_path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Dual.olean",
+      "module": "Mathlib.Analysis.InnerProductSpace.Dual",
+      "object_sha256": "sha256:58deb111ffd85e816105547da2efac2163c58a2eda2596a98d7c1c90e7e0b7d4"
+    },
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
+  },
+  "depends_on": [
+    "GL-W51-LANG01-SCOPE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "next_tasks": [
+    {
+      "expected": "Use V = ℝ and B u v = u * v, original load 2v and candidate 2. Independently determine that the original dual residual is zero and meets the declared 1/4 bound. A separately selected changed load 3v with a fresh candidate 3 also has residual zero.",
+      "proof_command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/ForeignSolverLoad.lean",
+      "source": "tests/lean/accept/ForeignSolverLoad.lean",
+      "task": "GL-W51-LANG01-FIXTURE-POSITIVE"
+    },
+    {
+      "expected": "Change only the original load to 3v while retaining B, candidate 2 and the 1/4 residual bound. Check that the norm of the load difference is 1, which exceeds 1/4 + 1/4. Prove refusal of the reused candidate at the changed load.",
+      "proof_command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/ForeignSolverLoad.lean",
+      "source": "tests/lean/accept/ForeignSolverLoad.lean",
+      "task": "GL-W51-LANG01-FIXTURE-NEGATIVE"
+    }
+  ],
+  "proposition": {
+    "kernel_signature": "GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load.{u} {V : Type u} [NormedAddCommGroup V]\n  [InnerProductSpace ℝ V] {B : V →L[ℝ] V →L[ℝ] ℝ} (firstLoad changedLoad : V →L[ℝ] ℝ) (candidate : V)\n  (firstRadius changedRadius : ℝ) (firstCheck : ‖firstLoad - B candidate‖ ≤ firstRadius)\n  (separated : firstRadius + changedRadius < ‖firstLoad - changedLoad‖) : ¬‖changedLoad - B candidate‖ ≤ changedRadius",
+    "name": "GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load"
+  },
+  "remaining_obligations": [
+    "SciCert PP10 must supply the selected versioned source and foreign binding, the exact adopted operator, original baseline and changed loads, producer outputs or witness bytes, independently pinned ABI and runtime environment, and a checked residual norm correspondence.",
+    "The audited local solver and report records support preparation. Compatible current upstream handoffs, independent alternate-producer observations and actual model applicability remain open.",
+    "This scope isolates rejection of one stale solver result when the changed loads are separated by the declared error bounds. Other producer interfaces, effects, physical support, randomness and scientific qualification retain their independent requirements."
+  ],
+  "scope_revision": "f0eaaed8add063739d0ddf15ef2119b289e8bc75",
+  "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+  "source_and_input_sha256": {
+    "geolean/core/lean_audit.py": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13",
+    "lake-manifest.json": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lean-toolchain": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "lean/GeoLean/Foundation/LaxMilgram.lean": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5",
+    "release/formal-handoffs/GL-W51-LANG01/local-foreign-solver-scope.json": "sha256:9390ba84f08fbf5bb1a01984214df6af56391a3bab0f612ae067cfb84f7120e3"
+  },
+  "task": "GL-W51-LANG01-CHANGE-01"
+}
