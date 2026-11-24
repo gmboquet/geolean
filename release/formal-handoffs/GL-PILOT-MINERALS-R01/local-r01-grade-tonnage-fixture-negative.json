@@ -1,0 +1,48 @@
+{
+  "declarations": [
+    "GeoLean.MineralsR01GradeControl.computed_bounds_equal_despite_shortened_support",
+    "GeoLean.MineralsR01GradeControl.insufficient_whole_block_support_refused"
+  ],
+  "expected": {
+    "accepted": false,
+    "calculated_bounds_unchanged": true,
+    "metal_tonnes": [
+      "3",
+      "25/4"
+    ],
+    "ore_tonnes": [
+      "12",
+      "21"
+    ],
+    "reason": "assay-B covers [2,9/2) instead of the entire registered [2,5) block"
+  },
+  "fixture": {
+    "bytes": 900,
+    "path": "tests/lean/support/MineralsR01GradeTonnageControl.lean",
+    "sha256": "sha256:c4d71c02a4d5c5e5b0bed914ecf92804aee110971d62d183a092939749fdd3f1"
+  },
+  "format": "geolean-minerals-r01-grade-tonnage-negative/1",
+  "mutation": {
+    "changed": "9/2",
+    "field": "/rows/1/assay/support/depth/upper",
+    "original": "5",
+    "unchanged": [
+      "original selected block and footprint",
+      "assay IDs",
+      "all grade bands",
+      "cutoff",
+      "submitted report"
+    ]
+  },
+  "original_fixture": {
+    "bytes": 1648,
+    "path": "tests/lean/support/MineralsR01GradeTonnage.lean",
+    "sha256": "sha256:16473fbd97098727a51d7e15d7a73bb05dbb5be09f03c74ac8581c430af0475d"
+  },
+  "selected_positive": {
+    "bytes": 2207,
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R01/local-r01-grade-tonnage-fixture-positive.json",
+    "sha256": "sha256:bac815de13029d7c65144dbfda1305edef1eed34fe6d04e6ca3bbe184f81dc7d"
+  },
+  "task": "GL-PILOT-MINERALS-R01-FIXTURE-NEGATIVE"
+}
