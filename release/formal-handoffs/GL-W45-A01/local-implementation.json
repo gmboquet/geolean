@@ -1,0 +1,44 @@
+{
+  "argument": "The complement of the original requested interval is inside the complement of the certified interval. Trace preimages preserve this inclusion. Monotonicity and the preexisting joint execution risk bound give the requested upper bound, with original Meaning preserved.",
+  "build": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.UQ.ForwardExecution +GeoLean.UQ.ForwardJointSource +GeoLean.Statistics.UniformUnit",
+    "diagnostics_sha256": "sha256:a6ecf7646691e4f4dfced7b1b00c495ab3c2e3dc21b04059c942c2d7df57a6bc",
+    "exit_code": 0,
+    "object_sha256": "sha256:ceac0a91874bda96337bfe00fc71a6754f8e72f223ff95c51aa7363142b34dd7"
+  },
+  "checked_signature": "@GeoLean.UQ.ForwardExecution.original_execution_failure_bound : \u2200 {source request lawBytes pushBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {bits : \u2115} {sourceDigest lawDigest pushDigest : String}\n  (certificate :\n    GeoLean.UQ.ForwardSource.OriginalCertificate source request lawBytes pushBytes limits bits sourceDigest lawDigest\n      pushDigest)\n  {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] (joint : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure joint]\n  {law : MeasureTheory.Measure \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)}\n  {input : \u03a9 \u2192 \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)} {trace : Fin 7 \u2192 \u03a9 \u2192 \u211d}\n  {numericalFailure : Set \u03a9},\n  GeoLean.UQ.ForwardExecution.Application certificate.packet joint law input trace numericalFailure \u2192\n    GeoLean.UQ.ForwardSource.Meaning source request lawBytes pushBytes limits bits sourceDigest lawDigest pushDigest \u2227\n      GeoLean.Statistics.Risk.Bound joint\n        (trace 6 \u207b\u00b9' (Set.Icc (-\u2191certificate.claim.endToEndUpper) \u2191certificate.claim.endToEndUpper)\u1d9c)\n        \u2191certificate.claim.totalRiskUpper",
+  "declaration": "GeoLean.UQ.ForwardExecution.original_execution_failure_bound",
+  "depends_on": [
+    "GL-W45-A01-SCOPE"
+  ],
+  "format": "geolean-local-forward-implementation/1",
+  "module": "GeoLean.UQ.ForwardExecution",
+  "next": "Compile the four retained forward originals and check exact 3/10 noncoverage with the same atomless law and six checked stages in tests/lean/accept/ForwardExecution.lean.",
+  "scope": {
+    "bytes": 3944,
+    "path": "release/formal-handoffs/GL-W45-A01/local-scope.json",
+    "sha256": "sha256:ad3506304300d9daa0abbdca7dd102658fad00d9dcc088745f38da20d336c1e6"
+  },
+  "source": {
+    "bytes": 11358,
+    "path": "lean/GeoLean/UQ/ForwardExecution.lean",
+    "sha256": "sha256:684ec100afc286e09f5cdf643c0cde31806414386c9ee6befbcf6e80f848d47d"
+  },
+  "source_audit": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ForwardExecutionSourceAudit.olean ForwardExecutionSourceAudit.lean",
+    "diagnostics_sha256": "sha256:6517cee9f95089567a23b0b8b365d91b2a55127a94f4b9c58e9cf0727f21f5c6",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.UQ.ForwardExecution.original_execution_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "task": "GL-W45-A01-CHANGE-01"
+}
