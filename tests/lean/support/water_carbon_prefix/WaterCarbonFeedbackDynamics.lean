@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackDynamics
+import GeoLean.Coupling.WaterCarbonFeedbackRuns
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -151,6 +151,50 @@ theorem repinned_foreign_time_datum_refused :
     rejected (check wrongDatumModel.measuredDigest datum wrongDatumModel limits) = some .modelRejected := by
   decide +kernel
 
+private def trajectoryChangedGrid : Original :=
+  ⟨"sha256:48bc1963cb1db28b9dd48dbe6ea143b0e6bba49002b0dcac14a15e2c6b1d6a94",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/water-trajectory-changed-grid.json").toUTF8.data.toList⟩
+
+open GeoLean.Coupling.WaterCarbonFeedbackRuns (Segment)
+
+private def paths : Option (List Segment × List Segment × List Segment) := do
+  let checked ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
+  return (checked.paths .baseline, checked.paths .changedWater, checked.paths .changedCarbon)
+
+#guard paths = some
+      ([⟨(0, 1800), (10, 7), (23 / 2, 17 / 2)⟩, ⟨(1800, 3600), (23 / 2, 17 / 2), (13, 10)⟩],
+       [⟨(0, 1800), (12, 7), (29 / 2, 19 / 2)⟩, ⟨(1800, 3600), (29 / 2, 19 / 2), (17, 12)⟩],
+       [⟨(0, 1800), (10, 8), (11, 9)⟩, ⟨(1800, 3600), (11, 9), (12, 10)⟩])
+
+private def substitutedTrace (freshPin : Bool) : Option WaterCarbonFeedbackModel.Failure :=
+  let selected := if freshPin then {waterTrial.selected with changedTrajectory := trajectoryChangedGrid.measuredDigest}
+    else waterTrial.selected
+  let sources := {waterTrial.sources with changedTrajectory := trajectoryChangedGrid}
+  match WaterCarbonFeedbackModel.check waterTrial.field selected sources with
+  | .error failure => some failure
+  | .ok _ => none
+
+#guard substitutedTrace false = some .originalMismatch
+#guard substitutedTrace true = some .modelPairRejected
+
+private def duplicateRole : Option WaterCarbonFeedbackRuns.Failure :=
+  match WaterCarbonFeedbackRuns.check waterTrial waterTrial modelOriginal with
+  | .error failure => some failure
+  | .ok _ => none
+
+#guard duplicateRole = some .baselineMismatch
+
+private def excessiveGrid : WaterCarbonFeedbackModel.Run :=
+  { horizon := (0, 260)
+    opening := (0, 0)
+    terminal := (0, 0)
+    waterSamples := (List.range 131).map fun index => ((2 * (index : ℚ)), 0)
+    carbonSamples := (0, 0) :: ((List.range 130).map fun index => (2 * (index : ℚ) + 1, (0 : ℚ))) ++ [(260, 0)] }
+
+#guard WaterCarbonFeedbackRuns.segments? excessiveGrid = none
+
+#eval "Water–Carbon exact original path and four rejection controls passed"
+
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Checked.original
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Model.rhs_cast
 #print axioms selected_original_model_recovers_exact_rhs
@@ -158,5 +202,8 @@ theorem repinned_foreign_time_datum_refused :
 #print axioms repinned_wrong_unit_refused
 #print axioms repinned_one_way_model_refused
 #print axioms repinned_foreign_time_datum_refused
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackRuns.segments_cover
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackRuns.Registered.path_covers
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackRuns.EndpointError.admittedBands_sound
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
