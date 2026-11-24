@@ -58,6 +58,21 @@ def step? (rate duration incoming defect : ℚ) : Option Envelope := do
   guard (0 ≤ duration ∧ 0 ≤ incoming ∧ 0 ≤ defect)
   step rate duration incoming defect
 
+theorem growth_on_refusal {rate duration incoming defect : ℚ}
+    (valid : 0 ≤ duration ∧ 0 ≤ incoming ∧ 0 ≤ defect) (refused : step? rate duration incoming defect = none) :
+    0 < rate ∧ 18 ≤ rate * duration ∧ ¬ (incoming = 0 ∧ defect = 0) := by
+  have stopped : step rate duration incoming defect = none := by
+    simpa [step?, guard, valid] using refused
+  by_cases negative : rate < 0
+  · simp [step, negative] at stopped
+  by_cases exactZero : incoming = 0 ∧ defect = 0
+  · simp [step, negative, exactZero] at stopped
+  by_cases zero : rate = 0
+  · simp [step, exactZero, zero] at stopped
+  by_cases bounded : rate * duration < 18
+  · simp [step, negative, exactZero, zero, bounded] at stopped
+  exact ⟨lt_of_le_of_ne (le_of_not_gt negative) (Ne.symm zero), le_of_not_gt bounded, exactZero⟩
+
 noncomputable section
 
 private theorem outward_ge_real (value : ℚ) : (value : ℝ) ≤ (outward value : ℝ) :=
