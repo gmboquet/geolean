@@ -1,0 +1,290 @@
+{
+  "base_revision": "18f2cd02d0e8162802c3ea248cd3d29a17d1cf9f",
+  "claims": [
+    "GeoLean.Coupling.WaterCarbonFeedbackModel.Checked.withoutEnclosure_ne_within"
+  ],
+  "contract": {
+    "original_producer_source": {
+      "scicert/evidence/pilot_water_carbon_feedback.py": {
+        "bytes": 19374,
+        "sha256": "sha256:bb63fe58aa22a44851a0b78d3f77669ed69accdae13042da0b73250ac345df12"
+      },
+      "scicert/numerics/nonlinear_coupling.py": {
+        "bytes": 18205,
+        "sha256": "sha256:d8cdf379b4aa25265f544ac847f1c89e26f030ef103d29bc124ee188115da67f"
+      }
+    },
+    "protocol": "scicert-water-carbon-feedback-protocol/1",
+    "request": "scicert-multirate-enclosure-request/1",
+    "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "trajectory": "scicert-multirate-linear-trajectory/1"
+  },
+  "depends_on": [
+    "GL-L-WATER-CARBON-CHANGE-05"
+  ],
+  "format": "geolean-water-carbon-feedback-model-operands/1",
+  "native_replay": {
+    "archive": {
+      "bytes": 890606,
+      "members": {
+        "WaterCarbonFeedbackModel.olean": {
+          "bytes": 164960,
+          "sha256": "sha256:feb893ec284f2934958797e7cee3882605a0db801011143899cabd23ec2ad1f5"
+        },
+        "WaterCarbonModelImports.lean": {
+          "bytes": 975,
+          "sha256": "sha256:04f60aada21c95beccf58459f248c15b01cac71674edede132b201bde5ad1d49"
+        },
+        "build.log": {
+          "bytes": 76272,
+          "sha256": "sha256:0d2c4616b7d05ebb168544345602d424bc815c3d1f736b6ea59c0f4498adc972"
+        },
+        "checked-imports.json": {
+          "bytes": 2542972,
+          "sha256": "sha256:a57879bc7b7ff13ec49f18e6924b8653c855a0c28e74bfd9517730c924732c09"
+        },
+        "environment/lake-manifest.json": {
+          "bytes": 3530,
+          "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+        },
+        "environment/lakefile.toml": {
+          "bytes": 407,
+          "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+        },
+        "environment/lean-toolchain": {
+          "bytes": 25,
+          "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+        },
+        "environment/package-overrides.json": {
+          "bytes": 2245,
+          "sha256": "sha256:7b080171b4c0f036bad0ecb6482ec2fcf9869936f61a1389e18db1eaebe82a78"
+        },
+        "fixture.log": {
+          "bytes": 717,
+          "sha256": "sha256:1627c178bf827e1bcd11fdadcc193914d7e7cc8580417aa92b0b6b42507efcaf"
+        },
+        "imports.log": {
+          "bytes": 1025792,
+          "sha256": "sha256:dda63f8133ac3943687efa7ba98aa75013ad7e0b86dc3b369cbdde3f97f16a06"
+        },
+        "lean/GeoLean/Coupling/WaterCarbonFeedbackModel.lean": {
+          "bytes": 11315,
+          "sha256": "sha256:249d0ccfd4ac07ecbaf043826eb4ac48924f8eacf4011a974bcab812f42416ff"
+        },
+        "objects/GeoLean.Coupling.WaterCarbonFeedbackModel.olean": {
+          "bytes": 894520,
+          "sha256": "sha256:24008144ae446c6bf0892ee3ac08bda9a27e36637340c9865e6cc377333493dc"
+        },
+        "tests/fixtures/water_carbon_feedback_model/baseline-request.json": {
+          "bytes": 491,
+          "sha256": "sha256:fb68288a4c48adef2b6a2babfc09aca1a40ad9e06ad47a4de8c12bac5d0bd8f6"
+        },
+        "tests/fixtures/water_carbon_feedback_model/baseline-trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:4ba16c97c0dd5dcd27bf5be01b92183960f67ff37eb5d5aca942481a862522e3"
+        },
+        "tests/fixtures/water_carbon_feedback_model/changed-peer-opening.json": {
+          "bytes": 524,
+          "sha256": "sha256:a909b216fe31c32f3496c3a26fc7265c91bb900510e69855ba9da2c81b324c19"
+        },
+        "tests/fixtures/water_carbon_feedback_model/changed-request.json": {
+          "bytes": 491,
+          "sha256": "sha256:5626cdeeb5ec40426fe2d3e741993543a9210f1b422fadb4479b618bfe90f6c2"
+        },
+        "tests/fixtures/water_carbon_feedback_model/changed-trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:a85407f33320b9a2a9cc2ee1a4dd838ab67fbf8612e78af2c5a2002cae3f87d8"
+        },
+        "tests/fixtures/water_carbon_feedback_model/measurement.json": {
+          "bytes": 1321,
+          "sha256": "sha256:caaa22c9fb111306a4aa06fd93f8fdbe6238e592345216706350f1f91ea0930e"
+        },
+        "tests/fixtures/water_carbon_feedback_model/protocol.json": {
+          "bytes": 1009,
+          "sha256": "sha256:54ca83f39aededc53ae25f7a45884ad5de6d052200108d068afb8fa84301bb84"
+        },
+        "tests/fixtures/water_carbon_feedback_model/reused-request.json": {
+          "bytes": 524,
+          "sha256": "sha256:a6481a377256baf40b59a6e169c6222dd34d3c52f05d6374efc845cdf95dcefe"
+        },
+        "tests/fixtures/water_carbon_feedback_model/selection.json": {
+          "bytes": 1246,
+          "sha256": "sha256:63ecd3771c20293d2981946103546132fc528a9b25e9f3f71374a9b19ac70955"
+        },
+        "tests/lean/support/water_carbon_prefix/WaterCarbonFeedbackModel.lean": {
+          "bytes": 5698,
+          "sha256": "sha256:e419fa50aad06a507b3f214641ceb21977a3b0b3494e2334555f89a3cbcb93b6"
+        }
+      },
+      "path": "release/formal-handoffs/GL-L-WATER-CARBON/feedback-model-native-evidence.tar.gz",
+      "sha256": "sha256:42a0f87ff33630ce27ee4bb53bb2b5b4f5017a8791e0e0de3324726fc7f0ffb6"
+    },
+    "build": "Pinned offline lake build +GeoLean.Coupling.WaterCarbonFeedbackModel",
+    "compiled_module": {
+      "kind": "owned",
+      "object": {
+        "bytes": 894520,
+        "path": ".lake/build/lib/lean/GeoLean/Coupling/WaterCarbonFeedbackModel.olean",
+        "sha256": "sha256:24008144ae446c6bf0892ee3ac08bda9a27e36637340c9865e6cc377333493dc"
+      },
+      "source": {
+        "bytes": 11315,
+        "path": "lean/GeoLean/Coupling/WaterCarbonFeedbackModel.lean",
+        "sha256": "sha256:249d0ccfd4ac07ecbaf043826eb4ac48924f8eacf4011a974bcab812f42416ff"
+      }
+    },
+    "environment": {
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "fixture": "Pinned Lean -j 1 --tstack=65536 -M 8192 on tests/lean/support/water_carbon_prefix/WaterCarbonFeedbackModel.lean",
+    "import_inventory": {
+      "bytes": 2542972,
+      "modules": 4848,
+      "sha256": "sha256:a57879bc7b7ff13ec49f18e6924b8653c855a0c28e74bfd9517730c924732c09"
+    },
+    "jobs": 3131,
+    "named_axiom_audit": {
+      "GeoLean.Coupling.WaterCarbonFeedbackModel.Checked.withoutEnclosure_ne_within": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonFeedbackModelFixture.changed_trajectory_for_baseline_request_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonFeedbackModelFixture.changed_trajectory_with_peer_opening_drift_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonFeedbackModelFixture.model_operands_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonFeedbackModelFixture.original_model_operands_and_open_decision": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "observed_synthetic_fixtures": {
+    "baseline_peer_candidate_endpoint": "13",
+    "computed_point_response": "4",
+    "controlled_baseline_opening": "10",
+    "controlled_peer_candidate_endpoint": "17",
+    "controls": {
+      "changed-peer-opening": {
+        "fresh_trajectory_pin": true,
+        "outcome": "modelPairRejected",
+        "single_changed_field": "/components/1/values/0"
+      },
+      "reused-request": {
+        "fresh_trajectory_pin": true,
+        "outcome": "modelPairRejected",
+        "single_changed_field": "/request_digest"
+      }
+    },
+    "decision_without_enclosure": "OPEN",
+    "originals": {
+      "baseline-request": {
+        "bytes": 491,
+        "path": "tests/fixtures/water_carbon_feedback_model/baseline-request.json",
+        "sha256": "sha256:fb68288a4c48adef2b6a2babfc09aca1a40ad9e06ad47a4de8c12bac5d0bd8f6"
+      },
+      "baseline-trajectory": {
+        "bytes": 524,
+        "path": "tests/fixtures/water_carbon_feedback_model/baseline-trajectory.json",
+        "sha256": "sha256:4ba16c97c0dd5dcd27bf5be01b92183960f67ff37eb5d5aca942481a862522e3"
+      },
+      "changed-peer-opening": {
+        "bytes": 524,
+        "path": "tests/fixtures/water_carbon_feedback_model/changed-peer-opening.json",
+        "sha256": "sha256:a909b216fe31c32f3496c3a26fc7265c91bb900510e69855ba9da2c81b324c19"
+      },
+      "changed-request": {
+        "bytes": 491,
+        "path": "tests/fixtures/water_carbon_feedback_model/changed-request.json",
+        "sha256": "sha256:5626cdeeb5ec40426fe2d3e741993543a9210f1b422fadb4479b618bfe90f6c2"
+      },
+      "changed-trajectory": {
+        "bytes": 524,
+        "path": "tests/fixtures/water_carbon_feedback_model/changed-trajectory.json",
+        "sha256": "sha256:a85407f33320b9a2a9cc2ee1a4dd838ab67fbf8612e78af2c5a2002cae3f87d8"
+      },
+      "measurement": {
+        "bytes": 1321,
+        "path": "tests/fixtures/water_carbon_feedback_model/measurement.json",
+        "sha256": "sha256:caaa22c9fb111306a4aa06fd93f8fdbe6238e592345216706350f1f91ea0930e"
+      },
+      "protocol": {
+        "bytes": 1009,
+        "path": "tests/fixtures/water_carbon_feedback_model/protocol.json",
+        "sha256": "sha256:54ca83f39aededc53ae25f7a45884ad5de6d052200108d068afb8fa84301bb84"
+      },
+      "reused-request": {
+        "bytes": 524,
+        "path": "tests/fixtures/water_carbon_feedback_model/reused-request.json",
+        "sha256": "sha256:a6481a377256baf40b59a6e169c6222dd34d3c52f05d6374efc845cdf95dcefe"
+      },
+      "selection": {
+        "bytes": 1246,
+        "path": "tests/fixtures/water_carbon_feedback_model/selection.json",
+        "sha256": "sha256:63ecd3771c20293d2981946103546132fc528a9b25e9f3f71374a9b19ac70955"
+      }
+    },
+    "peer_baseline_opening": "7"
+  },
+  "premises": [
+    "Host authenticates all measured original identities, the registered stock and transfer roots, and the field experiment selection.",
+    "The model equation realization, stock-opening identity and certified enclosure of each actual endpoint require independent checked evidence.",
+    "The control of the other state and the complete two-control baseline reconciliation remain separate from this one selected pair."
+  ],
+  "previous_change": {
+    "bytes": 11483,
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-feedback-originals.json",
+    "revision": "18f2cd02d0e8162802c3ea248cd3d29a17d1cf9f",
+    "sha256": "sha256:b511dd49eec55012e4b6c3ed7da2c25f563c9368e5dda35be08e41f44c184fbe"
+  },
+  "remaining": "Use the actual independently checked endpoint enclosures and stock opening for both registered controls, bind them to the same exact originals and replay the signed Water\u2013Carbon publication. Approved W43/W44 handoffs and installed field and source approvals remain open.",
+  "scope": "Recover the two baseline openings and the directed point candidate response from the independently selected baseline, controlled requests and candidate trajectories under the exact same field protocol and time partition.",
+  "source_overlays": [
+    {
+      "bytes": 11315,
+      "path": "lean/GeoLean/Coupling/WaterCarbonFeedbackModel.lean",
+      "sha256": "sha256:249d0ccfd4ac07ecbaf043826eb4ac48924f8eacf4011a974bcab812f42416ff"
+    },
+    {
+      "bytes": 5698,
+      "path": "tests/lean/support/water_carbon_prefix/WaterCarbonFeedbackModel.lean",
+      "sha256": "sha256:e419fa50aad06a507b3f214641ceb21977a3b0b3494e2334555f89a3cbcb93b6"
+    }
+  ],
+  "status": "compiled_exact_original_candidate_endpoint_projection",
+  "task": "GL-L-WATER-CARBON-CHANGE-06"
+}
