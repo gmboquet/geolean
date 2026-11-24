@@ -1,5 +1,6 @@
 import GeoLean.General.TemporalTargetSource
 import GeoLean.Proof.ControlledStudyOriginals
+import GeoLean.Validation.SharedBiasIntersection
 import GeoLean.Wire.CanonicalEncoding
 import GeoLean.Wire.Fields
 import Mathlib.Data.List.Dedup
@@ -705,6 +706,224 @@ theorem CheckedChronology.source_meaning {hash selected source request limits bi
     chronology.projection.agrees dependencies.measured uncertainties.rows :=
   ⟨checked.sourcePinned, decodeBytes_sound chronology.original, chronology.agrees⟩
 
+open GeoLean.Validation.SharedSystematicConsistency (Band Reading)
+
+private structure DatedSegment where
+  id : String
+  lowerDepth : ℚ
+  upperDepth : ℚ
+  lowerTime : ℚ
+  upperTime : ℚ
+  error : ℚ
+
+private def datedSegment? (bits : Nat) (axis : Axis) (group model : String) (value : Value) : Option DatedSegment := do
+  let fields ← object? ["segment_id", "depth_lower", "depth_upper", "time_at_lower", "time_at_upper",
+    "interpolation_error", "calibration_group", "deposition_model_digest"] value
+  literal? group (← field? fields "calibration_group")
+  literal? model (← field? fields "deposition_model_digest")
+  let id ← text? (← field? fields "segment_id")
+  let lower ← rational? bits (← field? fields "depth_lower")
+  let upper ← rational? bits (← field? fields "depth_upper")
+  let lowerTime := axis.toCanonical (← rational? bits (← field? fields "time_at_lower"))
+  let upperTime := axis.toCanonical (← rational? bits (← field? fields "time_at_upper"))
+  let error ← nonnegative? bits (← field? fields "interpolation_error")
+  if lower < upper ∧ upperTime < lowerTime then
+    some ⟨id, lower, upper, lowerTime, upperTime, axis.scale * error⟩
+  else none
+
+private structure DatedHiatus where
+  id : String
+  depth : ℚ
+  before : ℚ
+  after : ℚ
+
+private def datedHiatus? (bits : Nat) (axis : Axis) (model : String)
+    (pairs : List (DatedSegment × DatedSegment)) (value : Value) : Option DatedHiatus := do
+  let fields ← object? ["hiatus_id", "depth", "time_before", "time_after", "source_digest", "deposition_model_digest"] value
+  literal? model (← field? fields "deposition_model_digest")
+  let _ ← digest? (← field? fields "source_digest")
+  let id ← text? (← field? fields "hiatus_id")
+  let depth ← rational? bits (← field? fields "depth")
+  let before := axis.toCanonical (← rational? bits (← field? fields "time_before"))
+  let after := axis.toCanonical (← rational? bits (← field? fields "time_after"))
+  let matching := pairs.filter fun (first, second) =>
+    first.upperDepth == depth && second.lowerDepth == depth && first.upperTime == before && second.lowerTime == after
+  if after < before ∧ matching.length = 1 then some ⟨id, depth, before, after⟩ else none
+
+private def interpolation (segment : DatedSegment) (depth : ℚ) : Band :=
+  let proportion := (depth - segment.lowerDepth) / (segment.upperDepth - segment.lowerDepth)
+  let center := segment.lowerTime + proportion * (segment.upperTime - segment.lowerTime)
+  (center - segment.error, center + segment.error)
+
+structure CalibrationControl where
+  id : String
+  depth : ℚ
+  calibration : Bool
+  reading : Reading
+
+private def calibrationControl? (bits : Nat) (axis : Axis) (group : String) (segments : List DatedSegment)
+    (hiatuses : List ℚ) (value : Value) : Option CalibrationControl := do
+  let keys := ["control_id", "depth", "age_interval", "partition", "dependence",
+    "source_likelihood_digest", "source_digest", "calibration_group"]
+  let fields ← (object? keys value).orElse fun _ => object? ("acquisition_attachment" :: keys) value
+  literal? group (← field? fields "calibration_group")
+  let _ ← digest? (← field? fields "source_likelihood_digest")
+  let _ ← digest? (← field? fields "source_digest")
+  let id ← text? (← field? fields "control_id")
+  let depth ← rational? bits (← field? fields "depth")
+  let partition ← text? (← field? fields "partition")
+  let dependence ← text? (← field? fields "dependence")
+  unless !hiatuses.contains depth && ((partition == "withheld" && dependence == "independent-of-candidate/v1") ||
+      (partition == "calibration" && (dependence == "independent-of-candidate/v1" ||
+        dependence == "tuned-to-candidate/v1"))) do none
+  let localBands := segments.filterMap fun segment =>
+    if segment.lowerDepth ≤ depth ∧ depth ≤ segment.upperDepth then some (interpolation segment depth) else none
+  let first :: rest := localBands | none
+  let model := rest.foldl (fun band next => (min band.1 next.1, max band.2 next.2)) first
+  let observed := canonicalInterval axis (← ageInterval? bits (← field? fields "age_interval"))
+  some ⟨id, depth, partition == "calibration", ⟨0, (observed.lower, observed.upper), model⟩⟩
+
+private def fittedControls (rows : List CalibrationControl) : List Reading :=
+  (rows.filter CalibrationControl.calibration).map CalibrationControl.reading
+
+private def supportedBand (band : Band) : Option Band :=
+  if band.1 ≤ band.2 then some band else none
+
+open GeoLean.Validation.SharedBiasIntersection (commonBias intersect)
+
+/-- Compute the frozen fit exclusively from the calibration partition. -/
+def calibrationOffset (prior : Band) (rows : List CalibrationControl) : Option Band :=
+  supportedBand (commonBias prior (fittedControls rows))
+
+theorem calibrationOffset_congr {prior : Band} {left right : List CalibrationControl}
+    (sameCalibration : left.filter CalibrationControl.calibration = right.filter CalibrationControl.calibration) :
+    calibrationOffset prior left = calibrationOffset prior right := by
+  simp only [calibrationOffset, fittedControls, sameCalibration]
+
+private def predictDated (offset : Option Band) (control : CalibrationControl) : Option Interval :=
+  offset.map fun bounds => ⟨control.reading.residual.1 + bounds.1, control.reading.residual.2 + bounds.2⟩
+
+private def optionalInterval? (bits : Nat) : Value → Option (Option Interval)
+  | .null => some none
+  | value => some <$> ageInterval? bits value
+
+structure CalibrationProjection where
+  dated : String
+  commonAdditive : Bool
+  calibrationSupport : Option Band
+  allControlSupport : Option Band
+  compatible : Bool
+  withheldPrediction : Option Interval
+
+def calibrationProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (control : String)
+    (value : Value) : Option CalibrationProjection := do
+  let source ← sourceFields? value
+  let dated ← field? source "chronology_observations"
+  let identity ← canonicalDigest? hash limits dated
+  let fields ← object? ["format", "model", "time_axis", "calibration", "segments", "hiatuses", "dated_controls", "claim"] dated
+  literal? "scicert-chronology-observations/0.1" (← field? fields "format")
+  let axis ← chronologyAxis? bits (← field? fields "time_axis")
+  let model ← digest? (← lookup? (← field? fields "model") "deposition_model_digest")
+  let calibration ← field? fields "calibration"
+  let keys := ["group", "shared_error", "source_digest"]
+  let (certificate, common) ← (object? keys calibration).map (·, false) |>.orElse fun _ => do
+    let common ← object? ("offset_model" :: keys) calibration
+    literal? "common-additive/v1" (← field? common "offset_model")
+    some (common, true)
+  let group ← text? (← field? certificate "group")
+  let _ ← digest? (← field? certificate "source_digest")
+  let error := axis.scale * (← nonnegative? bits (← field? certificate "shared_error"))
+  let prior : Band := (-error, error)
+  let .array rawSegments ← field? fields "segments" | none
+  let .array rawHiatuses ← field? fields "hiatuses" | none
+  let .array rawControls ← field? fields "dated_controls" | none
+  unless 0 < rawSegments.length && rawSegments.length ≤ 128 && rawHiatuses.length ≤ 64 && rawControls.length ≤ 256 do none
+  let segments ← rawSegments.mapM (datedSegment? bits axis group model)
+  unless (segments.map DatedSegment.id).Nodup do none
+  let sorted := segments.mergeSort (fun a b => a.lowerDepth ≤ b.lowerDepth)
+  let adjacent := sorted.zip sorted.tail
+  unless adjacent.all (fun (a,b) => a.upperDepth ≤ b.lowerDepth) do none
+  let hiatuses ← rawHiatuses.mapM (datedHiatus? bits axis model adjacent)
+  let depths := hiatuses.map DatedHiatus.depth
+  unless (hiatuses.map DatedHiatus.id).Nodup && depths.Nodup do none
+  unless adjacent.all (fun (a,b) => a.upperDepth < b.lowerDepth || depths.contains a.upperDepth || a.upperTime == b.lowerTime) do none
+  let rows ← rawControls.mapM (calibrationControl? bits axis group sorted depths)
+  let fitted := rows.filter CalibrationControl.calibration
+  let withheld := rows.filter (fun row => !row.calibration)
+  unless (rows.map CalibrationControl.id).Nodup && !fitted.isEmpty && !withheld.isEmpty do none
+  unless withheld.all (fun row => fitted.all fun fit =>
+      row.depth != fit.depth || row.reading.measured != fit.reading.measured) do none
+  let calibrationSupport := if common then calibrationOffset prior rows else none
+  let joint := if common then supportedBand (commonBias prior (rows.map CalibrationControl.reading)) else none
+  let compatible := if common then joint.isSome else rows.all fun row => (supportedBand (intersect prior row.reading.permitted)).isSome
+  let predictionOffset := if common then calibrationSupport else some prior
+  let claim ← object? ["segment_support", "hiatus_support", "withheld_predictions", "all_controls_compatible"]
+    (← field? fields "claim")
+  let segmentClaims ← object? (sorted.map DatedSegment.id) (← field? claim "segment_support")
+  for segment in sorted do
+    let published ← object? ["time_at_lower", "time_at_upper", "interpolation_error"]
+      (← field? segmentClaims segment.id)
+    let lower ← rational? bits (← field? published "time_at_lower")
+    let upper ← rational? bits (← field? published "time_at_upper")
+    let error ← rational? bits (← field? published "interpolation_error")
+    unless lower == segment.lowerTime && upper == segment.upperTime && error == segment.error do none
+  let hiatusClaims ← object? (hiatuses.map DatedHiatus.id) (← field? claim "hiatus_support")
+  for hiatus in hiatuses do
+    let published ← object? ["time_before", "time_after"] (← field? hiatusClaims hiatus.id)
+    let before ← rational? bits (← field? published "time_before")
+    let after ← rational? bits (← field? published "time_after")
+    unless before == hiatus.before && after == hiatus.after do none
+  let declaredPredictions ← object? (withheld.map CalibrationControl.id) (← field? claim "withheld_predictions")
+  let predictions ← withheld.mapM fun row => do
+    let declared ← optionalInterval? bits (← field? declaredPredictions row.id)
+    let expected := predictDated predictionOffset row
+    if declared = expected then some (row.id, expected) else none
+  let prediction ← predictions.lookup control
+  match ← field? claim "all_controls_compatible" with
+  | .bool declared =>
+    if declared = compatible then some ⟨identity, common, calibrationSupport, joint, compatible, prediction⟩ else none
+  | _ => none
+
+structure CheckedCalibration {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} (chronology : CheckedChronology dependencies uncertainties) where
+  projection : CalibrationProjection
+  original : decodeBytes (calibrationProjection? hash limits bits chronology.projection.control) source limits = some projection
+  datedMatch : projection.dated = chronology.projection.datedDocument
+
+def CheckedChronology.bindCalibration {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} (chronology : CheckedChronology dependencies uncertainties) :
+    Option (CheckedCalibration chronology) := do
+  let ⟨projection, original⟩ ←
+    (decodeBytes (calibrationProjection? hash limits bits chronology.projection.control) source limits).attach
+  if same : projection.dated = chronology.projection.datedDocument then some ⟨projection, original, same⟩ else none
+
+def CheckedCalibration.mappedPrediction {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {chronology : CheckedChronology dependencies uncertainties}
+    (bound : CheckedCalibration chronology) : Option Interval :=
+  bound.projection.withheldPrediction.map fun band =>
+    ⟨chronology.projection.scale * band.lower + chronology.projection.offset,
+      chronology.projection.scale * band.upper + chronology.projection.offset⟩
+
+def CheckedCalibration.supportsInference {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {chronology : CheckedChronology dependencies uncertainties}
+    (bound : CheckedCalibration chronology) : Bool :=
+  !bound.projection.commonAdditive || bound.mappedPrediction.any fun band =>
+    band.lower ≤ chronology.projection.selectedAge.enclosure.lower && chronology.projection.selectedAge.enclosure.upper ≤ band.upper
+
+theorem CheckedCalibration.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {chronology : CheckedChronology dependencies uncertainties}
+    (bound : CheckedCalibration chronology) :
+    Pinned hash source checked.declared.source ∧
+    (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
+      calibrationProjection? hash limits bits chronology.projection.control document = some bound.projection) ∧
+    bound.projection.dated = chronology.projection.datedDocument :=
+  ⟨checked.sourcePinned, decodeBytes_sound bound.original, bound.datedMatch⟩
+
 #print axioms Checked.source_meaning
 #print axioms Checked.measurement_requirement
 #print axioms Uncertainties.groups_preserve
@@ -712,5 +931,7 @@ theorem CheckedChronology.source_meaning {hash selected source request limits bi
 #print axioms CheckedDependencies.source_meaning
 #print axioms CheckedForcing.source_meaning
 #print axioms CheckedChronology.source_meaning
+#print axioms calibrationOffset_congr
+#print axioms CheckedCalibration.source_meaning
 
 end GeoLean.Proof.ScientificChainSource
