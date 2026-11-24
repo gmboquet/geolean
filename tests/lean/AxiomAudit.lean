@@ -33,11 +33,14 @@ import GeoLean.Historical.SharedStudyIdentification
 import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 import GeoLean.Coupling.TimeGeology
 import GeoLean.Coupling.WaterCarbonPrefix
+import GeoLean.Flooding.R01.GroundwaterDirections
 import GeoLean.Foundation.FrozenE2EProducer
 import GeoLean.Proof.OneStrataUseGraph
 
 #print axioms GeoLean.Coupling.TimeGeology.support_exact
 #print axioms GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_prefix_error
+#print axioms GeoLean.Flooding.R01.GroundwaterDirections.Checked.exact_gross_directions
+#print axioms GeoLean.Flooding.R01.GroundwaterDirections.Checked.conserves_realized_internal_transfer
 #print axioms GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood
 #print axioms GeoLean.Proof.OneStrataUseGraph.CheckedRoot.originals
 #print axioms GeoLean.Proof.OneStrataUseGraph.Results.adverse_anchor_preserved
