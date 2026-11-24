@@ -1,0 +1,108 @@
+{
+  "expected": {
+    "accepted": true,
+    "baseline_local_budgets_m3": {
+      "external": 0,
+      "handoff": 0,
+      "receiver": 0,
+      "site": 0
+    },
+    "changed_local_budgets_m3": {
+      "external": 0,
+      "handoff": 0,
+      "receiver": 0,
+      "site": 0
+    },
+    "changed_minus_baseline_dewatering_m3": 2,
+    "changed_minus_baseline_drainage_m3": 2,
+    "changed_site_storage_change_m3": -1,
+    "window_s": [
+      10,
+      12
+    ]
+  },
+  "format": "geolean-local-extraction-dewatering-positive-fixture/1",
+  "originals": {
+    "bytes": 2238,
+    "path": "tests/fixtures/extraction_dewatering/finite-window-v1.json",
+    "sha256": "sha256:b2bde4cbaeee9d00b1d8f378ff215122dd29edcf8bb35269586777efd048f8d8"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-positive.log",
+      "bytes": 476,
+      "sha256": "sha256:8393f7cf362c02567b08122f7224abf61a84c0ec925a166f08add0a31c67b487"
+    },
+    "named_axioms": {
+      "GeoLean.ExtractionDewateringFixture.exact_original_pair_admitted": [
+        "propext"
+      ],
+      "GeoLean.ExtractionDewateringFixture.matched_local_and_combined_budgets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ExtractionDewateringFixture.paired_drainage_effect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "ExtractionDewatering.olean",
+      "bytes": 97312,
+      "sha256": "sha256:f52bc583ab912425e79d337eeda4a5deaa9c0c1f25b11098faab73f07a3c8446"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 2784,
+    "path": "tests/lean/support/extraction_dewatering/ExtractionDewatering.lean",
+    "sha256": "sha256:760ddb971726b0a4247b0b0a8c68e754dc7b4cd3b53c8724c9bf516d79e109be"
+  },
+  "role_pins": {
+    "baselineIntake": {
+      "bytes": 241,
+      "sha256": "sha256:71df2816b6e6f7b2c5930dadc29634297c1160e3f6e5abc19f8a170f9bd7b550"
+    },
+    "baselineReceiver": {
+      "bytes": 225,
+      "sha256": "sha256:f69cfdc598872252b9d9c615f4b9f7e944459b65cf87ee6bd86a28ccf2e9ed02"
+    },
+    "baselineRun": {
+      "bytes": 226,
+      "sha256": "sha256:17c557fb1d0210850968d80fee83568c92af1ee5be8cd7ad8192164c1076f388"
+    },
+    "changedIntake": {
+      "bytes": 240,
+      "sha256": "sha256:1a57840e12b9ccccaf01e40c06b2ed2595e5a05b311001a91f786bdaf8c0b143"
+    },
+    "changedReceiver": {
+      "bytes": 224,
+      "sha256": "sha256:89d8fc6993665401607299f5791149eaaadbb4ca4b056763578b718c48799aa9"
+    },
+    "changedRun": {
+      "bytes": 226,
+      "sha256": "sha256:4b1482e5b26c9cb9f3dd83a56f995c798e5d24a8116280195c4b21411ca8874e"
+    },
+    "protocol": {
+      "bytes": 96,
+      "sha256": "sha256:f46d5431fd94410090ccddc2bebf1e69a442628e5cf4379e28c04300ed1cd44b"
+    },
+    "request": {
+      "bytes": 276,
+      "sha256": "sha256:dd5c76657c78f46bbe0c8078f9985e951b5826b8b1bc9c3e681f586bb09503b1"
+    },
+    "route": {
+      "bytes": 282,
+      "sha256": "sha256:b06981594d3088a0ced75e08f99b16d2d458df540ea9f883eb0ec9af2a83a80f"
+    }
+  },
+  "scope": {
+    "bytes": 3421,
+    "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-scope.json",
+    "sha256": "sha256:b5ea16e005c0b8bbfe0e0fef24302c1fe386083358eca4c7e2701bf21bd2637c"
+  },
+  "scope_note": "The amounts are synthetic. The original receiver storage change is 2 cubic metres for both roles and other inflow is 1 cubic metre. Each added unit of dewatering is passed to drainage in this controlled example.",
+  "task": "GL-L-EXTRACTION-WATER-FIXTURE-POSITIVE"
+}
