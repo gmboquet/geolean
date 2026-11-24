@@ -1,0 +1,73 @@
+{
+  "candidate_revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+  "commands": {
+    "build": "lake build +GeoLean.General.SolverCertificates +GeoLean.Wire.Scientific.Methods.EnclosureMeanRules +GeoLean.Wire.Scientific.Methods.RecordedReport",
+    "negative": "lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/SourceBernoulliEnclosure.olean\" tests/lean/accept/SourceBernoulliEnclosure.lean",
+    "positive": "lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/SourceBernoulliEnclosure.olean\" tests/lean/accept/SourceBernoulliEnclosure.lean",
+    "replay_scope": "Use the exact same fixture and independently verified native environment. Run a separate fresh Lean process and private output directory for the adverse controls. Each named control elaborates and kernel-checks its actual refusal."
+  },
+  "fixtures": {
+    "negative": {
+      "bytes": 3761,
+      "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-fixture-negative.json",
+      "revision": "1601da20c93543b4068b8995446f9ef977438488",
+      "sha256": "sha256:f5a7d93b3c9aa141cefa92536bfc6bf350de2fad92a00ded06855eb9fe87fa0e"
+    },
+    "positive": {
+      "bytes": 3313,
+      "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-fixture-positive.json",
+      "revision": "cb0ab29c5377a79b84656fdee62dadd07630c519",
+      "sha256": "sha256:5e6187c4c68cd54acffbfd21e1012925f9c1b30ea5469bcbf3e14fec91104767"
+    }
+  },
+  "format": "geolean-w10-bernoulli-ready/1",
+  "implementation": {
+    "bytes": 2130,
+    "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-change-01.json",
+    "revision": "26b1c95b61d7c9c021945af3fc757573d46bdbe1",
+    "sha256": "sha256:77bce4b118e0671ee9bd292ad4a78fa71dc66e7f535d8d49ff9dff218e5390fc"
+  },
+  "known_limits": [
+    "The source-bound proof covers the two fixed Bernoulli inputs and fixed-count arithmetic.",
+    "A sealed flag does not authenticate a real run, give field qualification, or establish realized statistical membership.",
+    "SciCert intake, original producer and process evidence, installed verification and cross-platform release qualification remain separate."
+  ],
+  "proof_environment": {
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "original_candidate_lock": {
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "verification": {
+      "entries": 46453,
+      "file_bytes": 4883180671,
+      "manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "passed": true,
+      "project_configuration": {
+        "lake-manifest.json": {
+          "bytes": 3530,
+          "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+        },
+        "lakefile.toml": {
+          "bytes": 407,
+          "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+        },
+        "lean-toolchain": {
+          "bytes": 25,
+          "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+        }
+      }
+    }
+  },
+  "required_upstream_audit": {
+    "record": {
+      "bytes": 23852,
+      "path": "release/formal-handoffs/GL-W09-A01/local-scoped-audit.json",
+      "revision": "e70bd6788bac31b502dae24d6838b71052ddf11b",
+      "sha256": "sha256:fd0c4c084fa4f1790aaf9c714b0b51d1b19be2872a21b3e44b479018d4ce685b"
+    },
+    "task": "GL-W09-A01-AUDIT"
+  },
+  "task": "GL-W10-A01-READY"
+}
