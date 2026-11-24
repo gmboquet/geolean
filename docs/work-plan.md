@@ -1175,6 +1175,14 @@ formal consumers and preserve original theorem statements and provenance.
   1 and 2 and total 3/2. Change one mesh coordinate in the separate
   request and require rejection. Record the scoped replay and leave field
   units and installed study binding open.
+- `GL-W38-E2E01-CHANGE-26` depends on CHANGE-25 and
+  `GL-E2E-FORWARD-UQ-REPLAY-POSITIVE`. Identify the original
+  FEM output's L² dual field almost everywhere on each checked triangle.
+  Show that its signed offset and cell integrals against the real weak
+  gradient give the exact continuum output used by the reservoir proof.
+  Replay the archived weights (1, 0) and (0, 1/2), and reject a request
+  that changes only the second component on the second cell. Keep
+  coordinate and field units and installed study binding open.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

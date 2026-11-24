@@ -22,7 +22,9 @@ theorem certified : ∃ replayed, result = some replayed ∧ FromOriginal {} 819
 
 open MeasureTheory
 open GeoLean.FEM.E2ETwoCellBalance (mesh)
-open GeoLean.FEM.MixedSquareProblem (Point source)
+open GeoLean.FEM
+open GeoLean.Dynamics.FEMReservoirSampling (physicalOutput)
+open GeoLean.FEM.MixedSquareProblem (Point Vector problem source weak_solution_exists)
 
 theorem registeredSpatialLoad :
     ∃ replayed, result = some replayed ∧
@@ -41,6 +43,41 @@ theorem registeredSpatialLoad :
   · simpa [loads] using onCell 1
   · norm_num [loads, Fin.sum_univ_two] at total ⊢
     exact total
+
+private noncomputable def archivedOutputWeights : Fin 2 → Fin 2 → ℝ :=
+  ![![1, 0], ![0, 1/2]]
+
+theorem registeredSpatialOutput :
+    ∃ replayed qoi, result = some replayed ∧ replayed.fem.claim.request.qoi = some qoi ∧
+      (∀ cell : Fin 2,
+        (MixedSquareQoI.piecewise (MixedSquareQoI.weights qoi) : Point → Vector) =ᵐ[
+          volume.restrict (mesh.cell cell).domain]
+          fun _ => CartesianBridge.toVector 1 (archivedOutputWeights cell)) ∧
+      let load := source replayed.fem.packet
+      let state := (problem load).value (weak_solution_exists load)
+      physicalOutput replayed.fem.packet = ∑ cell : Fin 2, MixedSquareQoI.cellContribution qoi state cell := by
+  have selected : (result.bind fun replayed =>
+      replayed.fem.claim.request.qoi.map fun qoi => (qoi.offset, qoi.weights)) =
+      some (0, [⟨1, 0⟩, ⟨0, 1/2⟩]) := by decide +kernel
+  obtain ⟨replayed, accepted, original⟩ := certified
+  obtain ⟨qoi, request, onCell, output⟩ := original.registered_spatial_output
+  rw [accepted, Option.bind_some, request, Option.map_some] at selected
+  obtain ⟨offset, exactWeights⟩ := Prod.mk.inj (Option.some.inj selected)
+  have vectors (cell : Fin 2) :
+      MixedSquareQoI.weightVector qoi cell = CartesianBridge.toVector 1 (archivedOutputWeights cell) := by
+    unfold MixedSquareQoI.weightVector
+    apply congrArg (CartesianBridge.toVector 1)
+    funext coordinate
+    fin_cases cell <;> fin_cases coordinate <;>
+      norm_num [MixedSquareQoI.weights, exactWeights, archivedOutputWeights]
+  refine ⟨replayed, qoi, accepted, request, ?_, ?_⟩
+  · intro cell
+    simpa only [vectors cell] using onCell cell
+  · simpa only [offset, Rat.cast_zero, zero_add] using output
+
+theorem changedOutputWeightRefused :
+    (replayBytes {} 8192 pins {original with request := changedOutputWeight} bounds).isNone = true :=
+  by decide +kernel
 
 theorem changedMeshRefused :
     (replayBytes {} 8192 pins {original with request := changedMesh} bounds).isNone = true :=
@@ -61,6 +98,8 @@ theorem wrongFEMRequestRefused :
 #print axioms checked
 #print axioms certified
 #print axioms registeredSpatialLoad
+#print axioms registeredSpatialOutput
+#print axioms changedOutputWeightRefused
 #print axioms changedMeshRefused
 #print axioms wrongTerminalRefused
 #print axioms observationUseRefused

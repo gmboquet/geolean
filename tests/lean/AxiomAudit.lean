@@ -293,6 +293,8 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.FEM.MixedSquareProblem.weak_solution_exists
 #print axioms GeoLean.FEM.MixedSquareP1.energy_enclosure
 #print axioms GeoLean.FEM.MixedSquareQoI.continuous_qoi_enclosure
+#print axioms GeoLean.FEM.MixedSquareQoI.output_weight_on_cell
+#print axioms GeoLean.FEM.MixedSquareQoI.output_eq_cell_integrals
 #print axioms GeoLean.FEM.MixedSquareReplay.original_enclosures
 #print axioms GeoLean.FEM.MixedSquareReplay.replay_sound
 #print axioms GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_spatial_load
@@ -310,6 +312,7 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Dynamics.E2EForwardPublication.forcedTerminal_eq_integral
 #print axioms GeoLean.Dynamics.E2EForwardPublication.Consequences.realized
 #print axioms GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound
+#print axioms GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_spatial_output
 #print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
 #print axioms GeoLean.Statistics.E2EFossilCounts.readOriginalRoster_sourceCells
 #print axioms GeoLean.Statistics.E2EObservationReplay.original_observations

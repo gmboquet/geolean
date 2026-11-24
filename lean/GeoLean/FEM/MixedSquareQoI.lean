@@ -71,6 +71,52 @@ def weights (qoi : EnergyDual) (i : Fin 2) : Fin 2 → ℚ :=
 def output (qoi : EnergyDual) (state : Space) : ℝ :=
   (qoi.offset : ℝ) + ⟪piecewise (weights qoi),gradients state⟫_ℝ
 
+open E2ETwoCellBalance (mesh)
+
+def weightVector (qoi : EnergyDual) (cell : Fin 2) : Vector :=
+  CartesianBridge.toVector 1 (fun coordinate => (weights qoi cell coordinate : ℝ))
+
+/-- The L² dual field used in the output has the original constant weight
+on each triangle, with equality for the restricted spatial measure. -/
+theorem output_weight_on_cell (qoi : EnergyDual) (cell : Fin 2) :
+    (piecewise (weights qoi) : Point → Vector) =ᵐ[volume.restrict (mesh.cell cell).domain]
+      fun _ => weightVector qoi cell := by
+  filter_upwards [
+    ae_mono (cell_measure_le cell) (piecewise_ae (weights qoi)),
+    mesh.field_ae_cell (fun i _ j => (weights qoi i j : ℝ)) cell] with point represented weight
+  change _ = weightVector qoi cell
+  rw [represented]
+  exact congrArg (CartesianBridge.toVector 1) weight
+
+def cellContribution (qoi : EnergyDual) (state : Space) (cell : Fin 2) : ℝ :=
+  ∫ point in (mesh.cell cell).domain,
+    ⟪weightVector qoi cell, (gradients state : Point → Vector) point⟫_ℝ
+
+/-- The continuum output uses the signed offset and a sum of integrals
+pairing the original cell weights with the actual weak gradient. -/
+theorem output_eq_cell_integrals (qoi : EnergyDual) (state : Space) :
+    output qoi state = (qoi.offset : ℝ) + ∑ cell : Fin 2, cellContribution qoi state cell := by
+  let integrand := fun point : Point =>
+    ⟪(piecewise (weights qoi) : Point → Vector) point, (gradients state : Point → Vector) point⟫_ℝ
+  have integrable (cell : Fin 2) : IntegrableOn integrand (mesh.cell cell).domain :=
+    (L2.integrable_inner (piecewise (weights qoi)) (gradients state)).mono_measure (cell_measure_le cell)
+  have measured : MixedSquareProblem.measure = volume.restrict mesh.domain := by
+    rw [MixedSquareProblem.measure, E2ETwoCellBalance.domain_eq_square]
+  rw [output, L2.inner_def]
+  congr 1
+  calc
+    _ = ∫ point, integrand point ∂volume.restrict mesh.domain :=
+      congrArg (fun μ : Measure Point => ∫ point, integrand point ∂μ) measured
+    _ = _ := mesh.integral_sum integrand integrable
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro cell _
+      apply integral_congr_ae
+      filter_upwards [output_weight_on_cell qoi cell] with point exactWeight
+      change ⟪(piecewise (weights qoi) : Point → Vector) point, (gradients state : Point → Vector) point⟫_ℝ =
+        ⟪weightVector qoi cell, (gradients state : Point → Vector) point⟫_ℝ
+      rw [exactWeight]
+
 def OutputConditions (packet : Packet) (lower upper : ℚ) : Prop :=
   match packet.qoi with
   | none => False
