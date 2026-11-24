@@ -1,0 +1,229 @@
+{
+  "base_revision": "8a818a40c57fbf05f07647aea241cd811dfe049b",
+  "build_and_audit": {
+    "audit_source": [
+      "import GeoLean.RecordedRun",
+      "#check GeoLean.RecordedRun.replay_accounts_for_each_scheduled_slot",
+      "#print axioms GeoLean.RecordedRun.replay_accounts_for_each_scheduled_slot"
+    ],
+    "command": "LEAN_PATH=PRIVATE_GEOLEAN_OBJECTS:PINNED_PACKAGE_OBJECTS lean -j 1 --tstack=65536 --root=SOURCE_ROOT -o OBJECT SOURCE",
+    "compiled_geolean_imports": {
+      "GeoLean.Analysis": {
+        "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+        "source": "lean/GeoLean/Analysis.lean",
+        "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+      },
+      "GeoLean.BernoulliLaw": {
+        "object_sha256": "sha256:07f4b4da1c124d42645191e759a5fae837a212a22e900941c529c0f4c436bacc",
+        "source": "lean/GeoLean/BernoulliLaw.lean",
+        "source_sha256": "sha256:2ca7be96b545a33ece851b305e4584917a0902e6597f3fdb95f26a05b8fd6ba9"
+      },
+      "GeoLean.BoundedMean": {
+        "object_sha256": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c",
+        "source": "lean/GeoLean/BoundedMean.lean",
+        "source_sha256": "sha256:ef695c07b128921de0ed67cd739b55b133b090f3d6304938c82e3ba39b6b4b3d"
+      },
+      "GeoLean.MatrixBounds": {
+        "object_sha256": "sha256:29e8e77c7f04a65e4eba815212fa03cc737199713692bfdd04ca1d5c1856209c",
+        "source": "lean/GeoLean/MatrixBounds.lean",
+        "source_sha256": "sha256:a37e2fb1473b0bfe2eae372b8feb7b3bdf65b5a7d85b9062b1cd6b6df6f71304"
+      },
+      "GeoLean.ModelMean": {
+        "object_sha256": "sha256:8eeb0b9246fc06e553059d7fd98b83594162ba36f72d7a24d4b0ad619934fecf",
+        "source": "lean/GeoLean/ModelMean.lean",
+        "source_sha256": "sha256:c506f3acd91894f317a2871bac4b511181fe1c295777510c2ee6e13005ba1736"
+      },
+      "GeoLean.RecordedRun": {
+        "object_sha256": "sha256:98501b90fd2adeae33c05bcd1a6f1479213b2010906943a8998e1b14d712e435",
+        "source": "lean/GeoLean/RecordedRun.lean",
+        "source_sha256": "sha256:17ca5cac5141462ff655587a466b484818d62989a195aaaf6502c761af9bd038"
+      },
+      "GeoLean.RecordedRun.ConfirmationWords": {
+        "object_sha256": "sha256:31383854ad29a184d27a656833e17fc68dca7a68fb806be13096c85199114f98",
+        "source": "lean/GeoLean/RecordedRun/ConfirmationWords.lean",
+        "source_sha256": "sha256:457b0a92cdf85cffe1447b97b90e134770af8cf4d8c2ea43f28966632b5b5bf0"
+      },
+      "GeoLean.RecordedRun.FixedCampaign": {
+        "object_sha256": "sha256:27fb2a0cf2d70a0b213e3ff9c15949d1148046bde0c750ae337b236e25e2fafb",
+        "source": "lean/GeoLean/RecordedRun/FixedCampaign.lean",
+        "source_sha256": "sha256:9fefbf40b1c9df94d9cd0fedd2f523b5cded02acf776c44b604a9509c5174f79"
+      },
+      "GeoLean.TotalProcedure": {
+        "object_sha256": "sha256:66e57e87e65e4141d444978296d27058d3aa2abd63c993275d3817f1923406a8",
+        "source": "lean/GeoLean/TotalProcedure.lean",
+        "source_sha256": "sha256:88fb324598f5ebeb6f90c5bbfa3e0f6e3f577a259fc46c1f3854005331c12091"
+      },
+      "GeoLean.Wire.Fields": {
+        "object_sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+        "source": "lean/GeoLean/Wire/Fields.lean",
+        "source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+      },
+      "GeoLean.Wire.FormalGrammar": {
+        "object_sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+        "source": "lean/GeoLean/Wire/FormalGrammar.lean",
+        "source_sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+      },
+      "GeoLean.Wire.GrammarLemmas": {
+        "object_sha256": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+        "source": "lean/GeoLean/Wire/GrammarLemmas.lean",
+        "source_sha256": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+      },
+      "GeoLean.Wire.ParserSoundness": {
+        "object_sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+        "source": "lean/GeoLean/Wire/ParserSoundness.lean",
+        "source_sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+      },
+      "GeoLean.Wire.RationalText": {
+        "object_sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+        "source": "lean/GeoLean/Wire/RationalText.lean",
+        "source_sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+      },
+      "GeoLean.Wire.RecursiveSoundness": {
+        "object_sha256": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+        "source": "lean/GeoLean/Wire/RecursiveSoundness.lean",
+        "source_sha256": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+      },
+      "GeoLean.Wire.ResourceSoundness": {
+        "object_sha256": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+        "source": "lean/GeoLean/Wire/ResourceSoundness.lean",
+        "source_sha256": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+      },
+      "GeoLean.Wire.StrictJson": {
+        "object_sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+        "source": "lean/GeoLean/Wire/StrictJson.lean",
+        "source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_flags": [
+      "-j",
+      "1",
+      "--tstack=65536"
+    ],
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "direct_external_objects": {
+      "Mathlib.Analysis.Complex.Exponential": {
+        "object_sha256": "sha256:acde8ef4c913eff0ff73c873f3e7ab7bd39010bfea0c06a34abec66e7237a9a6",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Complex/Exponential.olean"
+      },
+      "Mathlib.Analysis.Normed.Module.Basic": {
+        "object_sha256": "sha256:5a02352d0da053438e160053d1106039d8c89272b8659920ae762b99d5a3d263",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Basic.olean"
+      },
+      "Mathlib.Data.Finset.Lattice.Lemmas": {
+        "object_sha256": "sha256:7c0f7f7b3e24bbaa36026e1d7432baa79844c7ef90231cfd1408ba6ba081f68f",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Lattice/Lemmas.olean"
+      },
+      "Mathlib.Data.List.MinMax": {
+        "object_sha256": "sha256:4c2709b8db6fefaff7353e44b4b247a757877cd0e7935f0e341d8c6a9f46dd79",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/List/MinMax.olean"
+      },
+      "Mathlib.Data.List.Perm.Basic": {
+        "object_sha256": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/List/Perm/Basic.olean"
+      },
+      "Mathlib.Data.Rat.BigOperators": {
+        "object_sha256": "sha256:99b24765d0106cc28825785e4d6a7768d2d957a2ef3cd7c5cd17a08d90363e93",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Rat/BigOperators.olean"
+      },
+      "Mathlib.Data.Rat.Cast.Defs": {
+        "object_sha256": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Rat/Cast/Defs.olean"
+      },
+      "Mathlib.LinearAlgebra.FiniteDimensional.Basic": {
+        "object_sha256": "sha256:d25e073d13426fda9a11206f0adfd39eef433e3f04f5a688ad698675d863189f",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Basic.olean"
+      },
+      "Mathlib.Probability.Independence.Basic": {
+        "object_sha256": "sha256:c0abc448820e202bcae44bad587ba3717a0b2c42b30bb7e13b0e5d9fb7b7e314",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Independence/Basic.olean"
+      },
+      "Mathlib.Probability.Moments.SubGaussian": {
+        "object_sha256": "sha256:9251236339789f8782c3cd7312df40604d3501abb27a160919e62771a4d81575",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean"
+      },
+      "Mathlib.Probability.ProbabilityMassFunction.Integrals": {
+        "object_sha256": "sha256:1609c34b7c5c2efd498498218c85d2a7c22976f0c29d32ff4dd512254ef88b3b",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/ProbabilityMassFunction/Integrals.olean"
+      },
+      "Mathlib.Tactic": {
+        "object_sha256": "sha256:a834c90f55fe9a5870665245d35116b0d5c3674f680a098b5992b06196f64b6a",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean"
+      },
+      "Std": {
+        "object_sha256": "sha256:4c2742fb32b6ae4d6f57e1c39b3d1eb47aa161dc265be6d1126630e8acfcec3f",
+        "path": "toolchain/lib/lean/Std.olean"
+      }
+    },
+    "environment_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "named_audit": {
+      "declarations": {
+        "GeoLean.RecordedRun.replay_accounts_for_each_scheduled_slot": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "diagnostics_sha256": "sha256:5591586b4d342c4eef4335400e00b8d44e34e62704e6cc2fddd5ee9bf4ca2135",
+      "object_sha256": "sha256:299d9d190b5ed6de8eb1aaf0719328f481d3dd3959ead193cc6eba2ccb7244ca",
+      "source_sha256": "sha256:714995374f1f938fee590ab2d14b398c465a654584cca00ebbacbb9c8dfc71f0"
+    },
+    "procedure": "Compile the current GeoLean import closure from source into a private temporary directory. Use the pinned Darwin arm64 toolchain and the same Lake-locked package objects read-only. Compile the existing typed fixed-count fixture and a separate named audit importing the fresh GeoLean.RecordedRun object.",
+    "standalone_fixture": {
+      "declarations": {
+        "GeoLean.FixedCampaignFixture.complete_with_failed_and_aborted": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FixedCampaignFixture.missing_failure_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "diagnostics_sha256": "sha256:1b46be2e2dcf72a4b2b1ac11e832f533d4ecde840239e7748555e3d9b5c7e414",
+      "object_sha256": "sha256:ed92eac548f8813db9eb4ba9d4e1fc155a2d5fa20ae163f5b6982df4d503602a",
+      "source": "tests/lean/accept/FixedCampaignLineage.lean",
+      "source_sha256": "sha256:4416809f25626fad1cc7b64f2fc9212ee8aee5a1a7dc69aa1e05a3290c08e276"
+    }
+  },
+  "depends_on": [
+    "GL-W49-A01-SCOPE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "input_contract": "geolean-fixed-campaign-projection/1",
+  "next_steps": [
+    {
+      "action": "Select the retained original ledger and a bounded valid projection of the three-slot typed fixture. Pin original and projection bytes and the exact expected row outcomes for the standalone replay.",
+      "task": "GL-W49-A01-FIXTURE-POSITIVE"
+    },
+    {
+      "action": "Use the same selected three-slot projection and delete only the failed outcome row while retaining the declared count. Record the exact changed bytes and expect rejection by FixedCampaign.replay.",
+      "task": "GL-W49-A01-FIXTURE-NEGATIVE"
+    }
+  ],
+  "remaining_obligations": [
+    "SciCert's recorder and acquisition owners must supply the selected frozen protocol, sealed recorder bytes and an independently authenticated acquisition-law receipt for the same run before crediting sampling validity.",
+    "A complete Lean projection leaves sampling validity open where origin evidence is absent. A projection with a missing scheduled outcome is inadmissible. External completeness beyond the declared recorder scope remains an independent premise.",
+    "Complete the selected byte fixture tasks and replay them against the locked execution environment. Candidate-bound original data and the independent host approval remain open."
+  ],
+  "scope_record": "release/formal-handoffs/GL-W49-A01/local-recorder-scope.json",
+  "scope_record_sha256": "sha256:62e4f629c7ab4b52e305c94058da07bbfedc6278c750a1c2e115792250a188f3",
+  "source": "lean/GeoLean/RecordedRun.lean",
+  "statement": "For all projection bytes, wire limits and campaigns, if FixedCampaign.replay bytes limits = some campaign, then for every index less than campaign.header.sampleSize there exists exactly one row satisfying row ∈ campaign.rows ∧ row.sample.index = index. Every such row satisfies row.Bound campaign.header ∧ row.InOrder campaign.header, irrespective of the decoded outcome status.",
+  "task": "GL-W49-A01-CHANGE-01"
+}
