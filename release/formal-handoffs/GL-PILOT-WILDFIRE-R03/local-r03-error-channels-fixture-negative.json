@@ -1,0 +1,43 @@
+{
+  "declarations": [
+    "GeoLean.WildfireR03ErrorControl.incomplete_budget_retains_exact_open_reason",
+    "GeoLean.WildfireR03ErrorControl.complete_original_refuses_incomplete_substitution"
+  ],
+  "expected": {
+    "fabricated_zero_filled_radius_acres": "11/10",
+    "incomplete_open_report_accepted": true,
+    "missing": [
+      "forecast.structural"
+    ],
+    "substitution_against_original_accepted": false,
+    "unresolved_status": "OPEN",
+    "zero_filled_bounded_report_accepted": false
+  },
+  "fixture": {
+    "bytes": 842,
+    "path": "tests/lean/support/WildfireR03ErrorChannelsControl.lean",
+    "sha256": "sha256:d891fdb31259b04333cc55686523dbbde6e163175eed944004ec4ddcaec530af"
+  },
+  "format": "geolean-wildfire-r03-error-channels-negative/1",
+  "mutation": {
+    "changed_acres": null,
+    "field": "/uncertainty/forecast_radii/structural",
+    "original_acres": "3/20",
+    "unchanged": [
+      "selected synthetic archive, model and comparison window",
+      "required channel identities",
+      "all other radius values"
+    ]
+  },
+  "original_fixture": {
+    "bytes": 1914,
+    "path": "tests/lean/support/WildfireR03ErrorChannels.lean",
+    "sha256": "sha256:7edab69c632d1d226d1c888a37b7e390d2a9f06e87ac78bb1a70ddfe2cd40253"
+  },
+  "selected_positive": {
+    "bytes": 1301,
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R03/local-r03-error-channels-fixture-positive.json",
+    "sha256": "sha256:ff953edb94bb72b7719bfcb9bae0e44f9292eab26abdf273b8827c473d820c57"
+  },
+  "task": "GL-PILOT-WILDFIRE-R03-FIXTURE-NEGATIVE"
+}
