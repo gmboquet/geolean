@@ -1,0 +1,62 @@
+{
+  "format": "geolean-local-w39-language-parser-scope/1",
+  "scope": {
+    "task": "GL-W39-LANG01-SCOPE",
+    "depends_on": [],
+    "owner": "GeoLean PP02",
+    "requirement": "W39-LANG01",
+    "source_revision": "cfb98170f72f91eaa367c20af266c7c69173972b",
+    "source": "lean/GeoLean/Language/V1/ParserSoundness.lean",
+    "source_sha256": "sha256:e77fb8d374e3d86119992433f99492c8a21ea2315badca49c82b24a8529930b8",
+    "input_contract": {
+      "source_edition": "1.0",
+      "design_grammar_revision": "SCL-1.0-DRAFT-6",
+      "planning_contract_format": "scicert-scientific-language-plan/0.1",
+      "proof_fragment": "GeoLean.Language.V1.Parser.parseHostBytes",
+      "formal_inputs": [
+        "Original UTF-8 source bytes as List UInt8",
+        "Explicit parser Limits for source bytes, tokens, depth, numeric digits, decimal exponent, strings and declarations",
+        "The supplied HostModule carrying the language and module versions and projected declarations with source spans"
+      ]
+    },
+    "obligation": {
+      "declaration": "GeoLean.Language.V1.Parser.parseHostBytes_result_sound",
+      "existing_facts": [
+        "GeoLean.Language.V1.Parser.parseBytes_sound",
+        "GeoLean.Language.V1.Parser.hostView_sound"
+      ],
+      "proposition": "For limits : Limits, bytes : List UInt8, host : HostModule and result : Module, parseHostBytes limits bytes host = some result implies hostView result = host and there exist tokens with Admissible limits bytes tokens result.",
+      "meaning": "Attach the independent original-byte grammar, source-span and resource relations to the exact native module returned by successful host correspondence. The existing hostView_sound gives an existential native module from a Boolean success test. Consumers need the relation on the module they actually received."
+    },
+    "references_sha256": {
+      "lean/GeoLean/Language/V1/Parser.lean": "sha256:1f59356e317dbdbcd7d97d312fdfefc7dd3939a8192a5a709565dfe4289b2022",
+      "provenance/scicert-plan/contracts/scientific-language.json": "sha256:69d56df9f83cc3b2255b8429a55c2b0b51f17465d26b60febb8c7b050858da7a",
+      "provenance/scicert-plan/specification/scientific-language.ebnf": "sha256:a05f8df5be4efe7c24594a288d766f451f8e96ae3ef70ac41228f739957833d3"
+    },
+    "remaining_premises": [
+      "The theorem is conditional on successful parseHostBytes for the explicitly bounded grammar relation. Edition admission, bounded completeness, precedence for the full design grammar, name resolution, import identities, formatter round trips and diagnostic coverage require additional evidence.",
+      "The formal relation establishes source correspondence for the parsed module and its host projection. Type checking, execution, scientific authority, submission and validation forms, DF01 and the SCL-113 typed controls remain open."
+    ]
+  },
+  "continuation": {
+    "task": "GL-W39-LANG01-CHANGE-01",
+    "depends_on": ["GL-W39-LANG01-SCOPE"],
+    "execute": "Case split on parseBytes and the host projection comparison. Use the successful Option result to identify the exact native module and apply parseBytes_sound. Keep the existing existential hostView_sound available to callers.",
+    "build": "lake build +GeoLean.Language.V1.ParserSoundness",
+    "expected": "The named declaration kernel-checks and supplies both host projection equality and Admissible for the same returned module. Subsequent fixtures should exercise a matching source and host projection, then change only a projected declaration span while preserving the original bytes."
+  },
+  "binding": {
+    "task": "GL-W39-LANG01-BIND-REQUEST",
+    "status": "open",
+    "required_upstream_handoffs_sha256": {
+      "release/formal-handoffs/GL-W06/exact-method-handoff.json": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480",
+      "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+    },
+    "missing_domain_input": {
+      "owner": "SciCert PP02",
+      "request_task": "PROOF-REQUEST-W39-LANG01",
+      "publication_task": "W39-LANG01-PUBLISH-INPUTS",
+      "required": "The independently selected original scientist-authored program bytes, their candidate host AST and source spans, and the edition, imported-module version and parser limit selections for that exact request. Check the supplied originals and upstream compatibility before candidate replay."
+    }
+  }
+}
