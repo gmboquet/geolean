@@ -1,0 +1,100 @@
+{
+  "candidate_revision": "1b084fec20f63798a56cce21789ebcc93bc2b954",
+  "command": "Prepend OUTPUT/original to the pinned Lake LEAN_PATH and run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/translated/ChargeOrderFixtureNegative.olean tests/lean/support/reservoir_formation_r03_charge_order/ChargeOrderFixtureNegative.lean",
+  "depends_on": [
+    "GL-PILOT-RESERVOIR_FORMATION-R03-REPLAY-POSITIVE",
+    "GL-PILOT-RESERVOIR_FORMATION-R03-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2439,
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R03/local-charge-order-negative-fixture.json",
+    "sha256": "sha256:30fd343b521dc3498e8075ee284ca0d13e5c537069b58fbceb6fc848d924561c"
+  },
+  "fixture_object": {
+    "artifact": "ChargeOrderFixtureNegative.olean",
+    "bytes": 79184,
+    "sha256": "sha256:b45b1ff5a46eed15fa1e536c715d29bd3a37b962df10e37046b74f40a9ef7481"
+  },
+  "format": "geolean-local-reservoir-formation-r03-charge-order-replay/1",
+  "log": {
+    "artifact": "replay-negative.log",
+    "bytes": 371,
+    "sha256": "sha256:75e2590d0ab818cb61854a47d091dae8063293732eb0a20ea62d365035cc9b03"
+  },
+  "named_axioms": {
+    "GeoLean.ChargeOrderFixture.late_seal_refused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.ChargeOrderFixture.seal_younger_than_charge_refused_on_reselection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.ChargeOrderFixture.unchanged_charge_trap_and_coordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed": {
+    "accepted_under_original": false,
+    "accepted_under_reselection": false,
+    "changed_coordinate": {
+      "field": "sealAge",
+      "new": 74,
+      "old": 80,
+      "role": "jointVertices",
+      "vertex": "first"
+    },
+    "changed_fixture": {
+      "bytes": 566,
+      "path": "tests/fixtures/reservoir_formation_r03_charge_order/late-seal-v1.json",
+      "sha256": "sha256:c72c48de21d5f3eaf3b3e55ef952d7804564f01765e6ac4550d8b7f034969eb4"
+    },
+    "failed_obligation": "The first seal age is younger than its paired charge age at the same coordinate. The changed gap bounds recompute but fail the shared geological order under reselection.",
+    "first_seal_younger_than_charge": true,
+    "recomputed_gap_report_bp_years": {
+      "sealGap": [
+        -1,
+        20
+      ],
+      "trapGap": [
+        2,
+        15
+      ]
+    },
+    "same_charge_trap_coordinate_and_other_vertex": true
+  },
+  "positive": {
+    "bytes": 14554,
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R03/local-charge-order-positive-replay.json",
+    "sha256": "sha256:448810cc499cf52577f4dbd8082c9ce8d3773d1a251e5aa9b6671bf4831d343c"
+  },
+  "readiness": {
+    "bytes": 5436,
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R03/local-charge-order-readiness.json",
+    "sha256": "sha256:c949fc2b545891061a90b4e8bb395611b00457b6aa27f22454300112fd71576b"
+  },
+  "selected_originals": {
+    "bytes": 1349,
+    "path": "tests/fixtures/reservoir_formation_r03_charge_order/cell-v1.json",
+    "sha256": "sha256:25e69ff8b12032e95aadc86b5a7d2ceeb4035ebd78b64edc796a5ddc2ed63e5d"
+  },
+  "source_module": {
+    "artifact": "ChargeOrder.olean",
+    "bytes": 519376,
+    "sha256": "sha256:c1dcea85f1f3ec7871dd13426f7ef0330c73d1b9fbd7a1d276d6af29229fa1af"
+  },
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R03-REPLAY-NEGATIVE"
+}
