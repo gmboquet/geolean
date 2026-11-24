@@ -1,0 +1,43 @@
+{
+  "format": "geolean-hab-r04-receiving-water-source/1",
+  "next": "Freeze a balanced-horizon fixture with strictly adverse local residuals, and reject one changed start time even when recomputed numerical residuals match.",
+  "original_interval_source": {
+    "bytes": 7756,
+    "path": "lean/GeoLean/Coupling/ReactionConstitutiveBalance.lean",
+    "sha256": "sha256:7f64804367a9ba43e6ab9f253b539de9d1c0c0424e84e14e4770c28638b64ce1"
+  },
+  "preflight": {
+    "axioms": {
+      "GeoLean.HAB.R04.ReceivingWater.assess_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.HAB.R04.ReceivingWater.checked_partition_balance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.HAB.R04.ReceivingWater.shared_stock_cancels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "build": "lake build +GeoLean.HAB.R04.ReceivingWater",
+    "named_diagnostics_sha256": "sha256:dcd57c7f891e3ef5b6f088feadeac92d23e09079e398d23f4501d355be9e901b",
+    "object_sha256": "sha256:f70f7fa25c1a9e5afd0e7036605adb8b3929bdcd6a17921377d779a4ab653c87"
+  },
+  "result": "Binds both consecutive windows and exact volume operands. Reuses one shared middle stock value and proves simultaneous signed local and combined volume residual enclosures, with a separate tolerance result for every retained component.",
+  "scope": {
+    "bytes": 2702,
+    "path": "release/formal-handoffs/GL-PILOT-HAB-R04/local-r04-receiving-water-scope.json",
+    "sha256": "sha256:1dff653bcd9b833c347ba84d0db898c88e4b9bf7fbb31df7cd3cc7dd87a7ff5a"
+  },
+  "source": {
+    "bytes": 7047,
+    "path": "lean/GeoLean/HAB/R04/ReceivingWater.lean",
+    "sha256": "sha256:6c2910b924b76e345aa4ce14d1df3013c5f59c9f1309ec2c8fe486f972056d19"
+  },
+  "task": "GL-PILOT-HAB-R04-CHANGE-01"
+}
