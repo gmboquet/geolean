@@ -1,0 +1,140 @@
+{
+  "baseline_revision": "71ec97aa7a66031a4003031d98ff673c12dfe45c",
+  "baseline_source_sha256": "sha256:551313c847956c47c820a6867609433e6235e550a30b73b3d5f31fffc78ebc66",
+  "continuation": {
+    "existing_reference": {
+      "bytes": 4254,
+      "path": "tests/lean/accept/ContinuousBoundedIID.lean",
+      "sha256": "sha256:826074060cf1a8573f1526abefa528b129560f0e0c8ce9e65e1e967902f321f0"
+    },
+    "procedure": "Bind the versioned fixture to the retained original request and packet via replay_admitted_iff and check the conditional noncoverage bound for the independently specified continuous unit-interval setup. The expected mean is 1/2, the total radius is 51/1000 and the noncoverage limit is 1/20.",
+    "task": "GL-W44-A01-FIXTURE-POSITIVE"
+  },
+  "depends_on": [
+    "GL-W44-A01-SCOPE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "checked_transitive_owned_imports": [
+      "GeoLean.Analysis",
+      "GeoLean.BoundedMean",
+      "GeoLean.Statistics.BoundedIID",
+      "GeoLean.Wire.Fields",
+      "GeoLean.Wire.FormalGrammar",
+      "GeoLean.Wire.GrammarLemmas",
+      "GeoLean.Wire.ParserSoundness",
+      "GeoLean.Wire.RationalText",
+      "GeoLean.Wire.RecursiveSoundness",
+      "GeoLean.Wire.ResourceSoundness",
+      "GeoLean.Wire.StrictJson"
+    ],
+    "checked_transitive_owned_imports_sha256": "sha256:84f563dd7546559b32d06d1c903b4a662f7060f2c05cc353fbd855c5276afd57",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "owned_build_inventory_sha256": "sha256:9d1075df94388e25d922c036a3cc0e3376670a136714271948fbf8c2c458cd8c"
+  },
+  "format": "geolean-local-bounded-iid-admission/1",
+  "originals": {
+    "producer_witness": {
+      "bytes": 382,
+      "path": "tests/fixtures/proof_program_replay/mean-source.json",
+      "sha256": "sha256:f3bfb2263083d0546c1da707259edaf48ef8c1fe70f18203cbc54ba3d857d8d0"
+    },
+    "request": {
+      "bytes": 219,
+      "path": "tests/fixtures/proof_program_replay/mean-request.json",
+      "sha256": "sha256:bf6c7ffef6ab0c6f3ed3a3aaba3f8a9196f5d5a8428878f539fde65f5e65dd45"
+    }
+  },
+  "prior_bounded_real_record": {
+    "bytes": 11048,
+    "path": "release/formal-handoffs/GL-W44-A01/local-bounded-real.json",
+    "sha256": "sha256:e0af394edeb0eb92733ec606b9ea1162cc0b98dc985e2e3736f55621493ff018"
+  },
+  "remaining": [
+    "Versioned base-task controls, replay, audit, and candidate binding.",
+    "The other scoped statistical families and their exact candidate-bound proof and runtime evidence.",
+    "Independently established production law, sampling independence, and numerical source correspondence."
+  ],
+  "scope_record": {
+    "bytes": 15700,
+    "path": "release/formal-handoffs/GL-W44-A01/local-general-statistical-families.json",
+    "sha256": "sha256:aee732820ae7d615eebdc1803e5418a794a69ea98c1b3c66819bb3696d89ce91"
+  },
+  "source": {
+    "bytes": 7715,
+    "path": "lean/GeoLean/Statistics/BoundedIIDSource.lean",
+    "sha256": "sha256:ec42bb0fc3f6960b75a9ee7451e4fab6ea728f331128d8f5c5258dc21d4d9f41"
+  },
+  "source_compilation": {
+    "command": "lean -j 1 --tstack=65536 -M 24576 --root=PROJECT/lean -o SCRATCH/BoundedIIDSource.olean PROJECT/lean/GeoLean/Statistics/BoundedIIDSource.lean",
+    "diagnostics_sha256": "sha256:adca2c2b1990c99f894fee7062346d8c6f92ea2156f497fa1ae752eb7785dd49",
+    "exit_code": 0,
+    "named_audits": {
+      "GeoLean.Statistics.BoundedIIDSource.OriginalCertificate.sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.BoundedIIDSource.replay_admitted_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.BoundedIIDSource.replay_result_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:8f17c5b5614e584e3d4ef36f6b3ed2095352624a719c33479584e8eb5a64eb45"
+  },
+  "standalone_admission_probe": {
+    "command": "lean -j 1 --tstack=65536 -M 24576 --root=SCRATCH/probe -o SCRATCH/BoundedIIDAdmission.olean SCRATCH/probe/tests/lean/accept/BoundedIIDAdmission.lean",
+    "diagnostics_sha256": "sha256:35c232e63bfe2a2e5af2eda18ba7c9deda1ed0af23c5b68a96370aa5e745a2ec",
+    "exit_code": 0,
+    "input_byte_limit": 4096,
+    "named_audits": {
+      "GeoLean.BoundedIIDAdmissionProbe.retained_admission": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:d734b2d169385ff2913089db26fa19b5cc8267d7ce0d5b5b22b3425ed8da5c0d",
+    "observed": "The original retained packet and request are admitted under the selected byte limit.",
+    "parameters": {
+      "count": 1000,
+      "degree": 4,
+      "lower": "0",
+      "numerical_error": "1/1000",
+      "risk": "1/20",
+      "sampling_radius": "1/20",
+      "target": "common-expectation/v1",
+      "total_radius": "51/1000",
+      "upper": "1"
+    },
+    "proof": "Apply replay_admitted_iff.mpr with the exact claim and parameters. Use kernel decisions for both original decodings and Valid and reflexivity for claim agreement.",
+    "source_sha256": "sha256:71349e3ab8894d117b551c97ee2969983e5e67d9994b0d1d82e19fe9be322152"
+  },
+  "statement": "Standalone replay is admitted if and only if the exact original request and packet independently decode under the selected limits, all typed claim fields agree, and the decoded packet satisfies BoundedIID.Valid.",
+  "task": "GL-W44-A01-CHANGE-01",
+  "theorem": "GeoLean.Statistics.BoundedIIDSource.replay_admitted_iff"
+}
