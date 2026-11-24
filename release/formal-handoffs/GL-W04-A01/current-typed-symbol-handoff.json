@@ -1,0 +1,823 @@
+{
+  "actual_replay_outcome": {
+    "controls": [
+      "unknown and wrong-version calls",
+      "missing context binder",
+      "incompatible dimensions",
+      "insufficient fuel",
+      "latent effect in a discarded branch",
+      "bad predicate arguments",
+      "undefined guarded divisor"
+    ],
+    "exact_public_signature_comparisons": 9,
+    "increased_fuel": {
+      "exact_result": "same checked term",
+      "new": 32,
+      "original": 2
+    },
+    "named_fixture_declarations": 20,
+    "original_audited_signatures_unchanged": 9,
+    "registered_predicates": 15,
+    "registered_terms": 6
+  },
+  "compiler_import_environment_and_object_identity": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment": {
+      "compiler": {
+        "bytes": 49968,
+        "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "configuration": {
+        "lake-manifest.json": {
+          "bytes": 3530,
+          "path": "lake-manifest.json",
+          "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+        },
+        "lakefile.toml": {
+          "bytes": 407,
+          "path": "lakefile.toml",
+          "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+        },
+        "lean-toolchain": {
+          "bytes": 25,
+          "path": "lean-toolchain",
+          "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+        }
+      },
+      "manifest": {
+        "bytes": 9399755,
+        "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+        "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      }
+    },
+    "resolved_imports": {
+      "bytes": 2659884,
+      "modules": 5056,
+      "sha256": "sha256:1a7256ca0e234e1dd8746537ed2cc632307bba23e610e83912c493f3516e6f26"
+    },
+    "selected_owned_sources_and_objects": {
+      "GeoLean.Wire.Scientific.Claims.ClaimCompleteness": {
+        "kind": "owned",
+        "object": {
+          "bytes": 3652512,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.olean",
+          "sha256": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de"
+        },
+        "source": {
+          "bytes": 12612,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
+          "sha256": "sha256:997a5b7d422d16f673ec5bfaef83359d37338452696fa2410493306824fda7b2"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.ClaimTerms": {
+        "kind": "owned",
+        "object": {
+          "bytes": 1188584,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.olean",
+          "sha256": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163"
+        },
+        "source": {
+          "bytes": 10629,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean",
+          "sha256": "sha256:1187e19a9383c3ed87e867eb5506f0ae4922bb83ecc5c2386acc8c21531e6d6e"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.CoreAtoms": {
+        "kind": "owned",
+        "object": {
+          "bytes": 4406376,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.olean",
+          "sha256": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d"
+        },
+        "source": {
+          "bytes": 14502,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.lean",
+          "sha256": "sha256:b2d87775cb1842ca2dc48d760a922bcc9c0faddad797df79dbb0d4f04b8bf2da"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.PropositionElaboration": {
+        "kind": "owned",
+        "object": {
+          "bytes": 2245792,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.olean",
+          "sha256": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb"
+        },
+        "source": {
+          "bytes": 20457,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
+          "sha256": "sha256:acfa16c3540a16cbf8cbb1e524a278812fa41b44b95b6eb2ad30bfa3659f50ee"
+        }
+      },
+      "GeoLean.Wire.Scientific.TermWire": {
+        "kind": "owned",
+        "object": {
+          "bytes": 6490680,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/TermWire.olean",
+          "sha256": "sha256:d1885ea208e4e87a41398b6a65b400f340a468310f7a18091b622d2925e00c9c"
+        },
+        "source": {
+          "bytes": 12981,
+          "path": "lean/GeoLean/Wire/Scientific/TermWire.lean",
+          "sha256": "sha256:6c8e883ad1a9a78b0ea005bb5e16064810a4c88c0492396836d39efef8c504a5"
+        }
+      }
+    }
+  },
+  "consumer_task": "GEOLEAN-IN-W04-A01",
+  "depends_on": [
+    "GL-W04-A01-AUDIT"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "declaration_signatures": {
+      "GeoLean.Scientific.Claims.buildCoreAtom_source": "GeoLean.Scientific.Claims.buildCoreAtom_source {fuel : \u2115} {entries : List GeoLean.Wire.Graph.Entry}\n  {\u0393 : GeoLean.Scientific.Context} {raw : GeoLean.Scientific.Claims.RawProposition}\n  {result : (input : GeoLean.Scientific.Json) \u00d7 GeoLean.Scientific.Claims.CoreAtom entries \u0393 input}\n  (built : GeoLean.Scientific.Claims.buildCoreAtom fuel entries \u0393 raw = some result) :\n  result.fst = GeoLean.Scientific.Claims.propositionValue raw",
+      "GeoLean.Scientific.Claims.buildProposition_source": "GeoLean.Scientific.Claims.buildProposition_source {fuel : \u2115} {entries : List GeoLean.Wire.Graph.Entry}\n  {child :\n    (\u0393 : GeoLean.Scientific.Context) \u2192\n      (p : GeoLean.Scientific.Claims.RawProposition) \u2192\n        Option (GeoLean.Scientific.Claims.TypedProposition entries \u0393 (GeoLean.Scientific.Claims.propositionValue p))}\n  {\u0393 : GeoLean.Scientific.Context} {raw : GeoLean.Scientific.Claims.RawProposition}\n  {result : (input : GeoLean.Scientific.Json) \u00d7 GeoLean.Scientific.Claims.TypedProposition entries \u0393 input}\n  (built : GeoLean.Scientific.Claims.buildProposition fuel entries child \u0393 raw = some result) :\n  result.fst = GeoLean.Scientific.Claims.propositionValue raw",
+      "GeoLean.Scientific.Claims.decodePredicate_iff": "GeoLean.Scientific.Claims.decodePredicate_iff {fuel : \u2115} {name : String} {inputArgs : List GeoLean.Wire.Value}\n  {symbol : GeoLean.Scientific.Claims.Symbol} {args : List GeoLean.Scientific.Claims.Argument} :\n  GeoLean.Scientific.Claims.decodeProposition (fuel + 1)\n        (GeoLean.Wire.Value.object\n          [(\"args\", GeoLean.Wire.Value.array inputArgs), (\"symbol\", GeoLean.Wire.Value.string name),\n            (\"tag\", GeoLean.Wire.Value.string \"predicate\")]) =\n      some (GeoLean.Scientific.Claims.RawProposition.atom symbol args) \u2194\n    inputArgs = List.map GeoLean.Scientific.Claims.argumentValue args \u2227\n      name = symbol.name \u2227 GeoLean.Scientific.Claims.SignatureValid symbol args",
+      "GeoLean.Scientific.Claims.decodePredicate_unknown": "GeoLean.Scientific.Claims.decodePredicate_unknown {fuel : \u2115} {name : String} {inputArgs : List GeoLean.Wire.Value}\n  (unknown : \u2200 (symbol : GeoLean.Scientific.Claims.Symbol), symbol.name \u2260 name) :\n  GeoLean.Scientific.Claims.decodeProposition fuel\n      (GeoLean.Wire.Value.object\n        [(\"args\", GeoLean.Wire.Value.array inputArgs), (\"symbol\", GeoLean.Wire.Value.string name),\n          (\"tag\", GeoLean.Wire.Value.string \"predicate\")]) =\n    none",
+      "GeoLean.Scientific.Claims.elaborateProposition_accepts": "GeoLean.Scientific.Claims.elaborateProposition_accepts {fuel : \u2115} {entries : List GeoLean.Wire.Graph.Entry}\n  {\u0393 : GeoLean.Scientific.Context} {raw : GeoLean.Scientific.Claims.RawProposition} :\n  (GeoLean.Scientific.Claims.elaborateProposition (fuel + 1) entries \u0393 raw).isSome =\n    (GeoLean.Scientific.Claims.buildProposition fuel entries\n        (GeoLean.Scientific.Claims.elaborateProposition fuel entries) \u0393 raw).isSome",
+      "GeoLean.Scientific.Claims.readTerm_accepts_iff": "GeoLean.Scientific.Claims.readTerm_accepts_iff {fuel : \u2115} {\u0393 : GeoLean.Scientific.Context} {\u03c4 : GeoLean.Scientific.Ty}\n  {input : GeoLean.Scientific.Json} :\n  (GeoLean.Scientific.Claims.readTerm fuel \u0393 \u03c4 (GeoLean.Scientific.Claims.Argument.term input)).isSome = true \u2194\n    \u2203 decoded,\n      GeoLean.Scientific.decodeTerm fuel \u0393 input = some decoded \u2227\n        decoded.type = \u03c4 \u2227 (GeoLean.Scientific.Guards.discharge decoded.term).isSome = true",
+      "GeoLean.Scientific.decodeTerm_accepts_iff": "GeoLean.Scientific.decodeTerm_accepts_iff {fuel : \u2115} {\u0393 : GeoLean.Scientific.Context}\n  {input : GeoLean.Scientific.Json} :\n  (GeoLean.Scientific.decodeTerm fuel \u0393 input).isSome = true \u2194\n    \u2203 raw \u03c4, GeoLean.Scientific.WireTerm input raw \u2227 GeoLean.Scientific.HasType \u0393 raw \u03c4 \u2227 raw.height < fuel",
+      "GeoLean.Scientific.decodeTerm_increase_fuel": "GeoLean.Scientific.decodeTerm_increase_fuel {fuel larger : \u2115} {\u0393 : GeoLean.Scientific.Context}\n  {input : GeoLean.Scientific.Json} {result : GeoLean.Scientific.TypedWire \u0393 input}\n  (accepted : GeoLean.Scientific.decodeTerm fuel \u0393 input = some result) (more : fuel \u2264 larger) :\n  GeoLean.Scientific.decodeTerm larger \u0393 input = some result",
+      "GeoLean.Scientific.decodeTerm_unknown_call": "GeoLean.Scientific.decodeTerm_unknown_call {fuel : \u2115} {\u0393 : GeoLean.Scientific.Context} {symbol : String}\n  {args : List GeoLean.Scientific.Json} (unknown : \u00acGeoLean.Scientific.RegisteredTermSymbol symbol) :\n  GeoLean.Scientific.decodeTerm fuel \u0393 (GeoLean.Scientific.callValue symbol args) = none",
+      "GeoLean.Scientific.decoded_evaluation_noninterference": "GeoLean.Scientific.decoded_evaluation_noninterference {\u0393 : GeoLean.Scientific.Context} {input : GeoLean.Scientific.Json}\n  (result : GeoLean.Scientific.TypedWire \u0393 input) {K : GeoLean.Scientific.ScalarModel}\n  {\u03c1 \u03b7 : GeoLean.Scientific.Env K \u0393} {permitted : GeoLean.Scientific.Source \u2192 Prop}\n  (related : GeoLean.Scientific.Related permitted (fun {\u03c4} => \u03c1) fun {\u03c4} => \u03b7)\n  (bound : GeoLean.Scientific.EffectBound result.term permitted) :\n  GeoLean.Scientific.evaluate (fun {\u03c4} => \u03c1) result.term = GeoLean.Scientific.evaluate (fun {\u03c4} => \u03b7) result.term"
+    },
+    "remaining_premises": [
+      "The named typing and effect results use the supplied context, guard decision and syntax fuel.",
+      "The noninterference theorem assumes related environments on the declared permitted effects.",
+      "The exact context and syntax must be admitted by the registry. Proof of recursion-fuel monotonicity is conditional on successful decoding at the original budget."
+    ],
+    "scope": "The declared typed registry gives the same term, predicate, and original-source elaboration guarantees. Increasing the syntax recursion budget for a successful term decode preserves the exact checked term and its type and effects."
+  },
+  "fixture_and_command": {
+    "build": "lake build +GeoLean.General.ScientificTypes +GeoLean.Wire.Scientific.Claims.ClaimCompleteness +GeoLean.Wire.Scientific.Claims.PropositionElaboration",
+    "replays": {
+      "PredicateWireRegistry": {
+        "command": "lake env lean -j 1 --tstack=65536 -o PredicateWireRegistry.olean tests/lean/accept/PredicateWireRegistry.lean",
+        "named_axiom_audit": {
+          "GeoLean.PredicateWireRegistryFixture.exponential_exact_core_fuel": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.exponential_original_denotation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.exponential_refuses_undefined_argument": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.guarded_exp_invalid_terms_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.guarded_exp_terms_accept": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.joint_failure_needs_event_and_risk": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.registered_signatures_round_trip": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.unknown_predicate_refused": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.wrong_reference_kind_refused": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 333392,
+          "sha256": "sha256:5290748bb6f0bd8d421ace4db8efd1fe48ff0530166d1e290f928486f0ff21bd"
+        },
+        "source": {
+          "bytes": 6492,
+          "path": "tests/lean/accept/PredicateWireRegistry.lean",
+          "revision": "776c2550d795bc42716291b62bb496750f047f1f",
+          "sha256": "sha256:52ecf271e7ad6b08c0833aa54a290af44c7d01e9ac72f1796291b97c31dfa744"
+        }
+      },
+      "TermWireRefusals": {
+        "command": "lake env lean -j 1 --tstack=65536 -o TermWireRefusals.olean tests/lean/accept/TermWireRefusals.lean",
+        "named_axiom_audit": {
+          "GeoLean.TermWireRefusalsFixture.dead_branch_effect_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.incompatible_dimensions_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.insufficient_fuel_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.missing_binder_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.unknown_operator_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.wrong_operator_version_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 131552,
+          "sha256": "sha256:fcc2b0065e739a696caaa274422a1ab0b4b8ddbfbd10baa0aa1bb75c0c1c83e8"
+        },
+        "source": {
+          "bytes": 2850,
+          "path": "tests/lean/accept/TermWireRefusals.lean",
+          "revision": "776c2550d795bc42716291b62bb496750f047f1f",
+          "sha256": "sha256:96fbccbcba5d2944ec2d8b99decd63e535666e725e3c0161499f8e821718c2d0"
+        }
+      },
+      "TermWireRegistry": {
+        "command": "lake env lean -j 1 --tstack=65536 -o TermWireRegistry.olean tests/lean/accept/TermWireRegistry.lean",
+        "named_axiom_audit": {
+          "GeoLean.TermWireRegistryFixture.arithmetic_types": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRegistryFixture.comparison_type": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRegistryFixture.conditional_type_and_effects": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRegistryFixture.dimension_arithmetic_types": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRegistryFixture.larger_fuel_preserves_checked_conditional": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 127640,
+          "sha256": "sha256:37fa03ab5e2aade485e47a124adf77eb6b35ce59665cbaa8a547c21ab3a7e830"
+        },
+        "source": {
+          "bytes": 2272,
+          "path": "tests/lean/accept/TermWireRegistry.lean",
+          "revision": "776c2550d795bc42716291b62bb496750f047f1f",
+          "sha256": "sha256:458264060bad2f0cc5f392d4664435118ac4ce4f2658be2ed3a71a61b1096af6"
+        }
+      }
+    }
+  },
+  "format": "geolean-w04-typed-symbols-handoff/1",
+  "geolean_source_revision_and_proof_input": {
+    "archive": {
+      "bytes": 6400818,
+      "members": {
+        "PredicateWireRegistry.log": {
+          "bytes": 1101,
+          "sha256": "sha256:460c47f055dbead4963c53c65a1d7cdc5d0b54bb8b84c6ae5d1d4eeeac3967b8"
+        },
+        "PredicateWireRegistry.olean": {
+          "bytes": 333392,
+          "sha256": "sha256:5290748bb6f0bd8d421ace4db8efd1fe48ff0530166d1e290f928486f0ff21bd"
+        },
+        "TermWireRefusals.log": {
+          "bytes": 726,
+          "sha256": "sha256:1c2cd65cd74a9913316030c70159f7856c281bc792e1ee59ae6f6d800f78a02f"
+        },
+        "TermWireRefusals.olean": {
+          "bytes": 131552,
+          "sha256": "sha256:fcc2b0065e739a696caaa274422a1ab0b4b8ddbfbd10baa0aa1bb75c0c1c83e8"
+        },
+        "TermWireRegistry.log": {
+          "bytes": 600,
+          "sha256": "sha256:034bbbcb7b9ba8e933add58d2b6569c9671635ca4771f180c4f7830a002301d6"
+        },
+        "TermWireRegistry.olean": {
+          "bytes": 127640,
+          "sha256": "sha256:37fa03ab5e2aade485e47a124adf77eb6b35ce59665cbaa8a547c21ab3a7e830"
+        },
+        "W04TypedSurface.lean": {
+          "bytes": 2765,
+          "sha256": "sha256:4633c835ed7e95fe3d84829974e1eaee8668067dcb388c3690543248c5d013c5"
+        },
+        "build.log": {
+          "bytes": 115738,
+          "sha256": "sha256:93ecf817ed17b4321fa3be1c55cf5c7f18b61248648ece3fdb7d93cb7ea5cbce"
+        },
+        "checked-imports.json": {
+          "bytes": 2659884,
+          "sha256": "sha256:1a7256ca0e234e1dd8746537ed2cc632307bba23e610e83912c493f3516e6f26"
+        },
+        "fixtures/PredicateWireRegistry.lean": {
+          "bytes": 6492,
+          "sha256": "sha256:52ecf271e7ad6b08c0833aa54a290af44c7d01e9ac72f1796291b97c31dfa744"
+        },
+        "fixtures/TermWireRefusals.lean": {
+          "bytes": 2850,
+          "sha256": "sha256:96fbccbcba5d2944ec2d8b99decd63e535666e725e3c0161499f8e821718c2d0"
+        },
+        "fixtures/TermWireRegistry.lean": {
+          "bytes": 2272,
+          "sha256": "sha256:458264060bad2f0cc5f392d4664435118ac4ce4f2658be2ed3a71a61b1096af6"
+        },
+        "imports.log": {
+          "bytes": 1057087,
+          "sha256": "sha256:d6aa233833bfa9a50525905a80ef72c5218248502edbbf2e676da2b49ef10b10"
+        },
+        "objects/GeoLean.Wire.Scientific.Claims.ClaimCompleteness.olean": {
+          "bytes": 3652512,
+          "sha256": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de"
+        },
+        "objects/GeoLean.Wire.Scientific.Claims.ClaimTerms.olean": {
+          "bytes": 1188584,
+          "sha256": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163"
+        },
+        "objects/GeoLean.Wire.Scientific.Claims.CoreAtoms.olean": {
+          "bytes": 4406376,
+          "sha256": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d"
+        },
+        "objects/GeoLean.Wire.Scientific.Claims.PropositionElaboration.olean": {
+          "bytes": 2245792,
+          "sha256": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb"
+        },
+        "objects/GeoLean.Wire.Scientific.TermWire.olean": {
+          "bytes": 6490680,
+          "sha256": "sha256:d1885ea208e4e87a41398b6a65b400f340a468310f7a18091b622d2925e00c9c"
+        }
+      },
+      "path": "release/formal-handoffs/GL-W04-A01/current-typed-symbol-native-evidence.tar.gz",
+      "sha256": "sha256:c25890fca2b515c96f556c2bd0c04cb037edeb8388b9f6a75280a30c05a372fd"
+    },
+    "registered_base_audit": {
+      "bytes": 31957,
+      "path": "release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json",
+      "revision": "e2e432834c571940d99a0999a8649e7adeb27e48",
+      "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95"
+    },
+    "revision": "776c2550d795bc42716291b62bb496750f047f1f",
+    "selected_decoder_implementation": {
+      "bytes": 8143,
+      "path": "release/formal-handoffs/GL-W04-A01/local-term-decoder-implementation.json",
+      "revision": "952872ea94fd962495a00b50abdc41fa31f11652",
+      "sha256": "sha256:b1ca1474de72e1977143b27a037cc5aa4f7d8cb11c5ca57f43a80e26f2e8f3c6"
+    }
+  },
+  "input_and_request_identity": {
+    "predicates": [
+      "matrix_stable/v1",
+      "vector_error/v1",
+      "qoi_error/v1",
+      "pointwise_enclosure/v1",
+      "exp_lower/v1",
+      "mean_coverage/v1",
+      "physical_mean_coverage/v1",
+      "mean_discrepancy/v1",
+      "false_acceptance_upper/v1",
+      "parameter_class_nonempty/v1",
+      "parameter_in_class/v1",
+      "coverage_membership/v1",
+      "event_failure_upper/v1",
+      "joint_event_failure_upper/v1",
+      "event_inclusion/v1"
+    ],
+    "registered_predicate_version": 1,
+    "runtime_fixture_sources": [
+      {
+        "bytes": 6492,
+        "path": "tests/lean/accept/PredicateWireRegistry.lean",
+        "revision": "776c2550d795bc42716291b62bb496750f047f1f",
+        "sha256": "sha256:52ecf271e7ad6b08c0833aa54a290af44c7d01e9ac72f1796291b97c31dfa744"
+      },
+      {
+        "bytes": 2850,
+        "path": "tests/lean/accept/TermWireRefusals.lean",
+        "revision": "776c2550d795bc42716291b62bb496750f047f1f",
+        "sha256": "sha256:96fbccbcba5d2944ec2d8b99decd63e535666e725e3c0161499f8e821718c2d0"
+      },
+      {
+        "bytes": 2272,
+        "path": "tests/lean/accept/TermWireRegistry.lean",
+        "revision": "776c2550d795bc42716291b62bb496750f047f1f",
+        "sha256": "sha256:458264060bad2f0cc5f392d4664435118ac4ce4f2658be2ed3a71a61b1096af6"
+      }
+    ],
+    "schema": "0.2",
+    "term_operators": [
+      "if/v1",
+      "q.add/v1",
+      "q.div/v1",
+      "q.le/v1",
+      "q.mul/v1",
+      "q.sub/v1"
+    ]
+  },
+  "known_limits": [
+    "Fuel adequacy for richer scientific contexts and host-code correspondence require their own evidence.",
+    "SciCert intake, host approval and installed validation remain deferred."
+  ],
+  "named_axiom_audit": {
+    "exported": {
+      "GeoLean.Scientific.Claims.buildCoreAtom_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.buildProposition_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.decodePredicate_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.decodePredicate_unknown": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.elaborateProposition_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.readTerm_accepts_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.decodeTerm_accepts_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.decodeTerm_increase_fuel": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.decodeTerm_unknown_call": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.decoded_evaluation_noninterference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "fixtures": {
+      "PredicateWireRegistry": {
+        "GeoLean.PredicateWireRegistryFixture.exponential_exact_core_fuel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.exponential_original_denotation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.exponential_refuses_undefined_argument": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.guarded_exp_invalid_terms_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.guarded_exp_terms_accept": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.joint_failure_needs_event_and_risk": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.registered_signatures_round_trip": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.unknown_predicate_refused": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.wrong_reference_kind_refused": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "TermWireRefusals": {
+        "GeoLean.TermWireRefusalsFixture.dead_branch_effect_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.incompatible_dimensions_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.insufficient_fuel_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.missing_binder_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.unknown_operator_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.wrong_operator_version_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "TermWireRegistry": {
+        "GeoLean.TermWireRegistryFixture.arithmetic_types": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.comparison_type": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.conditional_type_and_effects": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.dimension_arithmetic_types": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.larger_fuel_preserves_checked_conditional": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      }
+    }
+  },
+  "prior_handoff": {
+    "bytes": 20616,
+    "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+    "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+    "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f"
+  },
+  "requirement_or_profile": {
+    "check": "W04-A01",
+    "formal_scope": "Prove type-rule soundness for the admitted constructors and context.",
+    "manifest": {
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "requirement": "Every registered symbol has a total typing rule; all unknowns fail closed; context, dimension and information-flow countertests pass.",
+    "requirement_record": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "status": "published_scoped_current_typed_symbol_registry",
+  "task": "GL-W04-A01-HANDOFF"
+}
