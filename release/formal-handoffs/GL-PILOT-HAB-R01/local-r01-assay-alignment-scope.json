@@ -1,0 +1,50 @@
+{
+  "admitted_premises": [
+    "The host authenticates the original bytes and detached signatures and checks key-level independence and trust for each projected source. The two sample role IDs identify different passive observation channels.",
+    "The support coordinate and chronology are adopted from the original protocol, receiving run and laboratory releases. Correct sampling, biological outcomes and interpretations require separate evidence."
+  ],
+  "case_registration": {
+    "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "sources": [
+      {
+        "bytes": 34150,
+        "path": "scicert/evidence/pilot_cases.py",
+        "sha256": "sha256:f950d0e7f56ceb2301b52f39fc51d464a54d2790e3158d609444dad8d9cd0020"
+      },
+      {
+        "bytes": 10246,
+        "path": "scicert/evidence/pilot_hab_field.py",
+        "sha256": "sha256:a296ce758dcd1f6edbc740cd3d13227e7adce84a01f7490b9fccba7358a8c9ed"
+      },
+      {
+        "bytes": 13489,
+        "path": "scicert/evidence/pilot_hab_field_custody.py",
+        "sha256": "sha256:f82b6116f80dafa56404601a66e0f206164668d1a1632dae0a59a497cad7032d"
+      }
+    ],
+    "targets": [
+      "onset",
+      "extent_duration",
+      "species_occurrence",
+      "toxin_exceedance",
+      "nutrient_toxin_oxygen_budget"
+    ]
+  },
+  "format": "geolean-hab-r01-assay-alignment-scope/1",
+  "plan": {
+    "bytes": 13128,
+    "path": "docs/work-plan/pilots.md",
+    "revision": "9fe156845ba3aef4335b8bb73eda83a6a62e4b53",
+    "sha256": "sha256:9366898950402ac0c00c233e25f2c33b5fabcaec67e594d29bbd5a74075adb6f"
+  },
+  "regime": "freshwater_cyanobacterial_blooms",
+  "remaining": [
+    "The linked HAB field protocol is a scoped interface and does not establish an actual adopted freshwater R01 release or input correspondence.",
+    "Actual signed R01 original release, observed co-support and authentic role independence, measurement calibration and uncertainty, other endpoints and compatible W38/W48/W51 installed releases remain open."
+  ],
+  "selected_declaration": "GeoLean.HAB.R01.AssayAlignment.checked_alignment",
+  "selected_input_contract": "geolean-hab-r01-assay-alignment/1, prospective exact typed projection of the signed endpoint protocol and separate passive sample releases",
+  "selected_obligation": "Bind the exact independently selected species and toxin assay releases to one original freshwater receiver, clock and sample support. Check the separate analyte, method, original and custody identities and require matched measurement role, format, unit and assay category. Require prospective registration and both observed chronology rows, and reject raw original aliases. This is passive observation eligibility for the registered species-occurrence and toxin endpoint roles.",
+  "source": "lean/GeoLean/HAB/R01/AssayAlignment.lean",
+  "task": "GL-PILOT-HAB-R01-SCOPE"
+}
