@@ -146,6 +146,116 @@ theorem chooseRiskAtoms_events (atoms : List RiskAtomData) (event : TypedRef "ev
     event ∈ (chooseRiskAtoms atoms).map RiskAtomData.event ↔ event ∈ atoms.map RiskAtomData.event := by
   simpa [chooseRiskAtoms] using foldedRisk_event_mem atoms [] event
 
+private theorem preferredRisk_refl (atom : RiskAtomData) : preferredRisk atom atom = true := by
+  simp [preferredRisk]
+
+private theorem preferredRisk_trans {a b c : RiskAtomData}
+    (ab : preferredRisk a b = true) (bc : preferredRisk b c = true) :
+    preferredRisk a c = true := by
+  simp only [preferredRisk, decide_eq_true_eq] at ab bc ⊢
+  rcases ab with lt | ⟨eq, digests⟩
+  · rcases bc with next | ⟨next, _⟩
+    · exact Or.inl (lt.trans next)
+    · exact Or.inl (lt.trans_le next.le)
+  · rcases bc with next | ⟨next, order⟩
+    · exact Or.inl (eq.le.trans_lt next)
+    · exact Or.inr ⟨eq.trans next, String.le_trans digests order⟩
+
+private theorem preferredRisk_reverse {a b : RiskAtomData}
+    (reject : ¬ preferredRisk a b = true) : preferredRisk b a = true := by
+  simp only [preferredRisk, decide_eq_true_eq] at reject ⊢
+  rcases lt_trichotomy a.failure.value b.failure.value with lower | same | greater
+  · exact (reject (Or.inl lower)).elim
+  · refine Or.inr ⟨same.symm, ?_⟩
+    rcases String.le_total a.bound.raw.digest b.bound.raw.digest with earlier | later
+    · exact (reject (Or.inr ⟨same, earlier⟩)).elim
+    · exact later
+  · exact Or.inl greater
+
+private theorem sameRiskEvent {atoms : List RiskAtomData}
+    (unique : (atoms.map RiskAtomData.event).Nodup) {a b : RiskAtomData}
+    (aMem : a ∈ atoms) (bMem : b ∈ atoms) (same : a.event = b.event) : a = b := by
+  induction atoms with
+  | nil => simp at aMem
+  | cons first rest ih =>
+    have parts : first.event ∉ rest.map RiskAtomData.event ∧ (rest.map RiskAtomData.event).Nodup := by
+      simpa only [List.map_cons, List.nodup_cons] using unique
+    obtain ⟨fresh, restUnique⟩ := parts
+    rcases List.mem_cons.mp aMem with eqA | inA
+    · subst a
+      rcases List.mem_cons.mp bMem with eqB | inB
+      · exact eqB.symm
+      · exact (fresh (List.mem_map.mpr ⟨b, inB, same.symm⟩)).elim
+    · rcases List.mem_cons.mp bMem with eqB | inB
+      · subst b
+        exact (fresh (List.mem_map.mpr ⟨a, inA, same⟩)).elim
+      · exact ih restUnique inA inB
+
+private theorem insertRisk_preferred {chosen : List RiskAtomData}
+    (unique : (chosen.map RiskAtomData.event).Nodup) (candidate : RiskAtomData)
+    {source : RiskAtomData} (member : source ∈ candidate :: chosen) :
+    ∃ selected ∈ insertRisk chosen candidate,
+      selected.event = source.event ∧ preferredRisk selected source = true := by
+  cases prior : chosen.find? (fun atom => atom.event == candidate.event) with
+  | none =>
+    exact ⟨source, by simpa only [insertRisk, prior] using member, rfl, preferredRisk_refl source⟩
+  | some previous =>
+    have previousMem := List.mem_of_find?_eq_some prior
+    have sameEvent : previous.event = candidate.event :=
+      beq_iff_eq.mp (List.find?_some (p := fun atom : RiskAtomData => atom.event == candidate.event) prior)
+    by_cases keep : preferredRisk previous candidate = true
+    · simp only [insertRisk, prior, if_pos keep]
+      rcases List.mem_cons.mp member with eq | inChosen
+      · subst source
+        exact ⟨previous, previousMem, sameEvent, keep⟩
+      · exact ⟨source, inChosen, rfl, preferredRisk_refl source⟩
+    · simp only [insertRisk, prior, if_neg keep]
+      rcases List.mem_cons.mp member with eq | inChosen
+      · subst source
+        exact ⟨candidate, List.mem_cons_self, rfl, preferredRisk_refl candidate⟩
+      · by_cases sourceEvent : source.event = candidate.event
+        · have eq := sameRiskEvent unique previousMem inChosen (sameEvent.trans sourceEvent.symm)
+          subst source
+          exact ⟨candidate, List.mem_cons_self, sameEvent.symm, preferredRisk_reverse keep⟩
+        · refine ⟨source, List.mem_cons_of_mem _ (List.mem_filter.mpr ⟨inChosen, ?_⟩),
+            rfl, preferredRisk_refl source⟩
+          simpa using sourceEvent
+
+private theorem foldedRisk_preferred (atoms chosen : List RiskAtomData)
+    (unique : (chosen.map RiskAtomData.event).Nodup) (source : RiskAtomData)
+    (member : source ∈ chosen ∨ source ∈ atoms) :
+    ∃ selected ∈ atoms.foldl insertRisk chosen,
+      selected.event = source.event ∧ preferredRisk selected source = true := by
+  induction atoms generalizing chosen source with
+  | nil =>
+    exact ⟨source, member.resolve_right (by simp), rfl, preferredRisk_refl source⟩
+  | cons first rest ih =>
+    rw [List.foldl_cons]
+    have nextUnique := insertRisk_unique first unique
+    by_cases later : source ∈ rest
+    · exact ih (insertRisk chosen first) nextUnique source (Or.inr later)
+    · have available : source ∈ first :: chosen := by
+        rcases member with old | incoming
+        · exact List.mem_cons_of_mem _ old
+        · exact List.mem_cons.mpr (Or.inl ((List.mem_cons.mp incoming).resolve_right later))
+      obtain ⟨next, nextMem, nextEvent, notWorse⟩ := insertRisk_preferred unique first available
+      obtain ⟨best, bestMem, bestEvent, bestOrder⟩ :=
+        ih (insertRisk chosen first) nextUnique next (Or.inl nextMem)
+      exact ⟨best, bestMem, bestEvent.trans nextEvent, preferredRisk_trans bestOrder notWorse⟩
+
+/-- The selected atom uses the least declared budget for its exact event.
+At equal risk, it uses the least bound-certificate digest. -/
+theorem chooseRiskAtoms_preferred {atoms : List RiskAtomData} {selected source : RiskAtomData}
+    (chosen : selected ∈ chooseRiskAtoms atoms) (original : source ∈ atoms)
+    (sameEvent : selected.event = source.event) :
+    selected.failure.value < source.failure.value ∨
+      (selected.failure.value = source.failure.value ∧ selected.bound.raw.digest ≤ source.bound.raw.digest) := by
+  obtain ⟨best, located, event, preferred⟩ :=
+    foldedRisk_preferred atoms [] (by simp) source (Or.inr original)
+  have same := sameRiskEvent (chooseRiskAtoms_unique atoms) chosen located (sameEvent.trans event.symm)
+  subst best
+  simpa only [preferredRisk, decide_eq_true_eq] using preferred
+
 /- Every declared bound is validated. Only the deterministic minimum bound for
    each event is needed by the union proof and therefore contributes hypotheses. -/
 def witnessActivePremises (entries : List Graph.Entry) (witness : RuleWitness) : Option (List (TypedRef "certificate")) :=
@@ -247,4 +357,5 @@ theorem statementMeaning_refs_equal {entries firstRef secondRef} (unique : Graph
 #print axioms certificateMeaning_coherent
 #print axioms certificateClaim_view
 #print axioms statementMeaning_refs_equal
+#print axioms chooseRiskAtoms_preferred
 end GeoLean.Scientific.Roots
