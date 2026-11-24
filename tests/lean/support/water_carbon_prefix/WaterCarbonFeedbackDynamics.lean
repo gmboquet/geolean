@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackComparison
+import GeoLean.Coupling.WaterCarbonFeedbackEnvelope
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -279,6 +279,41 @@ theorem negative_rate_retains_the_defect_equilibrium (time : ℝ) : comparison (
 theorem zero_error_is_preserved (rate time : ℝ) : comparison rate 0 0 time = 0 := by
   by_cases h : rate = 0 <;> simp [comparison, h]
 
+open GeoLean.Coupling.WaterCarbonFeedbackEnvelope (Envelope outward step?)
+open GeoLean.Coupling.WaterCarbonFeedbackDefect (weightedRadius)
+
+#guard outward (1 / 3) = 13204693752377389598923991723 / 39614081257132168796771975168
+#guard step? 1 1 1 0 = some ⟨215364474464724850219945858343 / 79228162514264337593543950336,
+  215364474464724850219945858343 / 79228162514264337593543950336⟩
+#guard step? 0 1 3 2 = some ⟨5, 5⟩
+#guard step? (-1) 1 1 0 = some ⟨1 / 2, 1⟩
+#guard step? (-1) (1 / 4) 1 2 = some ⟨5 / 4, 5 / 4⟩
+#guard step? (-1) 2 1 2 = some ⟨2, 2⟩
+#guard step? (-1) 3 1 1 = some ⟨1, 1⟩
+#guard step? 1 18 1 0 = none
+#guard step? 1 18 0 0 = some ⟨0, 0⟩
+#guard step? 0 (-1) 0 0 = none
+#guard step? 0 1 (-1) 0 = none
+#guard step? 0 1 0 (-1) = none
+
+private def originalPairOfSteps : Option (Envelope × Envelope) := do
+  let altered ← trial? waterSelection waterMeasurement protocol configuration waterRequest alteredTrace
+  let registered ← (WaterCarbonFeedbackRuns.check altered carbonTrial modelOriginal).toOption
+  let [(first, firstDefect), (second, secondDefect)] ← report registered .changedWater | none
+  let rate := upper registered.model
+  let firstBound ← step? rate (first.interval.2 - first.interval.1) 0 (weightedRadius registered.model firstDefect)
+  let secondBound ← step? rate (second.interval.2 - second.interval.1) firstBound.endpoint
+    (weightedRadius registered.model secondDefect)
+  return (firstBound, secondBound)
+
+#guard originalPairOfSteps = some
+  (⟨39461059310008090366834657175 / 79228162514264337593543950336,
+    39461059310008090366834657175 / 79228162514264337593543950336⟩,
+   ⟨196924219421682904838499865703 / 79228162514264337593543950336,
+    196924219421682904838499865703 / 79228162514264337593543950336⟩)
+
+#eval "Water–Carbon verified outward rounding, growth, zero, damping, growth refusal, and two original-path steps"
+
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Checked.original
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Model.rhs_cast
 #print axioms selected_original_model_recovers_exact_rhs
@@ -306,5 +341,9 @@ theorem zero_error_is_preserved (rate time : ℝ) : comparison rate 0 0 time = 0
 #print axioms negative_rate_contracts_incoming_error
 #print axioms negative_rate_retains_the_defect_equilibrium
 #print axioms zero_error_is_preserved
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackEnvelope.outward_ge
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackEnvelope.outward_lt
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackEnvelope.step_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackEnvelope.step_nonnegative
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
