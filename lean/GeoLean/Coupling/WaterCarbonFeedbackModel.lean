@@ -52,6 +52,7 @@ structure Operands where
   changed : Run
   endpointTolerance : ℚ × ℚ
   requiredResponse : Band
+  balanceTolerance : Option (ℚ × ℚ)
 
 def Operands.candidateResponse (operands : Operands) : ℚ :=
   operands.changedPeerEndpoint - operands.baselinePeerEndpoint
@@ -97,7 +98,7 @@ private def control? (value : Value) : Option (ℚ × Band) := do
   return (increment, response)
 
 private def protocol? (selected : Selection) (control : String) (value : Value) :
-    Option (ℚ × Band × Value × (ℚ × ℚ)) := do
+    Option (ℚ × Band × Value × (ℚ × ℚ) × Option (ℚ × ℚ)) := do
   let keys := ["format", "transfer_request_sha256", "receiver_input_sha256", "configuration_sha256",
     "model_sha256", "requests", "controls", "maximum_endpoint_error"]
   let balance := at? value "maximum_baseline_balance_error"
@@ -116,12 +117,9 @@ private def protocol? (selected : Selection) (control : String) (value : Value) 
   let bounds ← field? fields "maximum_endpoint_error" >>= object? states
   let tolerance ← statePair? nonnegative? water carbon (.object bounds)
   let bound ← field? bounds carbon
-  if let some balanceBounds := balance then
-    let byState ← object? states balanceBounds
-    let _ ← states.mapM fun name => field? byState name >>= nonnegative?
-    pure ()
-  else pure ()
-  return (increment, response, .object [("name", .string carbon), ("maximum_absolute_error", bound)], tolerance)
+  let balanceTolerance ← balance.mapM (statePair? nonnegative? water carbon)
+  return (increment, response, .object [("name", .string carbon), ("maximum_absolute_error", bound)],
+    tolerance, balanceTolerance)
 
 private def grid? (name : String) (horizon : Band) (value : Value) : Option (Value × List ℚ) := do
   let row ← object? ["name", "knots"] value
@@ -180,7 +178,7 @@ private def project (chosen : Value) (selected : Selection) (sources : Originals
   let .string control ← at? chosen "perturbed_state" | none
   let fieldIncrement ← at? chosen "registered_initial_increment" >>= rational? 4096
   let horizon ← at? chosen "window"
-  let (increment, response, carbonLimit, tolerance) ←
+  let (increment, response, carbonLimit, tolerance, balanceTolerance) ←
     decodeBytes (protocol? selected control) sources.protocol.bytes limits
   guard (increment = fieldIncrement)
   let baselineRequest ← decodeBytes some sources.baselineRequest.bytes limits
@@ -196,7 +194,7 @@ private def project (chosen : Value) (selected : Selection) (sources : Originals
   let newStart := orient control changed.opening
   guard (newStart.1 = baseStart.1 + increment ∧ newStart.2 = baseStart.2)
   return ⟨baseStart.1, baseStart.2, (orient control baseline.terminal).2,
-    (orient control changed.terminal).2, baseline, changed, tolerance, response⟩
+    (orient control changed.terminal).2, baseline, changed, tolerance, response, balanceTolerance⟩
 
 structure Checked {approved : Approved} {fieldSelection measurement : Original} {limits : Limits}
     (field : WaterCarbonFeedbackOriginals.Checked approved fieldSelection measurement limits)
