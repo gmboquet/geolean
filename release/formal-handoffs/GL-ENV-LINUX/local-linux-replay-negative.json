@@ -1,0 +1,45 @@
+{
+  "candidate_revision": "ca260f4447e87820429df95edff344c6668a3091",
+  "checker_build": "sha256:ae3227e4369b153a2ef3b7e4945d3f5f82ce61db18d04f51f3953f5662a67e8e",
+  "command": "python3 -B tools/replay_linux_environment.py --bundle \"$BUNDLE\" --expected \"$MANIFEST_PIN\" --compiler-sha256 \"$COMPILER_PIN\" --checker-build \"$CHECKER_PIN\" --lock-project \"$CHANGED_LOCK\" --destination \"$NEW_RESTORE_AND_PROOFS\" --seconds 240",
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "format": "geolean-linux-native-negative-replay/1",
+  "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "mutation": {
+    "byte_offset": 3239,
+    "changed_lock_sha256": "sha256:9f3a5058ebe750f7d6acbd676387814aca6a456d1a51856c95a2ae36b7843512",
+    "file": "lake-manifest.json",
+    "json_pointer": "/packages/8/rev",
+    "original": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "original_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "package": "mathlib",
+    "substituted": "e897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "network_evidence": {
+    "bytes": 323,
+    "path": "replay-network.log",
+    "sha256": "sha256:dcee31fcbec3e6c05cc28dd7f68c6ce4dd33ec6c92104c80ecac9d1aac3f79c0"
+  },
+  "observed": {
+    "destination_created": false,
+    "diagnostic": "Environment does not match selected project configuration: lake-manifest.json",
+    "diagnostics": {
+      "bytes": 1375,
+      "path": "current-negative.log",
+      "sha256": "sha256:27ac2419c4b2ff0bc331e74b81f609611a8fccdca2477cbdead5d09fcd4113fd"
+    },
+    "exit_code": 1,
+    "proof_compiler_runs": 0
+  },
+  "same_positive_replay": {
+    "bytes": 8468,
+    "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-replay-positive.json",
+    "sha256": "sha256:1c5a1919c87d7c76ed483ef52e822a3804beb50a51e65631e03640f7372bff88"
+  },
+  "selected_control": {
+    "bytes": 1205,
+    "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-fixture-negative.json",
+    "sha256": "sha256:87383342ed90bf183d3c6ef8af751b9aca0979419690bea9f7323a1b93e91f0f"
+  },
+  "task": "GL-ENV-LINUX-REPLAY-NEGATIVE"
+}
