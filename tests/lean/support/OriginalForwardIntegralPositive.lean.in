@@ -1,0 +1,60 @@
+import GeoLean.UQ.E2EForwardSource
+
+namespace OriginalForwardIntegralPositive
+
+open GeoLean.Dynamics.E2EForwardPublication
+open GeoLean.Dynamics.FEMReservoirSampling (physicalOutput)
+open GeoLean.UQ.E2EForwardSource
+open Set
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 360000000
+
+@DOCUMENTS@
+def pins : Custody := ⟨@PINS@⟩
+def original : OriginalDocuments :=
+  ⟨sourceBytes, executionBytes, numericalBytes, requestBytes, registrationBytes, publicationBytes⟩
+def bounds : GeoLean.FEM.MixedSquareReplay.RequestedBounds := ⟨1/6, 1/12, -47/24, 49/24⟩
+def result := replayBytes {} 8192 pins original bounds
+
+def expected : Projection :=
+  ⟨@EXPECTED@⟩
+
+private theorem exactProjection : result.map (fun replayed => replayed.forward.projection) = some expected := by
+  decide +kernel
+
+attribute [local irreducible] result
+
+private theorem accepted : result.isSome = true := by
+  simpa only [Option.isSome_map, Option.isSome_some] using congrArg Option.isSome exactProjection
+
+def selected : OriginalReplay := result.get accepted
+
+theorem selected_projection : selected.forward.projection = expected := by
+  have replayed : result = some selected := Option.eq_some_of_isSome accepted
+  have compared := exactProjection
+  rw [replayed, Option.map_some] at compared
+  exact Option.some.inj compared
+
+theorem original_continuous_integrals :
+    FromOriginal {} 8192 pins original selected ∧
+    GeoLean.E2EDiffusionMean.ExactMean selected.forward.model selected.forward.projection.mean ∧
+    physicalOutput selected.fem.packet ∈
+      Icc (selected.forward.projection.continuum.1 : ℝ) (selected.forward.projection.continuum.2 : ℝ) ∧
+    ∀ history ∈ selected.forward.reservoirs.histories,
+      ∃ slow fast, (history.name, slow, fast) ∈ selected.forward.projection.terminals ∧
+        IntegralEnclosure selected.forward.model selected.registration selected.fem.packet true 1 (1 / 2)
+          selected.forward.projection.mean history.slow selected.forward.projection.terminalTime slow ∧
+        IntegralEnclosure selected.forward.model selected.registration selected.fem.packet false 2 (-1 / 4)
+          selected.forward.projection.mean history.fast selected.forward.projection.terminalTime fast := by
+  have equation : result = some selected := Option.eq_some_of_isSome accepted
+  have horizon : 0 ≤ selected.forward.projection.terminalTime := by
+    rw [selected_projection]
+    norm_num [expected]
+  unfold result at equation
+  exact replay_certifies_continuous_integrals equation horizon
+
+#print axioms selected_projection
+#print axioms original_continuous_integrals
+
+end OriginalForwardIntegralPositive
