@@ -1,0 +1,388 @@
+{
+  "depends_on": [
+    "GL-W48-SCI01-CHANGE-14"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "next": {
+    "execute": "Expose the native replay via a GeoLean-owned command with independently pinned request, packet, canonical physics and attachment files. Retain the immutable originals, named proof source, object, measured compiler and the receipt together in a fresh destination. Exercise exact measured success and stale custody refusal.",
+    "task": "GL-W48-SCI01-CHANGE-16"
+  },
+  "observed": {
+    "measured_direct": {
+      "record_count": 8,
+      "report_sha256": "sha256:9b5a2f877429628555e887ace9f543aab8576fcebfbc2da1d5370c4452cf4e12",
+      "requested_eligible": true
+    },
+    "measurements_wrong_length": "null replay projection",
+    "native_original": {
+      "exact_report": {
+        "acquisitions": [
+          {
+            "content_digests": [],
+            "measurement_replayed": false,
+            "partition": "calibration",
+            "record_id": "calibration-top",
+            "role": "dated-chronology"
+          },
+          {
+            "content_digests": [],
+            "measurement_replayed": false,
+            "partition": "calibration",
+            "record_id": "calibration-bottom",
+            "role": "dated-chronology"
+          },
+          {
+            "content_digests": [],
+            "measurement_replayed": false,
+            "partition": "withheld",
+            "record_id": "withheld-middle",
+            "role": "dated-chronology"
+          },
+          {
+            "content_digests": [],
+            "measurement_replayed": false,
+            "partition": "withheld",
+            "record_id": "withheld-deep",
+            "role": "dated-chronology"
+          },
+          {
+            "content_digests": [],
+            "measurement_replayed": false,
+            "partition": "withheld",
+            "record_id": "withheld-shallow",
+            "role": "dated-chronology"
+          },
+          {
+            "content_digests": [],
+            "measurement_replayed": false,
+            "partition": "calibration",
+            "record_id": "calibration-lab-a",
+            "role": "fossil-observations"
+          },
+          {
+            "content_digests": [],
+            "measurement_replayed": false,
+            "partition": "withheld",
+            "record_id": "withheld-lab-b",
+            "role": "fossil-observations"
+          },
+          {
+            "content_digests": [],
+            "measurement_replayed": false,
+            "partition": "withheld",
+            "record_id": "withheld-missing-b",
+            "role": "fossil-observations"
+          }
+        ],
+        "affine_accuracy_checked": true,
+        "baseline_worlds": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "branch_digests": {
+          "coupled-physics": "sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b",
+          "dated-chronology": "sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d",
+          "fossil-observations": "sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1",
+          "historical-identification": "sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc"
+        },
+        "calibration_supports_inference": true,
+        "dated_controls_compatible": true,
+        "eligible_scopes": {
+          "empirical-scientific-discovery/v1": false,
+          "model-conditional-scientific-feedback/v1": true,
+          "production-decision/v1": false,
+          "training-reward/v1": false
+        },
+        "fossil_observations": [
+          {
+            "classification_compatible": true,
+            "compatible": true,
+            "observed_count_interval": {
+              "lower": 2,
+              "upper": 3
+            },
+            "record_id": "calibration-lab-a",
+            "support_mass": "5/8"
+          },
+          {
+            "classification_compatible": true,
+            "compatible": true,
+            "observed_count_interval": {
+              "lower": 2,
+              "upper": 2
+            },
+            "record_id": "withheld-lab-b",
+            "support_mass": "147/2048"
+          },
+          {
+            "classification_compatible": null,
+            "compatible": null,
+            "observed_count_interval": null,
+            "record_id": "withheld-missing-b",
+            "support_mass": null
+          }
+        ],
+        "held_out_forcing": {
+          "fast_state": "1/8",
+          "mapped_forcing": "2/1",
+          "micro_state_index": 1,
+          "source_digest": "sha256:49f7a6a6dfcdb3bbd862a08ee85faa2702d7e85dbf59429d25dc73f9bd5e2bf1",
+          "stage_index": 0,
+          "time": "1/4"
+        },
+        "horizon": {
+          "end": "1/2",
+          "start": "0/1"
+        },
+        "horizon_id": "coupled-stage-horizon/v1",
+        "inverse_forcing": {
+          "fast_state": "3/16",
+          "mapped_forcing": "3/1",
+          "micro_state_index": 2,
+          "source_digest": "sha256:380e5132f373d879081743a97e7b91cdb14800d8c63ec6e27e1d15c8a887728e",
+          "stage_index": 0,
+          "time": "1/2"
+        },
+        "maximum_useful_width": "1/10",
+        "request_id": "synthetic-composed-historical-investigation/v1",
+        "requested_eligible": true,
+        "requested_scope": "model-conditional-scientific-feedback/v1",
+        "resolution": "SOURCE_PREMISES_REQUIRED",
+        "retained_worlds": [
+          "climate-forcing"
+        ],
+        "shared_error_groups": [
+          "numerical/v1",
+          "closure/v1",
+          "shared-calibration/v1",
+          "sampling/v1",
+          "structural/v1"
+        ],
+        "status": "OPEN",
+        "study_sampling": "synthetic",
+        "target_enclosure": {
+          "lower": "1/1",
+          "upper": "1/1"
+        },
+        "target_id": "diversity-change",
+        "target_usefulness": "WITHIN_LIMIT",
+        "target_width": "0/1",
+        "trajectory_error": "10054581140656114670142612792255642518083533863938641227512595273093676651944237390508273785107187209582918627151412500894656156411969843/2175043200735817703584782847602530818673102018750523888773137414650245597001963474967646633791347034321596478318475581849600000000000000",
+        "unmet_obligations": []
+      },
+      "inputs": {
+        "physics": "sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b",
+        "request": "sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2",
+        "source": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+      },
+      "report_sha256": "sha256:945591def2b089e546c6aa4d90ebb9dac0d0dd4af8e73b423ba07d122b2286f8"
+    },
+    "stale_semantic_request_pin": "SCIENTIFIC_ORIGINAL_IDENTITY before proof generation"
+  },
+  "original_archive": {
+    "bytes": 28210,
+    "commit": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+    "path": "examples/e2e_geoscience/calibrated_history/compatible.json",
+    "repository": "SciCert",
+    "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+  },
+  "prior_binding": {
+    "bytes": 98562,
+    "path": "release/formal-handoffs/GL-W48-SCI01/local-scientific-chain-original-measurements.json",
+    "sha256": "sha256:8b0548f399e8b0d18ac11c4dd932dd723e589dd0cb92cdc5e158b61c97e5cd5b"
+  },
+  "remaining": [
+    "Owned command replay and durable complete measurement and refusal fixture custody.",
+    "Closed kernel evaluation and authoritative candidate-bound installation, external acquisition and physical authority."
+  ],
+  "result": "Add a bounded native replay API selecting the request, packet, canonical physics branch and acquisition originals by independent byte identities and emitting the exact typed conditional report.",
+  "scope": "The host measures a fixed roster of actual original bytes and verifier-derived preimages. The owned compiler verifies the per-input grammar witnesses and the theorem tying any accepted projection to the same original bytes. Executable Lean evaluates the scientific judgment and reports a scoped refusal for the length substitution. Closed proof of evaluation remains open after the monolithic kernel path exceeded its stack bound.",
+  "sources": [
+    {
+      "bytes": 10998,
+      "path": "geolean/core/scientific_chain_native.py",
+      "sha256": "sha256:41544065381e780535eea635e6add41a6397c12a7eb238fe4e95a468091815af"
+    },
+    {
+      "bytes": 8205,
+      "path": "lean/GeoLean/Proof/ScientificChainReplay.lean",
+      "sha256": "sha256:0836d60af80c0100109f77088ec25655972fe051a0523d0e1dc21218fc2c1292"
+    }
+  ],
+  "task": "GL-W48-SCI01-CHANGE-15",
+  "verification": {
+    "direct_checks": {
+      "archived": {
+        "diagnostics_sha256": "sha256:df3ce8aaae3cb84f8f422ef438376f5876762f6b4629bd7cbebce94322796043",
+        "proof_object_sha256": "sha256:33a549705fb3612b79c076d2905a1280634aed0ba48b038d5393aea6a8f966d9",
+        "proof_source_sha256": "sha256:83d6de652e1de0640d37f1548c7ed6e16ea9eabe99287bf7ad0dfca206b1f32f"
+      },
+      "original_measurements": {
+        "diagnostics_sha256": "sha256:d914e3a110aa22b506f443cde575c4a4f9a49b791b0b4a138d5ee1ab0750d438",
+        "proof_object_sha256": "sha256:55767230aaeff421c1ded26ee22ab07ca24450172dab3df2fddc72e3e93265ee",
+        "proof_source_sha256": "sha256:81669a5d6a415595383c5d4777a62d4e2757a1357e7e7651817e5813f4e8a8df"
+      },
+      "wrong_length": {
+        "diagnostics_sha256": "sha256:5f4843cf3d8cd56589b409335affb156839ffd06562b8d8ad55a22528278c8be",
+        "proof_object_sha256": "sha256:63f05d8ac5bdecdbfa0dab0d84674542b423a88ff1253bde30765d7f193da57c",
+        "proof_source_sha256": "sha256:0b336fdd4120257c2649622532693093d60c824a04825505bc1fe38980e870c2"
+      }
+    },
+    "owned_entry_point": "geolean.core.scientific_chain_native.replay",
+    "owned_original": {
+      "checker_build": "sha256:9e733de4e7f507901dc9d1e630886da73e8b99e104b176ebedc686bdaad3b30d",
+      "compiler_execution_sha256": "sha256:5b32c0d558b271f51ed81d199dfa3601ba79f7e16d10696ced418fbdad8c895b",
+      "input_audits": {
+        "ScientificChainInput.originalsAndReplaySoundness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "input_command": {
+        "arguments": [
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "<proof-object>",
+          "<proof-source>"
+        ],
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "returncode": 0
+      },
+      "method_audits": {
+        "GeoLean.Proof.ScientificChainMeasurements.CheckedAcquisitions.source_meaning": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.ScientificChainReplay.Replayed.original_identity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.ScientificChainReplay.Replayed.report_premises": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.ScientificChainSource.CheckedAffinePhysics.source_meaning": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.ScientificChainSource.CheckedFossilStudy.source_meaning": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "method_sources": {
+        "GeoLean/Dynamics/AffineMultirateSource.lean": "sha256:7bee4857e2d0f173a510310d8a9b9c4a01e5e36ea46ea0a2ef8c7c14ccb1c746",
+        "GeoLean/General/TemporalTargetSource.lean": "sha256:77bd57b03c7ea257663fbd476a406e48ecb596eb8fc3905db2108910b1d7b5cc",
+        "GeoLean/Historical/IdentificationSource.lean": "sha256:0161d3790074b237ca0f48296e932a9a5958b6967be2973aa449c272e9d5ea5e",
+        "GeoLean/Nonlinear/AffineMultirate.lean": "sha256:41c0e9c94ac988085170f28545e780d6234ae26b3084236ef4a4887adda7b764",
+        "GeoLean/Nonlinear/RationalGronwall.lean": "sha256:fa2e479bf7addabdbd003e2e70a5fbf284ee9e12155d3fa2bf72d52dd8d6729d",
+        "GeoLean/Proof/ControlledStudy.lean": "sha256:67e11a643ec63cd56ea987ace0259138a8021716254bf21d1dc004d4f79ca293",
+        "GeoLean/Proof/ControlledStudyOriginals.lean": "sha256:f691b99ef1e557daf07a15688e88f2de31ece7a6c978ccdca94990426d455ea6",
+        "GeoLean/Proof/FossilObservationSource.lean": "sha256:6a32251570847afa97511578a494f3781a1fc17b4b86bfe960bfc85f2e70cfeb",
+        "GeoLean/Proof/ScientificChainMeasurements.lean": "sha256:f37719da593e7765b96d44f479a9c4839e74c499adc9c9d9f1b34f77b054de67",
+        "GeoLean/Proof/ScientificChainReplay.lean": "sha256:0836d60af80c0100109f77088ec25655972fe051a0523d0e1dc21218fc2c1292",
+        "GeoLean/Proof/ScientificChainSource.lean": "sha256:d632b2358b568010b2eace41d122764e4d1c68c5edcf4dc3eb565a38c7cf8227",
+        "GeoLean/UQ/HistoricalUQ.lean": "sha256:c39852af422060d40054acb192aa06d735246c4aa4c2c386b85bfe1ffb082832",
+        "GeoLean/UQ/HistoricalUQSource.lean": "sha256:d68e54deb762cad138f5a07b19d3d132c9180211fea11ffe080446464b7ce7c5",
+        "GeoLean/Validation/SharedBiasIntersection.lean": "sha256:e607433358be3e07caafb9130f08b7a00c706fd247afac9da55beccdc1a53b45",
+        "GeoLean/Validation/SharedSystematicConsistency.lean": "sha256:1e245006a724b0f2aebf5e832c633f3c8fbd9dd4e877fc9db7668fad2f93ef56",
+        "GeoLean/Wire/CanonicalCompleteness.lean": "sha256:776c173eecc145569b001d48054d20ebcc0ebeeb6451e9b86e2bbaffed7f8513",
+        "GeoLean/Wire/CanonicalEncoding.lean": "sha256:67bab50314a6b46ee6a6ccb39a4bbd1c0ae55e841c630bb9092ab21c4e451817",
+        "GeoLean/Wire/CanonicalRuntime.lean": "sha256:c237b397807fd32ed97a5c58e7bca810c6e82cc13f945088ce85a96d7b3e0588",
+        "GeoLean/Wire/CanonicalSort.lean": "sha256:7fb1e2e9ef8658eb772d41cbd4c40f10822e7389015a738d8c509314ccabcd38",
+        "GeoLean/Wire/CanonicalValue.lean": "sha256:923759ba1930d84dadce236c9ffc281b16008425ae09dc30f1f3ea73f20f44ba",
+        "GeoLean/Wire/CompletenessSupport.lean": "sha256:81304a16682acc61fb9a5c86af967a2bd8554ba2dabe72c01fb9f73731d5aee2",
+        "GeoLean/Wire/ContainerCompleteness.lean": "sha256:b6028a423d61ba242e6a05d6c64b30a757f112faed977223cbb9b09394dc6b65",
+        "GeoLean/Wire/DecimalGeneration.lean": "sha256:0e877fbb1add6fcc703513b60b2cff31d3801f049ee97bfd153bb051f7013747",
+        "GeoLean/Wire/DocumentAssembly.lean": "sha256:e82c44cb74f0591f2461fc10b57af13b74483c7a91465d1058cc32961e0497da",
+        "GeoLean/Wire/Fields.lean": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
+        "GeoLean/Wire/FormalGrammar.lean": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+        "GeoLean/Wire/GrammarAscii.lean": "sha256:fb52f09aa739646afab52faef6a02d72c4c4a5bf420a49be0174b7906ed4d32b",
+        "GeoLean/Wire/GrammarCompleteness.lean": "sha256:e9a0e95cedd33ba38b02c961bb71c783b69672cff57ef94a463fb9064607f2d5",
+        "GeoLean/Wire/GrammarLemmas.lean": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36",
+        "GeoLean/Wire/Graph/AttachmentBinding.lean": "sha256:68e0ad04d519c93fc089c13a4202c5c95f319e4afaa64caf37fe2c1183be7148",
+        "GeoLean/Wire/Graph/BoundedPaths.lean": "sha256:579d60054aad3feac00a99e0727d80a3ea58744659864f43ae118401e9dbb334",
+        "GeoLean/Wire/Graph/BoundedRank.lean": "sha256:53e38e1d2f69af1ec70edc65356b580e1d7165f29e74ab1c80e37da9d4ab62c4",
+        "GeoLean/Wire/Graph/CachedRoot.lean": "sha256:33f9d2059b9075102f2a2084ac8377a2fffd3c1adc7f3c3ecdc47333621e33dc",
+        "GeoLean/Wire/Graph/CanonicalPresentation.lean": "sha256:8f46a0beae411acbde36fc49953b5d7f09008563234b0433da7564a666d825f5",
+        "GeoLean/Wire/Graph/EnvelopeCodec.lean": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542",
+        "GeoLean/Wire/Graph/EnvelopeTypes.lean": "sha256:b2933e0e39fad5524eb48f0b231241e80434cf30b4c23bef0992fe862afec9de",
+        "GeoLean/Wire/Graph/FinitePaths.lean": "sha256:bc7ccbd359d25d4ba52e494d6ed50b6f0522266bb4fe82928e09ff46589a2a7f",
+        "GeoLean/Wire/Graph/GeneratedRoot.lean": "sha256:92d54d0c31b44b1db66d2b46c34d3539536e23028cc390fd2ff419e13dfd2e7a",
+        "GeoLean/Wire/Graph/GeneratedView.lean": "sha256:6666f7c8cadfc185c2b2f2037fa10f17f6e32e2c615394e25a7196e814dbfdb9",
+        "GeoLean/Wire/Graph/GraphView.lean": "sha256:01b1f7c5be9c08fde7a205146c82c235e9575d72589519d8ef156139c4801316",
+        "GeoLean/Wire/Graph/Inventory.lean": "sha256:2907eeed916f41648363f449c66d1e65fc88c5c47139daf026a0e15a247fac82",
+        "GeoLean/Wire/Graph/ReferenceBinding.lean": "sha256:c60b263857378e72ded1cfb0ef9d0ccb08a41e3a1de8e8b594278aa928382f8e",
+        "GeoLean/Wire/Graph/ReferenceNodes.lean": "sha256:dfed6b1245c578c4ecd153d7a3854350032b35a8aa100bfdbaa6f7f55954bcc2",
+        "GeoLean/Wire/Graph/RootGraph.lean": "sha256:92870aa523006fb729813236d1af9951ddb72bd3b605e9962aa2fd3af898915e",
+        "GeoLean/Wire/Graph/TypedPaths.lean": "sha256:086dc444dc614158d815e90c75da909d30874afe6c0db76ee0b99b669cb3d486",
+        "GeoLean/Wire/Graph/UniqueAdjacency.lean": "sha256:f40f98f3cae971e525e9519ebcee3df9e7cda75ddc9a4eb195b68e0934513595",
+        "GeoLean/Wire/LexicalCompleteness.lean": "sha256:27a0b9bb52a4c0735503914ec2268434031bc62cac6585a434548a3650f9c50d",
+        "GeoLean/Wire/NormalizationResources.lean": "sha256:74e78c13272a026583b2559b5ce2d2a8e6677bd8b6a8bd1f23be40f0c8855364",
+        "GeoLean/Wire/ParserSoundness.lean": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+        "GeoLean/Wire/RationalText.lean": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+        "GeoLean/Wire/RecursiveSoundness.lean": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640",
+        "GeoLean/Wire/RenderingGrammar.lean": "sha256:68084efb54e20fad8dcacdf0aa797900195261abee27021e5561372bbf5d3e61",
+        "GeoLean/Wire/RenderingSize.lean": "sha256:c7fe064daa2358808b176beb6260f48294d43f6c29c9d0e3a3d8719d16ed1c49",
+        "GeoLean/Wire/ResourceSoundness.lean": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72",
+        "GeoLean/Wire/StrictJson.lean": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43",
+        "GeoLean/Wire/ValueEquality.lean": "sha256:bbbdfe61d67b6a629468dba0d14561ab805e863842a0e98bbe9b74608249aecc"
+      },
+      "proof_environment": {
+        "external_tcb": [
+          "Python runtime and dependencies",
+          "host OS, loader and hardware"
+        ],
+        "file_bytes": 4866252655,
+        "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+        "imported_binaries_in_tcb": true,
+        "inventory_entries": 46422,
+        "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+        "platform": {
+          "machine": "arm64",
+          "system": "Darwin"
+        },
+        "publisher_authentication_established": false,
+        "source_rebuild_established": false,
+        "trust_mode": "measured-binary-TCB",
+        "validation": "complete inventory before and after verification session"
+      },
+      "proof_object_sha256": "sha256:445f3122f604ebc973a8041c2669a866dc2137ecad6c50fa6379d8aa2f97400a",
+      "proof_source_sha256": "sha256:83d6de652e1de0640d37f1548c7ed6e16ea9eabe99287bf7ad0dfca206b1f32f",
+      "registry": "sha256:002d5544a2cc4afce267861437f718a67244003b7cddf3a44ac59c7022beb76f"
+    },
+    "theorem": "ScientificChainInput.originalsAndReplaySoundness"
+  }
+}
