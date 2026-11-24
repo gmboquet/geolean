@@ -40,9 +40,15 @@ theorem conditional_type_and_effects :
     (decodeTerm 2 branchContext branch).map (fun result => (result.type, result.term.effects)) =
       some (.quantity length, [.observed "selection", .calibration "scale", .latent "value"]) := by decide +kernel
 
+theorem larger_fuel_preserves_checked_conditional {result : TypedWire branchContext branch}
+    (accepted : decodeTerm 2 branchContext branch = some result) :
+    decodeTerm 32 branchContext branch = some result :=
+  decodeTerm_increase_fuel accepted (by decide)
+
 #print axioms arithmetic_types
 #print axioms dimension_arithmetic_types
 #print axioms comparison_type
 #print axioms conditional_type_and_effects
+#print axioms larger_fuel_preserves_checked_conditional
 
 end GeoLean.TermWireRegistryFixture

@@ -251,6 +251,20 @@ theorem decodeTerm_unknown_call {fuel Γ symbol args} (unknown : ¬ RegisteredTe
   | none => rfl
   | some result => exact (unknown result.source.call_registered).elim
 
+/-- More syntax fuel preserves the complete checked result, including its
+    type, elaborated term, and exact original-source witness. -/
+theorem decodeTerm_increase_fuel {fuel larger Γ input} {result : TypedWire Γ input}
+    (accepted : decodeTerm fuel Γ input = some result) (more : fuel ≤ larger) :
+    decodeTerm larger Γ input = some result := by
+  cases source : decodeRaw fuel input with
+  | none => simp [decodeTerm, source] at accepted
+  | some raw =>
+    obtain ⟨replayed, decoded, same⟩ :=
+      decodeRaw_complete raw.property larger (lt_of_lt_of_le (decodeRaw_height source) more)
+    have extended : decodeRaw larger input = some raw :=
+      decoded.trans (congrArg some (Subtype.ext same))
+    simpa only [decodeTerm, source, extended] using accepted
+
 /- Successful source-bound terms can be interpreted only with their exact Γ/τ.
    Safe is still an explicit obligation; decoding does not discharge division. -/
 theorem decoded_evaluation {Γ input} (result : TypedWire Γ input) {K}
@@ -267,6 +281,7 @@ theorem decoded_evaluation_noninterference {Γ input} (result : TypedWire Γ inp
 #print axioms decodeRaw_sound
 #print axioms binary_complete
 #print axioms decodeRaw_complete
+#print axioms decodeTerm_increase_fuel
 #print axioms decodeTerm_sound
 #print axioms decodeTerm_complete
 #print axioms decodeRaw_height
