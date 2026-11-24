@@ -1,0 +1,95 @@
+{
+  "application_boundary": "Only synthetic request and original-shape result bytes enter the fixture. The independent arithmetic enumerates exact shared-offset breakpoints and runs no SciCert code or official perimeter input.",
+  "audit_log_sha256": "sha256:8619fa786796c6a5b8608c2923f4aee5fee41559d2e6e2971cb633ba31243f65",
+  "candidate": "2629fb67fbe4348f911032430bed741a90f95296",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_LIB/GeoLean/Wildfire/R02/SharedOriginPerimeterFixture.olean",
+    "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/fixtures/SharedOriginPerimeterFixture.lean"
+  ],
+  "depends_on": [
+    "GL-PILOT-WILDFIRE-R02-SCOPE"
+  ],
+  "fixture": "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/fixtures/SharedOriginPerimeterFixture.lean",
+  "fixture_object_sha256": "sha256:da6e6fad2dbff909c7e87b149d731fe2f06a64400631c43523d0223acfd53185",
+  "fixture_stdout": "GeoLean.Wildfire.R02.SharedOriginPerimeterFixture.Outcome.accepted\n  4\n  (3, 6)\n  (GeoLean.Wildfire.R02.SharedOriginPerimeterMAE.Decision.rejected)\n",
+  "independent_expected": {
+    "combined_target_radius_acres": "1/1",
+    "conditional_status": "REJECTED",
+    "empirical_decision": "OPEN",
+    "independently_shifted_lower_mae_acres": "1/1",
+    "nominal_mae_acres": "4/1",
+    "shared_mae_acres": [
+      "3/1",
+      "6/1"
+    ],
+    "shared_origin_radius_acres": "3/1",
+    "synthetic_signed_errors_acres": [
+      "-6/1",
+      "2/1"
+    ],
+    "tolerance_acres": "2/1"
+  },
+  "named_source_audit": {
+    "GeoLean.Wildfire.R02.SharedOriginPerimeterMAE.Checked.mae_enclosed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Wildfire.R02.SharedOriginPerimeterMAE.Checked.rejected_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Wildfire.R02.SharedOriginPerimeterMAE.sharedReleaseCancels": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_exit": 0,
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/fixtures/SharedOriginPerimeterFixture.lean": {
+      "bytes": 1288,
+      "sha256": "sha256:4cdb4f294f366870159a46fbb6a327a159ae8217d4b5a7c1c3cf444a41f75ea9"
+    },
+    "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/fixtures/request.json": {
+      "bytes": 888,
+      "sha256": "sha256:de5bb4d26218b7b2a8449818dab51cd368e16e679f7a71492093f9de3820fc3a"
+    },
+    "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/fixtures/result.json": {
+      "bytes": 2390,
+      "sha256": "sha256:7aa43301d476664d289f893b10ae9a5125a0aec7651a2414378372699c1bfbfb"
+    }
+  },
+  "runtime_guard": "nominal MAE 4, shared MAE [3,6], conditionally rejected at tolerance 2",
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "correction": "Independent per-row offsets allow lower MAE 1, rather than 0, for the prescribed synthetic radii.",
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/local-shared-origin-perimeter-mae-scope.json",
+    "registration_revision": "cd28280c4458b0f7a9be28b4cf3d928a8f87adf5",
+    "revision": "c8455693232788aa39e78e18f1f6776845971511",
+    "sha256": "sha256:58739067f3334f67ccb6cbdaa221fb74a4c2989c9758deae505dae5fb7404a08",
+    "task": "GL-PILOT-WILDFIRE-R02-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "task": "GL-PILOT-WILDFIRE-R02-FIXTURE-POSITIVE"
+}
