@@ -238,6 +238,13 @@ private def profileCertificate : JointRiskProfileSource.OriginalCertificate (raw
   ⟨profileDeclaration, profileResult, by decide +kernel, by decide +kernel, rfl, by decide +kernel,
     by decide +kernel, by decide +kernel⟩
 
+theorem original_five_channel_report_is_admitted :
+    (JointRiskProfileSource.replay (raw profileRequest) (raw profileReport) limits).toOption.isSome = true :=
+  JointRiskProfileSource.replay_admitted_iff.mpr
+    ⟨profileCertificate.selected, profileCertificate.report, profileCertificate.original_request,
+      profileCertificate.original_report, profileCertificate.exact_scope, profileCertificate.valid,
+      profileCertificate.failure_exact, profileCertificate.coverage_exact⟩
+
 private def acceptsProfile : Bool :=
   match JointRiskProfileSource.replay (raw profileRequest) (raw profileReport) limits with
   | .ok checked => decide (checked.selected = profileDeclaration ∧ checked.report = profileResult)
@@ -366,6 +373,7 @@ private def orderedCalibration := calibrationJson leftBranch leftFamily leftWarr
   (profileReport.replace r#""success_lower":"# r#""actual_study_sampling":"proved","success_lower":"#) == some .reportRejected
 #guard profileRefusal profileReport profileReport == some .requestRejected
 
+#print axioms original_five_channel_report_is_admitted
 #print axioms original_five_channel_probability_bounds
 #print axioms original_selector_refusal_is_retained
 #print axioms original_selects_registered_left_branch
