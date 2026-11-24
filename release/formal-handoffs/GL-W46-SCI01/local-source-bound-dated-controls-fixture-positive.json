@@ -1,0 +1,63 @@
+{
+  "base_fixture": {
+    "bytes": 37003,
+    "path": "tests/lean/accept/DatedControlReading.lean",
+    "revision": "850a3a140e75acd9a549b3bbaa8cc5e4c7e6d594",
+    "sha256": "sha256:de30f9443f9f5a513dc96a2dc2a3668b35ecaa539f694617b8f5b13d2250e495"
+  },
+  "depends_on": [
+    "GL-W46-SCI01-SCOPE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "measured_roster": {
+      "bytes": 76144,
+      "path": "release/formal-handoffs/GL-W46-SCI01/local-source-bound-dated-controls-ready.json",
+      "revision": "a3c14a76ac0a895c0924c2745dc6615121dfdc83",
+      "sha256": "sha256:989468da4b3154f82e33e64bc011854516ac9b49d2566dcffd93d44e0b23c0ab"
+    },
+    "selected_direct_external_count": 33,
+    "selected_owned_import_count": 75
+  },
+  "expected": {
+    "bias_derivation": "At depth 1 and shared parameter 0, the archive evaluates to 2940 years BP. Subtracting lab, reservoir and archive age from the alternate 3000 years projects [−6,5], which intersects [−7,−6] at −6. The primary projection [−1961,−948] misses [−3,4]. Any assignment containing the primary choice is adverse.",
+    "branch_roster": "Two independent controls each have two alternatives. Their Cartesian roster has four assignments and is identical on the authorized calendar and BP axes.",
+    "contact_derivation": "At depth 2 the older side is 2960 + 15 and the younger side is 2950 + 10. Both sides at depth 4 are 2980 + 15.",
+    "coordinate_conversion": "1950 − 1000 × BP1950-kyr. The primary alternatives [1,2] become calendar [−50,950]. The alternate 3 becomes calendar −1050.",
+    "three_true_guards": "Complete branch agreement, an alternate/alternate shared signed bias of −6 years, and original contact gaps of 15 and 0 years at parameter 1."
+  },
+  "fixture": {
+    "bytes": 369,
+    "path": "release/formal-handoffs/GL-W46-SCI01/fixtures/calendar-bp-agreement.lean.inc",
+    "sha256": "sha256:24982ce06b4cd99568d9add152d51bfd9ac3040abea7ecc0a1aa070185c83296"
+  },
+  "format": "geolean-dated-controls-scoped-fixture/1",
+  "generation": {
+    "insert_fragment_before": "end GeoLean.DatedControlReadingFixture",
+    "lean_arguments": [
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "<fresh object>",
+      "<generated source>"
+    ],
+    "separator_after_fragment": "one additional LF"
+  },
+  "historical_replay": {
+    "bytes": 50484,
+    "path": "release/formal-handoffs/GL-W46-SCI01/local-source-bound-dated-controls-replay-positive.json",
+    "revision": "419d0b1cdd0bf9546a3130ebbf045c8eaaa55aa3",
+    "sha256": "sha256:629114e602ba74b425fc09ad91059991231d1a9cfa00dbbf0ffea1ee5fb9c43a"
+  },
+  "observed_fixture": {
+    "compiled_object_sha256": "sha256:9a8573ac51bb6889823ba7b01c3175cc27ef05b7dc21b8496d57d724344c22ed",
+    "diagnostics_sha256": "sha256:d3c8b08f443195d1df7e8b4d44d54f1fb33949d07975c33c987e473d93efd19a",
+    "exit_code": 0,
+    "generated_source_sha256": "sha256:10a6e02b7036aa59fe12fc7925da5a651b3f7cb5f4499a2361ac6db6ae007427",
+    "true_checks": 3
+  },
+  "scope": "Synthetic dated-control inputs use simulated host source pins. Physical epoch adoption, dated laboratory and survey originals, custody and independent validation are outside this fixture.",
+  "task": "GL-W46-SCI01-FIXTURE-POSITIVE"
+}
