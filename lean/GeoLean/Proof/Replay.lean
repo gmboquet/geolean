@@ -108,6 +108,50 @@ theorem Checked.bound_identities {hash packet requestBytes limits bits formulaFu
         List.mem_map.mpr ⟨entry, member, rfl⟩
       exact checked.hashes (objectRequest entry) (by rw [← exactRequests]; simp [found])
 
+/-- The typed unit FEM mean retains the original program, request, declarations,
+active assumptions and measured preimages used to check the numerical and
+statistical branches. Its denotation applies under those same assumptions. -/
+theorem Checked.unitFEMMean_root_sound {hash packet requestBytes limits bits formulaFuel graphFuel inputs}
+    (checked : Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs)
+    {d : Nat} {claim : GeoLean.Scientific.UnitFEMMean.Claim}
+    (requested : checked.request.claim = .atom (.unitFEMMean d claim)) :
+    (∃ program, Grammar.ByteDocument packet program ∧ Grammar.Admissible limits packet program ∧
+      view? bits formulaFuel graphFuel checked.request program = some checked.view) ∧
+    (∃ request, Grammar.ByteDocument requestBytes request ∧ Grammar.Admissible limits requestBytes request ∧
+      request? bits formulaFuel request = some checked.request) ∧
+    checked.view.raw.roots[checked.request.index]? = some checked.request.reference ∧
+    checked.root.node.reference = checked.request.reference ∧
+    checked.root.node.claim = .atom (.unitFEMMean d claim) ∧
+    (∀ id, id ∈ checked.root.node.assumptions ↔ id ∈ checked.request.assumptions) ∧
+    (∃ state, visit bits formulaFuel graphFuel checked.view.raw checked.request.reference ⟨[], []⟩ = some state ∧
+      checked.view.selected.declarations = state.declarations ∧
+      checked.view.selected.nodes = state.nodes) ∧
+    hash packet = checked.request.source ∧
+    hashRequests packet checked.request checked.view.raw inputs = some checked.requests ∧
+    HashesConfirmed hash checked.requests ∧
+    checked.view.inventory.declarations.length + checked.view.inventory.nodes.length =
+      checked.view.raw.entries.length ∧
+    (buildNodes checked.view.inventory.declarations inputs checked.leaves checked.view.inventory.nodes []).isSome = true ∧
+    (Logic.holds Program.atomMeaning (Program.assumption checked.view.selected.declarations)
+      checked.request.assumptions () → claim.denotation d) := by
+  obtain ⟨program, request, hashes⟩ := checked.source_meaning
+  have admittedProgram := program
+  obtain ⟨_, _, _, decoded⟩ := admittedProgram
+  simp [view?, Option.bind_eq_some_iff] at decoded
+  obtain ⟨raw, _, selected, selectedRoot, inventory, _, admitted⟩ := decoded
+  obtain ⟨originalIndex, _, originalSelection⟩ := Source.selectRoot_source selectedRoot
+  have selectedInventory : checked.view = ⟨raw, selected, inventory⟩ := admitted.2.symm
+  refine ⟨program, request, ?_, checked.root.exact_reference, checked.root.exact_claim.trans requested,
+    checked.root.effects, ?_, checked.bound_identities.1, checked.exact_preimages, hashes, ?_,
+    checked.inventory_valid, ?_⟩
+  · simpa only [selectedInventory] using originalIndex
+  · simpa only [selectedInventory] using originalSelection
+  · simpa only [selectedInventory] using admitted.1
+  · intro active
+    have meaning := checked.sound active
+    rw [requested] at meaning
+    exact meaning
+
 /-- Reuse the checked proof under another digest provider on the same retained preimages. -/
 def Checked.rebindHash {hash replacement : List UInt8 → String}
     {packet requestBytes limits bits formulaFuel graphFuel inputs}
@@ -134,5 +178,6 @@ theorem Checked.rebound_sound {hash replacement : List UInt8 → String}
   (checked.rebindHash agree).sound
 
 #print axioms Checked.rebound_sound
+#print axioms Checked.unitFEMMean_root_sound
 
 end GeoLean.Proof.Replay
