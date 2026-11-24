@@ -183,7 +183,7 @@
   },
   "fixture": {
     "bytes": 3262,
-    "path": "tests/lean/accept/TimeGeologySupport.lean",
+    "path": "tests/lean/support/TimeGeologySupport.lean",
     "sha256": "sha256:602ef7d0e1d985a2064d9dd7a7e7dd2a40b280bf862f79f98ce188cdd06c040f"
   },
   "format": "geolean-time-geology-positive-fixture/1",
