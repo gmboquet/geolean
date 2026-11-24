@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackContinuation
+import GeoLean.Coupling.WaterCarbonFeedbackRunContinuation
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -381,16 +381,18 @@ private theorem baseline_field (t : ℝ) : reconstructedModel.rhsReal (baselineP
   apply Prod.ext <;>
     norm_num [reconstructedModel, Model.rhsReal, Term.evalReal, baselinePath] <;> ring
 
-private theorem baseline_equation : EquationInBox reconstructedModel baselinePath (duration first : ℝ) := by
-  refine ⟨?_, ?_⟩
-  · apply Continuous.continuousOn
-    unfold baselinePath
-    fun_prop
-  · intro t _ _
-    rw [baseline_field]
-    have rate := (hasDerivAt_id t).div_const (1200 : ℝ)
-    have derivative := (rate.const_add 10).prodMk (rate.const_add 7)
-    exact derivative.hasDerivWithinAt
+private theorem baseline_continuous : Continuous baselinePath := by
+  unfold baselinePath
+  fun_prop
+
+private theorem baseline_derivative (t : ℝ) :
+    HasDerivAt baselinePath (reconstructedModel.rhsReal (baselinePath t)) t := by
+  rw [baseline_field]
+  have rate := (hasDerivAt_id t).div_const (1200 : ℝ)
+  exact (rate.const_add 10).prodMk (rate.const_add 7)
+
+private theorem baseline_equation : EquationInBox reconstructedModel baselinePath (duration first : ℝ) :=
+  ⟨baseline_continuous.continuousOn, fun t _ _ => (baseline_derivative t).hasDerivWithinAt⟩
 
 theorem original_baseline_cannot_exit_the_first_tube :
     SegmentEnclosure reconstructedModel first ⟨0, 0⟩ (onSegment baselinePath first) := by
@@ -413,6 +415,34 @@ theorem original_baseline_carries_the_endpoint_error_to_the_next_knot
   have inherited := shared_knot_error (after := second) (by decide +kernel) rfl rfl
     original_baseline_cannot_exit_the_first_tube axis
   simpa only [Rat.cast_zero] using inherited
+
+open GeoLean.Coupling.WaterCarbonFeedbackRunContinuation
+  (PathSpec EquationOnHorizon HorizonEnclosure enclose_horizon)
+open GeoLean.Coupling.WaterCarbonFeedbackTransport (transportPath_sound)
+
+private theorem baseline_spec : PathSpec [first, second] (0, 3600) (10, 7) (13, 10) := by
+  refine ⟨⟨rfl, rfl, trivial⟩, ?_, rfl, rfl⟩
+  intro row member
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at member
+  rcases member with rfl | rfl <;> decide +kernel
+
+private theorem all_baseline_equations : EquationOnHorizon reconstructedModel baselinePath (0, 3600) :=
+  ⟨baseline_continuous.continuousOn, fun t _ _ => (baseline_derivative t).hasDerivWithinAt⟩
+
+theorem original_baseline_enclosed_through_final_knot :
+    HorizonEnclosure reconstructedModel baselinePath [first, second]
+      (transportPath reconstructedModel [first, second]) (0, 3600) (13, 10) := by
+  apply enclose_horizon firstStability baselinePath baseline_spec (transportPath_sound firstStability [first, second])
+    (by decide +kernel) all_baseline_equations
+  simp [baselinePath, Point.real]
+
+theorem original_baseline_uses_the_retained_terminal_radius (axis : WaterCarbonFeedbackStock.State) :
+    |component axis (baselinePath 3600 - Point.real (13, 10))| ≤ scale reconstructedModel axis * (0 : ℝ) := by
+  obtain ⟨radius, chosen, enclosed⟩ := original_baseline_enclosed_through_final_knot.terminalError
+  have zero : (transportPath reconstructedModel [first, second]).finalRadius = some 0 := by decide +kernel
+  rw [zero] at chosen
+  rw [← Option.some.inj chosen] at enclosed
+  simpa only [Rat.cast_zero, Rat.cast_ofNat] using enclosed axis
 
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Checked.original
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Model.rhs_cast
@@ -455,5 +485,10 @@ theorem original_baseline_carries_the_endpoint_error_to_the_next_knot
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackContinuation.shared_knot_error
 #print axioms original_baseline_cannot_exit_the_first_tube
 #print axioms original_baseline_carries_the_endpoint_error_to_the_next_knot
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackRunContinuation.PathSpec.covers
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackRunContinuation.enclose_horizon
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackRunContinuation.registered_enclosed
+#print axioms original_baseline_enclosed_through_final_knot
+#print axioms original_baseline_uses_the_retained_terminal_radius
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
