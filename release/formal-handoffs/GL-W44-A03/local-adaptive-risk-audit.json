@@ -1,0 +1,309 @@
+{
+  "candidate_revision": "114f3233e678eed9f453d53c4f70f674cd91e40c",
+  "depends_on": [
+    "GL-W44-A03-REPLAY-POSITIVE",
+    "GL-W44-A03-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "exact_propositions": {
+    "continuous_counterexample": {
+      "checked_statement": "GeoLean.AdaptiveRiskUseFixture.exact_failure_exceeds_both_fixed_candidate_risks : GeoLean.Statistics.UniformUnit.law.real\n      (GeoLean.AdaptiveRiskUseFixture.selector\u271d.issuedFailure GeoLean.AdaptiveRiskUseFixture.resolve\u271d) =\n    3 / 20 \u2227\n  1 / 20 <\n      GeoLean.Statistics.UniformUnit.law.real\n        (GeoLean.AdaptiveRiskUseFixture.selector\u271d\u00b9.issuedFailure GeoLean.AdaptiveRiskUseFixture.resolve\u271d\u00b9) \u2227\n    1 / 10 <\n      GeoLean.Statistics.UniformUnit.law.real\n        (GeoLean.AdaptiveRiskUseFixture.selector\u271d\u00b2.issuedFailure GeoLean.AdaptiveRiskUseFixture.resolve\u271d\u00b2)",
+      "declaration": "GeoLean.AdaptiveRiskUseFixture.exact_failure_exceeds_both_fixed_candidate_risks"
+    },
+    "deduplicated_risk": {
+      "checked_statement": "GeoLean.AdaptiveRiskUseFixture.repeated_original_has_one_ticket : GeoLean.AdaptiveRiskUseFixture.declared\u271d.riskPlan.total =\n    3 / 20 \u2227\n  GeoLean.Statistics.DependentRiskSource.eventUnion GeoLean.AdaptiveRiskUseFixture.resolve\u271d\n      (GeoLean.AdaptiveRiskUseFixture.repeatedUse\u271d.event :: GeoLean.AdaptiveRiskUseFixture.declared\u271d\u00b9.riskPlan.uses) =\n    GeoLean.Statistics.DependentRiskSource.eventUnion GeoLean.AdaptiveRiskUseFixture.resolve\u271d\u00b9\n      GeoLean.AdaptiveRiskUseFixture.declared\u271d\u00b2.riskPlan.uses",
+      "declaration": "GeoLean.AdaptiveRiskUseFixture.repeated_original_has_one_ticket"
+    },
+    "general_selector_bound": {
+      "checked_statement": "@GeoLean.Statistics.AdaptiveRiskUse.Selector.issued_failure_bound : \u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9]\n  {selected : GeoLean.Statistics.AdaptiveRiskUse.Declaration},\n  selected.Valid \u2192\n    \u2200 (selector : GeoLean.Statistics.AdaptiveRiskUse.Selector \u03a9 selected)\n      (interpretation : GeoLean.Statistics.DependentRiskSource.Interpretation selected.riskPlan),\n      GeoLean.Statistics.Risk.Bound interpretation.law (selector.issuedFailure interpretation.event)\n        \u2191selected.riskPlan.total",
+      "declaration": "GeoLean.Statistics.AdaptiveRiskUse.Selector.issued_failure_bound"
+    },
+    "importance": {
+      "checked_statement": "GeoLean.ImportanceMomentFixture.original_importance_bounds_the_adaptive_ticket : GeoLean.Statistics.Risk.Bound\n  (GeoLean.Statistics.Importance.samples GeoLean.Statistics.PowerLawRareEvent.proposal 512)\n  GeoLean.ImportanceMomentFixture.interpreted\u271d.failure (9 / 256)",
+      "declaration": "GeoLean.ImportanceMomentFixture.original_importance_bounds_the_adaptive_ticket"
+    },
+    "issuance_requires_completed": {
+      "checked_statement": "@GeoLean.AdaptiveRiskIssuanceNegativeFixture.certificate_issuance_requires_completed_receipt : \u2200\n  {request report : List UInt8} {caps : GeoLean.Wire.Limits}\n  (certificate : GeoLean.Statistics.AdaptiveRiskUseSource.OriginalCertificate request report caps)\n  {attempt : GeoLean.General.SourceIndex},\n  certificate.report.issued = some attempt \u2192\n    \u2203 row \u2208 certificate.report.receipts,\n      row.attempt = attempt \u2227 row.status = GeoLean.Statistics.AdaptiveRiskUseSource.Status.completed",
+      "declaration": "GeoLean.AdaptiveRiskIssuanceNegativeFixture.certificate_issuance_requires_completed_receipt"
+    },
+    "registered_stop": {
+      "checked_statement": "GeoLean.PredictableSequenceFixture.original_stop_bounds_the_adaptive_ticket : \u2200\n  (campaign : GeoLean.Statistics.AdaptiveRiskUse.Declaration),\n  GeoLean.PredictableSequenceFixture.exactScope\u271d.law = campaign.law \u2192\n    GeoLean.Statistics.Risk.Bound GeoLean.Statistics.UniformUnit.law\n      {observation |\n        (GeoLean.PredictableSequenceFixture.interpreted\u271d\n              (GeoLean.Statistics.PredictableSequenceSource.Goal.stopped\n                GeoLean.PredictableSequenceFixture.stopOriginal\u271d)).misses\n          (GeoLean.Statistics.ContinuousPredictableSequence.stopping observation) observation}\n      (1 / 20)",
+      "declaration": "GeoLean.PredictableSequenceFixture.original_stop_bounds_the_adaptive_ticket"
+    },
+    "retained_decline": {
+      "checked_statement": "GeoLean.AdaptiveRiskUseFixture.declined_retains_every_attempt : List.map\n      GeoLean.Statistics.AdaptiveRiskUseSource.Receipt.status\n      GeoLean.AdaptiveRiskUseFixture.declinedCertificate\u271d.report.receipts =\n    [GeoLean.Statistics.AdaptiveRiskUseSource.Status.completed, GeoLean.Statistics.AdaptiveRiskUseSource.Status.failed,\n      GeoLean.Statistics.AdaptiveRiskUseSource.Status.withheld] \u2227\n  GeoLean.AdaptiveRiskUseFixture.declinedCertificate\u271d\u00b9.report.issued = none",
+      "declaration": "GeoLean.AdaptiveRiskUseFixture.declined_retains_every_attempt"
+    },
+    "withheld_repeat": {
+      "checked_statement": "GeoLean.AdaptiveRiskIssuanceNegativeFixture.withheld_attempt_cannot_issue : \u2200\n  (report : GeoLean.Statistics.AdaptiveRiskUseSource.Report),\n  report.issued = some GeoLean.AdaptiveRiskIssuanceNegativeFixture.withheldAttempt\u271d \u2192\n    List.map (fun row => (row.attempt, row.status)) report.receipts =\n        GeoLean.AdaptiveRiskIssuanceNegativeFixture.retainedStatuses\u271d \u2192\n      \u00acreport.Issuable",
+      "declaration": "GeoLean.AdaptiveRiskIssuanceNegativeFixture.withheld_attempt_cannot_issue"
+    }
+  },
+  "format": "geolean-adaptive-risk-audit/1",
+  "imports": {
+    "external_bundle_matches": 3236,
+    "external_count": 3236,
+    "external_inventory_sha256": "sha256:5ea0094392b9b4cbe5560cc1023cec1490e6ab1139bbe663f4e67625d69c810a",
+    "owned_count": 68,
+    "owned_inventory_sha256": "sha256:0681eef100754b48be1a10886a96381b8a78e8d3d6fe83e3d976477fd67843f3",
+    "owned_rebuilt_count": 1
+  },
+  "negative_replay": {
+    "bytes": 4566,
+    "path": "release/formal-handoffs/GL-W44-A03/local-negative-replay.json",
+    "sha256": "sha256:5e61e3ddb6d7ff7549220b5894decd385d8dbd4ecf6271f3c0c3bc7aa1b42f13"
+  },
+  "next_handoff": {
+    "missing_compatible_upstream": "GL-W38-A01-HANDOFF",
+    "record": {
+      "bytes": 167895,
+      "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+      "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+    },
+    "status": "open",
+    "task": "GL-W44-A03-HANDOFF"
+  },
+  "observed_pair": {
+    "changed_report": {
+      "bytes": 4251,
+      "path": "tests/fixtures/adaptive_risk_use/issued-report-withheld.json",
+      "sha256": "sha256:6ddcb5c808bca0a57f47466dd543516d53e3144f53cd4d7aadbf69e5915f4b53"
+    },
+    "field_change": {
+      "original": {
+        "bytes": 56,
+        "sha256": "sha256:8ff22fa42cd0d831c116006a64cfaad84cad03f82b29589754fe1e0a2b3ae46f"
+      },
+      "path": "/issued",
+      "replacement": {
+        "bytes": 63,
+        "sha256": "sha256:f52e08c4358c1d416ec6b76f37becda896449b966d84546094c99751313f03fa"
+      }
+    },
+    "original_report": {
+      "bytes": 4251,
+      "path": "tests/fixtures/adaptive_risk_use/issued-report.json",
+      "sha256": "sha256:6d4d31fd712fcfd197b99bf83873199cf423436546f41f22f0e0bde54e83918e"
+    },
+    "request_after": {
+      "bytes": 3383,
+      "path": "tests/fixtures/adaptive_risk_use/request.json",
+      "sha256": "sha256:2bb67ca888ed963163eb6af1c123dc69e553001ed54f384c868f30e6ebd7e135"
+    },
+    "request_before": {
+      "bytes": 3383,
+      "path": "tests/fixtures/adaptive_risk_use/request.json",
+      "sha256": "sha256:2bb67ca888ed963163eb6af1c123dc69e553001ed54f384c868f30e6ebd7e135"
+    }
+  },
+  "positive_replay": {
+    "bytes": 17627,
+    "path": "release/formal-handoffs/GL-W44-A03/local-positive-replay.json",
+    "sha256": "sha256:2626c8b46306769a8970ad545890d7ca9c09ff1fc4ed48ad540278b6b0f14114"
+  },
+  "remaining": [
+    "Independently acquire and authenticate the actual protected partition, data-generating law, enrolled attempts, chronology, event warrants and holdout sampling before applying the conditional theorem.",
+    "Installed candidate correspondence and compatible upstream handoffs remain open."
+  ],
+  "scope": {
+    "continuous_reference": "The three recorded attempts use two charged events. The continuous mathematical selector has exact failure 3/20, exceeding both fixed-candidate risks 1/20 and 1/10. The issued report selects a completed original. The declined report keeps all receipts and no issuance.",
+    "formal": "Every enrolled measurable selector on the declared law has issued failure inside the same unique-event union. Each attempt has its registered protected originals, source-bound event, exact method/warrant and one charged ticket. Under the witnessed joint marginal facts, repeating the same original event preserves its union and risk charge.",
+    "issuance_control": "The negative fixture directly executed both original reports with the same request and import bytes. Only issuance changed to the withheld repeat, and replay returned Failure.issuanceMismatch. The checked certificate proposition requires a completed receipt, and the exact withheld roster proposition excludes it.",
+    "method_specific": "The separately checked original stopping certificate transports risk 1/20 under the locked shared law, registered stopping rule and exact measurable event. The exact importance request transports 9/256 under the proposal product law, witnessed event-local density, second moment and numerical enclosure."
+  },
+  "signature_audit": {
+    "checked_signature_sha256": {
+      "GeoLean.AdaptiveRiskIssuanceNegativeFixture.certificate_issuance_requires_completed_receipt": "sha256:82a509c409f8b89d1e2a96ee80cb1c651a41fdb39fd2425cf9ff68d945c42491",
+      "GeoLean.AdaptiveRiskIssuanceNegativeFixture.withheld_attempt_cannot_issue": "sha256:20c763e402987b769e3a243183f196a952e357218c24487f1287d504ae580bd4",
+      "GeoLean.AdaptiveRiskUseFixture.declined_retains_every_attempt": "sha256:87f94ee2256e933d704da1b5d5843da60ed1d5f3dc391b1e4eee2e33a01568e7",
+      "GeoLean.AdaptiveRiskUseFixture.exact_failure_exceeds_both_fixed_candidate_risks": "sha256:21e278d89647d06aa85cfacd769dde0a7396ba0ebdb38dfad816a80e963262d8",
+      "GeoLean.AdaptiveRiskUseFixture.original_issued_failure_bound": "sha256:192dd38e475291a45b065f99e475ba8deb9c75d0ff2c0f97f205171c3d8016a5",
+      "GeoLean.AdaptiveRiskUseFixture.repeated_original_has_one_ticket": "sha256:e25e04492d7d5b5e1a48b36d2e411191e460264f96b4a675f37d4bab02e27002",
+      "GeoLean.ImportanceMomentFixture.original_importance_bounds_the_adaptive_ticket": "sha256:0ee7b5ea2ae8cd859220996d1be86005467598e25582d08174370e1c6b87115e",
+      "GeoLean.PredictableSequenceFixture.original_stop_bounds_the_adaptive_ticket": "sha256:d8c023ed8be87cd865a759f23d032cf517840148ff48c56f389ba092265e657b",
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket": "sha256:c3e43643bb7d56f6e204a1db19a185058d0645b23f415f3b3ba1c7ad21702be8",
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.protected_use_disjoint": "sha256:a1c15e6c7fd9b5f5e2a2be3df27eac5b3642f452fef2531cacd4ac41154bf5cf",
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.repeat_original_keeps_union": "sha256:6fc26f14395da368ccfc8a83f8d0665dba1826530de9467bf27f9ac0739b1bb8",
+      "GeoLean.Statistics.AdaptiveRiskUse.ImportanceWarrant.bound": "sha256:dad82549b098aaa9537453bc9f055f013ac694c686199cb9d193f34bfc34bbe0",
+      "GeoLean.Statistics.AdaptiveRiskUse.Selector.declined_has_no_issued_claim": "sha256:62834316cca8216975c574caf6977ca484aa170d73b924bd33cbef995ad9060b",
+      "GeoLean.Statistics.AdaptiveRiskUse.Selector.issued_failure_bound": "sha256:f2d7e84ebe4d5041cae0f55988728f5ac306a415d4d1c66beb553bd2e2dd100d",
+      "GeoLean.Statistics.AdaptiveRiskUse.StoppedWarrant.bound": "sha256:3db0c91dada8ce4191d9734edfa4204f56510c2f75083d5de4a5048248edb013",
+      "GeoLean.Statistics.AdaptiveRiskUse.StudySampling.family_bound": "sha256:1614f2d9f34e117f3a727b9e5ca0e2ea0da2d7ec7f7e7d932d8a3cebf1aeef96",
+      "GeoLean.Statistics.AdaptiveRiskUseSource.OriginalCertificate.conditional_issued_failure": "sha256:2b68430ab872fdd3f07113e711010d46ff72c47b9f287abe9adad08e14c2403d",
+      "GeoLean.Statistics.AdaptiveRiskUseSource.OriginalCertificate.original_documents": "sha256:368364deba3a7be1e3e2d91feb8b84ff50995e90fda2ce807da8090a5666d5d9"
+    },
+    "command": "LEAN_PATH=PROOF_OBJECTS:LAKE_RESOLVED_IMPORTS lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/AdaptiveRiskSignatures.olean AdaptiveRiskSignatures.lean",
+    "diagnostics_sha256": "sha256:19d4ce407fe5b17ac3beb919f38365f25d44891c90edba00a398ffb85368ef80",
+    "exit_code": 0,
+    "named_audits": {
+      "GeoLean.AdaptiveRiskIssuanceNegativeFixture.certificate_issuance_requires_completed_receipt": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskIssuanceNegativeFixture.withheld_attempt_cannot_issue": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.declined_retains_every_attempt": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.exact_failure_exceeds_both_fixed_candidate_risks": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.original_issued_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.repeated_original_has_one_ticket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImportanceMomentFixture.original_importance_bounds_the_adaptive_ticket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PredictableSequenceFixture.original_stop_bounds_the_adaptive_ticket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.protected_use_disjoint": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.repeat_original_keeps_union": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.ImportanceWarrant.bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Selector.declined_has_no_issued_claim": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Selector.issued_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.StoppedWarrant.bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.StudySampling.family_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUseSource.OriginalCertificate.conditional_issued_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUseSource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:4164c1b52fde4af34844db495a2f39e1d572f2aba1939aa40317b40790811f58",
+    "source_sha256": "sha256:a8b837d9279062f351230bab8f70145aa5825a39a9e17e0ed219b74b75a00a69"
+  },
+  "task": "GL-W44-A03-AUDIT"
+}
