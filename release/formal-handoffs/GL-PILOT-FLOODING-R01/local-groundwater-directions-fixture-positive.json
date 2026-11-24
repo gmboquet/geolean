@@ -1,0 +1,63 @@
+{
+  "checked_fixture_compile": {
+    "exit_code": 0,
+    "object": {
+      "bytes": 72288,
+      "sha256": "sha256:cf08095ba2ceb2ed0e52277546132064f8f39ade0fc0a0e8caa3c42813ff2f35"
+    }
+  },
+  "depends_on": [
+    "GL-PILOT-FLOODING-R01-SCOPE"
+  ],
+  "expected": {
+    "donor_net_enclosure_m3": [
+      -5,
+      -2
+    ],
+    "example_realized_pair_m3": [
+      5,
+      2
+    ],
+    "example_realized_receiver_and_donor_m3": [
+      3,
+      -3
+    ],
+    "receiver_net_enclosure_m3": [
+      2,
+      5
+    ],
+    "selected_inward_m3": [
+      4,
+      6
+    ],
+    "selected_outward_m3": [
+      1,
+      2
+    ],
+    "status": "accepted"
+  },
+  "fixture": {
+    "bytes": 558,
+    "path": "tests/lean/accept/FloodingR01GroundwaterDirections.lean",
+    "sha256": "sha256:375bc1caa61bd1dff23c8949ef496df23ab21f453e0e7d623b2d7a0682cc3e70"
+  },
+  "format": "geolean-flooding-r01-groundwater-directions-fixture/1",
+  "implementation": {
+    "bytes": 3898,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R01/local-groundwater-directions-implementation.json",
+    "revision": "81021f5979fc927c4c0659b50408ce4af5500ace",
+    "sha256": "sha256:d207659c5e800cfe284a7705e3412fa548a9d9bc933b75cec67a50b3b761fdfa"
+  },
+  "period_s": [
+    0,
+    3600
+  ],
+  "scope": {
+    "bytes": 5383,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R01/local-groundwater-directions-scope.json",
+    "revision": "b7a4a411f7b509fe569d7b00310c165c10417ee4",
+    "sha256": "sha256:3bb3f9d5e70ebad8bb8d52b194a4661189901d9651f50e7e9318016620f0ae6a"
+  },
+  "scope_limit": "The input is a typed synthetic fixture with host-supplied identities and volumes. Byte ingress and authentic selected field sources remain open.",
+  "task": "GL-PILOT-FLOODING-R01-FIXTURE-POSITIVE"
+}
