@@ -1,0 +1,94 @@
+{
+  "declarations": [
+    "GeoLean.OneStrataR04SupportFixture.exact_separated_pair",
+    "GeoLean.OneStrataR04SupportFixture.same_event_two_distinct_feasible_ages",
+    "GeoLean.OneStrataR04SupportFixture.exact_adopted_boundary"
+  ],
+  "expected": {
+    "accepted": true,
+    "certified_ages": [
+      "102",
+      "117"
+    ],
+    "joint_membership": [
+      true,
+      true
+    ],
+    "minimum_separation": "15",
+    "observed_separation": "15",
+    "same_event": "deposition-event"
+  },
+  "fixture": {
+    "bytes": 1652,
+    "path": "tests/lean/support/OneStrataR04SeparatedSupport.lean",
+    "sha256": "sha256:a4df91d165ebf542a674da48b1bd8c92858d98c88db5ae97ea358c805c2318f2"
+  },
+  "format": "geolean-onestrata-r04-separated-support-positive/1",
+  "remaining": "Original published observations and fossil validity require independent admissions. The fixture verifies exact geometric and conditional nonuniqueness arithmetic.",
+  "selection": "Two synthetic joint chronology cells, with a shared event and stipulated complete bands and conditional fossil support.",
+  "task": "GL-PILOT-ONESTRATA-R04-FIXTURE-POSITIVE",
+  "witnesses": [
+    {
+      "age": "102",
+      "calibration_cell": 4,
+      "conditional_fossil_band": [
+        "1/4",
+        "1/2"
+      ],
+      "event_affine": [
+        "100",
+        "2"
+      ],
+      "history": "gradual",
+      "point": [
+        "1",
+        "1"
+      ],
+      "vertex_weights": [
+        "1/2",
+        "1/2"
+      ],
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "age": "117",
+      "calibration_cell": 7,
+      "conditional_fossil_band": [
+        "1/8",
+        "1/4"
+      ],
+      "event_affine": [
+        "110",
+        "2"
+      ],
+      "history": "pulsed",
+      "point": [
+        "7/2",
+        "7/2"
+      ],
+      "vertex_weights": [
+        "1/4",
+        "3/4"
+      ],
+      "vertices": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    }
+  ]
+}
