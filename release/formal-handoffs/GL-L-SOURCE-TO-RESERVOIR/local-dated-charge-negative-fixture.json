@@ -1,0 +1,67 @@
+{
+  "control": {
+    "bytes": 421,
+    "path": "tests/fixtures/source_reservoir_charge/charge-before-seal-v1.json",
+    "sha256": "sha256:aad782cf1ab605daa8a04e81fa5fc54290fa6d3aa76483b286dc7fe174e2427a"
+  },
+  "expected": {
+    "accepted": false,
+    "ordered": false,
+    "selected_original_charge_age_bp_years": 80,
+    "submitted_charge_age_bp_years": 86,
+    "unchanged_retained_charge_kg_c": [
+      8,
+      3
+    ],
+    "unchanged_seal_age_bp_years": 85,
+    "unchanged_source_carbon_kg_c": 100
+  },
+  "format": "geolean-local-dated-source-charge-negative-fixture/1",
+  "originals": {
+    "bytes": 2068,
+    "path": "tests/fixtures/source_reservoir_charge/geological-cell-v1.json",
+    "sha256": "sha256:12485680c2b85ed41ae81ab400621d680f1917b1a2b83e127bc518d0f8500bd8"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-negative.log",
+      "bytes": 387,
+      "sha256": "sha256:63cb9e9290a19252f86dbd621f806cb467e2d81cdad9c4522f44d189776ff981"
+    },
+    "named_axioms": {
+      "GeoLean.SourceReservoirChargeFixture.charge_before_seal_is_invalid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceReservoirChargeFixture.material_values_unchanged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceReservoirChargeFixture.substituted_charge_age_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "SourceReservoirChargeNegative.olean",
+      "bytes": 62264,
+      "sha256": "sha256:649b7cb2db8c9572a9757021523993a859d863939bbbd4083ed21c21440515b5"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 949,
+    "path": "tests/lean/support/source_reservoir_charge/SourceReservoirChargeNegative.lean",
+    "sha256": "sha256:161fa70f2c6b14f2764c1406aefafb68c8ff48c8e24343e005c2a56bf8454bef"
+  },
+  "scope": {
+    "bytes": 2920,
+    "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/local-dated-charge-scope.json",
+    "sha256": "sha256:af6d64580833d5ebc8a69a7ed6b70d4679f96dd2a9189f0fea3c13c275a49155"
+  },
+  "scope_note": "Only the submitted charge event age changes. The typed selection retains the exact original history, calibration coordinates, source quantity and both component laws. The candidate mismatch and the independently invalid charge-before-seal chronology each imply refusal.",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-FIXTURE-NEGATIVE"
+}
