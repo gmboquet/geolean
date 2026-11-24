@@ -1,0 +1,348 @@
+{
+  "candidate_revision": "9d8a1bbb5b6391352e093e3d42a3f40a3d93bc3f",
+  "control": {
+    "amended": "gradual",
+    "amended_claim_sha256": "sha256:01d0581ef2a7d09828fd9fbce7e2f944e9af808a60bdf940ed5be905e7cafe23",
+    "base_claim_sha256": "sha256:2b44e03c9da9447a7068ecfcdbbf3fafe84244bdb0711fce1bae24e220714bd2",
+    "field": [
+      "point"
+    ],
+    "format": "geolean-registered-identification-point-control/1",
+    "original": null,
+    "unchanged_typed_fixture": {
+      "bytes": 43187,
+      "path": "tests/lean/accept/RegisteredSharedAge.lean",
+      "sha256": "sha256:3ef60732d8a85ca1cc2102a98cc15977fad4b60d2ae812107cab992748659dbd"
+    }
+  },
+  "depends_on": [
+    "GL-E2E-IDENTIFICATION-REPLAY-POSITIVE",
+    "GL-E2E-IDENTIFICATION-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "fixture": {
+    "record": {
+      "bytes": 1774,
+      "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/local-negative-fixture.json",
+      "sha256": "sha256:c76c7509b614d28c767e91b9edce5627e86b8e5dd5497ca56d3b2e261f200a67"
+    },
+    "revision": "9d8a1bbb5b6391352e093e3d42a3f40a3d93bc3f"
+  },
+  "format": "geolean-local-e2e-identification-negative-replay/1",
+  "import_identities": {
+    "external_bundle_matches": 3243,
+    "external_count": 3247,
+    "external_inventory_sha256": "sha256:a899086fededc12c90992088c0acec3d10cb22ad4f8f6540e76b5684036744c4",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory. All supplemental objects match the independent source-pinned rebuilds recorded by the exact inverse audit.",
+    "locally_rebuilt_external_modules": {
+      "Mathlib.Algebra.Order.BigOperators.GroupWithZero.List": {
+        "object": {
+          "bytes": 201808,
+          "sha256": "sha256:1c6ddc40bedf9b5a1d2694cacb92b5a81a5a778420208d7c7135e31e11fde043"
+        },
+        "origin": "exact object matched the independent pinned-source rebuild in the inverse audit",
+        "record": {
+          "bytes": 22751,
+          "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-audit.json",
+          "sha256": "sha256:1a8fa2b17231a13f2a9bb9fbfbe9e23e2c26ce02c1cd8d91704649bde77c8b9f"
+        },
+        "revision": "f491a566157881c70c9915f51af43023638e9f61",
+        "source": {
+          "bytes": 2921,
+          "path": ".lake/packages/mathlib/Mathlib/Algebra/Order/BigOperators/GroupWithZero/List.lean",
+          "sha256": "sha256:ccea2cbf9adf2bcfce716429375e56bd04332f08aa448ea1ca824e0398f89792"
+        }
+      },
+      "Mathlib.Analysis.ODE.Gronwall": {
+        "object": {
+          "bytes": 586576,
+          "sha256": "sha256:4dcf2410e0ff221030eb766719a5c80616022b283f7969cfe373688ce745260b"
+        },
+        "origin": "exact object matched the independent pinned-source rebuild in the inverse audit",
+        "record": {
+          "bytes": 22751,
+          "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-audit.json",
+          "sha256": "sha256:1a8fa2b17231a13f2a9bb9fbfbe9e23e2c26ce02c1cd8d91704649bde77c8b9f"
+        },
+        "revision": "f491a566157881c70c9915f51af43023638e9f61",
+        "source": {
+          "bytes": 20568,
+          "path": ".lake/packages/mathlib/Mathlib/Analysis/ODE/Gronwall.lean",
+          "sha256": "sha256:0e7bef7c9df927bdc5fe96176c909f3def3ac2fb245dbc9112618c988bc4de03"
+        }
+      },
+      "Mathlib.Probability.Density": {
+        "object": {
+          "bytes": 438552,
+          "sha256": "sha256:8f1bf8a7dcfbf05a3820ded8474c691f6c1296b0f7938ee4057b06652753410f"
+        },
+        "origin": "exact object matched the independent pinned-source rebuild in the inverse audit",
+        "record": {
+          "bytes": 22751,
+          "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-audit.json",
+          "sha256": "sha256:1a8fa2b17231a13f2a9bb9fbfbe9e23e2c26ce02c1cd8d91704649bde77c8b9f"
+        },
+        "revision": "f491a566157881c70c9915f51af43023638e9f61",
+        "source": {
+          "bytes": 18176,
+          "path": ".lake/packages/mathlib/Mathlib/Probability/Density.lean",
+          "sha256": "sha256:0b44852fe9b3820708bbbb664bf4d854113e405de569d8b08238d3b04a0a03b3"
+        }
+      },
+      "Mathlib.Probability.Distributions.Uniform": {
+        "object": {
+          "bytes": 438272,
+          "sha256": "sha256:f2bfdbe2e492212a192355c856b17a234d4671c77901887f9d71e617dfdfa060"
+        },
+        "origin": "exact object matched the independent pinned-source rebuild in the inverse audit",
+        "record": {
+          "bytes": 22751,
+          "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-audit.json",
+          "sha256": "sha256:1a8fa2b17231a13f2a9bb9fbfbe9e23e2c26ce02c1cd8d91704649bde77c8b9f"
+        },
+        "revision": "f491a566157881c70c9915f51af43023638e9f61",
+        "source": {
+          "bytes": 15908,
+          "path": ".lake/packages/mathlib/Mathlib/Probability/Distributions/Uniform.lean",
+          "sha256": "sha256:937c84fb8f411136ecf14ecab05dace001c60e982cce91c647fc365d67bd9fbc"
+        }
+      }
+    },
+    "owned_count": 124,
+    "owned_inventory_sha256": "sha256:00a01672530c2c06d478261ac65d39cf1e02f17523ba4db198fe4768a96b7c32",
+    "owned_rebuilt_count": 13,
+    "target_identities": {
+      "GeoLean.Dynamics.SharedAgeFitPublication": {
+        "import_module_count": 3361,
+        "object": {
+          "bytes": 1019072,
+          "path": ".lake/build/lib/lean/GeoLean/Dynamics/SharedAgeFitPublication.olean",
+          "sha256": "sha256:63f03fad8c23cc40846064a7fbc7599924926d9d774240b2f7476f2784768912"
+        },
+        "setup_import_roster_sha256": "sha256:7f6b8e6edad0902c8eeb5e74f7011e140f33d77831cddc0ac2d8f2739b4463b2",
+        "source": {
+          "bytes": 17848,
+          "path": "lean/GeoLean/Dynamics/SharedAgeFitPublication.lean",
+          "sha256": "sha256:1ebc9bcb8a40d9331c1446c6fc198628f231a08c71b8a067d90979bfcb4ba679"
+        }
+      },
+      "GeoLean.Dynamics.SharedAgeInverseInputs": {
+        "import_module_count": 3367,
+        "object": {
+          "bytes": 1181448,
+          "path": ".lake/build/lib/lean/GeoLean/Dynamics/SharedAgeInverseInputs.olean",
+          "sha256": "sha256:2103666a4d3fdc01fbc7b0086b5c3de3bc172a263dec6309452739b93d0e78bc"
+        },
+        "setup_import_roster_sha256": "sha256:5092223249ee248dee0c1ba6769bd08645222d3ef2e06f66bce276f73b956380",
+        "source": {
+          "bytes": 17254,
+          "path": "lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean",
+          "sha256": "sha256:2fcebd5d66e7058a6703f981c3707a6af85ea08a02b451562808e61a9b935b76"
+        }
+      },
+      "GeoLean.Dynamics.SharedAgePosteriorPublication": {
+        "import_module_count": 3363,
+        "object": {
+          "bytes": 720536,
+          "path": ".lake/build/lib/lean/GeoLean/Dynamics/SharedAgePosteriorPublication.olean",
+          "sha256": "sha256:c1ec132e4af2495f67ade5a718341f65e1d498b9a9932f97f42c7f61a45d6faf"
+        },
+        "setup_import_roster_sha256": "sha256:a566aad11a6412032ab954e55689c34b8c21a9acebcfe916513296602822baec",
+        "source": {
+          "bytes": 20134,
+          "path": "lean/GeoLean/Dynamics/SharedAgePosteriorPublication.lean",
+          "sha256": "sha256:2005f137eb2acc2e3468df9908191298b54f053f87a182515cc8f159f8eb0691"
+        }
+      },
+      "GeoLean.Historical.E2EIdentificationSource": {
+        "import_module_count": 3370,
+        "object": {
+          "bytes": 66000,
+          "path": ".lake/build/lib/lean/GeoLean/Historical/E2EIdentificationSource.olean",
+          "sha256": "sha256:fe9260639141f88cf81bde316d53d820a44a9c4e57ac2b3e554f85a228f0e288"
+        },
+        "setup_import_roster_sha256": "sha256:fd0b63759be459a8f57dbb4fe6ad4c3f09645e672799b9100521e162857b0983",
+        "source": {
+          "bytes": 1839,
+          "path": "lean/GeoLean/Historical/E2EIdentificationSource.lean",
+          "sha256": "sha256:71964b57642c63201920e5d1a7ee5ae1943887d9cd97f83a56bccc0463302bbe"
+        }
+      },
+      "GeoLean.Historical.SharedStudyIdentification": {
+        "import_module_count": 3369,
+        "object": {
+          "bytes": 994416,
+          "path": ".lake/build/lib/lean/GeoLean/Historical/SharedStudyIdentification.olean",
+          "sha256": "sha256:29331502e69520d910186975de00c22193ce7d3dd7ed1a1484a5be2d9042abf5"
+        },
+        "setup_import_roster_sha256": "sha256:95cb4032d46f5f3b6036048cd3514de85ca67532283a74adcb9db45ac1c3cbec",
+        "source": {
+          "bytes": 20349,
+          "path": "lean/GeoLean/Historical/SharedStudyIdentification.lean",
+          "sha256": "sha256:15bbc2133869171246d61c05bd85e5fe5c9281d98ce4a7f25741427721e85dad"
+        }
+      }
+    }
+  },
+  "observed": {
+    "after": "gradual",
+    "before": null,
+    "field": [
+      "point"
+    ],
+    "result": "none",
+    "scope": "The registered fit, posterior and confirmation law use the identical typed originals. Only the submitted point changed.",
+    "unchanged_retained_order": [
+      "gradual",
+      "pulsed"
+    ]
+  },
+  "positive_replay": {
+    "bytes": 17771,
+    "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/local-positive-replay.json",
+    "sha256": "sha256:21a8be20a8b211d6ddff9f8977340422b22eec3ca74538612c8116f6cfb04096"
+  },
+  "prerequisites": {
+    "GL-E2E-FORWARD-UQ-AUDIT": {
+      "record": {
+        "bytes": 15971,
+        "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/local-forward-integrals-audit.json",
+        "sha256": "sha256:cd0fbd42b62f5c4573e3b61896b12dedb9ba6cea397d5f5e06938c51fc433402"
+      },
+      "revision": "eb6f73b81a9790456fb4cbc7a817a704525867c2",
+      "shared_originals": {
+        "execution": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+        "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+        "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+        "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2"
+      },
+      "use": "Use the shared exact raw physical input and registered history order. The scaled forward interval and no-use-of-observations rule remain distinct from the investigator fixtures."
+    },
+    "GL-E2E-INVERSE-UQ-AUDIT": {
+      "archived_shared_inputs": {
+        "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+        "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+        "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2"
+      },
+      "independent_typed_publication": {
+        "bytes": 6284,
+        "sha256": "sha256:7a3d4751eb57092ddcd043bfb051a7f18ba940507fa47c74390f9b8f3680f6ee"
+      },
+      "ordered_intervals": [
+        "[-47/24,-23/24]",
+        "[-23/24,1/24]",
+        "[1/24,25/24]",
+        "[25/24,49/24]"
+      ],
+      "protocol_resolution": {
+        "archived_inverse_protocol": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953",
+        "audited_forward_execution": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+        "audited_forward_source": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953",
+        "effect": "The retained inverse audit supplies the scoped ordered-cell result. The audited forward execution bytes differ from its protocol bytes, so these two audited originals alone cannot meet SameOriginals."
+      },
+      "record": {
+        "bytes": 22751,
+        "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-audit.json",
+        "sha256": "sha256:1a8fa2b17231a13f2a9bb9fbfbe9e23e2c26ce02c1cd8d91704649bde77c8b9f"
+      },
+      "revision": "f491a566157881c70c9915f51af43023638e9f61",
+      "selected_source": {
+        "path": "lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean",
+        "revision": "36c6bdd7e66920de398779b964f24da957d7910e",
+        "sha256": "sha256:2fcebd5d66e7058a6703f981c3707a6af85ea08a02b451562808e61a9b935b76"
+      },
+      "use": "Use the scoped ordered-cell result and retain separately checked typed fit and posterior semantics."
+    },
+    "GL-W47-A02-AUDIT": {
+      "archived_original": {
+        "archive_revision": "d49342ff216383c05c4bc9ef56fb340c9ca76b56",
+        "path": "tests/fixtures/historical-identification-continuous.json",
+        "sha256": "sha256:1f2dcfb0e5ff7bd11d0d5cd6558ac40759f7851054a80c49d7bf270443216ac6"
+      },
+      "audit_environment_sha256": "sha256:d50054587aca514418312a7173c50727b4936f5e97b1a2bdbddad4e2468508c6",
+      "record": {
+        "bytes": 17573,
+        "path": "release/formal-handoffs/GL-W47-A02/local-identification-warrants-audit.json",
+        "sha256": "sha256:2c60a49770c87959b0899b2ef0724816930b3487574cd96eef2855d0a9009023"
+      },
+      "revision": "802fcab8aed0e988ed3aaf2b9b835d7f62ce8131",
+      "source_comparison": {
+        "GeoLean.General.AuthorityEffects": {
+          "audited": {
+            "object_sha256": "sha256:b042b2f89de4ebe2fe17385693ea47e2f18902931d0a4f19708106f3caeb63d1",
+            "source": "lean/GeoLean/General/AuthorityEffects.lean",
+            "source_sha256": "sha256:bb5bfdeb81eb0130d581b705092ed280351afd8bc74892c6b7816d42d575cfbb"
+          },
+          "selected_candidate": {
+            "bytes": 50705,
+            "path": "lean/GeoLean/General/AuthorityEffects.lean",
+            "sha256": "sha256:3835a0fb93a5c040545f01203bcbb08928365598ce110ed6a34779e8fb37985e"
+          },
+          "source_same": false
+        },
+        "GeoLean.Historical.IdentificationWarrant": {
+          "audited": {
+            "object_sha256": "sha256:aecb3b114633546d2707f28f25e6a218481c9f692180696ebaa012860e0b9f1b",
+            "source": "lean/GeoLean/Historical/IdentificationWarrant.lean",
+            "source_sha256": "sha256:6b89f8e3bc60e318deb33f096efe3cb2af30cfa528de93dcb82a00441200a9b1"
+          },
+          "selected_candidate": {
+            "bytes": 11754,
+            "path": "lean/GeoLean/Historical/IdentificationWarrant.lean",
+            "sha256": "sha256:6b89f8e3bc60e318deb33f096efe3cb2af30cfa528de93dcb82a00441200a9b1"
+          },
+          "source_same": true
+        }
+      },
+      "use": "W47 confirms that dual compatible worlds require a set or abstention. Its historical original and environment stay identified.",
+      "verified_assertions": [
+        "ambiguous_set_warrant",
+        "point_authority_refused_when_both_worlds_realize_targets"
+      ]
+    }
+  },
+  "proof": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/OriginalIdentificationNegative.olean OUTPUT/OriginalIdentificationNegative.lean",
+    "diagnostics": {
+      "bytes": 6605,
+      "path": "/private/tmp/geolean-e2e-identification-replay.Bol94q/results/negative.log",
+      "sha256": "sha256:3c2715f64416ef9e108ac19a7ce313e9f3d3961e1639a47aceafea873633c3e7"
+    },
+    "exit_code": 0,
+    "named_axioms": {
+      "RegisteredSharedAgeFixture.unsupported_point_refused_on_unchanged_fit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "bytes": 1861712,
+      "path": "/private/tmp/geolean-e2e-identification-replay.Bol94q/project/replay/OriginalIdentificationNegative.olean",
+      "sha256": "sha256:d81ed4d4f58c542487118473a4327c14bbd0f3f34bfa46c8f698697bf974b283"
+    },
+    "source": {
+      "bytes": 43812,
+      "path": "/private/tmp/geolean-e2e-identification-replay.Bol94q/project/replay/OriginalIdentificationNegative.lean",
+      "sha256": "sha256:c8f3da7236d1ee8bd466707fce10495aedd1570140bf5969d8b3c0aeafd398c6"
+    }
+  },
+  "readiness": {
+    "bytes": 12052,
+    "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/local-readiness.json",
+    "sha256": "sha256:31a535576e1919e7e0494ffb99f48abf50b732bdc936107f4dc083db6ecaa689"
+  },
+  "refused_claim": {
+    "bytes": 52,
+    "path": "tests/fixtures/e2e_shared_age/identification/unwarranted-point.json",
+    "sha256": "sha256:01d0581ef2a7d09828fd9fbce7e2f944e9af808a60bdf940ed5be905e7cafe23"
+  },
+  "task": "GL-E2E-IDENTIFICATION-REPLAY-NEGATIVE"
+}
