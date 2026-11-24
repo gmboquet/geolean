@@ -1,0 +1,223 @@
+{
+  "actual_build": {
+    "command": "\"$LAKE\" build +GeoLean.General.SolverCertificates",
+    "diagnostic_sha256": "sha256:917ff492c8967bc000913ab84fff470f72e4cb25a4672584632f9d6f03b910a4",
+    "exit_code": 0
+  },
+  "actual_replay": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/SolverErrorBudget.olean\" \"$POSITIVE_OUTPUT/tests/lean/accept/SolverErrorBudget.lean\"",
+    "diagnostic_sha256": "sha256:09a20b220623acf6538b24601ab48e14b9fa7c56934d0b5a787a0b288cc1207f",
+    "exit_code": 0,
+    "fixture": {
+      "depends_on": [
+        "GL-W41-A03-SCOPE",
+        "GL-W41-A03-CHANGE-03"
+      ],
+      "historic_named_declarations": 3,
+      "path": "tests/lean/accept/SolverErrorBudget.lean",
+      "revision": "30524e83c947ed890539b78ff5a73912da2d77d3",
+      "sha256": "sha256:c3e468d938f89a9399c065ec5d61d7070dff2249fd0627c3dd2641c8d12a6586",
+      "task": "GL-W41-A03-FIXTURE-POSITIVE"
+    },
+    "named_axiom_audit": {
+      "GeoLean.SolverErrorBudgetFixture.exact_original_algebraic_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.exact_total_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.verified_total_coordinate_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:fe76b1e8cd5d8ce3ba3dd79520b55914278da2f9f5010e2392787560501657de"
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "revision": "3d75dc8cbf6b43387a9fb2272bb274450a96a61d",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "negative_fixture": {
+      "depends_on": [
+        "GL-W41-A03-FIXTURE-POSITIVE",
+        "GL-W41-A03-CHANGE-03"
+      ],
+      "historic_named_declarations": 6,
+      "path": "tests/lean/accept/SolverErrorBudget.lean",
+      "revision": "a5cad2706c1379c824a1b4ff99049f103864621f",
+      "sha256": "sha256:751396e9de89d349396b5d1fa6a2bec3c806cbfa26f0a455df29540d35ce266f",
+      "task": "GL-W41-A03-FIXTURE-NEGATIVE"
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "3d75dc8cbf6b43387a9fb2272bb274450a96a61d",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "positive_fixture": {
+      "depends_on": [
+        "GL-W41-A03-SCOPE",
+        "GL-W41-A03-CHANGE-03"
+      ],
+      "historic_named_declarations": 3,
+      "path": "tests/lean/accept/SolverErrorBudget.lean",
+      "revision": "30524e83c947ed890539b78ff5a73912da2d77d3",
+      "sha256": "sha256:c3e468d938f89a9399c065ec5d61d7070dff2249fd0627c3dd2641c8d12a6586",
+      "task": "GL-W41-A03-FIXTURE-POSITIVE"
+    },
+    "revision": "3d75dc8cbf6b43387a9fb2272bb274450a96a61d",
+    "source": {
+      "path": "lean/GeoLean/General/SolverCertificates.lean",
+      "revision": "3d75dc8cbf6b43387a9fb2272bb274450a96a61d",
+      "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+    }
+  },
+  "checked_outcomes": {
+    "algebraic_radius": "1/2",
+    "signed_total": "5/8",
+    "total_radius": "7/8"
+  },
+  "compiled_owned_modules": {
+    "GeoLean.Analysis": {
+      "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+      "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+      "source": {
+        "path": "lean/GeoLean/Analysis.lean",
+        "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+      }
+    },
+    "GeoLean.General.SolverCertificates": {
+      "path": ".lake/build/lib/lean/GeoLean/General/SolverCertificates.olean",
+      "sha256": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc",
+      "source": {
+        "path": "lean/GeoLean/General/SolverCertificates.lean",
+        "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+      }
+    },
+    "GeoLean.MatrixBounds": {
+      "path": ".lake/build/lib/lean/GeoLean/MatrixBounds.olean",
+      "sha256": "sha256:29e8e77c7f04a65e4eba815212fa03cc737199713692bfdd04ca1d5c1856209c",
+      "source": {
+        "path": "lean/GeoLean/MatrixBounds.lean",
+        "sha256": "sha256:a37e2fb1473b0bfe2eae372b8feb7b3bdf65b5a7d85b9062b1cd6b6df6f71304"
+      }
+    }
+  },
+  "depends_on": [
+    "GL-W41-A03-READY",
+    "GL-W41-A03-FIXTURE-POSITIVE",
+    "GL-W09-A01-AUDIT",
+    "GL-W10-A01-AUDIT",
+    "GL-W12-A01-AUDIT"
+  ],
+  "environment": {
+    "bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "package_overrides_sha256": "sha256:05b26489d99c6844bd4b2e38e7cdc3b6eec2bc06104a0099be6302d6f398bd4e"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "identity_recipe": "Hash the compact ASCII JSON of the typed fixture projection with recursive lexicographic ordering of object keys. Proof and fixture identities are separately pinned to exact Lean source bytes and output objects.",
+  "original_case_sha256": "sha256:6b84f05239736cf469c83de3750e4532fa017e1fc567d0e538d55bff6e97b178",
+  "original_typed_fixture": {
+    "allowance_evidence": {
+      "algebraic": "bounded",
+      "boundary": "bounded",
+      "data": "bounded",
+      "geometry": "exact_zero",
+      "quadrature": "exact_zero",
+      "reconstruction": "exact_zero",
+      "roundoff": "exact_zero"
+    },
+    "candidate": [
+      "1/1"
+    ],
+    "coordinate": 0,
+    "exact_solution": [
+      "3/2"
+    ],
+    "operator": [
+      [
+        "4/1"
+      ]
+    ],
+    "operator_stability_lower": "4/1",
+    "reference": "13/8",
+    "reported": "1/1",
+    "residual_upper": "2/1",
+    "rhs": [
+      "6/1"
+    ],
+    "signed_channels": {
+      "algebraic": "1/2",
+      "boundary": "-1/8",
+      "data": "1/4",
+      "geometry": "0/1",
+      "quadrature": "0/1",
+      "reconstruction": "0/1",
+      "roundoff": "0/1"
+    }
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W41-A03/local-solver-error-budget-readiness.json",
+    "revision": "c841894dc4863aec72070b2531196dc568ce2a1b",
+    "sha256": "sha256:0b3002901372bda1610bffa51cf4937aa6b457d9ffa14d88f067428bc6157faa",
+    "task": "GL-W41-A03-READY"
+  },
+  "status": "replayed_scoped_standalone",
+  "task": "GL-W41-A03-REPLAY-POSITIVE",
+  "upstream_audits": {
+    "GL-W09-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W09-A01/spd-residual-handoff.json",
+        "sha256": "sha256:8c7afb74a9623cdf034fb3a6644c3650769456ca40c0205f7a71815442e56053"
+      },
+      "named_results": 27,
+      "retained_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+    },
+    "GL-W10-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json",
+        "sha256": "sha256:da413f0cb1a1d116c5e8452882c30514199b3c535ad52be1f0087ca6f764e3e4"
+      },
+      "named_results": 18,
+      "retained_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+    },
+    "GL-W12-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json",
+        "sha256": "sha256:96ac805355947294eefc0a51ffec235811e82783a7e24c839b96e98ab61c3708"
+      },
+      "named_results": 15,
+      "retained_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+    }
+  }
+}
