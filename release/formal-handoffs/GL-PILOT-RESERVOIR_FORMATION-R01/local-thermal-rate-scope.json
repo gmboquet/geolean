@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "law": "first-order-Arrhenius/equilibrium-geothermal-gradient/1",
+    "model": "scicert-source-rock-thermal-histories/1",
+    "report": "scicert-basin-thermal-history-result/1",
+    "request": "scicert-basin-thermal-history-request/1",
+    "scicert_source_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "source_inventory": {
+      "contracts/pilot-support.json": {
+        "bytes": 102690,
+        "sha256": "sha256:c2c8f3280835f81d9f7bec80ac9e84b42301e6291663d53b5a36d28fcb06a902"
+      },
+      "examples/pilots/reservoir_formation/data/case.json": {
+        "bytes": 18925,
+        "sha256": "sha256:02dd94f01f109dbd1e5a9cb78b27bb1ccd53e427a10ef826fc16dbd13ca3bdf6"
+      },
+      "scicert/evidence/basin_thermal_history.py": {
+        "bytes": 17783,
+        "sha256": "sha256:b798ec29b6965890fd02694ed744ed7adca66cc0e1977431de43cc7e419d2c14"
+      },
+      "scicert/numerics/dynamics_certificates.py": {
+        "bytes": 55877,
+        "sha256": "sha256:ee84bae66d26384a6ab4e6758fdb26137511e4da4c092a9ce38ad1074edf073e"
+      },
+      "scicert/numerics/exp_witness.py": {
+        "bytes": 983,
+        "sha256": "sha256:dd28ead6c4f6b0b8592a22f893d8d88f27159d8122f15074e2e4ff8753a4f8f1"
+      }
+    }
+  },
+  "declarations": [
+    "Checked.temperature_exact",
+    "Checked.rate_enclosed",
+    "Checked.dose_enclosed"
+  ],
+  "depends_on": [],
+  "obligation": "From the original request, thermal model and retained report, check the exact equilibrium geothermal temperature and Arrhenius rate enclosure at one enrolled stage of one source-rock alternative under one selected dated history. For activation-to-temperature ratio at most one, reuse the audited exact degree-32 Taylor and geometric-tail reciprocals as inner certificates for the reported outward rate interval. With independently established nonnegative stage residence time, carry the rate enclosure to dose.",
+  "paired_control": "An exact original-shaped synthetic thermal stage admits both outward reciprocal rate bounds. The same tolerance and model originals refuse a report with only the upper rate endpoint collapsed to the rounded lower endpoint.",
+  "regime": "source_quality_and_thermal_maturation",
+  "remaining_premises": [
+    "Actual candidate publication and authored request, custody and fit-only independently adopted chronology originals, and compatibility with other claims in the selected same coordinate.",
+    "Physical model adoption, thermal and burial measurement provenance, independently justified residence time and source maturity calibration, and a blind-well or independent observed reference.",
+    "Binary range reduction for activation-to-temperature ratios above one, histories and cells other than the selected stage, nonlinear conversion, mass and energy, fluid-source attribution, migration and field qualification.",
+    "Compatible W38/W48/W51 handoffs and signed candidate-specific consumer replay."
+  ],
+  "schema": "geolean-local-formal-task/1",
+  "selected_endpoint": "source_maturity",
+  "source": "lean/GeoLean/ReservoirFormation/R01/ThermalRate.lean",
+  "status": "CONDITIONAL_SOURCE_ROCK_STAGE_RATE_OBLIGATION_SELECTED",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R01-SCOPE"
+}
