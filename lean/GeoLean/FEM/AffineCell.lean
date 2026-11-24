@@ -72,14 +72,16 @@ theorem Cell.ofVertices_vertex {n : Nat} (vertices : Fin (n+1) → Coordinates n
     ext k
     simp [Cell.ofVertices,edgeFromVertices,Matrix.mulVec,dotProduct]
 
+theorem Cell.edge_from_vertices {n : Nat} (cell : Cell n) :
+    edgeFromVertices cell.vertex = cell.edge := by
+  ext i j
+  change cell.map (Pi.single j 1) i - cell.origin i = cell.edge i j
+  simp [Cell.map_apply]
+
 /-- The ordered vertices recover the affine map used by the cell. -/
 theorem Cell.map_from_vertices {n : Nat} (cell : Cell n) (point : Coordinates n) :
     cell.map point = cell.vertex 0 + (edgeFromVertices cell.vertex).mulVec point := by
-  have edges : edgeFromVertices cell.vertex = cell.edge := by
-    ext i j
-    change cell.map (Pi.single j 1) i - cell.origin i = cell.edge i j
-    simp [Cell.map_apply]
-  rw [Cell.map_apply, edges]
+  rw [Cell.map_apply, cell.edge_from_vertices]
   rfl
 
 theorem Cell.map_measure {n : Nat} (cell : Cell n) :

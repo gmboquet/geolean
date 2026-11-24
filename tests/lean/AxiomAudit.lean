@@ -322,6 +322,12 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.FEM.MixedSquareQoI.cellContribution_reference
 #print axioms GeoLean.Dynamics.E2EForwardPublication.MeshContext.cell_map
 #print axioms GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_reference_output
+#print axioms GeoLean.FEM.SimplexIntegration.Cell.edge_from_vertices
+#print axioms GeoLean.FEM.SimplexIntegration.Cell.pullback_pairing
+#print axioms GeoLean.FEM.MixedSquareQoI.referenceWeight_image
+#print axioms GeoLean.FEM.MixedSquareQoI.referenceContribution_eq_covector
+#print axioms GeoLean.Dynamics.E2EForwardPublication.MeshContext.cell_edge
+#print axioms GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_reference_covector_output
 #print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
 #print axioms GeoLean.Statistics.E2EFossilCounts.readOriginalRoster_sourceCells
 #print axioms GeoLean.Statistics.E2EObservationReplay.original_observations

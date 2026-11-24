@@ -1215,6 +1215,15 @@ formal consumers and preserve original theorem statements and provenance.
   weights. Replay both maps against the archived coordinates and reject
   a request that reverses the second triangle while preserving its
   vertex set. Keep physical scale and field-unit declarations open.
+- `GL-W38-E2E01-CHANGE-31` depends on CHANGE-30. Use the edge matrix
+  recovered from each original ordered vertex list. Pull the weak
+  gradient covector back with the transpose and the output direction
+  back with the inverse. Prove their pairing preserves the continuum
+  output, including the signed offset. Run `tools/replay_e2e_forward.py`
+  on the archived request and audit the named declarations. Check that
+  the reference directions are `(1, 0)` and `(1/2, 0)` and that the
+  unchanged second physical direction is unequal to its reference case.
+  Physical scale and field-unit declarations still require original inputs.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

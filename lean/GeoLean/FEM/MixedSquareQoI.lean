@@ -104,6 +104,34 @@ theorem cellContribution_reference (qoi : EnergyDual) (state : Space) (cell : Fi
   unfold cellContribution referenceContribution
   rw [(mesh.cell cell).integral_change, E2ETwoCellBalance.jacobian_one, one_mul]
 
+/-- The reference direction whose image is the original output weight. -/
+def referenceWeight (qoi : EnergyDual) (cell : Fin 2) : Point :=
+  (mesh.cell cell).linear.symm (fun i => (weights qoi cell i : ℝ))
+
+theorem referenceWeight_image (qoi : EnergyDual) (cell : Fin 2) :
+    (mesh.cell cell).edge.mulVec (referenceWeight qoi cell) = fun i => (weights qoi cell i : ℝ) := by
+  rw [← (mesh.cell cell).linear_apply]
+  exact (mesh.cell cell).linear.apply_symm_apply _
+
+/-- Pair the reference direction with the pulled-back weak gradient covector. -/
+def referenceCovectorContribution (qoi : EnergyDual) (state : Space) (cell : Fin 2)
+    (map : Point → Point) : ℝ :=
+  ∫ point in reference 2,
+    dotProduct (referenceWeight qoi cell)
+      ((mesh.cell cell).edge.transpose.mulVec fun i => (gradients state : Point → Vector) (map point) i)
+
+theorem referenceContribution_eq_covector (qoi : EnergyDual) (state : Space) (cell : Fin 2)
+    (map : Point → Point) :
+    referenceContribution qoi state cell map = referenceCovectorContribution qoi state cell map := by
+  unfold referenceContribution referenceCovectorContribution
+  apply integral_congr_ae
+  apply Filter.Eventually.of_forall
+  intro point
+  dsimp only
+  rw [referenceWeight, (mesh.cell cell).pullback_pairing]
+  simp [weightVector, PiLp.inner_apply, CartesianBridge.toVector_apply, RCLike.inner_apply,
+    dotProduct, mul_comm]
+
 /-- The continuum output uses the signed offset and a sum of integrals
 pairing the original cell weights with the actual weak gradient. -/
 theorem output_eq_cell_integrals (qoi : EnergyDual) (state : Space) :

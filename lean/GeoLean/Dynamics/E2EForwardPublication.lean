@@ -452,6 +452,15 @@ theorem MeshContext.cell_map {requestBytes fem} (context : MeshContext requestBy
   rw [SimplexIntegration.Cell.map_from_vertices, vertices]
   rfl
 
+theorem MeshContext.cell_edge {requestBytes fem} (context : MeshContext requestBytes fem)
+    (cell : Fin 2) :
+    (mesh.cell cell).edge =
+      SimplexIntegration.edgeFromVertices
+        (E2ETwoCellBalance.indexedVertex fem.claim.request.model.mesh cell) := by
+  have vertices : (mesh.cell cell).vertex =
+      E2ETwoCellBalance.indexedVertex fem.claim.request.model.mesh cell := funext (context.2 cell)
+  rw [← vertices, (mesh.cell cell).edge_from_vertices]
+
 /-- Express the same continuum output used by the reservoir as a sum over
 the two reference triangles, using only the original request's cell maps. -/
 theorem FromOriginal.registered_reference_output {limits bits pins raw result}
@@ -470,6 +479,27 @@ theorem FromOriginal.registered_reference_output {limits bits pins raw result}
   apply Finset.sum_congr rfl
   intro cell _
   rw [MixedSquareQoI.cellContribution_reference, original.registered_mesh_context.cell_map cell]
+
+/-- The continuum output has the same value when both the dual weight and
+the weak gradient covector are expressed in the original reference cells. -/
+theorem FromOriginal.registered_reference_covector_output {limits bits pins raw result}
+    (original : FromOriginal limits bits pins raw result) :
+    ∃ qoi, result.fem.claim.request.qoi = some qoi ∧
+      (∀ cell : Fin 2,
+        (SimplexIntegration.edgeFromVertices
+          (E2ETwoCellBalance.indexedVertex result.fem.claim.request.model.mesh cell)).mulVec
+            (MixedSquareQoI.referenceWeight qoi cell) = fun i => (MixedSquareQoI.weights qoi cell i : ℝ)) ∧
+      let load := source result.fem.packet
+      let state := (problem load).value (weak_solution_exists load)
+      physicalOutput result.fem.packet = (qoi.offset : ℝ) +
+        ∑ cell : Fin 2, MixedSquareQoI.referenceCovectorContribution qoi state cell
+          (E2ETwoCellBalance.indexedMap result.fem.claim.request.model.mesh cell) := by
+  obtain ⟨qoi, requested, output⟩ := original.registered_reference_output
+  refine ⟨qoi, requested, ?_, ?_⟩
+  · intro cell
+    rw [← original.registered_mesh_context.cell_edge cell]
+    exact MixedSquareQoI.referenceWeight_image qoi cell
+  · simpa only [MixedSquareQoI.referenceContribution_eq_covector] using output
 
 private theorem original_document {raw limits value}
     (decoded : decodeBytes some raw limits = some value) :
