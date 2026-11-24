@@ -1,0 +1,24 @@
+open GeoLean.Historical.E2EIdentificationSource
+open GeoLean.Historical.SharedStudyIdentification (possible)
+
+theorem registered_cell_support_keeps_both_histories_without_point {fit posterior} :
+    decideSupport (jointContext false) (jointHistories false) fit posterior =
+      ⟨["gradual", "pulsed"], none⟩ := by
+  have first : possible (jointHistories false).first = true := by decide +kernel
+  have second : possible (jointHistories false).second = true := by decide +kernel
+  exact possible_histories_preserve_outer_support first second
+
+theorem fitted_evidence_remains_two_history :
+    (replayWithCells (jointContext false) posteriorCustody (jointHistories false)
+      positiveCounts jointCounts jointReport).map
+      (fun fit => (fit.fit.retained, fit.fit.witnessed, fit.posterior)) =
+        some (["gradual", "pulsed"], ["gradual", "pulsed"], fullPosterior) := by
+  decide +kernel
+
+theorem supported_original_decision :
+    decisionForSubmission = some ⟨["gradual", "pulsed"], none⟩ := by
+  simp [decisionForSubmission, indistinguishable_readouts_preserve_both_histories, submittedDecision]
+
+#print axioms registered_cell_support_keeps_both_histories_without_point
+#print axioms fitted_evidence_remains_two_history
+#print axioms supported_original_decision
