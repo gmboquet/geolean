@@ -1,0 +1,91 @@
+{
+  "candidate_revision": "5d5d85e93be9057c31ab6578744278b5a1816f3a",
+  "command": "Prepend OUTPUT/original to the pinned Lake LEAN_PATH and run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/translated/NetworkSedimentFixtureNegative.olean tests/lean/support/river_formation_r02_network_sediment/NetworkSedimentFixtureNegative.lean",
+  "depends_on": [
+    "GL-PILOT-RIVER_FORMATION-R02-REPLAY-POSITIVE",
+    "GL-PILOT-RIVER_FORMATION-R02-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2405,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R02/local-network-sediment-negative-fixture.json",
+    "sha256": "sha256:891ed89c8674ced5de94c6576705d9c9ac95a911fc331f2197b0e9f82e350447"
+  },
+  "fixture_object": {
+    "artifact": "NetworkSedimentFixtureNegative.olean",
+    "bytes": 80720,
+    "sha256": "sha256:569f18f4aa2dd70d26f1b45dcb0b7f394189b76b8badd957d0646c6bc8928b12"
+  },
+  "format": "geolean-local-river-formation-r02-network-sediment-replay/1",
+  "log": {
+    "artifact": "replay-negative.log",
+    "bytes": 397,
+    "sha256": "sha256:86ffd898c9a4489ab1d9b79841656ee52674824618a60dba99e9e3baddf91238"
+  },
+  "named_axioms": {
+    "GeoLean.NetworkSedimentFixture.outside_receiver_refused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.NetworkSedimentFixture.outside_receiver_refused_under_reselection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.NetworkSedimentFixture.recomputed_report_keeps_original_roster_and_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed": {
+    "accepted_under_original": false,
+    "accepted_under_reselection": false,
+    "changed_coordinate": {
+      "edge": "shared-upper",
+      "field": "receiver",
+      "new": "outside-network",
+      "old": "alluvial-main",
+      "role": "faces"
+    },
+    "changed_fixture": {
+      "bytes": 600,
+      "path": "tests/fixtures/river_formation_r02_network_sediment/unregistered-receiver-v1.json",
+      "sha256": "sha256:f603b720088d8fb9b1a4cebd0652d401054d182939c09f5e679156e7f3906063"
+    },
+    "failed_obligation": "The changed face receiver is unregistered and cannot have an internal incoming entry. A new report recomputes from the redirected face but fails the registered support check.",
+    "receiver_registered": false,
+    "recomputed_network_residual_kg": -6,
+    "same_roster_fluxes_stocks_and_transfer_masses": true
+  },
+  "positive": {
+    "bytes": 13530,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R02/local-network-sediment-positive-replay.json",
+    "sha256": "sha256:f8eed9bb80957062034e8ea6f7a8e56233aa7853cd824b9028c4c8b815c0f84a"
+  },
+  "readiness": {
+    "bytes": 4981,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R02/local-network-sediment-readiness.json",
+    "sha256": "sha256:f9b9efc5a8047160dfeb43b918b9140712fe7ba30e6036cf9196b27b86955918"
+  },
+  "selected_originals": {
+    "bytes": 1877,
+    "path": "tests/fixtures/river_formation_r02_network_sediment/network-v1.json",
+    "sha256": "sha256:bac097463c196d9ac3146784e2bd405d79704bd465bb93a833cb1ac716ddd763"
+  },
+  "source_module": {
+    "artifact": "NetworkSediment.olean",
+    "bytes": 888680,
+    "sha256": "sha256:ff89c2dcf1e20848603c88986556871606c882180dca1274bab200f20b35b659"
+  },
+  "task": "GL-PILOT-RIVER_FORMATION-R02-REPLAY-NEGATIVE"
+}
