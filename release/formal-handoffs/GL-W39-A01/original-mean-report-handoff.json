@@ -1,0 +1,725 @@
+{
+  "actual_replay_outcome": {
+    "negative": {
+      "observed": {
+        "original_report_sha256": "sha256:563112162a1cfcbc219770824a48be1ecc4188db12958b6c2d985a0f3484cae6",
+        "positive_replay": {
+          "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-positive-replay.json",
+          "sha256": "sha256:c05327bade1b9eb6b03ee43f9152ef37a5258e41bb78d0f80d531a255c2d67e9"
+        },
+        "raw_report_controls": [
+          {
+            "changed": "3/4",
+            "changed_report_sha256": "sha256:53b2bec093a0359db12ed246c0cf3cf95bf24446ac6294f4a001a1eabb9c70fb",
+            "field": "center",
+            "original": "1/2",
+            "outcome": "The original shape decoder admits the changed report and the observed arithmetic replay refuses it."
+          },
+          {
+            "changed": "1/1",
+            "changed_report_sha256": "sha256:bf4378d7f3f25a015f08b4581faee20be9a9998d5a70c98950d4a1fe2c8702cf",
+            "field": "radius",
+            "original": "2/1",
+            "outcome": "The original shape decoder admits the changed report and the observed arithmetic replay refuses it."
+          }
+        ],
+        "same_original_program_sha256": "sha256:076166d439d9f2751f43cd2eef47746876a5b9f9f1d209e3ba67229d27a5a9b2",
+        "typed_request_controls": [
+          {
+            "changed": "3/2",
+            "changed_field": "claim.center",
+            "original": "1/2",
+            "outcome": "The certificate check returns none."
+          },
+          {
+            "changed": [],
+            "changed_field": "assumptions",
+            "original": [
+              {
+                "digest": "sha256:f3100f9f18a81f457ec4248bbdaaac140ed1b045292e9a270ae5b38d8bbb8c4f",
+                "kind": "assumption",
+                "schema_version": "0.5"
+              }
+            ],
+            "outcome": "The certificate check returns none."
+          }
+        ]
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-negative-replay.json",
+        "revision": "6be428d72d457dafb53f0f6a21e34e2c110530c6",
+        "sha256": "sha256:addc4c7f582689d9e896d231ce77353d69af8db2d0960acf592d3e197401ba3f"
+      }
+    },
+    "positive": {
+      "observed": {
+        "center": "1/2",
+        "original_assumptions": [
+          {
+            "digest": "sha256:f3100f9f18a81f457ec4248bbdaaac140ed1b045292e9a270ae5b38d8bbb8c4f",
+            "kind": "assumption",
+            "schema_version": "0.5"
+          }
+        ],
+        "original_ordered_observations": [
+          "1/4",
+          "3/4"
+        ],
+        "original_target": {
+          "digest": "sha256:da147e57f339a93068afb3d1833ac78917db4043e8ae2405c24e9bfa9d61bbe6",
+          "kind": "certificate",
+          "schema_version": "0.5"
+        },
+        "radius": "2/1",
+        "verification": "Replay the original observations (1/4, 3/4), center 1/2 and radius 2. Preserve the original report root, ordered graph and separate request. Under the selected original uniform-box premise, derive exact observed mean-report denotation."
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-positive-replay.json",
+        "revision": "6be428d72d457dafb53f0f6a21e34e2c110530c6",
+        "sha256": "sha256:c05327bade1b9eb6b03ee43f9152ef37a5258e41bb78d0f80d531a255c2d67e9"
+      }
+    }
+  },
+  "compiler_import_environment_and_object_identity": {
+    "audit_diagnostics_sha256": "sha256:67415c1ad94213f28baed5fe63025c14303cd4f1427cceff48a63bc2362dcc41",
+    "audit_object_sha256": "sha256:a028f83b634bd1725db544e86b374b5e282a25360a266fa9ea72755a0b7af3ea",
+    "bundle_inventory_verification": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "compiled_method_objects_sha256": {
+      "GeoLean.Proof.Program": "sha256:93fa430a7c89c3b8b184c7fd3fd9ff43c4dc5d61d9ac7e668dd52843acd4f174",
+      "GeoLean.Proof.Source": "sha256:cbfb27a07a2f354fdda975c6e78c3e4efa03a2cd8b2e6731394ef3fe964badc5",
+      "GeoLean.Statistics.MeanReportSource": "sha256:8d0befac7e8f50f3f224d6cd1f0dd789faab3acaa4e35df538d46dbe43b38600",
+      "GeoLean.Wire.CanonicalRuntime": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e"
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "retained_proof_objects_rechecked": true
+  },
+  "consumer_task": "GEOLEAN-IN-W39-A01",
+  "depends_on": [
+    "GL-W39-A01-AUDIT",
+    "GL-W06-HANDOFF",
+    "GL-W07-A01-HANDOFF"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "conditional_premise": "The original report relies on its explicit uniform-box mathematical premise. An independent acquisition and model interpretation belongs with the actual candidate request.",
+    "consumer_obligations": [
+      "Candidate-bound original proof, exact request and independent verification of the actual hash provider and leaf records.",
+      "Match the published GL-W06 and GL-W07-A01 handoffs to the same selected candidate, original request and independently verified environment."
+    ],
+    "statement": "When the selected original certificate requests the exact mean report, the admitted original program and separate request satisfy the grammar and resource limits. The source identity and checked node match the requested report atom. Its real mean report denotation follows under the exact original selected assumptions."
+  },
+  "fixture_and_command": {
+    "build": "lake build +GeoLean.Proof.Source +GeoLean.Wire.CanonicalRuntime",
+    "execution_scope": "GeoLean producer development replay over exact archived formal candidate and original proof fixtures.",
+    "generated_statement_audit": "lake env lean -j 1 --tstack=65536 --root=AUDIT_DIR -o AUDIT_DIR/MeanReportAudit.olean AUDIT_DIR/MeanReportAudit.lean",
+    "replay_inputs": {
+      "negative": {
+        "primary": {
+          "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/OriginalMeanReport.olean tests/lean/accept/OriginalMeanReport.lean",
+          "diagnostics_sha256": "sha256:dab812549224d5190f7fe7e37b8159e434a2c7e818af6c160c4902e2aa7974ff",
+          "named_axioms": {
+            "GeoLean.OriginalMeanReportFixture.exact_original_graph_refuses_changed_claim_and_dropped_premise": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.OriginalMeanReportFixture.original_shape_with_changed_center_fails_arithmetic": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.OriginalMeanReportFixture.original_shape_with_too_small_radius_fails_arithmetic": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:6abb288b6227cae4654e766d6606a3ae5f076ca30bd10297cf69adb325a69748",
+          "proof": {
+            "path": "tests/lean/accept/OriginalMeanReport.lean",
+            "sha256": "sha256:1acc414317151c950aa11df8a0e6519d4a561cbfb300b1a731e2daee4746a39f"
+          }
+        }
+      },
+      "positive": {
+        "primary": {
+          "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/OriginalMeanReport.olean tests/lean/accept/OriginalMeanReport.lean",
+          "diagnostics_sha256": "sha256:dab812549224d5190f7fe7e37b8159e434a2c7e818af6c160c4902e2aa7974ff",
+          "named_axioms": {
+            "GeoLean.OriginalMeanReportFixture.original_byte_certificate_denotes_exact_observed_report": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:6abb288b6227cae4654e766d6606a3ae5f076ca30bd10297cf69adb325a69748",
+          "proof": {
+            "path": "tests/lean/accept/OriginalMeanReport.lean",
+            "sha256": "sha256:1acc414317151c950aa11df8a0e6519d4a561cbfb300b1a731e2daee4746a39f"
+          }
+        }
+      }
+    }
+  },
+  "format": "geolean-w39-original-mean-report-handoff/1",
+  "geolean_source_revision_and_proof_input": {
+    "formal_audit_record": {
+      "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-audit.json",
+      "revision": "6be428d72d457dafb53f0f6a21e34e2c110530c6",
+      "sha256": "sha256:49046f885ea9f2608b259d8617d36e7f44e87703d9797bd900f1421da7d0e259"
+    },
+    "readiness_record": {
+      "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-readiness.json",
+      "revision": "6be428d72d457dafb53f0f6a21e34e2c110530c6",
+      "sha256": "sha256:4015e7b8754b8ad388f5ab78a174db1281a390b94dc6b9eca33bf907db351f54"
+    },
+    "revision": "c52160c7564d16d0884ae998c62e74ac0e0be883",
+    "source_and_input_sha256": {
+      "lean/GeoLean/Analysis.lean": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82",
+      "lean/GeoLean/BoundedMean.lean": "sha256:ef695c07b128921de0ed67cd739b55b133b090f3d6304938c82e3ba39b6b4b3d",
+      "lean/GeoLean/EventBounds.lean": "sha256:b60dd6974a77c2dbed638ba7b95feed280dae53b45535994d0d8292dbce084b9",
+      "lean/GeoLean/FEM/AffineCell.lean": "sha256:8c1e77b8c030a2d4ab6aa5665f1d0dae672c8bd0a3ce7892ae5096952bb1ff96",
+      "lean/GeoLean/FEM/AffinePiola.lean": "sha256:00c7ed1e5898d6e00952e0a977efc4778f52036151db050cbdcdab17f96b1f1d",
+      "lean/GeoLean/FEM/AffinePolynomial.lean": "sha256:9c1d14504f2d056205edad8ebcfe08d0bd1e48d41a4ff8a2038c10d51181f6b1",
+      "lean/GeoLean/FEM/BoundaryCompletion.lean": "sha256:c58e7de3b5df8def851c6a4db82209fa720de6d700461fa8ead38091debf09e3",
+      "lean/GeoLean/FEM/BoundaryGeometry.lean": "sha256:eb882e79c03fa67ff489e807d1b1a56d18af2ddfe552f4478641c33cc40bb1fb",
+      "lean/GeoLean/FEM/CartesianBridge.lean": "sha256:3c6e1d079a05df8d5f1c26a13bb276b7709be720046def5917b3aba6ee7223e1",
+      "lean/GeoLean/FEM/CoerciveProblem.lean": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2",
+      "lean/GeoLean/FEM/CutoffConvergence.lean": "sha256:4e9a54f409ab0a658b09f12ded1749352bb67b207ee08469807881c82bc65fb3",
+      "lean/GeoLean/FEM/DirichletGraph.lean": "sha256:09aa516400baf4d57d07d1a945445b259880e52dbdd46036a516a36bfaddc1e9",
+      "lean/GeoLean/FEM/DirichletProblem.lean": "sha256:20b10b3aaef6fc9e894e9c0719ac1e5091dec81da7b2f2a1d246b538c2b01e04",
+      "lean/GeoLean/FEM/FacetGreen.lean": "sha256:21ec5d77cf0c9765da91b6495901b3e21d6fd2f1fe9f4cf61048518fe9bcf996",
+      "lean/GeoLean/FEM/FluxAssembly.lean": "sha256:0dd354992251f9be823ce2010afe52d3dc705dd36a8c719b6b8d4feda922d678",
+      "lean/GeoLean/FEM/FluxReliability.lean": "sha256:25d9c8418cbe5c1fd29fa6e3c71b5c6f3ccff878765cc9cea8133ca7842aae94",
+      "lean/GeoLean/FEM/GradientRegularization.lean": "sha256:390c693563af72073c45d9bf44011d82686b07094882614ab5a5613153cc6c12",
+      "lean/GeoLean/FEM/GraphRegularization.lean": "sha256:df2e81fadaf2df73beb50b82eca1f7e88717b409969142fcf00e80ee9fbe06f8",
+      "lean/GeoLean/FEM/HDiv.lean": "sha256:6161d0d59883868020eebfea589274b527ee4281ca1b1653ad033409fe45ad9b",
+      "lean/GeoLean/FEM/IntegralOutput.lean": "sha256:f5897622caa5124fb219d13f994ed5cf5dffe63056fe97720061ee861091c8b5",
+      "lean/GeoLean/FEM/LipschitzRegularization.lean": "sha256:dfc6cf590356c7c820785c5914df35d412740bd8f91a3767be8a1d523a6d3893",
+      "lean/GeoLean/FEM/LoadFamily.lean": "sha256:3e100c44e35e2ed537cb8b5059d564bbb2aff1efebcdfc5384f139b98a2f248d",
+      "lean/GeoLean/FEM/MeshEnergyRadius.lean": "sha256:e37ba1523a833bca7061982e6671c0983551ec8642dd3ff0a6d74bbc52b68d8a",
+      "lean/GeoLean/FEM/MeshInteriorBump.lean": "sha256:07a61842d672f0493ecf6c40d2e6c2fd9850218eea6199e08b8874d18cef1f1a",
+      "lean/GeoLean/FEM/MeshPartition.lean": "sha256:c69d00c4b8526f0e1b680a8c832317404fd1b7fd743af0f41c4f5df71f7f3b6f",
+      "lean/GeoLean/FEM/MeshVariationalBridge.lean": "sha256:7b62129d3f1319c7c7816e177b8bca1b0d1283eeec05a9a4e67b62653e2d166b",
+      "lean/GeoLean/FEM/Mollifier.lean": "sha256:57b4898e83fa48c6fcb7dac166688661995888eb4f45c3ca31036de32d858da0",
+      "lean/GeoLean/FEM/NodalP1.lean": "sha256:e71a3814a1d91f183d3659d96a99592c6d03ef45d64d91b1363ed9def9bfe0b7",
+      "lean/GeoLean/FEM/P1Bounds.lean": "sha256:54b4e7e1de00f5d5aafc0b197ee7456642c93986a01db4e78b22ec083eaff235",
+      "lean/GeoLean/FEM/P1Green.lean": "sha256:f6f6c2f9aeb297339c1dc15c0d37d64ba7d593623cedad4a94797a4c3a1510b3",
+      "lean/GeoLean/FEM/P1Representative.lean": "sha256:6f4ac5a27c1972efb43cd605ba0b97b3b319f410a455649438683d3e06be657c",
+      "lean/GeoLean/FEM/P1Source.lean": "sha256:24b65961b348ad1eb59e471d24184e5ceeb3fd75ed198d360378df4a3d5fb9de",
+      "lean/GeoLean/FEM/P1WeakGradient.lean": "sha256:1a4cc763f57428a9c76122822e9f37430b7f4de48c70093d6af2c2d6f754b904",
+      "lean/GeoLean/FEM/RT0Assembly.lean": "sha256:cca1705c9aa74705a2550b7a709fd0a1a0ad59715d3a5981cc0117bb9268e401",
+      "lean/GeoLean/FEM/RT0Norm.lean": "sha256:729e9646203ac75031489ba717aa0ee2db85879b678d219e27ff6bd01ace4c1f",
+      "lean/GeoLean/FEM/RT0Residual.lean": "sha256:78ebdf003961f7de1e54d41a9af96c85759a92fd36069380f5b1b21ec4deb3db",
+      "lean/GeoLean/FEM/Regularization.lean": "sha256:9cd85c00d9cc2249c51604d2a8df6da626eee38b85c099a8adf28f1f6e0894bc",
+      "lean/GeoLean/FEM/ScalarTransform.lean": "sha256:c6e52657181a7488f10cdf1a1590ebda38115adfec555f61eeab238a04fc88fe",
+      "lean/GeoLean/FEM/SimplexIntegration.lean": "sha256:877b4491ce65afddeec0b1376cb07c7527008bd2299f4aa9fb79d8d066c165d3",
+      "lean/GeoLean/FEM/SimplexMoments.lean": "sha256:5fe3a24608d051c96413e30029f7a8b7431c73748dfd9769cab4fadb20b0507c",
+      "lean/GeoLean/FEM/SimplexPolynomial.lean": "sha256:c454fdd531a2f92b25ac8333b23c04e4452f37f4349be0121d6a68e1a7088ed9",
+      "lean/GeoLean/FEM/SimplexSymmetry.lean": "sha256:64af0de86c7d095bf714621d912fdee6dbf5e5ca2d7918145dadef50ecfad41d",
+      "lean/GeoLean/FEM/SlabPoincare.lean": "sha256:273d5d31a01b1fea47e920f6ab26e4510f5fda94d176a788dbdb2652dde068ef",
+      "lean/GeoLean/FEM/SourceFamily.lean": "sha256:af9a8fdbb9bcfa66baaf55be27cd0e563bf21bcbb50a2775acf77335694efdde",
+      "lean/GeoLean/FEM/SourceFamilyWire.lean": "sha256:bb55791511a442924864875724653ac21cbc0abbbef64a125f5028787ef2f611",
+      "lean/GeoLean/FEM/SourceGeometry.lean": "sha256:1457d620514072bed7f0cdc799fd0ed6b5f13681c29b78708c73916af456f3a5",
+      "lean/GeoLean/FEM/SourceIntegral.lean": "sha256:a557a31bbfcfbb022612f00129f6b9d817e8aeda868df6d076645af5dd85d169",
+      "lean/GeoLean/FEM/SourceIntegralWire.lean": "sha256:7292ab956cd4cc07b2a51902a94cf7268b77839c98de2db2089a5d49fa96306c",
+      "lean/GeoLean/FEM/SourceModel.lean": "sha256:7fbf8bed54f6391a80499fb4e15e673c7459efb9b46a5bf3d55098cdb50f0415",
+      "lean/GeoLean/FEM/SourceWire.lean": "sha256:ae9e84a9bee4c3139ff819a6676ca490dc63e3414c79a56b48fd7a5d0902e350",
+      "lean/GeoLean/FEM/SourceWitness.lean": "sha256:7a1f9a20e2258f21e05b527b3f98864c93f583461467aad3b1f36dadb501d31c",
+      "lean/GeoLean/FEM/StrongRegularization.lean": "sha256:0b004c4ca4418299679574371871e61813cfa369ab8756866eb4599e1270a54e",
+      "lean/GeoLean/FEM/ValueCutoff.lean": "sha256:017fbde749439adc0cea2d53763b3b66b738e496e62b5dda6d59a8f40fa96978",
+      "lean/GeoLean/FEM/VariationalFluxBridge.lean": "sha256:b99a24ac39eb5d7981b8fda93e4cbb627fad85b1131cbbe1892548c7ac488342",
+      "lean/GeoLean/FEM/WeakChainRule.lean": "sha256:7a960b7a03fe2e38fac67655f8054dba284ae40316d336b8a3a52eb99acee605",
+      "lean/GeoLean/FEM/WeakGradient.lean": "sha256:3080e75abc5d47591142710d0c855119137d7a5d7553f7431335aa958000c62c",
+      "lean/GeoLean/Foundation/LaxMilgram.lean": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/BumpFunction/Basic.lean": "sha256:e266c426aaaccf847900d72522ef2fd02b143d6b5ee56cf1a79ffafcc553c5ac",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/BumpFunction/Convolution.lean": "sha256:15ed98c8e2f7b7f20333728e6fd39a4320805feeac37bf60ddb069706c099f5c",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/BumpFunction/FiniteDimension.lean": "sha256:54ecf723511d68f397f23ec8e7b1a716ee0c9bbac369a2274e075c734b572bd8",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/BumpFunction/InnerProduct.lean": "sha256:15adbc4f3e8edcf284e2cefd8f953da70033ea028a7f54eaa4ab716cb93971a5",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/BumpFunction/Normed.lean": "sha256:e1eb567eab2c85e8a9aaaeec6056af36bc1b307852d27ffa4500e3528a2932b2",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/ContDiff/WithLp.lean": "sha256:474c9759288bd1209ef1d2c883d4e52e0fbc20090ffeb8c0cf669a318099b45a",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/Deriv/Pi.lean": "sha256:50ca0920e02c2cf59a40aea2351ff63e7e5fd70c918e04f28e7bf00be1077d3f",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/Deriv/Support.lean": "sha256:bea7ae2611eb57d721e18447c11dd715777f72e90b052bebc1e1315b79809924",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/FDeriv/WithLp.lean": "sha256:e95255c83149cb57f6b4b2513cf0b2f5aca9e9d455d1f18b3f23282a0a9aa232",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/LineDeriv/Basic.lean": "sha256:cc901b7140b0c8fdae41207f6ac6006e59bbed49b67144a7db56d164f77269ed",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/LineDeriv/IntegrationByParts.lean": "sha256:0a43dfeb5cd044fd9e8ccecc67350cf0d73042169a4f913edff3a817b141c067",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/SmoothSeries.lean": "sha256:eb7df43ae55755fc1b5e665ab6b3b84c10e8d85d90fe6cf83faa319a7320d9b4",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/UniformLimitsDeriv.lean": "sha256:d623102bf45d773a8dcc9a04379ba6dc7ae1e00b6b0628b744f44cf41f1b9964",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Convex/PartitionOfUnity.lean": "sha256:3c1f659f6b1dd619e1fcbcc55b66232d6963a2d1e24f5a1b6ca7386ff370eecb",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Convolution.lean": "sha256:e152df101acbbb274ce9070a63bdcdbd3badb56b1517b985f57dace4dbff9779",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Distribution/AEEqOfIntegralContDiff.lean": "sha256:5eb154f104b3da5354c912b5acbf38a50514c7699f3c8dfa1874bee302ebcf26",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/InnerProductSpace/Calculus.lean": "sha256:d1cf03ff1f2b2a77db22d198952308aac835fb813a94f297f4283e87e4d3f4a7",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/InnerProductSpace/EuclideanDist.lean": "sha256:593ee0231bf97e45d1ad8495686e074ed078fa4ce9e27d2f598e674fd02dc81c",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Normed/Affine/AddTorsor.lean": "sha256:c13dcd3f84b1fa7ad259226ef767538eb46b3e6fbf1ac5ab0f9e3d0e9dd9aa0d",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Normed/Group/FunctionSeries.lean": "sha256:b9fdbb063daa6e292ccc9011675e2b0ae2577a24e879fefc86f5093c89fc98e2",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Normed/Module/Ball/Homeomorph.lean": "sha256:b7e353d414d09857e14083e04c9fb8faa6d0c7cb80f3a3ecdc42710d20fd1b69",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Normed/Operator/Prod.lean": "sha256:25c62038c0fa8906b9b166e91ca9fb51bbaf21b8773718c050f2fbc94853f540",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/RCLike/TangentCone.lean": "sha256:62a4e4c6d9e8f65be0fcb4fb7ec01dfaeeb06e3be47148ca8f755a60e0f62b62",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/SpecialFunctions/PolynomialExp.lean": "sha256:bf85226695f1344faf2e4bd97eed948487a6d7e325d435a7d499935dcafef7d4",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean": "sha256:0f1e5d78475e90962508c05fd03484c201c00a0d5df5ff106d27c2bdd923b7fb",
+      "lean/GeoLean/Foundation/Mathlib/Data/Bundle.lean": "sha256:7a2a39684c1df2fd7fd56063927027c45e12be2c82afa2220a3ed2bd3e8d22df",
+      "lean/GeoLean/Foundation/Mathlib/Data/Set/Pointwise/Support.lean": "sha256:3b850db93890072dcd92ce8ad4be50c718940a689c1ac22df8cc5ad9d4379ed2",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean": "sha256:75ed8333c5409f665beb5ca67bf0ba25815e1a10a96fd3bb56b92fc5b3f3887b",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/Algebra/Monoid.lean": "sha256:7ad45236293fcf95b5e6bddad6f0896a3c299bc916bff56b6e5229f26b039d84",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/Algebra/Structures.lean": "sha256:9dc1c4cb9e0a97d31b62daa2c296a39811af89f3761547271609f1dcf06ae308",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/BumpFunction.lean": "sha256:8858dd7962d0aae4ebea3fff7f33119a4c532419d8337fa4df59a0938aced8f8",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/ChartedSpace.lean": "sha256:3fe44891ab0f892adff0a6e264b1ae636ece2ec15b2e363d6f1282211d131dcb",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/ContMDiff/Atlas.lean": "sha256:5bcb3cdab1a68a1e012b26f6e09849fab46faeba2ca816884992417c0a50326f",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/ContMDiff/Basic.lean": "sha256:0b11fead5584c21a3fa573895f41fb89ec8a42a6c54890869b840f80439e794a",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/ContMDiff/Constructions.lean": "sha256:c66db18090275a6410394362ccfde8640941068b95b8706a47279816582a95f8",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/ContMDiff/Defs.lean": "sha256:72c98d7ec510173a1171b0db3fdffba4c494ab740f91b9a40c4eed982c4b4a92",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/ContMDiff/NormedSpace.lean": "sha256:3501851a3f25b2664d6a689d674e45a3c1f74ab703567c8b7e94e2ff26f2756f",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/ContMDiffMap.lean": "sha256:db5d9a397dbf9e3ec7b818c6d2b43726caa39a0a44bcabe97888afac90ae38f3",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/IsManifold/Basic.lean": "sha256:0a4c78bdda457eef1c1d4adc977936a3bb7c65ad6931bf2e2beed43ecd6d81ba",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean": "sha256:df46a95de19ce1f82dc55ecbc504ac645c33fdf6d7686d61dbde59148a1c349e",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/LocalInvariantProperties.lean": "sha256:97ec2d30a53ce03b144bc123faa3f7f1e07ef58a93e614fe5f9bc881a2a0be24",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/MFDeriv/Basic.lean": "sha256:96646ef469c1be0a9c28fc3b81e490c1c54b1aee46bae480215e22da6ed86b24",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/MFDeriv/Defs.lean": "sha256:7010409acbc719ec1a151babec066af1180fd06285e074c4371cd40631256640",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/Metrizable.lean": "sha256:394ad01f02c8b6e741980685a7e9e0c2ee63d30c8bd6e3ce2127dcecddb935ea",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/PartitionOfUnity.lean": "sha256:d3561169ce684a71f857b1fd668794e0ca82d43347b32f5c4ecc6a28b1dd2fcc",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/VectorBundle/Basic.lean": "sha256:76fc851f6869b81f84bec182a2f93a4379ec30d20f7fb322ac5ee4bbf2b9fb8e",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/VectorBundle/FiberwiseLinear.lean": "sha256:e89da756a0a4c143b9f23514554533e580a7336bf5c136610c166da5f8b8ab5a",
+      "lean/GeoLean/Foundation/Mathlib/Geometry/Manifold/VectorBundle/SmoothSection.lean": "sha256:027c7975a44b48a6faa688514cd0a18270ef0d3142fa0c98ee8b26336c465c3a",
+      "lean/GeoLean/Foundation/Mathlib/LinearAlgebra/AffineSpace/Ordered.lean": "sha256:4c22058ddc0880586b832b3e324f33f37e7d976dee6d7dc417607cc444d266d6",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Covering/Besicovitch.lean": "sha256:53491dd0da381cb08850b3082cd4b75ffa2ecc67beb8f0f76f212a20f76b3945",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Covering/BesicovitchVectorSpace.lean": "sha256:788915a40ece94d6a37e92e19d1ba7a4d1db7d649d6ff10f4f7586670e3d94b9",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Covering/Differentiation.lean": "sha256:b39b4bd1682f019f4394ed7bbbc0f1f3fb84f30a0695e2ef0ae7c59275d74397",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Covering/VitaliFamily.lean": "sha256:2989f365c405dee546df30122a74f76d5b3077d82542f13ee70e9b897aaa8e94",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Function/AEMeasurableOrder.lean": "sha256:41c681e5115d57750a285e1a60ccd1ab2ca85e0bb523a3eb992611f1b31d64c5",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Function/Jacobian.lean": "sha256:53751a84a5ad04eb5604c1f4723b6f3a2078d3c7667d635ecba34895927d2732",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Function/JacobianOneDim.lean": "sha256:975279c5fbad097363d2b4a06d1a984a95458408538ef7a5c171757f674a4149",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Integral/Average.lean": "sha256:d17494b8b6a8855d64ebe2e262bb4a54e29f7ede75e610ce7030cdc20823618e",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Integral/IntegralEqImproper.lean": "sha256:1d8ebf017d0afce9f5b68e3e2b1599eb2be58736e714fdd33e4509ac387a5506",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Measure/EverywherePos.lean": "sha256:31d9c2d3bd8707b95879cb7e36cc86285e6907b2f58812053c3673b831026252",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Measure/Haar/NormedSpace.lean": "sha256:a4d0ebee83fa43da092b663c30bd6143c81c812dc80875ac56212db86e654c9b",
+      "lean/GeoLean/Foundation/Mathlib/MeasureTheory/Measure/Haar/Unique.lean": "sha256:51b378b5d673a3f58325b7cf9d1d36fb8d55090990ecc2da11e5a670470410bb",
+      "lean/GeoLean/Foundation/Mathlib/Topology/Compactness/Paracompact.lean": "sha256:6dc6c625b06bcc8336ff0303c8e341d6dd2d31a4caa7354e0f93decae31e5afb",
+      "lean/GeoLean/Foundation/Mathlib/Topology/EMetricSpace/Paracompact.lean": "sha256:19f59bb016a4a7e9ecf8b92f6573e2b919df5fe06b503c086695248259eb000c",
+      "lean/GeoLean/Foundation/Mathlib/Topology/FiberBundle/Basic.lean": "sha256:ab65f3e97ef6b031c4734ffe44656a414eb2718bb5eef03b4d792f973eb026f7",
+      "lean/GeoLean/Foundation/Mathlib/Topology/FiberBundle/Constructions.lean": "sha256:04e0a42f861b55f536dff0ecfb2a81fb9cc3e7f5ccbae0558afc1e699a3ef033",
+      "lean/GeoLean/Foundation/Mathlib/Topology/FiberBundle/Trivialization.lean": "sha256:29ee93664f3e639bd854d203aabbb8355dd7cfbb6e5c3f230a6e894907e6dd10",
+      "lean/GeoLean/Foundation/Mathlib/Topology/MetricSpace/PartitionOfUnity.lean": "sha256:3166dc44e44e87a359639449b0cc6d6e4f568430e7299f081a44fc155550afaf",
+      "lean/GeoLean/Foundation/Mathlib/Topology/MetricSpace/ProperSpace/Lemmas.lean": "sha256:0cbf17aa2c16ce9f7fc9c61ae63200d56b8116b295709f383f457ae582d795f5",
+      "lean/GeoLean/Foundation/Mathlib/Topology/Metrizable/Urysohn.lean": "sha256:f573f2fe3902824e62245d8f3e935b79481ba691942b4d06b7291c4b2133e849",
+      "lean/GeoLean/Foundation/Mathlib/Topology/PartitionOfUnity.lean": "sha256:37622cfa155e424675ad74a7253ea65d60f0209b1ca17e46ac465b25bb4db150",
+      "lean/GeoLean/Foundation/Mathlib/Topology/ShrinkingLemma.lean": "sha256:92ba8752bee7ba0b612b5c546186bfc1356dd5f0df22a41391eded91acf33ce9",
+      "lean/GeoLean/Foundation/Mathlib/Topology/UrysohnsLemma.lean": "sha256:ac8580f327e6997f4447477c01eabcef8769c5b06e362a1b14ca82a545190ec1",
+      "lean/GeoLean/Foundation/Mathlib/Topology/VectorBundle/Basic.lean": "sha256:4339379cbf1ca26f0def0973d194531f2a406a10b97f54e8df3bc4c54e8ff960",
+      "lean/GeoLean/Foundation/Mathlib/Topology/VectorBundle/Constructions.lean": "sha256:4c0ebfd5ea5d306c685dd66d05de3456b2f5c0ddbefd0c69d62466d631e09def",
+      "lean/GeoLean/Foundation/PolynomialExp.lean": "sha256:0083d47f734614a08573237cfb6890204b88bc66ba722d5247a3ea6d12dbcf75",
+      "lean/GeoLean/Foundation/SmoothTransition.lean": "sha256:93649b500b68fa63694885ea24530c70c9d9ef49e3c51c4081616a0b3f0b41aa",
+      "lean/GeoLean/General/AffineFamily.lean": "sha256:b68f33ab230d6c469ab0a779d15eda80e74d43b80c6d84ddab6ccc94e2574d9c",
+      "lean/GeoLean/General/AffineFamilySource.lean": "sha256:427d1d4122e0771be175dbce6eb7dd22466b3454f8115ffea0389b3c117a2b53",
+      "lean/GeoLean/General/ApproximateInverse.lean": "sha256:569434242f53d35982655160c8b8a1f79f5af0f8eebf49500ea46095c65f4702",
+      "lean/GeoLean/General/LinearSystem.lean": "sha256:1d718695ab21c727937918b09c1d580c4f74aa84afd40feeeb4cb8b8b1b465b8",
+      "lean/GeoLean/General/SolverSource.lean": "sha256:f264670d725349cd138997d48bcd198a2800852393ec5d881625eea68c3b6db2",
+      "lean/GeoLean/MatrixBounds.lean": "sha256:a37e2fb1473b0bfe2eae372b8feb7b3bdf65b5a7d85b9062b1cd6b6df6f71304",
+      "lean/GeoLean/Proof/Logic.lean": "sha256:259920515ea7de5600dfdeb5928ba4064365d98ea4d48acb67b639b0d4a4a552",
+      "lean/GeoLean/Proof/Program.lean": "sha256:31316e3e17497abf0fd085b577cc25418021bbc6f831b504305910722f4dbc61",
+      "lean/GeoLean/Proof/Source.lean": "sha256:4fe427a6f5fcdb3dc67571f9c2d62e5aff2d611819fddad83852787fe454a533",
+      "lean/GeoLean/Scientific/DimensionSource.lean": "sha256:786b160b0be51f813477494280cd4ea5a89c6eb20a83a483233e644551a9c350",
+      "lean/GeoLean/Scientific/Dimensions.lean": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258",
+      "lean/GeoLean/Scientific/FEMContext.lean": "sha256:f6a285572a42bbd43afe43e0a9ed266c04e79df7f59404c26de53b9dd0e948eb",
+      "lean/GeoLean/Scientific/MeasureCalculation.lean": "sha256:1e54b5e2e1690b94050aab3beb5610aafd661f100bd78ec5db66306d41ce5f3e",
+      "lean/GeoLean/Scientific/MeasureSource.lean": "sha256:0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18",
+      "lean/GeoLean/Scientific/Measures.lean": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e",
+      "lean/GeoLean/Scientific/TypedFEM.lean": "sha256:a3c4442575ceb11e3600454fee9a940e4974725190c9b82bf48e1c7c7f838031",
+      "lean/GeoLean/Scientific/TypedFEMSource.lean": "sha256:16e553e0d595302fcae3cab052931fcbc0f3de5df6130ac31271ef1996a4f5e3",
+      "lean/GeoLean/Scientific/UnitFEMMean.lean": "sha256:54c02700c60d7d637521c0c0ab129c761554cb7f681fff16118af1eb64b1565b",
+      "lean/GeoLean/Scientific/UnitFEMMeanSource.lean": "sha256:b23151a13bc3dfb0f19c29c24093664c99a8288ed5884f17a4b2f2b1fb52607d",
+      "lean/GeoLean/Scientific/UnitScale.lean": "sha256:2f87e31e8dee05c10e6bc403045267850df97173539f10d4b781a3379c3642c0",
+      "lean/GeoLean/Scientific/UnitScaleSource.lean": "sha256:c1337c217511189be4584316b9710838dccd31bdb8d52a308a49a4d9da07485d",
+      "lean/GeoLean/Scientific/UnitScales.lean": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440",
+      "lean/GeoLean/Scientific/VariationalTransport.lean": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9",
+      "lean/GeoLean/Statistics/AffineMean.lean": "sha256:ec462171df74bf672dcbd0568ab66702ff001115cd25e89e7aaf2afc632062b3",
+      "lean/GeoLean/Statistics/BoundedIID.lean": "sha256:6a9ff1a1e8aaaf621dce383c7fa75e05224e1392c95562265a9a500e8ef80572",
+      "lean/GeoLean/Statistics/BoundedIIDSource.lean": "sha256:551313c847956c47c820a6867609433e6235e550a30b73b3d5f31fffc78ebc66",
+      "lean/GeoLean/Statistics/Conformal.lean": "sha256:4be55b80ff846587f7e86951e80bfcf5ecbc69b6bd0c5a937ef8f8d19f17a030",
+      "lean/GeoLean/Statistics/ConformalCutoff.lean": "sha256:1d6bf2ce2eb2c5f8dac8292e62c6c5613e30b7a04ac9871d7e788902f63b9d68",
+      "lean/GeoLean/Statistics/ConformalFamily.lean": "sha256:55eade71cec7f9581c034afabe5da8f3e427211db08f21187bc4b941b1e631ed",
+      "lean/GeoLean/Statistics/ConformalReport.lean": "sha256:8adfb7ff83e7f0f9baaefd46a0f67b793a4133b047c9d6bedf054ed2dda7b575",
+      "lean/GeoLean/Statistics/ConformalSource.lean": "sha256:529ad75f54ba7d29996823cbbcba9291883bf2575392717c0733e2239e2ad53f",
+      "lean/GeoLean/Statistics/FEMMean.lean": "sha256:7920d858de789174c6fe8f2feb286bf324a1c01f43a1ac895191dc7d8a756ceb",
+      "lean/GeoLean/Statistics/FEMMeanSource.lean": "sha256:b9b7c035090bcbe8d1226005dcb6823f255812f5b63be8489e8eb85a4164bcb0",
+      "lean/GeoLean/Statistics/FailureBudget.lean": "sha256:e078aaaea340a73f25ec8fb79dad607098eacd156f907ff5b4a8f045cbe63d6d",
+      "lean/GeoLean/Statistics/FailureBudgetSource.lean": "sha256:378d26efa83efa177a98b9db18e7d1514ac74f237ef358cb2b387903d85a26d9",
+      "lean/GeoLean/Statistics/Importance.lean": "sha256:b8da64e64c0393da2b2c330615006a7064633a37f699ec6cedf8fd1a1ed992a4",
+      "lean/GeoLean/Statistics/ImportanceEvent.lean": "sha256:f32bbb8daa20465287d46df6d3cc78f228ae7fb73f2174f2d0390b2f8047d913",
+      "lean/GeoLean/Statistics/ImportanceEventSource.lean": "sha256:731a4aa695556693df614dfc66b9641421c894905e21c0328ec4b329127d584a",
+      "lean/GeoLean/Statistics/InputBridge.lean": "sha256:659072062730ae69a821396a446b94e480b410a5f0429097c84f4dd176d40679",
+      "lean/GeoLean/Statistics/InputBridgeSource.lean": "sha256:286916fabdb378f2aea02f70f9fb73be038850a0e0f4fa7cc4f138141a6fd718",
+      "lean/GeoLean/Statistics/MeanReport.lean": "sha256:e792d035addc7ada4a2e025e01485d37e3186776f4705ebe4dadb9d356eaa425",
+      "lean/GeoLean/Statistics/MeanReportSource.lean": "sha256:e2904c58182333700e9adf520753403eea86e1c9ccd363e9053cf33be26ec7f1",
+      "lean/GeoLean/Statistics/NumericalEvents.lean": "sha256:43a84d95a212f8087b85352a5eee6db48a45ad842932a0c8095aed8ad79ea24d",
+      "lean/GeoLean/Statistics/ParameterBox.lean": "sha256:4ba6b99f086ccf8e32df3766ab96e4d87240a57268547e2ef2b675388e61b785",
+      "lean/GeoLean/Statistics/Risk.lean": "sha256:92d4a13bb312ccd71216ad7b39994c80f0d0acbe73ee533630f8872d3946f425",
+      "lean/GeoLean/Statistics/Sequential.lean": "sha256:5122effe733f6654a81d5df6bcd06c3f56118fccdf5d0912fc8beb47a1f61b8b",
+      "lean/GeoLean/Statistics/SequentialFamily.lean": "sha256:5391a157a5c1baff4336873be36d4605c9df49f225c81d2c7232e75242626ac1",
+      "lean/GeoLean/Statistics/SequentialPredictable.lean": "sha256:06eb39fa508c425084079a6c17327cc71f3d09bc195b826a6a9e85ce1a97c26b",
+      "lean/GeoLean/Statistics/SequentialSource.lean": "sha256:9e1111f4b97df08fb96a21b09a072a466d9306ba1a9e85776456fa37f0592c27",
+      "lean/GeoLean/Statistics/StratifiedProposal.lean": "sha256:26766eca808253f5a554b2d3e9ed6594104ee27032aedb6325fc02be5eb38a3d",
+      "lean/GeoLean/Statistics/TwoStrata.lean": "sha256:67a98d377d1f0c01878f750788ea49eb3b5325666ac5f2bc21b88c530c196f61",
+      "lean/GeoLean/Statistics/UniformBox.lean": "sha256:0a06f666b7997b245e5e761d7c1e4a82ffdf7c9af4e24565171bd04838697271",
+      "lean/GeoLean/Statistics/UniformBoxSource.lean": "sha256:3101e83a394bc17fdff9cbae3dff06f3aa0f31effacc17a4a5cd932cf53b08b1",
+      "lean/GeoLean/Statistics/UniformUnit.lean": "sha256:31ef1250a3d73e517392838e645a45e6b592c48652b741f520212b08ffbadf5f",
+      "lean/GeoLean/Statistics/UnitMean.lean": "sha256:b7c6f66e89091469e18cb3ac76c9b84c1562ad9a6a22d543222267a44adfa52c",
+      "lean/GeoLean/Units.lean": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2",
+      "lean/GeoLean/Wire/CanonicalEncoding.lean": "sha256:67bab50314a6b46ee6a6ccb39a4bbd1c0ae55e841c630bb9092ab21c4e451817",
+      "lean/GeoLean/Wire/CanonicalRuntime.lean": "sha256:c237b397807fd32ed97a5c58e7bca810c6e82cc13f945088ce85a96d7b3e0588",
+      "lean/GeoLean/Wire/CanonicalSort.lean": "sha256:7fb1e2e9ef8658eb772d41cbd4c40f10822e7389015a738d8c509314ccabcd38",
+      "lean/GeoLean/Wire/CanonicalValue.lean": "sha256:923759ba1930d84dadce236c9ffc281b16008425ae09dc30f1f3ea73f20f44ba",
+      "lean/GeoLean/Wire/CompletenessSupport.lean": "sha256:81304a16682acc61fb9a5c86af967a2bd8554ba2dabe72c01fb9f73731d5aee2",
+      "lean/GeoLean/Wire/ContainerCompleteness.lean": "sha256:b6028a423d61ba242e6a05d6c64b30a757f112faed977223cbb9b09394dc6b65",
+      "lean/GeoLean/Wire/DecimalGeneration.lean": "sha256:0e877fbb1add6fcc703513b60b2cff31d3801f049ee97bfd153bb051f7013747",
+      "lean/GeoLean/Wire/Fields.lean": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
+      "lean/GeoLean/Wire/FormalGrammar.lean": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+      "lean/GeoLean/Wire/GrammarCompleteness.lean": "sha256:e9a0e95cedd33ba38b02c961bb71c783b69672cff57ef94a463fb9064607f2d5",
+      "lean/GeoLean/Wire/GrammarLemmas.lean": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36",
+      "lean/GeoLean/Wire/LexicalCompleteness.lean": "sha256:27a0b9bb52a4c0735503914ec2268434031bc62cac6585a434548a3650f9c50d",
+      "lean/GeoLean/Wire/ParserSoundness.lean": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+      "lean/GeoLean/Wire/RationalText.lean": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+      "lean/GeoLean/Wire/RecursiveSoundness.lean": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640",
+      "lean/GeoLean/Wire/ResourceSoundness.lean": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72",
+      "lean/GeoLean/Wire/StrictJson.lean": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43",
+      "lean/GeoLean/Wire/ValueEquality.lean": "sha256:bbbdfe61d67b6a629468dba0d14561ab805e863842a0e98bbe9b74608249aecc"
+    },
+    "verifier_generated_proof_source": {
+      "sha256": "sha256:e3e7d9fcd84b0126fbe05a144f7a4d36097017ecd3db3de957a9d3211933893d",
+      "source": "import GeoLean.Proof.Source\n\nnamespace MeanReportAudit\nopen GeoLean.Proof\nopen GeoLean.Proof.Source\nopen GeoLean.Scientific.Shared\nopen GeoLean.Wire\n\ntheorem exact_mean_report_and_request\n    {packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs}\n    (certificate : OriginalCertificate packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs)\n    {report : GeoLean.Statistics.MeanReport.Claim}\n    (selected : certificate.request.claim = .atom (.meanReport report)) :\n    certificate.request.source = sourceHash ∧\n      certificate.checked.node.claim = .atom (.meanReport report) ∧\n      (∃ program, Grammar.ByteDocument packet program ∧ Grammar.Admissible limits packet program ∧\n        project bits formulaFuel graphFuel certificate.request program = some certificate.selected) ∧\n      (∃ request, Grammar.ByteDocument requestBytes request ∧ Grammar.Admissible limits requestBytes request ∧\n        request? bits formulaFuel request = some certificate.request) ∧\n      (Logic.holds Program.atomMeaning (Program.assumption certificate.selected.declarations)\n        certificate.request.assumptions () → report.denotation) :=\n  certificate.meanReport_denotation selected\n\n#print axioms exact_mean_report_and_request\n#print axioms OriginalCertificate.meanReport_denotation\n#print axioms OriginalCertificate.original_request_input\nend MeanReportAudit\n"
+    }
+  },
+  "input_and_request_identity": {
+    "audited_fixture_inputs": {
+      "center_control": {
+        "bytes": 1130,
+        "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/changed-center.json",
+        "sha256": "sha256:53b2bec093a0359db12ed246c0cf3cf95bf24446ac6294f4a001a1eabb9c70fb"
+      },
+      "observed_report": {
+        "bytes": 1130,
+        "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/report.json",
+        "sha256": "sha256:563112162a1cfcbc219770824a48be1ecc4188db12958b6c2d985a0f3484cae6"
+      },
+      "program": {
+        "bytes": 3700,
+        "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/program.json",
+        "sha256": "sha256:076166d439d9f2751f43cd2eef47746876a5b9f9f1d209e3ba67229d27a5a9b2"
+      },
+      "radius_control": {
+        "bytes": 1130,
+        "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/tightened-radius.json",
+        "sha256": "sha256:bf4378d7f3f25a015f08b4581faee20be9a9998d5a70c98950d4a1fe2c8702cf"
+      },
+      "separate_request": {
+        "bytes": 1604,
+        "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/request.json",
+        "sha256": "sha256:2d56015d3db4c9507dccbc17116ddc527f8f88a7dd4058fed6de441b6300e413"
+      }
+    },
+    "replayed_adverse": {
+      "original_report_sha256": "sha256:563112162a1cfcbc219770824a48be1ecc4188db12958b6c2d985a0f3484cae6",
+      "positive_replay": {
+        "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-positive-replay.json",
+        "sha256": "sha256:c05327bade1b9eb6b03ee43f9152ef37a5258e41bb78d0f80d531a255c2d67e9"
+      },
+      "raw_report_controls": [
+        {
+          "changed": "3/4",
+          "changed_report_sha256": "sha256:53b2bec093a0359db12ed246c0cf3cf95bf24446ac6294f4a001a1eabb9c70fb",
+          "field": "center",
+          "original": "1/2",
+          "outcome": "The original shape decoder admits the changed report and the observed arithmetic replay refuses it."
+        },
+        {
+          "changed": "1/1",
+          "changed_report_sha256": "sha256:bf4378d7f3f25a015f08b4581faee20be9a9998d5a70c98950d4a1fe2c8702cf",
+          "field": "radius",
+          "original": "2/1",
+          "outcome": "The original shape decoder admits the changed report and the observed arithmetic replay refuses it."
+        }
+      ],
+      "same_original_program_sha256": "sha256:076166d439d9f2751f43cd2eef47746876a5b9f9f1d209e3ba67229d27a5a9b2",
+      "typed_request_controls": [
+        {
+          "changed": "3/2",
+          "changed_field": "claim.center",
+          "original": "1/2",
+          "outcome": "The certificate check returns none."
+        },
+        {
+          "changed": [],
+          "changed_field": "assumptions",
+          "original": [
+            {
+              "digest": "sha256:f3100f9f18a81f457ec4248bbdaaac140ed1b045292e9a270ae5b38d8bbb8c4f",
+              "kind": "assumption",
+              "schema_version": "0.5"
+            }
+          ],
+          "outcome": "The certificate check returns none."
+        }
+      ]
+    },
+    "replayed_positive": {
+      "center": "1/2",
+      "original_assumptions": [
+        {
+          "digest": "sha256:f3100f9f18a81f457ec4248bbdaaac140ed1b045292e9a270ae5b38d8bbb8c4f",
+          "kind": "assumption",
+          "schema_version": "0.5"
+        }
+      ],
+      "original_ordered_observations": [
+        "1/4",
+        "3/4"
+      ],
+      "original_target": {
+        "digest": "sha256:da147e57f339a93068afb3d1833ac78917db4043e8ae2405c24e9bfa9d61bbe6",
+        "kind": "certificate",
+        "schema_version": "0.5"
+      },
+      "radius": "2/1",
+      "verification": "Replay the original observations (1/4, 3/4), center 1/2 and radius 2. Preserve the original report root, ordered graph and separate request. Under the selected original uniform-box premise, derive exact observed mean-report denotation."
+    }
+  },
+  "known_limits": [
+    "This formal publication binds the archived checked inputs and GeoLean proof candidate. The consumer is responsible for a fresh replay on the independently selected installed candidate and all field approvals."
+  ],
+  "named_axiom_audit": {
+    "fixture_replays": {
+      "GeoLean.OriginalMeanReportFixture.exact_original_graph_refuses_changed_claim_and_dropped_premise": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_byte_certificate_denotes_exact_observed_report": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_changed_center_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_too_small_radius_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "formal_statement": {
+      "GeoLean.Proof.Source.OriginalCertificate.meanReport_denotation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.Source.OriginalCertificate.original_request_input": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "MeanReportAudit.exact_mean_report_and_request": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "requirement_or_profile": {
+    "check": "W39-A01",
+    "formal_scope": {
+      "denotation": "GeoLean.Statistics.MeanReport.Claim.denotation",
+      "depends_on": [],
+      "input_contracts": [
+        "scicert-proof-request/0.5",
+        "scicert-mean-report-claim/0.1",
+        "mean-report/v1"
+      ],
+      "premises": [
+        "The exact graph root and requested typed claim match.",
+        "The original report and procedure are admitted by the existing typed graph.",
+        "The exact selected mathematical assumptions hold."
+      ],
+      "remaining": [
+        "Authenticate the host-bound original source digest and acquire the exact candidate wrapper.",
+        "The observed rule and application coverage preserve their acquisition-law and execution premises.",
+        "Candidate handoff also requires GL-W06-HANDOFF and GL-W07-A01-HANDOFF."
+      ],
+      "requested_root": "GeoLean.Proof.Program.Atom.meanReport",
+      "source": "lean/GeoLean/Proof/Source.lean",
+      "source_revision": "9c3ede9d6cc1e7da7614c23853f591ef153a2ca7",
+      "source_sha256": "sha256:e9e3313d05c13c47c0dd1933431d8809be5dd7494d841fd00acf184b7fc1b9cc",
+      "task": "GL-W39-A01-SCOPE"
+    },
+    "manifest": {
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "revision": "9fe156845ba3aef4335b8bb73eda83a6a62e4b53",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "requirement": "The submitted original bytes and separately requested claim reconstruct the exact denoted proposition for every admitted root, including realized reports.",
+    "requirement_record": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "revision": "944afe4f6b00b1f1b5e901461353add0f1a34399",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "task": "GL-W39-A01-HANDOFF",
+  "upstream_handoffs": [
+    {
+      "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "revision": "509084d2279acafaa6d69d6d76265eb956c076a7",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+      },
+      "formal_proof_candidate": "d67370c7e8642cd9200f404958b67f944985201d",
+      "matching_imports_sha256": {
+        "GeoLean/Wire/CanonicalRuntime": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e"
+      },
+      "measured_compatible_objects_reported_by_audit": [
+        "GeoLean/General/ScientificTypes",
+        "GeoLean/Wire/CanonicalCompleteness",
+        "GeoLean/Wire/CanonicalRuntime",
+        "GeoLean/Wire/CanonicalSource",
+        "GeoLean/Wire/DocumentAssembly",
+        "GeoLean/Wire/DocumentLimits",
+        "GeoLean/Wire/Graph/ConfirmedRoot",
+        "GeoLean/Wire/Graph/EnvelopeCodec",
+        "GeoLean/Wire/Graph/GeneratedView",
+        "GeoLean/Wire/Graph/GraphView",
+        "GeoLean/Wire/Graph/ReferenceBinding",
+        "GeoLean/Wire/Scientific/Claims/ClaimCompleteness",
+        "GeoLean/Wire/Scientific/Claims/ClaimContexts",
+        "GeoLean/Wire/Scientific/Claims/ClaimSyntax",
+        "GeoLean/Wire/Scientific/Claims/ClaimTerms",
+        "GeoLean/Wire/Scientific/Claims/CoreAtoms",
+        "GeoLean/Wire/Scientific/Claims/PropositionElaboration",
+        "GeoLean/Wire/Scientific/Methods/MethodConstruction",
+        "GeoLean/Wire/Scientific/Methods/RequestedRoot",
+        "GeoLean/Wire/Scientific/Roots/PrimitiveRules",
+        "GeoLean/Wire/Scientific/Roots/ProofConstruction",
+        "GeoLean/Wire/Scientific/Roots/RootComposition",
+        "GeoLean/Wire/Scientific/Roots/SelectedRoot",
+        "GeoLean/Wire/Scientific/TermWire",
+        "GeoLean/Wire/Scientific/Terms"
+      ],
+      "other_upstream_objects": [
+        "GeoLean/General/SourceCorrespondence"
+      ],
+      "task": "GL-W06-HANDOFF"
+    },
+    {
+      "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+      },
+      "formal_proof_candidate": "d38dab9eef34f09542d71dd7f8966c223ae5d4d6",
+      "matching_imports_sha256": {},
+      "measured_compatible_objects_reported_by_audit": [
+        "GeoLean/Wire/DocumentAssembly",
+        "GeoLean/Wire/DocumentLimits",
+        "GeoLean/Wire/Graph/ConfirmedRoot",
+        "GeoLean/Wire/Graph/EnvelopeCodec",
+        "GeoLean/Wire/Graph/GeneratedView",
+        "GeoLean/Wire/Graph/GraphView",
+        "GeoLean/Wire/Graph/ReferenceBinding",
+        "GeoLean/Wire/Scientific/Methods/AssumptionReceipt",
+        "GeoLean/Wire/Scientific/Methods/MethodConstruction",
+        "GeoLean/Wire/Scientific/Roots/ProofConstruction",
+        "GeoLean/Wire/Scientific/Roots/SelectedRoot"
+      ],
+      "other_upstream_objects": [],
+      "task": "GL-W07-A01-HANDOFF"
+    }
+  ]
+}
