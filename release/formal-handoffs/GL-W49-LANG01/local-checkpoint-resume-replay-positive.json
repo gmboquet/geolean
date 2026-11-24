@@ -1,0 +1,198 @@
+{
+  "build_diagnostics_sha256": "sha256:b0a680cb37f13da9cf58e9134f7091597af19a13c7468f895bcb5b56e4e9c948",
+  "candidate_revision": "288afdd6652db1c2f3249d3ce3efb58eff9e2e4e",
+  "commands": {
+    "build": "$LAKE build +GeoLean.RecordedRun",
+    "fixture": "$LAKE env lean -j 1 --tstack=65536 -o \"$OUT/CheckpointResumption.olean\" tests/lean/accept/CheckpointResumption.lean",
+    "scope_audit": "Check GeoLean.RecordedRun.CheckpointResumption.preserves_accounting and the selected fixture theorem with #check and #print axioms. Capture each result in a separate pinned process and compare the two exact input report bytes by their selected one-field difference."
+  },
+  "compiled_method": {
+    "object": {
+      "path": ".lake/build/lib/lean/GeoLean/RecordedRun.olean",
+      "sha256": "sha256:0fddeb034d30f11ffdc4069f382a97fd63f3435f79efcea4eb4967b1c90e1a0c"
+    },
+    "source": {
+      "path": "lean/GeoLean/RecordedRun.lean",
+      "revision": "288afdd6652db1c2f3249d3ce3efb58eff9e2e4e",
+      "sha256": "sha256:e520a1d57f39d3584ba3fa9704f8b87d7d050a49a93b965f48d33216e6d4fc1f"
+    }
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W49-LANG01/local-checkpoint-resume-readiness.json",
+      "revision": "2464940685f5cad5b3141de50b7cffbb54a14a25",
+      "sha256": "sha256:b032804c88095945fd9c14f6fc6ead8ea9d9e9854dfacdb1b4458f93b8a718ba",
+      "task": "GL-W49-LANG01-READY"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W49-LANG01/local-checkpoint-resume-positive-fixture.json",
+      "revision": "4cd89191fd217ae6d39c9155d943fbd8ef619ff9",
+      "sha256": "sha256:710c3ed72b28784e37c6ae571a86351436bab32926f362358b1afe84e2458919",
+      "task": "GL-W49-LANG01-FIXTURE-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+      "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+      "scoped_result": "verified as historical standalone audit prerequisite",
+      "sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f",
+      "task": "GL-W07-A01-AUDIT"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W13/event-risk-handoff.json",
+      "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+      "scoped_result": "verified as historical standalone audit prerequisite",
+      "sha256": "sha256:378295bd14ff8ec87ce93b6d183300c525aed4341eb49a183fd70f67e7005abc",
+      "task": "GL-W13-AUDIT"
+    }
+  ],
+  "environment": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "exact_candidate_import_sources_sha256": "sha256:dce12ac352b90855023307a1e1ef031964f404b7dc77983a5496c363e415d30d",
+    "import_options": [
+      "-j",
+      "1",
+      "--tstack=65536"
+    ],
+    "imports": {
+      "counts": {
+        "candidate_modules": 37,
+        "candidate_parts": 37,
+        "package_modules": 3246,
+        "package_parts": 3246,
+        "toolchain_modules": 1732,
+        "toolchain_parts": 6928
+      },
+      "inventory_sha256": "sha256:8ab20151b5fbfb8edead9edbc2e775b8d32b6a716a78f65bde27414dc0653507",
+      "modules": 5015,
+      "object_parts": 10211,
+      "source_reproduced_package_objects": {
+        "Mathlib.Probability.Density": {
+          "diagnostic_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:8f1bf8a7dcfbf05a3820ded8474c691f6c1296b0f7938ee4057b06652753410f",
+          "setup_sha256": "sha256:243bcb3201c9e4d07d00fd4546a667e5366b5eae2064adfb32ce20680fb68a43",
+          "source_path": "Mathlib/Probability/Density.lean",
+          "source_sha256": "sha256:0b44852fe9b3820708bbbb664bf4d854113e405de569d8b08238d3b04a0a03b3"
+        },
+        "Mathlib.Probability.Distributions.Uniform": {
+          "diagnostic_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:f2bfdbe2e492212a192355c856b17a234d4671c77901887f9d71e617dfdfa060",
+          "setup_sha256": "sha256:997cf39bfdd7d5339f4df8baef520c69118e20cbca1aaa5415d3160935a4aeb6",
+          "source_path": "Mathlib/Probability/Distributions/Uniform.lean",
+          "source_sha256": "sha256:937c84fb8f411136ecf14ecab05dace001c60e982cce91c647fc365d67bd9fbc"
+        }
+      },
+      "unverified_objects": 0
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "path": "lake-manifest.json",
+      "revision": "288afdd6652db1c2f3249d3ce3efb58eff9e2e4e",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "package_reproduction_evidence": {
+      "path": "release/formal-handoffs/GL-W48-E2E01/local-controlled-study-readiness.json",
+      "revision": "945569a149781602abff5c26764438f49f7c0990",
+      "sha256": "sha256:ea4f7e825c425ba463053b64f25a217256728751775acb13c05875a847426ff0"
+    },
+    "path_override_sha256": "sha256:ea9d22309c76c63b9b2c720fc70c7664a9bb4ff1c5234de4aab76ae220f93a5a",
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "fixed_fixture": {
+    "diagnostic_sha256": "sha256:49168829d650006784afa458459093a18dfa94729cfaee56c30cccf52cb11c60",
+    "exit_code": 0,
+    "object": {
+      "bytes": 167488,
+      "sha256": "sha256:9ad369f7a57473cebedf9ad7a08ea20ba315b05ef9c28be19da5afc31944fa35"
+    },
+    "source": {
+      "path": "tests/lean/accept/CheckpointResumption.lean",
+      "revision": "288afdd6652db1c2f3249d3ce3efb58eff9e2e4e",
+      "sha256": "sha256:aeffd350d997100845e401adb99fc7fc10ae8c95480eb79e39b38eab59f41c9e"
+    }
+  },
+  "format": "geolean-local-checkpoint-resume-positive-replay/1",
+  "kernel_audit": {
+    "diagnostic_sha256": "sha256:3c8a7b1d01faa622fecece7bd43e5bec09787298c7629be3c3e9449a21f32cc0",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.CheckpointResumptionFixture.unchanged_resume_preserves_exact_history": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object": {
+      "bytes": 37400,
+      "sha256": "sha256:8f4dd0873f5a23e2c90cadd59da1f8539c69cc6c5bffbf092220f6a72e9e8f3e"
+    },
+    "source": {
+      "bytes": 204,
+      "sha256": "sha256:a4fcdab8252f89a187a955ae68e6acf2fdff949b93e8d502ee8c5de801519dee"
+    },
+    "statement": "GeoLean.CheckpointResumptionFixture.unchanged_resume_preserves_exact_history\n  (checked :\n    GeoLean.RecordedRun.CheckpointResumption GeoLean.CheckpointResumptionFixture.request✝\n      GeoLean.CheckpointResumptionFixture.issuedReport✝ GeoLean.CheckpointResumptionFixture.issuedReport✝¹\n      GeoLean.CheckpointResumptionFixture.limits✝) :\n  checked.before.report.receipts = checked.after.report.receipts ∧\n    checked.before.report.issued = checked.after.report.issued ∧\n      checked.before.report.chargedRisk = checked.after.report.chargedRisk"
+  },
+  "observed": {
+    "attempts": 4,
+    "charged_risk": "1/15",
+    "conditional_family_limit": "1/10",
+    "dispositions": [
+      "failed",
+      "completed",
+      "withheld",
+      "completed"
+    ],
+    "issued": {
+      "bytes": 306,
+      "sha256": "sha256:1d7e0af613edff0c67a034304c8690b8b4d2dd1a65a0f702c8903495885d7f5d"
+    },
+    "original_outcome_identities": [
+      {
+        "bytes": 191,
+        "sha256": "sha256:67c73d82496e828e82193802ea915099210fa7c27bb894fde504b492bd3be455"
+      },
+      {
+        "bytes": 194,
+        "sha256": "sha256:78bf9c02752a8b080c39dcf6dc8f794ca4bde01fefd8407bd75dcadc69d224e8"
+      },
+      {
+        "bytes": 195,
+        "sha256": "sha256:9143eaa26cc7f920c8007c26df59bdcf17d59c2b3529b59ee01aa0220f72ed6a"
+      },
+      {
+        "bytes": 194,
+        "sha256": "sha256:87de2b19a9f23b2b3ca9fa885eae6d0cf86cb1bc965a2b7aaeb494243127d09d"
+      }
+    ],
+    "typed_observation": "RESUMED: four original attempts, 1/15 charged risk, same issuance"
+  },
+  "runtime_observation": "RESUMED: four original attempts, 1/15 charged risk, same issuance",
+  "selected_inputs": {
+    "original_report": {
+      "path": "tests/fixtures/checkpoint_campaign/issued-report.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:ffc2cc780a0eb8802cdba1b2b76c107af316ae6debe4b04c47d3ff61cbb0de16"
+    },
+    "request": {
+      "path": "tests/fixtures/checkpoint_campaign/request.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:70d3dfb8b39cb223b6766ca110513b91918f5f52e6b5c2ed56e17a9740eb6371"
+    },
+    "resumed_report": {
+      "path": "tests/fixtures/checkpoint_campaign/issued-report.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:ffc2cc780a0eb8802cdba1b2b76c107af316ae6debe4b04c47d3ff61cbb0de16"
+    }
+  },
+  "status": "scoped unchanged resume accepted",
+  "task": "GL-W49-LANG01-REPLAY-POSITIVE"
+}
