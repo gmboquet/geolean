@@ -1,0 +1,78 @@
+{
+  "audit_prerequisites": [
+    {
+      "bytes": 23056,
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/local-compiler-output.json",
+      "revision": "9df586dcc5943fc3147c3e230c5a23b8a4fc27e4",
+      "sha256": "sha256:e92d129f1aedc6b9f04b5e701742c1214fb353fe86db681e8544c3e30d0a3961",
+      "task": "GL-KERNEL-POLICY-AUDIT"
+    },
+    {
+      "bytes": 9758,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-audit.json",
+      "revision": "f49f60af44fc6cdff005081a45237826b0e9f9f2",
+      "sha256": "sha256:4dac7e66d3e74f53a4aa08c2dc78bf9a7f4c16b3ad12f745cae10bca5839f33d",
+      "task": "GL-LIBRARY-LEASE-AUDIT"
+    }
+  ],
+  "candidate_bundle": {
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "platform": {
+      "machine": "aarch64",
+      "system": "Linux"
+    },
+    "release_approved": false
+  },
+  "candidate_source_revision": "ca260f4447e87820429df95edff344c6668a3091",
+  "checker_build": "sha256:ae3227e4369b153a2ef3b7e4945d3f5f82ce61db18d04f51f3953f5662a67e8e",
+  "command": "python3 -B tools/replay_linux_environment.py --bundle \"$BUNDLE\" --expected \"$MANIFEST_PIN\" --compiler-sha256 \"$COMPILER_PIN\" --checker-build \"$CHECKER_PIN\" --lock-project \"$ORIGINAL_LOCKS\" --destination \"$NEW_RESTORE_AND_PROOFS\" --seconds 240",
+  "expected": "On the same architecture, the exact source proofs pass after complete measured restore and all named axioms are permitted. A one-byte mathlib lock selection change must refuse before any destination or proof invocation.",
+  "format": "geolean-linux-environment-readiness/1",
+  "linux_helper": {
+    "bytes": 4683,
+    "path": "tools/replay_linux_environment.py",
+    "revision": "ee63c1223f8194f9973f49a2b61ea31ef10a422b",
+    "sha256": "sha256:63af9cd31ca1087871d5e274d15d597221483119574f02f0928311b5fb72e3fc"
+  },
+  "linux_source_and_tool_revision_note": "Freeze the checker at candidate_source_revision. Import just the byte-pinned Linux-specific helper from its separate commit. The helper is outside the checker-source roster.",
+  "registered_fixtures": [
+    {
+      "bytes": 4225,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-fixture-positive.json",
+      "sha256": "sha256:abb552f143171f940c33c3982cdf5b54fa7828b16f0cf85d423ac2e592fd551d"
+    },
+    {
+      "bytes": 1205,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-fixture-negative.json",
+      "sha256": "sha256:87383342ed90bf183d3c6ef8af751b9aca0979419690bea9f7323a1b93e91f0f"
+    }
+  ],
+  "remaining": [
+    "An independently approved matching Linux host must adopt this exact candidate tuple and perform the registered restore and replay.",
+    "The scoped virtual-machine build used the approved historical seed as a measured binary TCB. Current source-reproducibility and deployment approval remain open."
+  ],
+  "selected_local_stages": [
+    {
+      "bytes": 2144,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-source.json",
+      "sha256": "sha256:292848cf8353bc0d22911c515dbfc17d945fadd307d03281e3655b74a6e15c4a"
+    },
+    {
+      "bytes": 3410,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-seed-lock.json",
+      "sha256": "sha256:5d0d9d9bb1c57184435b1d505c3af067991ae54e61e3282db58bc5632df70c2c"
+    },
+    {
+      "bytes": 3376,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-current-build.json",
+      "sha256": "sha256:b36317d7170ef22dd988fe1f7dc21b6865f05ea214fe9bfc8c9d6df1dbf741cf"
+    },
+    {
+      "bytes": 5328,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-current-export.json",
+      "sha256": "sha256:e4a5a69ed0b06ab2ae8ad357de5e8815c5bf00a1983ac9b91dcf266295e42471"
+    }
+  ],
+  "task": "GL-ENV-LINUX-READY"
+}
