@@ -1,0 +1,110 @@
+{
+  "archive_identity_list": {
+    "bytes": 571,
+    "path": "tests/fixtures/e2e_registered_fem/identities.json",
+    "sha256": "sha256:0f1b2170838f1d16c722e1e7b949c7d91f6aad441eb2d6b7574546187eb75384"
+  },
+  "declared_theorem": "GeoLean.Dynamics.RegisteredFEMPublication.Checks.original_stage_roster",
+  "depends_on": [],
+  "editable_source_before_change": {
+    "bytes": 10884,
+    "path": "lean/GeoLean/Dynamics/RegisteredFEMPublication.lean",
+    "sha256": "sha256:aae5e58b015d21d40deed51b7b5ddd332bb55dee39651fad63af36defb0375bb"
+  },
+  "format": "geolean-local-task-scope/1",
+  "input_contract": {
+    "owned_replay": "geolean-registered-fem-publication/1",
+    "registered_forcing": "scicert-e2e-upstream-fem-forcing/2",
+    "stage_scheme": "forced-two-component-affine-multirate-history/v1"
+  },
+  "obligation": "For a checked original six-document staged publication, project the replay trace to the exact ordered registered stage/forcing pairs, recover the complete trajectory from the original initial point, and identify the reported terminal state as the last checked state.",
+  "retained_observations": {
+    "archived_legacy_forcing": {
+      "bytes": 1795,
+      "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-retained-history.json",
+      "sha256": "sha256:3a1580c7896e3c4ea6653e534b9302c112b93ed247dc81c3109b41fa930e13fd"
+    },
+    "direct_registered": {
+      "bytes": 3333,
+      "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-registered-publication.json",
+      "sha256": "sha256:fbc8d1829c338719c37984901a3733c4737e5c27107825f8c66e00e98d642db6"
+    },
+    "owned_registered": {
+      "bytes": 14078,
+      "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-owned-registered-publication.json",
+      "sha256": "sha256:898e063fd6b30e02e2cbdc5078ba7624fa8736e114f0d3df8acbe94f8e00a3af"
+    }
+  },
+  "scientific_boundary": [
+    "The proof uses the same original continuum FEM result, the exact static affine transfer and every originally selected unequal-step stage; the real ODE and initial-state bounds are explicit conditions of the general enclosure.",
+    "The corresponding installed model, initial and forcing originals, genuine trajectory, independently measured numerical and exchange error representatives and exact scope are still required for a field application.",
+    "Fresh replay requires GL-E2E-SOLVER-FEM-AUDIT and GL-W43-A02-AUDIT. Publication binding separately requires both formal handoffs and independently selected actual request and source publication."
+  ],
+  "selected_archive": {
+    "bytes": 280868,
+    "path": "tests/fixtures/e2e_registered_fem/development-inputs.tar.gz",
+    "sha256": "sha256:fd0d3501f4de82c3bd7a8011b753352b95a4fb75e92c53482787fc732cdefd11"
+  },
+  "selected_conditions": {
+    "affine_fem_transfer": {
+      "gain": "1/2500",
+      "mapped_continuum_endpoints": [
+        "59953/60000",
+        "60049/60000"
+      ],
+      "offset": "1/1",
+      "selected_slow_forcing_radius": "49/60000"
+    },
+    "all_32_stage_splits_match": true,
+    "all_readout_intervals_checked": true,
+    "macrosteps": 32,
+    "maximum_published_output_radius_positive": true,
+    "maximum_published_output_radius_within_tolerance": true,
+    "microsteps_per_macrostep": 4,
+    "published_disposition": "BOUND_VERIFIED",
+    "readout_rows": 4,
+    "readout_times": [
+      "0/1",
+      "1/8",
+      "3/8",
+      "3/4"
+    ],
+    "terminal_numerical_plus_forcing_matches": true,
+    "terminal_time": "3/4",
+    "tolerance": "1/10",
+    "trajectory_points": 33
+  },
+  "selected_originals": {
+    "affine.json": {
+      "archive_member": "affine.json",
+      "bytes": 993,
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    "history.json": {
+      "archive_member": "history.json",
+      "bytes": 152521,
+      "sha256": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74"
+    },
+    "numerical.json": {
+      "archive_member": "numerical.json",
+      "bytes": 4834,
+      "sha256": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80"
+    },
+    "publication.json": {
+      "archive_member": "publication.json",
+      "bytes": 506119,
+      "sha256": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf"
+    },
+    "registration.json": {
+      "archive_member": "registration.json",
+      "bytes": 473,
+      "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+    },
+    "request.json": {
+      "archive_member": "request.json",
+      "bytes": 1031,
+      "sha256": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2"
+    }
+  },
+  "task": "GL-E2E-COUPLED-DYNAMICS-SCOPE"
+}
