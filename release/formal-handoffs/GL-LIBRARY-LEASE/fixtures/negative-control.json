@@ -1,0 +1,15 @@
+{
+  "approval_pins": {
+    "catalog": "sha256:54d3b877d2e2b06f4e955c63473a3c8b11962851c89439fe96fbf1dce701d484",
+    "library": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c"
+  },
+  "changed_property": "The regular original path is replaced by a symlink outside the frozen source root to exactly the same bytes.",
+  "expected": "LEAN_SOURCE_MISSING",
+  "expected_eviction": true,
+  "expected_fresh_input_measurements": 1,
+  "format": "geolean-owned-library-control-fixture/1",
+  "mutated_module": "GeoLean.Wire.StrictJson",
+  "mutated_role": "unrequested approved source provenance",
+  "original": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43",
+  "phase": "after_first_accepted_input_before_same_lease_reuse"
+}
