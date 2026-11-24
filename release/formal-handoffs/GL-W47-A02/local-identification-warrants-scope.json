@@ -1,0 +1,42 @@
+{
+  "contract": {
+    "fixture": {
+      "bytes": 14865,
+      "path": "tests/fixtures/historical-identification-continuous.json",
+      "sha256": "sha256:1f2dcfb0e5ff7bd11d0d5cd6558ac40759f7851054a80c49d7bf270443216ac6",
+      "upstream_commit": "70bedd863f9854d7c922280b2efc7a35a4ca5fca",
+      "upstream_path": "tests/fixtures/recent_native_installed_two_world_historical_identification.json"
+    },
+    "fixture_commit": "d49342ff216383c05c4bc9ef56fb340c9ca76b56",
+    "format": "scicert-historical-identification/0.1",
+    "profile": "bounded two-world historical original",
+    "reader": {
+      "object_sha256": "sha256:aecb3b114633546d2707f28f25e6a218481c9f692180696ebaa012860e0b9f1b",
+      "path": "lean/GeoLean/Historical/IdentificationWarrant.lean",
+      "source_sha256": "sha256:6b89f8e3bc60e318deb33f096efe3cb2af30cfa528de93dcb82a00441200a9b1"
+    },
+    "reader_semantics": {
+      "empty": "no compatible world supports a target",
+      "point": "both declared instrument roles verified, disputed model excluded under the registered observations, target 4 realized and unique",
+      "set": "both worlds retain targets 3 and 4 and give mechanism abstention"
+    },
+    "retained_evidence": {
+      "path": "release/formal-handoffs/GL-W47-A02/local-identification-warrants.json",
+      "sha256": "sha256:13683bd02c7d125ee1ff3e942b0514c42355d3ce100caff2d4dba78ed3891ecf"
+    }
+  },
+  "depends_on": [],
+  "format": "geolean-local-development-handoff/1",
+  "owner_source": "lean/GeoLean/General/AuthorityEffects.lean",
+  "owner_source_sha256_before_change": "sha256:e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb",
+  "planned_negative": "Change only the preservation world’s distinguishing biological prediction from 0 to 1/20 while retaining the original reported point. The exact-byte replay must reject the stale point, and the corrected report on the same changed observation premises must still retain both realized model targets.",
+  "remaining_premises": [
+    "Authenticated, independently acquired distinguishing observations and their correspondence to the registered instruments and model worlds.",
+    "Adopted observation and model scope, independent intervention and design evidence for a causal claim, and exact controlled-study forward, inverse and withheld confirmation binding.",
+    "Exact approved installed candidate and registered GL-W07-A01-HANDOFF and GL-W38-A02-HANDOFF obligations."
+  ],
+  "statement": "For the exact set of model-supported values, two distinct realized values require set-valued or unresolved identification. A point conclusion requires its own realization and uniqueness proof. A set conclusion must retain exactly the supported values.",
+  "status": "SCOPED_ORIGINAL_SUPPORTED_IDENTIFICATION",
+  "target": "GeoLean.General.Identification.nonunique_requires_set_or_unresolved",
+  "task": "GL-W47-A02-SCOPE"
+}
