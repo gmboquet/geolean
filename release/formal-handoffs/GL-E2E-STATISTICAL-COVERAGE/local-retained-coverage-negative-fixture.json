@@ -1,0 +1,98 @@
+{
+  "changed_selected_files": {
+    "attempt.json": {
+      "bytes": 167,
+      "sha256": "sha256:06febbb467ac3bb722d56d7c2da76b330b3d998bedc6f724d8e87eed83f835d3"
+    },
+    "collection.json": {
+      "bytes": 116363,
+      "sha256": "sha256:7b4f76ee6c509afc151284fc1a12ecdd3777eb7f75493b9e51cbf939be640474"
+    },
+    "fit-request.json": {
+      "bytes": 844,
+      "sha256": "sha256:e634c0ab185d3e674de87ae79dd94ed4165f67efc136f219b998977962b75bd8"
+    },
+    "protocol.json": {
+      "bytes": 16532,
+      "sha256": "sha256:43a471fef5d10b04bacbb1bd4b4f92008f435af66db4b3c06f15d291d0c329fe"
+    },
+    "registration.json": {
+      "bytes": 13218,
+      "sha256": "sha256:4463ba7b11b1112b034233b75f06615e73d0fbe12534dc87bc6e5c116c4216c2"
+    },
+    "report.json": {
+      "bytes": 24924,
+      "sha256": "sha256:9910dda947ce0fa87726c9367ae1ead58d79d1cbe6f9f432fc60bc06ecf9003d"
+    },
+    "tape.bin": {
+      "bytes": 87040,
+      "sha256": "sha256:ce7763a0bdfbf46c67ff31d5b8ddc63724216185b53d2997fbd4df3c72b730c4"
+    }
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-retained-coverage-scope.json",
+      "revision": "a066f256e6d1b5cc8a6438ebfea8ad6be92c86a5",
+      "sha256": "sha256:ac20361f8500128a211baf8d37b60fa6873f1709e39d2fd24976270cce5c323a",
+      "task": "GL-E2E-STATISTICAL-COVERAGE-SCOPE"
+    }
+  ],
+  "expected": {
+    "exit_code": 1,
+    "failure": "Fitting or partition binding rejected",
+    "semantics": "The mutated original still decodes as JSON. The same selected registration, report, tape and protocol reach the fitting check, which returns ReplayError.fitting before any campaign output is emitted."
+  },
+  "format": "geolean-local-retained-coverage-negative-fixture/1",
+  "mutation": {
+    "changed": "1/1",
+    "original": "1/2",
+    "original_bytes": "\"history_gradual\": \"1/2\"",
+    "path": "fit-request.json",
+    "replacement_bytes": "\"history_gradual\": \"1/1\"",
+    "selector": "$.history_prior.history_gradual",
+    "unchanged_original_files": 6
+  },
+  "original_selected_files": {
+    "attempt.json": {
+      "bytes": 167,
+      "sha256": "sha256:06febbb467ac3bb722d56d7c2da76b330b3d998bedc6f724d8e87eed83f835d3"
+    },
+    "collection.json": {
+      "bytes": 116363,
+      "sha256": "sha256:7b4f76ee6c509afc151284fc1a12ecdd3777eb7f75493b9e51cbf939be640474"
+    },
+    "fit-request.json": {
+      "bytes": 844,
+      "sha256": "sha256:e299c9bdca865a8a24e047582e85b538138e51124cac009d28fcc8b3ce7954c5"
+    },
+    "protocol.json": {
+      "bytes": 16532,
+      "sha256": "sha256:43a471fef5d10b04bacbb1bd4b4f92008f435af66db4b3c06f15d291d0c329fe"
+    },
+    "registration.json": {
+      "bytes": 13218,
+      "sha256": "sha256:4463ba7b11b1112b034233b75f06615e73d0fbe12534dc87bc6e5c116c4216c2"
+    },
+    "report.json": {
+      "bytes": 24924,
+      "sha256": "sha256:9910dda947ce0fa87726c9367ae1ead58d79d1cbe6f9f432fc60bc06ecf9003d"
+    },
+    "tape.bin": {
+      "bytes": 87040,
+      "sha256": "sha256:ce7763a0bdfbf46c67ff31d5b8ddc63724216185b53d2997fbd4df3c72b730c4"
+    }
+  },
+  "same_positive_fixture": {
+    "path": "release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-retained-coverage-positive-fixture.json",
+    "revision": "6a878841ee04ac10688105ed28b37b7bf1ffb068",
+    "sha256": "sha256:67f0cd140d7cb0f441c8d4be48de0c5bf4989b0224c1b86e4fa07ead8ea2bd8b",
+    "task": "GL-E2E-STATISTICAL-COVERAGE-FIXTURE-POSITIVE"
+  },
+  "same_runtime_harness": {
+    "path": "tests/lean/support/RegisteredJointConfirmationReplay.lean",
+    "revision": "1cb926a0b263e48f84162d432dbe7140843fff64",
+    "sha256": "sha256:b2a66a8f3f276a53f8856dd771685898dbd029e8f9422ee28f6c87a086f90f2c"
+  },
+  "status": "prepared",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-FIXTURE-NEGATIVE"
+}
