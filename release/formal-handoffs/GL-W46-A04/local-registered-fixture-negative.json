@@ -1,0 +1,110 @@
+{
+  "archive_replay_inputs": {
+    "archived_runtime_generation_sha256": "sha256:4124e41ee57c2e1f7a008402cdd86be65463551da8fb7ee29a59bd20f16bcbc3",
+    "expected_exit_code": 0,
+    "field": "originals.scoped_original_inventory",
+    "inventory": {
+      "bytes": 65570,
+      "path": "release/formal-handoffs/GL-W46-A04/local-calibration-prediction-composition-ready.json",
+      "revision": "1bba6edab6d77109b3c19941165aa354cc1b129f",
+      "sha256": "sha256:10800cc745fdfcb6c14540b5ab64fca2f7aaab2f776f3ffb5bff68088a5dd7f5"
+    },
+    "observed_fixture_object_sha256": "sha256:4cffcce0c50f8813808c243255f0f1a42580f0ed545e427670e0be3c4e32fa63",
+    "observed_runtime_object_sha256": "sha256:81be39ba12711d50449cd8522a5eca22b59b6d360398e72aef3012f9b7c3545a"
+  },
+  "archive_source": {
+    "bytes": 43552,
+    "path": "tests/lean/accept/DiscrepancyTransferSource.lean",
+    "revision": "663dfc786059f400fccfb38e559b4c3915102a46",
+    "sha256": "sha256:3874ce963adf0da003b6878c2b545390115caa60327d7899da94cbadfa7d740f"
+  },
+  "baseline_fixture": {
+    "bytes": 5212,
+    "path": "release/formal-handoffs/GL-W46-A04/local-registered-fixture-positive.json",
+    "sha256": "sha256:fe191c0f7a2ac768834207f884af6c8207496e124e367011387d568949ac5231"
+  },
+  "candidate_scope": "Retained synthetic GeoLean proof fixture.",
+  "depends_on": [
+    "GL-W46-A04-SCOPE"
+  ],
+  "expected": {
+    "exact_native_failure": ".reportProjectionMismatch",
+    "registered_request_unchanged": true,
+    "replay_accepted": false,
+    "substitution": {
+      "field": "contrast_variance",
+      "original": "17/1",
+      "submitted": "13/1"
+    }
+  },
+  "format": "geolean-w46-registered-fixture/1",
+  "historical_audit": {
+    "bytes": 26045,
+    "path": "release/formal-handoffs/GL-W46-A04/local-calibration-prediction-composition-audit.json",
+    "revision": "73b6419495da1f1d3ee31f6e1af5d64dc79c5c2c",
+    "sha256": "sha256:bc86dc65047599d3dbabadb10502bfa1d27e65d160692ea1645fe1965a08bcbc"
+  },
+  "historical_readiness": {
+    "bytes": 65570,
+    "path": "release/formal-handoffs/GL-W46-A04/local-calibration-prediction-composition-ready.json",
+    "revision": "1bba6edab6d77109b3c19941165aa354cc1b129f",
+    "sha256": "sha256:10800cc745fdfcb6c14540b5ab64fca2f7aaab2f776f3ffb5bff68088a5dd7f5"
+  },
+  "historical_replay": {
+    "bytes": 30528,
+    "path": "release/formal-handoffs/GL-W46-A04/local-calibration-prediction-composition-replay-negative.json",
+    "revision": "578a17c278860560539c1766e61b9109786f6a06",
+    "sha256": "sha256:7d8f5563c8e54c0a6ea86d2ce99bf01effb71ad6036dc02975898cd42b9b6bfc"
+  },
+  "independent_calculation": "Use the exact Gram witness and contrast coefficients (1,-1,1), which give variance 17. Count the shared empirical event once to get failure upper 3/10 and coverage lower 7/10. Add the separate physical and numerical radii to get upper error 17/10.",
+  "reconstructed_originals": {
+    "tests/fixtures/calibration_prediction_composition/composed/report.json": {
+      "bytes": 258,
+      "sha256": "sha256:0178cacaca2c5bed952aa2d3f6b3ed2c12473f1fc9068162d7513032c10d8b9d"
+    },
+    "tests/fixtures/calibration_prediction_composition/composed/request.json": {
+      "bytes": 2178,
+      "sha256": "sha256:c4d4760411daf017c36b290064d874b416895c14c470008bceaab7f109868c78"
+    },
+    "tests/fixtures/calibration_prediction_composition/controls/omitted-cross-covariance/report.json": {
+      "bytes": 258,
+      "sha256": "sha256:eaf40da8cc3d27855d96da0e1c12e814bb08613f8e0783cbb61ce60cd75639a0"
+    },
+    "tests/fixtures/calibration_prediction_composition/empirical/report.json": {
+      "bytes": 1011,
+      "sha256": "sha256:1c56e2eb414c67e3911dae208d98f92eb261a6617bdb2d021a00186c487fac0a"
+    },
+    "tests/fixtures/calibration_prediction_composition/empirical/request.json": {
+      "bytes": 955,
+      "sha256": "sha256:44aef89226f52a968108065aee3660ab0e6424c18683eb06fd6e6451718d7ccb"
+    },
+    "tests/fixtures/calibration_prediction_composition/moments/basis.json": {
+      "bytes": 645,
+      "sha256": "sha256:e752ffe56216dd64ebd3cdc388ca1beea947ca0bbbc353a408321b9047850e71"
+    },
+    "tests/fixtures/calibration_prediction_composition/moments/report.json": {
+      "bytes": 503,
+      "sha256": "sha256:0491a276ab28096e17d7f0046d027ca26ec9018e86d967b38ebbe559a1fce47e"
+    },
+    "tests/fixtures/discrepancy_transfer/transfer/report.json": {
+      "bytes": 282,
+      "sha256": "sha256:5ab5a71ece7c3b30dd774137b5a1014616b851610c71cd208de1eb82f346d9af"
+    }
+  },
+  "remaining": "The genuine prospectively approved study, real partition and independently authorized adverse case remain open.",
+  "scope": {
+    "bytes": 43520,
+    "path": "release/formal-handoffs/GL-W46-A04/local-calibration-prediction-composition.json",
+    "revision": "fff300ff410dbc3ed4023cded790bf7d075f11ac",
+    "sha256": "sha256:aa6c90e947bac3160c067b23aa245177f62f6e2622b99e0b0fc5c970b9b87f46"
+  },
+  "selection": {
+    "case": "composed",
+    "control": "omitted-cross-covariance",
+    "executed_guard": "refuses\n  { composedInput with report := \u27e8raw (include_str \"../../fixtures/calibration_prediction_composition/controls/omitted-cross-covariance/report.json\"), \u27e8\"sha256:eaf40da8cc3d27855d96da0e1c12e814bb08613f8e0783cbb61ce60cd75639a0\", 258\u27e9\u27e9 }\n  approved\n  .reportProjectionMismatch",
+    "reference_report": "tests/fixtures/calibration_prediction_composition/composed/report.json",
+    "request": "tests/fixtures/calibration_prediction_composition/composed/request.json",
+    "substituted_report": "tests/fixtures/calibration_prediction_composition/controls/omitted-cross-covariance/report.json"
+  },
+  "task": "GL-W46-A04-FIXTURE-NEGATIVE"
+}
