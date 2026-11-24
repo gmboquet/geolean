@@ -1,4 +1,5 @@
 import GeoLean.General.TemporalTargetSource
+import GeoLean.Historical.IdentificationSource
 import GeoLean.Proof.ControlledStudyOriginals
 import GeoLean.UQ.HistoricalUQ
 import GeoLean.Validation.SharedBiasIntersection
@@ -1317,6 +1318,224 @@ theorem CheckedHistorical.source_meaning {hash selected source request limits bi
     historical.projection.agrees forcing.projection chronology.projection :=
   ⟨checked.sourcePinned, decodeBytes_sound historical.original, historical.agrees⟩
 
+open GeoLean.Historical.IdentificationSource (MechanismSelection TargetIdentification
+  decodeMechanismSelection decodeTargetIdentification)
+
+structure TargetUnits where
+  id : String
+  meaning : String
+  displayUnit : String
+  scale : ℚ
+  offset : ℚ
+  source : String
+
+def TargetUnits.canonical (units : TargetUnits) (value : ℚ) : ℚ :=
+  units.scale * value + units.offset
+
+def TargetUnits.canonicalInterval (units : TargetUnits) (interval : HistoricalUQ.Interval) : HistoricalUQ.Interval :=
+  ⟨units.canonical interval.lower, units.canonical interval.upper⟩
+
+private def targetUnits? (bits : Nat) (value : Value) : Option TargetUnits := do
+  let fields ← object? ["target_id", "canonical_meaning", "display_unit", "unit_scale", "unit_offset", "source_digest"] value
+  let scale ← rational? bits (← field? fields "unit_scale")
+  unless 0 < scale do none
+  some ⟨← text? (← field? fields "target_id"), ← text? (← field? fields "canonical_meaning"),
+    ← text? (← field? fields "display_unit"), scale, ← rational? bits (← field? fields "unit_offset"),
+    ← digest? (← field? fields "source_digest")⟩
+
+structure WorldObservation where
+  id : String
+  source : String
+  exclusionPremise : String
+  originalInterval : HistoricalUQ.Interval
+
+private def worldObservation? (bits : Nat) (baselineSources : List String) (value : Value) :
+    Option WorldObservation := do
+  let fields ← object? ["observation_id", "observed_value", "observation_error", "dependence", "source_digest",
+    "exclusion_assumption_digest"] value
+  literal? "independent-of-candidate/v1" (← field? fields "dependence")
+  let source ← digest? (← field? fields "source_digest")
+  unless !baselineSources.contains source do none
+  let center ← rational? bits (← field? fields "observed_value")
+  let radius ← nonnegative? bits (← field? fields "observation_error")
+  some ⟨← text? (← field? fields "observation_id"), source,
+    ← digest? (← field? fields "exclusion_assumption_digest"), HistoricalUQ.enclosure center radius⟩
+
+structure Discrimination where
+  observation : WorldObservation
+  predictionSource : String
+  prediction : HistoricalUQ.Interval
+  observed : HistoricalUQ.Interval
+
+def Discrimination.compatible (entry : Discrimination) : Bool :=
+  decide (HistoricalUQ.overlaps entry.prediction entry.observed)
+
+structure HistoricalWorld where
+  id : String
+  history : HistoricalUQ.HistoryResult
+  mechanism : String
+  target : ℚ
+  baselineLikelihood : ℚ
+  assumptions : List (String × String)
+  comparisons : List Discrimination
+
+def HistoricalWorld.retained (world : HistoricalWorld) : Bool :=
+  world.history.heldOutCompatible && world.comparisons.all Discrimination.compatible
+
+def HistoricalWorld.excludedBy (world : HistoricalWorld) : List String :=
+  (world.comparisons.filter fun entry => !entry.compatible).map (fun entry => entry.observation.id)
+
+private def historicalWorld? (bits : Nat) (units : TargetUnits) (historical : List HistoricalUQ.HistoryResult)
+    (observations : List WorldObservation) (value : Value) : Option HistoricalWorld := do
+  let fields ← object? ["world_id", "history_id", "mechanism_id", "target_value", "baseline_likelihood",
+    "assumptions", "predictions"] value
+  let id ← text? (← field? fields "world_id")
+  let historyId ← text? (← field? fields "history_id")
+  let history ← historical.find? (fun result => result.historyId == historyId)
+  let mechanism ← text? (← field? fields "mechanism_id")
+  let target ← rational? bits (← field? fields "target_value")
+  let likelihood ← probability? bits (← field? fields "baseline_likelihood")
+  unless 0 < likelihood do none
+  let assumptions ← object? ["chronology_digest", "physics_digest", "observation_digest", "sampling_digest"]
+    (← field? fields "assumptions")
+  let premises ← assumptions.mapM fun (name, raw) => do some (name, ← digest? raw)
+  let predictions ← object? (observations.map WorldObservation.id) (← field? fields "predictions")
+  let comparisons ← observations.mapM fun observation => do
+    let fields ← object? ["predicted_value", "prediction_error", "source_digest"] (← field? predictions observation.id)
+    let center ← rational? bits (← field? fields "predicted_value")
+    let radius ← nonnegative? bits (← field? fields "prediction_error")
+    let source ← digest? (← field? fields "source_digest")
+    some (Discrimination.mk observation source (units.canonicalInterval (HistoricalUQ.enclosure center radius))
+      (units.canonicalInterval observation.originalInterval))
+  some ⟨id, history, mechanism, units.canonical target, likelihood, premises, comparisons⟩
+
+structure WorldDecision where
+  baseline : List String
+  retained : List String
+  targetEnclosure : Option HistoricalUQ.Interval
+  mechanism : MechanismSelection
+  target : TargetIdentification
+  deriving DecidableEq
+
+private def worldDecision (baseline retained : List HistoricalWorld) : WorldDecision :=
+  let mechanisms := (retained.map HistoricalWorld.mechanism).dedup
+  let values := retained.map HistoricalWorld.target
+  let enclosure := match values with
+    | [] => none
+    | first :: rest => some (HistoricalUQ.Interval.mk (rest.foldl min first) (rest.foldl max first))
+  let mechanism := if mechanisms.isEmpty then MechanismSelection.emptyWorldClass
+    else if mechanisms.length = 1 then .modelConditional else .abstain
+  let target := match enclosure with
+    | none => TargetIdentification.emptyWorldClass
+    | some range => if range.lower = range.upper then .pointModelConditional else .setModelConditional
+  ⟨(baseline.map HistoricalWorld.id).mergeSort, (retained.map HistoricalWorld.id).mergeSort, enclosure, mechanism, target⟩
+
+private def declaredWorldDecision? (bits : Nat) (value : Value) : Option WorldDecision := do
+  let fields ← object? ["baseline_compatible_worlds", "retained_worlds", "identified_target_enclosure",
+    "mechanism_selection", "target_identification", "causal_authority"] value
+  literal? "not-established" (← field? fields "causal_authority")
+  let baseline ← array? text? (← field? fields "baseline_compatible_worlds")
+  let retained ← array? text? (← field? fields "retained_worlds")
+  let interval := (← field? fields "identified_target_enclosure")
+  let enclosure ← match interval with
+    | .null => some none
+    | raw => do some (some (← historicalInterval? bits raw))
+  let mechanism ← decodeMechanismSelection (← field? fields "mechanism_selection")
+  let target ← decodeTargetIdentification (← field? fields "target_identification")
+  some ⟨baseline, retained, enclosure, mechanism, target⟩
+
+structure WorldProjection where
+  identification : String
+  originalUQ : String
+  units : TargetUnits
+  observations : List WorldObservation
+  fossilObservation : WorldObservation
+  worlds : List HistoricalWorld
+  decision : WorldDecision
+
+/-- Recompute model-conditional finite world retention. The registered chain
+    profile admits the original target frame without a transport or intervention. -/
+def worldProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (historical : HistoricalProjection)
+    (fossil : FossilProjection) (value : Value) : Option WorldProjection := do
+  let documents ← supportDocuments? (← sourceFields? value)
+  let identification ← canonicalDigest? hash limits documents.identification
+  let fields ← object? ["format", "model", "historical_uq", "worlds", "discriminating_observations",
+    "causal_identification", "claim"] documents.identification
+  literal? "scicert-historical-identification/0.1" (← field? fields "format")
+  let model ← object? ["identity", "source_digest", "study_sampling", "target"] (← field? fields "model")
+  let _ ← text? (← field? model "identity")
+  let _ ← digest? (← field? model "source_digest")
+  let _ ← sampling? (← field? model "study_sampling")
+  let units ← targetUnits? bits (← field? model "target")
+  let uq ← field? fields "historical_uq"
+  let originalUQ ← canonicalDigest? hash limits uq
+  let chronology ← lookup? uq "chronology"
+  let proxy ← lookup? chronology "withheld"
+  let chronologySource ← digest? (← lookup? proxy "observation_digest")
+  let baselineSources := [historical.inverseObservation.sourceDigest, historical.heldOutObservation.sourceDigest, chronologySource]
+  let .array rawObservations ← field? fields "discriminating_observations" | none
+  unless 1 ≤ rawObservations.length && rawObservations.length ≤ 64 do none
+  let observations ← rawObservations.mapM (worldObservation? bits baselineSources)
+  unless (observations.map WorldObservation.id).Nodup do none
+  let fossilObservation ← observations.find? (fun row => row.id == fossil.targetObservation)
+  let .array rawWorlds ← field? fields "worlds" | none
+  unless 2 ≤ rawWorlds.length && rawWorlds.length ≤ 64 do none
+  let worlds ← rawWorlds.mapM (historicalWorld? bits units historical.results observations)
+  unless (worlds.map HistoricalWorld.id).Nodup && (worlds.map (fun world => world.history.historyId)).Nodup do none
+  let baseline := worlds.filter (fun world => world.history.heldOutCompatible)
+  unless (baseline.map HistoricalWorld.mechanism).dedup.length ≥ 2 &&
+      (baseline.map HistoricalWorld.baselineLikelihood).dedup.length == 1 do none
+  let retained := worlds.filter HistoricalWorld.retained
+  let decision := worldDecision baseline retained
+  let causal ← object? ["argument", "excluded_confounders", "source_digest"] (← field? fields "causal_identification")
+  literal? "none/v1" (← field? causal "argument")
+  let .array [] ← field? causal "excluded_confounders" | none
+  let _ ← digest? (← field? causal "source_digest")
+  let declared ← declaredWorldDecision? bits (← field? fields "claim")
+  if decision = declared then some ⟨identification, originalUQ, units, observations, fossilObservation, worlds, decision⟩
+  else none
+
+def WorldProjection.agrees (result : WorldProjection) (historical : HistoricalProjection) (fossil : FossilProjection) : Prop :=
+  result.identification = historical.identification ∧ result.identification = fossil.identification ∧
+  result.originalUQ = historical.originalUQ ∧ result.fossilObservation.id = fossil.targetObservation ∧
+  result.fossilObservation.source = fossil.inferenceSource ∧
+  result.fossilObservation.originalInterval = ⟨fossil.observed.lower, fossil.observed.upper⟩
+
+instance (result : WorldProjection) (historical : HistoricalProjection) (fossil : FossilProjection) :
+    Decidable (result.agrees historical fossil) := by
+  unfold WorldProjection.agrees
+  infer_instance
+
+structure CheckedWorlds {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {forcing : CheckedForcing dependencies}
+    {chronology : CheckedChronology dependencies uncertainties} (historical : CheckedHistorical forcing chronology)
+    (fossil : CheckedFossil dependencies uncertainties) where
+  projection : WorldProjection
+  original : decodeBytes (worldProjection? hash limits bits historical.projection fossil.projection) source limits = some projection
+  agrees : projection.agrees historical.projection fossil.projection
+
+def CheckedHistorical.bindWorlds {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {forcing : CheckedForcing dependencies}
+    {chronology : CheckedChronology dependencies uncertainties} (historical : CheckedHistorical forcing chronology)
+    (fossil : CheckedFossil dependencies uncertainties) : Option (CheckedWorlds historical fossil) := do
+  let ⟨projection, original⟩ ←
+    (decodeBytes (worldProjection? hash limits bits historical.projection fossil.projection) source limits).attach
+  if agrees : projection.agrees historical.projection fossil.projection then
+    some ⟨projection, original, agrees⟩ else none
+
+theorem CheckedWorlds.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {forcing : CheckedForcing dependencies}
+    {chronology : CheckedChronology dependencies uncertainties} {historical : CheckedHistorical forcing chronology}
+    {fossil : CheckedFossil dependencies uncertainties} (worlds : CheckedWorlds historical fossil) :
+    Pinned hash source checked.declared.source ∧
+    (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
+      worldProjection? hash limits bits historical.projection fossil.projection document = some worlds.projection) ∧
+    worlds.projection.agrees historical.projection fossil.projection :=
+  ⟨checked.sourcePinned, decodeBytes_sound worlds.original, worlds.agrees⟩
+
 #print axioms Checked.source_meaning
 #print axioms Checked.measurement_requirement
 #print axioms Uncertainties.groups_preserve
@@ -1328,5 +1547,6 @@ theorem CheckedHistorical.source_meaning {hash selected source request limits bi
 #print axioms CheckedCalibration.source_meaning
 #print axioms CheckedFossil.source_meaning
 #print axioms CheckedHistorical.source_meaning
+#print axioms CheckedWorlds.source_meaning
 
 end GeoLean.Proof.ScientificChainSource
