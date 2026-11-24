@@ -1,0 +1,72 @@
+{
+  "dependency_candidate_revision": "e9ee2ad544248899d87b4080199e4b4fc186f131",
+  "format": "geolean-local-oil-r03-changed-control-implementation/1",
+  "next": "Replay the synthetic rate cap and pressure clamp with a single registered operating change. Substitute only the changed liquid endpoint with its old rate for the refusal control.",
+  "proof_object": {
+    "artifact": "ChangedWellControl.olean",
+    "bytes": 767976,
+    "module": "GeoLean.Oil.R03.ChangedWellControl",
+    "sha256": "sha256:2bd298133c29b16cd4507fde00d405b9d3b3b3b0a80ed774c6639353a4bcb75a"
+  },
+  "scope": {
+    "bytes": 3047,
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R03/local-changed-control-scope.json",
+    "sha256": "sha256:d7892b967b619908c9af9673ded8099f9c588e441ef644c75c1b1796e6c37ba9"
+  },
+  "scope_result": "The checked operating pair retains one setpoint change on a complete schedule under the same chosen pressure and phase basis. The local capped drawdown rule matches pressure and both phase rates separately. The phase amount difference across the whole schedule equals the difference on the single changed slot.",
+  "selected_origin_type_source": {
+    "bytes": 86502,
+    "path": "lean/GeoLean/General/ScientificTypes.lean",
+    "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+  },
+  "source": {
+    "bytes": 5940,
+    "path": "lean/GeoLean/Oil/R03/ChangedWellControl.lean",
+    "sha256": "sha256:63c9d4ac783190b4461cc88554b2a31e7800e25f93fce823d09f6e5df0072dcc"
+  },
+  "task": "GL-PILOT-OIL-R03-CHANGE-01",
+  "verification": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.Oil.R03.ChangedWellControl",
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "toolchain": "leanprover/lean4:v4.24.0"
+    },
+    "exit_code": 0,
+    "log": {
+      "artifact": "build.log",
+      "bytes": 44350,
+      "sha256": "sha256:1fcecab4d2507ae5120d690984117e5928d93e2db615ea860da771ef726e3866"
+    },
+    "named_axioms": {
+      "GeoLean.Oil.R03.ChangedWellControl.Checked.exact_phase_changes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Oil.R03.ChangedWellControl.Checked.exact_registrations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Oil.R03.ChangedWellControl.Row.phase_rates_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Oil.R03.ChangedWellControl.Row.setpoint_antitone": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Oil.R03.ChangedWellControl.check_accepts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}
