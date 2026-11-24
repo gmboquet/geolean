@@ -1,0 +1,1084 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.Validation.CoDatumFloodObservation +GeoLean.Validation.CoDatumFloodReplay",
+    "expected_modules": [
+      "GeoLean.Validation.CoDatumFloodObservation",
+      "GeoLean.Validation.CoDatumFloodReplay"
+    ]
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "revision": "dd72fd3368829df5f340859700522119fd379499",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "negative_fixture": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-20"
+      ],
+      "named_declarations": 10,
+      "path": "tests/lean/accept/CoDatumFloodReplay.lean",
+      "revision": "23b1e98e89aecb2b43f203cad8a9442dbba7fce5",
+      "sha256": "sha256:32d74c63ea4247042a6ed7b2e1f21c5d42649dffd5dc508b0225cc2915d4f46b"
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "dd72fd3368829df5f340859700522119fd379499",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "positive_fixture": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-19"
+      ],
+      "named_declarations": 10,
+      "path": "tests/lean/accept/CoDatumFloodReplay.lean",
+      "revision": "f33eb3d292fa560fd96f20a61378a43fb272b863",
+      "sha256": "sha256:011a061dcc65529adc0cf8b032eb890fbf8ede0c84df50fe49a17fb42c5220fd"
+    },
+    "replay_source": {
+      "path": "lean/GeoLean/Validation/CoDatumFloodReplay.lean",
+      "revision": "dd72fd3368829df5f340859700522119fd379499",
+      "sha256": "sha256:eb9cea4b8da184c2212b33094417e54e46cb84bd764233f75c0557b3ef6ff93d"
+    },
+    "revision": "dd72fd3368829df5f340859700522119fd379499",
+    "scope_source": {
+      "path": "lean/GeoLean/Validation/CoDatumFloodObservation.lean",
+      "revision": "dd72fd3368829df5f340859700522119fd379499",
+      "sha256": "sha256:7ea137c7d2bc249f2d49de5524f03292c81918e99e2500a3a3e99fc5306ff0dc"
+    }
+  },
+  "depends_on": [
+    "GL-W46-RSI03-CHANGE-01"
+  ],
+  "expected_control_guards": [
+    {
+      "expected": ".originalMismatch",
+      "expression": "refusal (preflightPlan originalPlan wrongAreaPlan limits)",
+      "guard_sha256": "sha256:1085bf4e60a06ce7251b21d635ee6cd2e60470cfde3e7c53cbaa49800cdd9445"
+    },
+    {
+      "expected": ".planRejected",
+      "expression": "planRefusal badUnitPlan",
+      "guard_sha256": "sha256:9379d051be271b339bdb67249282387271bd9d612520d0b5f66eece17d26fa10"
+    },
+    {
+      "expected": ".geometryRejected",
+      "expression": "planRefusal wrongAreaPlan",
+      "guard_sha256": "sha256:17c3c9b9829cfcb05de56ee80228919858823c114426737681cf88e327b2ea9a"
+    },
+    {
+      "expected": ".geometryRejected",
+      "expression": "planRefusal zeroResolutionPlan",
+      "guard_sha256": "sha256:c18190f3c53fda2ae11493e97673f34b6040711a20aafff69f24d072f6d72adf"
+    },
+    {
+      "expected": ".geometryRejected",
+      "expression": "planRefusal duplicatePatchPlan",
+      "guard_sha256": "sha256:b0cf88c7633154eb46de0a733247deb5184bf8264208d54730df1ae966ce4f5d"
+    },
+    {
+      "expected": ".previousExposure",
+      "expression": "priorPartitionRefusal",
+      "guard_sha256": "sha256:e078711863429a011adf529172e048db9e6143573043b4aff0cf2f963493f50c"
+    },
+    {
+      "expected": ".riskMismatch",
+      "expression": "methodRefusal missingEventPlan missingEventMethod",
+      "guard_sha256": "sha256:e80c375e68d2a27da4fc8ad8b21fbbdfbf0e21de4e7900d6765741c58cbf650f"
+    },
+    {
+      "expected": ".criteriaMismatch",
+      "expression": "methodRefusal negativeTolerancePlan negativeToleranceMethod",
+      "guard_sha256": "sha256:344f53ae5716e4b71cc215a2f4b19f55b520ffa4f143a9e6f409040ee3202504"
+    },
+    {
+      "expected": ".calibrationRejected",
+      "expression": "calibrationRefusal nonPsdCalibration",
+      "guard_sha256": "sha256:25b86c8fe3f5dbaa22ae0adad4152a4256f8dd6aacce9c5df896e0875c352378"
+    },
+    {
+      "expected": ".unequalDatumLoading",
+      "expression": "calibrationRefusal unequalCalibration",
+      "guard_sha256": "sha256:24564ad396802bbca015911661c014f01cd6b8a1861e2967e3b4c57cf246c33c"
+    },
+    {
+      "expected": ".lawMismatch",
+      "expression": "calibrationRefusal foreignLawCalibration",
+      "guard_sha256": "sha256:2a38e097fb6d9335be801b64c6f56735a515ed447515fc5c8ae26d3da6b18342"
+    },
+    {
+      "expected": ".intervalRejected",
+      "expression": "calibrationRefusal reversedCalibration",
+      "guard_sha256": "sha256:7e2effa018d9bcd2303d048094a390e3cde69cb95b80cc4c7ed7693220f78827"
+    },
+    {
+      "expected": ".lateCalibration",
+      "expression": "calibrationRefusal lateCalibration",
+      "guard_sha256": "sha256:e0f0b12921ce0bdb11ea82c4491d7e9e7ed3e52518adb7f9878a2ac8001dd14a"
+    },
+    {
+      "expected": ".originalEvidenceMismatch",
+      "expression": "calibrationRefusal alphaWetCalibration (pairedEvidence.reverse)",
+      "guard_sha256": "sha256:331ef8d5c5e05b6a1268318790c448eec084c6b35a10966615481a6f3894d822"
+    },
+    {
+      "expected": "(.run .custodyRejected)",
+      "expression": "refusal (prepareSurvey earlierRunInput limits)",
+      "guard_sha256": "sha256:8d441cadaef3d45e3d9ecda0d1fa00f9d0c710cc0d90337117b353d984e0d023"
+    },
+    {
+      "expected": "(.release .wrongRoster)",
+      "expression": "releaseRefusal shortRelease",
+      "guard_sha256": "sha256:ad272bfc049fe879b01201e6eb23be2e36ccd82f6a8cb4036a7569f0845c70ee"
+    },
+    {
+      "expected": "(.release .readingAlias)",
+      "expression": "releaseRefusal aliasedRelease",
+      "guard_sha256": "sha256:864f6071658339b72ffaad301aa402e501f4bc2c02284b01304c102d4fb28735"
+    },
+    {
+      "expected": "(.release .previousExposure)",
+      "expression": "releaseRefusal priorRelease",
+      "guard_sha256": "sha256:55cca1c92d4765d6198db873a069137b9748748321e42e3a4773e63cc17d7b02"
+    },
+    {
+      "expected": "(.release .previousExposure)",
+      "expression": "releaseRefusal calibrationAliasRelease",
+      "guard_sha256": "sha256:b44a302ba3de1f0cc897260caa9114e8d4a3521655619daf48d8f14ff0293a97"
+    },
+    {
+      "expected": "(.release .custodyRejected)",
+      "expression": "releaseRefusal earlyRelease 8",
+      "guard_sha256": "sha256:649895815cc5c456ee2cf2a52385f0d30293b1fe892c1517cf41f5a013a7b06e"
+    },
+    {
+      "expected": "(.prediction .originalMismatch)",
+      "expression": "refusal (prepareSurvey { inputs with produced := wetWater } limits)",
+      "guard_sha256": "sha256:b989c6f8cc8982aaa7aef3f83b8307901671cdc718f43b0307283c7cf8958935"
+    },
+    {
+      "expected": "(.projection .originalRoster)",
+      "expression": "replayRefusal [dryWater, sharedBed, betaBed]",
+      "guard_sha256": "sha256:06d4b216d6f92f340daee1e1657d9e5c4bd2f69ace4da8692b8aa22e4b1fdbaf"
+    },
+    {
+      "expected": "(.projection .originalRoster)",
+      "expression": "replayRefusal (readings ++ [fittingReading])",
+      "guard_sha256": "sha256:ee461ab0ed56b58b0ecae72269bc101d76ce66fa8651fa153155fee45571558e"
+    },
+    {
+      "expected": ".roleMismatch",
+      "expression": "readingRefusal wrongInstrumentReading",
+      "guard_sha256": "sha256:befbd9e8e4a0def6d885ad09dc42aaa996c817c33cdf470dfb0088a74ea51998"
+    },
+    {
+      "expected": ".roleMismatch",
+      "expression": "readingRefusal wrongSupportReading",
+      "guard_sha256": "sha256:944424d259b1ef2d63ec47ca0fc8fcf833768ba1198700351b917e40aae631a5"
+    },
+    {
+      "expected": ".chronologyRejected",
+      "expression": "readingRefusal lateReading",
+      "guard_sha256": "sha256:ac69672e63e248153cd7cdb42f163cdfb42dcd55d62f7c0694ac566fcf1c3a77"
+    },
+    {
+      "expected": ".readingRejected",
+      "expression": "readingRefusal reversedReading",
+      "guard_sha256": "sha256:f1de18ece1892190a81b5947e7bfdefee136e85e8eca0093ad659e8378a5299a"
+    }
+  ],
+  "expected_positive_guard": "exactOriginalOutcome",
+  "fixture_stage_correspondence": {
+    "GL-W46-RSI03-FIXTURE-NEGATIVE": {
+      "expected_control_count": 27,
+      "original_path_count": 67,
+      "selected_single_field_control": {
+        "baseline": {
+          "bytes": 1300,
+          "sha256": "sha256:84577b0fdd25a3558b8a6ba7c6447a03851953ab4ed5c9717b217c1cc0d6a648"
+        },
+        "changed_field": "instrument",
+        "expected_refusal": ".roleMismatch",
+        "foreign_bed_instrument": {
+          "bytes": 107,
+          "sha256": "sha256:ae8ad41337ac5ed1a100dc9cdf27bacd3e54981ea1bcfe3a3703ae05c72aeb05"
+        },
+        "selected_water_instrument": {
+          "bytes": 107,
+          "sha256": "sha256:436f3e42378c1ffbfa7e6eaceb25336c7522f312a98337b60bb7f56984d5d838"
+        },
+        "variant": {
+          "bytes": 1300,
+          "sha256": "sha256:2e06e22eedc780c89f185686e0887135fa6376be172603e292c67e47ec21fe0e"
+        }
+      },
+      "stage": "GL-W46-RSI03-CHANGE-21"
+    },
+    "GL-W46-RSI03-FIXTURE-POSITIVE": {
+      "expected_guard": "exactOriginalOutcome",
+      "original_path_count": 42,
+      "stage": "GL-W46-RSI03-CHANGE-20"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "independent_exact_recomputation": {
+    "covariance_classifications": [
+      "positive-definite",
+      "singular",
+      "singular"
+    ],
+    "extent": [
+      "2",
+      "6"
+    ],
+    "mean_depths": {
+      "alpha": [
+        "1",
+        "31/10"
+      ],
+      "beta": [
+        "0",
+        null
+      ]
+    },
+    "patches": [
+      {
+        "lower": "5/2",
+        "upper": "11/2",
+        "variance": "4"
+      },
+      {
+        "lower": "0",
+        "upper": "3/2",
+        "variance": "1"
+      },
+      {
+        "lower": "0",
+        "upper": null,
+        "variance": "0"
+      }
+    ],
+    "reference_counts": {
+      "calibration/dry.json": 15,
+      "calibration/missing.json": 13,
+      "calibration/wet.json": 15,
+      "context/alpha-dry-water-key.json": 0,
+      "context/alpha-dry.json": 0,
+      "context/alpha-wet-water-key.json": 0,
+      "context/alpha-wet.json": 0,
+      "context/bed-instrument.json": 0,
+      "context/beta-bed-key.json": 0,
+      "context/beta-missing-water-key.json": 0,
+      "context/beta-missing.json": 0,
+      "context/candidate.json": 0,
+      "context/clock.json": 0,
+      "context/datum-study.json": 0,
+      "context/datum.json": 0,
+      "context/deterministic.json": 0,
+      "context/environment.json": 0,
+      "context/fitting-key.json": 0,
+      "context/fitting-reading.json": 0,
+      "context/frame.json": 0,
+      "context/implementation.json": 0,
+      "context/joint-event.json": 0,
+      "context/joint-law.json": 0,
+      "context/marginal.json": 0,
+      "context/mesh.json": 0,
+      "context/model.json": 0,
+      "context/observer-receipt.json": 0,
+      "context/run-inputs.json": 0,
+      "context/shared-bed-key.json": 0,
+      "context/target-map.json": 0,
+      "context/water-instrument.json": 0,
+      "context/workload.json": 0,
+      "controls/aliased-reading-release.json": 19,
+      "controls/calibration-alias-release.json": 19,
+      "controls/early-reading-release.json": 19,
+      "controls/early-run.json": 14,
+      "controls/fitting-key-partition.json": 22,
+      "controls/fitting-key-plan.json": 15,
+      "controls/foreign-instrument-reading.json": 10,
+      "controls/foreign-law-calibration.json": 15,
+      "controls/foreign-support-reading.json": 10,
+      "controls/indefinite-calibration.json": 15,
+      "controls/late-calibration.json": 15,
+      "controls/late-reading.json": 10,
+      "controls/missing-event-method.json": 11,
+      "controls/missing-event-plan.json": 15,
+      "controls/missing-slot-release.json": 18,
+      "controls/negative-tolerance-method.json": 12,
+      "controls/negative-tolerance-plan.json": 15,
+      "controls/nonclosing-area-plan.json": 15,
+      "controls/previous-reading-release.json": 19,
+      "controls/repeated-support-plan.json": 15,
+      "controls/reversed-reading.json": 10,
+      "controls/reversed-signed-calibration.json": 15,
+      "controls/unequal-loading-calibration.json": 15,
+      "controls/wrong-unit-plan.json": 15,
+      "controls/zero-resolution-plan.json": 15,
+      "public/method.json": 12,
+      "public/partition.json": 22,
+      "public/plan.json": 15,
+      "public/prediction.json": 9,
+      "public/release.json": 19,
+      "public/run.json": 14,
+      "released/beta-bed.json": 10,
+      "released/dry-water.json": 10,
+      "released/shared-bed.json": 11,
+      "released/wet-water.json": 10
+    },
+    "retained_comparisons": {
+      "alpha": {
+        "absolute_error": [
+          "0",
+          "8/5"
+        ],
+        "decision": "within"
+      },
+      "beta": {
+        "absolute_error": [
+          "0",
+          null
+        ],
+        "decision": "unresolved"
+      },
+      "extent": {
+        "absolute_error": [
+          "1",
+          "6"
+        ],
+        "decision": "rejected"
+      }
+    },
+    "risk": {
+      "events": 1,
+      "failure": "1/10",
+      "success": "9/10",
+      "uses": 2
+    },
+    "selected_reading_control": {
+      "baseline": {
+        "bytes": 1300,
+        "sha256": "sha256:84577b0fdd25a3558b8a6ba7c6447a03851953ab4ed5c9717b217c1cc0d6a648"
+      },
+      "changed_field": "instrument",
+      "expected_refusal": ".roleMismatch",
+      "foreign_bed_instrument": {
+        "bytes": 107,
+        "sha256": "sha256:ae8ad41337ac5ed1a100dc9cdf27bacd3e54981ea1bcfe3a3703ae05c72aeb05"
+      },
+      "selected_water_instrument": {
+        "bytes": 107,
+        "sha256": "sha256:436f3e42378c1ffbfa7e6eaceb25336c7522f312a98337b60bb7f56984d5d838"
+      },
+      "variant": {
+        "bytes": 1300,
+        "sha256": "sha256:2e06e22eedc780c89f185686e0887135fa6376be172603e292c67e47ec21fe0e"
+      }
+    },
+    "shared_bed_by_patch": {
+      "context/alpha-dry.json": "released/shared-bed.json",
+      "context/alpha-wet.json": "released/shared-bed.json",
+      "context/beta-missing.json": "released/beta-bed.json"
+    }
+  },
+  "input_path_root": "tests/fixtures/codatum_flood",
+  "open_handoff": {
+    "depends_on": [
+      "GL-W46-RSI03-AUDIT",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "exit_evidence": "A scoped original Flooding R03 consumer artifact, or the separately recorded absence of exact adopted data or upstream release.",
+    "procedure": "Retain the exact standalone replay and separately select the genuine source-bound measured run, original plan, dated supports, joint calibration, censored releases and cited physical and numerical premises before candidate-bound publication.",
+    "task": "GL-W46-RSI03-HANDOFF"
+  },
+  "original_inventory": {
+    "calibration/dry.json": {
+      "bytes": 1999,
+      "sha256": "sha256:78f2741aeffa8b6122673740de716192fa147d478e5a4a3a11adda719bc81d78"
+    },
+    "calibration/missing.json": {
+      "bytes": 1785,
+      "sha256": "sha256:7b32d44f3759fd6ceb2bcbfa3a99d10ab645ee103ca91b48dd51110641202a99"
+    },
+    "calibration/wet.json": {
+      "bytes": 1999,
+      "sha256": "sha256:793f249307f3856841b6143372c899681d55da05e440b0b7d8e599bf1bcfcb91"
+    },
+    "context/alpha-dry-water-key.json": {
+      "bytes": 120,
+      "sha256": "sha256:3dd7b651ff6dde45b0cda6c47313cf95109a28ecfe85f613309b67e1cb000e60"
+    },
+    "context/alpha-dry.json": {
+      "bytes": 126,
+      "sha256": "sha256:336bb6ce0904877f7d95f5d0b8bf3b08a169b579b80daae0f8c3e42074131448"
+    },
+    "context/alpha-wet-water-key.json": {
+      "bytes": 120,
+      "sha256": "sha256:9d63e72577d52b669398545a271abae5d1e05c8493ccb1239219eecf96524d17"
+    },
+    "context/alpha-wet.json": {
+      "bytes": 126,
+      "sha256": "sha256:2a865ecc6b4c70dc2ceaec06dd2d9d61542c8f315b03caf663eaf22ebe738d3b"
+    },
+    "context/bed-instrument.json": {
+      "bytes": 107,
+      "sha256": "sha256:ae8ad41337ac5ed1a100dc9cdf27bacd3e54981ea1bcfe3a3703ae05c72aeb05"
+    },
+    "context/beta-bed-key.json": {
+      "bytes": 102,
+      "sha256": "sha256:bd5551833ba8257a3961394c02f9b2ba4c66a6cce78c11736750c513e5f5ed80"
+    },
+    "context/beta-missing-water-key.json": {
+      "bytes": 124,
+      "sha256": "sha256:e7bf5a45069c5be7b624376dae53440419825d43f46291f69c70c204e32b3c55"
+    },
+    "context/beta-missing.json": {
+      "bytes": 130,
+      "sha256": "sha256:0cd334ad989ffdc9ec8dc3b6e640ebde42c4d39ed9b0e306fb28b7d086ce1854"
+    },
+    "context/candidate.json": {
+      "bytes": 112,
+      "sha256": "sha256:2c8e1e41e4b0500f61e7940edbe7c58e69a4c532474869a8b13cc3326c7b750d"
+    },
+    "context/clock.json": {
+      "bytes": 96,
+      "sha256": "sha256:532e0b442eaaf75b3cae4e8823778d6fe2b39eb8d87015e22f8cf390544b3bba"
+    },
+    "context/datum-study.json": {
+      "bytes": 140,
+      "sha256": "sha256:bc72653f1c5d95c86bc2c9f19738b98e30374cbd548001ef9d3b9ae1f1d31b3b"
+    },
+    "context/datum.json": {
+      "bytes": 116,
+      "sha256": "sha256:0366cac6d62c7b944f99834835028eaac5753d7d76827388df107872d92b405e"
+    },
+    "context/deterministic.json": {
+      "bytes": 127,
+      "sha256": "sha256:58a0ce0f6f2ce8c22d97a0b53f3c7de7b2197dd6782a5488704f08598acc849d"
+    },
+    "context/environment.json": {
+      "bytes": 121,
+      "sha256": "sha256:c2f7bee1f85cf61910ebcd755ca5ec5bea47ae63ac1e9bea3dc51e3d3a95c32e"
+    },
+    "context/fitting-key.json": {
+      "bytes": 111,
+      "sha256": "sha256:b94fad2265c6b446c2b4c7e6269846ba3339b370d089a222903f0b71d5fb9b5f"
+    },
+    "context/fitting-reading.json": {
+      "bytes": 119,
+      "sha256": "sha256:0d630d11cfb873f0317731bb50022e543a6f30685747e47d72910efdc6969c70"
+    },
+    "context/frame.json": {
+      "bytes": 127,
+      "sha256": "sha256:4541ed921c32fe1f53442b359203549209fa68f537e43d1a5b41dc8b8c84bac2"
+    },
+    "context/implementation.json": {
+      "bytes": 123,
+      "sha256": "sha256:e2ea285063946b3a59e93add1d07af7dd12e35e1fa0caf7cd6e1c14a9c79ad91"
+    },
+    "context/joint-event.json": {
+      "bytes": 113,
+      "sha256": "sha256:b0db05685cd800a7179c259409776c525324d6c7b8aa9ca2066141890feb1a7d"
+    },
+    "context/joint-law.json": {
+      "bytes": 108,
+      "sha256": "sha256:06ee674b431b9850c594e3edd8058065a8d3990f014d95f3679ba8fd3ffca112"
+    },
+    "context/marginal.json": {
+      "bytes": 112,
+      "sha256": "sha256:779ecc5f1b71194f59c67373248a76e21c72695b750a4011008f579adf6c4432"
+    },
+    "context/mesh.json": {
+      "bytes": 130,
+      "sha256": "sha256:2b9f60f685385b1e41f1c487a238767ffe7e19581fbd8ef1ea0889aa3cc41e3b"
+    },
+    "context/model.json": {
+      "bytes": 107,
+      "sha256": "sha256:83dd59d654e0896e1da16a8cd2fec606da9790ed8d3ab651428bf3f7b47a2e0c"
+    },
+    "context/observer-receipt.json": {
+      "bytes": 116,
+      "sha256": "sha256:206aee8cccae0645e5e3305e71e04da47210554602c8b572860c076385032f05"
+    },
+    "context/run-inputs.json": {
+      "bytes": 131,
+      "sha256": "sha256:30c00d3b07ddb937d62dc6ae18dc4970de21e21bb225418a38e79e27cc1ff771"
+    },
+    "context/shared-bed-key.json": {
+      "bytes": 128,
+      "sha256": "sha256:a4d448c4d010246f1b2a009f7e6e559b2b83eeb6b86b801ec13a71aad18c4bf1"
+    },
+    "context/target-map.json": {
+      "bytes": 121,
+      "sha256": "sha256:d64803bebaede364310ad6a26cccadb7bffe86a436c925c2fb106863c5af9b0c"
+    },
+    "context/water-instrument.json": {
+      "bytes": 107,
+      "sha256": "sha256:436f3e42378c1ffbfa7e6eaceb25336c7522f312a98337b60bb7f56984d5d838"
+    },
+    "context/workload.json": {
+      "bytes": 115,
+      "sha256": "sha256:00d71f1717bc964c87ebc9b1c02c6cf31e93533bc34c0b4c18d3bb3a088a27b7"
+    },
+    "controls/aliased-reading-release.json": {
+      "bytes": 2229,
+      "sha256": "sha256:ac0ea4e8b99ab1b72a1e189bb4aaa5d130b5585ef6c5404481f379452fe88d86"
+    },
+    "controls/calibration-alias-release.json": {
+      "bytes": 2228,
+      "sha256": "sha256:c860883317f30fc6642c3d6e80abb5062c79be3f264eebef151199ca06393e1e"
+    },
+    "controls/early-reading-release.json": {
+      "bytes": 2228,
+      "sha256": "sha256:ee03bed19c24d48dac28a697c30f3bf9ee0f96e4f47c1e7cb0a102a5c416b8fb"
+    },
+    "controls/early-run.json": {
+      "bytes": 1701,
+      "sha256": "sha256:e56ddc4e002c66628fd1ed6f85276ce0399e2792deaf7b1e085112c4ab077cd4"
+    },
+    "controls/fitting-key-partition.json": {
+      "bytes": 2564,
+      "sha256": "sha256:2661ff80125173ceb5a98ca63b1c42637ce99c27a6c620ba2d6789c2784a022c"
+    },
+    "controls/fitting-key-plan.json": {
+      "bytes": 2036,
+      "sha256": "sha256:a2ace2a479d1152cb91565be53fa70ef5a9d5105b6e0c8a6d4533e6a842d2023"
+    },
+    "controls/foreign-instrument-reading.json": {
+      "bytes": 1300,
+      "sha256": "sha256:2e06e22eedc780c89f185686e0887135fa6376be172603e292c67e47ec21fe0e"
+    },
+    "controls/foreign-law-calibration.json": {
+      "bytes": 1998,
+      "sha256": "sha256:13f73ec05492becf652ce3f110f0b33efedd8a7785a43238f6a2e1b7f69101a0"
+    },
+    "controls/foreign-support-reading.json": {
+      "bytes": 1300,
+      "sha256": "sha256:d9e9da9b2b05aa291958145a96e235c27bf6b74ad15420d8d309c1eef0b73100"
+    },
+    "controls/indefinite-calibration.json": {
+      "bytes": 1999,
+      "sha256": "sha256:c281ea7876d555d05d5b4e37762c1695d50293676a2a79c8053d4aba9965585c"
+    },
+    "controls/late-calibration.json": {
+      "bytes": 1999,
+      "sha256": "sha256:f455aca24b52ed233b62675ba156dd1493303698fbc26f6f6f2451786a85a09e"
+    },
+    "controls/late-reading.json": {
+      "bytes": 1301,
+      "sha256": "sha256:8a9cb7f64d32a52989835f9865b10d63b64043c42a091f809e57248a7af5aab4"
+    },
+    "controls/missing-event-method.json": {
+      "bytes": 1496,
+      "sha256": "sha256:c60b925395ca19aa5055569a16a4c8ec68afa3130b0623fa873bbdcd52a22342"
+    },
+    "controls/missing-event-plan.json": {
+      "bytes": 2036,
+      "sha256": "sha256:4e8e66a5821151e5e514937c9844319c07613a5be56a27d856a7bb27d83d179e"
+    },
+    "controls/missing-slot-release.json": {
+      "bytes": 2108,
+      "sha256": "sha256:050d8c7e2537c789abc0b542db02cc8d3f9121ba4f44b92b5683e03149c5ac51"
+    },
+    "controls/negative-tolerance-method.json": {
+      "bytes": 1594,
+      "sha256": "sha256:6f35c26b33e52ec47e2f3af4186bebe618c29cba96d000e1d39a3d94643a4c13"
+    },
+    "controls/negative-tolerance-plan.json": {
+      "bytes": 2036,
+      "sha256": "sha256:61ea846479608780fb3732d46f8692ebee8b3e71051f92444c0f8a0866efcd81"
+    },
+    "controls/nonclosing-area-plan.json": {
+      "bytes": 2036,
+      "sha256": "sha256:9ddf2dd4cf407e92a3d3fb144cbb3f0367b940579fd7c1e58f074c9bc1284747"
+    },
+    "controls/previous-reading-release.json": {
+      "bytes": 2228,
+      "sha256": "sha256:6c5c0fe599d23ee7d156f259aaa88474e1b519054cdc1711f4d21638b7837c85"
+    },
+    "controls/repeated-support-plan.json": {
+      "bytes": 2036,
+      "sha256": "sha256:bc1306fbc394c9518812a5271735e8cad9ad5031ae758e2058db94de18bc7195"
+    },
+    "controls/reversed-reading.json": {
+      "bytes": 1300,
+      "sha256": "sha256:d938912f1fc5d8a9627df9a571be48089cc22186151f6864e2e71d9ff7505acc"
+    },
+    "controls/reversed-signed-calibration.json": {
+      "bytes": 1999,
+      "sha256": "sha256:3b6c55e35d2ad8b4adda8a45a8a57e67c0ce769e0a0df0097bd26d5e3c5117e6"
+    },
+    "controls/unequal-loading-calibration.json": {
+      "bytes": 1999,
+      "sha256": "sha256:becaa74317d7012ab667f9046722381008efaaecc0510f1c7489eac0e39255b3"
+    },
+    "controls/wrong-unit-plan.json": {
+      "bytes": 2037,
+      "sha256": "sha256:8a0ec6bc02cbabc792124201b7f7810d1fe355415c6f5d952a11c8f6bc874edc"
+    },
+    "controls/zero-resolution-plan.json": {
+      "bytes": 2036,
+      "sha256": "sha256:0aadc5cb2fe03f4e37c758ea5cdff714f976fd1030155b45bc344b41bb6b0139"
+    },
+    "public/method.json": {
+      "bytes": 1593,
+      "sha256": "sha256:c4fe094a7f3982a2f931006b67ad8c1cb13ad76709b744645031fa660fdcc96f"
+    },
+    "public/partition.json": {
+      "bytes": 2564,
+      "sha256": "sha256:4fdd0e0f6680f094b37a28bf3812fd87e072a53d4e7c032eefac45fc509f0d01"
+    },
+    "public/plan.json": {
+      "bytes": 2036,
+      "sha256": "sha256:47c936ef0647813e9b3e5f4763f8ac4ee3ee5ea26bc341e60f1dd4af3bfe9e7a"
+    },
+    "public/prediction.json": {
+      "bytes": 1282,
+      "sha256": "sha256:0cfa26866409ebb5c03777bbaccac9de538fccf5000ab74fd2ba9889ce64bcf6"
+    },
+    "public/release.json": {
+      "bytes": 2229,
+      "sha256": "sha256:80881c4b38411ca89ca42d0c59353ee2bbdf9741e1b3c73e6eab2103079387da"
+    },
+    "public/run.json": {
+      "bytes": 1701,
+      "sha256": "sha256:74f23eed1faa30304c8c3c3cb7511562eaf9e4ac576abe2f605df4a4883363c0"
+    },
+    "released/beta-bed.json": {
+      "bytes": 1298,
+      "sha256": "sha256:754c7df01356a067aab9edded1f454b85ded2113ba79c7b334d4e425303be067"
+    },
+    "released/dry-water.json": {
+      "bytes": 1274,
+      "sha256": "sha256:d03f095bd3c60c8002b4da297b9d48ed75f96f344eec385b38a25832e20a23fa"
+    },
+    "released/shared-bed.json": {
+      "bytes": 1395,
+      "sha256": "sha256:2b7adf6bd3f9d4d4500ad2ba0915541b0f0b7f190b517f9c2bffa20e11722111"
+    },
+    "released/wet-water.json": {
+      "bytes": 1300,
+      "sha256": "sha256:84577b0fdd25a3558b8a6ba7c6447a03851953ab4ed5c9717b217c1cc0d6a648"
+    }
+  },
+  "replay": {
+    "negative": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/CoDatumFloodReplay.olean\" tests/lean/accept/CoDatumFloodReplay.lean",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W46-RSI03-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/CoDatumFloodReplay.olean\" \"$POSITIVE_OUTPUT/tests/lean/accept/CoDatumFloodReplay.lean\"",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W46-RSI03-REPLAY-POSITIVE"
+    }
+  },
+  "retained_records": {
+    "path": "release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-observation.json",
+    "revision": "22ab7c7fa739c9c036d22676aab6d0bef7ef6547",
+    "sha256": "sha256:dfbe3d636997f5721c899231a154b9e62dff7242b5db68886aa4ce4d6a1c5c7c"
+  },
+  "scope": {
+    "contract": "geolean-codatum-flood-observation/1",
+    "existing_survey_projection": {
+      "revision": "04881aa7241bb9488cb8fc3436fd2c85d9f12a7f",
+      "sha256": "sha256:8508f6201e61243b82b08207e900e4d5caba865680d80245e15f62a4b82b5869",
+      "source": "scicert/evidence/pilot_flood_wet_dry_projection.py"
+    },
+    "owner_source": "lean/GeoLean/Validation/CoDatumFloodObservation.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/CalibratedPredictionComposition.lean": {
+        "declarations": [
+          "Errors.cancel_equal_loadings",
+          "Errors.variance_equal_loadings"
+        ],
+        "sha256": "sha256:b15cea80ef12754d11f4b07dc21b1ad05e5b2cfd9818210d1ca990e6a28de67b"
+      },
+      "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
+        "declarations": [
+          "decodeCheckedCovariance",
+          "originalCovariance_checked"
+        ],
+        "sha256": "sha256:8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1"
+      }
+    },
+    "remaining_domain_inputs": [
+      "The adopted exact hydraulic producer and model, independent original survey pair on the same registered support, datum and time, and the numerical enclosure for the measured run.",
+      "The original jointly calibrated two-role residual model or independently warranted deterministic contrast bounds, including the scientific premise of equal loading on the selected datum offset.",
+      "The original patch coverage, resolution, partition and spatial correspondence, and any signed scope permitting an exact missing or one-sided release.",
+      "The separate R03 whole-slab temporal and signed hydrograph inputs and acceptance. This instantaneous co-datum proof supplies no timing comparison."
+    ],
+    "target": "The instantaneous Flooding R03 wet/dry survey uses a water/bed elevation pair on each exact registered patch. Prove the equal-loading datum cancellation, retain the signed same-law covariance in the contrast, enclose nonlinear nonnegative depth and wet extent, and keep missing or one-sided evidence explicit. Verify the exact source and measured run links in the original replay."
+  },
+  "status": "ready_for_scoped_standalone_replay",
+  "task": "GL-W46-RSI03-READY",
+  "upstream_replay_audits": {
+    "GL-W38-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+        "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+      },
+      "named_declarations": 8,
+      "section": "scoped_audit",
+      "signature_source": {
+        "path": "tests/lean/accept/StatementFuelSignatures.lean",
+        "revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+        "sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151"
+      },
+      "verified_replays": {
+        "negative": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "insufficient_byte_limit": 128,
+            "insufficient_fuel": 3,
+            "outcome": "Refused all six negative cases in the source-bound candidate."
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        },
+        "positive": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "accepted_fuel": 4,
+            "outcome": "Accepted original bytes, logical elaboration and exact reference.",
+            "syntax_height": 3
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        }
+      }
+    }
+  },
+  "verified_source_and_fixture_stages": {
+    "GL-W46-RSI03-CHANGE-01": {
+      "depends_on": [
+        "GL-W46-RSI03-SCOPE"
+      ],
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/CoDatumFloodObservation.lean",
+      "revision": "e840cbb8f88b9fd82097a74f95bfa837d6066256",
+      "sha256": "sha256:7ea137c7d2bc249f2d49de5524f03292c81918e99e2500a3a3e99fc5306ff0dc"
+    },
+    "GL-W46-RSI03-CHANGE-02": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-01"
+      ],
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/CoDatumFloodCensoring.lean",
+      "revision": "f3ed3559be19652363b46dc11eaa9bf3b40be745",
+      "sha256": "sha256:c20bca74d4ba8645d696cd7da47e1c60e93c462f0fc77a7b9506496a35e9545b"
+    },
+    "GL-W46-RSI03-CHANGE-03": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-02"
+      ],
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/CoDatumFloodExtent.lean",
+      "revision": "d5c5f5701e62ec1dd59fd5f3efbf4faa9749fc50",
+      "sha256": "sha256:f3f3f639c41746a6c3ce6bda7fbeb1a078424c912aa1619bd6e0662f98a2500c"
+    },
+    "GL-W46-RSI03-CHANGE-04": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-03"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodSupport.lean",
+      "revision": "0e2a1fbfb005c64919b1dcd9e126b2bfb6f2d294",
+      "sha256": "sha256:54cf773ece0c70c8b7fb8b052c5966a59babf2485e86ee484e0ba4a35f89ec8d"
+    },
+    "GL-W46-RSI03-CHANGE-05": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-04"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodMean.lean",
+      "revision": "61a937dfd99ede3bf428c5dd54b03555dd34e81e",
+      "sha256": "sha256:9be1130fd0dc16fd34b072d8aa0738dc99133f1549823616dd345253e53590ab"
+    },
+    "GL-W46-RSI03-CHANGE-06": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-05"
+      ],
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/CoDatumFloodCovariance.lean",
+      "revision": "0feee59151359db931b0f10631053d523beeff76",
+      "sha256": "sha256:a2f19644a60eec87e90f23846eb4f4889b1e361683848349610e98403b4bdb2d"
+    },
+    "GL-W46-RSI03-CHANGE-07": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-06"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodPlan.lean",
+      "revision": "4a1087f971d326328105e8f9ba9cc9aeae64619c",
+      "sha256": "sha256:2c93844e0a5a92cd6b3a45e8bf30465130565a614ce65f1c131ad571361e6696"
+    },
+    "GL-W46-RSI03-CHANGE-08": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-07"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodRun.lean",
+      "revision": "bb3ef8540e36e559c1219255c8b566f6b3cc52f0",
+      "sha256": "sha256:0cb5ed9702f28abe4d8fdfea0cb49ed4ec5380d28b60ab09bbb3fc99e49f6a69"
+    },
+    "GL-W46-RSI03-CHANGE-09": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-08"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodCalibration.lean",
+      "revision": "89562c53d6e536c41ddf955e2c443357553da2fc",
+      "sha256": "sha256:02ceb3382b75d55e6420565299ee7903c963ab7c418beed07b81bff4518b4584"
+    },
+    "GL-W46-RSI03-CHANGE-10": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-09"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodPartition.lean",
+      "revision": "0b2a138fa2027b7a9e0d34ab5181df185b37455b",
+      "sha256": "sha256:d58fbb28793aefb34a2c6028be3cf271284ec50c0a53fa34ae434792cf08dab2"
+    },
+    "GL-W46-RSI03-CHANGE-11": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-10"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodRelease.lean",
+      "revision": "4b621116c0326c3bca49abebb387f7c89b519d2e",
+      "sha256": "sha256:7a67d400f118524fdef51f2f13d3ca85babfe97369820a7b96686c14a30fd700"
+    },
+    "GL-W46-RSI03-CHANGE-12": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-11"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodReading.lean",
+      "revision": "e15d3d477bad6e0c36dfa6ccbf90d8090d8c4c71",
+      "sha256": "sha256:3403206f93453d7302efd36bb2ebf515ea723b9383318019630678208425036e"
+    },
+    "GL-W46-RSI03-CHANGE-13": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-12"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodMethod.lean",
+      "revision": "0b80129a74e31ac6d3d84d7879e246d66e6cbad8",
+      "sha256": "sha256:f98f98ff7b2343b407e5ee2dbbe27e8a88e4f1390bd64d4cbf66f46e57250ba1"
+    },
+    "GL-W46-RSI03-CHANGE-14": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-13"
+      ],
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/CoDatumFloodRisk.lean",
+      "revision": "5ce8dd728a8e0629a0f24d6f9633bc33638c9408",
+      "sha256": "sha256:76fd55209f6db90d31cacd8b29f3071e4c3314a250285611027c21084ed8f7d2"
+    },
+    "GL-W46-RSI03-CHANGE-15": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-14"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodPrediction.lean",
+      "revision": "fb6c29ae0ea7175a5bfbb1e08f3735057e1f0222",
+      "sha256": "sha256:f5926d79b534d5f5e94f84f180c350adbcb98cad60c4a419b63bb0bc193112b9"
+    },
+    "GL-W46-RSI03-CHANGE-16": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-15"
+      ],
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/CoDatumFloodComparison.lean",
+      "revision": "7d51cfc2529aba6dd79bd0678f2303b463b1bade",
+      "sha256": "sha256:ec390d764ea64729708738a39e82727aa0a8af23542cab0068b4f24679e7f97e"
+    },
+    "GL-W46-RSI03-CHANGE-17": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-16"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodIngress.lean",
+      "revision": "aaf0359486c12fae113f8db182425ae421cc69d1",
+      "sha256": "sha256:94d5f8843f0fd1a244064e26f06cbb45491f14fc05efff634c92d33b13c4a1e5"
+    },
+    "GL-W46-RSI03-CHANGE-18": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-17"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/CoDatumFloodProjection.lean",
+      "revision": "4df3d58908e09759face962fd9cc73c3f56a8957",
+      "sha256": "sha256:b1578895b9df3bcf438dff6ede57398e383d7292df12dc71f23f1d92d254af9e"
+    },
+    "GL-W46-RSI03-CHANGE-19": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-18"
+      ],
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/CoDatumFloodReplay.lean",
+      "revision": "9c36d8b48f8b63614facb0fc8c4d5ba73b512566",
+      "sha256": "sha256:eb9cea4b8da184c2212b33094417e54e46cb84bd764233f75c0557b3ef6ff93d"
+    },
+    "GL-W46-RSI03-CHANGE-20": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-19"
+      ],
+      "named_declarations": 10,
+      "path": "tests/lean/accept/CoDatumFloodReplay.lean",
+      "revision": "f33eb3d292fa560fd96f20a61378a43fb272b863",
+      "sha256": "sha256:011a061dcc65529adc0cf8b032eb890fbf8ede0c84df50fe49a17fb42c5220fd"
+    },
+    "GL-W46-RSI03-CHANGE-21": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-20"
+      ],
+      "named_declarations": 10,
+      "path": "tests/lean/accept/CoDatumFloodReplay.lean",
+      "revision": "23b1e98e89aecb2b43f203cad8a9442dbba7fce5",
+      "sha256": "sha256:32d74c63ea4247042a6ed7b2e1f21c5d42649dffd5dc508b0225cc2915d4f46b"
+    },
+    "GL-W46-RSI03-CHANGE-22": {
+      "depends_on": [
+        "GL-W46-RSI03-CHANGE-21"
+      ],
+      "named_declarations": 30,
+      "path": "tests/lean/AxiomAudit.lean",
+      "revision": "443d565b1c688fbe3cb105cf4da4adcc966b2c70",
+      "sha256": "sha256:b2fbfaf8600f975faf893604d5270fbe48dbd6813db347b60bfeca6be7fd8478"
+    },
+    "GL-W46-RSI03-SCOPE": {
+      "scope_commit": "7862f8df0ec5197d7c65c844a94067070ae139bf",
+      "sources": {
+        "lean/GeoLean/Validation/CalibratedPredictionComposition.lean": {
+          "declarations": [
+            "Errors.cancel_equal_loadings",
+            "Errors.variance_equal_loadings"
+          ],
+          "path": "lean/GeoLean/Validation/CalibratedPredictionComposition.lean",
+          "revision": "7862f8df0ec5197d7c65c844a94067070ae139bf",
+          "sha256": "sha256:b15cea80ef12754d11f4b07dc21b1ad05e5b2cfd9818210d1ca990e6a28de67b"
+        },
+        "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
+          "declarations": [
+            "decodeCheckedCovariance",
+            "originalCovariance_checked"
+          ],
+          "path": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+          "revision": "7862f8df0ec5197d7c65c844a94067070ae139bf",
+          "sha256": "sha256:8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1"
+        }
+      }
+    }
+  }
+}
