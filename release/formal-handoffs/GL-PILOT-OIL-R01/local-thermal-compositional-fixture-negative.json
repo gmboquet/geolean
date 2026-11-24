@@ -1,0 +1,79 @@
+{
+  "depends_on": [
+    "GL-PILOT-OIL-R01-SCOPE"
+  ],
+  "expected": {
+    "composition_only": {
+      "actual_component_transfer_mol": [
+        3,
+        3
+      ],
+      "changed_field": "internalTransfer liquid moleFraction",
+      "field_wide_residual_mol": [
+        0,
+        0
+      ],
+      "new_fractions": [
+        "1/4",
+        "3/4"
+      ],
+      "old_fractions": [
+        "1/2",
+        "1/2"
+      ],
+      "receiver_residual_mol": [
+        -1,
+        1
+      ],
+      "refusal": "componentBalance",
+      "source_residual_mol": [
+        1,
+        -1
+      ]
+    },
+    "conductive_heat_only": {
+      "after_j": 5,
+      "before_j": 4,
+      "changed_field": "conductedHeat",
+      "field_wide_residual_j": 0,
+      "local_residuals_j": [
+        -1,
+        1
+      ],
+      "refusal": "energyBalance"
+    }
+  },
+  "fixture": {
+    "bytes": 2804,
+    "path": "tests/lean/accept/OilR01ThermalComposition.lean",
+    "sha256": "sha256:3c4fef966d77f572f8e0b720bedffda1f4d6f6d8040c5a4a5bab958ce58411bb"
+  },
+  "format": "geolean-oil-r01-thermal-compositional-fixture/1",
+  "implementation": {
+    "bytes": 3430,
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R01/local-thermal-compositional-implementation.json",
+    "revision": "bb9721a3137972aa2ec11f156b5811ccfe93d7dc",
+    "sha256": "sha256:13701034da8766331f5dd0611089a2448357cf377159171e2e74a0952c996469"
+  },
+  "observed_development_elaboration": {
+    "exit_code": 0,
+    "object": {
+      "bytes": 161056,
+      "sha256": "sha256:0b7c2643a855615c116499d73bfb14945500941a5fe7db7fa32af76c5e44cf26"
+    }
+  },
+  "positive_fixture": {
+    "bytes": 1539,
+    "path": "tests/lean/accept/OilR01ThermalComposition.lean",
+    "revision": "e9ee2ad544248899d87b4080199e4b4fc186f131",
+    "sha256": "sha256:1e6c0b97f7f1179a8d8d777586eac184d7c1b06dd026091e1a6415466514da51"
+  },
+  "scope": {
+    "bytes": 4863,
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R01/local-thermal-compositional-scope.json",
+    "revision": "ee5c6f9f8cb998fd33266df762dbe4760a755cdd",
+    "sha256": "sha256:438d2ce615841c0403ea6e9876858ca932602745c6a82e762782342f3af8fc10"
+  },
+  "scope_limit": "The selected originals here are a typed synthetic window using host-supplied witness identities.",
+  "task": "GL-PILOT-OIL-R01-FIXTURE-NEGATIVE"
+}
