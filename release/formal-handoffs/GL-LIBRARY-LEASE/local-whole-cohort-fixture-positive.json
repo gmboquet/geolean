@@ -1,0 +1,168 @@
+{
+  "actual_method_measurements": [
+    {
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "diagnostics_sha256": "sha256:1e47252e8b96496298bd94d35023d394042fad871e507663dc7952afb1ba8f2f",
+      "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+      "execution_sha256": "sha256:14716c75b26f79f3ff145f6eedbeb8307431e9853dae6d3663f339138bfda14a",
+      "kind": "method",
+      "object_sha256": "sha256:8abc60b9bfcddcb24a1fb73a2d3fb944e4980e1db48d20818decafe35af4ffbf",
+      "peak_memory_bytes": 1147011072,
+      "returncode": 0,
+      "sequence": 1,
+      "source_sha256": "sha256:259920515ea7de5600dfdeb5928ba4064365d98ea4d48acb67b639b0d4a4a552",
+      "system_cpu_nanoseconds": 343312000,
+      "timed_out": false,
+      "timeout_nanoseconds": 180000000000,
+      "user_cpu_nanoseconds": 608900000,
+      "wall_nanoseconds": 951724917
+    },
+    {
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "diagnostics_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+      "execution_sha256": "sha256:7c99f5e882e122dec8e737a127ed20d4d24b0af036f90c6cd3ae986c332561e0",
+      "kind": "method",
+      "object_sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+      "peak_memory_bytes": 529940480,
+      "returncode": 0,
+      "sequence": 2,
+      "source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43",
+      "system_cpu_nanoseconds": 151823000,
+      "timed_out": false,
+      "timeout_nanoseconds": 180000000000,
+      "user_cpu_nanoseconds": 361993000,
+      "wall_nanoseconds": 521391292
+    }
+  ],
+  "approval_scope": "A fixture-local approval pin, independent of the stored library response. Installed release authorization remains open.",
+  "candidate": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+  "checker_build": "sha256:ce9ec9b46c46c605a43bee955908c17b646aa54670138b338575bc1a4611690a",
+  "compiler": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "depends_on": [
+    "GL-LIBRARY-LEASE-SCOPE"
+  ],
+  "environment": {
+    "external_tcb": [
+      "Python runtime and dependencies",
+      "host OS, loader and hardware"
+    ],
+    "file_bytes": 5175024865,
+    "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+    "imported_binaries_in_tcb": true,
+    "inventory_entries": 48892,
+    "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "publisher_authentication_established": false,
+    "source_rebuild_established": false,
+    "trust_mode": "measured-binary-TCB",
+    "validation": "complete inventory before and after verification session"
+  },
+  "exact_fixture_files": [
+    {
+      "bytes": 250,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/OriginalProof.lean",
+      "sha256": "sha256:9bfbb7af0acefdcf1ce70c956911844a0fd3354f807ae6f5c7774a27b9d10abc"
+    },
+    {
+      "bytes": 9442,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/replay.py",
+      "sha256": "sha256:614a94a6ae95fb38966ed564662c8c83ffba0003b63ebe9c175fcc648f91579e"
+    },
+    {
+      "bytes": 179,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/approval-pins.json",
+      "sha256": "sha256:e2247e6d3feca5a401a950632744ef1b028353b312c0f28b51c50d28f1f9e953"
+    },
+    {
+      "bytes": 2666,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/library-manifest.json",
+      "sha256": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c"
+    },
+    {
+      "bytes": 206,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/fixtures/catalog.json",
+      "sha256": "sha256:54d3b877d2e2b06f4e955c63473a3c8b11962851c89439fe96fbf1dce701d484"
+    }
+  ],
+  "export_receipt": {
+    "artifact_manifest_sha256": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c",
+    "binding_sha256": "sha256:5ab2b002fe5fbbcb1a0e28d9365e3a6299fca9222f67700df31c8dd51368a0fd",
+    "build_origin": "fresh-local-build",
+    "compiled_imports_in_tcb": true,
+    "compiler_execution_sha256s": [
+      "sha256:14716c75b26f79f3ff145f6eedbeb8307431e9853dae6d3663f339138bfda14a",
+      "sha256:7c99f5e882e122dec8e737a127ed20d4d24b0af036f90c6cd3ae986c332561e0"
+    ],
+    "format": "geolean-owned-library/0.1",
+    "fresh_compilations": 2,
+    "host_authorization_established": false,
+    "host_pin": null,
+    "input_proof_reused": false,
+    "manifest_sha256": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c",
+    "modules": 2,
+    "origin": "fresh-local-build",
+    "production_admitted": false,
+    "requested_binding_sha256": "sha256:5ab2b002fe5fbbcb1a0e28d9365e3a6299fca9222f67700df31c8dd51368a0fd",
+    "requested_modules": 2
+  },
+  "historical_proof_source": {
+    "bytes": 11565,
+    "path": "release/formal-handoffs/GL-LIBRARY-LEASE/macos-cohort-fixture.json",
+    "revision": "1276baa238163f00673a1f48e71071d5a9dbfb7f",
+    "sha256": "sha256:1ddc3517e65adf4354adf54baab0f192479cdc42eca68fbbe5ad6483dd96bfef"
+  },
+  "implementation": {
+    "bytes": 1614,
+    "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-change-01.json",
+    "revision": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+    "sha256": "sha256:4a0a1b1137b2b926d3c203982d87062cc7fb32d82854e42209c292144331dcc3",
+    "task": "GL-LIBRARY-LEASE-CHANGE-01"
+  },
+  "independent_expected": "The selected subset imports the host-pinned whole library then reuses that exact cohort. Each input is measured by the original compiler and passes the named proof and method audits. The same exact whole recipe is independently found via the pinned catalog.",
+  "preparation_command": [
+    "python",
+    "-B",
+    "fixtures/replay.py",
+    "prepare",
+    "--bundle",
+    "$BUNDLE",
+    "--environment",
+    "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "--out",
+    "$ARTIFACTS"
+  ],
+  "prepared_runtime_inventory": {
+    "artifact_location": "/private/tmp/geolean-library-lease.uXFzHyPU/prepared/catalog/2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c",
+    "catalog_location": "/private/tmp/geolean-library-lease.uXFzHyPU/prepared/catalog",
+    "extra": "GeoLean.Wire.StrictJson",
+    "library_objects": {
+      "GeoLean.Proof.Logic": {
+        "bytes": 973592,
+        "sha256": "sha256:8abc60b9bfcddcb24a1fb73a2d3fb944e4980e1db48d20818decafe35af4ffbf"
+      },
+      "GeoLean.Wire.StrictJson": {
+        "bytes": 1163824,
+        "sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+      }
+    },
+    "requested": "GeoLean.Proof.Logic",
+    "selected_source_roster": {
+      "GeoLean.Proof.Logic": "sha256:259920515ea7de5600dfdeb5928ba4064365d98ea4d48acb67b639b0d4a4a552",
+      "GeoLean.Wire.StrictJson": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "bytes": 2647,
+    "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-scope.json",
+    "revision": "2468f359498a37a102fd8833eb4afdadc9d7e790",
+    "sha256": "sha256:4ae6a4815e6ea821b91d0eb0336891311bde25fa1c15fe322f9878547817a62b",
+    "task": "GL-LIBRARY-LEASE-SCOPE"
+  },
+  "status": "ACTUAL_LIBRARY_AND_CATALOG_PREPARED",
+  "task": "GL-LIBRARY-LEASE-FIXTURE-POSITIVE"
+}
