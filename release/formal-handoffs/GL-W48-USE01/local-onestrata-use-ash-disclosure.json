@@ -1,0 +1,317 @@
+{
+  "archived_reference": {
+    "bytes": 286,
+    "path": "examples/onestrata/reference/meishan_ash_beds.csv",
+    "repo": "SciCert",
+    "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+    "sha256": "sha256:4f22da968ae738853da794318e01c9c14d7c3c00db70f0e56ec70d09d560600f"
+  },
+  "depends_on": [
+    "GL-W48-USE01-CHANGE-03"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "input_and_control_roster": {
+    "changes": {
+      "differentMarkerLabel": "Changed only the bed 22 fossil label, removing its named overlap.",
+      "duplicateMarker": "Changed position 1 label to match bed 22, retaining both positions.",
+      "foreignProfileName": "Selected a section with the same requested profile id and foreign name.",
+      "nonpointWindow": "Changed only the bed 22 window to a non-singleton interval.",
+      "precisionBoundary": "Changed only the bed 22 point to exactly 0.0005 Ma above the reference.",
+      "withinPrecision": "Changed only the bed 22 point to 0.00025 Ma above the reference."
+    },
+    "csv_controls": [
+      "Reselected the changed original with one different uncertainty as syntactically valid CSV, then refused it at the original archive digest.",
+      "Refused distinct bed rows with a repeated normalized sample identifier.",
+      "Refused a changed bed roster."
+    ],
+    "exact_changed_matches": {
+      "differentMarkerLabel": [],
+      "duplicateMarker": [
+        [
+          1,
+          "age_ms_mz96-4-3",
+          "12674500274658203/50000000000000",
+          false
+        ],
+        [
+          4,
+          "age_ms_mz96-4-3",
+          "516309/2048",
+          true
+        ]
+      ],
+      "foreignProfileName": null,
+      "nonpointWindow": [
+        [
+          4,
+          "age_ms_mz96-4-3",
+          null,
+          false
+        ]
+      ],
+      "precisionBoundary": [
+        [
+          4,
+          "age_ms_mz96-4-3",
+          "504209/2000",
+          false
+        ]
+      ],
+      "withinPrecision": [
+        [
+          4,
+          "age_ms_mz96-4-3",
+          "1008417/4000",
+          true
+        ]
+      ]
+    },
+    "exact_original": [
+      [
+        22,
+        "MZ96(-4.3)",
+        "31513/125",
+        "3/50",
+        "7/25",
+        12,
+        "1/2",
+        [
+          [
+            4,
+            "age_ms_mz96-4-3",
+            "516309/2048",
+            true
+          ]
+        ]
+      ],
+      [
+        25,
+        "MBE0203",
+        "251941/1000",
+        "37/1000",
+        "7/25",
+        16,
+        "13/10",
+        [
+          [
+            46,
+            "age_ms_mbe0203",
+            "2519409942626953/10000000000000",
+            true
+          ]
+        ]
+      ],
+      [
+        28,
+        "MBE0205",
+        "6297/25",
+        "31/1000",
+        "7/25",
+        13,
+        "19/25",
+        [
+          [
+            72,
+            "age_ms_mbe0205",
+            "2063401/8192",
+            true
+          ]
+        ]
+      ],
+      [
+        33,
+        "MD99-3u",
+        "251583/1000",
+        "43/500",
+        "29/100",
+        9,
+        "43/50",
+        []
+      ],
+      [
+        34,
+        "MSB34-2",
+        "50299/200",
+        "8/125",
+        "29/100",
+        11,
+        "6/25",
+        []
+      ]
+    ],
+    "originals": {
+      "archive": {
+        "bytes": 286,
+        "filename": "onestrata-reference-original.csv",
+        "sha256": "sha256:4f22da968ae738853da794318e01c9c14d7c3c00db70f0e56ec70d09d560600f"
+      },
+      "changedArchive": {
+        "bytes": 286,
+        "filename": "onestrata-reference-changedArchive.csv",
+        "sha256": "sha256:425edc24e132c8b914ecce1197ba4c6d6b05c84427b4f7634eb6e6387ff873d6"
+      },
+      "changedBed": {
+        "bytes": 286,
+        "filename": "onestrata-reference-changedBed.csv",
+        "sha256": "sha256:b10974e2a2cbacd68f55af7a2a9236b86d49558faa2f5a10cd3cbd8eb1f12e48"
+      },
+      "differentMarkerLabelRequest": {
+        "bytes": 340,
+        "filename": "onestrata-reference-differentMarkerLabel-request.json",
+        "sha256": "sha256:299c26b107990be31286a28715e9e97a5beb2ad269806cf8078d8f2843ea45c6"
+      },
+      "differentMarkerLabelSection": {
+        "bytes": 39381,
+        "filename": "onestrata-reference-differentMarkerLabel-section.json",
+        "sha256": "sha256:7629fc10e50478be4b168f0fda2efaf6a6db5c8693668ea6223e8cd8559dfea9"
+      },
+      "duplicateMarkerRequest": {
+        "bytes": 340,
+        "filename": "onestrata-reference-duplicateMarker-request.json",
+        "sha256": "sha256:332b0ff430058abc903375482bc33ec7a295a1e5343e278c0952a801b757f47e"
+      },
+      "duplicateMarkerSection": {
+        "bytes": 39385,
+        "filename": "onestrata-reference-duplicateMarker-section.json",
+        "sha256": "sha256:f91fb143e7e78e8f847fb90def894dd6d0835bbaab9e166e20d99844bf7ac657"
+      },
+      "duplicateSample": {
+        "bytes": 289,
+        "filename": "onestrata-reference-duplicateSample.csv",
+        "sha256": "sha256:be56a656722fd2c89d8bc86a691d80ea88f989bf4c5d85c1eeaad611e40ec366"
+      },
+      "foreignProfileNameRequest": {
+        "bytes": 340,
+        "filename": "onestrata-reference-foreignProfileName-request.json",
+        "sha256": "sha256:f9f257271ded0e37ab73961020b9748a6e179aaffb712a8f1c3d5922067c7f1b"
+      },
+      "foreignProfileNameSection": {
+        "bytes": 39387,
+        "filename": "onestrata-reference-foreignProfileName-section.json",
+        "sha256": "sha256:680c2f42c710a8b571363d18372edd4e2dbbd8b652c8c23b83f0120e6edba636"
+      },
+      "metadata": {
+        "bytes": 4526,
+        "filename": "onestrata-use-originalService.json",
+        "sha256": "sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5"
+      },
+      "nonpointWindowRequest": {
+        "bytes": 340,
+        "filename": "onestrata-reference-nonpointWindow-request.json",
+        "sha256": "sha256:57bd1ac29ffb6f2d8e3ceabcaff7e60cc4f2b662abe37c79e3b09569d17a4674"
+      },
+      "nonpointWindowSection": {
+        "bytes": 39365,
+        "filename": "onestrata-reference-nonpointWindow-section.json",
+        "sha256": "sha256:58fbc3847a323a25a3419a34cb208751c4452eca5e926407ce1d160b004b5ee3"
+      },
+      "originalRequest": {
+        "bytes": 365,
+        "filename": "onestrata-use-originalRequest.json",
+        "sha256": "sha256:018b956f5ff487a8d76f3bd3039bef830e79ff30b557c8f224a5eaf1e55776fe"
+      },
+      "originalSection": {
+        "bytes": 39380,
+        "filename": "onestrata-use-originalSection.json",
+        "sha256": "sha256:1c3af7cbb52ac37a6acded134ecb4216a268f94af3499bd83affcf675d533f87"
+      },
+      "precisionBoundaryRequest": {
+        "bytes": 340,
+        "filename": "onestrata-reference-precisionBoundary-request.json",
+        "sha256": "sha256:a3953c51e920ebe1c8e44b1402713e746c96ce847ff93ca66f9554a49742af53"
+      },
+      "precisionBoundarySection": {
+        "bytes": 39367,
+        "filename": "onestrata-reference-precisionBoundary-section.json",
+        "sha256": "sha256:c2d987d50c0a56432d2d7ed21921abaf55e3c15a323a08a09a8e4914195c961c"
+      },
+      "withinPrecisionRequest": {
+        "bytes": 340,
+        "filename": "onestrata-reference-withinPrecision-request.json",
+        "sha256": "sha256:7955772fbd3f333962b66961fc4c80f24a7609fc7ca86ff777a79c5ca13b47bb"
+      },
+      "withinPrecisionSection": {
+        "bytes": 39369,
+        "filename": "onestrata-reference-withinPrecision-section.json",
+        "sha256": "sha256:7a96860486c3890fc9ea904b7c879a8519526a192d2b6dbfbacd0c51eb62ac60"
+      }
+    }
+  },
+  "next": {
+    "execute": "Connect frozen, separately admitted same-section and same-datum held-out anchors to the exact raw and adjusted prediction roster. Compute exact conditional point errors, interval overlap and width from the original outputs. Preserve absent, fit-exposed, and one-sided controls without independent validation credit.",
+    "task": "GL-W48-USE01-CHANGE-05"
+  },
+  "prior_descriptive": {
+    "bytes": 23518,
+    "path": "release/formal-handoffs/GL-W48-USE01/local-onestrata-use-descriptive.json",
+    "sha256": "sha256:ba0d7a821558fdd2cc678a091a3e263b2ebd4c52318de0a6ee4ce510daa8f89b"
+  },
+  "result": {
+    "independently_matched_beds": 0,
+    "matched_at_published_precision": [
+      {
+        "bed": 22,
+        "position": 4
+      },
+      {
+        "bed": 25,
+        "position": 46
+      },
+      {
+        "bed": 28,
+        "position": 72
+      }
+    ],
+    "no_matching_input_marker": [
+      33,
+      34
+    ],
+    "precision_bound_is_strict": true,
+    "precision_bound_ma": "1/2000"
+  },
+  "scope": "Archived disclosure of possible input overlap for the exact Meishan D profile. Both printed uncertainty values remain separate. Physical datum, shared calibration, training exposure and independently withheld samples are open. The two unmatched beds give no independent validation credit.",
+  "source": {
+    "bytes": 5440,
+    "path": "lean/GeoLean/Proof/OneStrataReference.lean",
+    "sha256": "sha256:bec9e7b3a3ca83d6bcc063f1bc34b599fa804b97c4b099170d105aad3b72ec9f"
+  },
+  "task": "GL-W48-USE01-CHANGE-04",
+  "verification": {
+    "build_diagnostics_sha256": "sha256:605805c88c7c4a06733abae86fa017764d3348e58461aff26d6fd8bbfa3f4df3",
+    "command": "lake --no-ansi build +GeoLean.Proof.OneStrataReference",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "environment_manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "guards_passed": 11,
+    "input_object_sha256": "sha256:00185de514a8f2b30a3c3c9575df3a6158750196a5ee26a7426bde21bdd2dfa9",
+    "named_axioms": {
+      "GeoLean.Proof.OneStrataReference.CheckedReference.disclosure_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataReference.withinPublishedPrecision_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "owned_object_sha256": "sha256:371aaa61af6c4a61ef473cabf522e734b85f6ca3796751291bb75685a133561a",
+    "raw_run_source": "import GeoLean.Proof.OneStrataReference\nopen GeoLean.Proof.OneStrataReference\ndef bytes (text : String) := text.toUTF8.data.toList\ndef limits : GeoLean.Wire.Limits := \u27e84194304, 32, 100000, 4096\u27e9\ndef archive := bytes (include_str \"onestrata-reference-original.csv\")\ndef archivePin := \"sha256:4f22da968ae738853da794318e01c9c14d7c3c00db70f0e56ec70d09d560600f\"\ndef originalRequest := bytes (include_str \"onestrata-use-originalRequest.json\")\ndef originalRequestPin := \"sha256:018b956f5ff487a8d76f3bd3039bef830e79ff30b557c8f224a5eaf1e55776fe\"\ndef originalSection := bytes (include_str \"onestrata-use-originalSection.json\")\ndef originalSectionPin := \"sha256:1c3af7cbb52ac37a6acded134ecb4216a268f94af3499bd83affcf675d533f87\"\ndef metadata := bytes (include_str \"onestrata-use-originalService.json\")\ndef metadataPin := \"sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5\"\ndef differentMarkerLabelSection := bytes (include_str \"onestrata-reference-differentMarkerLabel-section.json\")\ndef differentMarkerLabelSectionPin := \"sha256:7629fc10e50478be4b168f0fda2efaf6a6db5c8693668ea6223e8cd8559dfea9\"\ndef differentMarkerLabelRequest := bytes (include_str \"onestrata-reference-differentMarkerLabel-request.json\")\ndef differentMarkerLabelRequestPin := \"sha256:299c26b107990be31286a28715e9e97a5beb2ad269806cf8078d8f2843ea45c6\"\ndef nonpointWindowSection := bytes (include_str \"onestrata-reference-nonpointWindow-section.json\")\ndef nonpointWindowSectionPin := \"sha256:58fbc3847a323a25a3419a34cb208751c4452eca5e926407ce1d160b004b5ee3\"\ndef nonpointWindowRequest := bytes (include_str \"onestrata-reference-nonpointWindow-request.json\")\ndef nonpointWindowRequestPin := \"sha256:57bd1ac29ffb6f2d8e3ceabcaff7e60cc4f2b662abe37c79e3b09569d17a4674\"\ndef precisionBoundarySection := bytes (include_str \"onestrata-reference-precisionBoundary-section.json\")\ndef precisionBoundarySectionPin := \"sha256:c2d987d50c0a56432d2d7ed21921abaf55e3c15a323a08a09a8e4914195c961c\"\ndef precisionBoundaryRequest := bytes (include_str \"onestrata-reference-precisionBoundary-request.json\")\ndef precisionBoundaryRequestPin := \"sha256:a3953c51e920ebe1c8e44b1402713e746c96ce847ff93ca66f9554a49742af53\"\ndef withinPrecisionSection := bytes (include_str \"onestrata-reference-withinPrecision-section.json\")\ndef withinPrecisionSectionPin := \"sha256:7a96860486c3890fc9ea904b7c879a8519526a192d2b6dbfbacd0c51eb62ac60\"\ndef withinPrecisionRequest := bytes (include_str \"onestrata-reference-withinPrecision-request.json\")\ndef withinPrecisionRequestPin := \"sha256:7955772fbd3f333962b66961fc4c80f24a7609fc7ca86ff777a79c5ca13b47bb\"\ndef duplicateMarkerSection := bytes (include_str \"onestrata-reference-duplicateMarker-section.json\")\ndef duplicateMarkerSectionPin := \"sha256:f91fb143e7e78e8f847fb90def894dd6d0835bbaab9e166e20d99844bf7ac657\"\ndef duplicateMarkerRequest := bytes (include_str \"onestrata-reference-duplicateMarker-request.json\")\ndef duplicateMarkerRequestPin := \"sha256:332b0ff430058abc903375482bc33ec7a295a1e5343e278c0952a801b757f47e\"\ndef foreignProfileNameSection := bytes (include_str \"onestrata-reference-foreignProfileName-section.json\")\ndef foreignProfileNameSectionPin := \"sha256:680c2f42c710a8b571363d18372edd4e2dbbd8b652c8c23b83f0120e6edba636\"\ndef foreignProfileNameRequest := bytes (include_str \"onestrata-reference-foreignProfileName-request.json\")\ndef foreignProfileNameRequestPin := \"sha256:f9f257271ded0e37ab73961020b9748a6e179aaffb712a8f1c3d5922067c7f1b\"\ndef changedArchive := bytes (include_str \"onestrata-reference-changedArchive.csv\")\ndef changedArchivePin := \"sha256:425edc24e132c8b914ecce1197ba4c6d6b05c84427b4f7634eb6e6387ff873d6\"\ndef duplicateSample := bytes (include_str \"onestrata-reference-duplicateSample.csv\")\ndef duplicateSamplePin := \"sha256:be56a656722fd2c89d8bc86a691d80ea88f989bf4c5d85c1eeaad611e40ec366\"\ndef changedBed := bytes (include_str \"onestrata-reference-changedBed.csv\")\ndef changedBedPin := \"sha256:b10974e2a2cbacd68f55af7a2a9236b86d49558faa2f5a10cd3cbd8eb1f12e48\"\ndef hashBytes (raw : List UInt8) : String :=\n  (([(archive, archivePin), (originalRequest, originalRequestPin), (originalSection, originalSectionPin), (metadata, metadataPin), (differentMarkerLabelSection, differentMarkerLabelSectionPin), (differentMarkerLabelRequest, differentMarkerLabelRequestPin), (nonpointWindowSection, nonpointWindowSectionPin), (nonpointWindowRequest, nonpointWindowRequestPin), (precisionBoundarySection, precisionBoundarySectionPin), (precisionBoundaryRequest, precisionBoundaryRequestPin), (withinPrecisionSection, withinPrecisionSectionPin), (withinPrecisionRequest, withinPrecisionRequestPin), (duplicateMarkerSection, duplicateMarkerSectionPin), (duplicateMarkerRequest, duplicateMarkerRequestPin), (foreignProfileNameSection, foreignProfileNameSectionPin), (foreignProfileNameRequest, foreignProfileNameRequestPin), (changedArchive, changedArchivePin), (duplicateSample, duplicateSamplePin), (changedBed, changedBedPin)].find? fun pair => pair.1 == raw).map Prod.snd).getD \"\"\ndef sampleProjection (item : BedDisclosure) :=\n  let sample := item.sample\n  (sample.bed, sample.id, sample.age, sample.analyticalTwoSigma, sample.secondReportedUncertainty,\n    sample.includedZircons, sample.mswd,\n    item.possibleInputMatches.map fun (marker : Marker) =>\n      (marker.position, marker.label, marker.pointWindow, marker.sameAtPublishedPrecision))\ndef project (pin : String) (request sectionRaw reference : List UInt8) := do\n  let checked \u2190 GeoLean.Proof.OneStrataUseSource.bind hashBytes pin request sectionRaw metadata limits\n  let original \u2190 bind checked reference\n  some (original.disclosure.map sampleProjection)\n#guard project originalRequestPin originalRequest originalSection archive == some [\n  (22, \"MZ96(-4.3)\", (31513/125), (3/50), (7/25), 12, (1/2), [(4, \"age_ms_mz96-4-3\", some (516309/2048), true)]),\n  (25, \"MBE0203\", (251941/1000), (37/1000), (7/25), 16, (13/10), [(46, \"age_ms_mbe0203\", some (2519409942626953/10000000000000), true)]),\n  (28, \"MBE0205\", (6297/25), (31/1000), (7/25), 13, (19/25), [(72, \"age_ms_mbe0205\", some (2063401/8192), true)]),\n  (33, \"MD99-3u\", (251583/1000), (43/500), (29/100), 9, (43/50), []),\n  (34, \"MSB34-2\", (50299/200), (8/125), (29/100), 11, (6/25), [])]\n#guard project differentMarkerLabelRequestPin differentMarkerLabelRequest differentMarkerLabelSection archive == some [\n  (22, \"MZ96(-4.3)\", (31513/125), (3/50), (7/25), 12, (1/2), []),\n  (25, \"MBE0203\", (251941/1000), (37/1000), (7/25), 16, (13/10), [(46, \"age_ms_mbe0203\", some (2519409942626953/10000000000000), true)]),\n  (28, \"MBE0205\", (6297/25), (31/1000), (7/25), 13, (19/25), [(72, \"age_ms_mbe0205\", some (2063401/8192), true)]),\n  (33, \"MD99-3u\", (251583/1000), (43/500), (29/100), 9, (43/50), []),\n  (34, \"MSB34-2\", (50299/200), (8/125), (29/100), 11, (6/25), [])]\n#guard project nonpointWindowRequestPin nonpointWindowRequest nonpointWindowSection archive == some [\n  (22, \"MZ96(-4.3)\", (31513/125), (3/50), (7/25), 12, (1/2), [(4, \"age_ms_mz96-4-3\", none, false)]),\n  (25, \"MBE0203\", (251941/1000), (37/1000), (7/25), 16, (13/10), [(46, \"age_ms_mbe0203\", some (2519409942626953/10000000000000), true)]),\n  (28, \"MBE0205\", (6297/25), (31/1000), (7/25), 13, (19/25), [(72, \"age_ms_mbe0205\", some (2063401/8192), true)]),\n  (33, \"MD99-3u\", (251583/1000), (43/500), (29/100), 9, (43/50), []),\n  (34, \"MSB34-2\", (50299/200), (8/125), (29/100), 11, (6/25), [])]\n#guard project precisionBoundaryRequestPin precisionBoundaryRequest precisionBoundarySection archive == some [\n  (22, \"MZ96(-4.3)\", (31513/125), (3/50), (7/25), 12, (1/2), [(4, \"age_ms_mz96-4-3\", some (504209/2000), false)]),\n  (25, \"MBE0203\", (251941/1000), (37/1000), (7/25), 16, (13/10), [(46, \"age_ms_mbe0203\", some (2519409942626953/10000000000000), true)]),\n  (28, \"MBE0205\", (6297/25), (31/1000), (7/25), 13, (19/25), [(72, \"age_ms_mbe0205\", some (2063401/8192), true)]),\n  (33, \"MD99-3u\", (251583/1000), (43/500), (29/100), 9, (43/50), []),\n  (34, \"MSB34-2\", (50299/200), (8/125), (29/100), 11, (6/25), [])]\n#guard project withinPrecisionRequestPin withinPrecisionRequest withinPrecisionSection archive == some [\n  (22, \"MZ96(-4.3)\", (31513/125), (3/50), (7/25), 12, (1/2), [(4, \"age_ms_mz96-4-3\", some (1008417/4000), true)]),\n  (25, \"MBE0203\", (251941/1000), (37/1000), (7/25), 16, (13/10), [(46, \"age_ms_mbe0203\", some (2519409942626953/10000000000000), true)]),\n  (28, \"MBE0205\", (6297/25), (31/1000), (7/25), 13, (19/25), [(72, \"age_ms_mbe0205\", some (2063401/8192), true)]),\n  (33, \"MD99-3u\", (251583/1000), (43/500), (29/100), 9, (43/50), []),\n  (34, \"MSB34-2\", (50299/200), (8/125), (29/100), 11, (6/25), [])]\n#guard project duplicateMarkerRequestPin duplicateMarkerRequest duplicateMarkerSection archive == some [\n  (22, \"MZ96(-4.3)\", (31513/125), (3/50), (7/25), 12, (1/2), [(1, \"age_ms_mz96-4-3\", some (12674500274658203/50000000000000), false), (4, \"age_ms_mz96-4-3\", some (516309/2048), true)]),\n  (25, \"MBE0203\", (251941/1000), (37/1000), (7/25), 16, (13/10), [(46, \"age_ms_mbe0203\", some (2519409942626953/10000000000000), true)]),\n  (28, \"MBE0205\", (6297/25), (31/1000), (7/25), 13, (19/25), [(72, \"age_ms_mbe0205\", some (2063401/8192), true)]),\n  (33, \"MD99-3u\", (251583/1000), (43/500), (29/100), 9, (43/50), []),\n  (34, \"MSB34-2\", (50299/200), (8/125), (29/100), 11, (6/25), [])]\n#guard (project foreignProfileNameRequestPin foreignProfileNameRequest foreignProfileNameSection archive).isNone\n#guard (decode changedArchive).isSome\n#guard (project originalRequestPin originalRequest originalSection changedArchive).isNone\n#guard (decode duplicateSample).isNone\n#guard (decode changedBed).isNone\n#eval project originalRequestPin originalRequest originalSection archive\n#print axioms CheckedReference.disclosure_originals\n#print axioms withinPublishedPrecision_iff\n",
+    "raw_run_source_sha256": "sha256:89ea247271c30e2e3fdbbc005c476abd7f497021e931af9747bd74aeae498aee",
+    "run_command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 --root=\"$SCOPE\" -o \"$SCOPE/OneStrataReferenceCheck.olean\" \"$SCOPE/OneStrataReferenceCheck.lean\"",
+    "run_diagnostics_sha256": "sha256:dee78cad9399ea838be6e637b0886b8fb714f69bb584619bf4fdb421b7d356f9"
+  }
+}
