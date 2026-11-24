@@ -1660,6 +1660,127 @@ theorem CheckedAffinePhysics.source_meaning {hash selected source request limits
     affineForcingAgrees physics.claim forcing.projection :=
   ⟨checked.sourcePinned, physics.pinned, physics.certificate.sound.1, physics.certificate.sound.2, physics.forcingAgrees⟩
 
+structure StudyContext where
+  dated : Sampling
+  fossil : Sampling
+  identification : Sampling
+  inference : Sampling
+  deriving DecidableEq
+
+private def modelSampling? (value : Value) : Option Sampling := do
+  sampling? (← lookup? (← lookup? value "model") "study_sampling")
+
+def studyContext? (value : Value) : Option StudyContext := do
+  let documents ← supportDocuments? (← sourceFields? value)
+  let historical ← lookup? documents.identification "historical_uq"
+  some ⟨← modelSampling? documents.chronology, ← modelSampling? documents.fossils,
+    ← modelSampling? documents.identification, ← modelSampling? (← lookup? historical "chronology")⟩
+
+structure CheckedStudyContext {hash selected source request limits bits}
+    (checked : Checked hash selected source request limits bits) where
+  context : StudyContext
+  original : decodeBytes studyContext? source limits = some context
+  sameSampling : context = ⟨checked.claim.sampling, checked.claim.sampling, checked.claim.sampling, checked.claim.sampling⟩
+
+def Checked.bindStudyContext {hash selected source request limits bits}
+    (checked : Checked hash selected source request limits bits) : Option (CheckedStudyContext checked) := do
+  let ⟨context, original⟩ ← (decodeBytes studyContext? source limits).attach
+  let declared := checked.claim.sampling
+  if same : context = ⟨declared, declared, declared, declared⟩ then some ⟨context, original, same⟩
+  else none
+
+theorem CheckedStudyContext.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} (bound : CheckedStudyContext checked) :
+    Pinned hash source checked.declared.source ∧
+    (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
+      studyContext? document = some ⟨checked.claim.sampling, checked.claim.sampling,
+        checked.claim.sampling, checked.claim.sampling⟩) := by
+  rw [← bound.sameSampling]
+  exact ⟨checked.sourcePinned, decodeBytes_sound bound.original⟩
+
+inductive ScientificObligation where
+  | coupledPhysicsAccuracy
+  | chronologyObservationContradiction
+  | chronologyCalibrationPrediction
+  | fossilObservationContradiction
+  | emptyIdentifiedWorldClass
+  | taskUsefulAccuracyThreshold
+  | originalMeasurementBinding
+  deriving DecidableEq
+
+/-- Full local comparison on one selected original and request. Conditional
+    feedback is separate from authenticated acquisition and qualification. -/
+structure CheckedInvestigation {hash selected source request limits bits}
+    (checked : Checked hash selected source request limits bits) (physicsOriginal : List UInt8) where
+  context : CheckedStudyContext checked
+  dependencies : CheckedDependencies checked
+  uncertainties : CheckedUncertainties checked
+  forcing : CheckedForcing dependencies
+  physics : Option (CheckedAffinePhysics forcing physicsOriginal)
+  chronology : CheckedChronology dependencies uncertainties
+  calibration : CheckedCalibration chronology
+  fossil : CheckedFossil dependencies uncertainties
+  fossilStudy : CheckedFossilStudy fossil
+  history : CheckedHistorical forcing chronology
+  worlds : CheckedWorlds history fossil
+  useful : CheckedUsefulness worlds
+
+def Checked.replayInvestigation {hash selected source request limits bits}
+    (checked : Checked hash selected source request limits bits) (physicsOriginal : List UInt8) :
+    Option (CheckedInvestigation checked physicsOriginal) := do
+  let context ← checked.bindStudyContext
+  let deps ← checked.bindDependencies
+  let uncertainties ← checked.bindUncertainties
+  let forcing ← deps.bindForcing
+  let physics := forcing.bindAffinePhysics physicsOriginal
+  let chronology ← deps.bindChronology uncertainties
+  let calibration ← chronology.bindCalibration
+  let fossil ← deps.bindFossil uncertainties
+  let fossilStudy ← fossil.bindStudy
+  let history ← chronology.bindHistorical forcing
+  let worlds ← history.bindWorlds fossil
+  let useful ← worlds.bindUsefulness
+  some ⟨context, deps, uncertainties, forcing, physics, chronology, calibration, fossil, fossilStudy, history, worlds, useful⟩
+
+def CheckedInvestigation.checks {hash selected source request limits bits physicsOriginal}
+    {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physicsOriginal) :
+    List (ScientificObligation × Bool) :=
+  let nonempty := match result.useful.decision with | .emptyWorldClass => false | _ => true
+  let within := match result.useful.decision with | .tooWide _ => false | _ => true
+  [(.coupledPhysicsAccuracy, result.physics.isSome),
+    (.chronologyObservationContradiction, result.calibration.projection.compatible),
+    (.chronologyCalibrationPrediction, result.calibration.supportsInference),
+    (.fossilObservationContradiction, result.fossilStudy.projection.report.allCompatible),
+    (.emptyIdentifiedWorldClass, nonempty), (.taskUsefulAccuracyThreshold, within),
+    (.originalMeasurementBinding, !checked.requiresMeasurements)]
+
+def CheckedInvestigation.obligations {hash selected source request limits bits physicsOriginal}
+    {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physicsOriginal) :
+    List ScientificObligation :=
+  result.checks.filterMap fun (name, satisfied) => if satisfied then none else some name
+
+def CheckedInvestigation.eligible {hash selected source request limits bits physicsOriginal}
+    {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physicsOriginal)
+    (purpose : RewardScope) : Bool :=
+  purpose == .conditionalFeedback && result.checks.all Prod.snd
+
+theorem CheckedInvestigation.eligible_iff {hash selected source request limits bits physicsOriginal}
+    {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physicsOriginal)
+    (purpose : RewardScope) : result.eligible purpose = true ↔
+    purpose = .conditionalFeedback ∧ (∀ check ∈ result.checks, check.2 = true) := by
+  simp [eligible, List.all_eq_true]
+
+theorem CheckedInvestigation.measurements_required {hash selected source request limits bits physicsOriginal}
+    {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physicsOriginal)
+    (required : checked.requiresMeasurements = true) (purpose : RewardScope) : result.eligible purpose = false := by
+  have blocked : (ScientificObligation.originalMeasurementBinding, false) ∈ result.checks := by
+    simp [checks, required]
+  cases permitted : result.eligible purpose with
+  | false => rfl
+  | true =>
+    have contradiction := ((result.eligible_iff purpose).mp permitted).2 _ blocked
+    simp at contradiction
+
 #print axioms Checked.source_meaning
 #print axioms Checked.measurement_requirement
 #print axioms Uncertainties.groups_preserve
@@ -1676,5 +1797,8 @@ theorem CheckedAffinePhysics.source_meaning {hash selected source request limits
 #print axioms CheckedUsefulness.source_meaning
 #print axioms WorldDecision.withinLimit_iff
 #print axioms CheckedAffinePhysics.source_meaning
+#print axioms CheckedStudyContext.source_meaning
+#print axioms CheckedInvestigation.eligible_iff
+#print axioms CheckedInvestigation.measurements_required
 
 end GeoLean.Proof.ScientificChainSource
