@@ -1,0 +1,70 @@
+{
+  "dependency_candidate_revision": "e82ef439851615df7351e983ade2ae235ecc7c5b",
+  "format": "geolean-local-postfire-runoff-recovery-implementation/1",
+  "next": "Replay two synthetic windows with opposite residuals and tighten only the selected prospective tolerance to check refusal while the horizon remains balanced.",
+  "proof_object": {
+    "artifact": "PostfireRunoffRecovery.olean",
+    "bytes": 832624,
+    "module": "GeoLean.Coupling.PostfireRunoffRecovery",
+    "sha256": "sha256:7082e929a2eab9308133d2e7f68a18ea14f317694eebac09e353a4d9d151361f"
+  },
+  "scope": {
+    "bytes": 2930,
+    "path": "release/formal-handoffs/GL-L-FIRE-LAND-WATER-CARBON/local-runoff-recovery-scope.json",
+    "sha256": "sha256:5e9d8b1dfc7f55e9d9de9ec801797ba2b0e220a7751a764afe24ffc2ab058019"
+  },
+  "scope_result": "The checked FLOODING projection retains one original receiver import per registered recovery slot. The seasonal budget reconstructs signed storage and separate retained volumes, and a budget pass entails both exact local and whole-horizon tolerances. Simultaneously applicable component enclosures and an explicitly shared additive offset have checked residual consequences.",
+  "selected_origin_type_source": {
+    "bytes": 86502,
+    "path": "lean/GeoLean/General/ScientificTypes.lean",
+    "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+  },
+  "source": {
+    "bytes": 6137,
+    "path": "lean/GeoLean/Coupling/PostfireRunoffRecovery.lean",
+    "sha256": "sha256:7ba8e376f45a432c7ca0b4be36820d417346788303dca1476d2c86665977e77c"
+  },
+  "task": "GL-L-FIRE-LAND-WATER-CARBON-CHANGE-01",
+  "verification": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.Coupling.PostfireRunoffRecovery",
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "toolchain": "leanprover/lean4:v4.24.0"
+    },
+    "exit_code": 0,
+    "log": {
+      "artifact": "build.log",
+      "bytes": 44386,
+      "sha256": "sha256:6d94850e6cfc30e0904df91cc4dcaa05b6a869fdb16b3198e6d0bc5398d61473"
+    },
+    "named_axioms": {
+      "GeoLean.Coupling.PostfireRunoffRecovery.Checked.receiving_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Coupling.PostfireRunoffRecovery.Row.residual_enclosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Coupling.PostfireRunoffRecovery.Row.shared_input_storage_offset": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Coupling.PostfireRunoffRecovery.Selection.budget_pass_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Coupling.PostfireRunoffRecovery.check_accepts": [
+        "propext"
+      ]
+    }
+  }
+}
