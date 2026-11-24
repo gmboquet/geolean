@@ -1,0 +1,53 @@
+{
+  "format": "geolean-reservoir-r02-facies-pore-volume-source/1",
+  "next": "Freeze separate signed pore changes and an inconclusive combined direction, then change only the carbonate law material label and require rejection despite the same calculated volumes.",
+  "original_affine_source": {
+    "bytes": 7756,
+    "path": "lean/GeoLean/Coupling/ReactionConstitutiveBalance.lean",
+    "sha256": "sha256:7f64804367a9ba43e6ab9f253b539de9d1c0c0424e84e14e4770c28638b64ce1"
+  },
+  "original_measure_source": {
+    "bytes": 14943,
+    "path": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "sha256": "sha256:62a21d6cd2b70ef294348d3dab24a086b7b648562b0436ce966b3006555abb2d"
+  },
+  "preflight": {
+    "axioms": {
+      "GeoLean.ReservoirFormation.R02.FaciesPoreVolume.Cell.project_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ReservoirFormation.R02.FaciesPoreVolume.Geometry.exact_bulk_volume": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ReservoirFormation.R02.FaciesPoreVolume.checked_pore_volumes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ReservoirFormation.R02.FaciesPoreVolume.ordered_depths_disjoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "build": "lake build +GeoLean.ReservoirFormation.R02.FaciesPoreVolume",
+    "named_diagnostics_sha256": "sha256:631fde44e8d5c32b5242356c8e3ee01e15402d762e2694c65084ff829a71594a",
+    "object_sha256": "sha256:48117c3551f9c94514f71fc8a1acf6a85c164157c5084a90687ac76d7df98c66"
+  },
+  "result": "Bind independent material and chart roles and apply their affine porosity only on each selected full extent box. Validate nonoverlapping physical depth, exact represented volume, separate pore changes and the combined change enclosure.",
+  "scope": {
+    "bytes": 2666,
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R02/local-r02-facies-pore-volume-scope.json",
+    "sha256": "sha256:c66773a5c985ebb5ea03ef3ccf61832bd71f435484c32c1e69b8ad2b9be12a81"
+  },
+  "source": {
+    "bytes": 7477,
+    "path": "lean/GeoLean/ReservoirFormation/R02/FaciesPoreVolume.lean",
+    "sha256": "sha256:bbae55eaa2619f760446ee2e82c459ea2d1d7c3c4f17f30ef7101abe9db488fe"
+  },
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R02-CHANGE-01"
+}
