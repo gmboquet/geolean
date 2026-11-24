@@ -513,4 +513,45 @@ def execute (module : Module) (binding : String) (limits : Limits) : ExecutionRe
     | .success value state => { outcome := .success value, steps := state.steps, trace := state.trace }
     | .failure failure state => { outcome := .failure failure, steps := state.steps, trace := state.trace }
 
+private theorem initializeGlobals_after_prefix (module : Module) (limits : Limits)
+    (earlier later : List Declaration) (state before : State)
+    (initialized : initializeGlobals module limits earlier state = .success () before) :
+    initializeGlobals module limits (earlier ++ later) state =
+      initializeGlobals module limits later before := by
+  induction earlier generalizing state with
+  | nil =>
+      have same : state = before := by simpa [initializeGlobals, Pure.pure] using initialized
+      rw [same, List.nil_append]
+  | cons declaration rest ih =>
+      cases declaration with
+      | function span name parameters body =>
+          exact ih state initialized
+      | letBinding span name expression =>
+          simp only [List.cons_append, initializeGlobals, bind] at initialized ⊢
+          cases evaluated : evalExpr module limits (limits.maxSteps + 8) [] expression state with
+          | failure reason after => simp [evaluated] at initialized
+          | success value after =>
+              simp only [evaluated] at initialized ⊢
+              cases recorded : emit limits span (.binding span.start name) after with
+              | failure reason stopped => simp [recorded] at initialized
+              | success _ recordedState =>
+                  simp only [recorded, modifyState] at initialized ⊢
+                  exact ih _ initialized
+
+/-- The first failed initializer determines the outcome, exact step count and
+full attempted trace before any subsequent declaration or result lookup. -/
+theorem execute_retains_initializer_failure (module : Module) (limits : Limits)
+    (binding : String) (earlier later : List Declaration) (span : SourceSpan)
+    (name : String) (expression : Expr) (before after : State) (failure : Failure)
+    (valid : module.Valid = true)
+    (declarations : module.declarations = earlier ++ [.letBinding span name expression] ++ later)
+    (initialized : initializeGlobals module limits earlier {} = .success () before)
+    (failed : evalExpr module limits (limits.maxSteps + 8) [] expression before =
+      .failure failure after) :
+    execute module binding limits = ⟨.failure failure, after.steps, after.trace⟩ := by
+  unfold execute
+  simp only [valid, Bool.not_true, Bool.false_eq_true, if_false, bind, instMonadEvalM]
+  rw [declarations, List.append_assoc, initializeGlobals_after_prefix _ _ _ _ _ _ initialized]
+  simp [initializeGlobals, bind, failed]
+
 end GeoLean.Language.V1.RuntimeSemantics
