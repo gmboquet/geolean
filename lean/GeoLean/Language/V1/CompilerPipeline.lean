@@ -83,6 +83,33 @@ def stagesAt (root : PipelineFile) (defs : List Definition) (fs : List IRFn)
     let rest ← stagesAt root defs fs ((b.name,f.result)::env) (off+b.bytes.length+1) bs
     return ⟨b,d,call⟩::rest
 
+/-- Successful lowering retains the ordered source bindings and uses their
+exported byte extents on the typed calls. -/
+theorem stagesAt_preserves_source_bindings (root : PipelineFile) (defs : List Definition)
+    (fs : List IRFn) (env : Types) (off : Nat) (bindings : List Binding) {stages : List Stage}
+    (accepted : stagesAt root defs fs env off bindings = some stages) :
+    stages.map Stage.source = bindings ∧
+      stages.map (fun stage => stage.invocation.bindingSpan) =
+        (bindingExports root.id off bindings).map Export.extent := by
+  induction bindings generalizing env off stages with
+  | nil =>
+      have empty := Option.some.inj accepted
+      subst stages
+      exact ⟨rfl, rfl⟩
+  | cons binding following ih =>
+      simp only [stagesAt] at accepted
+      obtain ⟨_, _, selected⟩ := Option.bind_eq_some_iff.mp accepted
+      split at selected
+      · obtain ⟨_, _, resolved⟩ := Option.bind_eq_some_iff.mp selected
+        obtain ⟨_, _, typed⟩ := Option.bind_eq_some_iff.mp resolved
+        obtain ⟨_, loweredTail, constructed⟩ := Option.bind_eq_some_iff.mp typed
+        obtain ⟨bindingOrder, bindingSpans⟩ := ih _ _ loweredTail
+        have exactStages := Option.some.inj constructed
+        subst stages
+        simp only [List.map_cons, bindingExports, bindingOrder, bindingSpans, true_and]
+        simp [Binding.bytes, Nat.add_assoc]
+      · contradiction
+
 structure Prepared where
   functions : List IRFn
   stages : List Stage
@@ -163,5 +190,6 @@ def irStep (lim : Limits) (fs : List IRFn) (vs : Values) (s : IRStage) : EvalM (
 def fromSource (lim : Limits) (p : Prepared) := declOutcome (sequence (sourceStep lim) [] p.stages)
 def fromIR (lim : Limits) (fs : List IRFn) (stages : List IRStage) := declOutcome (sequence (irStep lim fs) [] stages)
 
+#print axioms stagesAt_preserves_source_bindings
 #print axioms sequence_preserves
 end GeoLean.Language.V1.CompilerPipeline
