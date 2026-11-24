@@ -1,0 +1,192 @@
+{
+  "artifact_pins": {
+    "catalog": "sha256:54d3b877d2e2b06f4e955c63473a3c8b11962851c89439fe96fbf1dce701d484",
+    "library": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c"
+  },
+  "candidate": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+  "checker_build": "sha256:ce9ec9b46c46c605a43bee955908c17b646aa54670138b338575bc1a4611690a",
+  "commands": {
+    "negative": [
+      "python",
+      "-B",
+      "fixtures/replay.py",
+      "negative",
+      "--bundle",
+      "$BUNDLE",
+      "--environment",
+      "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+      "--proof",
+      "fixtures/OriginalProof.lean",
+      "--catalog",
+      "$PREPARED/catalog",
+      "--pins",
+      "fixtures/approval-pins.json",
+      "--out",
+      "$OUTPUT"
+    ],
+    "positive": [
+      "python",
+      "-B",
+      "fixtures/replay.py",
+      "positive",
+      "--bundle",
+      "$BUNDLE",
+      "--environment",
+      "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+      "--proof",
+      "fixtures/OriginalProof.lean",
+      "--catalog",
+      "$PREPARED/catalog",
+      "--pins",
+      "fixtures/approval-pins.json",
+      "--out",
+      "$OUTPUT"
+    ],
+    "targeted_python": [
+      "python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_owned_replay.py",
+      "tests/test_bounded_lean_replay.py"
+    ]
+  },
+  "compiler": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "depends_on": [
+    "GL-LIBRARY-LEASE-CHANGE-01"
+  ],
+  "environment": {
+    "external_tcb": [
+      "Python runtime and dependencies",
+      "host OS, loader and hardware"
+    ],
+    "file_bytes": 5175024865,
+    "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+    "imported_binaries_in_tcb": true,
+    "inventory_entries": 48892,
+    "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "publisher_authentication_established": false,
+    "source_rebuild_established": false,
+    "trust_mode": "measured-binary-TCB",
+    "validation": "complete inventory before and after verification session"
+  },
+  "fixtures": [
+    {
+      "bytes": 7650,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-fixture-positive.json",
+      "revision": "a19e0ea3b12d53411d85d58de80d369725d9d030",
+      "sha256": "sha256:4641fcaa915c0dec7c66336be049da008323becdde6faebba2e3461ea427f7ec",
+      "task": "GL-LIBRARY-LEASE-FIXTURE-POSITIVE"
+    },
+    {
+      "bytes": 2267,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-fixture-negative.json",
+      "revision": "a178babb34856939638f6028dec7c78c07d04e02",
+      "sha256": "sha256:2a14221d5fa9a3f3dd79966fb4229f0e40505d58008952363442b661887ebde1",
+      "task": "GL-LIBRARY-LEASE-FIXTURE-NEGATIVE"
+    }
+  ],
+  "implementation": {
+    "bytes": 1614,
+    "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-change-01.json",
+    "revision": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+    "sha256": "sha256:4a0a1b1137b2b926d3c203982d87062cc7fb32d82854e42209c292144331dcc3",
+    "task": "GL-LIBRARY-LEASE-CHANGE-01"
+  },
+  "registered_upstream": {
+    "published_kernel_handoff": {
+      "bytes": 27834,
+      "candidate": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/kernel-policy-handoff.json",
+      "revision": "13ba069b471cc535977f9e43d71d3b40b81ed245",
+      "separate_checker_build": "sha256:c103b88eee357d365e1c31c8a76e24f4f077abb2b430f95f1b2052e8805c9dbd",
+      "sha256": "sha256:2b380eadc168be5206156811ae58efbf161075fce2cf5e831f2a665ee59fa460",
+      "task": "GL-KERNEL-POLICY-HANDOFF"
+    },
+    "registered_audit": {
+      "actual_outcomes": {
+        "accepted_input_proofs": 3,
+        "checker_build": "sha256:bfd07183214652f7d7b5d4d9314b4fedfc2f582d49d56a1950a1f5df22d83c46",
+        "depends_on": [
+          "GL-KERNEL-POLICY-REPLAY-POSITIVE",
+          "GL-KERNEL-POLICY-REPLAY-NEGATIVE"
+        ],
+        "input_axiom_reports": 15,
+        "method_attachment_origin": {
+          "for_accumulation": "fresh-local-build",
+          "while_bound_once": "local-cohort-reuse",
+          "while_exhaustion": "local-cohort-reuse"
+        },
+        "rejected_input_controls": 2,
+        "replay_report_sha256": "sha256:0a6b58ff08ab59fd9ea247bd491b34b19618929030280b05554e2cab2ee93d98",
+        "scope": "Verifier-owned source and fresh object custody, approved dependency inventory, checked method-library reuse, fresh named input proofs, and input rejection boundary.",
+        "scope_limits": [
+          "Historically approved Darwin runtime on this host",
+          "Approved hard deployment isolation and native cross-platform capacity remain open",
+          "Current release approval remains open"
+        ],
+        "source_environment_manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+        "task": "GL-KERNEL-POLICY-AUDIT"
+      },
+      "bytes": 23056,
+      "embedded_entry": "formal_audit",
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/local-compiler-output.json",
+      "revision": "9df586dcc5943fc3147c3e230c5a23b8a4fc27e4",
+      "sha256": "sha256:e92d129f1aedc6b9f04b5e701742c1214fb353fe86db681e8544c3e30d0a3961",
+      "task": "GL-KERNEL-POLICY-AUDIT"
+    },
+    "shared_runtime_source_identities": {
+      "geolean/core/budget.py": {
+        "kernel_policy": "sha256:24ce347846f6706129e928a08c3dbd1f2403fd7499f476143f710ae2985aba16",
+        "library_candidate": "sha256:24ce347846f6706129e928a08c3dbd1f2403fd7499f476143f710ae2985aba16"
+      },
+      "geolean/core/lean_audit.py": {
+        "kernel_policy": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13",
+        "library_candidate": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13"
+      },
+      "geolean/core/lean_bridge.py": {
+        "kernel_policy": "sha256:b8f3dc9cfe62b8ac36eafe71619d530e85cc5bb77de04db81567c435313eff39",
+        "library_candidate": "sha256:b8f3dc9cfe62b8ac36eafe71619d530e85cc5bb77de04db81567c435313eff39"
+      },
+      "geolean/core/owned_kernel.py": {
+        "kernel_policy": "sha256:bdbf3fcc43c24afb2fb8b93615855f0407d365626d74a8667ffedfdd7b66bab1",
+        "library_candidate": "sha256:bdbf3fcc43c24afb2fb8b93615855f0407d365626d74a8667ffedfdd7b66bab1"
+      },
+      "geolean/core/owned_library.py": {
+        "kernel_policy": "sha256:722c0f5e4b9bba392c67875d91b8b1af1ddc9d8de0ca45b3da89c203c12b2e9a",
+        "library_candidate": "sha256:84176a70d3f1acbbef7f51779834ec25e7d824f28bc318aadac6ebfa1869c195"
+      },
+      "geolean/core/proof_environment.py": {
+        "kernel_policy": "sha256:ce64a76dc05e5e5fcec53b7e374f3384e9009e899d4b7e9e6f79afa189dd5b30",
+        "library_candidate": "sha256:ce64a76dc05e5e5fcec53b7e374f3384e9009e899d4b7e9e6f79afa189dd5b30"
+      }
+    },
+    "transport_scope": "The archived named input replays and the published kernel-policy release share the frozen compiler and environment. The library verification instruments a changed owned-library source and checker build. Exact installed release compatibility remains open."
+  },
+  "remaining": [
+    "A separate installed consumer must authorize the current release and select this exact catalog or cohort, library objects, compiler, methods, supported platform and environment.",
+    "The formal KERNEL-POLICY handoff and compatible installed release tuple remain open. The archived measured-binary import trust and external operating system assumptions stay explicit. Local measurement does not establish candidate-wide B09 acceptance."
+  ],
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "bytes": 2647,
+    "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-scope.json",
+    "revision": "2468f359498a37a102fd8833eb4afdadc9d7e790",
+    "sha256": "sha256:4ae6a4815e6ea821b91d0eb0336891311bde25fa1c15fe322f9878547817a62b",
+    "task": "GL-LIBRARY-LEASE-SCOPE"
+  },
+  "source": {
+    "bytes": 21972,
+    "path": "geolean/core/owned_library.py",
+    "sha256": "sha256:84176a70d3f1acbbef7f51779834ec25e7d824f28bc318aadac6ebfa1869c195"
+  },
+  "status": "LOCAL_SCOPED_IMPLEMENTATION_READY",
+  "task": "GL-LIBRARY-LEASE-READY"
+}
