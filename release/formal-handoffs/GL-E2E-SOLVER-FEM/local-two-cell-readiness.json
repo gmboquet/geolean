@@ -1,0 +1,144 @@
+{
+  "build_command": "\"$LAKE\" build +GeoLean.FEM.MixedSquareReplay +GeoLean.Wire.DocumentAssembly",
+  "candidate_revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+  "depends_on": [
+    "GL-E2E-SOLVER-FEM-CHANGE-01"
+  ],
+  "environment": {
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock": {
+      "path": "lake-manifest.json",
+      "revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "package_overrides_sha256": "sha256:e7c09221604ee2e92ae53170947a9969047cd9abe996496149a879f8ecb17e70",
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "exact_expectations": {
+    "continuum_qoi": {
+      "lower": "-125/64",
+      "upper": "131/64"
+    },
+    "coordinate_radius": "3/16",
+    "exact_discrete_output": "3/32",
+    "exact_dual_norm_squared": "5/8",
+    "exact_free_coordinate": "3/8",
+    "exact_residual_squared": "669/256",
+    "original_load_integral": "21/8",
+    "reduced_diagonal": "1",
+    "reduced_rhs": "3/8",
+    "submitted_discrete_qoi": "3/64",
+    "submitted_free_coordinate": "3/16"
+  },
+  "external_handoff_requires": [
+    "The current independently authorized proof request, original registered FEM publication and compatible trajectory and transfer originals are required for the candidate handoff.",
+    "The paired registered dynamics development fixture uses separately selected cell loads and remains a distinct proof obligation.",
+    "The original source interpretation retains the model assumptions, finite selected square geometry and physical transfer premises."
+  ],
+  "fixtures": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/local-two-cell-negative-fixture.json",
+      "revision": "afffa70bd727c4f34fb6fc6881f6abb710fd8a3c",
+      "sha256": "sha256:0a140d09c4bc3b3a594b0c26c02d6922c36d1e63694c0e9f18412c72dc19162b",
+      "task": "GL-E2E-SOLVER-FEM-FIXTURE-NEGATIVE"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/local-two-cell-positive-fixture.json",
+      "revision": "f456eafc1af66f4752a6382e01721acfb185d0cc",
+      "sha256": "sha256:cd6663640a0fec0762bb6de0f1ef9e381ec7fd7914453c2188b843af84e470bd",
+      "task": "GL-E2E-SOLVER-FEM-FIXTURE-POSITIVE"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "original_inputs": {
+    "independent_numerical_report": {
+      "bytes": 19235,
+      "path": "tests/fixtures/e2e_two_cell/numerical_result.json",
+      "revision": "945569a149781602abff5c26764438f49f7c0990",
+      "sha256": "sha256:0eb53500ca6e98ad4a68f24c2e90434dde5bc22b05e2bc05d1a131a59a76530b"
+    },
+    "separate_request": {
+      "bytes": 2477,
+      "path": "tests/fixtures/e2e_two_cell/request.json",
+      "revision": "945569a149781602abff5c26764438f49f7c0990",
+      "sha256": "sha256:a2ac87d7d7d36907b7bbdaae7b9ada10c587d530598be9f2094e98f2c4fce1f8"
+    }
+  },
+  "owner_source": {
+    "bytes": 12851,
+    "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+    "revision": "945569a149781602abff5c26764438f49f7c0990",
+    "sha256": "sha256:deba1f0fd646e35ed32de427e44ee12f0d28d10a49cd0d25e93b090c9235bb57"
+  },
+  "replay_command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$OUTPUT\" -o \"$OUTPUT/Proof.olean\" \"$OUTPUT/Proof.lean\"",
+  "scope": {
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/local-two-cell-scope.json",
+    "revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+    "sha256": "sha256:eb574f3b6edf37d031df0b3b8ee339952c7dc221357a88503125a688a0662bc6",
+    "task": "GL-E2E-SOLVER-FEM-SCOPE"
+  },
+  "source_implementation": {
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/local-two-cell-implementation.json",
+    "revision": "4a7b2e8e3dec628d6ff1146ac0ea919dc17f6ad9",
+    "sha256": "sha256:b05db48d7dac9e2011b127865492f794c2aedf3d2cc2f3ddf535f9aa4dc37148",
+    "task": "GL-E2E-SOLVER-FEM-CHANGE-01"
+  },
+  "source_renderer": {
+    "path": "geolean/core/mixed_square_native.py",
+    "revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+    "sha256": "sha256:061d000e102a0f3f0f9c047459a546cf91fcad4bd659a4920a6dc098ced0c313"
+  },
+  "status": "ready_for_local_two_cell_replay",
+  "task": "GL-E2E-SOLVER-FEM-READY",
+  "upstream_replay_audits": {
+    "GL-W41-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "observed_replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-negative.json",
+          "revision": "4508871bc208a7208b6e73ec2f7f08718b0ac582",
+          "sha256": "sha256:70552b73e746d32d37251edca070d8369cad1ffe43f4ce0d420fc694c7fb6bdd",
+          "task": "GL-W41-A01-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-positive.json",
+          "revision": "98b65606ab69cf7fbbff05d351921218925ed0e2",
+          "sha256": "sha256:37fc6e08d9391668ebb80a35fabb00792ae34b25d6f12db47f827a973e63647b",
+          "task": "GL-W41-A01-REPLAY-POSITIVE"
+        }
+      }
+    },
+    "GL-W42-A03-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-audit.json",
+        "revision": "5d19e48359daa074ae750db3413b3eb694db6bf3",
+        "sha256": "sha256:3c0d920219745b6b37041abcbed4d3b80d47211ef2206c2a793f30b9e95bd8aa"
+      },
+      "observed_replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-negative.json",
+          "revision": "7628f7e8b6ad1918820227be67b667b076d54783",
+          "sha256": "sha256:b8441d5c78ffebe72e8829f5edc222d478a2fb0584f9e2fe2955e4ceca29e134",
+          "task": "GL-W42-A03-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-positive.json",
+          "revision": "f6a3f1e849e6199ad025a5778cea60fdb144a2ac",
+          "sha256": "sha256:e99dbddc97ea31522c487b3e49c8b10a2b6bf71bf81c688a6eaf77ff26834a3c",
+          "task": "GL-W42-A03-REPLAY-POSITIVE"
+        }
+      }
+    }
+  }
+}
