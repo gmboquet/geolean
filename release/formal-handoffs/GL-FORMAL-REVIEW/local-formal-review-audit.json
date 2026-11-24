@@ -1,0 +1,213 @@
+{
+  "adverse_reason": "The standard audit independently confirmed the alternate theorem exists and uses approved axioms. The scoped runtime refused it because the resolved source module did not match the selected module.",
+  "candidate_revision": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+  "compiler_and_environment": {
+    "compiler": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "network_policy": "macOS sandbox profile denies all network access from the build and replay"
+  },
+  "depends_on": [
+    "GL-FORMAL-REVIEW-REPLAY-POSITIVE",
+    "GL-FORMAL-REVIEW-REPLAY-NEGATIVE"
+  ],
+  "format": "geolean-frozen-formal-library-audit/1",
+  "import_inventory": {
+    "bytes": 2666417,
+    "modules": 5071,
+    "sha256": "sha256:3976d15a62ba7cb3b42dc79bcae5fe6fb5c6edd68188a5140e92eff007682165"
+  },
+  "library_release_audit": {
+    "bytes": 4804,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/local-proof-library-selection-audit.json",
+    "revision": "e86ee66b1a8651344dc1420ab718d398b35c1ee8",
+    "sha256": "sha256:b03a8fddc3af5a87a64db8eb5f22cb3d6d677fec737a55ed3eb8f626c843cd4c"
+  },
+  "named_axiom_count": 708,
+  "named_axiom_profiles": [
+    {
+      "axioms": [],
+      "count": 16
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "count": 625
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "propext"
+      ],
+      "count": 2
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "count": 45
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "count": 20
+    }
+  ],
+  "named_origin_and_statement_audit": [
+    {
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "declaration": "GeoLean.Coupling.TimeGeology.support_exact",
+      "kind": "owned",
+      "module": "GeoLean.Coupling.TimeGeology",
+      "object": {
+        "bytes": 484680,
+        "path": ".lake/build/lib/lean/GeoLean/Coupling/TimeGeology.olean",
+        "sha256": "sha256:54ce940ec23a93d8a1bee6a1e6807795c56ef70e761aa7f491dc43088cb9bb5a"
+      },
+      "role": "mathematical",
+      "source": {
+        "bytes": 5963,
+        "path": "lean/GeoLean/Coupling/TimeGeology.lean",
+        "sha256": "sha256:a0d2a58d7138b0660ddacc9c87cdfdf44674ea86bf22c5597331a8ad8c91db1a"
+      },
+      "source_sha256": "sha256:a0d2a58d7138b0660ddacc9c87cdfdf44674ea86bf22c5597331a8ad8c91db1a",
+      "statement": "GeoLean.Coupling.TimeGeology.support_exact : \u2200 (model : GeoLean.Coupling.TimeGeology.Model)\n  (vertices : List GeoLean.Coupling.TimeGeology.Point),\n  \u21d1model.project '' (convexHull \u211a) {point | point \u2208 vertices} =\n    (convexHull \u211a) {snapshot | snapshot \u2208 List.map (\u21d1model.project) vertices}"
+    },
+    {
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "declaration": "GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_prefix_error",
+      "kind": "owned",
+      "module": "GeoLean.Coupling.WaterCarbonPrefix",
+      "object": {
+        "bytes": 360624,
+        "path": ".lake/build/lib/lean/GeoLean/Coupling/WaterCarbonPrefix.olean",
+        "sha256": "sha256:c802382c1a7a8961ec48f593c75173698a86cc904bdd538ebd019d00b31ca0f5"
+      },
+      "role": "numerical",
+      "source": {
+        "bytes": 5582,
+        "path": "lean/GeoLean/Coupling/WaterCarbonPrefix.lean",
+        "sha256": "sha256:7bca3d292f00e5fde215af16a46b3b1ac6148c2f256aa66310f84b1155f2b910"
+      },
+      "source_sha256": "sha256:7bca3d292f00e5fde215af16a46b3b1ac6148c2f256aa66310f84b1155f2b910",
+      "statement": "@GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_prefix_error : \u2200 {Donor : Type u_1} {Receiver : Type u_2}\n  [inst : Fintype Donor] [inst_1 : Fintype Receiver] {windows : \u2115}\n  {selected submitted : GeoLean.Coupling.WaterCarbonPrefix.Support}\n  {weights : GeoLean.FEM.ConservativeCellTransfer.Weights Donor Receiver} {width : Fin windows \u2192 \u211a}\n  (checked : GeoLean.Coupling.WaterCarbonPrefix.Checked selected submitted weights width) (cut : Fin (windows + 1))\n  (receiver : Receiver) (rate : Fin windows \u2192 Donor \u2192 \u211a) (reference radius : Fin windows \u2192 \u211a),\n  (\u2200 (time : Fin windows) (donor : Donor),\n      0 < weights.overlap receiver donor \u2192 |rate time donor - reference time| \u2264 radius time) \u2192\n    |(GeoLean.Coupling.WaterCarbonPrefix.prefixIntegral width cut fun time => weights.remap (rate time) receiver) -\n          GeoLean.Coupling.WaterCarbonPrefix.prefixIntegral width cut reference| \u2264\n      GeoLean.Coupling.WaterCarbonPrefix.prefixIntegral width cut radius"
+    },
+    {
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "declaration": "GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood",
+      "kind": "owned",
+      "module": "GeoLean.Foundation.FrozenE2EProducer",
+      "object": {
+        "bytes": 1424408,
+        "path": ".lake/build/lib/lean/GeoLean/Foundation/FrozenE2EProducer.olean",
+        "sha256": "sha256:821b5db7b18b1c2d747eaf7c77e1ecda1b9070e2be01f450a05f716a1b4a6ba9"
+      },
+      "role": "statistical",
+      "source": {
+        "bytes": 14246,
+        "path": "lean/GeoLean/Foundation/FrozenE2EProducer.lean",
+        "sha256": "sha256:329988d624cd8c8bdb7d5e4c4b040d4c0fef6aaa56524e0100b9bf52e8e46cac"
+      },
+      "source_sha256": "sha256:329988d624cd8c8bdb7d5e4c4b040d4c0fef6aaa56524e0100b9bf52e8e46cac",
+      "statement": "@GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood : \u2200\n  {selected : GeoLean.Foundation.FrozenE2EProducer.Selection}\n  {original : GeoLean.Foundation.FrozenE2EProducer.Documents} {limits : GeoLean.Wire.Limits}\n  (checked : GeoLean.Foundation.FrozenE2EProducer.Checked selected original limits),\n  GeoLean.Statistics.SyntheticBernoulliSource.Meaning original.base.source.bytes original.base.stream.bytes\n      original.base.samples.bytes original.base.producer.bytes original.base.reference.bytes limits\n      selected.caseIdentity selected.seed selected.semantic checked.source checked.claim \u2227\n    checked.claim.sequentialLikelihood = checked.claim.sufficientLikelihood"
+    },
+    {
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "declaration": "GeoLean.Proof.OneStrataUseGraph.CheckedRoot.originals",
+      "kind": "owned",
+      "module": "GeoLean.Proof.OneStrataUseGraph",
+      "object": {
+        "bytes": 1915920,
+        "path": ".lake/build/lib/lean/GeoLean/Proof/OneStrataUseGraph.olean",
+        "sha256": "sha256:cbc3eff58fc44131d1dca1e738490f4d83b10d77ed7e2973f9db65e30941ad66"
+      },
+      "role": "domain",
+      "source": {
+        "bytes": 23833,
+        "path": "lean/GeoLean/Proof/OneStrataUseGraph.lean",
+        "sha256": "sha256:d84847be8a135bd532cbd6b19206a8aa0d885c8159c7180a62334158dec1c98c"
+      },
+      "source_sha256": "sha256:d84847be8a135bd532cbd6b19206a8aa0d885c8159c7180a62334158dec1c98c",
+      "statement": "@GeoLean.Proof.OneStrataUseGraph.CheckedRoot.originals : \u2200 {hash : GeoLean.Proof.ControlledStudyOriginals.Hasher}\n  {selected : GeoLean.Proof.OneStrataUseGraph.Selection} {permit : GeoLean.Proof.OneStrataAnchorOriginals.Admission}\n  {request graph : List UInt8} {limits : GeoLean.Wire.Limits} {inventory : GeoLean.Wire.Graph.InventoryWitness}\n  {inputs : GeoLean.Proof.OneStrataUseGraph.Inputs} {audits : List (List UInt8)}\n  (checked :\n    GeoLean.Proof.OneStrataUseGraph.CheckedRoot hash selected permit request graph limits inventory inputs audits),\n  GeoLean.Proof.ControlledStudyOriginals.Pinned hash request selected.request \u2227\n    GeoLean.Proof.ControlledStudyOriginals.Pinned hash graph selected.graph \u2227\n      GeoLean.Wire.Graph.AdmissibleRoot checked.root.view.packet selected.root 4096 \u2227\n        GeoLean.Wire.Graph.ObjectsHashBound hash checked.root.view.packet.objects \u2227\n          GeoLean.Proof.OneStrataUseGraph.workflowMatches inputs.source.workflow checked.science.checkedSection.target =\n              some () \u2227\n            (\u2200 item \u2208 checked.protectedOriginals, GeoLean.Proof.ControlledStudyOriginals.Pinned hash item.2 item.1) \u2227\n              GeoLean.Proof.OneStrataUseGraph.canonicalMatches\u271d limits request\n                    (GeoLean.Proof.OneStrataUseGraph.requestDocument hash selected permit inputs checked.authorized) =\n                  true \u2227\n                GeoLean.Proof.OneStrataUseGraph.expectedPacket hash selected request inputs audits\n                      (List.map Prod.snd checked.protectedOriginals) checked.science.results =\n                    some checked.expected \u2227\n                  GeoLean.Proof.OneStrataUseGraph.canonicalMatches\u271d\u00b9 limits graph\n                      (GeoLean.Wire.Graph.packetValue checked.expected) =\n                    true"
+    }
+  ],
+  "negative_replay": {
+    "bytes": 3266,
+    "path": "release/formal-handoffs/GL-FORMAL-REVIEW/local-formal-review-replay-negative.json",
+    "revision": "d269783ff13ea896426a822a2c72151f71d8e8cb",
+    "sha256": "sha256:0318c0e07955d3ad434892cb5df9dbba007774cd7d756eb5af9ee5d4c654df62"
+  },
+  "positive_replay": {
+    "bytes": 27924,
+    "path": "release/formal-handoffs/GL-FORMAL-REVIEW/local-formal-review-replay-positive.json",
+    "revision": "f92d9930d68cb796d28b3642481aff3a7baea12d",
+    "sha256": "sha256:6b207ae090662ec9a6c667d0cee948fe5c7a1c577ce98f12425e7281faba5698"
+  },
+  "remaining": {
+    "environment_approvals": "Compatible independent Linux and macOS handoffs and installed approvals must precede publication for the selected release.",
+    "handoff_requires": "GL-LIBRARY-RELEASE-HANDOFF",
+    "scope": "This is a macOS frozen proof-runtime audit of selected declarations. Physical model applicability, observed scientific inputs and independent acceptance for any deployed process remain explicit consumer premises."
+  },
+  "retained_actual_run": {
+    "bytes": 121660,
+    "path": "release/formal-handoffs/GL-FORMAL-REVIEW/scoped-native-library-replay.tar.gz",
+    "revision": "f92d9930d68cb796d28b3642481aff3a7baea12d",
+    "sha256": "sha256:6c1154b55dbc0184089c9644d6f17287b194455b4a77fc34b7c386216410d878"
+  },
+  "review_tool_revision": "517222ed0bc53976d69e60622f6dd201bfbe98e0",
+  "status": "audited_scoped_formal_review",
+  "task": "GL-FORMAL-REVIEW-AUDIT"
+}
