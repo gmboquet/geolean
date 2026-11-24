@@ -427,5 +427,121 @@
       }
     },
     "remaining": "Record positive and changed standalone replays in task order. Per-stage source/IR semantic and trace equality, installed compiler correspondence and the candidate-bound SciCert source, import and IR publication remain open."
+  },
+  "replay_positive": {
+    "task": "GL-W39-LANG03-REPLAY-POSITIVE",
+    "depends_on": [
+      "GL-W39-LANG03-READY",
+      "GL-W39-LANG03-FIXTURE-POSITIVE",
+      "GL-W06-AUDIT",
+      "GL-W07-A01-AUDIT"
+    ],
+    "readiness_revision": "f40f579e954cbf980279923fd7ec0bcd51522ae6",
+    "upstream_replay_audits": {
+      "GL-W06-AUDIT": {
+        "artifact": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480",
+        "checked_named_audit_entries": 10
+      },
+      "GL-W07-A01-AUDIT": {
+        "artifact": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418",
+        "checked_named_audit_entries": 21
+      }
+    },
+    "environment_verification": {
+      "command": "python3 -B tools/proof_environment.py verify --bundle BUNDLE --expected APPROVED_SHA256",
+      "verified_original_inventory": {
+        "passed": true,
+        "entries": 46422,
+        "file_bytes": 4866252655,
+        "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      },
+      "lake_dependency_setup": "The candidate and verified bundle locks matched byte for byte. Lake used private copies of those dependencies under a local-path manifest. Lake reported the expected git/path kind warning and completed without a dependency update."
+    },
+    "actual_result": "The selected compiler built and replayed the checked-in 144 original ASCII bytes. The re-encoding matched exactly. The admitted projection contained the first and result bindings in source order, with the exact two typed Integer calls and all four spans per call. The admitted binding extents matched the independently counted exported ranges [98,118) and [119,144). The fixture also prints the adverse theorem. Its separate replay task remains open.",
+    "verification": {
+      "build_command": "\"$LAKE\" build +GeoLean.Language.V1.CompilerPipeline",
+      "build_diagnostics_sha256": "sha256:32d3c8ba462c609c733bb1ee371b7da6a332b65f8372c11707d60371b1e2e28e",
+      "build_exit": 0,
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "fixture_object_sha256": "sha256:b0a32e5678d7760ac10231eba8a4c62783b4a0156c46f599129477da630705d4",
+      "fixture_source_sha256": "sha256:6e4064ab6e7bfc4e04b4211fd23a51c44f76af397e1e9e83378196b64fb6c24a",
+      "lake_executable_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "local_lake_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "local_module_identities": {
+        "GeoLean.Language.V1.CompilerCalls": {
+          "object_sha256": "sha256:3fd2d3bf948c2441a1969057ae2094b757095c16be0dd360ffc0fa9987a15cff",
+          "source_sha256": "sha256:75edc34706192e9cd9c26400100e809b98038ae3d6421961daaeaa1e5a6cc832"
+        },
+        "GeoLean.Language.V1.CompilerLinked": {
+          "object_sha256": "sha256:2441b8e64af11488631587f8a00a7625dbfef6062a8767b01036d576b7263192",
+          "source_sha256": "sha256:4a1a8d2f8fcc6e6f758fbb2b8ee8cb94eabdf57db641a3ef508511477b2306cf"
+        },
+        "GeoLean.Language.V1.CompilerNative": {
+          "object_sha256": "sha256:e479e1518a04c79e534ebaca6e56a1458b60a4c9e337208dcdcba7856d0f526f",
+          "source_sha256": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f"
+        },
+        "GeoLean.Language.V1.CompilerPipeline": {
+          "object_sha256": "sha256:ff07c33a17394f56bee9f5230deb111d70ea0036673c57d7a96fea17634411e2",
+          "source_sha256": "sha256:9b4dc5e6c8069c8c345dc27ad25b74e0d68fe91843481e9af122ab65ac9737c9"
+        }
+      },
+      "module_object_sha256": "sha256:ff07c33a17394f56bee9f5230deb111d70ea0036673c57d7a96fea17634411e2",
+      "module_source_sha256": "sha256:9b4dc5e6c8069c8c345dc27ad25b74e0d68fe91843481e9af122ab65ac9737c9",
+      "named_fixture_axiom_audit": {
+        "GeoLean.PipelineSourceBindingsFixture.exact_typed_calls": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.exported_bindings_match_admitted_stages": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.original_encoding_matches": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "named_module_axiom_audit": {
+        "GeoLean.Language.V1.CompilerPipeline.sequence_preserves": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": "sha256:ca1a622e3f22144be15a10614bf7eecb9a486ff98dfd182ebceabcdb60f1914d",
+      "replay_command": "\"$LAKE\" env lean -j 1 --tstack=65536 -M 24576 -o \"$OUTPUT/PipelineSourceBindings.olean\" tests/lean/accept/PipelineSourceBindings.lean",
+      "replay_diagnostics_sha256": "sha256:38bebe75bf2969859c068403648ad03cfeb9acd6c8917e25d7e111cb7ea91197",
+      "replay_exit": 0,
+      "source_revision": "4ba8607426210535cc51ebdec9dce73c0d6500db"
+    },
+    "remaining": "Per-stage semantic equality, source-to-runtime trace correspondence, and exact candidate-bound source and import correspondence require additional proofs and installed inputs."
   }
 }
