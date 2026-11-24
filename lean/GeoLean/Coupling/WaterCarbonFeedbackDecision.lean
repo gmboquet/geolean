@@ -114,6 +114,32 @@ theorem responseDecision_within_gates (initial : InitialPair) (criteria : Feedba
       exact ⟨checks, of_decide_eq_true bounds⟩
     · contradiction
 
+theorem responseDecision_rejected_gates (initial : InitialPair) (criteria : FeedbackCriteria)
+    (observation : Band) (candidate : ℚ) (prediction : Option Band)
+    (rejected : responseDecision initial criteria observation candidate prediction = .rejected) :
+    (initial.checks criteria).contains .rejected = true ∨
+      criteria.maximumResponseError < (absoluteErrorBand (candidate, candidate) observation).1 ∨
+      ∃ band, prediction = some band ∧ criteria.maximumResponseError < (absoluteErrorBand band observation).1 := by
+  unfold responseDecision at rejected
+  dsimp only at rejected
+  split at rejected
+  · rename_i adverse
+    simp only [Bool.or_eq_true, decide_eq_true_eq] at adverse
+    rcases adverse with (opening | candidate) | modeled
+    · exact Or.inl opening
+    · exact Or.inr (Or.inl candidate)
+    · right
+      right
+      cases prediction with
+      | none => simp at modeled
+      | some band =>
+          exact ⟨band, rfl, by simpa using modeled⟩
+  · cases prediction with
+    | none => contradiction
+    | some band =>
+        simp only [Option.map_some] at rejected
+        split at rejected <;> contradiction
+
 /-- With an available model band, a within-tolerance decision certifies both
 the candidate response and the realized model response against the same pair. -/
 theorem responseDecision_within_sound (initial : InitialPair) (criteria : FeedbackCriteria)
