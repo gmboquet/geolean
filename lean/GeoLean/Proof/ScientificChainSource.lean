@@ -394,10 +394,159 @@ theorem CheckedDependencies.source_meaning {hash selected source request limits 
   · intro group
     simp only [sharedGroups, List.mem_dedup, List.mem_flatMap, edges]
 
+structure StageErrors where
+  closureDefect : ℚ
+  roundoff : ℚ
+  deriving DecidableEq
+
+private structure ForcingStage where
+  start : ℚ
+  finish : ℚ
+  steps : Nat
+  fastStates : List ℚ
+  errors : StageErrors
+
+private def nonnegative? (bits : Nat) (value : Value) : Option ℚ := do
+  let number ← rational? bits value
+  if 0 ≤ number then some number else none
+
+private def forcingStage? (bits : Nat) (value : Value) : Option ForcingStage := do
+  let fields ← object? ["stage_digest", "state_digest", "start", "end", "micro_steps", "slow_state",
+    "fast_states", "defect_bound", "roundoff_bound"] value
+  let start ← rational? bits (← field? fields "start")
+  let finish ← rational? bits (← field? fields "end")
+  let steps ← natural? 64 (← field? fields "micro_steps")
+  let .array original ← field? fields "fast_states" | none
+  unless start < finish && steps > 0 && original.length == steps + 1 do none
+  let states ← original.mapM (rational? bits)
+  let closure ← nonnegative? bits (← field? fields "defect_bound")
+  let roundoff ← nonnegative? bits (← field? fields "roundoff_bound")
+  some ⟨start, finish, steps, states, ⟨closure, roundoff⟩⟩
+
+private def forcingHorizon? (start : ℚ) : List ForcingStage → Option ℚ
+  | [] => some start
+  | stage :: rest => if stage.start = start then forcingHorizon? stage.finish rest else none
+
+structure ForcingCoordinate where
+  stage : Nat
+  microState : Nat
+  deriving DecidableEq
+
+structure ForcingEndpoint where
+  coordinate : ForcingCoordinate
+  time : ℚ
+  fastState : ℚ
+  observationForcing : ℚ
+  observationSource : String
+  measuredSource : String
+
+private def forcingEndpoint? (hash : Hasher) (limits : Limits) (bits : Nat) (role : String)
+    (rawMap reference observation : Value) (stages : List (Value × ForcingStage)) : Option ForcingEndpoint := do
+  let fields ← object? ["stage_index", "micro_state_index"] reference
+  let index ← natural? 511 (← field? fields "stage_index")
+  let micro ← natural? 64 (← field? fields "micro_state_index")
+  let (original, stage) ← stages[index]?
+  let state ← stage.fastStates[micro]?
+  let forcing ← rational? bits (← lookup? observation "forcing")
+  let declared ← digest? (← lookup? observation "source_digest")
+  let measured ← canonicalDigest? hash limits (.object [
+    ("format", .string "scicert-forcing-observation-source/0.1"), ("role", .string role),
+    ("physics_stage", original), ("state_reference", reference), ("remap", rawMap)])
+  let time := stage.start + (stage.finish - stage.start) * (micro : ℚ) / (stage.steps : ℚ)
+  some ⟨⟨index, micro⟩, time, state, forcing, declared, measured⟩
+
+structure ForcingProjection where
+  physics : String
+  identification : String
+  start : ℚ
+  finish : ℚ
+  initialError : ℚ
+  stageErrors : List StageErrors
+  scale : ℚ
+  offset : ℚ
+  mapSource : String
+  measuredMap : String
+  inverse : ForcingEndpoint
+  heldOut : ForcingEndpoint
+
+/-- Select raw microstates and their original observation lineages. This
+    projection retains the separate declared defect and roundoff inputs. -/
+def forcingProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value : Value) :
+    Option ForcingProjection := do
+  let fields ← sourceFields? value
+  let documents ← supportDocuments? fields
+  let physics ← canonicalDigest? hash limits documents.physics
+  let identification ← canonicalDigest? hash limits documents.identification
+  let physicsFields ← object? ["format", "model_digest", "scheme", "models", "domain", "initial_time",
+    "initial_slow", "initial_fast", "initial_error", "stages", "events", "gronwall"] documents.physics
+  literal? "scicert-multirate-coupling/0.1" (← field? physicsFields "format")
+  literal? "frozen-slow-fast-micro-slow-macro/v1" (← field? physicsFields "scheme")
+  let start ← rational? bits (← field? physicsFields "initial_time")
+  let initialError ← nonnegative? bits (← field? physicsFields "initial_error")
+  let .array originals ← field? physicsFields "stages" | none
+  unless originals.length > 0 && originals.length ≤ 512 do none
+  let stages ← originals.mapM (forcingStage? bits)
+  let finish ← forcingHorizon? start stages
+  let maps ← object? ["chronology", "forcing", "fossil"] (← field? fields "scale_maps")
+  let map ← field? maps "forcing"
+  let parts ← object? ["scale", "offset", "source_digest", "inverse_state", "held_out_state"] map
+  let scale ← rational? bits (← field? parts "scale")
+  let offset ← rational? bits (← field? parts "offset")
+  let mapSource ← digest? (← field? parts "source_digest")
+  let measuredMap ← canonicalDigest? hash limits (.object [
+    ("format", .string "scicert-forcing-remap-source/0.1"), ("coupled_physics_digest", .string physics),
+    ("remap", .object (parts.filter (fun field => field.1 != "source_digest")))])
+  let history ← lookup? documents.identification "historical_uq"
+  let indexed := originals.zip stages
+  let inverse ← forcingEndpoint? hash limits bits "inverse_state" map (← field? parts "inverse_state")
+    (← lookup? history "inverse_observation") indexed
+  let heldOut ← forcingEndpoint? hash limits bits "held_out_state" map (← field? parts "held_out_state")
+    (← lookup? history "held_out") indexed
+  some ⟨physics, identification, start, finish, initialError, stages.map ForcingStage.errors,
+    scale, offset, mapSource, measuredMap, inverse, heldOut⟩
+
+def ForcingProjection.agrees (result : ForcingProjection) (horizon : Horizon) (supports : SupportDigests) : Prop :=
+  result.physics = supports.physics ∧ result.identification = supports.identification ∧
+  result.start = horizon.start ∧ result.finish = horizon.finish ∧ 0 < result.scale ∧
+  result.mapSource = result.measuredMap ∧
+  result.inverse.observationSource = result.inverse.measuredSource ∧
+  result.heldOut.observationSource = result.heldOut.measuredSource ∧
+  result.inverse.observationForcing = result.scale * result.inverse.fastState + result.offset ∧
+  result.heldOut.observationForcing = result.scale * result.heldOut.fastState + result.offset
+
+instance (result : ForcingProjection) (horizon : Horizon) (supports : SupportDigests) :
+    Decidable (result.agrees horizon supports) := by
+  unfold ForcingProjection.agrees
+  infer_instance
+
+structure CheckedForcing {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} (dependencies : CheckedDependencies checked) where
+  projection : ForcingProjection
+  original : decodeBytes (forcingProjection? hash limits bits) source limits = some projection
+  agrees : projection.agrees checked.claim.horizon dependencies.measured
+
+def CheckedDependencies.bindForcing {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} (dependencies : CheckedDependencies checked) :
+    Option (CheckedForcing dependencies) := do
+  let ⟨projection, original⟩ ← (decodeBytes (forcingProjection? hash limits bits) source limits).attach
+  if agrees : projection.agrees checked.claim.horizon dependencies.measured then
+    some ⟨projection, original, agrees⟩
+  else none
+
+theorem CheckedForcing.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    (forcing : CheckedForcing dependencies) :
+    Pinned hash source checked.declared.source ∧
+    (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
+      forcingProjection? hash limits bits document = some forcing.projection) ∧
+    forcing.projection.agrees checked.claim.horizon dependencies.measured :=
+  ⟨checked.sourcePinned, decodeBytes_sound forcing.original, forcing.agrees⟩
+
 #print axioms Checked.source_meaning
 #print axioms Checked.measurement_requirement
 #print axioms Uncertainties.groups_preserve
 #print axioms CheckedUncertainties.source_meaning
 #print axioms CheckedDependencies.source_meaning
+#print axioms CheckedForcing.source_meaning
 
 end GeoLean.Proof.ScientificChainSource
