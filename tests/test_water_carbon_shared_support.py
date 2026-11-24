@@ -1,10 +1,12 @@
 """Exact archive controls for the Water–Carbon shared support selector."""
 
+from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from geolean.core import spacetime_overlay
 from geolean.core.budget import Budget
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError
@@ -13,27 +15,61 @@ from geolean.core.water_carbon_signed_inputs import open_signed_replay_inputs
 from test_water_carbon_signed_inputs import Packet, tagged
 
 
+def _triangle_prism(lower, upper):
+    return [[lower, lower + 1, lower + 2, upper + 2],
+            [lower, lower + 1, upper + 1, upper + 2],
+            [lower, upper, upper + 1, upper + 2]]
+
+
+def _geometry_fixture(shape):
+    window = ["0/1", "1/1"]
+    base = [("0/1", "0/1"), ("1/1", "0/1"), ("0/1", "1/1")]
+    triangle = [[x, y, "0/1"] for x, y in base]
+    top = ["0/1", "0/1", "1/1"]
+    vertices = [*triangle, top]
+    elements = [[0, 1, 2, 3]]
+    if shape in ("prism", "changing-roster"):
+        # Independently partition the extruded area of 1/2 at 1/3 and 1/2 seconds.
+        layers = ["0/1", "1/3", "1/2", "1/1"]
+        vertices = [[x, y, t] for t in window for x, y in base]
+        elements = _triangle_prism(0, 3)
+        receiver_vertices = [[x, y, t] for t in layers for x, y in base]
+        pieces = [tetra for level in range(0, 9, 3) for tetra in _triangle_prism(level, level + 3)]
+        if shape == "changing-roster":
+            receiver_cells = [{"cell": "down", "elements": pieces[:3]},
+                              {"cell": "up", "elements": pieces[3:]}]
+            return vertices, elements, receiver_vertices, receiver_cells, "1/2", {"down": "1/6", "up": "1/3"}
+        receiver_cells = [{"cell": "down", "elements": pieces}]
+        return vertices, elements, receiver_vertices, receiver_cells, "1/2", {"down": "1/2"}
+    if shape == "tapered":
+        # Split the unit simplex along the time edge. Both resulting elements
+        # retain the same receiver cell. Its total area-time is still 1/6.
+        receiver_vertices = [*vertices, ["0/1", "0/1", "1/2"]]
+        receiver_cells = [{"cell": "down", "elements": [[0, 1, 2, 4], [4, 1, 2, 3]]}]
+        return vertices, elements, receiver_vertices, receiver_cells, "1/6", {"down": "1/6"}
+    receiver_vertices = [*vertices, ["1/2", "0/1", "0/1"]]
+    receiver_cells = [{"cell": "down", "elements": [[4, 0, 3, 2]]},
+                      {"cell": "up", "elements": [[1, 4, 2, 3]]}]
+    return vertices, elements, receiver_vertices, receiver_cells, "1/6", {"down": "1/12", "up": "1/12"}
+
+
 def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap=False,
-                 unsupported=False, gap=False):
+                 unsupported=False, gap=False, shape="split"):
     packet = Packet(folder)
     manifest = packet.publication
     scope = manifest["scope"]
     roots = scope["input_roots"]
     finite = roots["w52"]
 
-    # A unit simplex is split halfway along its x edge. The donor covers the
-    # whole simplex (1/6) while the receiving grid has two cells (1/12 each).
     frame, datum = tagged("adopted frame"), tagged("adopted clock")
     window = ["0/1", "1/1"]
     context = {"axes": ["x", "y"], "frame": frame, "time_datum": datum, "space_unit": "m", "time_unit": "s"}
-    vertices = [["0/1", "0/1", "0/1"], ["1/1", "0/1", "0/1"], ["0/1", "1/1", "0/1"], ["0/1", "0/1", "1/1"]]
+    vertices, elements, rx_vertices, rx_cells, area_time, expected_receivers = _geometry_fixture(shape)
     domain = packet.add({"format": "scicert-planar-spacetime-domain/1", **context,
-                         "vertices": vertices, "elements": [[0, 1, 2, 3]]})
+                         "vertices": vertices, "elements": elements})
     mesh = {"format": "scicert-planar-spacetime-mesh/1", **context}
-    source = packet.add({**mesh, "vertices": vertices, "cells": [{"cell": "west", "elements": [[0, 1, 2, 3]]}]})
-    destination_doc = {**mesh, "vertices": [*vertices, ["1/2", "0/1", "0/1"]],
-                       "cells": [{"cell": "down", "elements": [[4, 0, 3, 2]]},
-                                 {"cell": "up", "elements": [[1, 4, 2, 3]]}]}
+    source = packet.add({**mesh, "vertices": vertices, "cells": [{"cell": "west", "elements": elements}]})
+    destination_doc = {**mesh, "vertices": rx_vertices, "cells": rx_cells}
     if gap:
         destination_doc["vertices"] = [vertices[i] for i in (0, 2, 3)] + [["1/2", "0/1", "0/1"]]
         destination_doc["cells"] = [{"cell": "down", "elements": [[0, 3, 1, 2]]}]
@@ -60,13 +96,19 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
     candidate = packet.add({"format": "scicert-spacetime-cell-candidate/1", **reading,
                             "destination_grid": destination, "source_field": field,
                             "rows": [{"cell": cell["cell"], "value": "-1/2"} for cell in destination_doc["cells"]]})
-    functional = {"coefficients": {"down": "1/1", "up": "0/1"}, "maximum_absolute_error": "0/1",
+    functional = {"coefficients": {name: "1/1" if name == "down" else "0/1" for name in expected_receivers},
+                  "maximum_absolute_error": "0/1",
                   "source_mean_errors": {}}
     remap = packet.add({"format": "scicert-unstructured-transfer-request/2", **reading,
                         "domain": domain, "source_grid": source, "destination_grid": destination, "field": field,
                         "candidate": candidate, "target": "down", "maximum_absolute_error": "0/1",
                         "linear_functional": functional})
-    cell = {"area_time": "1/12", "time_interval": window}
+    receiver_support = {name: {"area_time": amount, "time_interval": window}
+                        for name, amount in expected_receivers.items()}
+    if shape == "changing-roster":
+        receiver_support["down"]["time_interval"] = ["0/1", "1/3"]
+        receiver_support["up"]["time_interval"] = ["1/3", "1/1"]
+    cell = receiver_support["down"]
     receiver = packet.add({"format": "scicert-water-carbon-receiver-input/2", **reading, "target": "down",
                            "destination_grid": decoy if substitute else destination, "candidate": candidate,
                            "frame": frame, "time_datum": destination_doc["time_datum"], "target_support": cell,
@@ -75,13 +117,17 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
     link = packet.add({"format": "scicert-pilot-link-transfer-request/1", "link_id": "L-WATER-CARBON",
                        "source_case": "FLOODING", "destination_case": "CARBON",
                        "transfer_request": remap, "receiver_input": receiver})
+    overlap_rows = []
+    for name, amount in expected_receivers.items():
+        fraction = Fraction(amount) / Fraction(area_time)
+        overlap_rows.append({"source": "west", "destination": name, "area_time": amount,
+                             "source_fraction": f"{fraction.numerator}/{fraction.denominator}",
+                             "destination_fraction": "1/1"})
     geometry = canonical({"format": "scicert-native-spacetime-overlay-projection/1", "request_digest": remap,
-                          "domain_area_time": "1/5" if wrong_overlap else "1/6",
-                          "source_support": {"west": {"area_time": "1/6", "time_interval": window}},
-                          "destination_support": {"down": cell, "up": cell},
-                          "overlap_weights": [{"source": "west", "destination": name, "area_time": "1/12",
-                                               "source_fraction": "1/2", "destination_fraction": "1/1"}
-                                              for name in ("down", "up")]})
+                          "domain_area_time": "1/5" if wrong_overlap else area_time,
+                          "source_support": {"west": {"area_time": area_time, "time_interval": window}},
+                          "destination_support": receiver_support,
+                          "overlap_weights": overlap_rows})
     claim = {"format": "scicert-native-spacetime-overlay-claim/1",
              "originals": {"request": remap, "domain": domain, "source_grid": source,
                            "destination_grid": destination, "geometry": raw_digest(geometry)}}
@@ -181,3 +227,70 @@ class WaterCarbonSharedSupportTest(unittest.TestCase):
 
     def test_refuses_a_gap_in_the_receiving_domain(self):
         self.refuses("SPACETIME_DOMAIN_COVERAGE", gap=True)
+
+    def slabs(self, shape):
+        packet, _, _ = self.fixture(shape=shape)
+        budget = Budget()
+        with open_signed_replay_inputs(packet.request_path, budget=budget) as inputs:
+            selected = select_shared_support(inputs, budget=budget, include_time_slabs=True)
+        witness = decode(selected.time_slabs)
+        self.assertEqual(witness["context"], {
+            "publication_sha256": packet.request["inputs"]["publication"],
+            "link_graph_sha256": packet.request["inputs"]["link_graph"],
+            "support": selected.indices, "clock": selected.clock,
+        })
+        context_pin = raw_digest(canonical(witness["context"]))
+        self.assertEqual(witness["context_sha256"], context_pin)
+        for index, row in enumerate(witness["slabs"]):
+            self.assertEqual(row["index"], index)
+            self.assertEqual(row["support_context_sha256"], context_pin)
+            self.assertEqual(row["sha256"], raw_digest(canonical({k: v for k, v in row.items() if k != "sha256"})))
+        return witness
+
+    def test_prism_on_uneven_slabs_recovers_the_fixed_area_weights(self):
+        witness = self.slabs("prism")
+        rows = witness["slabs"]
+        self.assertEqual([row["time_interval"] for row in rows], [["0/1", "1/3"], ["1/3", "1/2"], ["1/2", "1/1"]])
+        self.assertEqual([row["width"] for row in rows], ["1/3", "1/6", "1/2"])
+        for row, area_time in zip(rows, ("1/6", "1/12", "1/4"), strict=True):
+            self.assertEqual(row["domain_area_time"], area_time)
+            self.assertEqual(row["donor_area_time"], {"west": area_time})
+            self.assertEqual(row["receiver_area_time"], {"down": area_time})
+            self.assertEqual(row["overlap_area_time"], [{"donor": "west", "receiver": "down", "area_time": area_time}])
+        self.assertEqual(witness["fixed_weight_factorization"], {
+            "status": "AVAILABLE", "donor_areas": {"west": "1/2"}, "receiver_areas": {"down": "1/2"},
+            "overlap_areas": [{"donor": "west", "receiver": "down", "area": "1/2"}],
+        })
+
+    def test_tapered_support_retains_nonuniform_area_time_without_fixed_weights(self):
+        witness = self.slabs("tapered")
+        rows = witness["slabs"]
+        # The upper half is a simplex at half scale in all three dimensions.
+        self.assertEqual([row["domain_area_time"] for row in rows], ["7/48", "1/48"])
+        self.assertEqual([row["overlap_area_time"][0]["area_time"] for row in rows], ["7/48", "1/48"])
+        self.assertEqual(witness["fixed_weight_factorization"], {
+            "status": "UNAVAILABLE", "reason": "NORMALIZED_AREAS_VARY_BY_SLAB",
+        })
+
+    def test_time_indexed_cell_roster_keeps_each_slab_but_refuses_one_fixed_matrix(self):
+        witness = self.slabs("changing-roster")
+        rows = witness["slabs"]
+        self.assertEqual([row["receiver_area_time"] for row in rows],
+                         [{"down": "1/6"}, {"up": "1/12"}, {"up": "1/4"}])
+        self.assertEqual(witness["fixed_weight_factorization"], {
+            "status": "UNAVAILABLE", "reason": "CELL_ROSTER_VARIES_BY_SLAB",
+        })
+
+    def test_missing_clipped_overlap_refuses_at_the_slab_coverage_gate(self):
+        with patch.object(spacetime_overlay, "overlap_by_slab", return_value=[{}, {}, {}]):
+            with self.assertRaisesRegex(VerificationError, "WATER_CARBON_SHARED_SUPPORT_SLAB_COVERAGE"):
+                self.slabs("prism")
+
+    def test_balanced_but_understated_clips_refuse_at_the_full_window_gate(self):
+        def halve(function):
+            return lambda *args: [{key: value / 2 for key, value in row.items()} for row in function(*args)]
+
+        with patch.multiple(spacetime_overlay, measure_by_slab=halve(spacetime_overlay.measure_by_slab),
+                            overlap_by_slab=halve(spacetime_overlay.overlap_by_slab)):
+            with self.assertRaisesRegex(VerificationError, "WATER_CARBON_SHARED_SUPPORT_SLAB_FULL_WINDOW"):
+                self.slabs("prism")
