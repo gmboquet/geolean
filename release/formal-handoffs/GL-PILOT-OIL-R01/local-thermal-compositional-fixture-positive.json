@@ -1,0 +1,61 @@
+{
+  "depends_on": [
+    "GL-PILOT-OIL-R01-SCOPE"
+  ],
+  "expected": {
+    "advective_transfer_j": 16,
+    "component_cell_residuals_mol": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "component_packet_mol": [
+      4,
+      2
+    ],
+    "conductive_transfer_j": 4,
+    "domain_component_residuals_mol": [
+      0,
+      0
+    ],
+    "domain_energy_delta_j": 8,
+    "phase_packet_mol": [
+      4,
+      2
+    ],
+    "receiver_energy_residual_j": 0,
+    "source_energy_residual_j": 0
+  },
+  "fixture": {
+    "bytes": 1539,
+    "path": "tests/lean/accept/OilR01ThermalComposition.lean",
+    "sha256": "sha256:1e6c0b97f7f1179a8d8d777586eac184d7c1b06dd026091e1a6415466514da51"
+  },
+  "format": "geolean-oil-r01-thermal-compositional-fixture/1",
+  "implementation": {
+    "bytes": 3430,
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R01/local-thermal-compositional-implementation.json",
+    "revision": "bb9721a3137972aa2ec11f156b5811ccfe93d7dc",
+    "sha256": "sha256:13701034da8766331f5dd0611089a2448357cf377159171e2e74a0952c996469"
+  },
+  "observed_development_elaboration": {
+    "exit_code": 0,
+    "object": {
+      "bytes": 133968,
+      "sha256": "sha256:64ce1f0701a247cb0da5f931e9da48c2f3567b5593bb11753223bebed4d3a380"
+    }
+  },
+  "scope": {
+    "bytes": 4863,
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R01/local-thermal-compositional-scope.json",
+    "revision": "ee5c6f9f8cb998fd33266df762dbe4760a755cdd",
+    "sha256": "sha256:438d2ce615841c0403ea6e9876858ca932602745c6a82e762782342f3af8fc10"
+  },
+  "scope_limit": "The selected originals here are a typed synthetic window using host-supplied witness identities.",
+  "task": "GL-PILOT-OIL-R01-FIXTURE-POSITIVE"
+}
