@@ -1,0 +1,89 @@
+{
+  "contract": {
+    "adopted_plan": "geolean-pilot-toxin-assay-plan/1",
+    "clock": "Exact source-indexed clock with integral second coordinates and separate acquisition and result availability.",
+    "odds_of_detection": "The nondetect guarantees a closed instrument-response interval from zero to the exact declared detection limit only under the separately adopted assay observation operator.",
+    "released_measurement": "geolean-pilot-toxin-assay-nondetect/1",
+    "selected_role_fields": [
+      "specimen",
+      "support",
+      "analyte",
+      "unit",
+      "instrument",
+      "calibration",
+      "clock"
+    ],
+    "support_controls": "The claim is at the original specimen and support. No reassignment to a grid cell, whole bloom or different time."
+  },
+  "depends_on": [],
+  "development_fixture": {
+    "adoption_acquisition_availability_and_cutoff": [
+      100,
+      110,
+      115,
+      120
+    ],
+    "control": "Change only result available_at from 115 to 121. Refuse as unavailable by cutoff even though the specimen has already been acquired.",
+    "expected_concentration": [
+      "0",
+      "1/8"
+    ],
+    "instrument_context": {
+      "bytes": 49,
+      "path": "tests/fixtures/pilot_endpoint_risk/instrument-bloom.json",
+      "sha256": "sha256:982d3855e6fc6ae9d40760256f002b17228b64d6afe8b17da34a197c279ca55b"
+    },
+    "instrument_gain": "2",
+    "instrument_offset": "1/20",
+    "maximum_width": "1/8",
+    "response_band": [
+      "0",
+      "1/4"
+    ],
+    "symmetric_residual_radius": "1/20",
+    "threshold": "3/20"
+  },
+  "editable_source": "lean/GeoLean/Validation/PilotAssayCalibration.lean",
+  "format": "geolean-local-task-scope/1",
+  "obligation": "For one held-out original HAB toxin nondetect, preserve the measured specimen, support, analyte, unit, instrument, calibration and chronology. Under a positive-gain affine instrument response with its original bounded residual, the physical concentration lies in the exact inverse band. A favorable model-conditional threshold decision needs the entire band at or below the limit and within the preregistered useful width.",
+  "planned_theorem": "GeoLean.Validation.PilotAssayCalibration.Checked.concentration_in_band",
+  "project_artifact": {
+    "acceptance": {
+      "geolean_source": "lean/GeoLean/Validation",
+      "id": "GL-W46-PIL01",
+      "package": "PP07",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "scicert_checks": [
+        "W46-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    "manifest": {
+      "bytes": 90486,
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    }
+  },
+  "remaining_domain_inputs": [
+    "Authentically selected assay plan, independent lawful calibration and holdout result with specimen, timing, instrument and support provenance.",
+    "Empirical applicability of the declared affine response and nondetect limit, signed quality flags and residual uncertainty over the actual sample.",
+    "Actual model-to-observation conversion, independent discrepancy and joint calibration budget, selection/missingness controls and sufficient sample size and power.",
+    "Species evidence and wider pilot claims, the approved installed candidate and compatible GL-W38-A01-HANDOFF."
+  ],
+  "required_replay_audit": {
+    "GL-W38-A01-AUDIT": {
+      "bytes": 167895,
+      "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+      "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+    },
+    "latest_scoped_candidate": {
+      "bytes": 35969,
+      "path": "release/formal-handoffs/GL-W38-A01/local-consumer-candidate.json",
+      "sha256": "sha256:f0b80be3235d53ccc9fdd30507b19cf9e9b981bc576edd01d95ce27a40581111"
+    }
+  },
+  "task": "GL-W46-PIL01-SCOPE"
+}
