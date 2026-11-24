@@ -1,6 +1,7 @@
 import GeoLean.TotalProcedure
 import GeoLean.RecordedRun.FixedCampaign
 import GeoLean.RecordedRun.ConfirmationWords
+import GeoLean.Statistics.CheckpointCampaignSource
 import GeoLean.Statistics.SharedHistoryCoverage
 import Mathlib.Data.Rat.BigOperators
 
@@ -63,6 +64,22 @@ theorem witnessed_coverage_matches_selected_acquisition {pins raw limits result}
     checked.witness, checked.observed_tally.1, ?_⟩
   rw [sameLaw]
   exact checked.conditional_coverage weight a b posterior refs retain
+
+open Statistics.CheckpointCampaignSource in
+/-- Two accepted reports over the same selected checkpoint journal retain the
+same reservation identities, dispositions and charged risk. The host owns
+selection and authentication of the original journal. -/
+theorem checkpoint_replays_preserve_declared_charge {requestBytes firstReport secondReport limits}
+    (first : OriginalCertificate requestBytes firstReport limits)
+    (second : OriginalCertificate requestBytes secondReport limits) :
+    first.selected = second.selected ∧
+      first.report.receipts.map (fun row => (row.reservation, row.disposition)) =
+        second.report.receipts.map (fun row => (row.reservation, row.disposition)) ∧
+      first.report.chargedRisk = second.report.chargedRisk := by
+  have sameJournal := Option.some.inj (first.original_request.symm.trans second.original_request)
+  refine ⟨sameJournal, ?_, ?_⟩
+  · rw [first.exact_receipts, second.exact_receipts, sameJournal]
+  · rw [first.exact_charge, second.exact_charge, sameJournal]
 
 /-- Exact data retained for a mathematical report. Process chronology and origin
     are separate attestations, not fields that confer mathematical authority. -/
