@@ -1,0 +1,200 @@
+{
+  "actual_fixture": {
+    "command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/PhysicalChartTransport.olean tests/lean/accept/PhysicalChartTransport.lean",
+    "diagnostics_sha256": "sha256:c7a7092accddbedb36a14552ab81b649bb17256b6ad3d09cd1759de8a2b50b2c",
+    "named_axioms": {
+      "GeoLean.PhysicalChartTransportFixture.changed_measure_factor_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.changed_three_axis_measure_factor_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.foreign_domain_cannot_reuse_original_chart": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.foreign_operator_and_request_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_geometry_cannot_replace_missing_calibration": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.wrong_reported_source_volume_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:3f804a1038ed3cb3d2c47ed396c545a6b3c7b10f6dfc916b0aa9d4207bb4bc71",
+    "source": "tests/lean/accept/PhysicalChartTransport.lean",
+    "source_sha256": "sha256:906ea8b2f1d4447e3822e969e7c653860ba853a560b8ef422335f45915d0ebce"
+  },
+  "candidate_revision": "bee38eb03f9c4a82ce2c6df803206ae0ddb61263",
+  "compiler_environment": {
+    "bundle_inventory_verification": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "depends_on": [
+    "GL-W38-A05-REPLAY-POSITIVE",
+    "GL-W38-A05-FIXTURE-NEGATIVE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "method": {
+    "build_command": "lake build +GeoLean.General.PhysicalChart +GeoLean.Scientific.PhysicalChartReplay",
+    "build_diagnostics_sha256": "sha256:25d8d9a7afd2ad4e3bd932aefb08a06f27466b63755c51d49354a28f038d4fa6",
+    "objects_sha256": {
+      "GeoLean.General.PhysicalChart": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+      "GeoLean.General.PhysicalChartSource": "sha256:7357ebaa553960f1136eff1c7cd426b6c2410727f3bcc37f6b9dffada2d17060",
+      "GeoLean.General.ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean.Scientific.PhysicalChartReplay": "sha256:6d7395850e38e051c12f61848af9c69145c2d7f6f4f480cf31db323f590b8df9"
+    }
+  },
+  "observed": {
+    "accepted_source_and_request": {
+      "original": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart2.json",
+        "sha256": "sha256:d3390a92810cea4112f2f54f282c98ef1d536ca7c1be80cfc86899aa0b64af93"
+      },
+      "original_size": 436,
+      "request": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart2-request.json",
+        "sha256": "sha256:224e0bcf030ed2877ebf63d9f35c226ec507da2238cceac87b84f01e2a073e5b"
+      },
+      "requested_denotation": "sha256:b27dd8f99fa90f1635b9d6800733fc6db55b836e150992dfaaa48be792eaa5d3"
+    },
+    "other_controls": [
+      "Reject foreign diffusion reference and a foreign three-axis request for the two-axis chart.",
+      "Refuse a foreign typed domain or a changed measure factor.",
+      "The fixed geometrical result cannot construct calibrated fields under an empty approval predicate."
+    ],
+    "positive_fixture": {
+      "path": "release/formal-handoffs/GL-W38-A05/local-physical-chart-positive-fixture.json",
+      "sha256": "sha256:38815445299f34ae17f08f6f3fd4f45045f2de8d7bd8c0a98010a277e1e0cb8b"
+    },
+    "positive_replay": {
+      "path": "release/formal-handoffs/GL-W38-A05/local-physical-chart-positive-replay.json",
+      "sha256": "sha256:f28b3e159e959de0f2864af7dbd563e3130a9e1bdd862dc6ea7933d2a77fbc99"
+    },
+    "primary_control": "The chart changes only payload.source_volume from 2/1 to 3/1. Its separate request points to the changed original and denotation. The same exact two-axis rectangle check returns false.",
+    "refused_source_and_request": {
+      "original": {
+        "path": "tests/fixtures/physical_chart_rectangles/wrong-volume.json",
+        "sha256": "sha256:da0585b334e6efa3cfc96212b08a35b473d50d5c7c63a996782bf80d91886aee"
+      },
+      "original_size": 436,
+      "request": {
+        "path": "tests/fixtures/physical_chart_rectangles/wrong-volume-request.json",
+        "sha256": "sha256:5c7f49881d2b1c81e8447dadf9f526ffaa146dd07c08f92da1801be17e58b0dc"
+      },
+      "requested_denotation": "sha256:593f5952076899d6ce5c3e3da6f7cca3ebf36491cce03d0fb60d2f6165495d71"
+    }
+  },
+  "originals": {
+    "chart2": {
+      "original": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart2.json",
+        "sha256": "sha256:d3390a92810cea4112f2f54f282c98ef1d536ca7c1be80cfc86899aa0b64af93"
+      },
+      "original_size": 436,
+      "request": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart2-request.json",
+        "sha256": "sha256:224e0bcf030ed2877ebf63d9f35c226ec507da2238cceac87b84f01e2a073e5b"
+      },
+      "requested_denotation": "sha256:b27dd8f99fa90f1635b9d6800733fc6db55b836e150992dfaaa48be792eaa5d3"
+    },
+    "chart3": {
+      "original": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart3.json",
+        "sha256": "sha256:801f436d081b4fd1fb769fbfcdb7c81b9ab808b199ea66cea9071f8ec5aa46d6"
+      },
+      "original_size": 529,
+      "request": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart3-request.json",
+        "sha256": "sha256:366a9deecec0ea099e73b2326222b94f79dca4a4fa89b6cb6c00d286fc0938a7"
+      },
+      "requested_denotation": "sha256:3d1f7bd6b34961b4b790e7a1acd0dc40b05cd8ebbff4fb2658c0c6dfbb18cedd"
+    },
+    "wrong-volume": {
+      "original": {
+        "path": "tests/fixtures/physical_chart_rectangles/wrong-volume.json",
+        "sha256": "sha256:da0585b334e6efa3cfc96212b08a35b473d50d5c7c63a996782bf80d91886aee"
+      },
+      "original_size": 436,
+      "request": {
+        "path": "tests/fixtures/physical_chart_rectangles/wrong-volume-request.json",
+        "sha256": "sha256:5c7f49881d2b1c81e8447dadf9f526ffaa146dd07c08f92da1801be17e58b0dc"
+      },
+      "requested_denotation": "sha256:593f5952076899d6ce5c3e3da6f7cca3ebf36491cce03d0fb60d2f6165495d71"
+    }
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W38-A05/local-physical-chart-readiness.json",
+    "sha256": "sha256:4a3e60d81941f3f0098f4c5c91a562830f187b2490920a8ccee4398496afe46f"
+  },
+  "remaining": [
+    "Installed candidate's original chart and request, measured domain, frame, measure, gradient and diffusion references.",
+    "Independent physical calibration of the selected chart and actual source and transformed fields.",
+    "Installed candidate replay with those originals. The standalone fixture's approval predicate applies only to its exact local field pair."
+  ],
+  "scope": "A declared invertible two-axis physical chart acts on real coordinates and induces an actual measure pushforward and pullback integral using its exact affine entries.",
+  "task": "GL-W38-A05-REPLAY-NEGATIVE",
+  "upstream_audit": {
+    "evidence": {
+      "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+      "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f"
+    },
+    "matching_imports_sha256": {
+      "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean/Wire/Scientific/Claims/ClaimCompleteness": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de",
+      "GeoLean/Wire/Scientific/Claims/ClaimContexts": "sha256:6ca89115d3655252f78ef2d96169e6cea858dfcd22049805c8ceed759cfd14f3",
+      "GeoLean/Wire/Scientific/Claims/ClaimSyntax": "sha256:588c43606ae9235ea510674fc2d3829821d795d8eba47bcc756e7986004dd251",
+      "GeoLean/Wire/Scientific/Claims/ClaimTerms": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163",
+      "GeoLean/Wire/Scientific/Claims/CoreAtoms": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d",
+      "GeoLean/Wire/Scientific/Claims/PropositionElaboration": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb",
+      "GeoLean/Wire/Scientific/TermWire": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+      "GeoLean/Wire/Scientific/Terms": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+    },
+    "task": "GL-W04-A01-AUDIT"
+  }
+}
