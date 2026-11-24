@@ -1,0 +1,250 @@
+{
+  "build_command": "lake build +GeoLean.Statistics.E2EChronologyObservations",
+  "candidate_files_sha256": {
+    "lake-manifest.json": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lakefile.toml": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "lean-toolchain": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "lean/GeoLean/Statistics/E2EChronologyObservations.lean": "sha256:0dd0757bedddd87bd67327438360e9f1ef13f7356b5ae26c86da355ef2aea745",
+    "tests/lean/accept/OriginalChronologyEpochControl.lean": "sha256:1051bc5842bbd8a716d0f69a07751d1b3c90d80552cebc8194fdc7c2e6f00a1f",
+    "tests/lean/accept/OriginalChronologyTargets.lean": "sha256:fca9b016b7fc139816af53e179b25fbbd835c72220cae95ea667e439ddeee2c1"
+  },
+  "candidate_revision": "c52160c7564d16d0884ae998c62e74ac0e0be883",
+  "compiler_environment": {
+    "bundle_inventory_verification": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "method_object_sha256_before_replay": "sha256:6a8867f2d359046ae5c442ac017904592b466aede4098f785c08c2f70acbbda6",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "continuations": {
+    "historical_source_pins_verified": 98,
+    "latest_archived_continuation": {
+      "proof_scope": "The same real weak-gradient output is preserved when each original cell edge matrix pulls the gradient covector back by transpose and the output direction back by inverse. The same selected output, offset and cell maps supply the reservoir forcing.",
+      "source_revision": "64a4b742143ecbee07ce5c88bcd484ef5e84f224",
+      "task": "GL-W38-E2E01-CHANGE-31"
+    },
+    "numbered_records": {
+      "GL-W38-E2E01-CHANGE-01": {
+        "archived_source_pins": 1,
+        "receipt_revision": "dad06c03f372823e6ecc4534a271ca47125199b7",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-02": {
+        "archived_source_pins": 1,
+        "receipt_revision": "279c32c2d61d04f5045b4abfa8b7c40d1c109c27",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-03": {
+        "archived_source_pins": 1,
+        "receipt_revision": "cab7b651d9bc5ba4b588957c36d405a7646bea54",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-04": {
+        "archived_source_pins": 1,
+        "receipt_revision": "2196f85ac501a9c64ab355d286bc3e7b22e127b7",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-05": {
+        "archived_source_pins": 1,
+        "receipt_revision": "eef6fe6d82dad6db81a124a20f186b25ccf31efd",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-06": {
+        "archived_source_pins": 1,
+        "receipt_revision": "420b3563785a961fd421350d897cce142e5c40dd",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-07": {
+        "archived_source_pins": 1,
+        "receipt_revision": "1b74760d2b8d4e3ec50e3facae3dfd9a9332ea49",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-08": {
+        "archived_source_pins": 1,
+        "receipt_revision": "8e3ca696249d348c86db8f32519dd46c2cb2923e",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-09": {
+        "archived_source_pins": 1,
+        "receipt_revision": "78b7e5526d0f19af1441081e0eecee7938a52144",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-10": {
+        "archived_source_pins": 1,
+        "receipt_revision": "dc950ed7779ea36cb078174af19f44779ff2470c",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-11": {
+        "archived_source_pins": 1,
+        "receipt_revision": "8c643abb58b62f6740d6bc00af6cc295ab8e89b6",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-12": {
+        "archived_source_pins": 1,
+        "receipt_revision": "cba3a2f7f2f6ff2e07e5a3750f526a008dc2b1c7",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-13": {
+        "archived_source_pins": 1,
+        "receipt_revision": "a18a6d6faef1f86ace51dfc2d3e6bcbb6074f00b",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-14": {
+        "archived_source_pins": 1,
+        "receipt_revision": "e34841a304bf791888a7f066ce74f2eefcc339c2",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-15": {
+        "archived_source_pins": 1,
+        "receipt_revision": "c70addacc7818600dab163034ffdba494d4820c8",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-16": {
+        "archived_source_pins": 1,
+        "receipt_revision": "1f93617bc32504ce4535cfc12b68044261643efe",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-17": {
+        "archived_source_pins": 1,
+        "receipt_revision": "d7dad41b13c529b495aacf82e04164e1c12f6431",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-18": {
+        "archived_source_pins": 3,
+        "receipt_revision": "85ced07e614a145b19fb46e719598aaf0ddde938",
+        "recorded_source_pins": 3
+      },
+      "GL-W38-E2E01-CHANGE-19": {
+        "archived_source_pins": 1,
+        "receipt_revision": "71bdf973c6e931d51ceb2272f368ce58a4f72ef7",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-20": {
+        "archived_source_pins": 1,
+        "receipt_revision": "9c3ede9d6cc1e7da7614c23853f591ef153a2ca7",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-21": {
+        "archived_source_pins": 1,
+        "receipt_revision": "69fced0b44790698326ca5fbf73fee512724e41f",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-22": {
+        "archived_source_pins": 1,
+        "receipt_revision": "cded53fb1b5d4104dcc681938655224f8965baa4",
+        "recorded_source_pins": 1
+      },
+      "GL-W38-E2E01-CHANGE-23": {
+        "archived_source_pins": 0,
+        "receipt_revision": "6287e18f39935f339e74478f86e0a844d5967a23",
+        "recorded_source_pins": 0
+      },
+      "GL-W38-E2E01-CHANGE-24": {
+        "archived_source_pins": 8,
+        "receipt_revision": "ca853edd9da34d9ef0244a11d3ac640137aae341",
+        "recorded_source_pins": 8
+      },
+      "GL-W38-E2E01-CHANGE-25": {
+        "archived_source_pins": 7,
+        "receipt_revision": "c3f5a803784d4ddc35264597e63a5f58cdc93a0c",
+        "recorded_source_pins": 7
+      },
+      "GL-W38-E2E01-CHANGE-26": {
+        "archived_source_pins": 8,
+        "receipt_revision": "4bd24be6ef8133303861769efd503989f4cfbe57",
+        "recorded_source_pins": 8
+      },
+      "GL-W38-E2E01-CHANGE-27": {
+        "archived_source_pins": 11,
+        "receipt_revision": "6c35d220d25461180738c44fbf9cc7933f432993",
+        "recorded_source_pins": 11
+      },
+      "GL-W38-E2E01-CHANGE-28": {
+        "archived_source_pins": 15,
+        "receipt_revision": "259f68ad98aa5e77a74c6189c5bfdcf24a759f89",
+        "recorded_source_pins": 15
+      },
+      "GL-W38-E2E01-CHANGE-29": {
+        "archived_source_pins": 7,
+        "receipt_revision": "2a668146a13f4f9ad118b91c05dfd9f16c47ad6f",
+        "recorded_source_pins": 7
+      },
+      "GL-W38-E2E01-CHANGE-30": {
+        "archived_source_pins": 8,
+        "receipt_revision": "cfb98170f72f91eaa367c20af266c7c69173972b",
+        "recorded_source_pins": 8
+      },
+      "GL-W38-E2E01-CHANGE-31": {
+        "archived_source_pins": 10,
+        "receipt_revision": "ecae6f7a32aa8025648b10635a93943d5bd93403",
+        "recorded_source_pins": 10
+      }
+    },
+    "sha256": "sha256:1c8f3bd10ef7f09e01a379281152078029e83cec28b55dafe752c0c03ba67507",
+    "source": "release/formal-handoffs/GL-W38-E2E01/local-chronology-target.json"
+  },
+  "depends_on": [
+    "GL-W38-E2E01-CHANGE-01"
+  ],
+  "fixtures": {
+    "negative": {
+      "command": "lake env lean -j 1 --tstack=65536 -o OUTPUT/OriginalChronologyEpochControl.olean tests/lean/accept/OriginalChronologyEpochControl.lean",
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-negative-fixture.json",
+        "sha256": "sha256:b94f96393dde4f7551235314ae2417bb8d72e2bef4ac27a4e03ad0dce431fc9f"
+      },
+      "expected_result": "Decode the one-byte changed context as JSON with CE epoch 1951, retain the original roster and obtain refusal from the chronology reader.",
+      "path": "tests/lean/accept/OriginalChronologyEpochControl.lean"
+    },
+    "positive": {
+      "command": "lake env lean -j 1 --tstack=65536 -o OUTPUT/OriginalChronologyTargets.olean tests/lean/accept/OriginalChronologyTargets.lean",
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-positive-fixture.json",
+        "sha256": "sha256:d2b63f954966f6674943492f82e8b53b3f22280ff212d474b7931ad49791e85e"
+      },
+      "expected_result": "Reconstruct the three ordered date rows and exact target identities, retain all four source supports and prove their real support correspondence.",
+      "path": "tests/lean/accept/OriginalChronologyTargets.lean"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "method": "GeoLean.Statistics.E2EChronologyObservations",
+  "original_inputs_sha256": {
+    "tests/fixtures/e2e_observations/chronology.csv": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+    "tests/fixtures/e2e_observations/context.json": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc",
+    "tests/fixtures/e2e_observations/protocol.json": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+  },
+  "remaining": [
+    "The selected original study must declare physical coordinate, load, gradient and output units and scales. The affine reference-coordinate transport is now proved for the archived geometry.",
+    "The exact candidate scientific context and complete study originals remain to be selected.",
+    "An installed SciCert consumer replay requires independent approval of the selected candidate and inputs."
+  ],
+  "scope": "Preserve the original chronology name, partition, shared-error group, target identity and actual real support through all checked coordinate representations.",
+  "status": "ready for standalone chronology target replay",
+  "task": "GL-W38-E2E01-READY",
+  "upstream_audit": {
+    "compatibility_scope": "The development replay compares exact compiler, toolchain, lock and nine pinned compiled imports. Current installed environment approval is a separate candidate premise.",
+    "matched_compiled_imports_sha256": {
+      "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean/Wire/Scientific/Claims/ClaimCompleteness": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de",
+      "GeoLean/Wire/Scientific/Claims/ClaimContexts": "sha256:6ca89115d3655252f78ef2d96169e6cea858dfcd22049805c8ceed759cfd14f3",
+      "GeoLean/Wire/Scientific/Claims/ClaimSyntax": "sha256:588c43606ae9235ea510674fc2d3829821d795d8eba47bcc756e7986004dd251",
+      "GeoLean/Wire/Scientific/Claims/ClaimTerms": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163",
+      "GeoLean/Wire/Scientific/Claims/CoreAtoms": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d",
+      "GeoLean/Wire/Scientific/Claims/PropositionElaboration": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb",
+      "GeoLean/Wire/Scientific/TermWire": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+      "GeoLean/Wire/Scientific/Terms": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+    },
+    "named_passed": 28,
+    "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f",
+    "source": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+    "task": "GL-W04-A01-AUDIT",
+    "upstream_bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+  }
+}
