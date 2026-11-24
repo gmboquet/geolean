@@ -1,0 +1,217 @@
+{
+  "actual_build": {
+    "command": "\"$LAKE\" build +GeoLean.Foundation.LaxMilgram",
+    "diagnostics_sha256": "sha256:38b205cca457a0e5cf580450be532544ac07aa35cab4f7eec3e581b490817d1d",
+    "exit_code": 0,
+    "object_path": ".lake/build/lib/lean/GeoLean/Foundation/LaxMilgram.olean",
+    "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4"
+  },
+  "actual_replay": {
+    "axiom_results": {
+      "GeoLean.ForeignSolverLoadFixture.baseline_residual_matches": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForeignSolverLoadFixture.changed_load_fresh_residual_matches": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForeignSolverLoadFixture.fixed_operator_evaluation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForeignSolverLoadFixture.selected_responses_distinct": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$POSITIVE_OUTPUT/ForeignSolverLoad.olean\" tests/lean/accept/ForeignSolverLoad.lean",
+    "diagnostics_sha256": "sha256:4ac4655b0a90c4713d845487af6937cb2f5725161ff3ef8b01939cc28a6116f8",
+    "exact_fixture_outcome": {
+      "baseline": {
+        "expected_residual_norm": "0/1",
+        "load_coefficient": "2/1",
+        "submitted_response": "2/1"
+      },
+      "changed_load": {
+        "expected_residual_norm": "0/1",
+        "load_coefficient": "3/1",
+        "submitted_response": "3/1"
+      },
+      "exact_residual_bound": "1/4",
+      "expected": "Both exact submitted responses obey the fixed radius and are distinct. The baseline residual is the zero functional from 2v minus 2v. The changed-input residual is the zero functional from 3v minus 3v.",
+      "original_fixture_sha256": "sha256:636af66d32db01bedcfd034fa9b6f6cd86d8d6a48a7613c65d0337b8405b8af0",
+      "original_form": "B(u, v) = u * v over the real line",
+      "residual_norm": "Operator norm on continuous real-linear functionals ℝ →L[ℝ] ℝ"
+    },
+    "exit_code": 0,
+    "kernel_checked": true,
+    "object_sha256": "sha256:bd702ffcb45e8871699bd73a53f3edddad69c934501116c2196b63605163d5d3"
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "module": "GeoLean.Foundation.LaxMilgram",
+    "negative_fixture": {
+      "path": "tests/lean/accept/ForeignSolverLoadStale.lean",
+      "sha256": "sha256:13b2e2a1a73afbdf454b005e8f1415a6096b4025ea34dfab1832922ccdf203fa"
+    },
+    "original_fixtures": {
+      "baseline": {
+        "expected_residual_norm": "0/1",
+        "load_coefficient": "2/1",
+        "submitted_response": "2/1"
+      },
+      "changed_load": {
+        "expected_residual_norm": "0/1",
+        "load_coefficient": "3/1",
+        "submitted_response": "3/1"
+      },
+      "exact_residual_bound": "1/4",
+      "expected": "Both exact submitted responses obey the fixed radius and are distinct. The baseline residual is the zero functional from 2v minus 2v. The changed-input residual is the zero functional from 3v minus 3v.",
+      "original_fixture_sha256": "sha256:636af66d32db01bedcfd034fa9b6f6cd86d8d6a48a7613c65d0337b8405b8af0",
+      "original_form": "B(u, v) = u * v over the real line",
+      "residual_norm": "Operator norm on continuous real-linear functionals ℝ →L[ℝ] ℝ"
+    },
+    "positive_fixture": {
+      "path": "tests/lean/accept/ForeignSolverLoad.lean",
+      "sha256": "sha256:636af66d32db01bedcfd034fa9b6f6cd86d8d6a48a7613c65d0337b8405b8af0"
+    },
+    "revision": "3c4750f8c23f14be2fbf0e02908f75d2f774fdc3",
+    "source": {
+      "path": "lean/GeoLean/Foundation/LaxMilgram.lean",
+      "sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+    },
+    "theorem": "GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load"
+  },
+  "depends_on": [
+    "GL-W51-LANG01-READY",
+    "GL-W51-LANG01-FIXTURE-POSITIVE",
+    "GL-W41-A01-AUDIT",
+    "GL-W39-A01-AUDIT"
+  ],
+  "environment": {
+    "compiler_seen_by_lake": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "package_binding": "The private W51 source and build root reuses the previously restored private dependency snapshot under the same locked package identities.",
+    "package_overrides_sha256": "sha256:05b26489d99c6844bd4b2e38e7cdc3b6eec2bc06104a0099be6302d6f398bd4e",
+    "selected_mathlib_objects": {
+      "Mathlib.Analysis.InnerProductSpace.Dual": {
+        "object_sha256": "sha256:58deb111ffd85e816105547da2efac2163c58a2eda2596a98d7c1c90e7e0b7d4",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Dual.olean"
+      },
+      "Mathlib.Analysis.Normed.Operator.Mul": {
+        "object_sha256": "sha256:ce63679d611d46cac7693cea93fff5b3757b61fd88b559fd1628902637bd0e73",
+        "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Mul.olean"
+      }
+    },
+    "verified_standalone_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "next_task": "GL-W51-LANG01-REPLAY-NEGATIVE",
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W51-LANG01/local-foreign-solver-readiness.json",
+    "revision": "9377bb9c8d94d68fc4ea63a3cc2fcad32f377b3c",
+    "sha256": "sha256:8ccb298d2bed1ebc23036cacf3b5b645b3ffe5f7a60d25d4472769dd0e6a38e3"
+  },
+  "remaining_obligations": [
+    "Perform the separate paired standalone negative replay and scoped audit.",
+    "The actual foreign request, admitted producer, exact originals, norm correspondence, approved ABI and compatible current scope handoffs remain external."
+  ],
+  "source_theorem_audit": {
+    "axiom_results": {
+      "GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/ForeignLoadAudit.olean\" \"$POSITIVE_OUTPUT/ForeignLoadAudit.lean\"",
+    "diagnostics_sha256": "sha256:02be5f44a97dea4a576a7e71f41ca2bbdb87a6056fdbdcdffe9dd9714ad64988",
+    "exit_code": 0,
+    "kernel_signature": "GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load.{u} {V : Type u} [NormedAddCommGroup V]\n  [InnerProductSpace ℝ V] {B : V →L[ℝ] V →L[ℝ] ℝ} (firstLoad changedLoad : V →L[ℝ] ℝ) (candidate : V)\n  (firstRadius changedRadius : ℝ) (firstCheck : ‖firstLoad - B candidate‖ ≤ firstRadius)\n  (separated : firstRadius + changedRadius < ‖firstLoad - changedLoad‖) : ¬‖changedLoad - B candidate‖ ≤ changedRadius",
+    "object_sha256": "sha256:06c73e4fd8519adac74e6f2a8e01e2faa6174d852a235acff11d2829d4f9aa63",
+    "source": "import GeoLean.Foundation.LaxMilgram\n\n#check GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load\n#print axioms GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load\n",
+    "source_sha256": "sha256:55ea52b1a87f595a802b19f1d8ec3af2fb3d56b97e2249e79744072777840017"
+  },
+  "task": "GL-W51-LANG01-REPLAY-POSITIVE",
+  "upstream_gate_resolution": "Both scoped gate audits completed after the readiness snapshot, under the same verified standalone compiler, dependency lock and bundle identity. The actual installed candidate handoffs remain separate.",
+  "upstream_replay_audits": {
+    "GL-W39-A01-AUDIT": {
+      "audited_declarations": [
+        "GeoLean.OriginalMeanReportFixture.exact_original_graph_refuses_changed_claim_and_dropped_premise",
+        "GeoLean.OriginalMeanReportFixture.original_byte_certificate_denotes_exact_observed_report",
+        "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule",
+        "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center",
+        "GeoLean.OriginalMeanReportFixture.original_shape_with_changed_center_fails_arithmetic",
+        "GeoLean.OriginalMeanReportFixture.original_shape_with_too_small_radius_fails_arithmetic",
+        "GeoLean.Proof.Source.OriginalCertificate.meanReport_denotation",
+        "GeoLean.Proof.Source.OriginalCertificate.original_request_input",
+        "MeanReportAudit.exact_mean_report_and_request"
+      ],
+      "checked_named_results": 9,
+      "record": {
+        "completion_revision": "926d26bef50685c6994d62022a1cfff9a71abf41",
+        "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-audit.json",
+        "revision": "6be428d72d457dafb53f0f6a21e34e2c110530c6",
+        "sha256": "sha256:49046f885ea9f2608b259d8617d36e7f44e87703d9797bd900f1421da7d0e259",
+        "task": "GL-W39-A01-AUDIT"
+      },
+      "scoped_result": "Original observed mean and independent request denotation under the retained acquisition-law premise."
+    },
+    "GL-W41-A01-AUDIT": {
+      "audited_declarations": [
+        "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+        "GeoLean.SolverRequestedOriginalSolutionFixture.independently_derived_solution_enclosed",
+        "GeoLean.SolverRequestedOriginalSolutionFixture.original_pair_replayed",
+        "GeoLean.SolverRequestedOriginalSolutionFixture.requested_original_solution_enclosed",
+        "GeoLean.SolverRequestedOriginalSolutionMismatchFixture.changed_rhs_refused",
+        "GeoLean.SolverRequestedOriginalSolutionMismatchFixture.only_requested_rhs_changed",
+        "GeoLean.SolverRequestedOriginalSolutionMismatchFixture.original_rhs_byte_selected"
+      ],
+      "checked_named_results": 7,
+      "record": {
+        "completion_revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df",
+        "task": "GL-W41-A01-AUDIT"
+      },
+      "scoped_result": "Original discrete operator, RHS, candidate and radius enclosure with paired original RHS refusal."
+    }
+  }
+}
