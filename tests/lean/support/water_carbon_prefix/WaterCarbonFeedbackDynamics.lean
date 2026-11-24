@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackResponse
+import GeoLean.Coupling.WaterCarbonFeedbackField
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -415,16 +415,69 @@ private def excludingCarbonMeasurement : Original :=
   ⟨"sha256:9347c1573d00078f5f7e8a7e8872d725e050f34b41743565d783838bbe1f79f3",
     (include_str "../../../fixtures/water_carbon_feedback_dynamics/carbon-measurement-excluding-protocol.json").toUTF8.data.toList⟩
 
-private def excludingReviews := responseReviews
-  (trial? excludingWaterSelection excludingWaterMeasurement excludingProtocol configuration waterRequest waterTrajectory)
-  (trial? excludingCarbonSelection excludingCarbonMeasurement excludingProtocol configuration carbonRequest carbonTrajectory)
+private def excludingWaterTrial :=
+  trial? excludingWaterSelection excludingWaterMeasurement excludingProtocol configuration waterRequest waterTrajectory
+
+private def excludingCarbonTrial :=
+  trial? excludingCarbonSelection excludingCarbonMeasurement excludingProtocol configuration carbonRequest carbonTrajectory
 
 #guard (trial? waterSelection waterMeasurement excludingProtocol configuration waterRequest waterTrajectory).isNone
 
-#guard excludingReviews = some
+#guard responseReviews excludingWaterTrial excludingCarbonTrial = some
   [(2, (3, 4), some (2, 2), .rejected), (-1, (-2, -1 / 2), some (-1, -1), .within)]
 
 #eval "Water–Carbon verified both directed model responses, nonzero physical radii, and unresolved and adverse controls"
+
+private def calibratedWaterMeasurement : Original :=
+  ⟨"sha256:d8d3d205283f5ba59cde442f8ed3ac3668f7cf630a1070d9b5d95c838e4f8f0a",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/water-measurement-response-within.json").toUTF8.data.toList⟩
+
+private def calibratedCarbonMeasurement : Original :=
+  ⟨"sha256:a231ee07c3d0c5e855adba4ddd8f892e74f0394a04351a8539b3e43362ed7aa7",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/carbon-measurement-response-within.json").toUTF8.data.toList⟩
+
+private def adverseCarbonMeasurement : Original :=
+  ⟨"sha256:fe3de539fccf9b3c04627e4a8c56786ec6b5f0afce2cc8ea83bd5421726c956e",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/carbon-measurement-response-rejected.json").toUTF8.data.toList⟩
+
+private def calibratedWaterTrial (trace : Original) :=
+  trial? waterSelection calibratedWaterMeasurement protocol configuration waterRequest trace
+
+private def calibratedCarbonTrial :=
+  trial? carbonSelection calibratedCarbonMeasurement protocol configuration carbonRequest carbonTrajectory
+
+private def adverseCarbonTrial :=
+  trial? carbonSelection adverseCarbonMeasurement protocol configuration carbonRequest carbonTrajectory
+
+private def pairedFieldReviews (water carbon : Option Trial) :
+    Option ((Band × Decision × Decision × Decision) × (Band × Decision × Decision × Decision) × Decision) := do
+  let registered ← (WaterCarbonFeedbackRuns.check (← water) (← carbon) modelOriginal).toOption
+  let project (review : WaterCarbonFeedbackField.Review) :=
+    (review.observation, review.model.decision, review.measurementDecision, review.decision)
+  return (project (WaterCarbonFeedbackField.review registered .water),
+    project (WaterCarbonFeedbackField.review registered .carbon), WaterCarbonFeedbackField.pairDecision registered)
+
+#guard pairedFieldReviews (calibratedWaterTrial waterTrajectory) calibratedCarbonTrial = some
+  (((-1, 5), .within, .within, .within), ((-4, 2), .within, .within, .within), .within)
+
+#guard pairedFieldReviews waterResult carbonResult = some
+  (((1, 8), .within, .unresolved, .unresolved), ((1, 8), .within, .unresolved, .unresolved), .unresolved)
+
+#guard pairedFieldReviews (calibratedWaterTrial alteredTrace) calibratedCarbonTrial = some
+  (((-1, 5), .unresolved, .unresolved, .unresolved), ((-4, 2), .within, .within, .within), .unresolved)
+
+#guard pairedFieldReviews (calibratedWaterTrial stoppedTrace) calibratedCarbonTrial = some
+  (((-1, 5), .unresolved, .unresolved, .unresolved), ((-4, 2), .within, .within, .within), .unresolved)
+
+#guard pairedFieldReviews (calibratedWaterTrial stoppedTrace) adverseCarbonTrial = some
+  (((-1, 5), .unresolved, .unresolved, .unresolved), ((8, 14), .within, .rejected, .rejected), .rejected)
+
+#guard pairedFieldReviews excludingWaterTrial excludingCarbonTrial = some
+  (((1, 8), .rejected, .unresolved, .rejected), ((1, 8), .within, .unresolved, .unresolved), .rejected)
+
+#guard (trial? waterSelection calibratedCarbonMeasurement protocol configuration waterRequest waterTrajectory).isNone
+
+#eval "Water–Carbon verified original calibrated field pairs, scoped model and field decisions, and cross-control refusal"
 
 private def pathStop (segment : Segment) : Option (Stop × Nat × Option ℚ) := do
   let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
@@ -611,5 +664,10 @@ theorem original_baseline_has_solution_through_horizon :
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackResponse.roleBands_sound
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackResponse.review_enclosure_sound
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackResponse.review_decision_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedback.responseDecision_rejected_gates
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackField.Readings.response_enclosed
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackField.review_within_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackField.pair_within_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackField.measurement_rejected_sound
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
