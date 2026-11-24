@@ -1,0 +1,5 @@
+theorem unsupported_point_refused_on_unchanged_fit :
+    decisionForSubmission = none := by
+  simp [decisionForSubmission, indistinguishable_readouts_preserve_both_histories, submittedDecision]
+
+#print axioms unsupported_point_refused_on_unchanged_fit

@@ -1,0 +1,15 @@
+{
+  "amended": "gradual",
+  "amended_claim_sha256": "sha256:01d0581ef2a7d09828fd9fbce7e2f944e9af808a60bdf940ed5be905e7cafe23",
+  "base_claim_sha256": "sha256:2b44e03c9da9447a7068ecfcdbbf3fafe84244bdb0711fce1bae24e220714bd2",
+  "field": [
+    "point"
+  ],
+  "format": "geolean-registered-identification-point-control/1",
+  "original": null,
+  "unchanged_typed_fixture": {
+    "bytes": 43187,
+    "path": "tests/lean/accept/RegisteredSharedAge.lean",
+    "sha256": "sha256:3ef60732d8a85ca1cc2102a98cc15977fad4b60d2ae812107cab992748659dbd"
+  }
+}
