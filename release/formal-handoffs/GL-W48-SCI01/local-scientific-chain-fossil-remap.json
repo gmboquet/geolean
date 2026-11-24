@@ -1,0 +1,417 @@
+{
+  "depends_on": [
+    "GL-W48-SCI01-CHANGE-06"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "input_and_control_roster": {
+    "cases": {
+      "belowLimit": {
+        "declared_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "likelihoods_agree": true,
+        "mapped_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "mass": "0",
+        "point_detection_probability": "1/8",
+        "point_or_band": [
+          2,
+          2
+        ]
+      },
+      "classError": {
+        "declared_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "likelihoods_agree": true,
+        "mapped_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "mass": "147/2048",
+        "point_detection_probability": "1/8",
+        "point_or_band": [
+          2,
+          2
+        ]
+      },
+      "countBand": {
+        "declared_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "likelihoods_agree": true,
+        "mapped_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "mass": "161/2048",
+        "point_detection_probability": "1/8",
+        "point_or_band": [
+          2,
+          3
+        ]
+      },
+      "foreignInterval": {
+        "declared_interval": [
+          "11/2",
+          "13/2"
+        ],
+        "likelihoods_agree": true,
+        "mapped_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "mass": "147/2048",
+        "point_detection_probability": "1/8",
+        "point_or_band": [
+          2,
+          2
+        ]
+      },
+      "original": {
+        "declared_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "likelihoods_agree": true,
+        "mapped_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "mass": "147/2048",
+        "point_detection_probability": "1/8",
+        "point_or_band": [
+          2,
+          2
+        ]
+      },
+      "wrongLikelihood": {
+        "declared_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "likelihoods_agree": false,
+        "mapped_interval": [
+          "9/2",
+          "11/2"
+        ],
+        "mass": "147/2048",
+        "point_detection_probability": "1/8",
+        "point_or_band": [
+          2,
+          2
+        ]
+      },
+      "zero": {
+        "declared_interval": [
+          "1/2",
+          "3/2"
+        ],
+        "likelihoods_agree": true,
+        "mapped_interval": [
+          "1/2",
+          "3/2"
+        ],
+        "mass": "3773/4096",
+        "point_detection_probability": "1/8",
+        "point_or_band": [
+          0,
+          0
+        ]
+      }
+    },
+    "originals": {
+      "belowLimitBranch2": {
+        "bytes": 4419,
+        "sha256": "sha256:495ff30ae90293fada138fcaa3bb5c06f8026387f3979bd81baec2a58e228efb"
+      },
+      "belowLimitRequest": {
+        "bytes": 572,
+        "sha256": "sha256:0d229f5486862634de819c65ffce582e2f78f8faeb07eb07d087e4636fcfac51"
+      },
+      "belowLimitSampling": {
+        "bytes": 890,
+        "sha256": "sha256:0dc3418c27741193bdf206c682b261b7fe12e25e3e2620e45e5f4f599fb30efd"
+      },
+      "belowLimitSource": {
+        "bytes": 20625,
+        "sha256": "sha256:0616536f24d386b776f4134e0372309ae30c0ba175e20c4ec17865e0d456f185"
+      },
+      "classErrorBranch2": {
+        "bytes": 4419,
+        "sha256": "sha256:ff0a887cf4536befd71f9661c2e614ca26daeec65ac1f89e478dfe6ccbc83bb8"
+      },
+      "classErrorBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:0cf3c21b684a818748ae23fee258da5d872150a05eb8109f8094efda67ed258f"
+      },
+      "classErrorFossilRemap": {
+        "bytes": 998,
+        "sha256": "sha256:9b1d62ecddf4ed981834a4a54ed72cf78be11f7f08cbbc0b260a42ac0b3af6cf"
+      },
+      "classErrorFossilTarget": {
+        "bytes": 1097,
+        "sha256": "sha256:450b5c3c15187be659775a84b6ec9946313c44e3b7e868e78e04e9a59ce681e7"
+      },
+      "classErrorRequest": {
+        "bytes": 572,
+        "sha256": "sha256:3324d95d73a70a35480e7794a178056a2ee79574e5809d63fed922c67f4b6be7"
+      },
+      "classErrorSampling": {
+        "bytes": 890,
+        "sha256": "sha256:834c170c600d979415865176a98a92589204e90b707271ed99b448d8bec38712"
+      },
+      "classErrorSource": {
+        "bytes": 20625,
+        "sha256": "sha256:1d4fef63a5d7ecc717e49590ddb234d54458bb5e0bf3a4001e870c4a4bac15fe"
+      },
+      "classErrorStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:a7cf9b93740e50e2dc7ce0df91b86d602d5f71b2dcbcceceb7b9cf9e67011c9a"
+      },
+      "countBandBranch2": {
+        "bytes": 4419,
+        "sha256": "sha256:b2bdf4478b86f3657a6ef37a8107fee681a872a1c4040e32b5d99ca28ad66926"
+      },
+      "countBandBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:86c8f323123aefcf3f4ef122c6e38a839325870e94901ec9db05eec358252d7b"
+      },
+      "countBandFossilRemap": {
+        "bytes": 998,
+        "sha256": "sha256:116cd0b88bd22cfabf8b9757b8fdc65af05f9316035bd9d9d78aa0a7a18f88d5"
+      },
+      "countBandFossilTarget": {
+        "bytes": 1097,
+        "sha256": "sha256:7793d8284ab9a00edd1020b4c3adb0494feaa2e8c8bbd55d8b0a837c4f1df09f"
+      },
+      "countBandRequest": {
+        "bytes": 572,
+        "sha256": "sha256:4ee0c47fea873de53a0218c03e352854c152837c37c287dff99f6c2b368e1403"
+      },
+      "countBandSampling": {
+        "bytes": 890,
+        "sha256": "sha256:6bdc49343a14a6dbab032cbf3a84ad93278f219a531b72e29efdbe6102a15725"
+      },
+      "countBandSource": {
+        "bytes": 20625,
+        "sha256": "sha256:e1e654ccb0fd32572e8b8b75829bf0678ebf6313a886fac707290baed8167807"
+      },
+      "countBandStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:806d36920c2592cc7b40bcc331ed80f12a175203432350fa7999faff1c8dde0e"
+      },
+      "foreignIntervalBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:b4bdf48407f664d5daa0f564d586ba4caac084e3c330e4bb3d9650346ceabf50"
+      },
+      "foreignIntervalRequest": {
+        "bytes": 572,
+        "sha256": "sha256:61ed32aad6d9dbc83807943a6ea563ab421870f730d2ce4b4e7c6a436447e6aa"
+      },
+      "foreignIntervalSampling": {
+        "bytes": 890,
+        "sha256": "sha256:45e09f1599f0a908baadc39083cfa400c272f247146c26bd9dded43eafc70615"
+      },
+      "foreignIntervalSource": {
+        "bytes": 20625,
+        "sha256": "sha256:58e9b4b745301f8bd966acf6afb7401e2ed7db8ae5a81be62933aafac73e2173"
+      },
+      "originalBranch0": {
+        "bytes": 913,
+        "sha256": "sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b"
+      },
+      "originalBranch1": {
+        "bytes": 4241,
+        "sha256": "sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d"
+      },
+      "originalBranch2": {
+        "bytes": 4419,
+        "sha256": "sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1"
+      },
+      "originalBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc"
+      },
+      "originalChronologyRemap": {
+        "bytes": 578,
+        "sha256": "sha256:5fa46be3f593bbb8fd04a8ffd7f37eda0260412a21a65fd3779a51bdb8a946b7"
+      },
+      "originalFossilRemap": {
+        "bytes": 998,
+        "sha256": "sha256:98f458753466ebc6fa5dffc3fb7b27c56eb27633a8f4cefb08d36164f3b0f2c2"
+      },
+      "originalFossilTarget": {
+        "bytes": 1097,
+        "sha256": "sha256:8fa5fc3464565a9ab5c0b8ec7195e39e2380e5b9f1bef856a46e42f1f091e380"
+      },
+      "originalRequest": {
+        "bytes": 572,
+        "sha256": "sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2"
+      },
+      "originalSampling": {
+        "bytes": 890,
+        "sha256": "sha256:6465ee3081f7f04db706cd32b96ad457b038d783b392a426371e3b049b34dd52"
+      },
+      "originalSource": {
+        "bytes": 28210,
+        "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+      },
+      "originalStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:69c82e37e8aa39b4a15bb70441af1e51691499567dfe64b1aea99f5accb3bbd8"
+      },
+      "wrongLikelihoodBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:4d69e828727697535b3ddcfb7eb4f88178bc889c2c624ef148025dcc313c1613"
+      },
+      "wrongLikelihoodFossilRemap": {
+        "bytes": 998,
+        "sha256": "sha256:cfc3b0dcfec6b707dacada5f9d612eb0d6284967a434d3591075692b6d94ea8e"
+      },
+      "wrongLikelihoodFossilTarget": {
+        "bytes": 1097,
+        "sha256": "sha256:09b6ab947a3b89db0728391f0eb1e13b90075638b5c43eb20c9eb0b21567e8b0"
+      },
+      "wrongLikelihoodRequest": {
+        "bytes": 572,
+        "sha256": "sha256:f37ea841387ecb67892fbc39ec962caead0fdac673e0848c16ae35030452dc1a"
+      },
+      "wrongLikelihoodSampling": {
+        "bytes": 890,
+        "sha256": "sha256:a18c2c3d1a0fcfa08a8102dff1a1994460ff75372521eff5ea44ddde49f6bc15"
+      },
+      "wrongLikelihoodSource": {
+        "bytes": 20625,
+        "sha256": "sha256:b2dfe60d0de5a1a9e004f895033f7efd8469a8a8b42659409ab015ae4084fc4b"
+      },
+      "wrongLikelihoodStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:9bb741f1e538815ce40bc5a5fdd76da4467ff5bffd7e189b4dd2930367a49d72"
+      },
+      "zeroBranch2": {
+        "bytes": 4374,
+        "sha256": "sha256:23d3e65e5f39939fd5bf67aa97414ee960afb95616d884883e68fdb20b75a70a"
+      },
+      "zeroBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:38a044b82ff3bf57302a2dc4c103c298091d4cdc2807c2228ba5615cbc7d41e4"
+      },
+      "zeroFossilRemap": {
+        "bytes": 953,
+        "sha256": "sha256:34a9fb7c8b925b9e7653fd7fda31e4ad06727f89e9e90508299418cb0801f329"
+      },
+      "zeroFossilTarget": {
+        "bytes": 1052,
+        "sha256": "sha256:49940ab9ebdb7b5e8da5c812c09066ed87523022840f90f9ac13a5f8ffec52ad"
+      },
+      "zeroRequest": {
+        "bytes": 572,
+        "sha256": "sha256:6fb4b530cf397ffa80051c597983a4241bf3f17749f7b4e01b2603d7fe2be569"
+      },
+      "zeroSampling": {
+        "bytes": 890,
+        "sha256": "sha256:ea309dbbcaf129a9f01407748735dbdf1a7b6a97ea9003129b3d24473d2468b7"
+      },
+      "zeroSource": {
+        "bytes": 20580,
+        "sha256": "sha256:2544d12eb215c92300c7f51fd42c667c2401ce0bca961e82ee88b0c1b8d8ae45"
+      },
+      "zeroStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:561257e122ee3bf2cba962d4c882cd9fb569e31372f94f00d404f763dd461a3c"
+      }
+    }
+  },
+  "next": {
+    "execute": "Bind the original finite historical inverse and its held-out rational predictions under the verified forcing and chronology. Recover the exact normalized inference state. Keep posterior scope and the subsequent retained-world calculation distinct.",
+    "task": "GL-W48-SCI01-CHANGE-08"
+  },
+  "observed": {
+    "changed_originals": {
+      "belowLimit": {
+        "fossil_binding_passed": false,
+        "parent_bindings_passed": true
+      },
+      "classError": {
+        "fossil_binding_passed": false,
+        "parent_bindings_passed": true
+      },
+      "countBand": {
+        "fossil_binding_passed": false,
+        "parent_bindings_passed": true
+      },
+      "foreignInterval": {
+        "fossil_binding_passed": false,
+        "parent_bindings_passed": true
+      },
+      "wrongLikelihood": {
+        "fossil_binding_passed": false,
+        "parent_bindings_passed": true
+      }
+    },
+    "original": {
+      "count": 2,
+      "mapped_interval": [
+        "9/2",
+        "11/2"
+      ],
+      "mass": "147/2048"
+    },
+    "registered_zero": {
+      "count": 0,
+      "mapped_interval": [
+        "1/2",
+        "3/2"
+      ],
+      "mass": "3773/4096"
+    }
+  },
+  "prior_binding": {
+    "bytes": 30390,
+    "path": "release/formal-handoffs/GL-W48-SCI01/local-scientific-chain-dated-calibration.json",
+    "sha256": "sha256:f7179c0df5c61ad52e1c9a607d67744540b18f9cabbebdef5cf6be12c31f5044"
+  },
+  "remaining": [
+    "Empirical validity of the declared fossil observation law, independently acquired measurements and likelihood bytes.",
+    "Compatibility for unselected fossil observations and withheld count-band routes.",
+    "Original historical inverse and world reconstruction, native multirate error, and installed full-chain replay."
+  ],
+  "result": "Reconstruct the selected recovered withheld fossil count mass from the original finite model and its taxonomy, then bind the original likelihood identity and exact affine structural interval to the independent historical discriminator.",
+  "scope": "Selected point-count route, bounded latent roster, and declared finite law. Zero pools all counts below the registered detection limit and requires an absent classification. Positive points must meet the limit and each exact class-proportion error bound, including the unknown class. Canonical digests bind the selected measurement, remap, likelihood role and discriminator. The local archive is a synthetic example.",
+  "source": {
+    "bytes": 62349,
+    "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+    "sha256": "sha256:aa881b8938b98c74b61ab50b8281182b6fae2e5add341cf5fc53cae48002d1e2"
+  },
+  "task": "GL-W48-SCI01-CHANGE-07",
+  "verification": {
+    "build_diagnostics_sha256": "sha256:64b9640797e9e096f006c75efe536c1b21bc7b70db7ae55688f1939c31206c71",
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "command": "lake --no-ansi build +GeoLean.Proof.ScientificChainSource",
+    "compiled_object_sha256": "sha256:a76fad35d88421e90fbec3d101eaaa97481537d0e30f25cf67c8c7752683d6a0",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "named_axioms": {
+      "GeoLean.Proof.ScientificChainSource.CheckedFossil.source_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "run_command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 --root=\"$SCOPE\" -o \"$SCOPE/ScientificChainFossilCheck.olean\" \"$SCOPE/ScientificChainFossilCheck.lean\"",
+    "run_diagnostics_sha256": "sha256:6fc1dccb863341062da3785dcb0b328a84b8e6238e00477866596fb90c2934c7",
+    "run_object_sha256": "sha256:d418dfc54cb5941f7a07d236c023a97df99e2e58b6560b0b0c93448fa5855137",
+    "run_source": "import GeoLean.Proof.ScientificChainSource\n\nopen GeoLean.Wire GeoLean.Proof.ScientificChainSource\ndef bytes (text : String) : List UInt8 := text.toUTF8.data.toList\ndef limits : Limits := \u27e8262144, 64, 500000, 8192\u27e9\n\ndef originalFossilRemap := bytes (include_str \"fossil-originalFossilRemap.json\")\ndef originalFossilRemapPin := \"sha256:98f458753466ebc6fa5dffc3fb7b27c56eb27633a8f4cefb08d36164f3b0f2c2\"\ndef originalFossilTarget := bytes (include_str \"fossil-originalFossilTarget.json\")\ndef originalFossilTargetPin := \"sha256:8fa5fc3464565a9ab5c0b8ec7195e39e2380e5b9f1bef856a46e42f1f091e380\"\ndef originalChronologyRemap := bytes (include_str \"fossil-originalChronologyRemap.json\")\ndef originalChronologyRemapPin := \"sha256:5fa46be3f593bbb8fd04a8ffd7f37eda0260412a21a65fd3779a51bdb8a946b7\"\ndef originalBranch0 := bytes (include_str \"fossil-originalBranch0.json\")\ndef originalBranch0Pin := \"sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b\"\ndef originalBranch1 := bytes (include_str \"fossil-originalBranch1.json\")\ndef originalBranch1Pin := \"sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d\"\ndef originalBranch2 := bytes (include_str \"fossil-originalBranch2.json\")\ndef originalBranch2Pin := \"sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1\"\ndef originalBranch3 := bytes (include_str \"fossil-originalBranch3.json\")\ndef originalBranch3Pin := \"sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc\"\ndef originalSampling := bytes (include_str \"fossil-originalSampling.json\")\ndef originalSamplingPin := \"sha256:6465ee3081f7f04db706cd32b96ad457b038d783b392a426371e3b049b34dd52\"\ndef originalStructure := bytes (include_str \"fossil-originalStructure.json\")\ndef originalStructurePin := \"sha256:69c82e37e8aa39b4a15bb70441af1e51691499567dfe64b1aea99f5accb3bbd8\"\ndef originalSource := bytes (include_str \"fossil-originalSource.json\")\ndef originalSourcePin := \"sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b\"\ndef originalRequest := bytes (include_str \"fossil-originalRequest.json\")\ndef originalRequestPin := \"sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2\"\ndef zeroFossilRemap := bytes (include_str \"fossil-zeroFossilRemap.json\")\ndef zeroFossilRemapPin := \"sha256:34a9fb7c8b925b9e7653fd7fda31e4ad06727f89e9e90508299418cb0801f329\"\ndef zeroFossilTarget := bytes (include_str \"fossil-zeroFossilTarget.json\")\ndef zeroFossilTargetPin := \"sha256:49940ab9ebdb7b5e8da5c812c09066ed87523022840f90f9ac13a5f8ffec52ad\"\ndef zeroChronologyRemap := originalChronologyRemap\ndef zeroChronologyRemapPin := originalChronologyRemapPin\ndef zeroBranch0 := originalBranch0\ndef zeroBranch0Pin := originalBranch0Pin\ndef zeroBranch1 := originalBranch1\ndef zeroBranch1Pin := originalBranch1Pin\ndef zeroBranch2 := bytes (include_str \"fossil-zeroBranch2.json\")\ndef zeroBranch2Pin := \"sha256:23d3e65e5f39939fd5bf67aa97414ee960afb95616d884883e68fdb20b75a70a\"\ndef zeroBranch3 := bytes (include_str \"fossil-zeroBranch3.json\")\ndef zeroBranch3Pin := \"sha256:38a044b82ff3bf57302a2dc4c103c298091d4cdc2807c2228ba5615cbc7d41e4\"\ndef zeroSampling := bytes (include_str \"fossil-zeroSampling.json\")\ndef zeroSamplingPin := \"sha256:ea309dbbcaf129a9f01407748735dbdf1a7b6a97ea9003129b3d24473d2468b7\"\ndef zeroStructure := bytes (include_str \"fossil-zeroStructure.json\")\ndef zeroStructurePin := \"sha256:561257e122ee3bf2cba962d4c882cd9fb569e31372f94f00d404f763dd461a3c\"\ndef zeroSource := bytes (include_str \"fossil-zeroSource.json\")\ndef zeroSourcePin := \"sha256:2544d12eb215c92300c7f51fd42c667c2401ce0bca961e82ee88b0c1b8d8ae45\"\ndef zeroRequest := bytes (include_str \"fossil-zeroRequest.json\")\ndef zeroRequestPin := \"sha256:6fb4b530cf397ffa80051c597983a4241bf3f17749f7b4e01b2603d7fe2be569\"\ndef classErrorFossilRemap := bytes (include_str \"fossil-classErrorFossilRemap.json\")\ndef classErrorFossilRemapPin := \"sha256:9b1d62ecddf4ed981834a4a54ed72cf78be11f7f08cbbc0b260a42ac0b3af6cf\"\ndef classErrorFossilTarget := bytes (include_str \"fossil-classErrorFossilTarget.json\")\ndef classErrorFossilTargetPin := \"sha256:450b5c3c15187be659775a84b6ec9946313c44e3b7e868e78e04e9a59ce681e7\"\ndef classErrorChronologyRemap := originalChronologyRemap\ndef classErrorChronologyRemapPin := originalChronologyRemapPin\ndef classErrorBranch0 := originalBranch0\ndef classErrorBranch0Pin := originalBranch0Pin\ndef classErrorBranch1 := originalBranch1\ndef classErrorBranch1Pin := originalBranch1Pin\ndef classErrorBranch2 := bytes (include_str \"fossil-classErrorBranch2.json\")\ndef classErrorBranch2Pin := \"sha256:ff0a887cf4536befd71f9661c2e614ca26daeec65ac1f89e478dfe6ccbc83bb8\"\ndef classErrorBranch3 := bytes (include_str \"fossil-classErrorBranch3.json\")\ndef classErrorBranch3Pin := \"sha256:0cf3c21b684a818748ae23fee258da5d872150a05eb8109f8094efda67ed258f\"\ndef classErrorSampling := bytes (include_str \"fossil-classErrorSampling.json\")\ndef classErrorSamplingPin := \"sha256:834c170c600d979415865176a98a92589204e90b707271ed99b448d8bec38712\"\ndef classErrorStructure := bytes (include_str \"fossil-classErrorStructure.json\")\ndef classErrorStructurePin := \"sha256:a7cf9b93740e50e2dc7ce0df91b86d602d5f71b2dcbcceceb7b9cf9e67011c9a\"\ndef classErrorSource := bytes (include_str \"fossil-classErrorSource.json\")\ndef classErrorSourcePin := \"sha256:1d4fef63a5d7ecc717e49590ddb234d54458bb5e0bf3a4001e870c4a4bac15fe\"\ndef classErrorRequest := bytes (include_str \"fossil-classErrorRequest.json\")\ndef classErrorRequestPin := \"sha256:3324d95d73a70a35480e7794a178056a2ee79574e5809d63fed922c67f4b6be7\"\ndef belowLimitFossilRemap := originalFossilRemap\ndef belowLimitFossilRemapPin := originalFossilRemapPin\ndef belowLimitFossilTarget := originalFossilTarget\ndef belowLimitFossilTargetPin := originalFossilTargetPin\ndef belowLimitChronologyRemap := originalChronologyRemap\ndef belowLimitChronologyRemapPin := originalChronologyRemapPin\ndef belowLimitBranch0 := originalBranch0\ndef belowLimitBranch0Pin := originalBranch0Pin\ndef belowLimitBranch1 := originalBranch1\ndef belowLimitBranch1Pin := originalBranch1Pin\ndef belowLimitBranch2 := bytes (include_str \"fossil-belowLimitBranch2.json\")\ndef belowLimitBranch2Pin := \"sha256:495ff30ae90293fada138fcaa3bb5c06f8026387f3979bd81baec2a58e228efb\"\ndef belowLimitBranch3 := originalBranch3\ndef belowLimitBranch3Pin := originalBranch3Pin\ndef belowLimitSampling := bytes (include_str \"fossil-belowLimitSampling.json\")\ndef belowLimitSamplingPin := \"sha256:0dc3418c27741193bdf206c682b261b7fe12e25e3e2620e45e5f4f599fb30efd\"\ndef belowLimitStructure := originalStructure\ndef belowLimitStructurePin := originalStructurePin\ndef belowLimitSource := bytes (include_str \"fossil-belowLimitSource.json\")\ndef belowLimitSourcePin := \"sha256:0616536f24d386b776f4134e0372309ae30c0ba175e20c4ec17865e0d456f185\"\ndef belowLimitRequest := bytes (include_str \"fossil-belowLimitRequest.json\")\ndef belowLimitRequestPin := \"sha256:0d229f5486862634de819c65ffce582e2f78f8faeb07eb07d087e4636fcfac51\"\ndef wrongLikelihoodFossilRemap := bytes (include_str \"fossil-wrongLikelihoodFossilRemap.json\")\ndef wrongLikelihoodFossilRemapPin := \"sha256:cfc3b0dcfec6b707dacada5f9d612eb0d6284967a434d3591075692b6d94ea8e\"\ndef wrongLikelihoodFossilTarget := bytes (include_str \"fossil-wrongLikelihoodFossilTarget.json\")\ndef wrongLikelihoodFossilTargetPin := \"sha256:09b6ab947a3b89db0728391f0eb1e13b90075638b5c43eb20c9eb0b21567e8b0\"\ndef wrongLikelihoodChronologyRemap := originalChronologyRemap\ndef wrongLikelihoodChronologyRemapPin := originalChronologyRemapPin\ndef wrongLikelihoodBranch0 := originalBranch0\ndef wrongLikelihoodBranch0Pin := originalBranch0Pin\ndef wrongLikelihoodBranch1 := originalBranch1\ndef wrongLikelihoodBranch1Pin := originalBranch1Pin\ndef wrongLikelihoodBranch2 := originalBranch2\ndef wrongLikelihoodBranch2Pin := originalBranch2Pin\ndef wrongLikelihoodBranch3 := bytes (include_str \"fossil-wrongLikelihoodBranch3.json\")\ndef wrongLikelihoodBranch3Pin := \"sha256:4d69e828727697535b3ddcfb7eb4f88178bc889c2c624ef148025dcc313c1613\"\ndef wrongLikelihoodSampling := bytes (include_str \"fossil-wrongLikelihoodSampling.json\")\ndef wrongLikelihoodSamplingPin := \"sha256:a18c2c3d1a0fcfa08a8102dff1a1994460ff75372521eff5ea44ddde49f6bc15\"\ndef wrongLikelihoodStructure := bytes (include_str \"fossil-wrongLikelihoodStructure.json\")\ndef wrongLikelihoodStructurePin := \"sha256:9bb741f1e538815ce40bc5a5fdd76da4467ff5bffd7e189b4dd2930367a49d72\"\ndef wrongLikelihoodSource := bytes (include_str \"fossil-wrongLikelihoodSource.json\")\ndef wrongLikelihoodSourcePin := \"sha256:b2dfe60d0de5a1a9e004f895033f7efd8469a8a8b42659409ab015ae4084fc4b\"\ndef wrongLikelihoodRequest := bytes (include_str \"fossil-wrongLikelihoodRequest.json\")\ndef wrongLikelihoodRequestPin := \"sha256:f37ea841387ecb67892fbc39ec962caead0fdac673e0848c16ae35030452dc1a\"\ndef foreignIntervalFossilRemap := originalFossilRemap\ndef foreignIntervalFossilRemapPin := originalFossilRemapPin\ndef foreignIntervalFossilTarget := originalFossilTarget\ndef foreignIntervalFossilTargetPin := originalFossilTargetPin\ndef foreignIntervalChronologyRemap := originalChronologyRemap\ndef foreignIntervalChronologyRemapPin := originalChronologyRemapPin\ndef foreignIntervalBranch0 := originalBranch0\ndef foreignIntervalBranch0Pin := originalBranch0Pin\ndef foreignIntervalBranch1 := originalBranch1\ndef foreignIntervalBranch1Pin := originalBranch1Pin\ndef foreignIntervalBranch2 := originalBranch2\ndef foreignIntervalBranch2Pin := originalBranch2Pin\ndef foreignIntervalBranch3 := bytes (include_str \"fossil-foreignIntervalBranch3.json\")\ndef foreignIntervalBranch3Pin := \"sha256:b4bdf48407f664d5daa0f564d586ba4caac084e3c330e4bb3d9650346ceabf50\"\ndef foreignIntervalSampling := bytes (include_str \"fossil-foreignIntervalSampling.json\")\ndef foreignIntervalSamplingPin := \"sha256:45e09f1599f0a908baadc39083cfa400c272f247146c26bd9dded43eafc70615\"\ndef foreignIntervalStructure := originalStructure\ndef foreignIntervalStructurePin := originalStructurePin\ndef foreignIntervalSource := bytes (include_str \"fossil-foreignIntervalSource.json\")\ndef foreignIntervalSourcePin := \"sha256:58e9b4b745301f8bd966acf6afb7401e2ed7db8ae5a81be62933aafac73e2173\"\ndef foreignIntervalRequest := bytes (include_str \"fossil-foreignIntervalRequest.json\")\ndef foreignIntervalRequestPin := \"sha256:61ed32aad6d9dbc83807943a6ea563ab421870f730d2ce4b4e7c6a436447e6aa\"\ndef countBandFossilRemap := bytes (include_str \"fossil-countBandFossilRemap.json\")\ndef countBandFossilRemapPin := \"sha256:116cd0b88bd22cfabf8b9757b8fdc65af05f9316035bd9d9d78aa0a7a18f88d5\"\ndef countBandFossilTarget := bytes (include_str \"fossil-countBandFossilTarget.json\")\ndef countBandFossilTargetPin := \"sha256:7793d8284ab9a00edd1020b4c3adb0494feaa2e8c8bbd55d8b0a837c4f1df09f\"\ndef countBandChronologyRemap := originalChronologyRemap\ndef countBandChronologyRemapPin := originalChronologyRemapPin\ndef countBandBranch0 := originalBranch0\ndef countBandBranch0Pin := originalBranch0Pin\ndef countBandBranch1 := originalBranch1\ndef countBandBranch1Pin := originalBranch1Pin\ndef countBandBranch2 := bytes (include_str \"fossil-countBandBranch2.json\")\ndef countBandBranch2Pin := \"sha256:b2bdf4478b86f3657a6ef37a8107fee681a872a1c4040e32b5d99ca28ad66926\"\ndef countBandBranch3 := bytes (include_str \"fossil-countBandBranch3.json\")\ndef countBandBranch3Pin := \"sha256:86c8f323123aefcf3f4ef122c6e38a839325870e94901ec9db05eec358252d7b\"\ndef countBandSampling := bytes (include_str \"fossil-countBandSampling.json\")\ndef countBandSamplingPin := \"sha256:6bdc49343a14a6dbab032cbf3a84ad93278f219a531b72e29efdbe6102a15725\"\ndef countBandStructure := bytes (include_str \"fossil-countBandStructure.json\")\ndef countBandStructurePin := \"sha256:806d36920c2592cc7b40bcc331ed80f12a175203432350fa7999faff1c8dde0e\"\ndef countBandSource := bytes (include_str \"fossil-countBandSource.json\")\ndef countBandSourcePin := \"sha256:e1e654ccb0fd32572e8b8b75829bf0678ebf6313a886fac707290baed8167807\"\ndef countBandRequest := bytes (include_str \"fossil-countBandRequest.json\")\ndef countBandRequestPin := \"sha256:4ee0c47fea873de53a0218c03e352854c152837c37c287dff99f6c2b368e1403\"\n\ndef hashBytes (input : List UInt8) : String :=\n  (([(originalFossilRemap, originalFossilRemapPin), (originalFossilTarget, originalFossilTargetPin), (originalChronologyRemap, originalChronologyRemapPin), (originalBranch0, originalBranch0Pin), (originalBranch1, originalBranch1Pin), (originalBranch2, originalBranch2Pin), (originalBranch3, originalBranch3Pin), (originalSampling, originalSamplingPin), (originalStructure, originalStructurePin), (originalSource, originalSourcePin), (originalRequest, originalRequestPin), (zeroFossilRemap, zeroFossilRemapPin), (zeroFossilTarget, zeroFossilTargetPin), (zeroBranch2, zeroBranch2Pin), (zeroBranch3, zeroBranch3Pin), (zeroSampling, zeroSamplingPin), (zeroStructure, zeroStructurePin), (zeroSource, zeroSourcePin), (zeroRequest, zeroRequestPin), (classErrorFossilRemap, classErrorFossilRemapPin), (classErrorFossilTarget, classErrorFossilTargetPin), (classErrorBranch2, classErrorBranch2Pin), (classErrorBranch3, classErrorBranch3Pin), (classErrorSampling, classErrorSamplingPin), (classErrorStructure, classErrorStructurePin), (classErrorSource, classErrorSourcePin), (classErrorRequest, classErrorRequestPin), (belowLimitBranch2, belowLimitBranch2Pin), (belowLimitSampling, belowLimitSamplingPin), (belowLimitSource, belowLimitSourcePin), (belowLimitRequest, belowLimitRequestPin), (wrongLikelihoodFossilRemap, wrongLikelihoodFossilRemapPin), (wrongLikelihoodFossilTarget, wrongLikelihoodFossilTargetPin), (wrongLikelihoodBranch3, wrongLikelihoodBranch3Pin), (wrongLikelihoodSampling, wrongLikelihoodSamplingPin), (wrongLikelihoodStructure, wrongLikelihoodStructurePin), (wrongLikelihoodSource, wrongLikelihoodSourcePin), (wrongLikelihoodRequest, wrongLikelihoodRequestPin), (foreignIntervalBranch3, foreignIntervalBranch3Pin), (foreignIntervalSampling, foreignIntervalSamplingPin), (foreignIntervalSource, foreignIntervalSourcePin), (foreignIntervalRequest, foreignIntervalRequestPin), (countBandFossilRemap, countBandFossilRemapPin), (countBandFossilTarget, countBandFossilTargetPin), (countBandBranch2, countBandBranch2Pin), (countBandBranch3, countBandBranch3Pin), (countBandSampling, countBandSamplingPin), (countBandStructure, countBandStructurePin), (countBandSource, countBandSourcePin), (countBandRequest, countBandRequestPin)].find? fun pair => pair.1 == input).map Prod.snd).getD \"\"\ndef initial (packet selector : List UInt8) (pin : String) : Bool := (do\n  let selected \u2190 bind hashBytes pin packet selector limits 4096\n  let _ \u2190 selected.bindDependencies\n  let _ \u2190 selected.bindUncertainties\n  some ()).isSome\ndef project (packet selector : List UInt8) (pin : String) := do\n  let selected \u2190 bind hashBytes pin packet selector limits 4096\n  let deps \u2190 selected.bindDependencies\n  let uncertainties \u2190 selected.bindUncertainties\n  let checked \u2190 deps.bindFossil uncertainties\n  let p := checked.projection\n  some (p.count, p.countMass, p.mapped.lower, p.mapped.upper)\n\n#guard project originalSource originalRequest originalRequestPin == some (2, 147/2048, 9/2, 11/2)\n#guard project zeroSource zeroRequest zeroRequestPin == some (0, 3773/4096, 1/2, 3/2)\n#eval project originalSource originalRequest originalRequestPin\n#eval project zeroSource zeroRequest zeroRequestPin\n#guard initial classErrorSource classErrorRequest classErrorRequestPin\n#guard !(project classErrorSource classErrorRequest classErrorRequestPin).isSome\n#eval (\"classError\", initial classErrorSource classErrorRequest classErrorRequestPin, (project classErrorSource classErrorRequest classErrorRequestPin).isSome)\n#guard initial belowLimitSource belowLimitRequest belowLimitRequestPin\n#guard !(project belowLimitSource belowLimitRequest belowLimitRequestPin).isSome\n#eval (\"belowLimit\", initial belowLimitSource belowLimitRequest belowLimitRequestPin, (project belowLimitSource belowLimitRequest belowLimitRequestPin).isSome)\n#guard initial wrongLikelihoodSource wrongLikelihoodRequest wrongLikelihoodRequestPin\n#guard !(project wrongLikelihoodSource wrongLikelihoodRequest wrongLikelihoodRequestPin).isSome\n#eval (\"wrongLikelihood\", initial wrongLikelihoodSource wrongLikelihoodRequest wrongLikelihoodRequestPin, (project wrongLikelihoodSource wrongLikelihoodRequest wrongLikelihoodRequestPin).isSome)\n#guard initial foreignIntervalSource foreignIntervalRequest foreignIntervalRequestPin\n#guard !(project foreignIntervalSource foreignIntervalRequest foreignIntervalRequestPin).isSome\n#eval (\"foreignInterval\", initial foreignIntervalSource foreignIntervalRequest foreignIntervalRequestPin, (project foreignIntervalSource foreignIntervalRequest foreignIntervalRequestPin).isSome)\n#guard initial countBandSource countBandRequest countBandRequestPin\n#guard !(project countBandSource countBandRequest countBandRequestPin).isSome\n#eval (\"countBand\", initial countBandSource countBandRequest countBandRequestPin, (project countBandSource countBandRequest countBandRequestPin).isSome)\n\n#print axioms CheckedFossil.source_meaning\n",
+    "run_source_sha256": "sha256:7a3ab0caff3ec62b1701e4f7918e29dbf903b32cd8bf6c9807808f6c29a34afa"
+  }
+}
