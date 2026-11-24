@@ -1,0 +1,148 @@
+{
+  "depends_on": [
+    "GL-W43-SCI02-REPLAY-POSITIVE",
+    "GL-W43-SCI02-FIXTURE-NEGATIVE"
+  ],
+  "development_revision": "c76dfed977b3c761e87865ff52a2eb0cd31769ec",
+  "format": "geolean-local-development-handoff/1",
+  "identical_fixture_values_and_positive_proofs_sha256": "sha256:67ec7994db49efa7cd689bad23679f4c395a890aeaccdf0c9c36d2db788c5752",
+  "observed_fixture": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/QuadraticReactionCoarseGrainingNegative.olean\" tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+    "compiled_object_sha256": "sha256:ba601a6a6f26e2dff515a4c777a8585da60dded414ddd70da1c52cd5f35f23c7",
+    "diagnostics_sha256": "sha256:9baeee443192326a5c2bc2f9deef2b4677a0f107f27ad42b608a2c419b98f37f",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.actual_reduced_report_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.both_independent_resolved_endpoints_are_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.coarse_concentration_radius_retains_both_errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.compatible_outcomes_have_distinct_means": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "path": "tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+      "revision": "60995f2307284754a1b8db970a79794e7de6d149",
+      "sha256": "sha256:5725436805a17aee67ec0d71a453cf00228b577807481c2a94bb8045c278cd22"
+    }
+  },
+  "observed_runtime": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/QuadraticReactionCoarseGrainingNegativeRuntime.olean\" tests/lean/accept/QuadraticReactionCoarseGrainingNegativeRuntime.lean",
+    "compiled_object_sha256": "sha256:069586ecb0469cfbd420360284b94c645bce048ab8aff2f8acc4c6ee66311d48",
+    "diagnostics_sha256": "sha256:3d8a6df9c2a2fb628dfc3a168cba65993570a610eed1c4a7d6c5f96806d661a1",
+    "exact_checks_returned_true": 10,
+    "exit_code": 0,
+    "observed": {
+      "erased_prior_spread": {
+        "checked_expression": "reason selected {original with spreadUpper := 0} report == some .originalMismatch",
+        "checked_expression_sha256": "sha256:dd8a33229e17bf8a85bb31faf4ce8c1c9408653870dc3ce45a564bf5f7a5ee61",
+        "observed_typed_result": "originalMismatch"
+      },
+      "foreign_prior_memory": {
+        "checked_expression": "reason selected {original with priorSpread := ⟨\"foreign-memory\", 14⟩} report ==\n  some .originalMismatch",
+        "checked_expression_sha256": "sha256:a057de25dae7b881c039250cc55c8296bbfbd0ddc03e235bf32de309ce448014",
+        "observed_typed_result": "originalMismatch"
+      },
+      "foreign_reaction_rate": {
+        "checked_expression": "reason selected {original with reaction := {reaction with rate := 1 / 8}} report ==\n  some .originalMismatch",
+        "checked_expression_sha256": "sha256:5361b0c053331409ab3212e97d0ec2d44b791f6d53427413080db2f834f06f52",
+        "observed_typed_result": "originalMismatch"
+      },
+      "omitted_variance_closure": {
+        "checked_expression": "reason selected original {report with errors := {report.errors with closureCenter := 0, closureRadius := 0}} ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:f20c1c03001d1fee2bc71758fec7ea3c03492e9d80fdd579a6c31deabac7dc78",
+        "observed_typed_result": "reportMismatch"
+      },
+      "removed_reaction_product": {
+        "checked_expression": "reason selected original {report with state := {report.state with product := 3}} ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:7bba2d108e93908e9bdc9888e8450b1731550441bec1546d6e09962c15054581",
+        "observed_typed_result": "reportMismatch"
+      },
+      "selected_bound_one_eighth": {
+        "checked_expression": "reason {selected with maximumMeanError := 1 / 8} original report ==\n  some .requestedAccuracyExceeded",
+        "checked_expression_sha256": "sha256:8840b1811bc5d4fd202d1a363e8291f26473dffbdcf8c79c824708de0604bd0e",
+        "observed_typed_result": "requestedAccuracyExceeded"
+      },
+      "shorter_duration_domain": {
+        "checked_expression": "reason {selected with domain := {selected.domain with maximumDuration := 1 / 2}} original report ==\n  some .outsideDeclaredDomain",
+        "checked_expression_sha256": "sha256:98d2997727cc66b8f41aac5a5f48670e861208f142ac75c5a69808d1a848c2ae",
+        "observed_typed_result": "outsideDeclaredDomain"
+      },
+      "smaller_coefficient_domain": {
+        "checked_expression": "reason {selected with domain := {selected.domain with maximumCoefficient := 1 / 8}} original report ==\n  some .outsideDeclaredDomain",
+        "checked_expression_sha256": "sha256:1dc2800e83c0828f05f44a731c4302c95f91818657a99d35633c5953877fb4f9",
+        "observed_typed_result": "outsideDeclaredDomain"
+      },
+      "smaller_prior_spread_domain": {
+        "checked_expression": "reason {selected with domain := {selected.domain with maximumPriorSpread := 1}} original report ==\n  some .outsideDeclaredDomain",
+        "checked_expression_sha256": "sha256:953799f2af763ee2887616926516c4451a750d70097825a28a3391cec093ec63",
+        "observed_typed_result": "outsideDeclaredDomain"
+      },
+      "substituted_fine_concentration": {
+        "checked_expression": "reason selected original {report with state := {report.state with concentration := 125 / 82}} ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:f7cabff3848197e7612a706557ce8c2730e8746a330a3e0eeab8228d5da87f61",
+        "observed_typed_result": "reportMismatch"
+      }
+    },
+    "source_generation": {
+      "append": "\n#eval reason selected {original with priorSpread := ⟨\"foreign-memory\", 14⟩} report ==\n  some .originalMismatch\n#eval reason selected {original with spreadUpper := 0} report == some .originalMismatch\n#eval reason selected {original with reaction := {reaction with rate := 1 / 8}} report ==\n  some .originalMismatch\n#eval reason {selected with domain := {selected.domain with maximumDuration := 1 / 2}} original report ==\n  some .outsideDeclaredDomain\n#eval reason {selected with domain := {selected.domain with maximumCoefficient := 1 / 8}} original report ==\n  some .outsideDeclaredDomain\n#eval reason {selected with domain := {selected.domain with maximumPriorSpread := 1}} original report ==\n  some .outsideDeclaredDomain\n#eval reason selected original {report with errors := {report.errors with closureCenter := 0, closureRadius := 0}} ==\n  some .reportMismatch\n#eval reason selected original {report with state := {report.state with product := 3}} ==\n  some .reportMismatch\n#eval reason selected original {report with state := {report.state with concentration := 125 / 82}} ==\n  some .reportMismatch\n#eval reason {selected with maximumMeanError := 1 / 8} original report ==\n  some .requestedAccuracyExceeded\n",
+      "basis_sha256": "sha256:5725436805a17aee67ec0d71a453cf00228b577807481c2a94bb8045c278cd22",
+      "generated_source_sha256": "sha256:6f639998a2b80f01afb2085cdb3e21a3defa07acfb1d3707ceea77fa0d896fac",
+      "insert_before": "end GeoLean.QuadraticReactionCoarseGrainingFixture"
+    }
+  },
+  "original_fixture": {
+    "path": "tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+    "revision": "bfaafc7cb5fba7c84fa5a1e42592aa5b504f4162",
+    "sha256": "sha256:b1cbda8d02b16f8d08fc37b6a1b5f797ee558fdf5dfc47d112bb9b12c0d2e63d"
+  },
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W43-SCI02/local-quadratic-reaction-coarse-graining-replay-positive.json",
+    "revision": "b1bd31e57aff3fd6cae80501902ce80883c28a8b",
+    "sha256": "sha256:1b398ee72a4396343e34c71ca1f58032b2c9b2a25219a5dd98623dcf17893662",
+    "task": "GL-W43-SCI02-REPLAY-POSITIVE"
+  },
+  "retained_premises": [
+    "Independent approval and original scientific case, common units, rate, exact original aggregate state and admitted spread evidence.",
+    "Unequal volumes or rates, successive memory and reconstructed fine states, scale separation and other continuum reduction premises.",
+    "Independent installed GeoLean proof and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+  ],
+  "same_environment_sha256": "sha256:01d4e85fd3c55eefecffc0db530329df2a694f9e2b111554625646946baa57ea",
+  "status": "COMPLETE_SCOPED_NEGATIVE_REPLAY",
+  "task": "GL-W43-SCI02-REPLAY-NEGATIVE",
+  "verified_ready": {
+    "path": "release/formal-handoffs/GL-W43-SCI02/local-quadratic-reaction-coarse-graining-ready.json",
+    "revision": "91291c250139352e30717310c51cb94b92046fe8",
+    "sha256": "sha256:44ea26d0f354ca53f61c65726af5c938a58eb5c114fec4e40caa187eadf3cfe4",
+    "task": "GL-W43-SCI02-READY"
+  }
+}
