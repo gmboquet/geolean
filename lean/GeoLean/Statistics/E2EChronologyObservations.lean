@@ -142,6 +142,12 @@ def calendarYear (age : ℚ) : ℚ := bpYear.toCanonical age
 theorem calendarYear_eq (age : ℚ) : calendarYear age = 1950 - age := by
   simp [calendarYear, bpYear, Axis.toCanonical, Axis.sign, Axis.scale, sub_eq_add_neg]
 
+noncomputable def calendarYearReal (age : ℝ) : ℝ := bpYear.toCanonicalReal age
+
+theorem calendarYearReal_cast (age : ℚ) :
+    calendarYearReal (age : ℝ) = (calendarYear age : ℝ) :=
+  bpYear.toCanonicalReal_rational age
+
 theorem calendar_order (first second : ℚ) :
     calendarYear first < calendarYear second ↔ second < first := by
   simp only [calendarYear_eq]

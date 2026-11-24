@@ -426,6 +426,10 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replay_sound
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replay_likelihood_and_trajectory
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayAgeOrder_sound
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.Group.modelTimeAtBPAgeReal_atAge
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.ProductAgeAxis.sharedModelTimePMF_support
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.registeredProductAgeGroups_sharedModelTimeLaw
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.registeredProductAgeGroups_readingTimes
 #print axioms GeoLean.Dynamics.SharedAgeFitPublication.replay_sound
 #print axioms GeoLean.Dynamics.SharedAgeFitPublication.original_fit_publication
 #print axioms GeoLean.Dynamics.SharedAgeFitPublication.original_registered_fit_publication
