@@ -1,0 +1,380 @@
+{
+  "audit_process": {
+    "command": "Prepend OUTPUT/original and OUTPUT/translated to the pinned Lake LEAN_PATH, then run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/AuditRecoverySedimentFixture.olean tests/lean/support/wildfire_r04_recovery_sediment/AuditRecoverySedimentFixture.lean",
+    "exit_code": 0,
+    "log": {
+      "artifact": "audit.log",
+      "bytes": 8747,
+      "sha256": "sha256:7d2983ca3d98c8e72d6a366462796ab1a9d156dff3fbc9081db4eeefdb02496d"
+    },
+    "output": {
+      "artifact": "AuditRecoverySedimentFixture.olean",
+      "bytes": 66536,
+      "sha256": "sha256:115e84a4364ddcbd88fdebb5ee838a31b962295b724eb2ca3164693c7554d46e"
+    },
+    "source": {
+      "bytes": 3477,
+      "path": "tests/lean/support/wildfire_r04_recovery_sediment/AuditRecoverySedimentFixture.lean",
+      "sha256": "sha256:c0cf7364a77db2f1bf02871606dc4bd53156a60375491e3cb761671d9f44c2ea"
+    }
+  },
+  "candidate_revision": "7bc66b7024a002435bfc9b3e0ea70bf5fb0984d2",
+  "declarations": {
+    "GeoLean.RecoverySedimentAudit.recomputed_gap_violates_end_to_end_balance": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RecoverySedimentAudit.recomputed_gap_violates_end_to_end_balance : GeoLean.RecoverySedimentFixture.altered.report.horizonResidual \u2260\n  (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.input GeoLean.RecoverySedimentFixture.altered.rows).sum -\n        GeoLean.RecoverySedimentFixture.altered.report.totalOutlet -\n      (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.stabilized\n          GeoLean.RecoverySedimentFixture.altered.rows).sum -\n    (GeoLean.RecoverySedimentFixture.altered.origins.finalStock -\n      GeoLean.RecoverySedimentFixture.altered.origins.initialStock)"
+    },
+    "GeoLean.RecoverySedimentAudit.selected_horizon_closes_and_middle_window_fails": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RecoverySedimentAudit.selected_horizon_closes_and_middle_window_fails : GeoLean.RecoverySedimentFixture.original.report.horizonResidual =\n    0 \u2227\n  GeoLean.RecoverySedimentFixture.original.report.horizonWithinTolerance = Bool.true \u2227\n    GeoLean.RecoverySedimentFixture.original.report.allWindowsWithinTolerance = Bool.false"
+    },
+    "GeoLean.RecoverySedimentFixture.exact_linked_rows_admitted": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RecoverySedimentFixture.exact_linked_rows_admitted : (GeoLean.Wildfire.R04.RecoverySediment.check\n      GeoLean.RecoverySedimentFixture.original GeoLean.RecoverySedimentFixture.original).isSome =\n  Bool.true"
+    },
+    "GeoLean.RecoverySedimentFixture.exact_terminal_stock_change_and_outlet": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RecoverySedimentFixture.exact_terminal_stock_change_and_outlet : (List.map\n        GeoLean.Wildfire.R04.RecoverySediment.Window.storageChange GeoLean.RecoverySedimentFixture.original.rows).sum =\n    -2 \u2227\n  (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.outlet GeoLean.RecoverySedimentFixture.original.rows).sum = 12"
+    },
+    "GeoLean.RecoverySedimentFixture.exact_window_and_horizon_balances": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RecoverySedimentFixture.exact_window_and_horizon_balances : List.map\n      GeoLean.Wildfire.R04.RecoverySediment.WindowReport.residual\n      GeoLean.RecoverySedimentFixture.original.report.windows =\n    [0, 1, -1] \u2227\n  List.map GeoLean.Wildfire.R04.RecoverySediment.WindowReport.withinTolerance\n        GeoLean.RecoverySedimentFixture.original.report.windows =\n      [Bool.true, Bool.false, Bool.false] \u2227\n    GeoLean.RecoverySedimentFixture.original.report.horizonResidual = 0 \u2227\n      GeoLean.RecoverySedimentFixture.original.report.horizonWithinTolerance = Bool.true \u2227\n        GeoLean.RecoverySedimentFixture.original.report.allWindowsWithinTolerance = Bool.false"
+    },
+    "GeoLean.RecoverySedimentFixture.recomputed_report_retains_fluxes_and_terminal_stocks": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RecoverySedimentFixture.recomputed_report_retains_fluxes_and_terminal_stocks : List.map\n      GeoLean.Wildfire.R04.RecoverySediment.Window.input GeoLean.RecoverySedimentFixture.altered.rows =\n    List.map GeoLean.Wildfire.R04.RecoverySediment.Window.input GeoLean.RecoverySedimentFixture.original.rows \u2227\n  List.map GeoLean.Wildfire.R04.RecoverySediment.Window.outlet GeoLean.RecoverySedimentFixture.altered.rows =\n      List.map GeoLean.Wildfire.R04.RecoverySediment.Window.outlet GeoLean.RecoverySedimentFixture.original.rows \u2227\n    List.map GeoLean.Wildfire.R04.RecoverySediment.Window.stabilized GeoLean.RecoverySedimentFixture.altered.rows =\n        List.map GeoLean.Wildfire.R04.RecoverySediment.Window.stabilized GeoLean.RecoverySedimentFixture.original.rows \u2227\n      GeoLean.RecoverySedimentFixture.altered.origins.initialStock =\n          GeoLean.RecoverySedimentFixture.original.origins.initialStock \u2227\n        GeoLean.RecoverySedimentFixture.altered.origins.finalStock =\n            GeoLean.RecoverySedimentFixture.original.origins.finalStock \u2227\n          GeoLean.RecoverySedimentFixture.altered.report =\n              GeoLean.Wildfire.R04.RecoverySediment.summarize GeoLean.RecoverySedimentFixture.altered.rows\n                GeoLean.RecoverySedimentFixture.altered.tolerance \u2227\n            GeoLean.RecoverySedimentFixture.altered.report.horizonResidual = 1"
+    },
+    "GeoLean.RecoverySedimentFixture.stock_gap_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RecoverySedimentFixture.stock_gap_refused : (GeoLean.Wildfire.R04.RecoverySediment.check\n      GeoLean.RecoverySedimentFixture.original GeoLean.RecoverySedimentFixture.altered).isNone =\n  Bool.true"
+    },
+    "GeoLean.RecoverySedimentFixture.stock_gap_refused_under_reselection": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.RecoverySedimentFixture.stock_gap_refused_under_reselection : GeoLean.Wildfire.R04.RecoverySediment.follows\n      GeoLean.RecoverySedimentFixture.altered.origins.start GeoLean.RecoverySedimentFixture.altered.origins.initialStock\n      GeoLean.RecoverySedimentFixture.altered.origins.finish GeoLean.RecoverySedimentFixture.altered.origins.finalStock\n      GeoLean.RecoverySedimentFixture.altered.rows =\n    Bool.false \u2227\n  (GeoLean.Wildfire.R04.RecoverySediment.check GeoLean.RecoverySedimentFixture.altered\n        GeoLean.RecoverySedimentFixture.altered).isNone =\n    Bool.true"
+    },
+    "GeoLean.Wildfire.R04.RecoverySediment.Checked.adverse_window_precludes_local_tolerance": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "@GeoLean.Wildfire.R04.RecoverySediment.Checked.adverse_window_precludes_local_tolerance : \u2200\n  {selected received : GeoLean.Wildfire.R04.RecoverySediment.Selection}\n  (checked : GeoLean.Wildfire.R04.RecoverySediment.Checked selected received)\n  {row : GeoLean.Wildfire.R04.RecoverySediment.Window},\n  row \u2208 selected.rows \u2192 selected.tolerance < |row.residual| \u2192 received.report.allWindowsWithinTolerance = Bool.false"
+    },
+    "GeoLean.Wildfire.R04.RecoverySediment.Checked.exact_window_reports": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "@GeoLean.Wildfire.R04.RecoverySediment.Checked.exact_window_reports : \u2200\n  {selected received : GeoLean.Wildfire.R04.RecoverySediment.Selection}\n  (checked : GeoLean.Wildfire.R04.RecoverySediment.Checked selected received),\n  received.report.windows = List.map (fun row => row.summarize selected.tolerance) selected.rows \u2227\n    received.report.totalOutlet = (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.outlet selected.rows).sum"
+    },
+    "GeoLean.Wildfire.R04.RecoverySediment.Checked.horizon_residual_identity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "@GeoLean.Wildfire.R04.RecoverySediment.Checked.horizon_residual_identity : \u2200\n  {selected received : GeoLean.Wildfire.R04.RecoverySediment.Selection}\n  (checked : GeoLean.Wildfire.R04.RecoverySediment.Checked selected received),\n  received.report.horizonResidual =\n    (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.input selected.rows).sum - received.report.totalOutlet -\n        (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.stabilized selected.rows).sum -\n      (selected.origins.finalStock - selected.origins.initialStock)"
+    },
+    "GeoLean.Wildfire.R04.RecoverySediment.check_accepts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Wildfire.R04.RecoverySediment.check_accepts : \u2200\n  (selected received : GeoLean.Wildfire.R04.RecoverySediment.Selection),\n  (GeoLean.Wildfire.R04.RecoverySediment.check selected received).isSome = Bool.true \u2194\n    received = selected \u2227 selected.Valid"
+    },
+    "GeoLean.Wildfire.R04.RecoverySediment.follows_storage_telescopes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "@GeoLean.Wildfire.R04.RecoverySediment.follows_storage_telescopes : \u2200\n  {rows : List GeoLean.Wildfire.R04.RecoverySediment.Window} {time stock finish finalStock : \u211a},\n  GeoLean.Wildfire.R04.RecoverySediment.follows time stock finish finalStock rows = Bool.true \u2192\n    (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.storageChange rows).sum = finalStock - stock"
+    },
+    "GeoLean.Wildfire.R04.RecoverySediment.sum_residual_balance": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Wildfire.R04.RecoverySediment.sum_residual_balance : \u2200\n  (rows : List GeoLean.Wildfire.R04.RecoverySediment.Window),\n  (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.residual rows).sum =\n    (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.input rows).sum -\n          (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.outlet rows).sum -\n        (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.stabilized rows).sum -\n      (List.map GeoLean.Wildfire.R04.RecoverySediment.Window.storageChange rows).sum"
+    }
+  },
+  "depends_on": [
+    "GL-PILOT-WILDFIRE-R04-REPLAY-POSITIVE",
+    "GL-PILOT-WILDFIRE-R04-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "formal_meaning": [
+    "The selected retrospective support and exact role projections retain a contiguous sequence of times and stocks. The original catchment footprint and fraction are premises from independently authenticated sources.",
+    "For one sediment ledger, the fully linked stock differences telescope to final minus initial stock. The proof identifies the horizon residual with total incoming plus mobilized sediment minus outlet and stabilized material and this terminal stock change.",
+    "With the synthetic 5 kg opening and 3 kg closing mobile stocks, total outlet is 12 kg and the horizon residual is zero. Both local residuals +1 kg and -1 kg stay outside the one-half kilogram tolerance.",
+    "A one-kilogram change to the middle opening keeps the first and last stocks and all fluxes fixed. The changed derived report is arithmetically reproducible, but it fails continuity and its summed residual disagrees with the terminal balance."
+  ],
+  "format": "geolean-local-wildfire-r04-recovery-sediment-audit/1",
+  "imports": {
+    "external_bundle_matches": 3074,
+    "external_count": 3074,
+    "external_inventory_sha256": "sha256:786b775310911b883bd8e4d17f2d65c6a6a614552d98a8441a4ed6a5efc2225a",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory.",
+    "owned_count": 11,
+    "owned_inventory_sha256": "sha256:8853cc8352a27fb1168c4455b776d701d394182fb72db3bb73120f549f7718dd",
+    "owned_rebuilt_count": 1,
+    "target_identities": {
+      "GeoLean.Coupling.PostfireRunoffRecovery": {
+        "import_module_count": 3083,
+        "object": {
+          "bytes": 832624,
+          "path": ".lake/build/lib/lean/GeoLean/Coupling/PostfireRunoffRecovery.olean",
+          "sha256": "sha256:7082e929a2eab9308133d2e7f68a18ea14f317694eebac09e353a4d9d151361f"
+        },
+        "setup_import_roster_sha256": "sha256:4b33496260286f86dc1bcf57a02af921360b4ff78097f5a6732f266c9cd51d78",
+        "source": {
+          "bytes": 6137,
+          "path": "lean/GeoLean/Coupling/PostfireRunoffRecovery.lean",
+          "sha256": "sha256:7ba8e376f45a432c7ca0b4be36820d417346788303dca1476d2c86665977e77c"
+        }
+      },
+      "GeoLean.General.ScientificTypes": {
+        "import_module_count": 3082,
+        "object": {
+          "bytes": 4778904,
+          "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+          "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+        },
+        "setup_import_roster_sha256": "sha256:83437f0a586d7e93a41bf0b9d83a3bc3565c8936c6a8d8842adbf2c65c727275",
+        "source": {
+          "bytes": 86502,
+          "path": "lean/GeoLean/General/ScientificTypes.lean",
+          "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        }
+      },
+      "GeoLean.Wildfire.R04.RecoverySediment": {
+        "import_module_count": 3084,
+        "object": {
+          "bytes": 827784,
+          "path": ".lake/build/lib/lean/GeoLean/Wildfire/R04/RecoverySediment.olean",
+          "sha256": "sha256:5871900ceb499263f88b579c59a41ed8810f55b66330b61d75727423d86681ee"
+        },
+        "setup_import_roster_sha256": "sha256:711afe6e3ca059bb4a73736c9b1bb242c39cb5ae6e7879150179bb26358193d0",
+        "source": {
+          "bytes": 7214,
+          "path": "lean/GeoLean/Wildfire/R04/RecoverySediment.lean",
+          "sha256": "sha256:d973de6bd4f60d6da74e7bd84db0dafe8e6c2a5858b1c667f24eae510ae467e3"
+        }
+      }
+    }
+  },
+  "observed": {
+    "selected_original": {
+      "accepted": true,
+      "closing_stock_kg": 3,
+      "exact_report": {
+        "allWindowsWithinTolerance": false,
+        "horizonResidual": 0,
+        "horizonWithinTolerance": true,
+        "totalOutlet": 12,
+        "windows": [
+          {
+            "finish": 1,
+            "outlet": 4,
+            "residual": 0,
+            "start": 0,
+            "withinTolerance": true
+          },
+          {
+            "finish": 2,
+            "outlet": 6,
+            "residual": 1,
+            "start": 1,
+            "withinTolerance": false
+          },
+          {
+            "finish": 3,
+            "outlet": 2,
+            "residual": -1,
+            "start": 2,
+            "withinTolerance": false
+          }
+        ]
+      },
+      "flux_totals_kg": {
+        "incoming": 3,
+        "mobilized": 14,
+        "outlet": 12,
+        "stabilized": 7
+      },
+      "opening_stock_kg": 5,
+      "terminal_minus_initial_stock_kg": -2
+    },
+    "single_receipt_control": {
+      "accepted_under_original": false,
+      "accepted_under_reselection": false,
+      "changed_coordinate": {
+        "field": "opening",
+        "new": 9,
+        "old": 8,
+        "role": "stocks",
+        "window": "window-2"
+      },
+      "changed_fixture": {
+        "bytes": 552,
+        "path": "tests/fixtures/wildfire_r04_recovery_sediment/discontinuous-opening-v1.json",
+        "sha256": "sha256:04e246373bf3660890341854244ab2f5c5d7d66185e57fb5a9d450521cf50eab"
+      },
+      "changed_opening_stock_kg": 9,
+      "failed_obligation": "The changed reopening stock disagrees with the preceding closing stock. The reported arithmetic recomputes from the changed input, but the selected time and stock chain still refuses the discontinuity.",
+      "preceding_closing_stock_kg": 8,
+      "recomputed_horizon_residual_kg": 1,
+      "recomputed_report_matches_nominal_rows": true,
+      "same_terminal_stocks_and_fluxes": true
+    }
+  },
+  "prerequisite_audits": {
+    "clock_scope": "The selected compiler, bundle and offline manifest match the W38 audit. Forecast chronology remains a separately authenticated premise.",
+    "overlapping_import_objects": {
+      "GL-W48-PIL01-AUDIT": {
+        "external": {
+          "Mathlib.Algebra.BigOperators.Group.List.Basic": "sha256:2bb0f04347ee70d436378fcbc58a69c2b66bfd5ccf854b7ddc6b72320ea60f7d",
+          "Mathlib.Analysis.Calculus.FDeriv.Comp": "sha256:62cad1ca09ed23e34be549ff8c774d2452a9af96e63caf08255f5584fe45ea16",
+          "Mathlib.Analysis.Calculus.FDeriv.Linear": "sha256:f07a30a09ec67527b8ce81b4b9b27e86bc76c08b2e68e1a90f948b91103e2a7e",
+          "Mathlib.Analysis.Complex.Exponential": "sha256:acde8ef4c913eff0ff73c873f3e7ab7bd39010bfea0c06a34abec66e7237a9a6",
+          "Mathlib.Analysis.InnerProductSpace.Dual": "sha256:58deb111ffd85e816105547da2efac2163c58a2eda2596a98d7c1c90e7e0b7d4",
+          "Mathlib.Analysis.InnerProductSpace.PiL2": "sha256:5a3e7ff702bb42597fb46c148be3339a52d038d1a03ffee9f3ba2df00bc9a3a4",
+          "Mathlib.Analysis.Normed.Module.Basic": "sha256:5a02352d0da053438e160053d1106039d8c89272b8659920ae762b99d5a3d263",
+          "Mathlib.Analysis.SpecialFunctions.Pow.Real": "sha256:57a183f597474121558adc705897239bfe14e01904e3e4f73063290199995cf8",
+          "Mathlib.Data.List.Dedup": "sha256:e4df36a4768589463a810242ed9bb6a9e9d1d3c86671a8000b19b42196c9a8d0",
+          "Mathlib.Data.List.Forall2": "sha256:1cdf6398c4749af5e5411b39153428c2d45bbf6c67154de3fe8b5c0ccb5ee135",
+          "Mathlib.Data.List.Perm.Basic": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4",
+          "Mathlib.Data.Rat.Cast.Defs": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4",
+          "Mathlib.Data.Rat.Cast.Order": "sha256:fc59c7bb1977e165cb19d9496d8113213ffbf63ef826efa95450dbf15424c8f9",
+          "Mathlib.Data.Rat.Defs": "sha256:f622d27f848ba45eb8cdccd44bc51f1613154056902868593cdbdf4ffe6ba48f",
+          "Mathlib.Data.Real.Basic": "sha256:478dd2568150d38ac061bfdb65b24a71aa79fd0f2dc2cbb45c57ed9ac969bb83",
+          "Mathlib.LinearAlgebra.Matrix.Determinant.Basic": "sha256:08c6a8d70a448f09ee3cc01627b8259c9e886cd86c30fd26c79b3d9262eae6c5",
+          "Mathlib.MeasureTheory.Constructions.BorelSpace.Real": "sha256:6650e96d464f67aa0ea60a38c4b8e45a407b879c01c0c4e6e25fd691fca44fb2",
+          "Mathlib.MeasureTheory.Integral.Bochner.Basic": "sha256:6598929c75be339e8f2a617ab5f854f89820c71f63f21570dff367af7bbd3200",
+          "Mathlib.MeasureTheory.Integral.Bochner.Set": "sha256:c08d108024522603a9f527e12dd0a4479037623e060b92ba54736c37e03e1215",
+          "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "sha256:2297e59c9aac4f87e9cdb19882186d79b958a32a2521ac83f0a16b3787d68460",
+          "Mathlib.MeasureTheory.Measure.Map": "sha256:46061b98a84c2932a830ab0dc92582709a480aafd7138373cea60d8337ef3b44",
+          "Mathlib.MeasureTheory.Measure.Real": "sha256:97a8d93f90ef10f91c2590e7cb6ffb8ebcc24bf6a28a9a70e6fa2a2d4a58c9fc",
+          "Mathlib.Order.Interval.Set.Basic": "sha256:b2541f6b33eed7e9aaa5d1adaf09f4bd81fee8683a69adb6fd5d0177c4e7c7d9",
+          "Mathlib.Tactic": "sha256:a834c90f55fe9a5870665245d35116b0d5c3674f680a098b5992b06196f64b6a",
+          "Mathlib.Tactic.Linarith": "sha256:2a2bea5f573f67fc75cca3ecdd4d9075427d61ee64e1f8ab9260cae201025005",
+          "Mathlib.Topology.Instances.Real.Lemmas": "sha256:f4a95e4a8951141f8200963b646078fa89eb83d49dbcb57f2af0c6c183159aba"
+        },
+        "owned": {
+          "GeoLean.FEM.CoerciveProblem": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+          "GeoLean.Foundation.LaxMilgram": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+          "GeoLean.General.PhysicalChart": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+          "GeoLean.General.ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+          "GeoLean.Scientific.Dimensions": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+          "GeoLean.Scientific.Measures": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+          "GeoLean.Scientific.UnitScales": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+          "GeoLean.Scientific.VariationalTransport": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+          "GeoLean.Units": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570"
+        }
+      },
+      "GL-W51-PIL01-AUDIT": {
+        "external": {
+          "Mathlib.Data.List.Perm.Basic": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4",
+          "Mathlib.Data.Rat.Cast.Defs": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4"
+        },
+        "owned": {}
+      }
+    },
+    "records": {
+      "GL-W38-PIL01-AUDIT": {
+        "bytes": 8815,
+        "named_declaration_count": 5,
+        "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+        "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+        "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309",
+        "use": "A common selected clock constrains forecast availability and target chronology. Adopter must supply the actual clock and forcing original correspondence."
+      },
+      "GL-W48-PIL01-AUDIT": {
+        "bytes": 47724,
+        "named_declaration_count": 2,
+        "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+        "revision": "5278685f0806cef4317330973a7c62d58d486138",
+        "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b",
+        "use": "An exact comparison retains separately selected support and original observed outputs. The hydraulic result does not establish sediment stock or flux correspondence in the recovery setting."
+      },
+      "GL-W51-PIL01-AUDIT": {
+        "bytes": 31873,
+        "named_declaration_count": 3,
+        "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+        "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+        "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a",
+        "use": "Applicability requires original observed producer inputs and outputs. The hydraulic graph does not establish Wildfire R04 sediment archival or measurement correspondence."
+      }
+    }
+  },
+  "readiness": {
+    "bytes": 5175,
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R04/local-recovery-sediment-readiness.json",
+    "sha256": "sha256:8f893c54bcf363c13fb8e58db2352bb8bb144e5093003a5c64b9c550c355d81e"
+  },
+  "remaining": [
+    "Receive the exact adopted recovery event/catchment and fraction mapping, independently calibrated original stocks and fluxes on the same support, candidate request and signed witness, compatible W38, W48 and W51 installed returns.",
+    "Establish original-byte projection, physical observation correspondence, sediment transport and measurement coverage and uncertainty. The current result is exact arithmetic on nominal projected material.",
+    "Separate independent recovery, runoff, nutrients, carbon, smoke and statistical outcomes still require the applicable evidence and original-backed execution."
+  ],
+  "replays": {
+    "negative": {
+      "bytes": 3994,
+      "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R04/local-recovery-sediment-negative-replay.json",
+      "sha256": "sha256:1caa1fd8875ead9a676b661df95823857be23cb5c2e648a900d9f9307cde0c0d"
+    },
+    "positive": {
+      "bytes": 14255,
+      "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R04/local-recovery-sediment-positive-replay.json",
+      "sha256": "sha256:2e6b01638bbc21f6721844cb83ee33b31ad028892b877da6b06b94774eec878d"
+    }
+  },
+  "scope": {
+    "bytes": 3136,
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R04/local-recovery-sediment-scope.json",
+    "sha256": "sha256:9ac3b644f623c7649e92f56b0a6374c076464926ed01dcf79c6f34bc63aacf41"
+  },
+  "task": "GL-PILOT-WILDFIRE-R04-AUDIT"
+}
