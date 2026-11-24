@@ -247,6 +247,9 @@ private def supportDocuments? (fields : List (String × Value)) : Option Support
   some ⟨← field? fields SupportRole.physics.sourceField, ← field? fields SupportRole.chronology.sourceField,
     ← field? fields SupportRole.fossils.sourceField, ← field? fields SupportRole.identification.sourceField⟩
 
+def supportingDocuments? (value : Value) : Option SupportDocuments :=
+  (sourceFields? value).bind supportDocuments?
+
 structure SupportDigests where
   physics : String
   chronology : String
