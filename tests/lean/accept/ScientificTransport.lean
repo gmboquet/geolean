@@ -31,8 +31,51 @@ theorem checked_transport_preserves_scope_and_established_bounds :
 theorem transport_at_exact_approved_caps_is_admitted :
     source.check {destination with bounds := approved} approved = true := by decide +kernel
 
+private def foreignPin : SourceIndex :=
+  ⟨"sha256:4eca656a2aa6747c9a7090a79c12349b5e6c2e47223fce9ecd8aec1a1f55525b", 28⟩
+
+theorem scope_substitutions_refused :
+    ([{registered with unit := foreignPin}, {registered with dimension := GeoLean.time},
+      {registered with model := foreignPin}, {registered with law := foreignPin},
+      {registered with world := foreignPin}, {registered with conditioning := foreignPin},
+      {registered with authority := {registered.authority with conclusion := foreignPin}},
+      {registered with authority := {registered.authority with authority := .review}},
+      {registered with authority := {registered.authority with empiricalPremises := []}}] :
+        List ScientificTransportScope).all (fun scope =>
+          !source.check {destination with scope := scope} approved) = true := by decide +kernel
+
+theorem invalid_empirical_authority_refused_in_matching_scope :
+    ([{registered.authority with authority := .mathematical},
+      {registered.authority with unconditionalPhysical := true}] : List AuthorityReceipt).all
+      (fun authority =>
+        let scope := {registered with authority := authority}
+        !ScientificTransportReceipt.check {source with scope := scope}
+          {destination with scope := scope} approved) = true := by decide +kernel
+
+theorem tightened_bounds_refused :
+    source.check {destination with bounds := {destination.bounds with failure := 1 / 25}} approved = false ∧
+    source.check {destination with bounds := {destination.bounds with error := 1 / 5}} approved = false := by
+  decide +kernel
+
+theorem over_cap_bounds_refused :
+    source.check {destination with bounds := {destination.bounds with failure := 1 / 9}} approved = false ∧
+    source.check {destination with bounds := {destination.bounds with error := 5 / 8}} approved = false := by
+  decide +kernel
+
+theorem invalid_numeric_domains_refused :
+    ScientificTransportReceipt.check {source with bounds := {source.bounds with failure := -1 / 20}}
+      destination approved = false ∧
+    ScientificTransportReceipt.check {source with bounds := {source.bounds with error := -1 / 4}}
+      destination approved = false ∧
+    source.check destination {approved with failure := 2} = false := by decide +kernel
+
 #print axioms scoped_transport_accepts_conservative_bounds
 #print axioms checked_transport_preserves_scope_and_established_bounds
 #print axioms transport_at_exact_approved_caps_is_admitted
+#print axioms scope_substitutions_refused
+#print axioms invalid_empirical_authority_refused_in_matching_scope
+#print axioms tightened_bounds_refused
+#print axioms over_cap_bounds_refused
+#print axioms invalid_numeric_domains_refused
 
 end GeoLean.ScientificTransportFixture
