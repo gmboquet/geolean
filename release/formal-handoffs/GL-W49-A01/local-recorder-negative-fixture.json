@@ -1,0 +1,88 @@
+{
+  "baseline": {
+    "bytes": 1109,
+    "expected_outcomes": [
+      "COMPLETED",
+      "FAILED",
+      "ABORTED"
+    ],
+    "path": "tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json",
+    "record": "release/formal-handoffs/GL-W49-A01/local-recorder-positive-fixture.json",
+    "record_sha256": "sha256:3c94427d4d521085e8f654970747b789aa11b15d38335f804070366e093ec323",
+    "sha256": "sha256:8636b9a4e6f2bb19dfc81bf4c5873721f1a4f35b1daaf77380659547d5bb46f9"
+  },
+  "changed_original": {
+    "bytes": 778,
+    "operation": "Remove the failed calibration slot's complete row and its following comma and line break from the baseline. Preserve the header, its declared count of three, and all bytes of both other rows.",
+    "path": "tests/fixtures/fixed_campaign_lineage/omitted_failed_slot.json",
+    "removed_bytes_sha256": "sha256:06d0474396667ca3f7951dc766ad6126c64d9804fe1975ceacdd05b460f11684",
+    "removed_bytes_span": [
+      438,
+      769
+    ],
+    "removed_outcome": "FAILED",
+    "removed_slot_index": 1,
+    "removed_span_convention": "Zero-based byte offsets, start inclusive and end exclusive.",
+    "sha256": "sha256:744d67dad4a51537c98c390064ba71507b3272c5450bc4cb17f1618c53d6a32c"
+  },
+  "depends_on": [
+    "GL-W49-A01-SCOPE"
+  ],
+  "environment": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "recorded_run_object_sha256": "sha256:98501b90fd2adeae33c05bcd1a6f1479213b2010906943a8998e1b14d712e435"
+  },
+  "expected_decode": {
+    "declared_sample_size": 3,
+    "ordered_slots": [
+      {
+        "index": 0,
+        "outcome": "COMPLETED"
+      },
+      {
+        "index": 2,
+        "outcome": "ABORTED"
+      }
+    ]
+  },
+  "expected_replay": "FixedCampaign.replay returns none because the decoded projection omits one of the three scheduled rows.",
+  "fixture_check": {
+    "command": "LEAN_PATH=PRIVATE_GEOLEAN_OBJECTS:PINNED_PACKAGE_OBJECTS lean -j 1 --tstack=65536 --root=tests/lean -o OBJECT tests/lean/accept/ScheduledRecorderMissingOutcome.lean",
+    "diagnostics_sha256": "sha256:250bea77cc0cfff405911f940bf68bf450b8545ca7c3bcb537a5dea84422a3f7",
+    "named_axiom_audit": {
+      "GeoLean.ScheduledRecorderMissingOutcomeFixture.incomplete_projection_decodes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScheduledRecorderMissingOutcomeFixture.omitted_failed_slot_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:4c07a5be1dc98bc47f603a699ffd4eebfa6d6276f6d2228c1e8a4eb65f51497e",
+    "result": "The kernel proved the exact decoded partial roster and refusal by FixedCampaign.replay.",
+    "source": "tests/lean/accept/ScheduledRecorderMissingOutcome.lean",
+    "source_sha256": "sha256:7ab235b340de257176ccf0a4ece728d3581c86e91cb9051d1e43fb534fa3b9f9"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_contract": "geolean-fixed-campaign-projection/1",
+  "remaining_obligations": [
+    "Complete the listed readiness and formal replay tasks for GL-W49-A01.",
+    "SciCert's selected recorder and acquisition-law evidence remain required for any candidate sampling-validity claim."
+  ],
+  "scope_record": "release/formal-handoffs/GL-W49-A01/local-recorder-scope.json",
+  "scope_record_sha256": "sha256:62e4f629c7ab4b52e305c94058da07bbfedc6278c750a1c2e115792250a188f3",
+  "task": "GL-W49-A01-FIXTURE-NEGATIVE"
+}
