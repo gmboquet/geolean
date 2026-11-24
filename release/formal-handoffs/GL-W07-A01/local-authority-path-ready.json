@@ -1,0 +1,121 @@
+{
+  "commands": [
+    "\"$LAKE\" build +GeoLean.General.AuthorityEffects",
+    "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$REPLAY/authority.olean\" tests/lean/accept/AuthorityTransport.lean",
+    "python3 -B tools/replay_assumption_receipt_sources.py --lake \"$LAKE\" --destination \"$REPLAY/originals\" --seconds 240"
+  ],
+  "depends_on": [
+    "GL-W07-A01-CHANGE-01"
+  ],
+  "environment": {
+    "compiler": {
+      "bytes": 49968,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "dependency_lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "execution": "Stage the exact candidate in a fresh directory with pinned sealed dependency copies and a lock-bound Lake wrapper. Run with network denied. Retain outputs and logs under the same staged candidate, including all named fixture audits and the archived replay report.",
+  "fixture_records": [
+    {
+      "bytes": 3323,
+      "path": "release/formal-handoffs/GL-W07-A01/local-authority-path-fixture-positive.json",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:ee605d9ca3381e1c2ca837cf93c8e8c74257830b08bad7c78aaa3933a48c352b"
+    },
+    {
+      "bytes": 3783,
+      "path": "release/formal-handoffs/GL-W07-A01/local-authority-path-fixture-negative.json",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:305ef2592761664823d3c9b61582fa7afe4d2d6c3c115b3164a1c44fe86b3796"
+    }
+  ],
+  "format": "geolean-w07-authority-path-readiness/1",
+  "implementation": {
+    "bytes": 5963,
+    "path": "release/formal-handoffs/GL-W07-A01/local-authority-path-implementation.json",
+    "revision": "a83b29996258a9b5b749aa5272de0e3de11f90d7",
+    "sha256": "sha256:51ba1614203d346ffa517ff84cdcd38f9b8ce3d6c8054176819c58095ec89d83"
+  },
+  "replay_candidate_revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+  "scope": "Verify receipt preservation and the archived receipt regression, including the predicate bound to the confirmed root. Retain original empirical premises. Installed candidate transport and physical authority require separate evidence.",
+  "status": "selected_scoped_offline_replay",
+  "task": "GL-W07-A01-READY",
+  "tracked_replay_inputs": [
+    {
+      "bytes": 59398,
+      "path": "lean/GeoLean/General/AuthorityEffects.lean",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:37a60e4626ed1021d5d84ef8eb5fd69f919f007b4b132a63712a30f5717f43ad"
+    },
+    {
+      "bytes": 4411,
+      "path": "lean/GeoLean/Wire/Scientific/Methods/AssumptionReceipt.lean",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:f5ede9b690847b771531478f05630dc3f0e98a69962997ed43dd2f3eee37ae1b"
+    },
+    {
+      "bytes": 4989,
+      "path": "tests/lean/accept/AuthorityTransport.lean",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:6432dd26bb67ea48d99ea2b0d01e2289912501943e486e27861c21cce7021c90"
+    },
+    {
+      "bytes": 16380,
+      "path": "tests/lean/support/AssumptionSourceKernel.lean",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:15e05f369e74359bc993bb68ab021c984f539d16c56b1ec5d0fa385b986366e4"
+    },
+    {
+      "bytes": 11703,
+      "path": "tools/replay_assumption_receipt_sources.py",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:c7e7bea536ea5b6af333858371421cd396e060127ef933a07e3b46688e7ccfb3"
+    },
+    {
+      "bytes": 13410,
+      "path": "tests/fixtures/assumption_receipt/bundle.json",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:31d4c019fad40ddadac4de7104740c871d7fd1705ce49e7ed529cac8224919ed"
+    },
+    {
+      "bytes": 7561,
+      "path": "tests/fixtures/assumption_receipt/cases.json",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:9385a5f4bdd361b4973dbafbb90cc2d6ee318f9e4bdac5512ea561ee50d499f8"
+    },
+    {
+      "bytes": 2786,
+      "path": "tests/fixtures/assumption_receipt/dependency-lock.json",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8"
+    },
+    {
+      "bytes": 25,
+      "path": "lean-toolchain",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  ],
+  "upstream_positive_replay_audit": {
+    "bytes": 10540,
+    "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph-hash-audit.json",
+    "revision": "07fa6f84ca8842bffee20da48b2cd8b6e552a257",
+    "sha256": "sha256:414d93b61867194b8f524f7b8a6d6925d97aa4e4f1364456445e223a6b9f3aec"
+  }
+}
