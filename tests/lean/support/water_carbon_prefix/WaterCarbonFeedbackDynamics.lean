@@ -1,5 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackField
-import GeoLean.Coupling.WaterCarbonFeedbackLedger
+import GeoLean.Coupling.WaterCarbonFeedbackBalance
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -531,13 +530,18 @@ private inductive LedgerReplay where
   | error (failure : WaterCarbonFeedbackLedger.Failure)
   deriving DecidableEq
 
-private def ledgerReplay (receiver candidate output : Original) (outputPin : String) :
-    Option LedgerReplay := do
+private def ledgerRuns? :
+    Option (Σ water : Trial, Σ carbon : Trial, WaterCarbonFeedbackRuns.Registered water carbon modelOriginal) := do
   let water ← trial? ledgerWaterSelection ledgerWaterMeasurement ledgerProtocol ledgerConfiguration
     waterRequest waterTrajectory ledgerReceiver.measuredDigest
   let carbon ← trial? ledgerCarbonSelection ledgerCarbonMeasurement ledgerProtocol ledgerConfiguration
     carbonRequest carbonTrajectory ledgerReceiver.measuredDigest
   let registered ← (WaterCarbonFeedbackRuns.check water carbon modelOriginal).toOption
+  return ⟨water, carbon, registered⟩
+
+private def ledgerReplay (receiver candidate output : Original) (outputPin : String) :
+    Option LedgerReplay := do
+  let ⟨water, _, registered⟩ ← ledgerRuns?
   match WaterCarbonFeedbackLedger.check registered ⟨receiver, candidate, output⟩
       ⟨ledgerCandidate.measuredDigest, outputPin⟩ with
   | .error failure => return .error failure
@@ -558,6 +562,50 @@ private def ledgerReplay (receiver candidate output : Original) (outputPin : Str
   some (.error .identityMismatch)
 
 #eval "Water–Carbon verified original signed lateral and gross amounts, three dated stock targets, and a re-pinned forged checkpoint refusal"
+
+open GeoLean.Coupling.WaterCarbonFeedbackBalance (DatedBound datedBound StockComparison)
+
+private def stockReview : Option WaterCarbonFeedbackBalance.Review := do
+  let ⟨_, _, registered⟩ ← ledgerRuns?
+  let ledger ← (WaterCarbonFeedbackLedger.check registered ⟨ledgerReceiver, ledgerCandidate, ledgerOutput⟩
+    ⟨ledgerCandidate.measuredDigest, ledgerOutput.measuredDigest⟩).toOption
+  WaterCarbonFeedbackBalance.review ledger
+
+private def stockRow (target residual : ℚ) : StockComparison :=
+  ⟨target, 1 / 2, some (residual, residual)⟩
+
+#guard stockReview.map (·.horizon) =
+  some (.enclosed (stockRow 13 0, stockRow 10 0))
+
+#guard stockReview.map (·.dated) = some
+  [(900, (stockRow 12 (-5 / 4), stockRow (43 / 4) (-3))),
+   (1800, (stockRow 11 (1 / 2), stockRow 8 (1 / 2))),
+   (3600, (stockRow 13 0, stockRow 10 0))]
+
+#guard stockReview.map (·.decisions) = some
+  [.within, .within, .within, .rejected, .rejected, .within, .within, .within, .within]
+
+#guard stockReview.map (·.decision) = some .rejected
+
+private def boundaries : List Stage :=
+  [⟨⟨(0, 1800), (10, 7), (23 / 2, 17 / 2)⟩, 0, (0, 0), 0, ⟨1 / 10, 1 / 5⟩, ((0, 100), (0, 100))⟩,
+   ⟨⟨(1800, 3600), (23 / 2, 17 / 2), (13, 10)⟩, 1 / 10, (0, 0), 0, ⟨1 / 20, 1 / 4⟩, ((0, 100), (0, 100))⟩]
+
+#guard [900, 1800, 2700, 3600, 3601].map (datedBound ⟨boundaries, .complete⟩) =
+  [some ⟨(43 / 4, 31 / 4), 1 / 5⟩, some ⟨(23 / 2, 17 / 2), 1 / 10⟩,
+   some ⟨(49 / 4, 37 / 4), 1 / 4⟩, some ⟨(13, 10), 1 / 20⟩, none]
+
+#guard datedBound ⟨boundaries, .domain (1800, 3600)⟩ 900 = none
+
+private def datedBudget : Option (Option Band × Option Band) := do
+  let ⟨_, _, registered⟩ ← ledgerRuns?
+  let checked ← datedBound ⟨boundaries, .complete⟩ 900
+  let budget := checked.admittedBand registered.model (1 / 2, 1 / 2)
+  return (budget .water, budget .carbon)
+
+#guard datedBudget = some (some (207 / 20, 223 / 20), none)
+
+#eval "Water–Carbon verified terminal stock, all dated residuals, first-stage knot radii, and independent coordinate budgets"
 
 private def pathStop (segment : Segment) : Option (Stop × Nat × Option ℚ) := do
   let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
@@ -752,5 +800,13 @@ theorem original_baseline_has_solution_through_horizon :
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackLedger.stockEnding_identity
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackLedger.Checked.original_targets
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackLedger.Checked.horizon_target
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.datedBound_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.datedCoordinate_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.compare_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.horizonComparison_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.datedComparison_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.Review.within_each
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.Review.rejects_any
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.review_sound
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture

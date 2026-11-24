@@ -192,7 +192,7 @@ def EndpointError.admittedBands {water carbon original role} {checked : Register
     (error : EndpointError checked role) : Option (Band × Band) :=
   checked.admittedEndpointBands role error.weighted
 
-private theorem within_realBand {center radius : ℚ} {actual : ℝ}
+theorem within_realBand {center radius : ℚ} {actual : ℝ}
     (bounded : |actual - (center : ℝ)| ≤ (radius : ℝ)) :
     actual ∈ realBand (center - radius, center + radius) := by
   obtain ⟨lower, upper⟩ := abs_le.mp bounded
