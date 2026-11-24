@@ -1,0 +1,143 @@
+{
+  "candidate_revision": "776c2550d795bc42716291b62bb496750f047f1f",
+  "command": "python3 tools/replay_exact_method_request.py --lake <pinned lake> --destination <fresh output>",
+  "depends_on": [
+    "GL-W06-REPLAY-POSITIVE",
+    "GL-W06-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "compiler": {
+      "bytes": 49968,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "path": "lake-manifest.json",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "path": "lakefile.toml",
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "path": "lean-toolchain",
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "format": "geolean-w06-confirmed-method-request-audit/1",
+  "named_source_axioms_and_statements": {
+    "GeoLean.General.ConfirmedMethodRequest.sound": {
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "origin": "GeoLean.General.SourceCorrespondence",
+      "statement": "@GeoLean.General.ConfirmedMethodRequest.sound : \u2200 {hash : List UInt8 \u2192 String} {packet request : List UInt8}\n  {packetLimits requestLimits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {approval : GeoLean.Scientific.Roots.EnvironmentApproval}\n  (checked :\n    GeoLean.General.ConfirmedMethodRequest hash packet request packetLimits requestLimits selector inventory depth\n      approval)\n  (world : GeoLean.Scientific.Claims.World),\n  GeoLean.Scientific.Roots.AssumptionsHold \u22ef checked.methodRoot.root.assumptions world \u2192\n    GeoLean.Wire.Graph.decodePacketBytes packet packetLimits = Except.ok checked.confirmedGraph.view.packet \u2227\n      GeoLean.Wire.Graph.ObjectsHashBound hash checked.confirmedGraph.view.packet.objects \u2227\n        checked.methodRoot.root.selected.source.view.packet = checked.confirmedGraph.view.packet \u2227\n          checked.methodRoot.root.selected.reference.raw = selector.expected \u2227\n            GeoLean.Wire.Grammar.ByteDocument request checked.methodRoot.requested.value \u2227\n              GeoLean.Wire.Grammar.Admissible requestLimits request checked.methodRoot.requested.value \u2227\n                GeoLean.Wire.Canonical.normalize checked.methodRoot.requested.value =\n                    GeoLean.Scientific.Claims.statementValue checked.methodRoot.root.selected.conclusion.source.data \u2227\n                  GeoLean.Scientific.Claims.statementMeaning \u22ef checked.methodRoot.root.selected.conclusion world"
+    },
+    "GeoLean.General.confirmExactMethodRequest_graph_error": {
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "origin": "GeoLean.General.SourceCorrespondence",
+      "statement": "@GeoLean.General.confirmExactMethodRequest_graph_error : \u2200 {hash : List UInt8 \u2192 String} {packet request : List UInt8}\n  {packetLimits requestLimits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth fuel : \u2115}\n  {approval : GeoLean.Scientific.Roots.EnvironmentApproval} {cause : GeoLean.Wire.Graph.ConfirmedRootError},\n  GeoLean.Wire.Graph.confirmPacketRoot hash packet packetLimits selector inventory depth = Except.error cause \u2192\n    GeoLean.General.confirmExactMethodRequest hash packet request packetLimits requestLimits selector inventory depth\n        fuel approval =\n      Except.error (GeoLean.General.ConfirmedMethodRequestError.graph cause)"
+    }
+  },
+  "negative_replay": {
+    "bytes": 4769,
+    "path": "release/formal-handoffs/GL-W06/local-confirmed-method-replay-negative.json",
+    "revision": "6e73a4d7d28e165d0caef4136c417639344729b9",
+    "sha256": "sha256:8b86307e86321a89b73c764fe37ff66442ab0cc9ba652a82ed97f6f44174241d"
+  },
+  "originals": [
+    {
+      "bytes": 2080,
+      "path": "tests/fixtures/exact_method_request/bundle.json",
+      "sha256": "sha256:0c7b1e8407a3476a0736c166902347ca644a15c7a8ec02131627b912b3386fdc"
+    },
+    {
+      "bytes": 248,
+      "path": "tests/fixtures/exact_method_request/request.json",
+      "sha256": "sha256:52c96a5222979e9cabcfc87d88cbf320668eb44f6d85dc4f90f753af19a46177"
+    }
+  ],
+  "owning_module": {
+    "kind": "owned",
+    "object": {
+      "bytes": 1505576,
+      "path": ".lake/build/lib/lean/GeoLean/General/SourceCorrespondence.olean",
+      "sha256": "sha256:996ce41e59c629f504ce1b2b6cbafb15c41729c334b9abaeccbd4ccd10f05684"
+    },
+    "source": {
+      "bytes": 40698,
+      "path": "lean/GeoLean/General/SourceCorrespondence.lean",
+      "sha256": "sha256:0dabccdebcbb83616f1f145e4d73a8b263ebc20ee34359cf37e37eebff1df611"
+    }
+  },
+  "positive_replay": {
+    "bytes": 12680,
+    "path": "release/formal-handoffs/GL-W06/local-confirmed-method-replay-positive.json",
+    "revision": "e32e421dfd1c5c9ff4578448544616cb4bf1d27c",
+    "sha256": "sha256:eef720ac19ccef6f17b13e6dcb9472301f96259900ffb5cdbabc65cdce22e7f4"
+  },
+  "published_legacy_handoff": {
+    "bytes": 29024,
+    "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+    "revision": "509084d2279acafaa6d69d6d76265eb956c076a7",
+    "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+  },
+  "remaining": "Real host SHA-256 and authorization, detached attachment-byte custody, and installed SciCert qualification remain separate. The previously published formal handoff stays pinned to its recorded source and runtime.",
+  "result": "Both native checks certify the same actual decoded packet rather than separately selected packet contents. The original and reordered request confirm the exact retained Taylor statement; six changed requests and the independent wrong hash refuse.",
+  "retained_native_evidence": {
+    "bytes": 1552496,
+    "path": "release/formal-handoffs/GL-W06/confirmed-method-native-evidence.tar.gz",
+    "revision": "e32e421dfd1c5c9ff4578448544616cb4bf1d27c",
+    "sha256": "sha256:46b1f01c02b21bccff725e215a04e9e7329dd2795df081fbacd10a641378a753"
+  },
+  "status": "audited_same_original_packet_hash_and_requested_statement",
+  "task": "GL-W06-AUDIT",
+  "upstream_audits": [
+    {
+      "bytes": 4687,
+      "path": "release/formal-handoffs/GL-W02-A01/local-canonical-domain-audit.json",
+      "revision": "c8ba2cc9102e3ee55db732985f787ef74ad44916",
+      "sha256": "sha256:1caa9519889b3218c6b368422eee59fbd40ffccd6b42a597a647fec6075695d4",
+      "task": "GL-W02-A01-AUDIT"
+    },
+    {
+      "bytes": 10540,
+      "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph-hash-audit.json",
+      "revision": "07fa6f84ca8842bffee20da48b2cd8b6e552a257",
+      "sha256": "sha256:414d93b61867194b8f524f7b8a6d6925d97aa4e4f1364456445e223a6b9f3aec",
+      "task": "GL-W03-A01-AUDIT"
+    },
+    {
+      "bytes": 31957,
+      "path": "release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json",
+      "revision": "e2e432834c571940d99a0999a8649e7adeb27e48",
+      "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
+      "task": "GL-W04-A01-AUDIT"
+    }
+  ],
+  "verified_import_modules": 5208
+}
