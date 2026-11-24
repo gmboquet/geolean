@@ -1,0 +1,254 @@
+{
+  "actual_replay": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/SolverErrorBudget.olean\" tests/lean/accept/SolverErrorBudget.lean",
+    "diagnostic_sha256": "sha256:820e157da0b849668eeb1b971ccf95d02ebcba4d45841900e39b46df518af605",
+    "exit_code": 0,
+    "fixture": {
+      "depends_on": [
+        "GL-W41-A03-FIXTURE-POSITIVE",
+        "GL-W41-A03-CHANGE-03"
+      ],
+      "historic_named_declarations": 6,
+      "path": "tests/lean/accept/SolverErrorBudget.lean",
+      "revision": "a5cad2706c1379c824a1b4ff99049f103864621f",
+      "sha256": "sha256:751396e9de89d349396b5d1fa6a2bec3c806cbfa26f0a455df29540d35ce266f",
+      "task": "GL-W41-A03-FIXTURE-NEGATIVE"
+    },
+    "named_axiom_audit": {
+      "GeoLean.SolverErrorBudgetFixture.changed_reference_cannot_reuse_original_decomposition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.every_unresolved_channel_refuses_original_total": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.nonzero_boundary_cannot_supply_zero_allowance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:f22d0d36797a646792463b7918016ccf6b244b0588356a42503254408b297b1d"
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "revision": "3d75dc8cbf6b43387a9fb2272bb274450a96a61d",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "negative_fixture": {
+      "depends_on": [
+        "GL-W41-A03-FIXTURE-POSITIVE",
+        "GL-W41-A03-CHANGE-03"
+      ],
+      "historic_named_declarations": 6,
+      "path": "tests/lean/accept/SolverErrorBudget.lean",
+      "revision": "a5cad2706c1379c824a1b4ff99049f103864621f",
+      "sha256": "sha256:751396e9de89d349396b5d1fa6a2bec3c806cbfa26f0a455df29540d35ce266f",
+      "task": "GL-W41-A03-FIXTURE-NEGATIVE"
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "3d75dc8cbf6b43387a9fb2272bb274450a96a61d",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "positive_fixture": {
+      "depends_on": [
+        "GL-W41-A03-SCOPE",
+        "GL-W41-A03-CHANGE-03"
+      ],
+      "historic_named_declarations": 3,
+      "path": "tests/lean/accept/SolverErrorBudget.lean",
+      "revision": "30524e83c947ed890539b78ff5a73912da2d77d3",
+      "sha256": "sha256:c3e468d938f89a9399c065ec5d61d7070dff2249fd0627c3dd2641c8d12a6586",
+      "task": "GL-W41-A03-FIXTURE-POSITIVE"
+    },
+    "revision": "3d75dc8cbf6b43387a9fb2272bb274450a96a61d",
+    "source": {
+      "path": "lean/GeoLean/General/SolverCertificates.lean",
+      "revision": "3d75dc8cbf6b43387a9fb2272bb274450a96a61d",
+      "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+    }
+  },
+  "compiled_owned_modules": {
+    "GeoLean.Analysis": {
+      "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+      "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+      "source": {
+        "path": "lean/GeoLean/Analysis.lean",
+        "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+      }
+    },
+    "GeoLean.General.SolverCertificates": {
+      "path": ".lake/build/lib/lean/GeoLean/General/SolverCertificates.olean",
+      "sha256": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc",
+      "source": {
+        "path": "lean/GeoLean/General/SolverCertificates.lean",
+        "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+      }
+    },
+    "GeoLean.MatrixBounds": {
+      "path": ".lake/build/lib/lean/GeoLean/MatrixBounds.olean",
+      "sha256": "sha256:29e8e77c7f04a65e4eba815212fa03cc737199713692bfdd04ca1d5c1856209c",
+      "source": {
+        "path": "lean/GeoLean/MatrixBounds.lean",
+        "sha256": "sha256:a37e2fb1473b0bfe2eae372b8feb7b3bdf65b5a7d85b9062b1cd6b6df6f71304"
+      }
+    }
+  },
+  "controls": [
+    {
+      "changed": "unresolved",
+      "changed_case_sha256": "sha256:d01fa38e4d6317ad5ec2e8aeeeee91e3dd6df1b17d5c44249af1327ee022a0e0",
+      "changed_field": "allowance_evidence.algebraic",
+      "observed_result": "aggregate_check_isSome_false",
+      "original": "bounded",
+      "proof": "GeoLean.SolverErrorBudgetFixture.every_unresolved_channel_refuses_original_total"
+    },
+    {
+      "changed": "unresolved",
+      "changed_case_sha256": "sha256:40da25c4b6932f1d538fec1d0f1a1aeaa6200680427859ef0925f62e7042b564",
+      "changed_field": "allowance_evidence.boundary",
+      "observed_result": "aggregate_check_isSome_false",
+      "original": "bounded",
+      "proof": "GeoLean.SolverErrorBudgetFixture.every_unresolved_channel_refuses_original_total"
+    },
+    {
+      "changed": "unresolved",
+      "changed_case_sha256": "sha256:36b5023fc862cb32b05b1ba8852f8a4cead6ed82beda6f6b804a6d7bea320928",
+      "changed_field": "allowance_evidence.data",
+      "observed_result": "aggregate_check_isSome_false",
+      "original": "bounded",
+      "proof": "GeoLean.SolverErrorBudgetFixture.every_unresolved_channel_refuses_original_total"
+    },
+    {
+      "changed": "unresolved",
+      "changed_case_sha256": "sha256:84f00891fee6ea4a056efa69f0268a30f8351ef59249488530e25da326b46cbf",
+      "changed_field": "allowance_evidence.geometry",
+      "observed_result": "aggregate_check_isSome_false",
+      "original": "exact_zero",
+      "proof": "GeoLean.SolverErrorBudgetFixture.every_unresolved_channel_refuses_original_total"
+    },
+    {
+      "changed": "unresolved",
+      "changed_case_sha256": "sha256:f9da1901bbda450305eb9a18fcbf8271e42cc76d1727e01098ecf2b06cd33222",
+      "changed_field": "allowance_evidence.quadrature",
+      "observed_result": "aggregate_check_isSome_false",
+      "original": "exact_zero",
+      "proof": "GeoLean.SolverErrorBudgetFixture.every_unresolved_channel_refuses_original_total"
+    },
+    {
+      "changed": "unresolved",
+      "changed_case_sha256": "sha256:808060e9fd99aa9d344d5a03f89dc560bf5a43af87c8635eaead6bbd0987f035",
+      "changed_field": "allowance_evidence.reconstruction",
+      "observed_result": "aggregate_check_isSome_false",
+      "original": "exact_zero",
+      "proof": "GeoLean.SolverErrorBudgetFixture.every_unresolved_channel_refuses_original_total"
+    },
+    {
+      "changed": "unresolved",
+      "changed_case_sha256": "sha256:2543e09ea5c6c070075901d7836e3717949b5299bc567260f69ed8460e8fbb1f",
+      "changed_field": "allowance_evidence.roundoff",
+      "observed_result": "aggregate_check_isSome_false",
+      "original": "exact_zero",
+      "proof": "GeoLean.SolverErrorBudgetFixture.every_unresolved_channel_refuses_original_total"
+    },
+    {
+      "changed": "asserted_zero",
+      "changed_case_sha256": "sha256:0ebb9f64d7ada6a18b44347b74bec797927723a3b2356fa26165af5e36e600dd",
+      "changed_field": "allowance_evidence.boundary",
+      "observed_result": "zero_bound_uninhabitable",
+      "original": "bounded",
+      "proof": "GeoLean.SolverErrorBudgetFixture.nonzero_boundary_cannot_supply_zero_allowance"
+    },
+    {
+      "changed": "2/1",
+      "changed_case_sha256": "sha256:54b40cdc1aa87f742ceef08503d2951a43ae9c1574677bb83091a78019332328",
+      "changed_field": "reference",
+      "observed_result": "exact_decomposition_premise_fails",
+      "original": "13/8",
+      "proof": "GeoLean.SolverErrorBudgetFixture.changed_reference_cannot_reuse_original_decomposition"
+    }
+  ],
+  "depends_on": [
+    "GL-W41-A03-REPLAY-POSITIVE",
+    "GL-W41-A03-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "package_overrides_sha256": "sha256:05b26489d99c6844bd4b2e38e7cdc3b6eec2bc06104a0099be6302d6f398bd4e"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "identity_recipe": "Hash the compact ASCII JSON of the typed fixture projection with recursive lexicographic ordering of object keys. Proof and fixture identities are separately pinned to exact Lean source bytes and output objects.",
+  "original_case_sha256": "sha256:6b84f05239736cf469c83de3750e4532fa017e1fc567d0e538d55bff6e97b178",
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W41-A03/local-solver-error-budget-replay-positive.json",
+    "revision": "cb6b86ef692191cc551887cdb8d000cf0d4e31a0",
+    "sha256": "sha256:420e6682a8fd124f27bcfc975d5bda8de54191e89dd6d9078e2540403c0d7460",
+    "task": "GL-W41-A03-REPLAY-POSITIVE"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W41-A03/local-solver-error-budget-readiness.json",
+    "revision": "c841894dc4863aec72070b2531196dc568ce2a1b",
+    "sha256": "sha256:0b3002901372bda1610bffa51cf4937aa6b457d9ffa14d88f067428bc6157faa",
+    "task": "GL-W41-A03-READY"
+  },
+  "retained_positive_fixture_declarations": {
+    "GeoLean.SolverErrorBudgetFixture.exact_original_algebraic_radius": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.SolverErrorBudgetFixture.exact_total_radius": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.SolverErrorBudgetFixture.verified_total_coordinate_enclosure": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "status": "observed_scoped_refusals_and_failed_premises",
+  "task": "GL-W41-A03-REPLAY-NEGATIVE"
+}
