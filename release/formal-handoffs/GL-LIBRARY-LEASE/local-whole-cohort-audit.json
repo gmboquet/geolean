@@ -1,0 +1,207 @@
+{
+  "candidate": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+  "checker_build": "sha256:ce9ec9b46c46c605a43bee955908c17b646aa54670138b338575bc1a4611690a",
+  "compiler": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "depends_on": [
+    "GL-LIBRARY-LEASE-REPLAY-POSITIVE",
+    "GL-LIBRARY-LEASE-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "external_tcb": [
+      "Python runtime and dependencies",
+      "host OS, loader and hardware"
+    ],
+    "file_bytes": 5175024865,
+    "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+    "imported_binaries_in_tcb": true,
+    "inventory_entries": 48892,
+    "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "publisher_authentication_established": false,
+    "source_rebuild_established": false,
+    "trust_mode": "measured-binary-TCB",
+    "validation": "complete inventory before and after verification session"
+  },
+  "handoff": {
+    "blocking_scope": "The upstream kernel-policy handoff describes a different whole-checker build and older library verifier source. Compose and approve compatible installed consumer transport before crediting that scope.",
+    "consumer": "GEOLEAN-IN-LIBRARY-LEASE",
+    "status": "OPEN_EXACT_INSTALLED_TRANSPORT",
+    "task": "GL-LIBRARY-LEASE-HANDOFF"
+  },
+  "implementation": {
+    "bytes": 1614,
+    "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-change-01.json",
+    "revision": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+    "sha256": "sha256:4a0a1b1137b2b926d3c203982d87062cc7fb32d82854e42209c292144331dcc3",
+    "task": "GL-LIBRARY-LEASE-CHANGE-01"
+  },
+  "limits": [
+    "A separate installed consumer must authorize the current release and select this exact catalog or cohort, library objects, compiler, methods, supported platform and environment.",
+    "The formal KERNEL-POLICY handoff and compatible installed release tuple remain open. The archived measured-binary import trust and external operating system assumptions stay explicit. Local measurement does not establish candidate-wide B09 acceptance."
+  ],
+  "measured_method_objects": {
+    "GeoLean.Proof.Logic": {
+      "bytes": 973592,
+      "sha256": "sha256:8abc60b9bfcddcb24a1fb73a2d3fb944e4980e1db48d20818decafe35af4ffbf"
+    },
+    "GeoLean.Wire.StrictJson": {
+      "bytes": 1163824,
+      "sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+    }
+  },
+  "named_input_audit": {
+    "GeoLeanOwnedLibraryFixture.accepted": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "named_method_audit": {
+    "GeoLean.Scientific.Shared.Logic.mem_merge": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_outcomes": {
+    "exact_catalog": "host-pinned-import",
+    "first": "host-pinned-import",
+    "same_compiler_objects_source_bytes_and_requested_binding": true,
+    "second": "local-cohort-reuse with fresh input compilation",
+    "single_source_role_mutation": {
+      "copied_object_inventory_matched_before_refusal": true,
+      "diagnostic": {
+        "code": "LEAN_SOURCE_MISSING",
+        "message": "LEAN_SOURCE_MISSING",
+        "path": ""
+      },
+      "fresh_input_blocked": true,
+      "invalidated_cohort_removed": true,
+      "module": "GeoLean.Wire.StrictJson",
+      "original_approved_manifest_sha256": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c",
+      "original_source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43",
+      "same_checker_and_requested_binding": true,
+      "substitution": "Replace only the extra source path with a byte-identical outside symlink."
+    }
+  },
+  "original_artifact_pins": {
+    "catalog": "sha256:54d3b877d2e2b06f4e955c63473a3c8b11962851c89439fe96fbf1dce701d484",
+    "library": "sha256:2aede56fd67dcd76026c044179890ab36d822115cdb15384f94f9bc642a0519c"
+  },
+  "readiness": {
+    "bytes": 8416,
+    "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-ready.json",
+    "revision": "79a4ecc134f1c316b15ff4a917f3ecc66524d41f",
+    "sha256": "sha256:e8860208cbeac69e50488a97df409f4d1f82ac406257cebe2eaeee16860fe71c",
+    "task": "GL-LIBRARY-LEASE-READY"
+  },
+  "registered_upstream": {
+    "published_kernel_handoff": {
+      "bytes": 27834,
+      "candidate": "1350c72030da0d6b3643cf4a2a18380b302236cd",
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/kernel-policy-handoff.json",
+      "revision": "13ba069b471cc535977f9e43d71d3b40b81ed245",
+      "separate_checker_build": "sha256:c103b88eee357d365e1c31c8a76e24f4f077abb2b430f95f1b2052e8805c9dbd",
+      "sha256": "sha256:2b380eadc168be5206156811ae58efbf161075fce2cf5e831f2a665ee59fa460",
+      "task": "GL-KERNEL-POLICY-HANDOFF"
+    },
+    "registered_audit": {
+      "actual_outcomes": {
+        "accepted_input_proofs": 3,
+        "checker_build": "sha256:bfd07183214652f7d7b5d4d9314b4fedfc2f582d49d56a1950a1f5df22d83c46",
+        "depends_on": [
+          "GL-KERNEL-POLICY-REPLAY-POSITIVE",
+          "GL-KERNEL-POLICY-REPLAY-NEGATIVE"
+        ],
+        "input_axiom_reports": 15,
+        "method_attachment_origin": {
+          "for_accumulation": "fresh-local-build",
+          "while_bound_once": "local-cohort-reuse",
+          "while_exhaustion": "local-cohort-reuse"
+        },
+        "rejected_input_controls": 2,
+        "replay_report_sha256": "sha256:0a6b58ff08ab59fd9ea247bd491b34b19618929030280b05554e2cab2ee93d98",
+        "scope": "Verifier-owned source and fresh object custody, approved dependency inventory, checked method-library reuse, fresh named input proofs, and input rejection boundary.",
+        "scope_limits": [
+          "Historically approved Darwin runtime on this host",
+          "Approved hard deployment isolation and native cross-platform capacity remain open",
+          "Current release approval remains open"
+        ],
+        "source_environment_manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+        "task": "GL-KERNEL-POLICY-AUDIT"
+      },
+      "bytes": 23056,
+      "embedded_entry": "formal_audit",
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/local-compiler-output.json",
+      "revision": "9df586dcc5943fc3147c3e230c5a23b8a4fc27e4",
+      "sha256": "sha256:e92d129f1aedc6b9f04b5e701742c1214fb353fe86db681e8544c3e30d0a3961",
+      "task": "GL-KERNEL-POLICY-AUDIT"
+    },
+    "shared_runtime_source_identities": {
+      "geolean/core/budget.py": {
+        "kernel_policy": "sha256:24ce347846f6706129e928a08c3dbd1f2403fd7499f476143f710ae2985aba16",
+        "library_candidate": "sha256:24ce347846f6706129e928a08c3dbd1f2403fd7499f476143f710ae2985aba16"
+      },
+      "geolean/core/lean_audit.py": {
+        "kernel_policy": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13",
+        "library_candidate": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13"
+      },
+      "geolean/core/lean_bridge.py": {
+        "kernel_policy": "sha256:b8f3dc9cfe62b8ac36eafe71619d530e85cc5bb77de04db81567c435313eff39",
+        "library_candidate": "sha256:b8f3dc9cfe62b8ac36eafe71619d530e85cc5bb77de04db81567c435313eff39"
+      },
+      "geolean/core/owned_kernel.py": {
+        "kernel_policy": "sha256:bdbf3fcc43c24afb2fb8b93615855f0407d365626d74a8667ffedfdd7b66bab1",
+        "library_candidate": "sha256:bdbf3fcc43c24afb2fb8b93615855f0407d365626d74a8667ffedfdd7b66bab1"
+      },
+      "geolean/core/owned_library.py": {
+        "kernel_policy": "sha256:722c0f5e4b9bba392c67875d91b8b1af1ddc9d8de0ca45b3da89c203c12b2e9a",
+        "library_candidate": "sha256:84176a70d3f1acbbef7f51779834ec25e7d824f28bc318aadac6ebfa1869c195"
+      },
+      "geolean/core/proof_environment.py": {
+        "kernel_policy": "sha256:ce64a76dc05e5e5fcec53b7e374f3384e9009e899d4b7e9e6f79afa189dd5b30",
+        "library_candidate": "sha256:ce64a76dc05e5e5fcec53b7e374f3384e9009e899d4b7e9e6f79afa189dd5b30"
+      }
+    },
+    "transport_scope": "The archived named input replays and the published kernel-policy release share the frozen compiler and environment. The library verification instruments a changed owned-library source and checker build. Exact installed release compatibility remains open."
+  },
+  "replays": [
+    {
+      "bytes": 27449,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-replay-positive.json",
+      "revision": "ccd196d38f9caa40b3668deaa1bcaf9f0f894ea1",
+      "sha256": "sha256:3de52e38f7744c993325d43d521e63bf21e1764123320ef8dca52c55c92e3502",
+      "task": "GL-LIBRARY-LEASE-REPLAY-POSITIVE"
+    },
+    {
+      "bytes": 14520,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-replay-negative.json",
+      "revision": "c31aa97c0e6b2d9465296973c50e84dea53eda72",
+      "sha256": "sha256:b5c066ffc95aa7dc2505d6ff3a56358a5858806ad14a9b3d026a1069c51058ca",
+      "task": "GL-LIBRARY-LEASE-REPLAY-NEGATIVE"
+    }
+  ],
+  "schema": "geolean-local-formal-task/1",
+  "selected_sources": {
+    "GeoLean.Proof.Logic": "sha256:259920515ea7de5600dfdeb5928ba4064365d98ea4d48acb67b639b0d4a4a552",
+    "GeoLean.Wire.StrictJson": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+  },
+  "source": {
+    "bytes": 21972,
+    "path": "geolean/core/owned_library.py",
+    "sha256": "sha256:84176a70d3f1acbbef7f51779834ec25e7d824f28bc318aadac6ebfa1869c195"
+  },
+  "status": "EXACT_LOCAL_FORMAL_SCOPE_AUDITED",
+  "task": "GL-LIBRARY-LEASE-AUDIT"
+}
