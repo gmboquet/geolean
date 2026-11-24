@@ -47,7 +47,19 @@ theorem exact_original_admitted :
         SpansCorrect original expectedNative ∧ ResourceCorrect limits original tokens expectedNative :=
   parseHostBytes_result_sound exact_module_returned
 
+private def wrongHostColumn : HostModule :=
+  { expectedHost with declarations := expectedHost.declarations.map fun
+      | .letBinding declaration =>
+          .letBinding { declaration with location := { declaration.location with column := 2 } }
+      | declaration => declaration }
+
+theorem wrong_host_declaration_column_refused :
+    parseBytes limits original = some expectedNative ∧
+      parseHostBytes limits original wrongHostColumn = none := by
+  decide +kernel
+
 #print axioms exact_module_returned
 #print axioms exact_original_admitted
+#print axioms wrong_host_declaration_column_refused
 
 end GeoLean.OriginalParserResultFixture
