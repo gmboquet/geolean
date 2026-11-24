@@ -1,0 +1,38 @@
+{
+  "schema": "geolean-local-formal-task/1",
+  "task": "GL-W51-E2E01-SCOPE",
+  "depends_on": [],
+  "status": "LOCAL_SCOPE_SELECTED",
+  "owner": "lean/GeoLean/Foundation/FrozenE2EProducer.lean",
+  "selected_obligation": "For the base arm of the existing W51 controlled Bernoulli profile, apply the original-byte numerical certificate only to the same verifier-selected request, source, local seed stream, raw sample roster, producer and reference outputs, builds and exact ordered commands. Preserve the preselected confirmation identity outside the complete original request roster. The checked result relates the two reported likelihoods to the same original Boolean sequence.",
+  "planned_declarations": [
+    "GeoLean.Foundation.FrozenE2EProducer.check",
+    "GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood",
+    "GeoLean.Foundation.FrozenE2EProducer.Checked.protected_confirmation_excluded"
+  ],
+  "input_contract": {
+    "request": "scicert-w51-statistical-producer-request/0.1",
+    "profile": "original-byte-three-run-iid-bernoulli-producer-reference/v1",
+    "source": "scicert-w51-statistical-bernoulli-source/0.1",
+    "seed_stream": "scicert-w51-statistical-seed-stream/0.1",
+    "samples": "scicert-w51-statistical-raw-samples/0.1",
+    "producer_output": "scicert-w51-statistical-producer-output/0.1",
+    "reference_output": "scicert-w51-statistical-reference-output/0.1",
+    "command": "reproducible-in-process-command/v1",
+    "independent_inputs": "The verifier selects the frozen request, source, local seed and stream, role-separated executable metadata, protected confirmation identity and measurement scope. It independently supplies exact raw SHA-256 and canonical digests of the original results, code/runtime and command digests. GeoLean checks the declared correspondence, authority flags and likelihood equality; the host authenticates measured hashes, registration chronology and actual executions."
+  },
+  "reference_contract": {
+    "source_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "files": {
+      "scicert/evidence/pilot_statistical_producers.py": "sha256:09ec6573e29f1ad1ccc9e1f3ec3a9d1b393c0301faebf4d608ba5111d1f9003f",
+      "scicert/evidence/pilot_statistical_producers_native.py": "sha256:eadff899afd7f776486061c9319b8093f02c84a5554b98bdc40fbb80516d1c17"
+    }
+  },
+  "positive": "Reopen the synthetic base originals, check the exact role-separated producer and reference commands, and recompute the ordered and sufficient-statistic likelihood from the same original sequence.",
+  "negative": "Substitute only the stream argument in the original producer argv. Independently measure the variant raw digest and update the fixture selection and request root so identity validation precedes the typed command refusal. Keep the semantic producer payload, reference, source and stream originals fixed.",
+  "remaining_premises": [
+    "Authentic precommitment or adopted installed execution/review, exact candidate build and environment, external process and signature evidence, measured raw outputs, and independent computed reference and ancestry.",
+    "No confirmation bytes are used. Proving genuine independent acquisition or separation of physical systems under the same hash is outside this local frozen-profile check. The host supplies authenticated SHA-256, provenance and timing, and the kernel evaluates only the selected finite exact arithmetic.",
+    "The official changed-probability and changed-seed arms, broader frozen geoscience stages, field authority and installed request remain open. GL-W41-A01-HANDOFF and GL-W39-A01-HANDOFF are both required for GEOLEAN-IN-W51-E2E01."
+  ]
+}
