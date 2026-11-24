@@ -1,0 +1,78 @@
+{
+  "audited_statement": "@GeoLean.RecordedRun.CheckpointResumption.preserves_accounting : ∀ {request originalReport resumedReport : List UInt8}\n  {limits : GeoLean.Wire.Limits}\n  (resumption : GeoLean.RecordedRun.CheckpointResumption request originalReport resumedReport limits),\n  resumption.before.selected = resumption.after.selected ∧\n    resumption.before.report.receipts = resumption.after.report.receipts ∧\n      resumption.before.report.issued = resumption.after.report.issued ∧\n        resumption.before.report.chargedRisk = resumption.after.report.chargedRisk ∧\n          resumption.before.report.conditionalFamilyLimit = resumption.after.report.conditionalFamilyLimit",
+  "behavior": "Each report is decoded and independently admitted under the same journal. The new resume path requires typed equality of complete reports, binding outcome originals, all dispositions, issued decision, exact risk charge and conditional limit. It distinguishes failures in each stage and leaves the legacy single-report entry point available.",
+  "command": "lake build +GeoLean.RecordedRun; lean -j 1 --tstack=65536 for #check and named axiom audits",
+  "compiled_statement_check": {
+    "diagnostic_sha256": "sha256:c7f137dc883d62a22adbb99b9971b6b1ad894a8745319089adfe98c70241a689",
+    "exit_code": 0,
+    "object": {
+      "bytes": 37464,
+      "sha256": "sha256:58954cbb2fe42d0fe9a784de3992248f2aca5a61bdb2aef1bb8e5b9e972e7a0c"
+    },
+    "source": {
+      "bytes": 349,
+      "sha256": "sha256:cd741f12bd6d0a67220b7afba450096f34cdc78d0b207c9622d2d4df73d6dde6"
+    }
+  },
+  "compiler_environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake_lock": {
+      "path": "lake-manifest.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W49-LANG01/local-checkpoint-resume-scope.json",
+      "revision": "846493796b97934602045d63963bbab05d2a340e",
+      "sha256": "sha256:9a4f16aae0c725e44f7d2e1affe9d0efcbcaf7b854aeb634bfb46d0991c5a009",
+      "task": "GL-W49-LANG01-SCOPE"
+    }
+  ],
+  "format": "geolean-local-checkpoint-resume-implementation/1",
+  "named_axioms": {
+    "GeoLean.RecordedRun.CheckpointResumption.preserves_accounting": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RecordedRun.checkpoint_replays_preserve_declared_charge": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.CheckpointCampaignSource.OriginalCertificate.original_documents": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "next": "Pin the exact original request and issued report. Verify that the one-field declined report is valid in isolation and rejected by the resumed execution route.",
+  "object": {
+    "bytes": 700672,
+    "sha256": "sha256:0fddeb034d30f11ffdc4069f382a97fd63f3435f79efcea4eb4967b1c90e1a0c"
+  },
+  "runtime": "GeoLean.RecordedRun.replayCheckpointResumption",
+  "source": {
+    "bytes": 17085,
+    "path": "lean/GeoLean/RecordedRun.lean",
+    "sha256": "sha256:e520a1d57f39d3584ba3fa9704f8b87d7d050a49a93b965f48d33216e6d4fc1f"
+  },
+  "status": "kernel-checked",
+  "task": "GL-W49-LANG01-CHANGE-01"
+}

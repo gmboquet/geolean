@@ -81,6 +81,47 @@ theorem checkpoint_replays_preserve_declared_charge {requestBytes firstReport se
   · rw [first.exact_receipts, second.exact_receipts, sameJournal]
   · rw [first.exact_charge, second.exact_charge, sameJournal]
 
+section CheckpointResume
+
+open Statistics.CheckpointCampaignSource
+
+inductive CheckpointResumptionFailure where
+  | originalReport (reason : Failure)
+  | resumedReport (reason : Failure)
+  | changedReport
+  deriving DecidableEq
+
+/-- An unchanged accounting replay of an already selected journal. -/
+structure CheckpointResumption (request originalReport resumedReport : List UInt8) (limits : Wire.Limits) where
+  before : OriginalCertificate request originalReport limits
+  after : OriginalCertificate request resumedReport limits
+  sameReport : before.report = after.report
+
+/-- Reopen both reports against the same original request and require the
+same ordered receipts and issuance before reusing prior accounting. -/
+def replayCheckpointResumption (request originalReport resumedReport : List UInt8) (limits : Wire.Limits) :
+    Except CheckpointResumptionFailure (CheckpointResumption request originalReport resumedReport limits) := do
+  let before ← (replay request originalReport limits).mapError .originalReport
+  let after ← (replay request resumedReport limits).mapError .resumedReport
+  if same : before.report = after.report then
+    return ⟨before, after, same⟩
+  throw .changedReport
+
+theorem CheckpointResumption.preserves_accounting {request originalReport resumedReport limits}
+    (resumption : CheckpointResumption request originalReport resumedReport limits) :
+    resumption.before.selected = resumption.after.selected ∧
+    resumption.before.report.receipts = resumption.after.report.receipts ∧
+    resumption.before.report.issued = resumption.after.report.issued ∧
+    resumption.before.report.chargedRisk = resumption.after.report.chargedRisk ∧
+    resumption.before.report.conditionalFamilyLimit = resumption.after.report.conditionalFamilyLimit := by
+  refine ⟨(checkpoint_replays_preserve_declared_charge resumption.before resumption.after).1, ?_⟩
+  rw [resumption.sameReport]
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+#print axioms CheckpointResumption.preserves_accounting
+
+end CheckpointResume
+
 open FixedCampaign in
 /-- A protected original campaign keeps its registered partition and exposure
 scope. Repeating its decoded rows adds no sample or reward identity, and
