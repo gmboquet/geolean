@@ -1,0 +1,250 @@
+import GeoLean.Proof.OneStrataDecimal
+import GeoLean.Proof.ControlledStudyOriginals
+import GeoLean.Wire.Fields
+
+/-! Selected original OneStrata section, service metadata and semantic request.
+The retained release labels and arithmetic do not authenticate a checkpoint or
+supply an independent dating observation. -/
+namespace GeoLean.Proof.OneStrataUseSource
+
+open GeoLean.Proof.ControlledStudyOriginals (Hasher Pinned)
+
+structure Request where
+  profile : String
+  release : String
+  timeAxis : String
+  sectionDigest : String
+  metadataDigest : String
+  deriving DecidableEq
+
+private def requestText? : GeoLean.Wire.Value → Option String
+  | .string value => if value.isEmpty then none else some value
+  | _ => none
+
+private def requestDigest? (value : GeoLean.Wire.Value) : Option String := do
+  let digest ← requestText? value
+  if GeoLean.Wire.Graph.digestSyntax digest then some digest else none
+
+def request? (value : GeoLean.Wire.Value) : Option Request := do
+  let fields ← GeoLean.Wire.Fields.object? ["format", "profile_id", "release_id", "time_axis",
+    "section_sha256", "metadata_sha256"] value
+  let read := GeoLean.Wire.Fields.field? fields
+  GeoLean.Wire.Fields.literal? "scicert-onestrata-section-request/1" (← read "format")
+  let axis ← requestText? (← read "time_axis")
+  unless axis == "Ma, larger is older" do none
+  some ⟨← requestText? (← read "profile_id"), ← requestText? (← read "release_id"), axis,
+    ← requestDigest? (← read "section_sha256"), ← requestDigest? (← read "metadata_sha256")⟩
+
+def requestLimits : GeoLean.Wire.Limits :=
+  ⟨4096, 4, 32, 256⟩
+
+open OneStrataDecimal (Value decodeBytes)
+
+private def object? : Value → Option (List (String × Value))
+  | .object fields => some fields
+  | _ => none
+
+private def array? : Value → Option (List Value)
+  | .array values => some values
+  | _ => none
+
+private def text? : Value → Option String
+  | .string text => if text.isEmpty then none else some text
+  | _ => none
+
+private def number? : Value → Option ℚ
+  | .number amount => some amount
+  | _ => none
+
+private def flag? : Value → Option Bool
+  | .bool flag => some flag
+  | _ => none
+
+private def natural? (value : Value) : Option Nat := do
+  let n ← number? value
+  if n.den = 1 ∧ 0 ≤ n.num then some n.num.toNat else none
+
+private def optional? (read : Value → Option α) : Option Value → Option (Option α)
+  | none | some .null => some none
+  | some value => some <$> read value
+
+structure Interval where
+  lower : ℚ
+  upper : ℚ
+  deriving DecidableEq
+
+private def interval? (value : Value) : Option Interval := do
+  let [.number lower, .number upper] ← array? value | none
+  if lower ≤ upper then some ⟨lower, upper⟩ else none
+
+structure Release where
+  id : String
+  schema : String
+  run : String
+  sectionCount : Nat
+  positionCount : Nat
+  predictionsPath : String
+  summaryPath : String
+  checkpoint : String
+  codeRevision : String
+  implementation : String
+  architecture : Nat
+  deriving DecidableEq
+
+private def release? (value : Value) : Option Release := do
+  let fields ← object? value
+  let model ← object? (← fields.lookup "model")
+  let schema ← text? (← fields.lookup "schema_version")
+  unless schema == "parquet-release-v1" do none
+  some ⟨← text? (← fields.lookup "release_id"), schema, ← text? (← fields.lookup "run_label"),
+    ← natural? (← fields.lookup "section_count"), ← natural? (← fields.lookup "position_count"),
+    ← text? (← fields.lookup "predictions_path"), ← text? (← fields.lookup "summary_path"),
+    ← text? (← model.lookup "checkpoint"), ← text? (← model.lookup "code_git_commit"),
+    ← text? (← model.lookup "model_impl"), ← natural? (← model.lookup "arch_version")⟩
+
+structure Service where
+  name : String
+  apiPrefix : String
+  release : Release
+  configuredCheckpoint : String
+  inferenceSource : String
+  onlineReady : Bool
+  domain : Interval
+  step : ℚ
+  bins : Nat
+
+def service? (value : Value) : Option Service := do
+  let fields ← object? value
+  let model ← object? (← fields.lookup "model")
+  let release ← release? (← model.lookup "release")
+  let implementation ← text? (← model.lookup "model_impl")
+  let version ← natural? (← model.lookup "arch_version")
+  unless implementation == release.implementation && version == release.architecture do none
+  let lower ← number? (← model.lookup "time_min")
+  let upper ← number? (← model.lookup "time_max")
+  let step ← number? (← model.lookup "time_step")
+  let bins ← natural? (← model.lookup "num_time_bins")
+  unless 0 ≤ lower && lower < upper && 0 < step && 0 < bins do none
+  some ⟨← text? (← fields.lookup "service_name"), ← text? (← fields.lookup "api_prefix"), release,
+    ← text? (← model.lookup "checkpoint"), ← text? (← model.lookup "inference_source"),
+    ← flag? (← model.lookup "online_model_ready"), ⟨lower, upper⟩, step, bins⟩
+
+structure Position where
+  index : Nat
+  label : String
+  token : String
+  height : ℚ
+  rawAge : ℚ
+  adjustedAge : ℚ
+  reportedInterval : Interval
+  suppliedWindow : Option Interval
+  linearPrior : Option ℚ
+  globalEnvelope : Option Interval
+  quality : String
+  deriving DecidableEq
+
+private def position? (value : Value) (row : Nat) : Option Position := do
+  let fields ← object? value
+  let index ← natural? (← fields.lookup "index")
+  unless index == row + 1 do none
+  let lower ← number? (← fields.lookup "time_mono_lower_ma")
+  let upper ← number? (← fields.lookup "time_mono_upper_ma")
+  unless lower ≤ upper do none
+  let validWindow ← flag? (← fields.lookup "time_window_valid")
+  let supplied ← if validWindow then some <$> (fields.lookup "time_window_ma" >>= interval?) else some none
+  some ⟨index, ← text? (← fields.lookup "fossil"), ← text? (← fields.lookup "token"),
+    ← number? (← fields.lookup "height"), ← number? (← fields.lookup "time_raw_ma"),
+    ← number? (← fields.lookup "time_mono_ma"), ⟨lower, upper⟩, supplied,
+    ← optional? number? (fields.lookup "linear_age_prior_ma"),
+    ← optional? interval? (fields.lookup "global_envelope_ma"), ← text? (← fields.lookup "qc_tag")⟩
+
+structure Summary where
+  oldest : ℚ
+  youngest : ℚ
+  bottom : ℚ
+  top : ℚ
+  span : ℚ
+  normal : Nat
+  outlier : Nat
+  other : Nat
+  deriving DecidableEq
+
+private def summary? (ages quality : Value) : Option Summary := do
+  let age ← object? ages
+  let qc ← object? quality
+  some ⟨← number? (← age.lookup "oldest_ma"), ← number? (← age.lookup "youngest_ma"),
+    ← number? (← age.lookup "bottom_age_ma"), ← number? (← age.lookup "top_age_ma"),
+    ← number? (← age.lookup "span_ma"), ← natural? (← qc.lookup "normal_count"),
+    ← natural? (← qc.lookup "outlier_count"), ← natural? (← qc.lookup "other_count")⟩
+
+structure Section where
+  profile : String
+  name : String
+  axis : String
+  release : Release
+  positions : List Position
+  suppliedWindows : Nat
+  reportedAgeRange : Interval
+  reportedHeightRange : Interval
+  reportedProfileInterval : Option Interval
+  declaredSummary : Summary
+
+def section? (value : Value) : Option Section := do
+  let fields ← object? value
+  let positions ← array? (← fields.lookup "positions")
+  let length ← natural? (← fields.lookup "sequence_length")
+  let heights ← flag? (← fields.lookup "used_heights")
+  unless heights && length == positions.length && 0 < length && length ≤ 65536 do none
+  let rows ← positions.zipIdx.mapM fun (item, index) => position? item index
+  let windows ← natural? (← fields.lookup "used_time_windows")
+  unless windows == (rows.filter fun row => row.suppliedWindow.isSome).length do none
+  let heightMin ← number? (← fields.lookup "height_min")
+  let heightMax ← number? (← fields.lookup "height_max")
+  unless heightMin ≤ heightMax do none
+  some ⟨← text? (← fields.lookup "profile_id"), ← text? (← fields.lookup "profile_name"),
+    ← text? (← fields.lookup "time_axis_convention"), ← release? (← fields.lookup "release"),
+    rows, windows, ← interval? (← fields.lookup "profile_range_ma"), ⟨heightMin, heightMax⟩,
+    ← optional? interval? (fields.lookup "profile_range_ci_ma"),
+    ← summary? (← fields.lookup "profile_summary") (← fields.lookup "qc_summary")⟩
+
+structure CheckedSection (hash : Hasher) (selected : String) (request sectionRaw service : List UInt8)
+    (limits : GeoLean.Wire.Limits) where
+  target : Request
+  observed : Section
+  producer : Service
+  requestPinned : Pinned hash request selected
+  sectionPinned : Pinned hash sectionRaw target.sectionDigest
+  servicePinned : Pinned hash service target.metadataDigest
+  requestRead : GeoLean.Wire.Fields.decodeBytes request? request requestLimits = some target
+  sectionRead : (decodeBytes sectionRaw limits).bind section? = some observed
+  serviceRead : (decodeBytes service limits).bind service? = some producer
+  subject : observed.profile = target.profile ∧ observed.axis = target.timeAxis ∧
+    observed.release.id = target.release ∧ observed.release = producer.release
+
+def bind (hash : Hasher) (selected : String) (request sectionRaw service : List UInt8)
+    (limits : GeoLean.Wire.Limits) : Option (CheckedSection hash selected request sectionRaw service limits) := do
+  let .isTrue requestPinned := inferInstanceAs (Decidable (Pinned hash request selected)) | none
+  let ⟨target, requestRead⟩ ← (GeoLean.Wire.Fields.decodeBytes request? request requestLimits).attach
+  let .isTrue sectionPinned := inferInstanceAs (Decidable (Pinned hash sectionRaw target.sectionDigest)) | none
+  let .isTrue servicePinned := inferInstanceAs (Decidable (Pinned hash service target.metadataDigest)) | none
+  let ⟨observed, sectionRead⟩ ← ((decodeBytes sectionRaw limits).bind section?).attach
+  let ⟨producer, serviceRead⟩ ← ((decodeBytes service limits).bind service?).attach
+  if subject : observed.profile = target.profile ∧ observed.axis = target.timeAxis ∧
+      observed.release.id = target.release ∧ observed.release = producer.release then
+    some ⟨target, observed, producer, requestPinned, sectionPinned, servicePinned, requestRead, sectionRead, serviceRead, subject⟩
+  else none
+
+theorem CheckedSection.original_identity {hash selected request sectionRaw service limits}
+    (checked : CheckedSection hash selected request sectionRaw service limits) :
+    Pinned hash request selected ∧ Pinned hash sectionRaw checked.target.sectionDigest ∧
+    Pinned hash service checked.target.metadataDigest ∧
+    (∃ value, decodeBytes sectionRaw limits = some value ∧ section? value = some checked.observed) ∧
+    (∃ value, decodeBytes service limits = some value ∧ service? value = some checked.producer) ∧
+    checked.observed.profile = checked.target.profile ∧ checked.observed.axis = checked.target.timeAxis ∧
+    checked.observed.release.id = checked.target.release ∧ checked.observed.release = checked.producer.release := by
+  exact ⟨checked.requestPinned, checked.sectionPinned, checked.servicePinned,
+    Option.bind_eq_some_iff.mp checked.sectionRead, Option.bind_eq_some_iff.mp checked.serviceRead, checked.subject⟩
+
+#print axioms CheckedSection.original_identity
+
+end GeoLean.Proof.OneStrataUseSource

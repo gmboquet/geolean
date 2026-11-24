@@ -1,0 +1,170 @@
+{
+  "decimal_parser_origin": {
+    "commit": "44944a536ceaadbbf66ece0b3c4153c5eab6d82a",
+    "path": "scicert/proofs/SciCert/Scientific/OneStrataDecimal.lean",
+    "sha256": "sha256:5d075cd16b583b58f68834e1047f6cdd8706bfca14c3ef028fe388a7cce227fe"
+  },
+  "depends_on": [
+    "GL-W48-USE01-SCOPE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "input_and_control_roster": {
+    "controls": {
+      "exponentLimit": "hugeExponentRequestPin hugeExponentRequest hugeExponentSection originalService",
+      "foreignRelease": "foreignRequestPin foreignRequest originalSection foreignService",
+      "quotedAge": "quotedAgeRequestPin quotedAgeRequest quotedAgeSection originalService",
+      "reverseAxis": "reverseAxisRequestPin reverseAxisRequest reverseAxisSection originalService",
+      "staleRequest": "foreignRequestPin originalRequest originalSection originalService",
+      "staleSection": "originalRequestPin originalRequest staleSection originalService"
+    },
+    "expected": {
+      "adjusted_age": "12674500274658203/50000000000000",
+      "changed_position": 1,
+      "first_height": "113100004196167/20000000000000",
+      "grid_max": "700/1",
+      "grid_min": "0/1",
+      "grid_step": "1/10",
+      "positions": 90,
+      "profile": "SE202212020604733",
+      "raw_age": "12674500274658203/50000000000000",
+      "release": "ones_260722_ckpt25200_v11",
+      "windows": 90
+    },
+    "originals": {
+      "foreignRequest": {
+        "bytes": 339,
+        "sha256": "sha256:d54aeba0f2c5ec73656490ceaa46a8bcff8af5a3908472d27a4182bfa81aa3ca"
+      },
+      "foreignService": {
+        "bytes": 4526,
+        "sha256": "sha256:ea485dfe4ba1afad17ea91be197eea0676e597628cd9f3189c7614953f1766b7"
+      },
+      "hugeExponentRequest": {
+        "bytes": 339,
+        "sha256": "sha256:6c69b0b1e8c84672d8378b2938ab624f2907f02e0296e8992cf4b676bc85562c"
+      },
+      "hugeExponentSection": {
+        "bytes": 39367,
+        "sha256": "sha256:00ba8e72b7a637244408614aa758e28c45ce99ba15cdea9f7678fe1b3e3ae436"
+      },
+      "originalRequest": {
+        "bytes": 365,
+        "sha256": "sha256:018b956f5ff487a8d76f3bd3039bef830e79ff30b557c8f224a5eaf1e55776fe"
+      },
+      "originalSection": {
+        "bytes": 39380,
+        "sha256": "sha256:1c3af7cbb52ac37a6acded134ecb4216a268f94af3499bd83affcf675d533f87"
+      },
+      "originalService": {
+        "bytes": 4526,
+        "sha256": "sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5"
+      },
+      "quotedAgeRequest": {
+        "bytes": 339,
+        "sha256": "sha256:6c16a39f542a30f683072937aeee698308630fc02d8423c04be0456b09758c23"
+      },
+      "quotedAgeSection": {
+        "bytes": 39382,
+        "sha256": "sha256:6c960ca2f6d07ac0fb0d6972fc3693f06c84668b29549de87d2c7d745fc09f1d"
+      },
+      "rawChangedRequest": {
+        "bytes": 339,
+        "sha256": "sha256:152044244e37210533ec9e66897fcc1caeb505fa5dd6ba232a8bef0538a86463"
+      },
+      "rawChangedSection": {
+        "bytes": 39368,
+        "sha256": "sha256:6e1d672e7bb49917e07ee7a696fb04ab58c2fd6e70df2ac880530ee8ac8aef19"
+      },
+      "reverseAxisRequest": {
+        "bytes": 339,
+        "sha256": "sha256:8ad7ab4db966dec6cb0fca2d3a7c49acc6eadcd7ac4d377de215288a9d466c51"
+      },
+      "reverseAxisSection": {
+        "bytes": 39382,
+        "sha256": "sha256:68098c1f31b0ed08715860e8ff648a88aa50ea16f3c7c3a24262c778f68c2d8d"
+      },
+      "staleSection": {
+        "bytes": 39381,
+        "sha256": "sha256:2794aa6ff073595e4c6b8c7b5f3233c1952b67a1abe0c996dce4bc3472ab1c42"
+      }
+    }
+  },
+  "next": {
+    "execute": "Use the bound original roster to compute exact directed height and adjusted-age ordering, raw reversals, domain and interval checks, observed section range and supplied window deviations. Retain adverse and missing local comparisons without promoting dating accuracy.",
+    "task": "GL-W48-USE01-CHANGE-02"
+  },
+  "observed": {
+    "archived_original": {
+      "adjusted_age": "12674500274658203/50000000000000",
+      "changed_position": 1,
+      "first_height": "113100004196167/20000000000000",
+      "grid_max": "700/1",
+      "grid_min": "0/1",
+      "grid_step": "1/10",
+      "positions": 90,
+      "profile": "SE202212020604733",
+      "raw_age": "12674500274658203/50000000000000",
+      "release": "ones_260722_ckpt25200_v11",
+      "windows": 90
+    },
+    "changed_originals_refused": [
+      "exponentLimit",
+      "foreignRelease",
+      "quotedAge",
+      "reverseAxis",
+      "staleRequest",
+      "staleSection"
+    ],
+    "selected_changed_raw_age": "1013/4"
+  },
+  "prior_scope": {
+    "bytes": 6044,
+    "path": "release/formal-handoffs/GL-W48-USE01/local-onestrata-use-scope.json",
+    "sha256": "sha256:dc7baa7e7bc9f5d160b08e9e050fb9ca980ee6260419f44c278b600ce93c0657"
+  },
+  "result": "Bind the selected semantic request, original section and metadata bytes, declared release and axis, and ordered original position roster in the owned Lean decoder.",
+  "scope": "Original exact decimals with bounded exponents, strict JSON strings and unique keys. Release identity fields match across the declared response and service metadata. Configured and release checkpoint references remain distinct fields. Checkpoint authentication and fresh-run identity remain open.",
+  "sources": [
+    {
+      "bytes": 6440,
+      "path": "lean/GeoLean/Proof/OneStrataDecimal.lean",
+      "sha256": "sha256:da8dd85bb7afa7d9a9e1efb29d6326f67f2b79c011b249201a6f268fdce697ff"
+    },
+    {
+      "bytes": 11384,
+      "path": "lean/GeoLean/Proof/OneStrataUseSource.lean",
+      "sha256": "sha256:308eff97229ab401a557f4186f937b3dcd250ccd73cbc2c994a1bcb635b6c186"
+    }
+  ],
+  "task": "GL-W48-USE01-CHANGE-01",
+  "verification": {
+    "build_diagnostics_sha256": "sha256:5e1932bf84c6bedced9c5fe915010d2322c9c54ad88104fd2122f04bca199ded",
+    "command": "lake --no-ansi build +GeoLean.Proof.OneStrataUseSource",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "environment_manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "input_object_sha256": "sha256:9cdf82b8e004aed656331082e385fcfbb315d3f7d32ffca7ed4d9727a8004059",
+    "named_axioms": {
+      "GeoLean.Proof.OneStrataUseSource.CheckedSection.original_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "owned_objects": {
+      "OneStrataDecimal": "sha256:0e0f8cd473d7d2962b4ab4e30b3c94a21161e171338e6be97514c8245dae7e28",
+      "OneStrataUseSource": "sha256:7567f5443e9adac4d3a10f89bb130088205ad7459255c0a7ddaa027246c9aee6"
+    },
+    "raw_run_source": "import GeoLean.Proof.OneStrataUseSource\nopen GeoLean.Wire GeoLean.Proof.OneStrataUseSource\ndef bytes (text : String) : List UInt8 := text.toUTF8.data.toList\ndef limits : Limits := \u27e84194304, 32, 100000, 4096\u27e9\ndef originalRequest := bytes (include_str \"onestrata-use-originalRequest.json\")\ndef originalRequestPin := \"sha256:018b956f5ff487a8d76f3bd3039bef830e79ff30b557c8f224a5eaf1e55776fe\"\ndef originalSection := bytes (include_str \"onestrata-use-originalSection.json\")\ndef originalSectionPin := \"sha256:1c3af7cbb52ac37a6acded134ecb4216a268f94af3499bd83affcf675d533f87\"\ndef originalService := bytes (include_str \"onestrata-use-originalService.json\")\ndef originalServicePin := \"sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5\"\ndef staleSection := bytes (include_str \"onestrata-use-staleSection.json\")\ndef staleSectionPin := \"sha256:2794aa6ff073595e4c6b8c7b5f3233c1952b67a1abe0c996dce4bc3472ab1c42\"\ndef foreignService := bytes (include_str \"onestrata-use-foreignService.json\")\ndef foreignServicePin := \"sha256:ea485dfe4ba1afad17ea91be197eea0676e597628cd9f3189c7614953f1766b7\"\ndef rawChangedSection := bytes (include_str \"onestrata-use-rawChangedSection.json\")\ndef rawChangedSectionPin := \"sha256:6e1d672e7bb49917e07ee7a696fb04ab58c2fd6e70df2ac880530ee8ac8aef19\"\ndef reverseAxisSection := bytes (include_str \"onestrata-use-reverseAxisSection.json\")\ndef reverseAxisSectionPin := \"sha256:68098c1f31b0ed08715860e8ff648a88aa50ea16f3c7c3a24262c778f68c2d8d\"\ndef quotedAgeSection := bytes (include_str \"onestrata-use-quotedAgeSection.json\")\ndef quotedAgeSectionPin := \"sha256:6c960ca2f6d07ac0fb0d6972fc3693f06c84668b29549de87d2c7d745fc09f1d\"\ndef hugeExponentSection := bytes (include_str \"onestrata-use-hugeExponentSection.json\")\ndef hugeExponentSectionPin := \"sha256:00ba8e72b7a637244408614aa758e28c45ce99ba15cdea9f7678fe1b3e3ae436\"\ndef foreignRequest := bytes (include_str \"onestrata-use-foreignRequest.json\")\ndef foreignRequestPin := \"sha256:d54aeba0f2c5ec73656490ceaa46a8bcff8af5a3908472d27a4182bfa81aa3ca\"\ndef reverseAxisRequest := bytes (include_str \"onestrata-use-reverseAxisRequest.json\")\ndef reverseAxisRequestPin := \"sha256:8ad7ab4db966dec6cb0fca2d3a7c49acc6eadcd7ac4d377de215288a9d466c51\"\ndef quotedAgeRequest := bytes (include_str \"onestrata-use-quotedAgeRequest.json\")\ndef quotedAgeRequestPin := \"sha256:6c16a39f542a30f683072937aeee698308630fc02d8423c04be0456b09758c23\"\ndef hugeExponentRequest := bytes (include_str \"onestrata-use-hugeExponentRequest.json\")\ndef hugeExponentRequestPin := \"sha256:6c69b0b1e8c84672d8378b2938ab624f2907f02e0296e8992cf4b676bc85562c\"\ndef rawChangedRequest := bytes (include_str \"onestrata-use-rawChangedRequest.json\")\ndef rawChangedRequestPin := \"sha256:152044244e37210533ec9e66897fcc1caeb505fa5dd6ba232a8bef0538a86463\"\ndef hashBytes (raw : List UInt8) : String :=\n  (([(originalRequest, originalRequestPin), (originalSection, originalSectionPin), (originalService, originalServicePin), (staleSection, staleSectionPin), (foreignService, foreignServicePin), (rawChangedSection, rawChangedSectionPin), (reverseAxisSection, reverseAxisSectionPin), (quotedAgeSection, quotedAgeSectionPin), (hugeExponentSection, hugeExponentSectionPin), (foreignRequest, foreignRequestPin), (reverseAxisRequest, reverseAxisRequestPin), (quotedAgeRequest, quotedAgeRequestPin), (hugeExponentRequest, hugeExponentRequestPin), (rawChangedRequest, rawChangedRequestPin)].find? fun item => item.1 == raw).map Prod.snd).getD \"\"\ndef project (selected : String) (request sectionRaw metadata : List UInt8) := do\n  let checked \u2190 bind hashBytes selected request sectionRaw metadata limits\n  let first \u2190 checked.observed.positions.head?\n  let differing \u2190 checked.observed.positions[0]?\n  some (checked.target.profile, checked.target.release, checked.observed.positions.length,\n    checked.observed.suppliedWindows, first.height, differing.rawAge, differing.adjustedAge,\n    checked.producer.domain.lower, checked.producer.domain.upper, checked.producer.step)\n#guard project originalRequestPin originalRequest originalSection originalService == some (\"SE202212020604733\", \"ones_260722_ckpt25200_v11\", 90, 90, (113100004196167/20000000000000), (12674500274658203/50000000000000), (12674500274658203/50000000000000), (0/1), (700/1), (1/10))\n#eval project originalRequestPin originalRequest originalSection originalService\n#guard project rawChangedRequestPin rawChangedRequest rawChangedSection originalService == some (\"SE202212020604733\", \"ones_260722_ckpt25200_v11\", 90, 90, (113100004196167/20000000000000), (1013/4), (12674500274658203/50000000000000), (0/1), (700/1), (1/10))\n#eval project rawChangedRequestPin rawChangedRequest rawChangedSection originalService\n#guard (project foreignRequestPin originalRequest originalSection originalService).isNone\n#eval (\"staleRequest\", (project foreignRequestPin originalRequest originalSection originalService).isNone)\n#guard (project originalRequestPin originalRequest staleSection originalService).isNone\n#eval (\"staleSection\", (project originalRequestPin originalRequest staleSection originalService).isNone)\n#guard (project foreignRequestPin foreignRequest originalSection foreignService).isNone\n#eval (\"foreignRelease\", (project foreignRequestPin foreignRequest originalSection foreignService).isNone)\n#guard (project reverseAxisRequestPin reverseAxisRequest reverseAxisSection originalService).isNone\n#eval (\"reverseAxis\", (project reverseAxisRequestPin reverseAxisRequest reverseAxisSection originalService).isNone)\n#guard (project quotedAgeRequestPin quotedAgeRequest quotedAgeSection originalService).isNone\n#eval (\"quotedAge\", (project quotedAgeRequestPin quotedAgeRequest quotedAgeSection originalService).isNone)\n#guard (project hugeExponentRequestPin hugeExponentRequest hugeExponentSection originalService).isNone\n#eval (\"exponentLimit\", (project hugeExponentRequestPin hugeExponentRequest hugeExponentSection originalService).isNone)\n#print axioms CheckedSection.original_identity\n",
+    "run_command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 --root=\"$SCOPE\" -o \"$SCOPE/OneStrataUseBindingCheck.olean\" \"$SCOPE/OneStrataUseBindingCheck.lean\"",
+    "run_diagnostics_sha256": "sha256:7dcb3e28f86c23d0ecb69ed7879658e36a39a5b77a43e06d05e6e6778636d558"
+  }
+}
