@@ -100,13 +100,14 @@ private def HistoryBinding (input : HistoryInput) (source : HistoryDocuments) : 
 private theorem readHistory_sound {limits : Limits} {partition : List (ℚ × ℚ)} {name : String}
     {source : HistoryDocuments} {witness : HistoryWitness} {input : HistoryInput}
     (accepted : readHistory limits partition name source witness = some input) :
-    HistoryBinding input source := by
+    HistoryBinding input source ∧ input.cells.map (fun cell => cell.interval) = partition := by
   unfold readHistory at accepted
   obtain ⟨candidate, parsed, remaining⟩ := Option.bind_eq_some_iff.mp accepted
   obtain ⟨cells, bound, returned⟩ := Option.bind_eq_some_iff.mp remaining
   have same : HistoryInput.mk name candidate witness.outward cells = input := Option.some.inj returned
   subst input
-  exact ⟨readValue_sound parsed, (readCells_sound bound).1⟩
+  obtain ⟨cellSources, intervals⟩ := readCells_sound bound
+  exact ⟨⟨readValue_sound parsed, cellSources⟩, intervals⟩
 
 private def readHistories (limits : Limits) (partition : List (ℚ × ℚ))
     (first second : HistoryWitness) : List String → List HistoryDocuments → Option Histories
@@ -119,7 +120,9 @@ private def readHistories (limits : Limits) (partition : List (ℚ × ℚ))
 private theorem readHistories_sound {limits : Limits} {partition : List (ℚ × ℚ)}
     {first second : HistoryWitness} {names : List String} {raw : List HistoryDocuments} {histories : Histories}
     (accepted : readHistories limits partition first second names raw = some histories) :
-    List.Forall₂ HistoryBinding [histories.first, histories.second] raw := by
+    List.Forall₂ HistoryBinding [histories.first, histories.second] raw ∧
+    histories.first.cells.map (fun cell => cell.interval) = partition ∧
+    histories.second.cells.map (fun cell => cell.interval) = partition := by
   unfold readHistories at accepted
   split at accepted
   next =>
@@ -127,7 +130,9 @@ private theorem readHistories_sound {limits : Limits} {partition : List (ℚ × 
     obtain ⟨b, secondRead, returned⟩ := Option.bind_eq_some_iff.mp remaining
     have same : Histories.mk a b = histories := Option.some.inj returned
     subst histories
-    exact .cons (readHistory_sound firstRead) (.cons (readHistory_sound secondRead) .nil)
+    obtain ⟨firstSource, firstIntervals⟩ := readHistory_sound firstRead
+    obtain ⟨secondSource, secondIntervals⟩ := readHistory_sound secondRead
+    exact ⟨.cons firstSource (.cons secondSource .nil), firstIntervals, secondIntervals⟩
   next => contradiction
 
 structure Resolved where
@@ -188,6 +193,10 @@ structure Checks (pins : Custody) (raw : OriginalRequest) (witnesses : Witnesses
     raw.inverse.chronology raw.fossils result.observations.roster result.observations.observations
     result.observations.terms witnesses.observationPublication
   fitted : E2EFossilPosterior.FitChecks witnesses.observationPublication result.observations.terms
+  orderedCells : ∃ partition,
+    registeredDyadicCells result.context.alignment result.claim.lower result.claim.upper = some partition ∧
+    result.histories.first.cells.map (fun cell => cell.interval) = partition ∧
+    result.histories.second.cells.map (fun cell => cell.interval) = partition
 
 theorem resolve_sound {limits bits resultBits pins raw witnesses result}
     (accepted : resolve limits bits resultBits pins raw witnesses = some result) :
@@ -208,18 +217,20 @@ theorem resolve_sound {limits bits resultBits pins raw witnesses result}
   obtain ⟨groups, groupRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨observed, observedRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨_, fitRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
-  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨partition, partitionRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨histories, historiesRead, returned⟩ := Option.bind_eq_some_iff.mp remaining
   have same := Option.some.inj returned
   subst result
+  obtain ⟨historySources, firstIntervals, secondIntervals⟩ := readHistories_sound historiesRead
   refine ⟨?_, readValue_sound contextRead, E2EObservationReplay.replay_sound observedRead,
-    E2EFossilPosterior.checkFit_sound (by simpa using fitRead)⟩
+    E2EFossilPosterior.checkFit_sound (by simpa using fitRead),
+    ⟨partition, partitionRead, firstIntervals, secondIntervals⟩⟩
   intro inverse inverseSource
   exact ⟨readValue_sound protocolRead, readValue_sound alignmentRead, readValue_sound numericalRead,
     readValue_sound requestRead, readValue_sound registrationRead, readValue_sound affineRead,
     readValue_sound baseRead, readValue_sound publicationRead, inverseSource,
-    readHistories_sound historiesRead, groupRead, MixedSquareReplay.replay_sound femRead,
+    historySources, groupRead, MixedSquareReplay.replay_sound femRead,
     RegisteredFEMPublication.replay_sound trajectoryRead, rfl, rfl, rfl⟩
 
 structure Replayed where
@@ -270,8 +281,25 @@ theorem replay_sources {limits bits resultBits pins raw witnesses result}
   subst result
   exact (resolve_sound resolved).sources _ document
 
+/-- Both histories in an accepted original report use the same registered
+cell intervals in partition order. -/
+theorem replay_ordered_cells {limits bits resultBits pins raw witnesses result}
+    (accepted : replay limits bits resultBits pins raw witnesses = some result) :
+    let input := result.inputs
+    ∃ partition,
+      registeredDyadicCells input.context.alignment input.claim.lower input.claim.upper = some partition ∧
+      input.histories.first.cells.map (fun cell => cell.interval) = partition ∧
+      input.histories.second.cells.map (fun cell => cell.interval) = partition := by
+  unfold replay at accepted
+  obtain ⟨inputs, resolved, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨projection, _, returned⟩ := Option.bind_eq_some_iff.mp remaining
+  have same : Replayed.mk inputs projection = result := Option.some.inj returned
+  subst result
+  exact (resolve_sound resolved).orderedCells
+
 #print axioms resolve_sound
 #print axioms replay_sound
 #print axioms replay_sources
+#print axioms replay_ordered_cells
 
 end GeoLean.Dynamics.SharedAgeInverseInputs
