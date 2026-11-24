@@ -1,0 +1,35 @@
+{
+  "declarations": [
+    "GeoLean.CarbonR02OceanControl.changed_local_isotope_preserves_global_inventory",
+    "GeoLean.CarbonR02OceanControl.local_isotope_substitution_refused"
+  ],
+  "expected": {
+    "accepted": false,
+    "computed_deep_dissolved_carbon_13": "2",
+    "computed_global_net_unchanged": true,
+    "computed_surface_dissolved_carbon_13": "23/20"
+  },
+  "fixture": {
+    "bytes": 971,
+    "path": "tests/lean/support/CarbonR02OceanLedgerControl.lean",
+    "sha256": "sha256:e574abd67d2b8c1e6240a62bd4ff8f681ac7cc9db08de0ac444b7accda8129bf"
+  },
+  "format": "geolean-carbon-r02-ocean-ledger-negative/1",
+  "mutation": {
+    "changed": "0",
+    "fixed": "Same support, total transfer, all other flows and opening and reported closing pools.",
+    "original": "3/10",
+    "path": "/gross_transfers/surface_to_deep/carbon_13"
+  },
+  "original_fixture": {
+    "bytes": 1368,
+    "path": "tests/lean/support/CarbonR02OceanLedger.lean",
+    "sha256": "sha256:370a81f46deb63b21f80bbfd41037e9b84cb196c8f84adbb10059d9b11ae980d"
+  },
+  "selected_positive": {
+    "bytes": 2160,
+    "path": "release/formal-handoffs/GL-PILOT-CARBON-R02/local-r02-ocean-ledger-fixture-positive.json",
+    "sha256": "sha256:10648351e1d4b44c6205da4250addf21e3eb51b29394e870268bb0af1175bdae"
+  },
+  "task": "GL-PILOT-CARBON-R02-FIXTURE-NEGATIVE"
+}
