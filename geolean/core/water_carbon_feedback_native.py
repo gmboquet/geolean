@@ -25,10 +25,12 @@ METHODS = (
     MODULE + ".Accepted.rejects_adverse",
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.original_roles",
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.stock_sound",
+    "GeoLean.Coupling.WaterCarbonFeedbackReplay.ControlAdmission.exact",
 )
 DECLARATIONS = (
     "WaterCarbonFeedbackInput.checkedRolePins",
     "WaterCarbonFeedbackInput.checkedInputAdmissions",
+    "WaterCarbonFeedbackInput.checkedControlAdmissions",
     "WaterCarbonFeedbackInput.checkedClaim",
 )
 MAX_ORIGINAL_BYTES = 1_048_576
@@ -118,6 +120,20 @@ def read_selected(approval_path, approval_pin, directory, claim_path, claim_pin,
     return SelectedFiles(approval, tuple(originals), claim)
 
 
+def _control_admission(axis):
+    return f"""def {axis}Controls :=
+  match fieldExact : {axis}FieldResult with
+  | .error _ => none
+  | .ok _ => ControlAdmission.fromField (ctx := controlContext approval sources .{axis}) .{axis} fieldExact
+
+def {axis}Trials := {axis}Controls.map fun admitted =>
+  (⟨admitted.trial, @ControlAdmission.exact wireLimits approval sources .{axis} admitted⟩ :
+    {{ trial // checkControl wireLimits approval sources .{axis} = .ok trial }})
+
+def {axis}ControlAdmission : {{ admitted : Bool // {axis}Trials.isSome = admitted }} := by closeAdmission
+"""
+
+
 def _render(selected, budget):
     limits = budget.limits
     approved = _approved(selected.approval, limits)
@@ -148,6 +164,7 @@ def _render(selected, budget):
     sources = "\n".join(declarations)
     approval_sha256 = quote(raw_digest(selected.approval))
     claim_sha256 = quote(raw_digest(selected.claim))
+    controls = "\n".join(map(_control_admission, CONTROLS))
     return f"""import {MODULE}
 
 namespace WaterCarbonFeedbackInput
@@ -196,6 +213,12 @@ theorem checkedInputAdmissions :
   ⟨by decide +kernel, waterAdmission.property, carbonAdmission.property, claimAdmission.property⟩
 #print axioms checkedInputAdmissions
 
+{controls}
+theorem checkedControlAdmissions :
+    waterTrials.isSome = waterControlAdmission.val ∧ carbonTrials.isSome = carbonControlAdmission.val :=
+  ⟨waterControlAdmission.property, carbonControlAdmission.property⟩
+#print axioms checkedControlAdmissions
+
 theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} approval sources claimBytes)
     (replayed : outcome = some accepted) :
     outcome = some accepted ∧ sources.pins = approval.pins ∧
@@ -205,7 +228,8 @@ theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} ap
       (.rejected ∈ accepted.claim.report.decisions → accepted.claim.decision = .rejected) :=
   ⟨replayed, checkedRolePins, accepted.original_claim, accepted.rejects_adverse⟩
 #print axioms checkedClaim
-#eval if waterAdmission.val && carbonAdmission.val && claimAdmission.val then
+#eval if waterAdmission.val && carbonAdmission.val && claimAdmission.val &&
+    waterControlAdmission.val && carbonControlAdmission.val then
   (outcome.map (fun accepted =>
     "GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName accepted.claim.decision)).getD "GEOLEAN_WATER_CARBON_REFUSED"
 else "GEOLEAN_WATER_CARBON_REFUSED"
@@ -234,7 +258,9 @@ def replay(selected, installation, stage, *, budget):
     require(len(statuses) == 1, "WATER_CARBON_REPLAY_REPORT")
     return {
         **receipt, "per_input_kernel_proof": False, "compiled_original_replay": True,
-        "kernel_checked_original_admissions": ["role_roster", "water_field", "carbon_field", "claim_decoding"],
+        "kernel_checked_original_admissions": [
+            "role_roster", "water_field", "carbon_field", "claim_decoding", "water_control", "carbon_control",
+        ],
         "approval_sha256": raw_digest(selected.approval), "claim_sha256": raw_digest(selected.claim),
         "originals": dict(zip(ROLES, map(raw_digest, selected.originals), strict=True)),
         "conditional_status": statuses[0],

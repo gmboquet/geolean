@@ -152,6 +152,32 @@ structure ControlAdmission (limits : Limits) (ctx : ControlContext) (axis : Stat
   stockExact : WaterCarbonFeedbackStock.check model ctx.configuration = .ok stock
   control : stock.opening.controlled = axis
 
+/-- Retain the decoded original documents separately from their projected
+runs and opening stock. Each successful stage contributes its exact equation
+to the same control admission. -/
+def ControlAdmission.fromField {limits : Limits} {ctx : ControlContext} (axis : State)
+    {field : WaterCarbonFeedbackOriginals.Checked ctx.approval ctx.selection ctx.measurement limits}
+    (fieldExact : ctx.checkField limits = .ok field) : Option (ControlAdmission limits ctx axis) := do
+  if pins : WaterCarbonFeedbackModel.Selected ctx.approval ctx.modelPins ctx.modelSources then
+    let ⟨documents, decoded⟩ ← (WaterCarbonFeedbackModel.decodeOriginals ctx.modelSources limits).attach
+    let ⟨_, projected⟩ ← (WaterCarbonFeedbackModel.projectValues field.selectedValue ctx.modelPins documents).attach
+    let model := WaterCarbonFeedbackModel.Checked.fromDocuments pins decoded projected
+    let modelExact := WaterCarbonFeedbackModel.Checked.fromDocuments_exact pins decoded projected
+    let ⟨configuration, configurationDecoded⟩ ←
+      (GeoLean.Wire.Fields.decodeBytes some ctx.configuration.bytes limits).attach
+    let ⟨opening, openingProjected⟩ ←
+      (WaterCarbonFeedbackStock.decodeOpening field.selectedValue ctx.modelPins.receiver configuration).attach
+    if valid : ctx.configuration.measuredDigest = ctx.modelPins.configuration ∧
+        opening.initialCarbon = WaterCarbonFeedbackStock.carbonOpening opening.controlled model.operands ∧
+        opening.controlled = axis then
+      let stock := WaterCarbonFeedbackStock.Checked.fromValue (model := model)
+        valid.1 configurationDecoded openingProjected valid.2.1
+      let stockExact := WaterCarbonFeedbackStock.Checked.fromValue_exact (model := model)
+        valid.1 configurationDecoded openingProjected valid.2.1
+      return ⟨field, model, stock, fieldExact, modelExact, stockExact, valid.2.2⟩
+    else none
+  else none
+
 def ControlAdmission.trial {limits ctx axis} (admitted : ControlAdmission limits ctx axis) : Trial :=
   ctx.trial admitted.field admitted.model admitted.stock
 
@@ -160,6 +186,8 @@ theorem ControlAdmission.exact {limits approved sources axis}
     checkControl limits approved sources axis = .ok admitted.trial := by
   simp [checkControl, ControlAdmission.trial, admitted.fieldExact, admitted.modelExact, admitted.stockExact, admitted.control,
     Except.mapError, Bind.bind, Except.bind, Pure.pure, Except.pure]
+
+#print axioms ControlAdmission.exact
 
 structure Replayed (limits : Limits) (approved : Approval) (sources : Originals) where
   selected : Selected approved sources
