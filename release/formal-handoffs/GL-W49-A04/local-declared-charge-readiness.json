@@ -1,0 +1,199 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.RecordedRun",
+    "object_path": ".lake/build/lib/lean/GeoLean/RecordedRun.olean",
+    "setup": "Materialize the selected sources, fixture paths and original bytes from the committed candidate in a private Lake project. Reuse the measured compiler and verified package objects, with private path overrides retaining the original dependency lock."
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "module": "GeoLean.RecordedRun",
+    "negative_fixture": {
+      "path": "tests/lean/accept/OmittedCheckpointReceipt.lean",
+      "sha256": "sha256:6f192a843b2a97c04f64b41e74e8311537bf756bf34aa728f35b688b97deb92a"
+    },
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d",
+    "positive_fixture": {
+      "path": "tests/lean/accept/DeclaredCheckpointCharge.lean",
+      "sha256": "sha256:c9273e207dcea1dc374965d978dff8562b2138d84e29d8fc3e1b1d133040f4c0"
+    },
+    "revision": "ffc1dcb7d7d520042ef95999df57fbc98afa2f88",
+    "source": {
+      "path": "lean/GeoLean/RecordedRun.lean",
+      "sha256": "sha256:86d98cdbe267f5956e1ee87af5f800be00c1b74ac472ade60cf8cd029d4617ee"
+    },
+    "theorem": "GeoLean.RecordedRun.checkpoint_replays_preserve_declared_charge"
+  },
+  "depends_on": [
+    "GL-W49-A04-CHANGE-01"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "negative": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/OmittedCheckpointReceipt.olean\" tests/lean/accept/OmittedCheckpointReceipt.lean",
+    "expected_exit": 0,
+    "expected_named_axioms": {
+      "GeoLean.OmittedCheckpointReceiptFixture.accepted_report_cannot_omit_withheld_receipt": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "expected_refusal": "receiptsMismatch"
+  },
+  "original_selection": {
+    "contrast": {
+      "byte_range_convention": "Zero-based, from inclusive to exclusive",
+      "conditional_family_limit": "1/10",
+      "omitted_receipt": {
+        "disposition": "withheld",
+        "outcome_original": {
+          "bytes": 195,
+          "sha256": "sha256:9143eaa26cc7f920c8007c26df59bdcf17d59c2b3529b59ee01aa0220f72ed6a"
+        },
+        "reservation": {
+          "bytes": 305,
+          "sha256": "sha256:c163bee9e9bc44c137a7c5b6c793b8c8a6b0b034e76593cecb90ef8ac6e25aa9"
+        }
+      },
+      "operation": "Delete the single withheld receipt and its preceding comma from the issued report.",
+      "removed_byte_range": [
+        9424,
+        9678
+      ],
+      "removed_bytes_sha256": "sha256:982ba6720772f4e72485baa30375eab59faa2ed89f7e9864662de3b9339bb83f",
+      "retained_report_charge": "1/15"
+    },
+    "declined_report": {
+      "path": "tests/fixtures/checkpoint_campaign/declined-report.json",
+      "sha256": "sha256:9702a141272a5a8aa5f3f350d79e3ad8a68f2eff5fcafdfc257b2998f03e3502"
+    },
+    "issued_report": {
+      "path": "tests/fixtures/checkpoint_campaign/issued-report.json",
+      "sha256": "sha256:ffc2cc780a0eb8802cdba1b2b76c107af316ae6debe4b04c47d3ff61cbb0de16"
+    },
+    "omitted_report": {
+      "bytes": 9682,
+      "path": "tests/fixtures/checkpoint_campaign/omitted-withheld-report.json",
+      "sha256": "sha256:9fd803875d1cd9310b48ed2f2f957b7a18b4148934c06d7c295545590655cb83"
+    },
+    "request": {
+      "path": "tests/fixtures/checkpoint_campaign/request.json",
+      "sha256": "sha256:70d3dfb8b39cb223b6766ca110513b91918f5f52e6b5c2ed56e17a9740eb6371"
+    }
+  },
+  "positive": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/DeclaredCheckpointCharge.olean\" tests/lean/accept/DeclaredCheckpointCharge.lean",
+    "expected": {
+      "declined": {
+        "charge": "1/15",
+        "reservation": null
+      },
+      "derivation": "Read the two campaign rosters from the original request in order. Compare each reservation identity and disposition to the corresponding receipt. Sum the four declared reservation charges and read the selected issuance separately from each original report.",
+      "issued": {
+        "charge": "1/15",
+        "reservation": {
+          "bytes": 306,
+          "sha256": "sha256:1d7e0af613edff0c67a034304c8690b8b4d2dd1a65a0f702c8903495885d7f5d"
+        }
+      },
+      "ordered_reservation_identities_and_dispositions": [
+        {
+          "disposition": "failed",
+          "reservation": {
+            "bytes": 305,
+            "sha256": "sha256:2570c3460ccb8bbcd93e91c24cd105e7387f9e7e9149e76ea88c394c213a2a65"
+          }
+        },
+        {
+          "disposition": "completed",
+          "reservation": {
+            "bytes": 306,
+            "sha256": "sha256:b18471482c22ded47f2693d7dd45fc32fb15c42d15075551d55b5b73ba5283bb"
+          }
+        },
+        {
+          "disposition": "withheld",
+          "reservation": {
+            "bytes": 305,
+            "sha256": "sha256:c163bee9e9bc44c137a7c5b6c793b8c8a6b0b034e76593cecb90ef8ac6e25aa9"
+          }
+        },
+        {
+          "disposition": "completed",
+          "reservation": {
+            "bytes": 306,
+            "sha256": "sha256:1d7e0af613edff0c67a034304c8690b8b4d2dd1a65a0f702c8903495885d7f5d"
+          }
+        }
+      ]
+    },
+    "expected_exit": 0,
+    "expected_named_axioms": {
+      "GeoLean.DeclaredCheckpointChargeFixture.original_replays_preserve_declared_charge": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "prerequisite_records": [
+    {
+      "path": "release/formal-handoffs/GL-W49-A04/local-declared-charge-scope.json",
+      "revision": "32152823d839338c55c8a98832e71b040e0c086d",
+      "sha256": "sha256:898bf3ce8bfe2986ff0dda1b850fb6efb3fe6d7bad8914093dd7b46e60d94ceb",
+      "task": "GL-W49-A04-SCOPE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W49-A04/local-declared-charge-correspondence.json",
+      "revision": "c3e69044bcb8196a5fba6bc7b7dd36eedfa77721",
+      "sha256": "sha256:9343f7faedb769dc07e8ef35eca3214b79fea2fa34d54d8d803b2955a2142224",
+      "task": "GL-W49-A04-CHANGE-01"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W49-A04/local-declared-charge-positive-fixture.json",
+      "revision": "923de782d9a18fc6a7e6de680dac725c32c6b14a",
+      "sha256": "sha256:3ffa11b4bcb1aa880d1c19c455ac6d23236bfc8b7cfc90a79e093a02f638b47f",
+      "task": "GL-W49-A04-FIXTURE-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W49-A04/local-declared-charge-negative-fixture.json",
+      "revision": "ffc1dcb7d7d520042ef95999df57fbc98afa2f88",
+      "sha256": "sha256:498f64748af2f24dfe7d860c7fbb1d19ea58e771b3591ab00a8dd2266a6ec63e",
+      "task": "GL-W49-A04-FIXTURE-NEGATIVE"
+    }
+  ],
+  "remaining_premises": [
+    "SciCert's recorder and assurance owners must supply the selected current request and report originals, approved signer and sealed journal head, and the independent lineage and chronology evidence for the claimed scope.",
+    "Completeness outside the declared and authenticated journal stays unknown. An independently authenticated reservation remains charged even if a purported report omits or relabels it. The finite theorem establishes this only for the fixed selected journal and carries no authority to admit a substitute journal or assess undeclared activity."
+  ],
+  "scope_check": "The source theorem preserves the selected declaration, ordered reservation identities and dispositions, and charge for reports over the same original journal. The original fixtures cover both issuance decisions and one report-only withheld receipt omission. No additional implementation continuation is required for scoped replay.",
+  "status": "ready_for_scoped_standalone_replay",
+  "task": "GL-W49-A04-READY",
+  "upstream_replay_audits": {
+    "GL-W07-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+      },
+      "checked_named_audit_entries": 21
+    },
+    "GL-W13-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W13/event-risk-handoff.json",
+        "sha256": "sha256:378295bd14ff8ec87ce93b6d183300c525aed4341eb49a183fd70f67e7005abc"
+      },
+      "checked_named_audit_entries": 9
+    }
+  }
+}
