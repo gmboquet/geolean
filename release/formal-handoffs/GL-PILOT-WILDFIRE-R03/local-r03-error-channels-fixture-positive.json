@@ -1,0 +1,35 @@
+{
+  "declarations": [
+    "GeoLean.WildfireR03ErrorFixture.exact_budget_with_optional_offset_absent",
+    "GeoLean.WildfireR03ErrorFixture.budget_bounds_every_row_with_one_baseline"
+  ],
+  "expected": {
+    "accepted": true,
+    "per_comparison_perturbation_radius_acres": "5/4",
+    "required_missing": [],
+    "response": "BOUNDED_INPUT_BUDGET",
+    "shared_calibration_radius_acres": "2"
+  },
+  "fixture": {
+    "bytes": 1914,
+    "path": "tests/lean/support/WildfireR03ErrorChannels.lean",
+    "sha256": "sha256:7edab69c632d1d226d1c888a37b7e390d2a9f06e87ac78bb1a70ddfe2cd40253"
+  },
+  "format": "geolean-wildfire-r03-error-channels-positive/1",
+  "inputs": {
+    "calibration_residual": "2",
+    "comparison_count": 2,
+    "optional_shared_release_offset": null,
+    "per_comparison_channel_radii": {
+      "coupling": "1/10",
+      "holdout_residual": "1/2",
+      "inference": "1/4",
+      "numerical": "1/20",
+      "structural": "3/20",
+      "surrogate": "1/5"
+    },
+    "unit": "GIS acres"
+  },
+  "remaining": "The named radius and release-offset premise are synthetic and require independent physical or numerical justification for an actual case. This checks an input budget for retrospective comparison, with no empirical decision.",
+  "task": "GL-PILOT-WILDFIRE-R03-FIXTURE-POSITIVE"
+}
