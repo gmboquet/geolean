@@ -1,0 +1,48 @@
+{
+  "depends_on": [],
+  "format": "geolean-local-development-handoff/1",
+  "local_scope": "Use the historical measured-binary Darwin arm64 export and the current matching committed GeoLean lock/configuration to test exact correspondence. Use an alternate independently pinned Lake lock as the changed original.",
+  "next": {
+    "execute": "Add an independently selected project-lock check to offline environment export, verification and restore. Preserve existing unextended transport callers. Check all three raw configuration identities on the actual measured local macOS bundle and reject a different selected lock.",
+    "task": "GL-ENV-MACOS-CHANGE-01"
+  },
+  "owning_source": {
+    "path": "tools/proof_environment.py",
+    "revision": "29331acedeffb118c15de0ae5a3a5659b18fc8f1",
+    "sha256": "sha256:ea2ac5f5b0f2a5c9ad5b7b427749ee8a560e09881833f82b01232bd4580c3dc2"
+  },
+  "remaining_premises": [
+    "The measured-binary compiler and imports remain trusted.",
+    "The exact shipped candidate requires a separately approved current export and second clean matching host.",
+    "Publisher authenticity, offline rebuild correspondence and current installed evidence remain open."
+  ],
+  "retained_local_export": {
+    "configuration": [
+      {
+        "bytes": 25,
+        "path": "lean-toolchain",
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      },
+      {
+        "bytes": 3530,
+        "path": "lake-manifest.json",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      {
+        "bytes": 407,
+        "path": "lakefile.toml",
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      }
+    ],
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "record": "release/formal-handoffs/GL-ENV-MACOS/current-dependency-export.json"
+  },
+  "runtime_obligation": "Before verifying or restoring the selected scoped macOS bundle, bind its inventoried compiler selection and Lake project configuration to the independently selected original project of the intended GeoLean release.",
+  "status": "selected_project_configuration_scope",
+  "task": "GL-ENV-MACOS-SCOPE",
+  "wire": "geolean-proof-environment/0.2"
+}
