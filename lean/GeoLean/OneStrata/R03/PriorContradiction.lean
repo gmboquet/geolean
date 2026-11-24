@@ -26,7 +26,7 @@ private def positionKey? (key : String) : Option Nat := do
   guard (0 < index ∧ index ≤ 4096 ∧ toString index = key)
   return index
 
-private def roster? (entry? : Value → Option α) : Value → Option (List (Nat × α))
+def roster? (entry? : Value → Option α) : Value → Option (List (Nat × α))
   | .object fields => fields.mapM fun (key, value) => do
     return (← positionKey? key, ← entry? value)
   | _ => none
@@ -96,10 +96,9 @@ private def contradiction? (value : Value) : Option Witness := do
     ← witness.lookup "required_minimum_bp_years" >>= Fields.rational? 8192,
     ← witness.lookup "available_maximum_bp_years" >>= Fields.rational? 8192⟩
 
-/-- Read the two infeasible variants from the complete ablation witness. The
-other fields and variants cannot discharge their separate proof obligations. -/
-def report? (requestPin priorPin sectionRequestPin : String) (producer : Request) (chart : Chart) (domain : Interval)
-    (value : Value) : Option Witness := do
+def ablationFields? (requestPin priorPin sectionRequestPin : String) (producer : Request)
+    (chart : Chart) (domain : Interval) (value : Value) :
+    Option (List (String × Value) × List (String × Value)) := do
   let fields ← Fields.object? ["format", "status", "case_id", "regime_cell", "task_id",
     "request_sha256", "prior_sha256", "section", "time_axis", "depth_axis", "depth_datum", "solver",
     "model_domain_bp_years", "ordered_positions", "positions", "ablation", "prior_only_target",
@@ -133,6 +132,13 @@ def report? (requestPin priorPin sectionRequestPin : String) (producer : Request
       | _ => false)
   let ablation ← fields.lookup "ablation" >>= Fields.object?
     ["independent_monotone", "prior_constrained", "prior_only"]
+  return (fields, ablation)
+
+/-- Read the two infeasible variants from the complete ablation witness. The
+other fields and variants cannot discharge their separate proof obligations. -/
+def report? (requestPin priorPin sectionRequestPin : String) (producer : Request) (chart : Chart) (domain : Interval)
+    (value : Value) : Option Witness := do
+  let (_, ablation) ← ablationFields? requestPin priorPin sectionRequestPin producer chart domain value
   let constrained ← ablation.lookup "prior_constrained" >>= contradiction?
   guard ((ablation.lookup "prior_only" >>= contradiction?) = some constrained)
   return constrained
@@ -170,20 +176,24 @@ structure Originals where
   requestPin : String
   reportPin : String
 
-structure Checked {hash selected request sectionRaw service limits}
+structure CheckedInputs {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits) (original : Originals) where
   ablation : AblationRequest
   windows : List (Nat × Interval)
-  witness : Witness
   requestPin : Pinned hash original.request original.requestPin
   priorPin : Pinned hash original.prior ablation.prior
   reportPin : Pinned hash original.report original.reportPin
   requestRead : Fields.decodeBytes request? original.request ablationLimits = some ablation
   priorRead : Fields.decodeBytes (prior? producer.observed.profile ablation.chart) original.prior priorLimits = some windows
+  sectionSelection : ablation.sectionRequest = selected
+
+structure Checked {hash selected request sectionRaw service limits}
+    (producer : CheckedSection hash selected request sectionRaw service limits) (original : Originals)
+    extends CheckedInputs producer original where
+  witness : Witness
   reportRead : Fields.decodeBytes (report? original.requestPin ablation.prior selected producer.target
       ablation.chart (calendarDomain ablation.chart producer.producer.domain))
     original.report ablationLimits = some witness
-  sectionSelection : ablation.sectionRequest = selected
   first : Point
   second : Point
   firstFound : ((positionWindows ablation.chart producer.producer.domain windows producer.observed.positions).find?
@@ -198,9 +208,9 @@ def Checked.points {hash selected request sectionRaw service limits}
     (checked : Checked producer original) : List Point :=
   positionWindows checked.ablation.chart producer.producer.domain checked.windows producer.observed.positions
 
-def check {hash selected request sectionRaw service limits}
+def bindInputs {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits)
-    (original : Originals) : Option (Checked producer original) := do
+    (original : Originals) : Option (CheckedInputs producer original) := do
   let .isTrue requestPinned := inferInstanceAs (Decidable (Pinned hash original.request original.requestPin)) | none
   let .isTrue reportPinned := inferInstanceAs (Decidable (Pinned hash original.report original.reportPin)) | none
   let ⟨ablation, requestRead⟩ ← (Fields.decodeBytes request? original.request ablationLimits).attach
@@ -216,6 +226,14 @@ def check {hash selected request sectionRaw service limits}
   let ⟨windows, priorRead⟩ ←
     (Fields.decodeBytes (prior? producer.observed.profile ablation.chart) original.prior priorLimits).attach
   guard (windows.all fun item => ids.contains item.1)
+  return ⟨ablation, windows, requestPinned, priorPinned, reportPinned, requestRead, priorRead, sectionSelection⟩
+
+def check {hash selected request sectionRaw service limits}
+    (producer : CheckedSection hash selected request sectionRaw service limits)
+    (original : Originals) : Option (Checked producer original) := do
+  let inputs ← bindInputs producer original
+  let ablation := inputs.ablation
+  let windows := inputs.windows
   let domain := calendarDomain ablation.chart producer.producer.domain
   let ⟨witness, reportRead⟩ ←
     (Fields.decodeBytes (report? original.requestPin ablation.prior selected producer.target ablation.chart domain)
@@ -225,8 +243,7 @@ def check {hash selected request sectionRaw service limits}
   let ⟨second, secondFound⟩ ← (points.find? fun point => point.position == witness.upperPosition).attach
   if conflict : first.depth ≤ second.depth ∧ first.band.lower = witness.required ∧
       second.band.upper = witness.available ∧ witness.available < witness.required then
-    return ⟨ablation, windows, witness, requestPinned, priorPinned, reportPinned,
-      requestRead, priorRead, reportRead, sectionSelection, first, second, firstFound, secondFound, conflict⟩
+    return ⟨inputs, witness, reportRead, first, second, firstFound, secondFound, conflict⟩
   else none
 
 /-- An original contradictory lower bound at a no-deeper point precludes any
