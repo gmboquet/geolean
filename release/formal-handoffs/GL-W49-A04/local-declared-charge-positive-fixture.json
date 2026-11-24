@@ -1,0 +1,117 @@
+{
+  "depends_on": [
+    "GL-W49-A04-SCOPE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d",
+    "recorded_run_object_sha256": "sha256:5fb38b1cb51bf8f2827c2e1b082da58c4c75de076f46cd9d56b27387e618345e"
+  },
+  "expected": {
+    "declined": {
+      "charge": "1/15",
+      "reservation": null
+    },
+    "derivation": "Read the two campaign rosters from the original request in order. Compare each reservation identity and disposition to the corresponding receipt. Sum the four declared reservation charges and read the selected issuance separately from each original report.",
+    "issued": {
+      "charge": "1/15",
+      "reservation": {
+        "bytes": 306,
+        "sha256": "sha256:1d7e0af613edff0c67a034304c8690b8b4d2dd1a65a0f702c8903495885d7f5d"
+      }
+    },
+    "ordered_reservation_identities_and_dispositions": [
+      {
+        "disposition": "failed",
+        "reservation": {
+          "bytes": 305,
+          "sha256": "sha256:2570c3460ccb8bbcd93e91c24cd105e7387f9e7e9149e76ea88c394c213a2a65"
+        }
+      },
+      {
+        "disposition": "completed",
+        "reservation": {
+          "bytes": 306,
+          "sha256": "sha256:b18471482c22ded47f2693d7dd45fc32fb15c42d15075551d55b5b73ba5283bb"
+        }
+      },
+      {
+        "disposition": "withheld",
+        "reservation": {
+          "bytes": 305,
+          "sha256": "sha256:c163bee9e9bc44c137a7c5b6c793b8c8a6b0b034e76593cecb90ef8ac6e25aa9"
+        }
+      },
+      {
+        "disposition": "completed",
+        "reservation": {
+          "bytes": 306,
+          "sha256": "sha256:1d7e0af613edff0c67a034304c8690b8b4d2dd1a65a0f702c8903495885d7f5d"
+        }
+      }
+    ]
+  },
+  "fixture": {
+    "actual_exit": 0,
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/DeclaredCheckpointCharge.olean\" tests/lean/accept/DeclaredCheckpointCharge.lean",
+    "diagnostics_sha256": "sha256:3404814aa239513416536028867fd696a11e48ff60028f413fdc7e5dbab0dcf7",
+    "named_axiom_audit": {
+      "GeoLean.DeclaredCheckpointChargeFixture.original_replays_preserve_declared_charge": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:91ef1071965dee4157a2f2612618753a11b96db24b560952d238f7fda4e2baac",
+    "observed_runtime_checks": "Lean evaluated both exact original-byte replays through the native checker. The issued and declined summaries retained four outcomes and charge 1/15. The issued result kept the selected reservation and the declined result kept no issuance.",
+    "observed_theorem": "The named Lean theorem applies the source theorem to certificates indexed by those three exact original documents. It preserves the selected declaration, ordered reservation identities and dispositions, and charged risk.",
+    "path": "tests/lean/accept/DeclaredCheckpointCharge.lean",
+    "sha256": "sha256:c9273e207dcea1dc374965d978dff8562b2138d84e29d8fc3e1b1d133040f4c0"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_contract": {
+    "declared_scope": "DECLARED_SCOPE_ONLY",
+    "host_boundary": "Supply the exact independently selected journal request bytes. The original-byte checker verifies report correspondence and the declared charge. Signed-head authentication, external aliases and activity beyond the selected journal remain host evidence.",
+    "report": "geolean-checkpoint-campaign-report/1",
+    "request": "geolean-checkpoint-campaign-request/1"
+  },
+  "originals": {
+    "declined_report": {
+      "path": "tests/fixtures/checkpoint_campaign/declined-report.json",
+      "sha256": "sha256:9702a141272a5a8aa5f3f350d79e3ad8a68f2eff5fcafdfc257b2998f03e3502"
+    },
+    "issued_report": {
+      "path": "tests/fixtures/checkpoint_campaign/issued-report.json",
+      "sha256": "sha256:ffc2cc780a0eb8802cdba1b2b76c107af316ae6debe4b04c47d3ff61cbb0de16"
+    },
+    "request": {
+      "path": "tests/fixtures/checkpoint_campaign/request.json",
+      "sha256": "sha256:70d3dfb8b39cb223b6766ca110513b91918f5f52e6b5c2ed56e17a9740eb6371"
+    }
+  },
+  "remaining_premises": [
+    "SciCert's recorder and assurance owners must supply the selected current request and report originals, approved signer and sealed journal head, and the independent lineage and chronology evidence for the claimed scope.",
+    "Completeness outside the declared and authenticated journal stays unknown. An independently authenticated reservation remains charged even if a purported report omits or relabels it. The finite theorem establishes this only for the fixed selected journal and carries no authority to admit a substitute journal or assess undeclared activity."
+  ],
+  "scope": {
+    "path": "release/formal-handoffs/GL-W49-A04/local-declared-charge-scope.json",
+    "revision": "32152823d839338c55c8a98832e71b040e0c086d",
+    "sha256": "sha256:898bf3ce8bfe2986ff0dda1b850fb6efb3fe6d7bad8914093dd7b46e60d94ceb",
+    "task": "GL-W49-A04-SCOPE"
+  },
+  "supporting_implementation": {
+    "path": "release/formal-handoffs/GL-W49-A04/local-declared-charge-correspondence.json",
+    "revision": "c3e69044bcb8196a5fba6bc7b7dd36eedfa77721",
+    "sha256": "sha256:9343f7faedb769dc07e8ef35eca3214b79fea2fa34d54d8d803b2955a2142224",
+    "task": "GL-W49-A04-CHANGE-01"
+  },
+  "task": "GL-W49-A04-FIXTURE-POSITIVE"
+}
