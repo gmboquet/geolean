@@ -1,0 +1,113 @@
+{
+  "actual_run": {
+    "axiom_results": {
+      "GeoLean.RuntimeInitializerFailureFixture.exact_failed_initializer_trace": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RuntimeInitializerFailureFixture.projected_spans_match_original": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "command": "LEAN_PATH=IMPORTS LEAN -j 1 --tstack=65536 --root=tests/lean/accept -o OUTPUT/RuntimeInitializerFailure.olean tests/lean/accept/RuntimeInitializerFailure.lean",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "diagnostics_sha256": "sha256:2c722089d6892b79f7d5486ade140fc3cc9d3576251b55e37b2abbc94b5a9cef",
+    "exit_code": 0,
+    "object_sha256": "sha256:28eae5e4d9257fece07edc7ff66e90060a32d25ad0afa3ecd3ef33d70739ba4e",
+    "runtime_object_sha256": "sha256:33c95353f5b8035b97a45a72d61b2648868a173b351944b616e2b1ff724ddf6a"
+  },
+  "depends_on": [
+    "GL-W39-LANG02-SCOPE"
+  ],
+  "expected_execution": {
+    "binding": "requested",
+    "later_binding_executed": false,
+    "limits": {
+      "maxBits": 16384,
+      "maxCalls": 10000,
+      "maxDepth": 64,
+      "maxSteps": 100000,
+      "maxTraceEvents": 100000
+    },
+    "outcome": {
+      "code": "DIVISION_BY_ZERO",
+      "kind": "failure",
+      "message": "division denominator is zero",
+      "span": {
+        "column": 10,
+        "finish": 140,
+        "line": 6,
+        "start": 131
+      }
+    },
+    "step_order": [
+      "literal 5",
+      "call expression divide(1)",
+      "callee divide",
+      "argument literal 1",
+      "return statement",
+      "division expression",
+      "numerator value",
+      "denominator literal 0"
+    ],
+    "steps": 8,
+    "trace": [
+      {
+        "kind": "binding",
+        "name": "ready",
+        "source_start": 67
+      },
+      {
+        "function": "divide",
+        "kind": "call",
+        "source_start": 160
+      },
+      {
+        "function": "divide",
+        "kind": "callFailed",
+        "reason": "DIVISION_BY_ZERO",
+        "source_start": 160
+      }
+    ]
+  },
+  "format": "geolean-local-development-handoff/1",
+  "next": {
+    "expected": "Refuse a result that drops the failed-call event while retaining the failure and step count, and a forged successful result for the same accepted module. On the same program set maxSteps to seven and check an explicit RESOURCE_LIMIT at the denominator span with eight steps and the same trace pattern carrying RESOURCE_LIMIT instead of DIVISION_BY_ZERO.",
+    "proof_command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/RuntimeInitializerFailure.lean",
+    "source": "tests/lean/accept/RuntimeInitializerFailure.lean",
+    "task": "GL-W39-LANG02-FIXTURE-NEGATIVE"
+  },
+  "original_program": {
+    "bytes": 186,
+    "input_projection": "The admitted deterministic module is projected from the fixed original fixture. Lean compares all 13 included original source spans, byte spellings, lines and columns. The host supplies SHA-256 and admission of the projection.",
+    "language_version": "1.0",
+    "module": "runtime.initializer_failure",
+    "module_version": "1.0",
+    "path": "tests/fixtures/language_v1_runtime/initializer-failure.sci",
+    "sha256": "sha256:91f6f5d6c0382b8544d56412a15b262d96eff3c89cb18b0fd24f71ba71496e78"
+  },
+  "scope": "Admitted local GeoLean development fixture for preservation of a typed runtime failure trace. The source projection, fixture behavior and named axiom results are development evidence. The SciCert-selected original input publication and later formal replay and handoff remain open.",
+  "source": "tests/lean/accept/RuntimeInitializerFailure.lean",
+  "source_and_input_sha256": {
+    "geolean/core/lean_audit.py": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13",
+    "lean/GeoLean/Language/V1/RuntimeSemantics.lean": "sha256:7e7d2ba3a62749f42b673b08986bd71181dd339e7f17fa263eae0f2f7dbc5ac9",
+    "release/formal-handoffs/GL-W39-LANG02/local-initializer-failure-proof.json": "sha256:bb6d3394f8baddb441c74f8e77eacf9f4b9dd79810cb487c6239618884654db0",
+    "release/formal-handoffs/GL-W39-LANG02/local-runtime-scope.json": "sha256:4ef80126d894d58a3119f24af6bcf3e576f75e92769027253d24b3add57df329",
+    "tests/fixtures/language_v1_runtime/initializer-failure.sci": "sha256:91f6f5d6c0382b8544d56412a15b262d96eff3c89cb18b0fd24f71ba71496e78",
+    "tests/lean/accept/RuntimeInitializerFailure.lean": "sha256:297f485fbcec8c7d7bcd6c1e523cc7ab3632b23cb9056ed608950fc6fbdec168"
+  },
+  "task": "GL-W39-LANG02-FIXTURE-POSITIVE",
+  "verified_implementation": {
+    "record": "release/formal-handoffs/GL-W39-LANG02/local-initializer-failure-proof.json",
+    "revision": "a2da9a457ffaa17f88ff7c4164763d20df567ca1",
+    "task": "GL-W39-LANG02-CHANGE-01"
+  }
+}
