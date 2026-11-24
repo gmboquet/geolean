@@ -257,6 +257,18 @@ private def changedTranscript : Inputs :=
 private def changedCellOrder : Inputs :=
   {science with inverse.inverse.histories := [{first with cells := first.cells.reverse}, second]}
 
+theorem measured_root_request_accepted :
+    checkCase "selected" scope.protocol science = true ∧
+    declaration.branches.length = 8 ∧ declaration.inputs.length = 29 := by decide +kernel
+
+theorem changed_word_transcript_refused :
+    science.statistical.witness.transcript = [9, 0] ∧
+    changedTranscript.statistical.witness.transcript = [9, 2] ∧
+    checkCase "selected" scope.protocol changedTranscript = false := by decide +kernel
+
+#print axioms measured_root_request_accepted
+#print axioms changed_word_transcript_refused
+
 #guard checkCase "selected" scope.protocol science
 #guard !(checkCase "foreign-graph" scope.protocol science)
 #guard !(checkCase "foreign-root" scope.protocol science)
