@@ -1,0 +1,337 @@
+{
+  "audit_process": {
+    "command": "Prepend OUTPUT/original and OUTPUT/translated to the pinned Lake LEAN_PATH, then run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/AuditReactionConstitutiveBalance.olean tests/lean/support/reaction_constitutive_balance/AuditReactionConstitutiveBalance.lean",
+    "exit_code": 0,
+    "log": {
+      "artifact": "audit.log",
+      "bytes": 9612,
+      "sha256": "sha256:9a7903518770a688b582cc5f16ad67e3944d6b240111f494660e3ccb3d18b69e"
+    },
+    "output": {
+      "artifact": "AuditReactionConstitutiveBalance.olean",
+      "bytes": 61424,
+      "sha256": "sha256:1cd2d8c693cb64efef900efffa6c259ac9a9e31954cff4cc3c0340d524738a93"
+    },
+    "source": {
+      "bytes": 4305,
+      "path": "tests/lean/support/reaction_constitutive_balance/AuditReactionConstitutiveBalance.lean",
+      "sha256": "sha256:31494f96abde9a23b11f34bb52049688e72852ab8468e74c1ffc3fac2795272c"
+    }
+  },
+  "candidate_revision": "e18ccc16033ed26ca38cb825f2733ec36787f05d",
+  "declarations": {
+    "GeoLean.Coupling.ReactionConstitutiveBalance.Affine.change_enclosed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Coupling.ReactionConstitutiveBalance.Affine.change_enclosed : \u2200\n  (law : GeoLean.Coupling.ReactionConstitutiveBalance.Affine)\n  {initial final : GeoLean.Coupling.ReactionConstitutiveBalance.Band} {before after : \u211a},\n  initial.Contains before \u2192\n    final.Contains after \u2192 (law.changeRange initial final).Contains (law.atExtent after - law.atExtent before)"
+    },
+    "GeoLean.Coupling.ReactionConstitutiveBalance.Affine.change_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Coupling.ReactionConstitutiveBalance.Affine.change_eq : \u2200\n  (law : GeoLean.Coupling.ReactionConstitutiveBalance.Affine) (before after : \u211a),\n  law.atExtent after - law.atExtent before = law.slope * (after - before)"
+    },
+    "GeoLean.Coupling.ReactionConstitutiveBalance.Affine.common_offset_cancels": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Coupling.ReactionConstitutiveBalance.Affine.common_offset_cancels : \u2200\n  (law : GeoLean.Coupling.ReactionConstitutiveBalance.Affine) (before after offset : \u211a),\n  law.atExtent (after + offset) - law.atExtent (before + offset) = law.atExtent after - law.atExtent before"
+    },
+    "GeoLean.Coupling.ReactionConstitutiveBalance.Affine.range_encloses": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Coupling.ReactionConstitutiveBalance.Affine.range_encloses : \u2200\n  (law : GeoLean.Coupling.ReactionConstitutiveBalance.Affine) {band : GeoLean.Coupling.ReactionConstitutiveBalance.Band}\n  {extent : \u211a}, band.Contains extent \u2192 (law.range band).Contains (law.atExtent extent)"
+    },
+    "GeoLean.Coupling.ReactionConstitutiveBalance.Balance.residual_enclosed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Coupling.ReactionConstitutiveBalance.Balance.residual_enclosed : \u2200\n  (balance : GeoLean.Coupling.ReactionConstitutiveBalance.Balance)\n  {initial final : GeoLean.Coupling.ReactionConstitutiveBalance.Band} {before after incoming outgoing : \u211a},\n  initial.Contains before \u2192\n    final.Contains after \u2192\n      balance.inflow.Contains incoming \u2192\n        balance.exported.Contains outgoing \u2192\n          (balance.residualRange initial final).Contains (balance.residual before after incoming outgoing)"
+    },
+    "GeoLean.Coupling.ReactionConstitutiveBalance.Checked.encloses_balances": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "@GeoLean.Coupling.ReactionConstitutiveBalance.Checked.encloses_balances : \u2200\n  {selected received : GeoLean.Coupling.ReactionConstitutiveBalance.Selection}\n  (checked : GeoLean.Coupling.ReactionConstitutiveBalance.Checked selected received)\n  {before after massIn massOut energyIn energyOut : \u211a},\n  selected.initial.Contains before \u2192\n    selected.final.Contains after \u2192\n      selected.mass.inflow.Contains massIn \u2192\n        selected.mass.exported.Contains massOut \u2192\n          selected.energy.inflow.Contains energyIn \u2192\n            selected.energy.exported.Contains energyOut \u2192\n              received.support = selected.support \u2227\n                selected.FullTubeInside \u2227\n                  (selected.mass.residualRange selected.initial selected.final).Contains\n                      (selected.mass.residual before after massIn massOut) \u2227\n                    (selected.energy.residualRange selected.initial selected.final).Contains\n                      (selected.energy.residual before after energyIn energyOut)"
+    },
+    "GeoLean.Coupling.ReactionConstitutiveBalance.check_accepts": {
+      "axioms": [
+        "propext"
+      ],
+      "signature": "GeoLean.Coupling.ReactionConstitutiveBalance.check_accepts : \u2200\n  (selected received : GeoLean.Coupling.ReactionConstitutiveBalance.Selection),\n  (GeoLean.Coupling.ReactionConstitutiveBalance.check selected received).isSome = Bool.true \u2194\n    received = selected \u2227 selected.Valid"
+    },
+    "GeoLean.ReactionConstitutiveBalanceAudit.fixture_shared_endpoint_offset_cancels": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.ReactionConstitutiveBalanceAudit.fixture_shared_endpoint_offset_cancels : \u2200 (offset : \u211a),\n  GeoLean.ReactionConstitutiveBalanceFixture.original.mass.stock.atExtent (3 / 4 + offset) -\n        GeoLean.ReactionConstitutiveBalanceFixture.original.mass.stock.atExtent (1 / 4 + offset) =\n      GeoLean.ReactionConstitutiveBalanceFixture.original.mass.stock.atExtent (3 / 4) -\n        GeoLean.ReactionConstitutiveBalanceFixture.original.mass.stock.atExtent (1 / 4) \u2227\n    GeoLean.ReactionConstitutiveBalanceFixture.original.energy.stock.atExtent (3 / 4 + offset) -\n        GeoLean.ReactionConstitutiveBalanceFixture.original.energy.stock.atExtent (1 / 4 + offset) =\n      GeoLean.ReactionConstitutiveBalanceFixture.original.energy.stock.atExtent (3 / 4) -\n        GeoLean.ReactionConstitutiveBalanceFixture.original.energy.stock.atExtent (1 / 4)"
+    },
+    "GeoLean.ReactionConstitutiveBalanceAudit.selected_mass_and_energy_enclosed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.ReactionConstitutiveBalanceAudit.selected_mass_and_energy_enclosed : (GeoLean.ReactionConstitutiveBalanceFixture.original.mass.residualRange\n        GeoLean.ReactionConstitutiveBalanceFixture.original.initial\n        GeoLean.ReactionConstitutiveBalanceFixture.original.final).Contains\n    (GeoLean.ReactionConstitutiveBalanceFixture.original.mass.residual (1 / 4) (3 / 4) 1 3) \u2227\n  (GeoLean.ReactionConstitutiveBalanceFixture.original.energy.residualRange\n        GeoLean.ReactionConstitutiveBalanceFixture.original.initial\n        GeoLean.ReactionConstitutiveBalanceFixture.original.final).Contains\n    (GeoLean.ReactionConstitutiveBalanceFixture.original.energy.residual (1 / 4) (3 / 4) 8 3)"
+    },
+    "GeoLean.ReactionConstitutiveBalanceFixture.changed_tube_original_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.ReactionConstitutiveBalanceFixture.changed_tube_original_refused : (GeoLean.Coupling.ReactionConstitutiveBalance.check\n      GeoLean.ReactionConstitutiveBalanceFixture.original GeoLean.ReactionConstitutiveBalanceFixture.altered).isNone =\n  Bool.true"
+    },
+    "GeoLean.ReactionConstitutiveBalanceFixture.distinct_mass_and_energy_change_ranges": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.ReactionConstitutiveBalanceFixture.distinct_mass_and_energy_change_ranges : GeoLean.ReactionConstitutiveBalanceFixture.original.mass.stock.changeRange\n      GeoLean.ReactionConstitutiveBalanceFixture.original.initial\n      GeoLean.ReactionConstitutiveBalanceFixture.original.final =\n    { lower := -3, upper := -2 } \u2227\n  GeoLean.ReactionConstitutiveBalanceFixture.original.energy.stock.changeRange\n      GeoLean.ReactionConstitutiveBalanceFixture.original.initial\n      GeoLean.ReactionConstitutiveBalanceFixture.original.final =\n    { lower := 4, upper := 6 }"
+    },
+    "GeoLean.ReactionConstitutiveBalanceFixture.endpoint_support_and_balance_inputs_fixed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.ReactionConstitutiveBalanceFixture.endpoint_support_and_balance_inputs_fixed : GeoLean.ReactionConstitutiveBalanceFixture.altered.support =\n    GeoLean.ReactionConstitutiveBalanceFixture.original.support \u2227\n  GeoLean.ReactionConstitutiveBalanceFixture.altered.initial =\n      GeoLean.ReactionConstitutiveBalanceFixture.original.initial \u2227\n    GeoLean.ReactionConstitutiveBalanceFixture.altered.final =\n        GeoLean.ReactionConstitutiveBalanceFixture.original.final \u2227\n      GeoLean.ReactionConstitutiveBalanceFixture.altered.mass =\n          GeoLean.ReactionConstitutiveBalanceFixture.original.mass \u2227\n        GeoLean.ReactionConstitutiveBalanceFixture.altered.energy =\n            GeoLean.ReactionConstitutiveBalanceFixture.original.energy \u2227\n          GeoLean.ReactionConstitutiveBalanceFixture.altered.initial.Inside\n              GeoLean.ReactionConstitutiveBalanceFixture.altered.domain \u2227\n            GeoLean.ReactionConstitutiveBalanceFixture.altered.final.Inside\n              GeoLean.ReactionConstitutiveBalanceFixture.altered.domain"
+    },
+    "GeoLean.ReactionConstitutiveBalanceFixture.exact_mass_energy_residual_bounds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.ReactionConstitutiveBalanceFixture.exact_mass_energy_residual_bounds : GeoLean.ReactionConstitutiveBalanceFixture.original.mass.residualRange\n      GeoLean.ReactionConstitutiveBalanceFixture.original.initial\n      GeoLean.ReactionConstitutiveBalanceFixture.original.final =\n    { lower := 0, upper := 1 } \u2227\n  GeoLean.ReactionConstitutiveBalanceFixture.original.energy.residualRange\n      GeoLean.ReactionConstitutiveBalanceFixture.original.initial\n      GeoLean.ReactionConstitutiveBalanceFixture.original.final =\n    { lower := -1, upper := 1 }"
+    },
+    "GeoLean.ReactionConstitutiveBalanceFixture.exact_original_branch_admitted": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.ReactionConstitutiveBalanceFixture.exact_original_branch_admitted : (GeoLean.Coupling.ReactionConstitutiveBalance.check\n      GeoLean.ReactionConstitutiveBalanceFixture.original GeoLean.ReactionConstitutiveBalanceFixture.original).isSome =\n  Bool.true"
+    },
+    "GeoLean.ReactionConstitutiveBalanceFixture.interior_crossing_refused_under_reselection": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.ReactionConstitutiveBalanceFixture.interior_crossing_refused_under_reselection : \u00acGeoLean.ReactionConstitutiveBalanceFixture.altered.FullTubeInside \u2227\n  (GeoLean.Coupling.ReactionConstitutiveBalance.check GeoLean.ReactionConstitutiveBalanceFixture.altered\n        GeoLean.ReactionConstitutiveBalanceFixture.altered).isNone =\n    Bool.true"
+    }
+  },
+  "depends_on": [
+    "GL-L-REACTION-PROPERTIES-REPLAY-POSITIVE",
+    "GL-L-REACTION-PROPERTIES-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "formal_meaning": [
+    "The exact registered material, chart, role, clock, law and balance selection retains both endpoint extent bands and the full original tube within one fixed branch.",
+    "Each stock change uses the same fixed affine law at both endpoints. The common intercept cancels, and the signed slope transports the directed extent change band.",
+    "Distinct physical mass and energy inflows and exports enclose each residual under the corresponding simultaneously valid amount and extent bounds. An exactly common extent offset cancels in each stock difference while the adopted branch remains applicable.",
+    "The control replaces only one interior tube upper band from three quarters to five quarters. Both endpoint supports and both physical balance inputs remain fixed. The crossing defeats certification even in a fresh selection of the altered tube."
+  ],
+  "format": "geolean-local-reaction-constitutive-balance-audit/1",
+  "imports": {
+    "external_bundle_matches": 3074,
+    "external_count": 3074,
+    "external_inventory_sha256": "sha256:786b775310911b883bd8e4d17f2d65c6a6a614552d98a8441a4ed6a5efc2225a",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory.",
+    "owned_count": 10,
+    "owned_inventory_sha256": "sha256:3d5bc4637bba59f764c05ba91fbcd995f53dca3eb133696fb34527e14472c978",
+    "owned_rebuilt_count": 1,
+    "target_identities": {
+      "GeoLean.Coupling.ReactionConstitutiveBalance": {
+        "import_module_count": 3083,
+        "object": {
+          "bytes": 880232,
+          "path": ".lake/build/lib/lean/GeoLean/Coupling/ReactionConstitutiveBalance.olean",
+          "sha256": "sha256:0c5bc16e49dac837990ed546b8899757bb59a63b43abd5cca6ca16dbd7ae2cce"
+        },
+        "setup_import_roster_sha256": "sha256:4b33496260286f86dc1bcf57a02af921360b4ff78097f5a6732f266c9cd51d78",
+        "source": {
+          "bytes": 7756,
+          "path": "lean/GeoLean/Coupling/ReactionConstitutiveBalance.lean",
+          "sha256": "sha256:7f64804367a9ba43e6ab9f253b539de9d1c0c0424e84e14e4770c28638b64ce1"
+        }
+      },
+      "GeoLean.General.ScientificTypes": {
+        "import_module_count": 3082,
+        "object": {
+          "bytes": 4778904,
+          "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+          "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+        },
+        "setup_import_roster_sha256": "sha256:83437f0a586d7e93a41bf0b9d83a3bc3565c8936c6a8d8842adbf2c65c727275",
+        "source": {
+          "bytes": 86502,
+          "path": "lean/GeoLean/General/ScientificTypes.lean",
+          "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        }
+      }
+    }
+  },
+  "observed": {
+    "selected_original": {
+      "accepted": true,
+      "branch": "loading",
+      "directed_extent_change": [
+        "1/3",
+        "1/2"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "energy_residual_j": [
+        -1,
+        1
+      ],
+      "energy_stock_change_j": [
+        4,
+        6
+      ],
+      "final_extent": [
+        "2/3",
+        "3/4"
+      ],
+      "full_tube_inside": true,
+      "initial_extent": [
+        "1/4",
+        "1/3"
+      ],
+      "mass_residual_kg": [
+        0,
+        1
+      ],
+      "mass_stock_change_kg": [
+        -3,
+        -2
+      ],
+      "original_extent_tube": [
+        [
+          "1/4",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "3/4"
+        ]
+      ]
+    },
+    "single_receipt_control": {
+      "accepted": false,
+      "changed_coordinate": {
+        "coordinate": "upper",
+        "field": "extent_tube",
+        "new": "5/4",
+        "old": "3/4",
+        "role": "trajectory",
+        "row": 1
+      },
+      "changed_fixture": {
+        "bytes": 460,
+        "path": "tests/fixtures/reaction_constitutive_balance/interior-tube-crossing-v1.json",
+        "sha256": "sha256:89a5e7e12b7d1a7e51acdbaf9e79a7686d52c866a65856905e44ad024162a5e6"
+      },
+      "failed_obligation": "All original extent tube bands must lie in the adopted branch. The changed interior upper bound crosses the domain and the exact original projection is refused.",
+      "full_tube_inside": false,
+      "submitted_interior_extent": [
+        "1/2",
+        "5/4"
+      ],
+      "unchanged_final_extent": [
+        "2/3",
+        "3/4"
+      ],
+      "unchanged_initial_extent": [
+        "1/4",
+        "1/3"
+      ]
+    }
+  },
+  "prerequisite_audits": {
+    "GL-W43-PIL01-AUDIT_selected_object_matches": {
+      "GeoLean.FEM.CoerciveProblem": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+      "GeoLean.Foundation.LaxMilgram": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+      "GeoLean.General.PhysicalChart": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+      "GeoLean.General.ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean.Scientific.Dimensions": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+      "GeoLean.Scientific.Measures": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+      "GeoLean.Scientific.UnitScales": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+      "GeoLean.Scientific.VariationalTransport": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+      "GeoLean.Units": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570"
+    },
+    "GL-W44-PIL01-AUDIT_use": "Same compiler, pinned bundle and dependency lock. The prerequisite separately audits prospective endpoint registration and preservation of adverse or unresolved original outcomes.",
+    "records": {
+      "GL-W43-PIL01-AUDIT": {
+        "bytes": 29125,
+        "path": "release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-audit.json",
+        "revision": "1a66ffc3a2dc3e5e65a6982a9d3d4eef3f13a45a",
+        "sha256": "sha256:3e2855a23042453d29c55cd0122a93091519c48a58349105ed87fe04f112d2b7",
+        "use": "Original transit lineage pins separate source and receiver roles and requires original measured correspondence. Constitutive balances retain their own exact material scope."
+      },
+      "GL-W44-PIL01-AUDIT": {
+        "bytes": 17746,
+        "path": "release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-audit.json",
+        "revision": "d76789723b5a013e261dfc64ed24c57e93284d7c",
+        "sha256": "sha256:3ef33bae1ece661e495f39b1550d6624d0fbf61f9f50370c389094c999e3eda4",
+        "use": "Separate exact endpoint registration and preserved adverse or unresolved outcomes."
+      }
+    }
+  },
+  "readiness": {
+    "bytes": 3862,
+    "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-readiness.json",
+    "sha256": "sha256:0d933b66fd8265371c747b3c14516186baf20283fc09bda877d9bd7984d448fe"
+  },
+  "remaining": [
+    "Acquire the actual candidate request, approved original material/chart/branch, observed coupled runs and exact versioned publication. Authenticate original trajectory and flux enclosures and both compatible installed upstream returns.",
+    "Establish valid physical stock and flow projections, true full-trajectory enclosure, measurement compatibility and calibrated shared offsets when applicable.",
+    "Branch switching, hysteresis calibration, broader constitutive properties, solver error and spatial effects, and independent response evidence retain their own proof and qualification gates."
+  ],
+  "replays": {
+    "negative": {
+      "bytes": 4041,
+      "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-negative-replay.json",
+      "sha256": "sha256:bfc6d0e76224c8c862103bf74075f7d7ddf3fdeeb7dbf5f5cae086c84d156137"
+    },
+    "positive": {
+      "bytes": 9223,
+      "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-positive-replay.json",
+      "sha256": "sha256:254060ef896910660cfb797a78f443e5259a1601b885ac819ecdda3ab5cafd17"
+    }
+  },
+  "scope": {
+    "bytes": 2897,
+    "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-scope.json",
+    "sha256": "sha256:8ca1e47da92c26903a5c0acb93b903773a4e25163a14e16e47b6a689d435d592"
+  },
+  "task": "GL-L-REACTION-PROPERTIES-AUDIT"
+}
