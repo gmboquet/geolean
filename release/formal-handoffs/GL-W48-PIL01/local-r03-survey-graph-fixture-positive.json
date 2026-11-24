@@ -1,0 +1,123 @@
+{
+  "candidate": "57594e3cab4c61ebde8bbf66544159b90a8fe3ba",
+  "commands": {
+    "fixture": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_OUT/fixture.olean",
+      "tests/lean/accept/FloodingR03SurveyGraph.lean"
+    ],
+    "support": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_LIB/GeoLean/Proof/FloodingR03SurveyGraphFixture.olean",
+      "tests/lean/accept/FloodingR03SurveyGraphFixture.lean"
+    ]
+  },
+  "depends_on": [
+    "GL-W48-PIL01-SCOPE"
+  ],
+  "exit_status": {
+    "proof": 0,
+    "support": 0
+  },
+  "expected": "WITHIN_TOLERANCE with absolute depth discrepancy [1/4,1/4]",
+  "fixture": "tests/lean/accept/FloodingR03SurveyGraph.lean",
+  "fixture_log_sha256": "sha256:40a442accf886ba9f9ef005a0fc037db87ae115e4c97f6ab89750c8a4d5ecc6a",
+  "fixture_object_sha256": "sha256:32332ecdd029da288ea31edea2eca751f11323b8f3bd60bdbf4c0fbc4d2043ea",
+  "fixture_scope": "Synthetic survey and graph, exact retained local W51 applicability originals and fixture-selected report and proof-environment identities. Genuine signed survey delivery, native physical result and empirical qualification remain open.",
+  "fixture_sha256": "sha256:79f910660d4ddff9ebe994cd972a22c44da492f9d8378c551471cb8844a2be20",
+  "graph": "release/formal-handoffs/GL-W48-PIL01/fixtures/graph.json",
+  "graph_sha256": "sha256:1eda73feb1652bfb1a36fdffe1f0843a09fd41a4a563c99da6577122f8689a2a",
+  "independent_calculation": {
+    "absolute_error_m": [
+      "1/4",
+      "1/4"
+    ],
+    "cell": "channel",
+    "model_depth_m": [
+      "3/4",
+      "3/4"
+    ],
+    "survey_depth_m": [
+      "1/2",
+      "1/2"
+    ],
+    "threshold_m": "1/4"
+  },
+  "named_fixture_audit": {
+    "GeoLean.FloodingR03SurveyGraphProofFixture.exact_edge_composes_depth_comparison": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "native_stdout": "'GeoLean.FloodingR03SurveyGraphProofFixture.exact_edge_composes_depth_comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "originals": {
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/endpoint-claim.json": {
+      "bytes": 249,
+      "sha256": "sha256:90f5d80c974a7adeee8c7ebd7624f7c764d65098a4fa033e35dd6d5f0b82a01d"
+    },
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/graph.json": {
+      "bytes": 1786,
+      "sha256": "sha256:1eda73feb1652bfb1a36fdffe1f0843a09fd41a4a563c99da6577122f8689a2a"
+    },
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/survey-claim.json": {
+      "bytes": 253,
+      "sha256": "sha256:a463cc3706418814ff1599222a76d1456b86058334160855a48bce543acc1d84"
+    },
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/survey-request.json": {
+      "bytes": 417,
+      "sha256": "sha256:a64302a5f195d63b52d5daa825527af0d22860820dba6e2a67b4c009e14b37ef"
+    },
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/survey.json": {
+      "bytes": 363,
+      "sha256": "sha256:b81cd924349a844b8bb082478f7ed669e57b4de4386e3ec3431f681b64e9c214"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/endpoint.json": {
+      "bytes": 533,
+      "sha256": "sha256:811ba463fefb1f36f7abce3771b7fdba7ad217cecb4af92926a72f2fbcdb909e"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/observer.json": {
+      "bytes": 1427,
+      "sha256": "sha256:7e6e5f565f1545fe1e0f089f909d679de021310fd7ab1e2cd02c72abefa7af2e"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/registered.json": {
+      "bytes": 1191,
+      "sha256": "sha256:eb9311d90839d66e6dac6560d2fc49e635064e1875de1dae3fa1c7d17e97105d"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/witness-v2.json": {
+      "bytes": 955,
+      "sha256": "sha256:eedd314dac6edceb55a2bfc7987a55877cb754e10d80a41af5c39639b4a9d948"
+    },
+    "tests/lean/accept/FloodingR03SurveyGraphFixture.lean": {
+      "bytes": 4424,
+      "sha256": "sha256:cc88dfa3a6d1f7e08f2c2eb6fe22d33f3c25b29f610c23c614e11697db0a554e"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-scope.json",
+    "revision": "56671db1adbd07660a9f862eeba8db5d5e66bf47",
+    "sha256": "sha256:2b04915dd46b86fa471f4fcd0eac3e94a1980fc75349a40190182e6e56b01320",
+    "task": "GL-W48-PIL01-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "support_log_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "support_object_sha256": "sha256:90b9b5595390b19c6c087541d0b26e7965075fc4f866b333656c794916c12543",
+  "task": "GL-W48-PIL01-FIXTURE-POSITIVE"
+}
