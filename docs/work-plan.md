@@ -1200,6 +1200,14 @@ formal consumers and preserve original theorem statements and provenance.
   each checked observation at its original time. Refuse an altered map
   offset or a changed producer observation. Retain the original open
   tolerance decision and leave physical calibration and installed binding open.
+- `GL-W38-E2E01-CHANGE-29` depends on CHANGE-25, CHANGE-26 and
+  CHANGE-28. Bind every real triangle vertex to the same ordered vertex
+  in the exact original FEM request. Retain the four decoded boundary
+  records and the original dimensionless declaration on each record.
+  Replay the original forward proof and a separate request with one
+  changed boundary dimension while retaining all coordinates and
+  coefficient values. Coordinate, load, gradient and output units need
+  further original declarations and physical interpretation.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

@@ -423,6 +423,26 @@ theorem FromOriginal.registered_spatial_output {limits bits pins raw result}
     rw [physicalOutput, selected]
     exact MixedSquareQoI.output_eq_cell_integrals qoi _
 
+/-- The original request's geometry and unit declarations on the same cells
+and boundary roster used by the checked continuum problem. -/
+def MeshContext (requestBytes : List UInt8) (fem : MixedSquareReplay.Replayed) : Prop :=
+  (∃ request fields meshDoc, Grammar.ByteDocument requestBytes request ∧ request = .object fields ∧
+    field? fields "mesh" = some meshDoc ∧
+    AnisotropicSource.Wire.NormalizedMeshBoundaries meshDoc fem.packet.model.mesh.boundaries) ∧
+  ∀ cell : Fin 2, ∀ vertex : Fin 3,
+    (mesh.cell cell).vertex vertex = E2ETwoCellBalance.indexedVertex fem.claim.request.model.mesh cell vertex
+
+theorem FromOriginal.registered_mesh_context {limits bits pins raw result}
+    (original : FromOriginal limits bits pins raw result) :
+    MeshContext raw.request result.fem := by
+  obtain ⟨_, _, _, request, _, _, _, _, _, requestOriginal, _, _, _, _, _, fem, _, _, _⟩ := original
+  obtain ⟨fields, meshDoc, requestFields, meshField, boundaryUnits⟩ :=
+    AnisotropicSource.Wire.decodeRequest_normalized_boundaries fem.decodedRequest
+  refine ⟨⟨request, fields, meshDoc, requestOriginal, requestFields, meshField, ?_⟩, fun cell vertex => ?_⟩
+  · simpa only [fem.resolved_context.boundary_exact] using boundaryUnits
+  · simpa only [fem.resolved_context.mesh_exact] using
+      E2ETwoCellBalance.selected_mesh_vertex fem.resolved_context.geometry cell vertex
+
 private theorem original_document {raw limits value}
     (decoded : decodeBytes some raw limits = some value) :
     Grammar.ByteDocument raw value ∧ Grammar.Admissible limits raw value := by
