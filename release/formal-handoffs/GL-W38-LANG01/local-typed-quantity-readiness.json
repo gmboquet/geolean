@@ -1,0 +1,171 @@
+{
+  "candidate_files_sha256": {
+    "lake-manifest.json": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lakefile.toml": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "lean-toolchain": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "lean/GeoLean/Language/Types.lean": "sha256:1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b",
+    "tests/lean/accept/TypedQuantityContext.lean": "sha256:b6fd7180ae5e7ba12daefd6c27a5ce989a64426c60ef974879b5b928d21bd271"
+  },
+  "candidate_revision": "c52160c7564d16d0884ae998c62e74ac0e0be883",
+  "compiler_environment": {
+    "bundle_inventory_verification": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "depends_on": [
+    "GL-W38-LANG01-CHANGE-01"
+  ],
+  "fixtures": {
+    "negative": {
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W38-LANG01/local-typed-quantity-negative-fixture.json",
+        "sha256": "sha256:6646d09b344269610f0e8f27e59472b0769afe3f71f567cf58c6f37d30982bf1"
+      },
+      "expected": "The same typed comparison returns none if the right clock is replaced or omitted. The quantities, scales, frame and coordinates remain fixed.",
+      "replay_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/TypedQuantityContext.olean tests/lean/accept/TypedQuantityContext.lean",
+      "source": "tests/lean/accept/TypedQuantityContext.lean"
+    },
+    "positive": {
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W38-LANG01/local-typed-quantity-positive-fixture.json",
+        "sha256": "sha256:e100c1d50273313039fc4597b21753b3637a3c1ca63fe7b56cb22f64b24fcefb"
+      },
+      "expected": "The positive scaling gives exact values 4 and 5 on the common frame, coordinate and clock, so 4 < 5. The sourced check and the paired nontemporal values also return true.",
+      "replay_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/TypedQuantityContext.olean tests/lean/accept/TypedQuantityContext.lean",
+      "source": "tests/lean/accept/TypedQuantityContext.lean"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "historical_implementation_records": {
+    "GL-W38-LANG01-CHANGE-01": {
+      "receipt_revision": "3cf6c998a9416d606c83892bb8b6bc7effe94fd5",
+      "source": {
+        "path": "lean/GeoLean/Language/Types.lean",
+        "revision": "3cf6c998a9416d606c83892bb8b6bc7effe94fd5",
+        "sha256": "sha256:fd534ad7f89238c587fdff75580c4b8a5c5d539c6506bb90f76cf80624e8775b"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-02": {
+      "receipt_revision": "682b158ea739ed72757e2d48cf72a5415d6d0bdf",
+      "source": {
+        "path": "lean/GeoLean/Language/Types.lean",
+        "revision": "682b158ea739ed72757e2d48cf72a5415d6d0bdf",
+        "sha256": "sha256:cad64feb0cf9f774b6a974b8e28e946f024f411c12ed08d94b2d3e04a451162b"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-03": {
+      "receipt_revision": "ac80e87a4215734629d2de0b6e197110707e7214",
+      "source": {
+        "path": "tests/lean/accept/TypedQuantityContext.lean",
+        "revision": "ac80e87a4215734629d2de0b6e197110707e7214",
+        "sha256": "sha256:31e5a1852048add55c09622f25fdb998a9b46b28f01286c28160e3f9ceaa862f"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-04": {
+      "receipt_revision": "1d940f21ea2c77a7d8085cf72ffe7626a7230696",
+      "source": {
+        "path": "lean/GeoLean/Language/Types.lean",
+        "revision": "1d940f21ea2c77a7d8085cf72ffe7626a7230696",
+        "sha256": "sha256:25c63ca54d3ce40d24d19df79da80378d7c69a3eb4c972d6d7a76af976f459dc"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-05": {
+      "receipt_revision": "ac46853cd12640f76d70e4916ec6e0183b9c9378",
+      "source": {
+        "path": "tests/lean/accept/TypedQuantityContext.lean",
+        "revision": "ac46853cd12640f76d70e4916ec6e0183b9c9378",
+        "sha256": "sha256:0f2bd8ca570b0f2d637a4ae663c1dad6d12ced58f70dd13d4b5ca6fe19c04c54"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-06": {
+      "receipt_revision": "fad9362284fa7be4228c2098e4afc4b814372af3",
+      "source": {
+        "path": "lean/GeoLean/Language/Types.lean",
+        "revision": "fad9362284fa7be4228c2098e4afc4b814372af3",
+        "sha256": "sha256:25c63ca54d3ce40d24d19df79da80378d7c69a3eb4c972d6d7a76af976f459dc"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-07": {
+      "receipt_revision": "88f00950ac582297cdc8b2ee06601633d47b839c",
+      "source": {
+        "path": "lean/GeoLean/Language/Types.lean",
+        "revision": "88f00950ac582297cdc8b2ee06601633d47b839c",
+        "sha256": "sha256:0dd7356725416244896c735fd2c92428239fe66910de22bb3616c346f299f25e"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-08": {
+      "receipt_revision": "5f4a4c2bf869033d8e4a9837b35218bd62259cd7",
+      "source": {
+        "path": "tests/lean/accept/TypedQuantityContext.lean",
+        "revision": "5f4a4c2bf869033d8e4a9837b35218bd62259cd7",
+        "sha256": "sha256:da85366de0eac2a2b34d72ffab408597a6292549a903a30150a0007fbabf2d22"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-09": {
+      "receipt_revision": "9fa41f5b16479db9d5ba883eee037fcae2d361b6",
+      "source": {
+        "path": "lean/GeoLean/Language/Types.lean",
+        "revision": "9fa41f5b16479db9d5ba883eee037fcae2d361b6",
+        "sha256": "sha256:1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-10": {
+      "receipt_revision": "fec13b0fce2a8432c3559be92664be345df53bda",
+      "source": {
+        "path": "tests/lean/accept/TypedQuantityContext.lean",
+        "revision": "fec13b0fce2a8432c3559be92664be345df53bda",
+        "sha256": "sha256:b6fd7180ae5e7ba12daefd6c27a5ce989a64426c60ef974879b5b928d21bd271"
+      }
+    },
+    "GL-W38-LANG01-CHANGE-11": {
+      "receipt_revision": "f01cf61441a2a4826f57dcb846984f31c87eef10",
+      "source": {
+        "path": "lean/GeoLean/Language/Types.lean",
+        "revision": "f01cf61441a2a4826f57dcb846984f31c87eef10",
+        "sha256": "sha256:1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b"
+      }
+    }
+  },
+  "implementation": {
+    "path": "release/formal-handoffs/GL-W38-LANG01/local-quantity-context.json",
+    "sha256": "sha256:9deb7448a16e6d692c420d084f67dfae7153fbcc8e226d4ce43b644e1d4f120a"
+  },
+  "method": {
+    "build_command": "lake build +GeoLean.Language.Types",
+    "module": "GeoLean.Language.Types",
+    "object_sha256_before_replay": "sha256:840d3263ccb3ccee064d4104440b2d449fd3b34afb91c3f956de0abd55fe5d66"
+  },
+  "remaining": [
+    "Exact typed comparison in the versioned source compiler and installed adapter",
+    "Explicit causal edges and transport beyond one shared reference context",
+    "The remaining scientific language and frontier contracts"
+  ],
+  "scope": "Prove comparisons use the exact common original quantity and reference metadata. A comparison across different optional temporal contexts requires an explicit checked transport.",
+  "status": "ready for scoped standalone typed quantity replay",
+  "task": "GL-W38-LANG01-READY",
+  "upstream_audit": {
+    "matched_compiled_imports_sha256": {
+      "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean/Wire/Scientific/Claims/ClaimCompleteness": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de",
+      "GeoLean/Wire/Scientific/Claims/ClaimContexts": "sha256:6ca89115d3655252f78ef2d96169e6cea858dfcd22049805c8ceed759cfd14f3",
+      "GeoLean/Wire/Scientific/Claims/ClaimSyntax": "sha256:588c43606ae9235ea510674fc2d3829821d795d8eba47bcc756e7986004dd251",
+      "GeoLean/Wire/Scientific/Claims/ClaimTerms": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163",
+      "GeoLean/Wire/Scientific/Claims/CoreAtoms": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d",
+      "GeoLean/Wire/Scientific/Claims/PropositionElaboration": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb",
+      "GeoLean/Wire/Scientific/TermWire": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+      "GeoLean/Wire/Scientific/Terms": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+    },
+    "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+    "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f",
+    "task": "GL-W04-A01-AUDIT",
+    "upstream_bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+  }
+}
