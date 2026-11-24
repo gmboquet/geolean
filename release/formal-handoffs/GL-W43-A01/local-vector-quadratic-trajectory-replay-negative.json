@@ -1,0 +1,177 @@
+{
+  "depends_on": [
+    "GL-W43-A01-REPLAY-POSITIVE",
+    "GL-W43-A01-FIXTURE-NEGATIVE"
+  ],
+  "development_revision": "35c94bc5026e67c9ebb3898c10f330401f070092",
+  "format": "geolean-local-development-handoff/1",
+  "identical_fixture_values_and_positive_proofs_sha256": "sha256:186d348d6d2fa135109905de3fdde0a26191bd67d049e7527aa6bc0296c6aad6",
+  "observed_fixture": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/VectorQuadraticTrajectoryNegative.olean\" tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
+    "compiled_object_sha256": "sha256:b88eed6be88a2c7b3e4690e57c23f2b47a7b0c143e192dd366ab83f4e83ebb5e",
+    "diagnostics_sha256": "sha256:5439f3a514f21a99d0b5804264632df2fcc968d5dae49203bffeea8505b8d5ef",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.changed_quadratic_model_refused_by_both_original_readers": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.changed_second_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.convergence_header_alone_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.independently_selected_foreign_endpoint_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.independently_selected_tighter_radius_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.original_model_request_and_solver_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.original_outputs_bound_actual_in_box_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.readable_false_second_midpoint_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.selected_radius_is_between_quarter_and_third": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "path": "tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
+      "revision": "9134226a3a4d7dc582d141031136d40977545fe2",
+      "sha256": "sha256:cad1ddeac8bcfc77833022fb58b8681c24a024a61e2ca81f880779170c282cd8"
+    }
+  },
+  "observed_runtime": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/VectorQuadraticTrajectoryNegativeRuntime.olean\" tests/lean/accept/VectorQuadraticTrajectoryNegativeRuntime.lean",
+    "compiled_object_sha256": "sha256:e60a9bea889a0d6c5c53d991bb078e48011715dd4b7ab29d506dba4add8a609d",
+    "diagnostics_sha256": "sha256:12c51d8b2f1d76ce3de668bc39a2d0a562e160c07743fc52d532702c3405362a",
+    "exit_code": 0,
+    "observed": {
+      "changed_model_in_packet": {
+        "packet_sha256": "sha256:85eb14bf5cf67f5c955698bf3d328b561a12791e5f7808d371c56319158b00a7",
+        "request_sha256": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38",
+        "typed_refusal": "packetRejected"
+      },
+      "changed_model_in_request_and_packet": {
+        "packet_sha256": "sha256:85eb14bf5cf67f5c955698bf3d328b561a12791e5f7808d371c56319158b00a7",
+        "request_sha256": "sha256:74a4735677ce60703573cab4638b37e06876de74c717fb9593bd874be118b2c3",
+        "typed_refusal": "requestRejected"
+      },
+      "convergence_header_only": {
+        "packet_sha256": "sha256:465d8eed2389990c65f5d187d249545c932311efc40431ef08100431ff70737c",
+        "request_sha256": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38",
+        "typed_refusal": "packetRejected"
+      },
+      "readable_changed_second_midpoint": {
+        "packet_sha256": "sha256:d0ac00cd122f4dc09206ec657dee9c4842985886e207fb445ef8198ab3f35f73",
+        "request_sha256": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38",
+        "typed_refusal": "stageArithmeticRejected"
+      },
+      "second_step_end_1_over_4": {
+        "packet_sha256": "sha256:dd27115b258e76a2ac736e9b0d53b0b0dd99f065b3b698a3bea286643d343ee4",
+        "request_sha256": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38",
+        "typed_refusal": "packetRejected"
+      },
+      "selected_foreign_endpoint": {
+        "packet_sha256": "sha256:9ce2daf76bf64f06ff5abc2388d59f061d17571f77a055cfc16094cd01f5400f",
+        "request_sha256": "sha256:0e6b17def7f3996fa0f45006337d42dc5d5f6d04e931e362fafc6379f63455dd",
+        "typed_refusal": "endpointMismatch"
+      },
+      "tighter_radius_1_over_4": {
+        "packet_sha256": "sha256:9ce2daf76bf64f06ff5abc2388d59f061d17571f77a055cfc16094cd01f5400f",
+        "request_sha256": "sha256:42ee4378e21a8b9937ae69e6939f111af9e99e74c7ee2d3fcbc36e90a8fbb7dc",
+        "typed_refusal": "maximumErrorExceeded"
+      }
+    },
+    "source_generation": {
+      "append": "\n#eval [\n  failureCode (replay (bytes foreignRequest) (bytes foreignPacket) limits),\n  failureCode (replay (bytes requestSource) (bytes foreignPacket) limits),\n  failureCode (replay (bytes requestSource) (bytes wrongClock) limits),\n  failureCode (replay (bytes requestSource) (bytes r#\"{\"status\":\"converged\",\"trajectory_error\":\"0/1\"}\"#) limits),\n  failureCode (replay (bytes requestSource) (bytes wrongMidpoint) limits),\n  failureCode (replay (bytes foreignEndpoint) (bytes packetSource) limits),\n  failureCode (replay (bytes tighterRadius) (bytes packetSource) limits)]\n",
+      "basis_sha256": "sha256:cad1ddeac8bcfc77833022fb58b8681c24a024a61e2ca81f880779170c282cd8",
+      "generated_source_sha256": "sha256:725add35e3f07f5773f6533c2aece0c710c64cbdbaaacf6b835c43b598ce5696",
+      "insert_before": "end GeoLean.VectorQuadraticTrajectoryReplayFixture"
+    }
+  },
+  "original_fixture": {
+    "path": "tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
+    "revision": "833c2d32a0513a759138dd1f100aebbf9563e80f",
+    "sha256": "sha256:2469362f4ce36921cdc64f792e4b0d733d34c66df7d19f723c8cd54bda70cfc6"
+  },
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W43-A01/local-vector-quadratic-trajectory-replay-positive.json",
+    "revision": "749493714b6c37ec38ea442e83a782d1c5105649",
+    "sha256": "sha256:ad6382b44401cd9b52180449a66e0da061221068dd97fc14e36bb7b485c4e55d",
+    "task": "GL-W43-A01-REPLAY-POSITIVE"
+  },
+  "retained_premises": [
+    "Independently selected scientific model, clock, initial data and original archived solver bytes for an operational candidate.",
+    "Existence and box invariance for the approved solution, or separately retained premises justifying that solution and its physical domain.",
+    "Installed GeoLean proof inputs plus the candidate-bound GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+  ],
+  "same_environment_sha256": "sha256:b933920a716642f7c7b84810feddf55740617b7de1b88e09be2e37bc0664788a",
+  "status": "COMPLETE_SCOPED_NEGATIVE_REPLAY",
+  "task": "GL-W43-A01-REPLAY-NEGATIVE",
+  "verified_ready": {
+    "path": "release/formal-handoffs/GL-W43-A01/local-vector-quadratic-trajectory-ready.json",
+    "revision": "556615e56a6ebef812e9a0eb73ae223136d829a2",
+    "sha256": "sha256:c6015c8837c6529b07e2eeaf9d32ccfee92c929dab9e317072f9855f56951f9a",
+    "task": "GL-W43-A01-READY"
+  }
+}
