@@ -1,0 +1,28 @@
+{
+  "schema": "geolean-local-formal-task/1",
+  "task": "GL-LIBRARY-LEASE-SCOPE",
+  "depends_on": [],
+  "status": "LOCAL_SCOPE_SELECTED",
+  "owner": "geolean/core/owned_library.py",
+  "selected_obligation": "An approval for a complete owned-library cohort lends the whole copied import tree to a proof, including members beyond this recipe. Require the complete cohort source and compiler/configuration binding and the exact private object inventory before proof use, again at normal lease exit, and before preserving a cohort after an input rejection. Each input still gets a fresh kernel proof and named audit.",
+  "input_contract": {
+    "library": "geolean-owned-library/0.1",
+    "catalog": "geolean-owned-library-catalog/1",
+    "frozen_environment_manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "local_input_audit": "GeoLeanOwnedLibraryFixture.accepted",
+    "local_method_audit": "GeoLean.Scientific.Shared.Logic.mem_merge"
+  },
+  "historical_record": {
+    "path": "release/formal-handoffs/GL-LIBRARY-LEASE/macos-cohort-fixture.json",
+    "sha256": "sha256:1ddc3517e65adf4354adf54baab0f192479cdc42eca68fbbe5ad6483dd96bfef",
+    "record_revision": "1276baa",
+    "scope": "Previously observed single-module fresh export, approved import and lease reuse. Its proof source and named checks provide the baseline. Current implementation, the added module, catalog, and changed source role require a fresh paired replay."
+  },
+  "positive": "Build and independently pin the exact two-module cohort. Use one named input proof twice on one approved lease while retaining both fresh compiler measurements. Verify the whole recipe under its exact catalog entry.",
+  "negative": "After the first accepted request, substitute a byte-identical outside symlink for one unrequested source in the private approved superset while the measured compiler, library, object inventory, requested binding and candidate build remain fixed. Require the next application to refuse before the input compiler runs and evict the copied cohort.",
+  "remaining_premises": [
+    "A separate installed consumer must authorize the current release and select this exact catalog or cohort, library objects, compiler, methods, supported platform and environment.",
+    "The formal KERNEL-POLICY handoff and compatible installed release tuple remain open. The archived measured-binary import trust and external operating system assumptions stay explicit. Local measurement does not establish candidate-wide B09 acceptance."
+  ]
+}
