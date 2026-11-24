@@ -1,0 +1,175 @@
+{
+  "adverse_requests": {
+    "excludes-one": {
+      "declared_output_range": [
+        "0/1",
+        "1/4"
+      ],
+      "packet": {
+        "path": "tests/fixtures/pointwise_bernoulli/excludes-one.json",
+        "sha256": "sha256:c080af4aaf257c9e37ec1ccde552bad31f2d8c0b578cf46d7df2f2770ca2ece8"
+      },
+      "request": {
+        "digest": "sha256:d3c802fae2ac19ea3d4d2b189ff194c677a095fa8a1cf9606848ff536ade1748",
+        "kind": "procedure",
+        "schema_version": "0.2"
+      },
+      "unique_exact_coefficient": "1/2"
+    },
+    "excludes-zero": {
+      "declared_output_range": [
+        "1/8",
+        "1/2"
+      ],
+      "packet": {
+        "path": "tests/fixtures/pointwise_bernoulli/excludes-zero.json",
+        "sha256": "sha256:1d5fa8eb0bf412bae728fec15a61f57b50a27f72f5d15ea4cea326fe31b11047"
+      },
+      "request": {
+        "digest": "sha256:94c0006897072bd9865dbd284cb038f5ea3a0ec223b5f4f231d5d74fa8963be1",
+        "kind": "procedure",
+        "schema_version": "0.2"
+      },
+      "unique_exact_coefficient": "1/2"
+    }
+  },
+  "candidate_revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+  "changed_fixture": {
+    "bytes": 3761,
+    "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-fixture-negative.json",
+    "revision": "1601da20c93543b4068b8995446f9ef977438488",
+    "sha256": "sha256:f5a7d93b3c9aa141cefa92536bfc6bf350de2fad92a00ded06855eb9fe87fa0e"
+  },
+  "control": {
+    "changed": "0/1",
+    "changed_field": "/draws/0/entry/upper",
+    "expected": "Reject the narrowed fallback even after recomputing the aggregate upper endpoint. It must use the adopted full support.",
+    "original": "1/2",
+    "updated_derived_report": {
+      "coefficient": "1/2",
+      "interval": [
+        "-1/2",
+        "3/4"
+      ]
+    }
+  },
+  "environment": {
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "original_candidate_lock": {
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "verification": {
+      "entries": 46453,
+      "file_bytes": 4883180671,
+      "manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "passed": true,
+      "project_configuration": {
+        "lake-manifest.json": {
+          "bytes": 3530,
+          "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+        },
+        "lakefile.toml": {
+          "bytes": 407,
+          "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+        },
+        "lean-toolchain": {
+          "bytes": 25,
+          "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+        }
+      }
+    }
+  },
+  "format": "geolean-w10-bernoulli-replay-negative/1",
+  "measured_transitive_imports_sha256": "sha256:f3f2accddb8465311aaee34d5385643524a553bb51e9f0fa4ad1dbaaca35482a",
+  "observed": {
+    "adverse_packets_resolved_before_refusal": true,
+    "command": "lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/SourceBernoulliEnclosure.olean\" tests/lean/accept/SourceBernoulliEnclosure.lean",
+    "diagnostics": {
+      "bytes": 1534,
+      "sha256": "sha256:5c80d08b607783615ace43b3576b92be645efcfac7da47d2cb5f4b7ea53dbcf9"
+    },
+    "exit": 0,
+    "fixture": {
+      "bytes": 5286,
+      "path": "tests/lean/accept/SourceBernoulliEnclosure.lean",
+      "revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+      "sha256": "sha256:a51f6490b78224f4a9d100f2b0fb10f14b6901bb83c08e7ad0dc18d4a015c5be"
+    },
+    "named_axioms": {
+      "GeoLean.SourceBernoulliEnclosureFixture.narrowed_fallback_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceBernoulliEnclosureFixture.pointwise_excludes_one_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceBernoulliEnclosureFixture.pointwise_excludes_zero_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceBernoulliEnclosureFixture.report_excludes_one_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceBernoulliEnclosureFixture.report_excludes_zero_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceBernoulliEnclosureFixture.understated_radius_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceBernoulliEnclosureFixture.unsealed_report_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "notes": "Fresh private compiler process re-evaluated every selected control on its original raw packet and rejected the narrowed report, both missing support cases, the understated radius and the unsealed result.",
+    "object": {
+      "bytes": 297912,
+      "sha256": "sha256:f07db40ea6ce64118d0fd2684109cca2c3ae1489594a17749dd47a06eda3590e"
+    },
+    "refused": [
+      "GeoLean.SourceBernoulliEnclosureFixture.narrowed_fallback_refused",
+      "GeoLean.SourceBernoulliEnclosureFixture.pointwise_excludes_one_refused",
+      "GeoLean.SourceBernoulliEnclosureFixture.pointwise_excludes_zero_refused",
+      "GeoLean.SourceBernoulliEnclosureFixture.report_excludes_one_refused",
+      "GeoLean.SourceBernoulliEnclosureFixture.report_excludes_zero_refused",
+      "GeoLean.SourceBernoulliEnclosureFixture.understated_radius_refused",
+      "GeoLean.SourceBernoulliEnclosureFixture.unsealed_report_refused"
+    ]
+  },
+  "positive_replay": {
+    "bytes": 36836,
+    "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-replay-positive.json",
+    "revision": "6fc5c35bf9417052d89a4ca1cfdf7eaa053f0459",
+    "sha256": "sha256:ce6eae9fd799c3019d2f091bcad1d7a105772162b3926f358c27ecb1990194aa"
+  },
+  "selected_request": {
+    "declared_output_range": [
+      "0/1",
+      "1/2"
+    ],
+    "packet": {
+      "path": "tests/fixtures/pointwise_bernoulli/clipped.json",
+      "sha256": "sha256:490262fef910f4f30fd83ae4f3716f5311df5523b841ea8e59b1281b885eb5b2"
+    },
+    "request": {
+      "digest": "sha256:fe3c7d4868a0ca1ac12fb9f1927eeec936000543f78ef74af8081e40dab05d79",
+      "kind": "procedure",
+      "schema_version": "0.2"
+    },
+    "unique_exact_coefficient": "1/2"
+  },
+  "task": "GL-W10-A01-REPLAY-NEGATIVE"
+}
