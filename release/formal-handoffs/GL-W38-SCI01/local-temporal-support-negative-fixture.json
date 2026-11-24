@@ -1,0 +1,168 @@
+{
+  "archived_average_evidence": {
+    "path": "release/formal-handoffs/GL-W38-SCI01/local-original-temporal-average.json",
+    "sha256": "sha256:33a6ca62e4695ae225bc57218ed9a8111d9c476e601be5965adda2bde0a86ad7"
+  },
+  "candidate_revision": "98b65606ab69cf7fbbff05d351921218925ed0e2",
+  "compiler_environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "depends_on": [
+    "GL-W38-SCI01-SCOPE"
+  ],
+  "fixture": {
+    "command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/TemporalTargetSource.olean tests/lean/accept/TemporalTargetSource.lean",
+    "diagnostics_sha256": "sha256:ea3a36d5cfd11571d7b1dc0c599af155b127fa2bef3748e150590330b66f8163",
+    "named_axioms": {
+      "GeoLean.TemporalTargetSourceFixture.changed_averaging_loss_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_endpoint_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_kind_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_original_epoch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.collapsed_averaged_window_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.false_loss_bound_refused_even_with_approval": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_average_refuses_foreign_loss_selection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_average_refuses_foreign_point_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_average_refuses_foreign_window_selection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:68c7faa5034f9da59c71ca918129c295dd855a4ed20f7b134b978028fc5ffba6",
+    "path": "tests/lean/accept/TemporalTargetSource.lean",
+    "source_sha256": "sha256:a47cf4c4f1b9bb3691851bfccf135643adea9c60038cfcc23521f60a4193b6cf"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "method_sources_sha256": {
+    "lean/GeoLean/General/TemporalAverageSource.lean": "sha256:fd2333347b926ddb0b8531e67625b19dd79beae6cc3d94c47a11470d936b2ea3",
+    "lean/GeoLean/General/TemporalTargetSource.lean": "sha256:77bd57b03c7ea257663fbd476a406e48ecb596eb8fc3905db2108910b1d7b5cc"
+  },
+  "originals": {
+    "average": {
+      "path": "tests/fixtures/temporal_average/average.json",
+      "sha256": "sha256:f609b7396c63a10c3f81d57b1d930e49c975ef11d61030ee0e117c81c01be48c"
+    },
+    "average-conversion": {
+      "path": "tests/fixtures/temporal_average/average-conversion.json",
+      "sha256": "sha256:3fcd1b012a4e4b24e5e62f81b5d2e07e0c5554ce5a5c99437ab643d9f4024adf"
+    },
+    "foreign-domain": {
+      "path": "tests/fixtures/temporal_average/foreign-domain.json",
+      "sha256": "sha256:7094dfc8c46afe37133860bb1436308b0a36106e0913e0986699feeb458c32e0"
+    },
+    "foreign-loss": {
+      "path": "tests/fixtures/temporal_average/foreign-loss.json",
+      "sha256": "sha256:2d2acc043eba00aeb283cab25ef2a6564a6762427bdadb3b40040ab077464aa9"
+    },
+    "foreign-window": {
+      "path": "tests/fixtures/temporal_average/foreign-window.json",
+      "sha256": "sha256:70f38d7a8900aa2729977844c153da466dc8c2bc4c1ab0637bb7126bf8e06d1b"
+    },
+    "instant": {
+      "path": "tests/fixtures/temporal_average/instant.json",
+      "sha256": "sha256:d6721f58a513bdabe77892cdefa4b42706b7c3474cc6bce32969ced509c8463b"
+    },
+    "instant-conversion": {
+      "path": "tests/fixtures/temporal_average/instant-conversion.json",
+      "sha256": "sha256:a51b9eb857d5acf86f251b0ad715f6bb5c4702c703cc1ec391daffdeb23b95ca"
+    }
+  },
+  "outcomes": {
+    "nominal_control": {
+      "changed": "1951/1",
+      "changed_field": "target.axis.epoch_offset",
+      "changed_request_sha256": "sha256:033b2990c9785f7337cb3c0845187510a2408c911ccb28ee8c9f7ecce5ae94eb",
+      "original": "1950/1",
+      "original_request_sha256": "sha256:5f4660313ad04af93a128ca4e87a3a4bcbd70fee062b1a731bb67c8731992e48",
+      "result": "Return none while the original destination axis and expected converted support stay fixed."
+    },
+    "other_temporal_controls": [
+      "Refuse a changed converted endpoint or a nominal age relabeled as physical time.",
+      "Refuse a foreign averaging loss contract and a collapsed averaged window.",
+      "Refuse foreign point, loss or window selections, and prove the claimed bound of 1 inadmissible."
+    ],
+    "positive_fixture": {
+      "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-positive-fixture.json",
+      "sha256": "sha256:10e9fe1bd4d2cda0e92b4495b0bea3d530c9963ed47a2a9f8258810f3f930089"
+    }
+  },
+  "remaining": "The installed candidate requires the selected real field, physical interpretation, empirical calibration, exact loss premise and matching W04 proof environment.",
+  "scope": "Interpret exact admitted affine axes as invertible maps on actual real coordinates. Prove the exact source and destination support images agree under conversion.",
+  "scope_evidence": {
+    "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-coordinate.json",
+    "sha256": "sha256:7964ace7687cfe637064d04e4182c0207bea329c027eb2a5ee72f65a6f682033"
+  },
+  "task": "GL-W38-SCI01-FIXTURE-NEGATIVE"
+}
