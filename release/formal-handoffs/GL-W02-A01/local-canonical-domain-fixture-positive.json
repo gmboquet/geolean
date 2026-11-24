@@ -1,0 +1,71 @@
+{
+  "depends_on": [
+    "GL-W02-A01-SCOPE"
+  ],
+  "development_fixture": {
+    "compiled_object": {
+      "bytes": 65560,
+      "sha256": "sha256:0cbd36c0592f37c3f27fdf8984302303c8a980b06f38c2331c6674c6f5ae8955"
+    },
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.CanonicalSourceDomainFixture.same_geolean_domain_retains_meaning": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceDomainFixture.same_legacy_domain_retains_meaning": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "exact_originals": [
+    {
+      "bytes": 34,
+      "path": "tests/fixtures/canonical_source/domain-left.json",
+      "sha256": "sha256:aa653f2a37162e4be12530c7656f83dfdb7252c8a21c063908c1c14a6aad6f68"
+    },
+    {
+      "bytes": 24,
+      "path": "tests/fixtures/canonical_source/domain-right.json",
+      "sha256": "sha256:46ab75759aa338cc8640458dfce95609222c4674f0ced31b870fcc9ee9993279"
+    }
+  ],
+  "fixture": {
+    "bytes": 1320,
+    "path": "tests/lean/accept/CanonicalSourceDomain.lean",
+    "sha256": "sha256:647936e2d6494db6d1964db95e104f0e8e70be55b7c4522aae56ccade7063887"
+  },
+  "format": "geolean-w02-canonical-domain-fixture/1",
+  "implementation": {
+    "bytes": 3220,
+    "path": "release/formal-handoffs/GL-W02-A01/local-canonical-domain-implementation.json",
+    "revision": "af9dc1defa830d5298c8d899fcda54ab8f2aea3e",
+    "sha256": "sha256:8efacf7dc1f89a989235f04fd0c32fd19ed5e8a3a237d1e5b728d131b002f92d"
+  },
+  "independent_expected": {
+    "canonical_utf8": "{\"A\":[1,false],\"z\":\"A\"}",
+    "geolean_preimage": {
+      "bytes": 40,
+      "sha256": "sha256:dbb0772cf64a9f6cd674e72505fda7bc3783d3f84e22c2549ec777680477a3e6"
+    },
+    "legacy_preimage": {
+      "bytes": 40,
+      "sha256": "sha256:d26a52a87450f1f18dc4ac0a7eb31838a1018e1df922b068f13fbb1b18f693b3"
+    }
+  },
+  "scope": {
+    "bytes": 2720,
+    "path": "release/formal-handoffs/GL-W02-A01/local-canonical-domain-scope.json",
+    "revision": "aa61107612df95c7f3d9b3acaa4bb9d7d5d57e95",
+    "sha256": "sha256:f0d9d596debaa1573a3f263423abc7eabe5548442cab91cd71370bb4075ab1fc"
+  },
+  "status": "selected_native_fixture",
+  "task": "GL-W02-A01-FIXTURE-POSITIVE"
+}
