@@ -88,7 +88,7 @@ theorem candidate_deriv (segment : Segment) (time : ℝ) :
   have carbon := ((elapsed.mul_const ((slope segment).2 : ℝ)).const_add (segment.left.2 : ℝ))
   simpa [candidate, GeoLean.Coupling.WaterCarbonFeedbackRuns.Point.real, id] using water.prodMk carbon
 
-private theorem candidate_normalized (segment : Segment) (time : ℝ) :
+theorem candidate_normalized (segment : Segment) (time : ℝ) :
     candidate segment time = normalized segment
       ((time - (segment.interval.1 : ℝ)) / ((segment.interval.2 : ℝ) - segment.interval.1)) := by
   apply Prod.ext <;> simp only [candidate, normalized, affine, slope, Rat.cast_div, Rat.cast_sub] <;> ring

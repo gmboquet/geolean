@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackEnvelope
+import GeoLean.Coupling.WaterCarbonFeedbackTransport
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -314,6 +314,43 @@ private def originalPairOfSteps : Option (Envelope × Envelope) := do
 
 #eval "Water–Carbon verified outward rounding, growth, zero, damping, growth refusal, and two original-path steps"
 
+open GeoLean.Coupling.WaterCarbonFeedbackTransport (Stop Stage transport transportPath)
+
+private def threePathStops : Option (List (Stop × Option ℚ)) := do
+  let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
+  return [Role.baseline, .changedWater, .changedCarbon].map fun role =>
+    let result := transport registered role
+    (result.stop, result.finalRadius)
+
+#guard threePathStops = some [(.complete, some 0), (.complete, some 0), (.complete, some 0)]
+
+private def transportTrace (trace : Original) : Option (Stop × List ℚ × List Bool × Option ℚ) := do
+  let altered ← trial? waterSelection waterMeasurement protocol configuration waterRequest trace
+  let registered ← (WaterCarbonFeedbackRuns.check altered carbonTrial modelOriginal).toOption
+  let result := transport registered .changedWater
+  return (result.stop, result.stages.map Stage.incoming, result.stages.map (Stage.interior registered.model), result.finalRadius)
+
+#guard transportTrace alteredTrace = some (.complete,
+  [0, 39461059310008090366834657175 / 79228162514264337593543950336], [true, true],
+  some (196924219421682904838499865703 / 79228162514264337593543950336))
+
+private def stoppedTrace : Original :=
+  ⟨"sha256:86ca2999ef9e7a0c2b0d7765fc7d7b11b2a2d23ec071edc5a9e5801967c77a5d",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/water-trajectory-domain-stop.json").toUTF8.data.toList⟩
+
+#guard transportTrace stoppedTrace = some (.domain (1800, 3600), [0, 0], [true, false], none)
+
+private def pathStop (segment : Segment) : Option (Stop × Nat × Option ℚ) := do
+  let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
+  let result := transportPath registered.model [segment]
+  return (result.stop, result.stages.length, result.finalRadius)
+
+#guard pathStop ⟨(0, 30000), (10, 7), (10, 7)⟩ = some (.growth (0, 30000), 0, none)
+#guard pathStop ⟨(0, 0), (10, 7), (10, 7)⟩ = some (.defects (0, 0), 0, none)
+#guard pathStop ⟨(0, 1), (0, 0), (0, 0)⟩ = some (.domain (0, 1), 1, none)
+
+#eval "Water–Carbon verified complete original paths, chained radii, the retained domain failure, and typed first stops"
+
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Checked.original
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Model.rhs_cast
 #print axioms selected_original_model_recovers_exact_rhs
@@ -345,5 +382,10 @@ private def originalPairOfSteps : Option (Envelope × Envelope) := do
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackEnvelope.outward_lt
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackEnvelope.step_sound
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackEnvelope.step_nonnegative
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackEnvelope.growth_on_refusal
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackTransport.transport_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackTransport.Sound.complete_covers
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackTransport.physicalTube_contains
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackTransport.Stage.tube_strict
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
