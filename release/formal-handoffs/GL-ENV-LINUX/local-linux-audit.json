@@ -1,0 +1,115 @@
+{
+  "actual_replays": {
+    "negative": {
+      "bytes": 2190,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-replay-negative.json",
+      "sha256": "sha256:ab9226295e6f342b6150f9a5009166c17f53fc4630675e929b75271892e35d81"
+    },
+    "positive": {
+      "bytes": 8468,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-replay-positive.json",
+      "sha256": "sha256:1c5a1919c87d7c76ed483ef52e822a3804beb50a51e65631e03640f7372bff88"
+    }
+  },
+  "candidate_revision": "ca260f4447e87820429df95edff344c6668a3091",
+  "checked": [
+    "Three source-bound original proofs with exact newly restored compiler and import objects.",
+    "All 15 corresponding named input axiom reports and the selected method preservation reports checked.",
+    "Two original proof perturbations refused by the kernel, plus one exact mathlib lock mismatch refused before restore or compiler invocation."
+  ],
+  "checker_build": "sha256:ae3227e4369b153a2ef3b7e4945d3f5f82ce61db18d04f51f3953f5662a67e8e",
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "environment": {
+    "inventory": {
+      "entries": 86498,
+      "file_bytes": 9839811649,
+      "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+      "passed": true,
+      "project_configuration": {
+        "lake-manifest.json": {
+          "bytes": 3530,
+          "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+        },
+        "lakefile.toml": {
+          "bytes": 407,
+          "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+        },
+        "lean-toolchain": {
+          "bytes": 25,
+          "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+        }
+      }
+    },
+    "licensed_original_count": 16,
+    "platform": {
+      "machine": "aarch64",
+      "system": "Linux"
+    },
+    "selected_inputs": {
+      "bytes": 5328,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-current-export.json",
+      "sha256": "sha256:e4a5a69ed0b06ab2ae8ad357de5e8815c5bf00a1983ac9b91dcf266295e42471"
+    }
+  },
+  "format": "geolean-linux-native-environment-audit/1",
+  "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "native_build_axiom_output": {
+    "diagnostics": {
+      "bytes": 769673,
+      "path": "build.log",
+      "sha256": "sha256:b047fa1b4cf82330eb4aadadfcc5711e654962c8e902677de9b1c873aa25a5ce"
+    },
+    "distinct_declarations": 3732,
+    "named_reports": 3741,
+    "reported_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "next_handoff": {
+    "remaining": "A second approved Linux aarch64 host must select the exact current manifest and replay artifact tuple. Independent release approval, publisher authentication, full dependency reproducibility and installed SciCert transport remain open.",
+    "state": "open",
+    "task": "GL-ENV-LINUX-HANDOFF"
+  },
+  "scope": "Actual standalone native Linux aarch64 build, independently pinned local export and fresh same-host restoration and replay.",
+  "source_and_lock": {
+    "linux_helper": {
+      "bytes": 4683,
+      "path": "tools/replay_linux_environment.py",
+      "revision": "ee63c1223f8194f9973f49a2b61ea31ef10a422b",
+      "sha256": "sha256:63af9cd31ca1087871d5e274d15d597221483119574f02f0928311b5fb72e3fc"
+    },
+    "locks": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    }
+  },
+  "task": "GL-ENV-LINUX-AUDIT",
+  "upstream_local_audits": [
+    {
+      "bytes": 23056,
+      "path": "release/formal-handoffs/GL-KERNEL-POLICY/local-compiler-output.json",
+      "revision": "9df586dcc5943fc3147c3e230c5a23b8a4fc27e4",
+      "sha256": "sha256:e92d129f1aedc6b9f04b5e701742c1214fb353fe86db681e8544c3e30d0a3961",
+      "task": "GL-KERNEL-POLICY-AUDIT"
+    },
+    {
+      "bytes": 9758,
+      "path": "release/formal-handoffs/GL-LIBRARY-LEASE/local-whole-cohort-audit.json",
+      "revision": "f49f60af44fc6cdff005081a45237826b0e9f9f2",
+      "sha256": "sha256:4dac7e66d3e74f53a4aa08c2dc78bf9a7f4c16b3ad12f745cae10bca5839f33d",
+      "task": "GL-LIBRARY-LEASE-AUDIT"
+    }
+  ]
+}
