@@ -1,0 +1,24 @@
+{
+  "schema": "geolean-local-formal-task/1",
+  "task": "GL-LIBRARY-RELEASE-SCOPE",
+  "depends_on": [],
+  "status": "LOCAL_SCOPE_SELECTED",
+  "owner": "tools/verify_proof_library_release.py",
+  "lake_configuration": "lakefile.toml",
+  "selected_obligation": "Read the exact frozen Lake project and admit a preparation receipt only when its declared version, default and demonstration targets, complete reachable owned-source and immediate-import inventory, license notices, full checker and recipe binding, and independently selected compatibility catalog match the approved release request. Reopen each selected library original and check its existing named method audit.",
+  "input_contract": {
+    "request": "geolean-proof-library-release-request/1",
+    "preparation": "geolean-proof-library-release-preflight/1",
+    "catalog": "geolean-owned-library-catalog/1",
+    "library": "geolean-owned-library/0.1",
+    "entrypoint": "GeoLean.Scientific.Shared.Logic.mem_merge",
+    "target_and_scope": "The default GeoLean target exposes the scoped proof module; GeoLeanExamples remains an explicit separate target. Confirm the full closure of these two declared targets and the approved two-module lease, without replacing either existing Lake target."
+  },
+  "positive": "Verify the exact reviewed source project, existing GeoLean/GeoLeanExamples module and import inventories, selected notices, current compiler/recipe manifest and measured library object originals from the archived local library lease.",
+  "negative": "Change only the original Lake defaultTargets field to add GeoLeanExamples. Keep the selected release request, source modules, declared target definitions, licenses and approved library/catalog originals fixed. Refuse the changed default target before comparing the candidate's checker identity.",
+  "remaining_premises": [
+    "The complete qualified release requires actual offline selected build and installed replay for both independently approved macOS and Linux environments, platform approval and exact artifact publication.",
+    "Scoped catalog preparation and existing compiled method audit give no new compiler execution, install qualification, cross-platform parity or ecosystem integration. Historical manifest, proof sources and content identity stay preserved.",
+    "Registered replay requires GL-ENV-MACOS-AUDIT and GL-ENV-LINUX-AUDIT. Final transport requires both independently selected environment handoffs."
+  ]
+}
