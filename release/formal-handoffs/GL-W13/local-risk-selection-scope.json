@@ -1,0 +1,31 @@
+{
+  "contract": {
+    "manifest": "provenance/scicert-formal-task-handoffs.json",
+    "manifest_sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e",
+    "requirement": "W13-BASE",
+    "rule": "event-union/v1"
+  },
+  "declaration": "GeoLean.Scientific.Roots.chooseRiskAtoms_preferred",
+  "depends_on": [],
+  "historical": {
+    "distinction": "The retained W13 records give original typed union and exact one-draw report evidence. Their risk selector theorems preserve membership, complete event roster and uniqueness. The new theorem establishes general same-event ordering and digest tie handling.",
+    "path": "release/formal-handoffs/GL-W13/event-risk-handoff.json",
+    "retained_original_controls": {
+      "path": "release/formal-handoffs/GL-W13/event-risk-and-realized-coverage.json",
+      "sha256": "sha256:e5ee8af25296a4b1f4c0fbc89d740dd74a61d9285526e818280176473599f8c4"
+    },
+    "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+    "sha256": "sha256:378295bd14ff8ec87ce93b6d183300c525aed4341eb49a183fd70f67e7005abc"
+  },
+  "local_controls": "Decode a finite original-shaped typed atom roster with duplicate bounds, an exact equal-risk tie and distinct event roots. Verify minimum and deterministic digest winner in both roster orders. Refuse retaining the wrong tie proof with all numeric values and event identities unchanged.",
+  "obligation": "For each selected risk atom and each declared original atom for the same exact event, the selected bound is no larger. If the bounds are equal, the selected original proof digest is no larger. Prove this under the existing exact typed risk atom selector and preserve event, source, active assumptions and consumer rules.",
+  "remaining_premises": [
+    "Digests and typed original certificates must be authenticated, and every declared bound independently checked by the host-selected event-union workflow.",
+    "The resulting union probability uses the same registered joint law and parameter scope; selected active proof premises remain conditional.",
+    "No new empirical authority, independence, realized membership, or installed candidate qualification follows from minimum selection."
+  ],
+  "schema": "geolean-local-formal-task/1",
+  "source": "lean/GeoLean/Wire/Scientific/Roots/CertificateViews.lean",
+  "status": "EXACT_MINIMUM_RISK_AND_DIGEST_TIE_OBLIGATION",
+  "task": "GL-W13-SCOPE"
+}
