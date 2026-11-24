@@ -1,0 +1,297 @@
+{
+  "actual_replays": {
+    "linux": {
+      "all_external_rebuilt": [],
+      "audit_object": {
+        "bytes": 37496,
+        "sha256": "sha256:b2a6c967b2c97a9083ed99cb568568fb71d6c0955b81033decbefc56fb774d36"
+      },
+      "audit_stdout": "theorem GeoLean.Scientific.Shared.Logic.mem_merge.{u_1} : \u2200 {Id : Type u_1} [inst : DecidableEq Id] (id : Id)\n  (first second : List Id), id \u2208 GeoLean.Scientific.Shared.Logic.merge first second \u2194 id \u2208 first \u2228 id \u2208 second :=\nfun {Id} [DecidableEq Id] id first second =>\n  of_eq_true\n    (Eq.trans\n      (congrArg (fun x => x \u2194 id \u2208 first \u2228 id \u2208 second) (Eq.trans List.mem_dedup._simp_1 List.mem_append._simp_1))\n      (iff_self (id \u2208 first \u2228 id \u2208 second)))\n'GeoLean.Scientific.Shared.Logic.mem_merge' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "build_log": {
+        "archive": {
+          "bytes": 68644,
+          "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/replay-artifacts/linux-build.log.gz",
+          "sha256": "sha256:8efedd1e09b2edbe2eaa64e0aa6bed7c115c41f293d744614c58c329ca2f8d96"
+        },
+        "expanded": {
+          "bytes": 758081,
+          "sha256": "sha256:458a04053f52e903d6185894b36ea310f7009a324664c706b10b4ea2258c264c"
+        }
+      },
+      "compiled_inventory": {
+        "archive": {
+          "bytes": 85389,
+          "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/replay-artifacts/linux-compiled-inventory.json.gz",
+          "sha256": "sha256:bbe94b086d08b5c6e60f1275f75e636d5189809d61eaee98c8ac05914fd7b6a4"
+        },
+        "expanded": {
+          "bytes": 319683,
+          "sha256": "sha256:56817f5dde470d4ffe006520405ca54ff40f4252611386eda4f5c11042317b7d"
+        }
+      },
+      "compiler": {
+        "bytes": 13824,
+        "sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b"
+      },
+      "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "compiler_version": "Lean (version 4.24.0, aarch64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "direct_external_rebuilt": [],
+      "environment_predecessor": {
+        "bytes": 4616,
+        "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-audit.json",
+        "revision": "846b4d3ee95858223c0871ecbfcd32c4fccb597a",
+        "sha256": "sha256:ff655976e2a0148ce24ffd0d483485b84c1cbb4eda89955bf2b9223d19eba22a",
+        "task": "GL-ENV-LINUX-AUDIT"
+      },
+      "historical_catalogue_preflight": {
+        "archive": {
+          "bytes": 56090,
+          "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/replay-artifacts/linux-selected.json.gz",
+          "sha256": "sha256:e7f51660e5f6d656fab34e7d4c714a468063575ee71935de68a71329e4bbc067"
+        },
+        "expanded": {
+          "bytes": 276620,
+          "sha256": "sha256:38c54a758b869aa51ef5049665a6ffc8a18fc52fb7aee3762bd79810d4d14ccd"
+        }
+      },
+      "lake": {
+        "bytes": 19832,
+        "sha256": "sha256:dbee956d5384bf3c50a257fae065c74cf9336da75c9ec25e3ecd4207d058735d"
+      },
+      "manifest": {
+        "bytes": 18193438,
+        "sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6"
+      },
+      "named_axiom_audit": {
+        "GeoLean.Scientific.Shared.Logic.mem_merge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "platform": {
+        "machine": "aarch64",
+        "system": "Linux"
+      },
+      "target_objects": {
+        "GeoLean": {
+          "bytes": 53832,
+          "sha256": "sha256:6f527772a681efe4f42b89d62cd6d890105bf62a70370d22374a7e0459bfb3bb"
+        },
+        "GeoLeanExamples": {
+          "bytes": 38824,
+          "sha256": "sha256:7dc940e7bd81dec0802dab70a16ae72177a46318d7f074f3834cb748d6c308c0"
+        }
+      }
+    },
+    "macos": {
+      "all_external_rebuilt": [
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.List",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.MeasureTheory.Group.FundamentalDomain",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+        "Mathlib.MeasureTheory.Measure.Haar.Quotient",
+        "Mathlib.Order.Filter.AtTopBot.Floor",
+        "Mathlib.Probability.Density",
+        "Mathlib.Probability.Distributions.Uniform",
+        "Mathlib.Topology.Algebra.Order.Floor"
+      ],
+      "audit_object": {
+        "bytes": 37496,
+        "sha256": "sha256:b2a6c967b2c97a9083ed99cb568568fb71d6c0955b81033decbefc56fb774d36"
+      },
+      "audit_stdout": "theorem GeoLean.Scientific.Shared.Logic.mem_merge.{u_1} : \u2200 {Id : Type u_1} [inst : DecidableEq Id] (id : Id)\n  (first second : List Id), id \u2208 GeoLean.Scientific.Shared.Logic.merge first second \u2194 id \u2208 first \u2228 id \u2208 second :=\nfun {Id} [DecidableEq Id] id first second =>\n  of_eq_true\n    (Eq.trans\n      (congrArg (fun x => x \u2194 id \u2208 first \u2228 id \u2208 second) (Eq.trans List.mem_dedup._simp_1 List.mem_append._simp_1))\n      (iff_self (id \u2208 first \u2228 id \u2208 second)))\n'GeoLean.Scientific.Shared.Logic.mem_merge' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "build_log": {
+        "archive": {
+          "bytes": 77032,
+          "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/replay-artifacts/macos-build.log.gz",
+          "sha256": "sha256:b0bd898a074df0b811adb864656a4b57dff70454c88fe1c805edf243415fc587"
+        },
+        "expanded": {
+          "bytes": 770665,
+          "sha256": "sha256:6530f9c0352eb809e65d580b2d9a8b5136fbb9b57ae2365ac601f40fc68d0f94"
+        }
+      },
+      "compiled_inventory": {
+        "archive": {
+          "bytes": 86862,
+          "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/replay-artifacts/macos-compiled-inventory.json.gz",
+          "sha256": "sha256:79518e95ba75ee2b2ef1822f79b7d4ac38607cf87e9fb331f82e38bd42146785"
+        },
+        "expanded": {
+          "bytes": 331883,
+          "sha256": "sha256:ce18c46a3545fbbdee946ab1b43435d9f15bb6a0db0b33c01ac694d6a654da96"
+        }
+      },
+      "compiler": {
+        "bytes": 49968,
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "direct_external_rebuilt": [
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.List",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+        "Mathlib.Probability.Distributions.Uniform"
+      ],
+      "environment_predecessor": {
+        "bytes": 10685,
+        "path": "release/formal-handoffs/GL-ENV-MACOS/local-macos-lock-audit.json",
+        "revision": "242e898fd089f28c1355877b71e2c79c4bb7ed1a",
+        "sha256": "sha256:4a59980df8dcd9f73c043207ffda0c239638f8e14fdc1c7d5d7c1220f6a7c63a",
+        "task": "GL-ENV-MACOS-AUDIT"
+      },
+      "historical_catalogue_preflight": {
+        "archive": {
+          "bytes": 56090,
+          "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/replay-artifacts/macos-selected.json.gz",
+          "sha256": "sha256:e7f51660e5f6d656fab34e7d4c714a468063575ee71935de68a71329e4bbc067"
+        },
+        "expanded": {
+          "bytes": 276620,
+          "sha256": "sha256:38c54a758b869aa51ef5049665a6ffc8a18fc52fb7aee3762bd79810d4d14ccd"
+        }
+      },
+      "lake": {
+        "bytes": 51296,
+        "sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618"
+      },
+      "manifest": {
+        "bytes": 9399755,
+        "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      },
+      "named_axiom_audit": {
+        "GeoLean.Scientific.Shared.Logic.mem_merge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "platform": {
+        "machine": "arm64",
+        "system": "Darwin"
+      },
+      "target_objects": {
+        "GeoLean": {
+          "bytes": 53832,
+          "sha256": "sha256:6f527772a681efe4f42b89d62cd6d890105bf62a70370d22374a7e0459bfb3bb"
+        },
+        "GeoLeanExamples": {
+          "bytes": 38824,
+          "sha256": "sha256:7dc940e7bd81dec0802dab70a16ae72177a46318d7f074f3834cb748d6c308c0"
+        }
+      }
+    }
+  },
+  "candidate": "0dbd63ddd948523aa8b92a97f8d9870a43cd6807",
+  "checker": {
+    "build": "sha256:ce9ec9b46c46c605a43bee955908c17b646aa54670138b338575bc1a4611690a",
+    "registry": "sha256:002d5544a2cc4afce267861437f718a67244003b7cddf3a44ac59c7022beb76f"
+  },
+  "commands": {
+    "build": [
+      "lake",
+      "--packages=PRIVATE_OVERRIDES",
+      "--no-cache",
+      "--keep-toolchain",
+      "build",
+      "GeoLean",
+      "GeoLeanExamples"
+    ],
+    "historical_selection": [
+      "python3",
+      "-B",
+      "tools/verify_proof_library_release.py",
+      "--project",
+      "$FROZEN_PROJECT",
+      "--selection",
+      "release/formal-handoffs/GL-LIBRARY-RELEASE/fixtures/selection.json",
+      "--expected-selection",
+      "sha256:9c163573150b8909f2365230b063ebf42efcaeecc06766f411fd7ef11c70f4e8",
+      "--catalog",
+      "$EXTRACTED_APPROVED_CATALOG"
+    ],
+    "isolation": {
+      "linux": "unshare --mount --net, read-only audited export and private package overlay",
+      "macos": "sandbox-exec (deny network*) and private APFS package clone"
+    },
+    "proof": [
+      "lake",
+      "--packages=PRIVATE_OVERRIDES",
+      "--no-cache",
+      "--keep-toolchain",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      ".lake/SelectedReleaseAudit.olean",
+      ".lake/SelectedReleaseAudit.lean"
+    ]
+  },
+  "depends_on": [
+    "GL-LIBRARY-RELEASE-READY",
+    "GL-LIBRARY-RELEASE-FIXTURE-POSITIVE",
+    "GL-ENV-LINUX-AUDIT",
+    "GL-ENV-MACOS-AUDIT"
+  ],
+  "fixture": {
+    "bytes": 4399,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/local-proof-library-selection-fixture-positive.json",
+    "revision": "fbf8c6fefc0c7edd65645fbf064ce7432cdbb5d2",
+    "sha256": "sha256:d189cc05b07765196dc53e7e76f22d76c6a951ea7ff9e7662dfb07ebc48c24e1",
+    "task": "GL-LIBRARY-RELEASE-FIXTURE-POSITIVE"
+  },
+  "observed_scope": "Both independently scoped local environment audits supplied pinned compiler and package import identities. The named proof was read from freshly processed target roots, and all 187 direct external imports on each platform either matched the pinned bundle objects or were freshly compiled from their exact locked package sources. The fresh package object and source identities are retained separately.",
+  "proof_source": {
+    "bytes": 143,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/replay-artifacts/SelectedReleaseAudit.lean",
+    "sha256": "sha256:a71fc20d4deaa19a55807c43ffd605c64cbd29a02af8a4eee560431e725c810b"
+  },
+  "ready": {
+    "bytes": 6411,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/local-proof-library-selection-ready.json",
+    "revision": "730d9534dcdbaea1f668c94dfcc22bcde991f9ea",
+    "sha256": "sha256:4f19abbe09d2a8daeb5d6ae6dbdfcdbacd696871886ef7c4869dd1dd23ae4e58",
+    "task": "GL-LIBRARY-RELEASE-READY"
+  },
+  "remaining": [
+    "The historical approved catalog remains under its original macOS manifest, separate from both fresh build records. No new platform catalog selection or publisher signature is asserted.",
+    "Both final environment handoffs, independently selected installed environment approvals and SciCert transport remain open."
+  ],
+  "schema": "geolean-local-formal-task/1",
+  "selection": {
+    "bytes": 1894,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/fixtures/selection.json",
+    "revision": "fbf8c6fefc0c7edd65645fbf064ce7432cdbb5d2",
+    "sha256": "sha256:9c163573150b8909f2365230b063ebf42efcaeecc06766f411fd7ef11c70f4e8"
+  },
+  "status": "SCOPED_TWOPLATFORM_REPLAY_PASSED",
+  "target_source_and_import_inventory": {
+    "direct_external_import_count": 187,
+    "owned_module_count": 704,
+    "sha256": "sha256:3bc2aa291fd9651bb6c37a17d4a76ee197c72117ff7700f1c24735eed62b0164",
+    "target_counts": {
+      "GeoLean": 684,
+      "GeoLeanExamples": 704
+    }
+  },
+  "task": "GL-LIBRARY-RELEASE-REPLAY-POSITIVE",
+  "tool": {
+    "bytes": 9268,
+    "path": "tools/verify_proof_library_release.py",
+    "revision": "97736de243f88ff26b37635fcb051d0a7c62fba9",
+    "sha256": "sha256:bd8181a7d5efb0a2e977262bf4fcb317d5c942f8265835c29511c82a4637d265",
+    "task": "GL-LIBRARY-RELEASE-CHANGE-01"
+  }
+}
