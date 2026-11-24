@@ -1,0 +1,225 @@
+{
+  "depends_on": [
+    "GL-W38-A02-SCOPE"
+  ],
+  "expected": {
+    "additional_original_cases": {
+      "constant_zero_output": "unique output {0}",
+      "registered_fixture_world": "the original admitted world reaches the same selected target image"
+    },
+    "derived": "The form and load both vanish for every state and test vector. States 0 and 1 therefore both solve, and their identity outputs differ. The carrier \u211d contains 0, and the selected fixture realization maps it to an actual solving state.",
+    "fixed_problem": {
+      "bilinear_form": "0",
+      "load": "0",
+      "output": "identity",
+      "state_space": "\u211d"
+    },
+    "result": {
+      "actual_members": [
+        "0",
+        "1"
+      ],
+      "inhabited_realization": true,
+      "mode": "set-valued"
+    }
+  },
+  "format": "geolean-w38-a02-fixture-positive/1",
+  "historical_positive_replay_prerequisite": {
+    "record": {
+      "bytes": 31957,
+      "path": "release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json",
+      "revision": "e2e432834c571940d99a0999a8649e7adeb27e48",
+      "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95"
+    },
+    "task": "GL-W04-A01-AUDIT"
+  },
+  "limits": [
+    "Select the installed original target and world, request roles, model and QoI map.",
+    "Supply independent physically applicable nonemptiness, assumption meanings, and realization for that same approved world.",
+    "Observed replay is scoped to the fixed GeoLean inputs. Installed selection and corresponding domain evidence remain pending."
+  ],
+  "original_fixture_evidence": {
+    "VariationalTargetModes": {
+      "archived_diagnostic_sha256": "sha256:dea4fb421db4f73e00792aed2295ab5dbebf3ebeaa91efcfc66e19949625584f",
+      "archived_lean_object_sha256": "sha256:53a4aba4519b4ec33d0b3373acec42252b873b0ee72c21c24c6f02a247b8ed38",
+      "named_results": {
+        "GeoLean.VariationalTargetFixture.inhabited_world_realizes_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetFixture.zero_model_target_is_set_valued": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_fixture": {
+        "bytes": 2645,
+        "path": "tests/lean/accept/VariationalTargetModes.lean",
+        "revision": "4d857080108ebdaa0022b30b16ab3d65027d4bbc",
+        "sha256": "sha256:a07e5d835e900cf53195e941eddbc461b8f9b1eb12efff4d6593bc7957118187"
+      },
+      "record": {
+        "bytes": 15841,
+        "path": "release/formal-handoffs/GL-W38-A02/local-variational-target.json",
+        "revision": "0de7d18447385baf743359dc3c4c4a387d90725c",
+        "sha256": "sha256:7349b9c79bf476757847bf77b8d20c19d44373e121f1c70634dfc6b8dd99662c"
+      },
+      "selection": "GL-W38-A02-REPLAY-POSITIVE"
+    }
+  },
+  "registered_scope": {
+    "record": {
+      "bytes": 1606,
+      "path": "release/formal-handoffs/GL-W38-A02/local-variational-target.json",
+      "revision": "e1de8622a59882f08855bad60c254783c1af8a98",
+      "sha256": "sha256:631054fa0f72d09fd70b534ed341acd8b9378b34d584d1c05c2dbdfd5e3e924b"
+    },
+    "selection": "GL-W38-A02-SCOPE",
+    "source": {
+      "bytes": 38060,
+      "path": "lean/GeoLean/General/ScientificTypes.lean",
+      "revision": "2f48e929cad555500fbb1756cffd942b10a72ce9",
+      "sha256": "sha256:1ad32762b0d088bb27112216bde5c3c1da67f7ff405102883171f5da202323d5"
+    }
+  },
+  "task": "GL-W38-A02-FIXTURE-POSITIVE",
+  "verified_retained_candidate": {
+    "environment": {
+      "compatible_W04_import_count": 9,
+      "compiler": {
+        "bytes": 49968,
+        "name": "lean",
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "cross_checked_method_modules": [
+        "GeoLean.Scientific.TypedFEM",
+        "GeoLean.Scientific.VariationalTargetSource"
+      ],
+      "dependency_archive": {
+        "bytes": 9399755,
+        "name": "manifest.json",
+        "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      },
+      "dependency_lock": {
+        "bytes": 3530,
+        "path": "lake-manifest.json",
+        "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "offline_path_manifest": {
+        "bytes": 2323,
+        "name": "lake-manifest.json",
+        "sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+      }
+    },
+    "fresh_fixture_results": {
+      "VariationalTargetModes": {
+        "archived_object": {
+          "bytes": 505088,
+          "name": "VariationalTargetModes.olean",
+          "sha256": "sha256:01ba43694bd6cf5eecd39606f2e57866122732ee5847bcf4a2160d15d9bfb4e5"
+        },
+        "checked_object": {
+          "bytes": 505088,
+          "name": "VariationalTargetModes.olean",
+          "sha256": "sha256:01ba43694bd6cf5eecd39606f2e57866122732ee5847bcf4a2160d15d9bfb4e5"
+        },
+        "command": "LEAN_PATH=PINNED_IMPORT_PATH lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/VariationalTargetModes.olean tests/lean/accept/VariationalTargetModes.lean",
+        "diagnostics": {
+          "bytes": 3059,
+          "name": "VariationalTargetModes.log",
+          "sha256": "sha256:403c37232836be756aae4ebd0eab851eebe700f8e1bf2c740e7deb600827fa8d"
+        },
+        "exit_code": 0,
+        "expected_axioms": {
+          "GeoLean.VariationalTargetFixture.inhabited_world_realizes_target": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GeoLean.VariationalTargetFixture.original_set_target_retains_both_actual_values": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GeoLean.VariationalTargetFixture.original_unique_target_uses_actual_singleton": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GeoLean.VariationalTargetFixture.original_world_reaches_selected_set_target": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GeoLean.VariationalTargetFixture.zero_model_target_is_set_valued": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "original_fixture": {
+          "bytes": 23412,
+          "path": "tests/lean/accept/VariationalTargetModes.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:3a2b1f75430996408797544d103616e0a62557de0254d700467a8f65a7de20b4"
+        }
+      }
+    },
+    "record": {
+      "bytes": 38285,
+      "path": "release/formal-handoffs/GL-W38-A02/local-consumer-candidate.json",
+      "revision": "2880cf62f0349a7ff5cdde58925111bcf6360b1d",
+      "sha256": "sha256:46a3e3e9124ef0ed34414ddbb48f3e7ce8350f145f6a618f13aa180bb3dc9b1a"
+    },
+    "replay_candidate": "57abc0f582023a3cc40ed492ca42fc6dc6b64913"
+  },
+  "verified_wire_originals": {
+    "set-target": {
+      "bytes": 218,
+      "path": "tests/fixtures/variational_target/set-target.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:6e5ec1cebf4c990164e437c93160e86aa47457bf7a039e37880d2ea619d90ac9"
+    },
+    "set-target-request": {
+      "bytes": 286,
+      "path": "tests/fixtures/variational_target/set-target-request.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:14863425f04183cf2d374e560fa46f1ab1f66b2045ae1afa01f33115db244613"
+    },
+    "unique-target": {
+      "bytes": 223,
+      "path": "tests/fixtures/variational_target/unique-target.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:baa445bcfd8e07831f2280736819223a2e77abc54c55ab6f478823003de83f65"
+    },
+    "unique-target-request": {
+      "bytes": 286,
+      "path": "tests/fixtures/variational_target/unique-target-request.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:f2bce67e060d89d5b7cb563b14d3dd4cc3cd1af9fa04a2ad19876717da36deba"
+    },
+    "world": {
+      "bytes": 190,
+      "path": "tests/fixtures/variational_target/world.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:67b4ab6cf5f5c7e98d17cdb5d29aaa6214e4e22338ddd4c9b2751ee2ec267beb"
+    },
+    "world-request": {
+      "bytes": 283,
+      "path": "tests/fixtures/variational_target/world-request.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:d4a20214d98f579c81c792d445011b679b319c6f83b8d1532375b1f0ed4a70e0"
+    }
+  }
+}
