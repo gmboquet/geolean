@@ -1,0 +1,23 @@
+{
+  "format": "geolean-local-w11-a01-coverage-scope/1",
+  "task": "GL-W11-A01-SCOPE",
+  "source": "lean/GeoLean/BoundedMean.lean",
+  "module": "GeoLean.BoundedMean",
+  "obligation": "GeoLean.Analysis.coverage_probability_of_failure_bound",
+  "reference_profile": "bounded-mean/v1",
+  "retained_packet": {
+    "format": "scicert-bundle/0.2",
+    "path": "tests/fixtures/bounded_mean/reference.json",
+    "sha256": "sha256:9bce15d1e358c5fbc1d5b2880cbb2491c247faab8aa8f6cb938b402057bd65ef",
+    "root": "sha256:3a158b9b17e360b4b159ffd08fbcccf534e860ff40632efcc9389cfe23931e4d"
+  },
+  "historical_handoff": {
+    "revision": "f297b5a77d33482ca999c0c143a3239cc7f1d08a",
+    "path": "release/formal-handoffs/GL-W11-A01/bounded-mean-handoff.json"
+  },
+  "scope": "Check the direct lower probability of success from the exact measurable complement event used by the product Bernoulli coverage proof. Apply it to the single simultaneous event over all conforming retained traces on both the 16-draw and original 10000-draw scopes. Retain six typed changes to the count, radius, support width, risk, exponential argument, and Taylor lower witness.",
+  "remaining": [
+    "The mathematics concerns the selected product law, fixed roster and conforming numerical procedure. Field sampling, custody, realized accuracy, exact installed-candidate compatibility and original per-packet proof export have separate evidence requirements.",
+    "The historical handoff remains archived. A refreshed typed replay must check the current compiled closure and explicitly identify any shared W04 artifact differences."
+  ]
+}
