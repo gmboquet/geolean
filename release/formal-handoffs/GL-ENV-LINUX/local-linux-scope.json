@@ -19,7 +19,7 @@
       "sha256": "sha256:e4ba26e4f745c300e660f4c48aafa9c616df491de9b5229397dfe58be9048cc3"
     }
   ],
-  "input_contract": "geolean-proof-environment/1 with an externally selected manifest SHA-256, Linux aarch64 designation, exact Lean binary pin and independently retained project configuration",
+  "input_contract": "geolean-proof-environment/0.2 with an externally selected manifest SHA-256, Linux aarch64 designation, exact Lean binary pin and independently retained project configuration",
   "obligation": "Bind the selected Linux aarch64 Lean binary and package import tree to lean-toolchain, lakefile.toml and lake-manifest.json, then restore in a fresh directory and run original source-bound Lean proof fixtures using only the restored native toolchain and imports.",
   "remaining_input": [
     "Independently authorized fresh matching Linux host, exact candidate bundle selection and trusted pin, plus adopted licensed/offline dependency originals for the release.",
