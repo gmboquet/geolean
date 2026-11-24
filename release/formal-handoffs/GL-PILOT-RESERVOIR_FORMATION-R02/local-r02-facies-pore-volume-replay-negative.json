@@ -1,0 +1,95 @@
+{
+  "candidate_revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "fixture": {
+    "bytes": 1563,
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R02/local-r02-facies-pore-volume-fixture-negative.json",
+    "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+    "sha256": "sha256:f716bac21e23f258e5c6cfc6a99a583096b5d88ce8fe8f52882656ffcfbb36b1"
+  },
+  "format": "geolean-reservoir-r02-facies-pore-volume-negative-replay/1",
+  "import_inventory_sha256": "sha256:5a66e5932605dcc7c95a94f64288ee586011feab516e6947ca1d56ccd5d2a297",
+  "mutation": {
+    "changed": "fixture clastic",
+    "field": "/carbonate/law/material",
+    "original": "fixture carbonate",
+    "unchanged": [
+      "carbonate geometry and chart",
+      "law source identity and affine values",
+      "both complete extent tubes",
+      "clastic and carbonate support partition"
+    ]
+  },
+  "observed": {
+    "command": "LEAN_PATH=\"$OUTPUT\" lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/ReservoirR02FaciesPoreVolumeControl.olean\" tests/lean/support/ReservoirR02FaciesPoreVolumeControl.lean",
+    "diagnostics": {
+      "bytes": 296,
+      "sha256": "sha256:b7ed893cfae0bb0053beeebfb467590abfaa1a4cdf37ed34357581a73fae2c3d"
+    },
+    "fixture_object": {
+      "bytes": 66824,
+      "sha256": "sha256:b90f8341a2a747f5c5a6942c0e8be40f6dfb5b21b39b224e06fab6a2c7b9c0f6"
+    },
+    "named_axioms": {
+      "GeoLean.ReservoirR02FaciesControl.foreign_material_is_refused_on_the_same_geometry": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ReservoirR02FaciesControl.material_relabeling_preserves_pore_volume_arithmetic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "result": {
+      "accepted": false,
+      "reason": "The projected carbonate law material fails the registered carbonate cell match.",
+      "same_pore_volume_report": true,
+      "self_selected_foreign_material_accepted": false
+    },
+    "selected_fixture_import": {
+      "bytes": 106,
+      "sha256": "sha256:a1fc00045cf393907e8d73b50242fa4237a676b7657caf1e0e44f8c320343d62"
+    },
+    "status": 0
+  },
+  "original_fixture_input": {
+    "bytes": 885,
+    "path": "tests/lean/support/ReservoirR02FaciesPoreVolumeControl.lean",
+    "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+    "sha256": "sha256:a31d501cd6163c5de23cc9db20e0d5db973e98a222a931e7a5795465232600b1"
+  },
+  "positive_replay": {
+    "bytes": 9054,
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R02/local-r02-facies-pore-volume-replay-positive.json",
+    "sha256": "sha256:412a9bd414863472becfe1d0e0dc8627cdeb0d1603a42a21695d0f590beb0030"
+  },
+  "source": {
+    "bytes": 7477,
+    "path": "lean/GeoLean/ReservoirFormation/R02/FaciesPoreVolume.lean",
+    "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+    "sha256": "sha256:bbae55eaa2619f760446ee2e82c459ea2d1d7c3c4f17f30ef7101abe9db488fe"
+  },
+  "source_object": {
+    "bytes": 819920,
+    "path": ".lake/build/lib/lean/GeoLean/ReservoirFormation/R02/FaciesPoreVolume.olean",
+    "sha256": "sha256:48117c3551f9c94514f71fc8a1acf6a85c164157c5084a90687ac76d7df98c66"
+  },
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R02-REPLAY-NEGATIVE",
+  "unchanged_positive_compiled_object": {
+    "bytes": 167416,
+    "sha256": "sha256:320a73ada215e35f7844bb70f7d165ad981b2cd4f26e48825ea9df9a71ba78df"
+  }
+}
