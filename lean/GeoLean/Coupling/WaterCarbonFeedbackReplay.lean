@@ -101,24 +101,63 @@ inductive Failure where
   | claimMismatch
   deriving DecidableEq
 
-private def checkControl (limits : Limits) (approved : Approval) (sources : Originals) (axis : State) :
-    Except Failure Trial := do
+structure ControlContext where
+  approval : Approved
+  selection : Original
+  measurement : Original
+  modelPins : WaterCarbonFeedbackModel.Selection
+  modelSources : WaterCarbonFeedbackModel.Originals
+  configuration : Original
+
+def controlContext (approved : Approval) (sources : Originals) (axis : State) : ControlContext :=
   let selected := approved.control axis
   let original := sources.control axis
-  let field ← (WaterCarbonFeedbackOriginals.check selected.field original.selection original.measurement limits).mapError
-    (Failure.fieldRejected axis)
   let modelPins : WaterCarbonFeedbackModel.Selection :=
     ⟨approved.transfer, approved.receiver, approved.configuration, approved.model,
       approved.baseline.request, selected.run.request, approved.baseline.trajectory, selected.run.trajectory⟩
   let modelSources : WaterCarbonFeedbackModel.Originals :=
     ⟨sources.protocol, sources.baseline.request, original.run.request,
       sources.baseline.trajectory, original.run.trajectory⟩
-  let model ← (WaterCarbonFeedbackModel.check field modelPins modelSources).mapError (Failure.modelRejected axis)
-  let stock ← (WaterCarbonFeedbackStock.check model sources.configuration).mapError (Failure.configurationRejected axis)
+  ⟨selected.field, original.selection, original.measurement, modelPins, modelSources, sources.configuration⟩
+
+def ControlContext.checkField (ctx : ControlContext) (limits : Limits) :=
+  WaterCarbonFeedbackOriginals.check ctx.approval ctx.selection ctx.measurement limits
+
+def ControlContext.trial (ctx : ControlContext) {limits : Limits}
+    (field : WaterCarbonFeedbackOriginals.Checked ctx.approval ctx.selection ctx.measurement limits)
+    (model : WaterCarbonFeedbackModel.Checked field ctx.modelPins ctx.modelSources)
+    (stock : WaterCarbonFeedbackStock.Checked model ctx.configuration) : Trial :=
+  ⟨ctx.approval, ctx.selection, ctx.measurement, limits, field,
+    ctx.modelPins, ctx.modelSources, model, ctx.configuration, stock⟩
+
+def checkControl (limits : Limits) (approved : Approval) (sources : Originals) (axis : State) :
+    Except Failure Trial := do
+  let ctx := controlContext approved sources axis
+  let field ← (ctx.checkField limits).mapError (Failure.fieldRejected axis)
+  let model ← (WaterCarbonFeedbackModel.check field ctx.modelPins ctx.modelSources).mapError
+    (Failure.modelRejected axis)
+  let stock ← (WaterCarbonFeedbackStock.check model ctx.configuration).mapError (Failure.configurationRejected axis)
   unless stock.opening.controlled = axis do
     throw (Failure.controlMismatch axis)
-  return ⟨selected.field, original.selection, original.measurement, limits,
-    field, modelPins, modelSources, model, sources.configuration, stock⟩
+  return ctx.trial field model stock
+
+/-- Separate the three original-input checks without permitting a caller to
+substitute a result from a different request, configuration or control. -/
+structure ControlAdmission (limits : Limits) (ctx : ControlContext) (axis : State) where
+  field : WaterCarbonFeedbackOriginals.Checked ctx.approval ctx.selection ctx.measurement limits
+  model : WaterCarbonFeedbackModel.Checked field ctx.modelPins ctx.modelSources
+  stock : WaterCarbonFeedbackStock.Checked model ctx.configuration
+  fieldExact : ctx.checkField limits = .ok field
+  modelExact : WaterCarbonFeedbackModel.check field ctx.modelPins ctx.modelSources = .ok model
+  stockExact : WaterCarbonFeedbackStock.check model ctx.configuration = .ok stock
+  control : stock.opening.controlled = axis
+
+theorem ControlAdmission.exact {limits approved sources axis}
+    (admitted : ControlAdmission limits (controlContext approved sources axis) axis) :
+    checkControl limits approved sources axis =
+      .ok ((controlContext approved sources axis).trial admitted.field admitted.model admitted.stock) := by
+  simp [checkControl, admitted.fieldExact, admitted.modelExact, admitted.stockExact, admitted.control,
+    Except.mapError, Bind.bind, Except.bind, Pure.pure, Except.pure]
 
 structure Replayed (limits : Limits) (approved : Approval) (sources : Originals) where
   selected : Selected approved sources
@@ -127,26 +166,60 @@ structure Replayed (limits : Limits) (approved : Approval) (sources : Originals)
   waterExact : checkControl limits approved sources .water = .ok water
   carbonExact : checkControl limits approved sources .carbon = .ok carbon
   registered : Registered water carbon sources.model
+  registeredExact : WaterCarbonFeedbackRuns.check water carbon sources.model = .ok registered
   ledger : WaterCarbonFeedbackLedger.Checked registered sources.stock approved.stock
+  ledgerExact : WaterCarbonFeedbackLedger.check registered sources.stock approved.stock = .ok ledger
   report : WaterCarbonFeedbackBalance.Review
   reportExact : WaterCarbonFeedbackBalance.review ledger = some report
+
+private def retainCheck {ε α : Type} (checked : Except ε α) :
+    Except ε {value : α // checked = .ok value} :=
+  match checked with
+  | .error reason => .error reason
+  | .ok value => .ok ⟨value, rfl⟩
+
+private theorem retainCheck_exact {ε α : Type} {checked : Except ε α} {value : α}
+    (exact : checked = .ok value) :
+    retainCheck checked = .ok ⟨value, exact⟩ := by
+  subst checked
+  rfl
+
+private def retainReport (checked : Option WaterCarbonFeedbackBalance.Review) :
+    Except Failure {report : WaterCarbonFeedbackBalance.Review // checked = some report} :=
+  match checked with
+  | none => .error .balanceContext
+  | some report => .ok ⟨report, rfl⟩
+
+private theorem retainReport_exact {checked : Option WaterCarbonFeedbackBalance.Review}
+    {report : WaterCarbonFeedbackBalance.Review} (exact : checked = some report) :
+    retainReport checked = .ok ⟨report, exact⟩ := by
+  subst checked
+  rfl
 
 def replay (limits : Limits) (approved : Approval) (sources : Originals) :
     Except Failure (Replayed limits approved sources) := do
   if selected : Selected approved sources then
-    match waterExact : checkControl limits approved sources .water with
-    | .error reason => throw reason
-    | .ok water =>
-      match carbonExact : checkControl limits approved sources .carbon with
-      | .error reason => throw reason
-      | .ok carbon =>
-        let registered ← (WaterCarbonFeedbackRuns.check water carbon sources.model).mapError Failure.runsRejected
-        let ledger ← (WaterCarbonFeedbackLedger.check registered sources.stock approved.stock).mapError Failure.ledgerRejected
-        match reportExact : WaterCarbonFeedbackBalance.review ledger with
-        | none => throw .balanceContext
-        | some report =>
-          return ⟨selected, water, carbon, waterExact, carbonExact, registered, ledger, report, reportExact⟩
+    let ⟨water, waterExact⟩ ← retainCheck (checkControl limits approved sources .water)
+    let ⟨carbon, carbonExact⟩ ← retainCheck (checkControl limits approved sources .carbon)
+    let ⟨registered, registeredExact⟩ ←
+      (retainCheck (WaterCarbonFeedbackRuns.check water carbon sources.model)).mapError Failure.runsRejected
+    let ⟨ledger, ledgerExact⟩ ←
+      (retainCheck (WaterCarbonFeedbackLedger.check registered sources.stock approved.stock)).mapError Failure.ledgerRejected
+    let ⟨report, reportExact⟩ ← retainReport (WaterCarbonFeedbackBalance.review ledger)
+    return ⟨selected, water, carbon, waterExact, carbonExact, registered, registeredExact,
+      ledger, ledgerExact, report, reportExact⟩
   else throw .identityMismatch
+
+/-- Compose the retained acceptance equations without reducing original byte
+parsers again at the final decision boundary. -/
+theorem Replayed.exact {limits approved sources} (witness : Replayed limits approved sources) :
+    replay limits approved sources = .ok witness := by
+  cases witness with
+  | mk selected water carbon waterExact carbonExact registered registeredExact ledger ledgerExact
+      report reportExact =>
+      simp [replay, selected, retainCheck_exact waterExact, retainCheck_exact carbonExact,
+        retainCheck_exact registeredExact, retainCheck_exact ledgerExact, retainReport_exact reportExact,
+        Except.mapError, Bind.bind, Except.bind, Pure.pure, Except.pure]
 
 structure Claim where
   report : WaterCarbonFeedbackBalance.Review
@@ -165,6 +238,14 @@ def verify (limits : Limits) (approved : Approval) (sources : Originals) (claim 
   if exactClaim : replayed.report = claim.report ∧ replayed.report.decision = claim.decision then
     return ⟨replayed, exactClaim.1, exactClaim.2⟩
   else throw .claimMismatch
+
+theorem Verified.exact {limits approved sources claim}
+    (verified : Verified limits approved sources claim) :
+    verify limits approved sources claim = .ok verified := by
+  cases verified with
+  | mk replayed reportExact decisionExact =>
+      have exactClaim := And.intro reportExact decisionExact
+      simp only [verify, replayed.exact, Bind.bind, Except.bind, dif_pos exactClaim, Pure.pure, Except.pure]
 
 theorem Verified.original_roles {limits approved sources claim}
     (verified : Verified limits approved sources claim) : sources.pins = approved.pins :=

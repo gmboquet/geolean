@@ -173,28 +173,51 @@ private def decodeRun (model requestPin : String) (horizon target : Value)
   let (endCarbon, carbonSamples) ← samples? carbon [0, 1, 0, 0, 0, 0, 0] carbonKnots initialCarbon carbonRow
   return (⟨horizonBand, (initialWater, initialCarbon), (endWater, endCarbon), waterSamples, carbonSamples⟩, grids)
 
-private def project (chosen : Value) (selected : Selection) (sources : Originals) (limits : Limits) :
-    Option Operands := do
+structure Documents where
+  protocol : Value
+  baselineRequest : Value
+  changedRequest : Value
+  baselineTrajectory : Value
+  changedTrajectory : Value
+
+def decodeOriginals (sources : Originals) (limits : Limits) : Option Documents := do
+  return ⟨← decodeBytes some sources.protocol.bytes limits,
+    ← decodeBytes some sources.baselineRequest.bytes limits,
+    ← decodeBytes some sources.changedRequest.bytes limits,
+    ← decodeBytes some sources.baselineTrajectory.bytes limits,
+    ← decodeBytes some sources.changedTrajectory.bytes limits⟩
+
+def projectValues (chosen : Value) (selected : Selection) (documents : Documents) : Option Operands := do
   let .string control ← at? chosen "perturbed_state" | none
   let fieldIncrement ← at? chosen "registered_initial_increment" >>= rational? 4096
   let horizon ← at? chosen "window"
   let (increment, response, carbonLimit, tolerance, balanceTolerance) ←
-    decodeBytes (protocol? selected control) sources.protocol.bytes limits
+    protocol? selected control documents.protocol
   guard (increment = fieldIncrement)
-  let baselineRequest ← decodeBytes some sources.baselineRequest.bytes limits
-  let changedRequest ← decodeBytes some sources.changedRequest.bytes limits
-  let baselineTrajectory ← decodeBytes some sources.baselineTrajectory.bytes limits
-  let changedTrajectory ← decodeBytes some sources.changedTrajectory.bytes limits
   let (baseline, baselineGrids) ← decodeRun selected.model selected.baselineRequest horizon carbonLimit
-    baselineRequest baselineTrajectory
+    documents.baselineRequest documents.baselineTrajectory
   let (changed, changedGrids) ← decodeRun selected.model selected.changedRequest horizon carbonLimit
-    changedRequest changedTrajectory
+    documents.changedRequest documents.changedTrajectory
   guard (baselineGrids = changedGrids)
   let baseStart := orient control baseline.opening
   let newStart := orient control changed.opening
   guard (newStart.1 = baseStart.1 + increment ∧ newStart.2 = baseStart.2)
   return ⟨baseStart.1, baseStart.2, (orient control baseline.terminal).2,
     (orient control changed.terminal).2, baseline, changed, tolerance, response, balanceTolerance⟩
+
+private def project (chosen : Value) (selected : Selection) (sources : Originals) (limits : Limits) :
+    Option Operands :=
+  (decodeOriginals sources limits).bind (projectValues chosen selected)
+
+def Selected (approved : Approved) (selected : Selection) (sources : Originals) : Prop :=
+  sources.pins = selected.pins approved.protocol ∧ sources.pins.Nodup ∧
+    (sources.pins ++ [selected.model, selected.transfer, selected.receiver, selected.configuration]).all
+      Graph.digestSyntax = true
+
+instance (approved : Approved) (selected : Selection) (sources : Originals) :
+    Decidable (Selected approved selected sources) := by
+  unfold Selected
+  infer_instance
 
 structure Checked {approved : Approved} {fieldSelection measurement : Original} {limits : Limits}
     (field : WaterCarbonFeedbackOriginals.Checked approved fieldSelection measurement limits)
@@ -210,13 +233,41 @@ inductive Failure where
 def check {approved : Approved} {fieldSelection measurement : Original} {limits : Limits}
     (field : WaterCarbonFeedbackOriginals.Checked approved fieldSelection measurement limits)
     (selected : Selection) (sources : Originals) : Except Failure (Checked field selected sources) :=
-  if authenticated : sources.pins = selected.pins approved.protocol ∧ sources.pins.Nodup ∧
-      (sources.pins ++ [selected.model, selected.transfer, selected.receiver, selected.configuration]).all
-        Graph.digestSyntax = true then
+  if authenticated : Selected approved selected sources then
     match exact : project field.selectedValue selected sources limits with
     | none => .error .modelPairRejected
     | some operands => .ok ⟨operands, authenticated.1, exact⟩
   else .error .originalMismatch
+
+/-- Assemble a model admission from exact original parse equations and the
+projection of those same values. Later checks can reuse the projected runs. -/
+def Checked.fromDocuments {approved : Approved} {fieldSelection measurement : Original} {limits : Limits}
+    {field : WaterCarbonFeedbackOriginals.Checked approved fieldSelection measurement limits}
+    {selected : Selection} {sources : Originals} {documents : Documents} {operands : Operands}
+    (pins : Selected approved selected sources)
+    (decoded : decodeOriginals sources limits = some documents)
+    (projected : projectValues field.selectedValue selected documents = some operands) :
+    Checked field selected sources :=
+  ⟨operands, pins.1, by simp only [project, decoded, Option.bind_some, projected]⟩
+
+theorem Checked.fromDocuments_exact {approved : Approved} {fieldSelection measurement : Original} {limits : Limits}
+    {field : WaterCarbonFeedbackOriginals.Checked approved fieldSelection measurement limits}
+    {selected : Selection} {sources : Originals} {documents : Documents} {operands : Operands}
+    (pins : Selected approved selected sources)
+    (decoded : decodeOriginals sources limits = some documents)
+    (projected : projectValues field.selectedValue selected documents = some operands) :
+    check field selected sources = .ok (Checked.fromDocuments pins decoded projected) := by
+  let checked := Checked.fromDocuments pins decoded projected
+  have exactOperands : project field.selectedValue selected sources limits = some operands := checked.exactOperands
+  simp only [check, dif_pos pins]
+  split
+  · rename_i missing
+    rw [exactOperands] at missing
+    contradiction
+  · rename_i actual found
+    have same : actual = operands := Option.some.inj (found.symm.trans exactOperands)
+    subst actual
+    rfl
 
 def Checked.decisionWithoutEnclosure {approved : Approved} {fieldSelection measurement : Original}
     {limits : Limits} {field : WaterCarbonFeedbackOriginals.Checked approved fieldSelection measurement limits}
