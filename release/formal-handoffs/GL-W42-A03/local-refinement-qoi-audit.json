@@ -1,0 +1,573 @@
+{
+  "candidate_revision": "e04db713a4b8fc7d79a98625f560369019e2f6ff",
+  "current_source_audit": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$AUDIT_OUTPUT\" -o \"$AUDIT_OUTPUT/RefinedQoISource.olean\" \"$AUDIT_OUTPUT/RefinedQoISource.lean\"",
+    "diagnostic_sha256": "sha256:b5b5ce77dd84d44468f9cc180f1318de9bc8711cbdaca3ac0c619e041b5450ff",
+    "exit_code": 0,
+    "object_sha256": "sha256:b2501ca5accf264d81532b16217d3ef4825ecf9bd90c34cc51311fa37c4d9d48",
+    "source": "import GeoLean.FEM.RefinedQoICoverage\n\n#check GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping\n#check GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure\n#check GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts\n#check GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step\n#check GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure\n#check GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered\n#check GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage\n\n#print axioms GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping\n#print axioms GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure\n#print axioms GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts\n#print axioms GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step\n#print axioms GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure\n#print axioms GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered\n#print axioms GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage\n",
+    "source_sha256": "sha256:22bd84f05d3c6c26b428ad1d1a19b080ba70a88af77e8d3e5b6216f10b1d436b"
+  },
+  "depends_on": [
+    "GL-W42-A03-REPLAY-POSITIVE",
+    "GL-W42-A03-REPLAY-NEGATIVE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "handoff_status": {
+    "depends_on": [
+      "GL-W42-A03-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "missing": [
+      "Approved exact installed original refinement outputs, solver and tail proofs, scientific QoI, procedure and actual law.",
+      "Independent coverage premises and candidate bindings for each error contribution.",
+      "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+    ],
+    "procedure": "Select the independent complete original refinement/QoI context, all actual certified errors and same candidate law, and publish a bound against that exact installed model.",
+    "status": "open_candidate_correspondence",
+    "task": "GL-W42-A03-HANDOFF"
+  },
+  "historical_implementation_and_audit": {
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-coverage.json",
+    "revision": "929cd96978ce71d7596eb30734f349529835f6bf",
+    "sha256": "sha256:60967e511629b1a78355097a6380c2b7eeef2ba566b50857d0dbf3bb73062586"
+  },
+  "named_axiom_audit": {
+    "allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixtures": {
+      "GeoLean.RefinedQoICoverageFixture.exact_coarse_solver_difference_prevents_zero_allowance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.exact_refined_and_total_radii": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.foreign_law_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.foreign_procedure_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.foreign_quantity_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.missing_second_refinement_contribution_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.original_scoped_refinement_report_has_half_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.original_three_mesh_selection_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.reordered_original_meshes_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.reported_worlds_remain_distinguishable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.same_law_refuses_zero_statistical_failure_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "observed_fixture": {
+    "calculation": {
+      "certified_coverage_lower_bound": "1/2",
+      "coverage_worlds": {
+        "false": {
+          "absolute_error": "3/4",
+          "covered": true
+        },
+        "true": {
+          "absolute_error": "5/2",
+          "covered": false
+        }
+      },
+      "numeric_failure_mass": "0/1",
+      "numerical_radius": "5/8",
+      "statistical_failure_mass": "1/2",
+      "total_radius": "3/4"
+    },
+    "controls": [
+      {
+        "changed": [
+          {
+            "ordinal": 41,
+            "role": "fine-mesh"
+          },
+          {
+            "ordinal": 37,
+            "role": "medium-mesh"
+          },
+          {
+            "ordinal": 31,
+            "role": "coarse-mesh"
+          }
+        ],
+        "changed_field": "selection.mesh_levels",
+        "changed_selection_sha256": "sha256:da1c401681c221c3c39ce8f0d3e67277951e93d05497c0914176dcb08aa9766e",
+        "observed_result": "changed_submission_refused",
+        "original": [
+          {
+            "ordinal": 31,
+            "role": "coarse-mesh"
+          },
+          {
+            "ordinal": 37,
+            "role": "medium-mesh"
+          },
+          {
+            "ordinal": 41,
+            "role": "fine-mesh"
+          }
+        ],
+        "proof": "GeoLean.RefinedQoICoverageFixture.reordered_original_meshes_refused"
+      },
+      {
+        "changed": "foreign-volume-qoi",
+        "changed_field": "selection.quantity.role",
+        "changed_selection_sha256": "sha256:d1f268e984d7fc416ab9870e78deea967ac510697b6af0f231eea1ca270380d0",
+        "observed_result": "changed_submission_refused",
+        "original": "original-discharge-qoi",
+        "proof": "GeoLean.RefinedQoICoverageFixture.foreign_quantity_refused"
+      },
+      {
+        "changed": "foreign-law",
+        "changed_field": "selection.law.role",
+        "changed_selection_sha256": "sha256:965ddeae805c137bebcffd90e4dd72c1b5cfe2f4f15f069a02dd19a021b69a74",
+        "observed_result": "changed_submission_refused",
+        "original": "two-outcome-law",
+        "proof": "GeoLean.RefinedQoICoverageFixture.foreign_law_refused"
+      },
+      {
+        "changed": "foreign-observation-procedure",
+        "changed_field": "selection.procedure.role",
+        "changed_selection_sha256": "sha256:bded1527bd63dc187d866b45f50dfbb795b04af63c6c7d0f872c0e16b9b107af",
+        "observed_result": "changed_submission_refused",
+        "original": "registered-observation-procedure",
+        "proof": "GeoLean.RefinedQoICoverageFixture.foreign_procedure_refused"
+      },
+      {
+        "changed": [
+          "1/4"
+        ],
+        "changed_field": "selection.radii.adjacent",
+        "changed_selection_sha256": "sha256:8db65faec4659723eff08302da931d00b833f1c75289986e444dd90137262964",
+        "observed_result": "amended_selection_fails_mesh_roster_length",
+        "original": [
+          "1/4",
+          "1/8"
+        ],
+        "proof": "GeoLean.RefinedQoICoverageFixture.missing_second_refinement_contribution_refused"
+      },
+      {
+        "changed": "0/1",
+        "changed_field": "selection.radii.solver",
+        "changed_selection_sha256": "sha256:a82748a67af118ded88eb57c56c472d06ea418ba7f039afcde666676be82c508",
+        "observed_result": "original_trace_violates_zero_solver_allowance",
+        "original": "1/8",
+        "proof": "GeoLean.RefinedQoICoverageFixture.exact_coarse_solver_difference_prevents_zero_allowance"
+      },
+      {
+        "changed": "0/1",
+        "changed_field": "law.statistical_failure_budget",
+        "changed_selection_sha256": "sha256:2229dfe0c8e1c95a4579aa0162654647dc421dd389faa51536db9d8eefe01dec",
+        "observed_result": "same_law_bad_event_violates_zero_budget",
+        "original": "1/2",
+        "proof": "GeoLean.RefinedQoICoverageFixture.same_law_refuses_zero_statistical_failure_risk"
+      }
+    ],
+    "selection_sha256": "sha256:e1c2bd5b44fb46f0bce059bd567bf20a139b5122eac80d5113ad42ba961824cd"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-readiness.json",
+    "revision": "4521da6fb87103f9a4ab62eb93034f7ace6c8d4f",
+    "sha256": "sha256:ab1ded984db319c182d7ce782bc660bf6c2aae32a4992d7f529236e58fa71281",
+    "task": "GL-W42-A03-READY"
+  },
+  "remaining_premises": [
+    "The two-atom probability law and refinement trace belong to the fixed local fixture. Candidate coverage still requires installed mesh outputs, actual scientific definition, original same-law procedure, and adopted sampling and physical premises.",
+    "The finite enclosure relies on the original refinement, terminal, solver and statistical premises. Actual certified candidate contributions and compatible W41-A01 and W38-A01 handoffs are still required."
+  ],
+  "replays": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-negative.json",
+      "revision": "7628f7e8b6ad1918820227be67b667b076d54783",
+      "sha256": "sha256:b8441d5c78ffebe72e8829f5edc222d478a2fb0584f9e2fe2955e4ceca29e134",
+      "task": "GL-W42-A03-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-positive.json",
+      "revision": "f6a3f1e849e6199ad025a5778cea60fdb144a2ac",
+      "sha256": "sha256:e99dbddc97ea31522c487b3e49c8b10a2b6bf71bf81c688a6eaf77ff26834a3c",
+      "task": "GL-W42-A03-REPLAY-POSITIVE"
+    }
+  },
+  "scope": {
+    "conclusion": "The finite adjacent, tail and solver allowances yield the numerical radius, widened by the selected statistical allowance. Under the two supplied same-law budgets, coverage is at least one minus the sum of both failure budgets. The conditional proof does not assume independence or future refinement.",
+    "contract": "geolean-refinement-qoi-coverage/1",
+    "kernel_signatures": {
+      "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection} :\n  (GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check selected submitted).isSome = true ↔\n    submitted = selected ∧ selected.Valid",
+      "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted) {index : ℕ}\n  (step : index < selected.radii.adjacent.length) :\n  index < selected.meshLevels.length ∧ index + 1 < selected.meshLevels.length",
+      "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage.{u_1} {Ω : Type u_1} [MeasurableSpace Ω]\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (_checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted)\n  (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (evidence : GeoLean.FEM.RefinedQoICoverage.CoverageEvidence trace) (targetMeasurable : Measurable trace.target)\n  (reportMeasurable : Measurable trace.reported) :\n  evidence.lawSource = selected.law ∧\n    1 - evidence.numericalRisk - evidence.statisticalRisk ≤\n      evidence.law.measure.real (trace.coverageEvent targetMeasurable reportMeasurable).good",
+      "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered": "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) (statistical : trace.StatisticalAt world) : trace.CoveredAt world",
+      "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure": "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) :\n  |trace.target world - trace.solver world| ≤ ↑selected.radii.numerical",
+      "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure": "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure (values radius : ℕ → ℝ) (steps : ℕ)\n  (target delivered tail solver : ℝ) (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i)\n  (tailBound : |target - values steps| ≤ tail) (solverBound : |values 0 - delivered| ≤ solver) :\n  |target - delivered| ≤ tail + ∑ i ∈ Finset.range steps, radius i + solver",
+      "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping": "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping (values radius : ℕ → ℝ) (steps : ℕ)\n  (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i) :\n  |values steps - values 0| ≤ ∑ i ∈ Finset.range steps, radius i"
+    },
+    "premises": "The same selected original model, scalar target, chronological mesh roster, law, procedure and nonnegative radii match. Every adjacent change in the finite trace has an exact allowance, the fine target tail and coarse solver each have a separate allowance, and the reports and target are measurable. The pointwise numerical and statistical implications and both measured bad-event budgets refer to the same probability law."
+  },
+  "source_prerequisites": {
+    "GL-W41-A04-CHANGE-04": {
+      "implementation": {
+        "depends_on": [
+          "GL-W41-A04-CHANGE-03",
+          "GL-W41-A03-CHANGE-02"
+        ],
+        "historic_named_declarations": 2,
+        "path": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+        "revision": "92021f606b844e7dc3ce09f4a7d2279ba9ed656f",
+        "sha256": "sha256:6f1320dfbe6fe382f22de5b869d269cc0e9591f22cfee47651e3a56431d03437"
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W41-A04/local-scientific-assembly-audit.json",
+        "revision": "658aebd0af385fc274234223e686e85447a712d3",
+        "sha256": "sha256:46f4b36d35d426c9a08c0f7f5c06e25fb61694845634338bae5a26ccd5ba553d"
+      }
+    },
+    "GL-W42-A02-CHANGE-02": {
+      "implementation": {
+        "path": "lean/GeoLean/FEM/SourceWire.lean",
+        "revision": "cedcef534e048d28211627139ff81b5a7aecdade",
+        "sha256": "sha256:ae9e84a9bee4c3139ff819a6676ca490dc63e3414c79a56b48fd7a5d0902e350"
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W42-A02/local-general-simplex-replay.json",
+        "revision": "508b7c9a8a6d2724263fc201471bb68dd146b5a3",
+        "sha256": "sha256:4e7f3665da8d180baa5abf03f9a07f56af15e86801b716c6bd70b196b94ac7a7"
+      }
+    }
+  },
+  "status": "audited_scoped_standalone",
+  "task": "GL-W42-A03-AUDIT",
+  "upstream_replay_audits": {
+    "GL-W38-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+        "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+      },
+      "named_declarations": 8,
+      "section": "scoped_audit",
+      "signature_source": {
+        "path": "tests/lean/accept/StatementFuelSignatures.lean",
+        "revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+        "sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151"
+      },
+      "verified_replays": {
+        "negative": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "insufficient_byte_limit": 128,
+            "insufficient_fuel": 3,
+            "outcome": "Refused all six negative cases in the source-bound candidate."
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        },
+        "positive": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "accepted_fuel": 4,
+            "outcome": "Accepted original bytes, logical elaboration and exact reference.",
+            "syntax_height": 3
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        }
+      }
+    },
+    "GL-W41-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "named_declarations": 7,
+      "scoped_proposition": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+      "verified_replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-negative.json",
+          "revision": "4508871bc208a7208b6e73ec2f7f08718b0ac582",
+          "sha256": "sha256:70552b73e746d32d37251edca070d8369cad1ffe43f4ce0d420fc694c7fb6bdd",
+          "task": "GL-W41-A01-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-positive.json",
+          "revision": "98b65606ab69cf7fbbff05d351921218925ed0e2",
+          "sha256": "sha256:37fc6e08d9391668ebb80a35fabb00792ae34b25d6f12db47f827a973e63647b",
+          "task": "GL-W41-A01-REPLAY-POSITIVE"
+        }
+      }
+    }
+  },
+  "verified_imports": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$AUDIT_OUTPUT\" \"$AUDIT_OUTPUT/RefinedQoIImports.lean\"",
+    "counts": {
+      "candidate_modules": 23,
+      "candidate_parts": 23,
+      "package_modules": 3236,
+      "package_parts": 3236,
+      "toolchain_modules": 1732,
+      "toolchain_parts": 6928
+    },
+    "enumeration_source": "import GeoLean.FEM.RefinedQoICoverage\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.MeasurableSpace.Instances\n\nopen Lean Elab Command in\nrun_cmd do\n  for moduleName in (← getEnv).allImportedModuleNames do\n    let path ← findOLean moduleName\n    liftIO <| IO.println s!\"IMPORT\\t{moduleName}\\t{path}\"\n",
+    "enumeration_source_sha256": "sha256:b73d85f99c694d9a677b843055074211738db18630506353cb1ac51abe2242c9",
+    "environment": {
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "package_overrides_sha256": "sha256:05b26489d99c6844bd4b2e38e7cdc3b6eec2bc06104a0099be6302d6f398bd4e",
+      "verified_bundle": {
+        "entries": 46422,
+        "file_bytes": 4866252655,
+        "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+        "passed": true
+      }
+    },
+    "identity_recipe": "Resolve actual fixture imports. Hash each main olean and available server, private and IR parts under the selected candidate or pinned bundle. Sort by module then path and serialize compact ASCII JSON with sorted object keys.",
+    "inventory_sha256": "sha256:54a645d703686b809854e40a05596f33ae88051d6ec25163993bf3ca73f63501",
+    "modules": 4991,
+    "object_parts": 10187,
+    "owned_main_objects": {
+      "GeoLean.Analysis": {
+        "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+        "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+      },
+      "GeoLean.EventBounds": {
+        "path": ".lake/build/lib/lean/GeoLean/EventBounds.olean",
+        "sha256": "sha256:b13e3444a71822c446f57a64296d8cb97c81bdd77c59ae711540af4b4fa01410"
+      },
+      "GeoLean.FEM.AffineCell": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/AffineCell.olean",
+        "sha256": "sha256:6c3d2b62a2b04817096ad79b8bae4c50ba1b7d750a43ff64f7d2d642656d4210"
+      },
+      "GeoLean.FEM.AffinePiola": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/AffinePiola.olean",
+        "sha256": "sha256:b8ba7d10cbe045a9e303e06f0b2b92118840a0cc91ce31a6836075c02a588e45"
+      },
+      "GeoLean.FEM.AffinePolynomial": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/AffinePolynomial.olean",
+        "sha256": "sha256:1ec6e09472fd57321cf210e5621fa645530bbe99c3954affe26cbd0c3e676f73"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/CoerciveProblem.olean",
+        "sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086"
+      },
+      "GeoLean.FEM.MeshPartition": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/MeshPartition.olean",
+        "sha256": "sha256:e24a60015357f7880ee6fa130df324af654ca730529bbae5f782fb110bfcad54"
+      },
+      "GeoLean.FEM.RefinedQoICoverage": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/RefinedQoICoverage.olean",
+        "sha256": "sha256:bfce34fc1f5d38089447ac84ca0fa3e058626116a999568ddf09e47480d515d0"
+      },
+      "GeoLean.FEM.RefinementConvergence": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/RefinementConvergence.olean",
+        "sha256": "sha256:17a581f605eac5355e5f2f72ea17e3cc51ff1da932d1a3ad14b665d7950d0a7b"
+      },
+      "GeoLean.FEM.SimplexIntegration": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/SimplexIntegration.olean",
+        "sha256": "sha256:7990d809c3d24ee165e0935dbdcdeadf22c08715b4d7ef3fddc6c9cf25d5ee96"
+      },
+      "GeoLean.FEM.SimplexMoments": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/SimplexMoments.olean",
+        "sha256": "sha256:5fbd8101721833363d5c1b6fb278463993cc128f93fa4fcdcdb6181c7282f555"
+      },
+      "GeoLean.FEM.SimplexPolynomial": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/SimplexPolynomial.olean",
+        "sha256": "sha256:da8772f81922d7fb7e41ed459c68540ca5c3303243a10dd31a0c243c559ea826"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "path": ".lake/build/lib/lean/GeoLean/Foundation/LaxMilgram.olean",
+        "sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4"
+      },
+      "GeoLean.Foundation.Mathlib.Analysis.Calculus.Deriv.Pi": {
+        "path": ".lake/build/lib/lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/Deriv/Pi.olean",
+        "sha256": "sha256:970337df3a46a502b288eaeb4f7ae35fbdeaec3268d59a0bc1fc07707730bfae"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "path": ".lake/build/lib/lean/GeoLean/General/PhysicalChart.olean",
+        "sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+        "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Dimensions.olean",
+        "sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229"
+      },
+      "GeoLean.Scientific.Measures": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Measures.olean",
+        "sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/UnitScales.olean",
+        "sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/VariationalTransport.olean",
+        "sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349"
+      },
+      "GeoLean.Statistics.JointCalibration": {
+        "path": ".lake/build/lib/lean/GeoLean/Statistics/JointCalibration.olean",
+        "sha256": "sha256:3fff2308f01dd6f564c396d719d1e68f8ea6f26f92cec53e1c4bf63a089f5be6"
+      },
+      "GeoLean.Statistics.Risk": {
+        "path": ".lake/build/lib/lean/GeoLean/Statistics/Risk.olean",
+        "sha256": "sha256:de419a72ed03b959a3f9b02194862d0a30fa11021bed59c35fe7c80f0ec4b73e"
+      },
+      "GeoLean.Units": {
+        "path": ".lake/build/lib/lean/GeoLean/Units.olean",
+        "sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570"
+      }
+    },
+    "unmatched_bundle_objects": 0
+  }
+}
