@@ -1,0 +1,117 @@
+{
+  "canonical_claim_scope_digests": {
+    "changed": "sha256:0040ab27f71799dd92b5f27f13dab6f6faa5c25b4619e7da25ae60ac45f54e1a",
+    "original": "sha256:bd7e297e70075b9db254dcfc458d3a8fb0cd5c513a9ec1387eab21bdf2f39ab1"
+  },
+  "change": {
+    "changed": [
+      "independent-samples"
+    ],
+    "original": [
+      "uniform-unit-prior"
+    ]
+  },
+  "changed_claim_scope": {
+    "evidence": {
+      "assumptions": [
+        "uniform-affine-integral-reference"
+      ],
+      "origin": "synthetic-fixture"
+    },
+    "law": {
+      "assumptions": [
+        "uniform-unit-prior"
+      ],
+      "family": "continuous-nonfinite/v1",
+      "model_premises": [
+        "independent-samples"
+      ],
+      "origin": "synthetic-fixture"
+    },
+    "surrogate_basis": "fixture-exact-error"
+  },
+  "depends_on": [
+    "GL-W45-A03-SCOPE"
+  ],
+  "expected": "The original same-byte replay yields the exact original scope. The claimed projection differing only in its model premises is refused as an alternate scope of that replay.",
+  "field": "law.model_premises",
+  "fixture": {
+    "bytes": 1645,
+    "path": "tests/lean/accept/GuardedUQScopeMismatch.lean",
+    "sha256": "sha256:5410e64f0882ee3df9f19801f1c417ec981d305bedab6295481056072d67c7e9"
+  },
+  "format": "geolean-guarded-uq-negative-fixture/1",
+  "original_claim_scope": {
+    "evidence": {
+      "assumptions": [
+        "uniform-affine-integral-reference"
+      ],
+      "origin": "synthetic-fixture"
+    },
+    "law": {
+      "assumptions": [
+        "uniform-unit-prior"
+      ],
+      "family": "continuous-nonfinite/v1",
+      "model_premises": [
+        "uniform-unit-prior"
+      ],
+      "origin": "synthetic-fixture"
+    },
+    "surrogate_basis": "fixture-exact-error"
+  },
+  "originals": {
+    "evidence": {
+      "bytes": 499,
+      "path": "tests/fixtures/continuous_uq/likelihood.json",
+      "sha256": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90"
+    },
+    "law": {
+      "bytes": 253,
+      "path": "tests/fixtures/continuous_uq/input-law.json",
+      "sha256": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"
+    },
+    "request": {
+      "bytes": 300,
+      "path": "tests/fixtures/continuous_uq/posterior-request.json",
+      "sha256": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72"
+    },
+    "source": {
+      "bytes": 1463,
+      "path": "tests/fixtures/continuous_uq/posterior-source.json",
+      "sha256": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+    }
+  },
+  "preparation": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/GuardedUQScopeMismatch.olean tests/lean/accept/GuardedUQScopeMismatch.lean",
+    "diagnostics_sha256": "sha256:4d3573ae0660e49b0e5bff8a6f0d03ea215209b9f70bc941e1ee7e3960b80558",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.GuardedUQScopeMismatchFixture.original_scope_checks": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GuardedUQScopeMismatchFixture.relabelled_model_premises_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:5f0b9d313eef4456cf4f9e74cbc51289c88b9738b242440e8487dd075ed904b9"
+  },
+  "scope": {
+    "bytes": 3277,
+    "path": "release/formal-handoffs/GL-W45-A03/local-scope.json",
+    "sha256": "sha256:d0359769dd07a6992b7c115ce5d18e59b07da747920383a18894d484a9dbba78"
+  },
+  "task": "GL-W45-A03-FIXTURE-NEGATIVE"
+}
