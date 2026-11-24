@@ -1,0 +1,509 @@
+{
+  "audit": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "command": "LEAN_PATH=FIXTURE_OBJECTS:LAKE_IMPORT_PATH lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ModeOrderFinalAudit.olean ModeOrderFinalAudit.lean",
+    "diagnostics_sha256": "sha256:8d58d6983802f6ef2af320a7f39ab800aa005fa12a82703dfde210daa01717bc",
+    "exit_code": 0,
+    "kernel_signatures": {
+      "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample : (GeoLean.Statistics.ContinuousBoundedIID.law\n        1000).real\n    {sample |\n      \u00ac((\u2211 i, GeoLean.Statistics.ContinuousBoundedIID.observed (1 / 1000) i sample) / 1000 - 51 / 1000 \u2264 1 / 2 \u2227\n          1 / 2 \u2264 (\u2211 i, GeoLean.Statistics.ContinuousBoundedIID.observed (1 / 1000) i sample) / 1000 + 51 / 1000)} \u2264\n  1 / 20",
+      "GeoLean.CoupledModeApproximationFixture.no_probability_from_possible_zero": "GeoLean.CoupledModeApproximationFixture.no_probability_from_possible_zero : GeoLean.UQ.CoupledModeApproximation.replay\n      GeoLean.CoupledModeApproximationFixture.broad\u271d GeoLean.CoupledModeApproximationFixture.zero\u271d =\n    some\n      { tightened := { event := (0, 0), other := (0, 0) },\n        status := GeoLean.UQ.CoupledModeApproximation.Status.zeroEvidence } \u2227\n  GeoLean.UQ.CoupledModeApproximation.replay GeoLean.CoupledModeApproximationFixture.broad\u271d\u00b9\n      GeoLean.CoupledModeApproximationFixture.unresolved\u271d =\n    some\n      { tightened := { event := (0, 1 / 2), other := (0, 1 / 2) },\n        status := GeoLean.UQ.CoupledModeApproximation.Status.normalizerUnresolved }",
+      "GeoLean.General.SolverCertificate.encloses_requested_original_solution": "@GeoLean.General.SolverCertificate.encloses_requested_original_solution : \u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9]\n  [inst_1 : DecidableEq \u03b9] (certificate : GeoLean.General.SolverCertificate \u03b9) (operator : \u03b9 \u2192 \u03b9 \u2192 \u211d)\n  (rhs candidate : \u03b9 \u2192 \u211d) (radius : \u211d),\n  certificate.operator = operator \u2192\n    certificate.rhs = rhs \u2192\n      certificate.candidate = candidate \u2192\n        certificate.residualUpper / certificate.stabilityLower \u2264 radius \u2192\n          \u2203! solution,\n            GeoLean.MatrixBounds.applyMatrix operator solution = rhs \u2227\n              \u2200 (coordinate : \u03b9), |solution coordinate - candidate coordinate| \u2264 radius",
+      "GeoLean.UQ.CoupledModeApproximation.Approximation.tighten_sound": "@GeoLean.UQ.CoupledModeApproximation.Approximation.tighten_sound : \u2200\n  {approximation : GeoLean.UQ.CoupledModeApproximation.Approximation}\n  {original : GeoLean.UQ.CoupledModeApproximation.MassPair} {event other : \u211d},\n  original.Bounds event other \u2192\n    approximation.event.Warranted event \u2192\n      approximation.other.Warranted other \u2192 (approximation.tighten original).Bounds event other",
+      "GeoLean.UQ.CoupledModeApproximation.replay_sound": "@GeoLean.UQ.CoupledModeApproximation.replay_sound : \u2200 {original : GeoLean.UQ.CoupledModeApproximation.MassPair}\n  {approximation : GeoLean.UQ.CoupledModeApproximation.Approximation} {event other : \u211d},\n  original.Bounds event other \u2192\n    approximation.event.Warranted event \u2192\n      approximation.other.Warranted other \u2192\n        \u2203 projection,\n          GeoLean.UQ.CoupledModeApproximation.replay original approximation = some projection \u2227\n            projection.Sound event other",
+      "GeoLean.UQ.CoupledModeApproximationBatch.Certificate.retains_each_key": "@GeoLean.UQ.CoupledModeApproximationBatch.Certificate.retains_each_key : \u2200\n  {q : GeoLean.UQ.CoupledChronologyOriginals.Registration} {rows : GeoLean.UQ.CoupledChronologyMixture.Rows}\n  {tables : GeoLean.UQ.CoupledChronologyPosteriorLaw.OrderTables}\n  {entries : List GeoLean.UQ.CoupledModeApproximationBatch.Entry},\n  GeoLean.UQ.CoupledModeApproximationBatch.Certificate q rows tables entries \u2192\n    \u2200 prior \u2208 q.priors,\n      \u2200 mode \u2208 q.windows,\n        \u2200 (direction : GeoLean.UQ.CalibratedPosteriorBounds.Direction),\n          \u2203 entry \u2208 entries, entry.key = { prior := prior.1, mode := mode.1, direction := direction }",
+      "GeoLean.UQ.CoupledModeApproximationBridge.original_posterior_order": "@GeoLean.UQ.CoupledModeApproximationBridge.original_posterior_order : \u2200 {n : \u2115}\n  {q : GeoLean.UQ.CoupledChronologyOriginals.Registration}\n  {lookup : String \u2192 String \u2192 Option (GeoLean.UQ.CoupledHistoryOriginals.World n)}\n  {rows : GeoLean.UQ.CoupledChronologyMixture.Rows},\n  n = 1 \u2228 n = 2 \u2192\n    GeoLean.UQ.CoupledChronologyMixture.rowsOK q lookup rows = true \u2192\n      GeoLean.UQ.CoupledChronologyComponentMeasure.lowerChecks rows = true \u2192\n        \u2200 {tables : GeoLean.UQ.CoupledChronologyPosteriorLaw.OrderTables},\n          GeoLean.UQ.CoupledChronologyPosteriorLaw.orderChecks q lookup rows tables = true \u2192\n            \u2200 (f : GeoLean.UQ.CoupledChronologyPosteriorLaw.Family q lookup rows) (scenario : String)\n              (prior : GeoLean.UQ.CalibratedPosteriorMixture.Prior),\n              (scenario, prior) \u2208 q.priors \u2192\n                \u2200 (mode : String) (order : GeoLean.UQ.CalibratedPosteriorBounds.Direction)\n                  (approximation : GeoLean.UQ.CoupledModeApproximation.Approximation),\n                  approximation.event.Warranted\n                      (GeoLean.UQ.CoupledModeApproximationBridge.orderMass f prior mode order) \u2192\n                    approximation.other.Warranted\n                        (GeoLean.UQ.CoupledModeApproximationBridge.outsideMass f prior mode order) \u2192\n                      \u2203 result,\n                        GeoLean.UQ.CoupledModeApproximation.replay\n                              (GeoLean.UQ.CoupledModeApproximationBridge.originalBands q rows tables prior mode order)\n                              approximation =\n                            some result \u2227\n                          GeoLean.UQ.CoupledModeApproximationBridge.OrderClaim f prior mode order result",
+      "GeoLean.UQ.CoupledModeApproximationSource.Certificate.conditional_order": "@GeoLean.UQ.CoupledModeApproximationSource.Certificate.conditional_order : \u2200 {n : \u2115}\n  {originals : GeoLean.UQ.CoupledModeApproximationSource.Originals}\n  {pins : GeoLean.UQ.CoupledModeApproximationSource.Pins} {limits : GeoLean.Wire.Limits} {bits : \u2115}\n  {lookup : String \u2192 String \u2192 Option (GeoLean.UQ.CoupledHistoryOriginals.World n)}\n  {rows : GeoLean.UQ.CoupledChronologyMixture.Rows} {tables : GeoLean.UQ.CoupledChronologyPosteriorLaw.OrderTables}\n  (checked : GeoLean.UQ.CoupledModeApproximationSource.Certificate originals pins limits bits lookup rows tables)\n  (family : GeoLean.UQ.CoupledChronologyPosteriorLaw.Family checked.registration lookup rows),\n  \u2200 entry \u2208 checked.entries,\n    (\u2200 (prior : GeoLean.UQ.CalibratedPosteriorMixture.Prior),\n        List.lookup entry.key.prior checked.registration.priors = some prior \u2192 entry.Warranted family prior) \u2192\n      \u2203 prior,\n        List.lookup entry.key.prior checked.registration.priors = some prior \u2227\n          GeoLean.UQ.CoupledModeApproximationBridge.OrderClaim family prior entry.key.mode entry.key.direction\n            entry.projection",
+      "GeoLean.UQ.CoupledModeApproximationSource.Certificate.original_documents": "@GeoLean.UQ.CoupledModeApproximationSource.Certificate.original_documents : \u2200 {n : \u2115}\n  {originals : GeoLean.UQ.CoupledModeApproximationSource.Originals}\n  {pins : GeoLean.UQ.CoupledModeApproximationSource.Pins} {limits : GeoLean.Wire.Limits} {bits : \u2115}\n  {lookup : String \u2192 String \u2192 Option (GeoLean.UQ.CoupledHistoryOriginals.World n)}\n  {rows : GeoLean.UQ.CoupledChronologyMixture.Rows} {tables : GeoLean.UQ.CoupledChronologyPosteriorLaw.OrderTables}\n  (checked : GeoLean.UQ.CoupledModeApproximationSource.Certificate originals pins limits bits lookup rows tables),\n  GeoLean.UQ.CoupledModeApproximationSource.OriginalDocument GeoLean.UQ.CoupledModeApproximationSource.decodeSelection\n      originals.request limits \u2191checked.documents.request \u2227\n    GeoLean.UQ.CoupledModeApproximationSource.OriginalDocument some originals.chronology limits\n        \u2191checked.documents.chronology \u2227\n      GeoLean.UQ.CoupledModeApproximationSource.OriginalDocument some originals.model limits \u2191checked.documents.model \u2227\n        GeoLean.UQ.CoupledModeApproximationSource.OriginalDocument\n            (GeoLean.UQ.CoupledModeApproximationSource.decodeEstimates bits) originals.estimates limits\n            \u2191checked.documents.estimates \u2227\n          GeoLean.UQ.CoupledModeApproximationSource.OriginalDocument\n            (GeoLean.UQ.CoupledModeApproximationSource.decodeReport bits) originals.report limits\n            \u2191checked.documents.report",
+      "GeoLean.W45ModeFixture.checked_certain_order_is_on_the_retained_mode": "@GeoLean.W45ModeFixture.checked_certain_order_is_on_the_retained_mode : \u2200\n  {rows : GeoLean.UQ.CoupledChronologyMixture.Rows} {tables : GeoLean.UQ.CoupledChronologyPosteriorLaw.OrderTables}\n  (checked :\n    GeoLean.UQ.CoupledModeApproximationSource.Certificate GeoLean.W45ModeFixture.originals\u271d GeoLean.W45ModeFixture.pins\u271d\n      GeoLean.W45ModeFixture.limits\u271d 256 GeoLean.W45ModeFixture.worldLookup\u271d rows tables)\n  (family :\n    GeoLean.UQ.CoupledChronologyPosteriorLaw.Family checked.registration GeoLean.W45ModeFixture.worldLookup\u271d\u00b9 rows),\n  \u2200 entry \u2208 checked.entries,\n    entry.projection.status = GeoLean.UQ.CoupledModeApproximation.Status.conditional (1, 1) \u2192\n      (\u2200 (prior : GeoLean.UQ.CalibratedPosteriorMixture.Prior),\n          List.lookup entry.key.prior checked.registration.priors = some prior \u2192 entry.Warranted family prior) \u2192\n        \u2203 prior,\n          List.lookup entry.key.prior checked.registration.priors = some prior \u2227\n            (GeoLean.UQ.CoupledChronologyComponentMeasure.law family prior).real\n                (GeoLean.UQ.CoupledChronologyComponentMeasure.jointOrder family entry.key.mode entry.key.direction) =\n              (GeoLean.UQ.CoupledChronologyComponentMeasure.law family prior).real\n                (GeoLean.UQ.CoupledChronologyComponentMeasure.selectedSet 1 rows entry.key.mode)"
+    },
+    "named_axioms": {
+      "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledModeApproximationFixture.no_probability_from_possible_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverCertificate.encloses_requested_original_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximation.Approximation.tighten_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximation.replay_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximationBatch.Certificate.retains_each_key": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximationBridge.original_posterior_order": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximationSource.Certificate.conditional_order": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximationSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W45ModeFixture.checked_certain_order_is_on_the_retained_mode": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:8e1c6a1666d6efc7b5fadc5ddd157fea6ba31f268d02441f922aa00711355ad8",
+    "source_sha256": "sha256:7e6b0902d65d4f2b3f600bb96aeeabecfa54bb9176aa6a3bc6f7187877e2b7ef"
+  },
+  "candidate_revision": "af8c1ce889749e65f78150cf2aa553d6e9b038af",
+  "depends_on": [
+    "GL-W45-SCI01-REPLAY-POSITIVE",
+    "GL-W45-SCI01-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "formal_claim": {
+    "arithmetic": "GeoLean.UQ.CoupledModeApproximation.replay_sound",
+    "one_field_refusal": {
+      "changed": "late",
+      "changed_report": {
+        "bytes": 3042,
+        "path": "tests/fixtures/coupled_mode_approximation/controls/swapped-mode-result/report.json",
+        "sha256": "sha256:9df318a1a115fd06580a2b6ee401ba25879b4dcc25584aac5b1912b06a9b2313"
+      },
+      "expected": "rowCorrespondenceMismatch",
+      "field": "results[0].mode",
+      "original": "early",
+      "original_report": {
+        "bytes": 3043,
+        "path": "tests/fixtures/coupled_mode_approximation/report.json",
+        "sha256": "sha256:2ad766f896589f19034085d99c7cc6a1063a2f6571297ba986f4f092ee267fa5"
+      }
+    },
+    "outcome": "The common mode normalizer is the sum of the two independently enclosed masses. Only positive evidence issues a bound on the conditional order for that exact prior, chronology mode and clock relation. Zero and unresolved evidence do not receive a conditional order probability.",
+    "premises": "The original physical tables and chronology registration, the represented world law and prior, exact row roster and separately warranted errors for event and complementary mass all remain required.",
+    "retained_typed_refusals": {
+      "changed-named-prior": "rowProjectionMismatch",
+      "changed-report-selection": "selectionMismatch",
+      "collapsed-late-mode": "rowProjectionMismatch",
+      "foreign-numerical-warrant": "warrantMismatch",
+      "foreign-selected-candidate": "originalMismatch",
+      "incomplete-predecessor-tables": "predecessorRejected",
+      "invented-certain-tie": "rowProjectionMismatch",
+      "malformed-chronology": "chronologyRejected",
+      "malformed-physical-model": "modelRejected",
+      "missing-profile": "requestRejected",
+      "negative-error-radius": "rowProjectionMismatch",
+      "reordered-complete-roster": "rowProjectionMismatch",
+      "retargeted-physical-model": "registrationMismatch",
+      "swapped-mode-result": "rowCorrespondenceMismatch",
+      "unknown-order-label": "estimatesRejected",
+      "unresolved-with-probability": "reportRejected"
+    },
+    "source_linked": "GeoLean.UQ.CoupledModeApproximationSource.Certificate.conditional_order",
+    "verified_fixture_rows": [
+      {
+        "conditional_order": "1",
+        "direction": "before",
+        "mode": "early",
+        "normalizer": "57/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "57/128",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "after",
+        "mode": "early",
+        "normalizer": "57/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "tie",
+        "mode": "early",
+        "normalizer": "57/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "before",
+        "mode": "late",
+        "normalizer": "43/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "1",
+        "direction": "after",
+        "mode": "late",
+        "normalizer": "43/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "43/128",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "tie",
+        "mode": "late",
+        "normalizer": "43/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "1",
+        "direction": "before",
+        "mode": "early",
+        "normalizer": "75/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "75/256",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "after",
+        "mode": "early",
+        "normalizer": "75/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "tie",
+        "mode": "early",
+        "normalizer": "75/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "before",
+        "mode": "late",
+        "normalizer": "97/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "1",
+        "direction": "after",
+        "mode": "late",
+        "normalizer": "97/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "97/256",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "tie",
+        "mode": "late",
+        "normalizer": "97/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      }
+    ]
+  },
+  "format": "geolean-local-mode-order-audit/1",
+  "import_identities": {
+    "external_bundle_matches": 3236,
+    "external_count": 3237,
+    "external_inventory_sha256": "sha256:9657f89e93f6520d9beaf1c74a7ec2af88bfef19a80586955a7d6b1cac48a201",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory. The one supplemental object was rebuilt privately from original bundle bytes and reproduces its replay object exactly.",
+    "locally_rebuilt_external_modules": {
+      "Mathlib.Algebra.Order.BigOperators.GroupWithZero.List": {
+        "command": "lake --no-cache --rehash --no-ansi build @mathlib/+Mathlib.Algebra.Order.BigOperators.GroupWithZero.List",
+        "diagnostics_sha256": "sha256:499ef4fe90e1f21d6baafb3bb68cbde4f0778ae024093f4508145412b41b0c07",
+        "object": {
+          "bytes": 201808,
+          "sha256": "sha256:1c6ddc40bedf9b5a1d2694cacb92b5a81a5a778420208d7c7135e31e11fde043"
+        },
+        "origin": "private independent rebuild from bundle-pinned source",
+        "pinned_prerequisites": 369,
+        "prerequisite_inventory_sha256": "sha256:e60a63e118bea70ea3bdecfed816180af6b83d0e373c159d51ee2a74c87c691c",
+        "reproduces_original_observed_object": true,
+        "source": {
+          "bytes": 2921,
+          "path": ".lake/packages/mathlib/Mathlib/Algebra/Order/BigOperators/GroupWithZero/List.lean",
+          "sha256": "sha256:ccea2cbf9adf2bcfce716429375e56bd04332f08aa448ea1ca824e0398f89792"
+        }
+      }
+    },
+    "owned_count": 127,
+    "owned_inventory_sha256": "sha256:f9a9ca735c74eaea1cc87f7aa2abc4a22cfd80be23ea1b58dde5e953ec014a01",
+    "owned_rebuilt_count": 46,
+    "target_identities": {
+      "GeoLean.General.SolverCertificates": {
+        "import_module_count": 3238,
+        "object": {
+          "bytes": 495192,
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverCertificates.olean",
+          "sha256": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc"
+        },
+        "setup_import_roster_sha256": "sha256:304143a026f14e52096e78494d23215965729b2a54454bb2569a4135129b2eaa",
+        "source": {
+          "bytes": 9143,
+          "path": "lean/GeoLean/General/SolverCertificates.lean",
+          "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+        }
+      },
+      "GeoLean.General.SolverReplay": {
+        "import_module_count": 3252,
+        "object": {
+          "bytes": 660504,
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverReplay.olean",
+          "sha256": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c"
+        },
+        "setup_import_roster_sha256": "sha256:18ec376cd78145d4e127d7b146f966c1b1db7471e2f0705bc944780199c6c4f2",
+        "source": {
+          "bytes": 11720,
+          "path": "lean/GeoLean/General/SolverReplay.lean",
+          "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+        }
+      },
+      "GeoLean.Statistics.BoundedIIDSource": {
+        "import_module_count": 3247,
+        "object": {
+          "bytes": 581400,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/BoundedIIDSource.olean",
+          "sha256": "sha256:8f17c5b5614e584e3d4ef36f6b3ed2095352624a719c33479584e8eb5a64eb45"
+        },
+        "setup_import_roster_sha256": "sha256:c17e1d748430666d7b194b4d801191b3f514e8df2b6ce96d2ebbdee83186d4f4",
+        "source": {
+          "bytes": 7715,
+          "path": "lean/GeoLean/Statistics/BoundedIIDSource.lean",
+          "sha256": "sha256:ec42bb0fc3f6960b75a9ee7451e4fab6ea728f331128d8f5c5258dc21d4d9f41"
+        }
+      },
+      "GeoLean.Statistics.ContinuousBoundedIID": {
+        "import_module_count": 3242,
+        "object": {
+          "bytes": 126984,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/ContinuousBoundedIID.olean",
+          "sha256": "sha256:aa916b7641d26ef4835eaf6c5b672152b5fb8820a7457455dcf4157e20dd13fe"
+        },
+        "setup_import_roster_sha256": "sha256:42501304e984dd8e6b42b0e4dd9eef9c31d276a6ad78e9b9be583725c333508a",
+        "source": {
+          "bytes": 3067,
+          "path": "lean/GeoLean/Statistics/ContinuousBoundedIID.lean",
+          "sha256": "sha256:1ce1913473820772471466b95d3330cf75c741ea67fb2da7a76a1a1a7c727042"
+        }
+      },
+      "GeoLean.UQ.CoupledModeApproximation": {
+        "import_module_count": 3124,
+        "object": {
+          "bytes": 512192,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/CoupledModeApproximation.olean",
+          "sha256": "sha256:96031b9169757c11c0541755e75065779c35aa4a1ee5c0780ce79a87eab7c9d6"
+        },
+        "setup_import_roster_sha256": "sha256:0773fb2b0656e99bfac447cb6503cb9080692ffc5c6b25eb73a9cc45e85b6e45",
+        "source": {
+          "bytes": 7067,
+          "path": "lean/GeoLean/UQ/CoupledModeApproximation.lean",
+          "sha256": "sha256:8cfd738ebec60ae2500b11bfdc4f4a7c8ff600e434bef9020438afbe515a5c0d"
+        }
+      },
+      "GeoLean.UQ.CoupledModeApproximationBatch": {
+        "import_module_count": 3202,
+        "object": {
+          "bytes": 334024,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/CoupledModeApproximationBatch.olean",
+          "sha256": "sha256:897d4d3193d42636470da3db27838cbbf8a0321a461efd639d78f34555abdf68"
+        },
+        "setup_import_roster_sha256": "sha256:cdf08d21c90110c2cfad2ff0411077dc8c0a61c6c445b2da54787d23d047405c",
+        "source": {
+          "bytes": 5612,
+          "path": "lean/GeoLean/UQ/CoupledModeApproximationBatch.lean",
+          "sha256": "sha256:0f71ae48c0f6aea473663154dadcadec7530deffffa5e4320881565c4a8458bd"
+        }
+      },
+      "GeoLean.UQ.CoupledModeApproximationBridge": {
+        "import_module_count": 3192,
+        "object": {
+          "bytes": 211248,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/CoupledModeApproximationBridge.olean",
+          "sha256": "sha256:5dec8f0e1b9cb6ae6fcd6c8f6ce6eabe48d14a8f5af51d2fad865b4356d62ec9"
+        },
+        "setup_import_roster_sha256": "sha256:cce57669eb10e7b69b450a204257a393bbf12822e44e4b27d4565b8bb228a3a7",
+        "source": {
+          "bytes": 5243,
+          "path": "lean/GeoLean/UQ/CoupledModeApproximationBridge.lean",
+          "sha256": "sha256:28bc305ce6645ab16a304b8b324b756d63ff3d3fd96c8c38899354fc64705cba"
+        }
+      },
+      "GeoLean.UQ.CoupledModeApproximationSource": {
+        "import_module_count": 3336,
+        "object": {
+          "bytes": 1194056,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/CoupledModeApproximationSource.olean",
+          "sha256": "sha256:fe659e5815d21e93c14ea3ae5c52ed8c29c9546bea26d84fc53ff926bcbf1d45"
+        },
+        "setup_import_roster_sha256": "sha256:c0ec27f8c2e80eaae21bd7d5994b66d04881bc379ec8a00a7e6b3b458c81ee38",
+        "source": {
+          "bytes": 13436,
+          "path": "lean/GeoLean/UQ/CoupledModeApproximationSource.lean",
+          "sha256": "sha256:c4a924faa2a08c432031076f9a1147b97b2dde1ea0cbb51cdb11fe9a7dca6a62"
+        }
+      },
+      "GeoLean.UQ.PilotUtilityEvidence": {
+        "import_module_count": 3347,
+        "object": {
+          "bytes": 901352,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PilotUtilityEvidence.olean",
+          "sha256": "sha256:9ffb551270ca8f05b05aa15d2d97655c61dbc552ee0cb32ed3b50dbf3e024229"
+        },
+        "setup_import_roster_sha256": "sha256:03469006402b5411278136ac9fbbbeb89465ed068bb7c44e322990f64b05230c",
+        "source": {
+          "bytes": 7040,
+          "path": "lean/GeoLean/UQ/PilotUtilityEvidence.lean",
+          "sha256": "sha256:acc51af011e268a01b1c0a3c311b1d8c55fefc9e718058c92150f291830bb091"
+        }
+      }
+    }
+  },
+  "next_handoff": {
+    "missing": [
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF",
+      "Approved original application and independently selected installed candidate evidence"
+    ],
+    "status": "open_candidate_correspondence",
+    "task": "GL-W45-SCI01-HANDOFF"
+  },
+  "observed_replays": {
+    "negative": {
+      "bytes": 4164,
+      "path": "release/formal-handoffs/GL-W45-SCI01/local-negative-replay.json",
+      "sha256": "sha256:c93cc8ce9b2982cc09e6199c6191edf41d65fce05db3c9045fb8917065af0cb6"
+    },
+    "positive": {
+      "bytes": 25831,
+      "path": "release/formal-handoffs/GL-W45-SCI01/local-positive-replay.json",
+      "sha256": "sha256:b0dddc64e423eba57db15d86c94351680ed373fd93b6802f1691e1dcdaadd419"
+    }
+  },
+  "readiness": {
+    "bytes": 14031,
+    "path": "release/formal-handoffs/GL-W45-SCI01/local-readiness.json",
+    "sha256": "sha256:85f242b6147b88d17f7b8752240cabe994967183e98cf1d915219521d9b377d9"
+  },
+  "remaining": [
+    "Approved original chronology and cross-world priors, physics, fitted proxy and fossil observation sources, plus the actual numerical approximation and its signed error warrant.",
+    "Independent target and custody approval for any application to the live study.",
+    "Original application posterior likelihood and mass correspondences, including validated domain-specific warrants for numerical approximation and calibrated proxy and fossil measurements.",
+    "No inference of a unique chronology, causal order or real-world calibration follows from the synthetic conditional rows."
+  ],
+  "scope_and_implementation": {
+    "bytes": 53925,
+    "path": "release/formal-handoffs/GL-W45-SCI01/local-mode-order-approximation.json",
+    "sha256": "sha256:83126966165b78478f44a53bd46c3ea4044ebcf7372d945bcae27a7a0bdb6bee"
+  },
+  "status": "audited_scoped_standalone",
+  "task": "GL-W45-SCI01-AUDIT",
+  "upstream_audits": {
+    "GL-W41-A01-AUDIT": {
+      "application": "The independent exact original solver example verifies its algebraic radius. The actual coupled physical response and numerical approximation still need a matching warrant.",
+      "record": {
+        "bytes": 25604,
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "selected_theorem": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+      "source": {
+        "bytes": 9143,
+        "path": "lean/GeoLean/General/SolverCertificates.lean",
+        "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+      }
+    },
+    "GL-W44-A01-AUDIT": {
+      "application": "The retained continuous-law example distinguishes the stated statistical target from numerical observation error. It supplies no additional field warrant for the registered coupled case.",
+      "record": {
+        "bytes": 21122,
+        "path": "release/formal-handoffs/GL-W44-A01/local-statistical-family-audit.json",
+        "sha256": "sha256:bde368c858c4cdf24191e00147bc9c0026907470b11a24c9e6c291261dc451d8"
+      },
+      "revision": "633f709db60866b3f62cba799d35c060ed854336",
+      "selected_theorem": "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample",
+      "source": {
+        "bytes": 3067,
+        "path": "lean/GeoLean/Statistics/ContinuousBoundedIID.lean",
+        "sha256": "sha256:1ce1913473820772471466b95d3330cf75c741ea67fb2da7a76a1a1a7c727042"
+      }
+    }
+  }
+}
