@@ -563,5 +563,202 @@
       "task": "GL-W48-A02-READY",
       "subgoal": "Match the scoped theorem, original fixtures and current build pins. Record exact replay commands and the three separate upstream audit requirements."
     }
+  },
+  "readiness": {
+    "task": "GL-W48-A02-READY",
+    "depends_on": [
+      "GL-W48-A02-CHANGE-01"
+    ],
+    "status": "scoped_source_and_fixtures_ready",
+    "candidate": {
+      "scope": "Committed GeoLean development source and unchanged archived program and attachments with a separate changed-risk request",
+      "revision": "c6b2258798b36ad277a2999775f4ee153c35153c",
+      "source": "lean/GeoLean/Proof/Source.lean",
+      "source_sha256": "sha256:86819bcbfaa34200206db626144dd5d5b03acda2f7afee3f89ec2124800c7442",
+      "module": "GeoLean.Proof.Source",
+      "fixture": "tests/lean/accept/OriginalFEMBoxMean.lean",
+      "fixture_sha256": "sha256:1aea0c8e08dec7d79fa8790b6ced6bd7240fb1ac743c80cf7a672e2221357c63",
+      "originals": {
+        "tests/fixtures/w48_fem_box_mean/program.json": {
+          "bytes": 9069,
+          "sha256": "sha256:7412fe127b4d1834ce7b946903f5cb96d35fff182227aa1ab22266a4363ca617",
+          "format": "scicert-proof-program/0.5"
+        },
+        "tests/fixtures/w48_fem_box_mean/request.json": {
+          "bytes": 1298,
+          "sha256": "sha256:678e839f49a3df82c3a3e49ac5f225c09f77e9ddc748c25efc8e8695c2fd2233",
+          "format": "scicert-proof-request/0.5"
+        },
+        "tests/fixtures/w48_fem_box_mean/base-load-packet.json": {
+          "bytes": 2307,
+          "sha256": "sha256:3c93cfa9bff74669b57dcc55a2b9306c4e78b00e4e03ed561a90e537d642db74",
+          "format": "scicert-fem-energy-certificate/0.1"
+        },
+        "tests/fixtures/w48_fem_box_mean/base-load-request.json": {
+          "bytes": 335,
+          "sha256": "sha256:8c6545cb9d7f8dcc4deb9af2a9ad4b9c7563bf94985b9035057276bb308fd5e5",
+          "format": "scicert-fem-energy-claim/0.1"
+        },
+        "tests/fixtures/w48_fem_box_mean/parameter-load-packet.json": {
+          "bytes": 2307,
+          "sha256": "sha256:d8134c07d6450623a815667cffe478b92bfeeecd10407aa9fee157a6c33e74b7",
+          "format": "scicert-fem-energy-certificate/0.1"
+        },
+        "tests/fixtures/w48_fem_box_mean/parameter-load-request.json": {
+          "bytes": 335,
+          "sha256": "sha256:f2a87841d44d2970af08b7534083281be19063c9387718ee74616bca4abf132c",
+          "format": "scicert-fem-energy-claim/0.1"
+        },
+        "tests/fixtures/w48_fem_box_mean/bounded-iid-packet.json": {
+          "bytes": 292,
+          "sha256": "sha256:34a0dd2c2c0fc79e2aa520353bec4e16090974760170c8ce47be1b620b87dcc1",
+          "format": "scicert-bounded-iid/0.1"
+        },
+        "tests/fixtures/w48_fem_box_mean/bounded-iid-request.json": {
+          "bytes": 224,
+          "sha256": "sha256:7573be92e5fe109c20ab89965d27f9d3e3400cd3f59eef55bb6468863653b432",
+          "format": "scicert-bounded-iid-claim/0.1"
+        }
+      },
+      "changed_request": {
+        "path": "tests/fixtures/w48_fem_box_mean/changed-risk-request.json",
+        "bytes": 1298,
+        "sha256": "sha256:ffbe3509e2eb8ea9f8b728f64ae736d348c465a827647c910c995188b6ee368c"
+      },
+      "source_module_object_sha256": "sha256:6200f609fe39449872142852162b4ce7b69996023b9f7d5ea55440cc5923d673",
+      "owned_import_inventory_sha256": "sha256:9d1075df94388e25d922c036a3cc0e3376670a136714271948fbf8c2c458cd8c",
+      "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+    },
+    "scope_check": "The committed theorem proves the checked root/reference, exact assumptions, original documents and conditional/canonical box-mean meanings. No numbered source continuations are registered for this scope. Both fixture variants match their selected digests. The current selected 201 owned source and import object pairs match the last isolated build.",
+    "upstream_replay_gate": {
+      "required_audits": [
+        "GL-W39-A04-AUDIT",
+        "GL-W41-A01-AUDIT",
+        "GL-W44-A01-AUDIT"
+      ],
+      "exact_audit_task_commits_found": {
+        "GL-W41-A01-AUDIT": "216744929486f546c28d4aea7f999ac2d006d16f"
+      },
+      "references": {
+        "GL-W39-A04-AUDIT": {
+          "artifact": "release/formal-handoffs/GL-W39-A04/local-proof-program-replay.json",
+          "sha256": "sha256:209220d2514268851d7ffa86d27da5dceb7e8f4ee3b6a50b5eba58bb9726f00c",
+          "scope": "Retained source-program replay audit and named controls for the archived solver/mean root."
+        },
+        "GL-W41-A01-AUDIT": {
+          "artifact": "release/formal-handoffs/GL-W41-A01/local-solver-replay.json",
+          "sha256": "sha256:1fb9332847a7ae690328b8b639d3f1323a65e60c63c76abedbfa701021c906e2",
+          "scope": "Retained finite solver audit, plus the separate exact request replay commits 98b6560 and 4508871. Match the requested-enclosure task audit before the dependent replay."
+        },
+        "GL-W44-A01-AUDIT": {
+          "artifact": "release/formal-handoffs/GL-W44-A01/local-general-statistical-families.json",
+          "sha256": "sha256:aee732820ae7d615eebdc1803e5418a794a69ea98c1b3c66819bb3696d89ce91",
+          "scope": "Retained evidence includes GL-W44-A01-DEPENDENCE-AUDIT and other named statistical family audits. The required base audit result remains open."
+        }
+      },
+      "status": "waiting_for_required_audit_evidence"
+    },
+    "replay_project": "Use an isolated Lake project at the candidate revision with the verified Lean/compiler and import bundle. Keep build outputs private and preserve the pinned upstream dependency lock. Use a fresh absolute OUTPUT directory for each replay.",
+    "build": {
+      "command": "\"$LAKE\" build +GeoLean.Proof.Source",
+      "expected_exit": 0,
+      "expected_object": ".lake/build/lib/lean/GeoLean/Proof/Source.olean"
+    },
+    "replay": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -M 24576 -o \"$OUTPUT/OriginalFEMBoxMean.olean\" tests/lean/accept/OriginalFEMBoxMean.lean",
+      "expected_exit": 0,
+      "positive_declarations": [
+        "GeoLean.OriginalFEMBoxMeanFixture.original_box_and_statistics",
+        "GeoLean.OriginalFEMBoxMeanFixture.original_box_mean_denotation",
+        "GeoLean.OriginalFEMBoxMeanFixture.original_program_decodes",
+        "GeoLean.OriginalFEMBoxMeanFixture.original_request_decodes",
+        "GeoLean.OriginalFEMBoxMeanFixture.original_root_replayed"
+      ],
+      "expected_positive": "The original exact program and request select the same seven graph nodes and three certified leaves. The closed scoped root establishes conditional and canonical mean statements under the registered continuous box law.",
+      "negative_declarations": [
+        "GeoLean.OriginalFEMBoxMeanFixture.changed_claim_refused",
+        "GeoLean.OriginalFEMBoxMeanFixture.changed_risk_request_decodes",
+        "GeoLean.OriginalFEMBoxMeanFixture.changed_risk_selects_same_root"
+      ],
+      "expected_negative": "The changed risk request still decodes and selects the original root, and the root checker refuses the changed proposition.",
+      "expected_axiom_audit": {
+        "GeoLean.OriginalFEMBoxMeanFixture.original_request_decodes": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_program_decodes": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_root_replayed": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_box_and_statistics": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_box_mean_denotation": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.changed_risk_request_decodes": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.changed_risk_selects_same_root": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.changed_claim_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      }
+    },
+    "remaining": "Use the required standalone audit results before beginning the registered positive replay. Actual installed validation, current trust and compatible candidate-bound evidence remain separate."
   }
 }
