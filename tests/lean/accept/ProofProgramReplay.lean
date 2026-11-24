@@ -1,4 +1,4 @@
-import GeoLean.Proof.Replay
+import GeoLean.Language.ProofProgram
 
 namespace GeoLean.ProofProgramReplayFixture
 
@@ -74,30 +74,42 @@ private def result := replay fixtureHash packet request limits 4096 32 256 input
 
 theorem retained_replayed : result.isSome = true := by decide +kernel
 
+attribute [local irreducible] result
+
 private def intended : Request :=
   ⟨sourceId, 0, rootId, .conjunction (.atom (.solver solverClaim)) (.atom (.mean meanClaim)), []⟩
 private theorem intended_decoded :
     decodeBytes (GeoLean.Proof.Source.request? 4096 32) request limits = some intended := by decide +kernel
 
-private theorem conclusion (checked : GeoLean.Proof.Replay.Checked fixtureHash packet request limits 4096 32 256 inputs) :
-    solverClaim.denotation ∧ meanClaim.coverage := by
+theorem retained_original_root :
+    ∃ checked, result = some checked ∧
+      checked.view.raw.roots[0]? = some rootId ∧ checked.root.node.reference = rootId ∧
+      checked.root.node.assumptions = [] ∧ fixtureHash packet = sourceId ∧
+      checked.view.inventory.declarations.length + checked.view.inventory.nodes.length =
+        checked.view.raw.entries.length ∧
+      solverClaim.denotation ∧ meanClaim.coverage := by
+  let checked := result.get retained_replayed
+  have accepted : result = some checked := Option.eq_some_of_isSome retained_replayed
   have exactRequest : checked.request = intended :=
     Option.some.inj (checked.request_decoded.symm.trans intended_decoded)
-  have holds : Logic.holds atomMeaning (assumption checked.view.selected.declarations)
-      checked.request.assumptions () := by
-    rw [exactRequest]
-    simp [Logic.holds, intended]
-  have proved := checked.sound holds
-  rw [exactRequest] at proved
-  exact proved
+  obtain ⟨_, _, index, _, reference, _, effects, source, _, _, complete, _, denotation⟩ :=
+    GeoLean.Language.ProofProgram.closed_solver_mean_root checked
+      (solver := solverClaim) (mean := meanClaim)
+      (congrArg Request.claim exactRequest) (congrArg Request.assumptions exactRequest)
+  refine ⟨checked, accepted, ?_, ?_, effects, ?_, complete, denotation⟩
+  · simpa only [exactRequest] using index
+  · simpa only [exactRequest] using reference
+  · simpa only [exactRequest] using source
 
-theorem retained_composition : solverClaim.denotation ∧ meanClaim.coverage :=
-  conclusion (result.get retained_replayed)
+theorem retained_composition : solverClaim.denotation ∧ meanClaim.coverage := by
+  obtain ⟨_, _, _, _, _, _, _, denotation⟩ := retained_original_root
+  exact denotation
 
 theorem changed_packet_bytes_refused :
     (replay fixtureHash (32 :: packet) request limits 4096 32 256 inputs leaves).isNone = true := by decide +kernel
 
 #print axioms retained_replayed
+#print axioms retained_original_root
 #print axioms retained_composition
 #print axioms changed_packet_bytes_refused
 
