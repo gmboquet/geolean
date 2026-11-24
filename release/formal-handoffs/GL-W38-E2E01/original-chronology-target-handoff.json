@@ -1,0 +1,509 @@
+{
+  "actual_replay_outcome": {
+    "negative": {
+      "observed": {
+        "accepted_request_originals_sha256": {
+          "tests/fixtures/e2e_observations/chronology.csv": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+          "tests/fixtures/e2e_observations/context.json": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc",
+          "tests/fixtures/e2e_observations/protocol.json": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+        },
+        "changed_field": {
+          "changed": "1951/1",
+          "changed_byte_offset_zero_based": 12446,
+          "changed_context_sha256": "sha256:3abd65d0af58576642434cad24c70819c1bda11a50095a42883f101e36326959",
+          "field": "epoch_map.reference_epoch_ce",
+          "original": "1950/1",
+          "original_file": "tests/fixtures/e2e_observations/context.json"
+        },
+        "expected": "The altered context decodes as a valid JSON object and contains the substituted CE epoch. The original chronology roster still reconstructs, and replayOriginalCoordinates rejects the altered context.",
+        "positive_replay": {
+          "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-positive-replay.json",
+          "sha256": "sha256:86eca51870bfd46620bdaeab6ddb9911fb160f7e8994052d9bab2dd85173a30a"
+        },
+        "refused_request_originals_sha256": {
+          "tests/fixtures/e2e_observations/chronology.csv": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+          "tests/fixtures/e2e_observations/context.json": "sha256:3abd65d0af58576642434cad24c70819c1bda11a50095a42883f101e36326959",
+          "tests/fixtures/e2e_observations/protocol.json": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+        }
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-negative-replay.json",
+        "revision": "bd0635c33aad2f331072429a483894f30927fe8b",
+        "sha256": "sha256:de0c5aef89b4cc138c11d131bbfc97f8aea3dc8df73c90ab9aff6bab1bd232a1"
+      }
+    },
+    "positive": {
+      "observed": {
+        "ordered_targets": [
+          {
+            "chronology_id": "fit-age",
+            "partition": "fit",
+            "shared_error_group": "chronology-fit",
+            "supports": {
+              "bp_kiloyear": [
+                "1",
+                "11/10"
+              ],
+              "bp_year": [
+                "1000",
+                "1100"
+              ],
+              "ce_year": [
+                "850",
+                "950"
+              ],
+              "roundtrip_bp_year": [
+                "1000",
+                "1100"
+              ]
+            },
+            "target_identity": "sha256:37886a78c532f4cd5dcba3b5e4e52ac047aecd014bb98a54ddedf29c1eeae846"
+          },
+          {
+            "chronology_id": "calibration-age",
+            "partition": "calibration",
+            "shared_error_group": "chronology-calibration",
+            "supports": {
+              "bp_kiloyear": [
+                "9/10",
+                "1"
+              ],
+              "bp_year": [
+                "900",
+                "1000"
+              ],
+              "ce_year": [
+                "950",
+                "1050"
+              ],
+              "roundtrip_bp_year": [
+                "900",
+                "1000"
+              ]
+            },
+            "target_identity": "sha256:4b6aa668dbda4087ba7354069132541040b4f6579983df1eec5d1432b053e495"
+          },
+          {
+            "chronology_id": "confirmation-age",
+            "partition": "confirmation",
+            "shared_error_group": "chronology-confirmation",
+            "supports": {
+              "bp_kiloyear": [
+                "4/5",
+                "9/10"
+              ],
+              "bp_year": [
+                "800",
+                "900"
+              ],
+              "ce_year": [
+                "1050",
+                "1150"
+              ],
+              "roundtrip_bp_year": [
+                "800",
+                "900"
+              ]
+            },
+            "target_identity": "sha256:4e738a22e58b0b001662ec706b0666afbc22fda59ab2a601de04672edb6d8bed"
+          }
+        ],
+        "real_support": "The CE, BP kiloyear and round-trip BP real supports agree with the original BP support for each retained date."
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-positive-replay.json",
+        "revision": "07e04b865993392e91e5bec44ecbd52dbb1dd7e0",
+        "sha256": "sha256:86eca51870bfd46620bdaeab6ddb9911fb160f7e8994052d9bab2dd85173a30a"
+      }
+    }
+  },
+  "compiler_import_environment_and_object_identity": {
+    "audit_diagnostics_sha256": "sha256:c2512f87e682a6968069d758fa8d78af7ab78fef4b18a38fdf2a5b54a89126db",
+    "audit_object_sha256": "sha256:f756e9719e1d87b788fb05245d7bf8a04fbbe4432bbf9471b2a5b036f683a500",
+    "bundle_inventory_verification": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_method_objects_sha256": {
+      "GeoLean.Statistics.E2EChronologyObservations": "sha256:6a8867f2d359046ae5c442ac017904592b466aede4098f785c08c2f70acbbda6"
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "method_object_sha256_before_replay": "sha256:6a8867f2d359046ae5c442ac017904592b466aede4098f785c08c2f70acbbda6",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "retained_proof_objects_rechecked": true
+  },
+  "consumer_task": "GEOLEAN-IN-W38-E2E01",
+  "depends_on": [
+    "GL-W38-E2E01-AUDIT",
+    "GL-W04-A01-HANDOFF"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "conditional_premise": null,
+    "consumer_obligations": [
+      "The selected original study must declare physical coordinate, load, gradient and output units and scales. The affine reference-coordinate transport is now proved for the archived geometry.",
+      "The exact candidate scientific context and complete study originals remain to be selected.",
+      "An installed SciCert consumer replay requires independent approval of the selected candidate and inputs.",
+      "The archived dimensionless calibration and reference-cell proof remain conditional on their exact originals. Handoff additionally requires approval of the candidate environment and W04 compatibility for the same installed consumer."
+    ],
+    "statement": "For an admitted replayOriginalCoordinates roster bytes limits = some dates, the exact context bytes have a ByteDocument and satisfy their grammar limits. The plain replay reports exactly the admitted dates with their original names and target identities. Their original ordered rows agree with the roster. Every BP target is the original date target, with the same real support as the admitted CE, BP-kiloyear and round-trip BP targets."
+  },
+  "fixture_and_command": {
+    "build": "lake build +GeoLean.Statistics.E2EChronologyObservations",
+    "execution_scope": "GeoLean producer development replay over exact archived formal candidate and original proof fixtures.",
+    "generated_statement_audit": "lake env lean -j 1 --tstack=65536 --root=AUDIT_DIR -o AUDIT_DIR/ChronologyScopeAudit.olean AUDIT_DIR/ChronologyScopeAudit.lean",
+    "replay_inputs": {
+      "negative": {
+        "primary": {
+          "command": "lake env lean -j 1 --tstack=65536 -o OUTPUT/OriginalChronologyEpochControl.olean tests/lean/accept/OriginalChronologyEpochControl.lean",
+          "diagnostics_sha256": "sha256:405611ddc7302182e95c1d3d47694eb135f24e9ca92962d6766608de0651aae9",
+          "named_axioms": {
+            "GeoLean.OriginalChronologyEpochControl.changed_epoch_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:08f1461b287098edfcff988f872ef7ebdba415ea6bb036e0ab6f5ee0b6c08185",
+          "preparation_reference": {
+            "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-negative-fixture.json",
+            "revision": "c52160c7564d16d0884ae998c62e74ac0e0be883",
+            "sha256": "sha256:b94f96393dde4f7551235314ae2417bb8d72e2bef4ac27a4e03ad0dce431fc9f"
+          },
+          "proof": {
+            "path": "tests/lean/accept/OriginalChronologyEpochControl.lean",
+            "sha256": "sha256:1051bc5842bbd8a716d0f69a07751d1b3c90d80552cebc8194fdc7c2e6f00a1f"
+          }
+        }
+      },
+      "positive": {
+        "primary": {
+          "command": "lake env lean -j 1 --tstack=65536 -o OUTPUT/OriginalChronologyTargets.olean tests/lean/accept/OriginalChronologyTargets.lean",
+          "diagnostics_sha256": "sha256:2a3dc092e1d91bd450fceb28a47e6e75472c0ea263ada62baeca0df856013778",
+          "named_axioms": {
+            "GeoLean.OriginalChronologyTargetsFixture.original_roster_exact": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.OriginalChronologyTargetsFixture.original_target_supports": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.OriginalChronologyTargetsFixture.original_targets_exact": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:ab9b96b3f674407be314f38014d187f83ccefc7ad1aa780d30b4407c6f811274",
+          "preparation_reference": {
+            "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-positive-fixture.json",
+            "revision": "edd0a568032be0ff2088ba344f3fe276d9fa353d",
+            "sha256": "sha256:d2b63f954966f6674943492f82e8b53b3f22280ff212d474b7931ad49791e85e"
+          },
+          "proof": {
+            "path": "tests/lean/accept/OriginalChronologyTargets.lean",
+            "sha256": "sha256:fca9b016b7fc139816af53e179b25fbbd835c72220cae95ea667e439ddeee2c1"
+          }
+        }
+      }
+    }
+  },
+  "format": "geolean-w38-original-chronology-target-handoff/1",
+  "geolean_source_revision_and_proof_input": {
+    "formal_audit_record": {
+      "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-audit.json",
+      "revision": "6c3cf782b25eecaf24c072a9b238dfe36c8de68d",
+      "sha256": "sha256:a1ad551c03b15ece98437627b5e06a1e2ce434742853c965f351a19d8f2fd5e5"
+    },
+    "readiness_record": {
+      "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-readiness.json",
+      "revision": "94d9c09cd2a4f660ebfd73c0545d641829c89744",
+      "sha256": "sha256:863fe01eaf228f0b33886b42418a390502f1d022986a11008448a8c8487c9447"
+    },
+    "revision": "c52160c7564d16d0884ae998c62e74ac0e0be883",
+    "source_and_input_sha256": {
+      "lake-manifest.json": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lakefile.toml": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+      "lean-toolchain": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+      "lean/GeoLean/Statistics/E2EChronologyObservations.lean": "sha256:0dd0757bedddd87bd67327438360e9f1ef13f7356b5ae26c86da355ef2aea745",
+      "tests/lean/accept/OriginalChronologyEpochControl.lean": "sha256:1051bc5842bbd8a716d0f69a07751d1b3c90d80552cebc8194fdc7c2e6f00a1f",
+      "tests/lean/accept/OriginalChronologyTargets.lean": "sha256:fca9b016b7fc139816af53e179b25fbbd835c72220cae95ea667e439ddeee2c1"
+    },
+    "verifier_generated_proof_source": {
+      "sha256": "sha256:0782c6d3bca342f80d1a116e0c7e6d3871699683d67790b99cdab67c46b7b9f0",
+      "source": "import GeoLean.Statistics.E2EChronologyObservations\n\nnamespace ChronologyScopeAudit\nopen GeoLean.Statistics.E2EChronologyObservations EpochFrame\nopen GeoLean.Wire\n\ntheorem original_projection_and_support\n    {roster : Roster} {bytes : List UInt8} {limits : Limits} {rows : List AcceptedDate}\n    (accepted : replayOriginalCoordinates roster bytes limits = some rows) :\n    ∃ context, Grammar.ByteDocument bytes context ∧ Grammar.Admissible limits bytes context ∧\n      replay context roster = some (rows.map AcceptedDate.identityProjection) ∧\n      rows.map AcceptedDate.original = roster.rows ∧\n      ∀ row ∈ rows, row.coordinates.bp = originalTarget row.original ∧\n        row.coordinates.ce.realSupport = row.coordinates.bp.realSupport ∧\n        row.coordinates.kiloyear.realSupport = row.coordinates.bp.realSupport ∧\n        row.coordinates.roundtrip.realSupport = row.coordinates.bp.realSupport := by\n  obtain ⟨⟨context, grammar, admissible, replayed⟩, ordered, supports⟩ :=\n    replayOriginalCoordinates_support accepted\n  refine ⟨context, grammar, admissible, ?_, ordered, supports⟩\n  simpa only [replayed, Option.map_some] using (replayCoordinates_projection context roster).symm\n\n#print axioms original_projection_and_support\n#print axioms replayOriginalCoordinates_support\n#print axioms replayCoordinates_projection\n#print axioms DateCoordinates.real_support\n#print axioms DateCoordinates.original_age_law\nend ChronologyScopeAudit\n"
+    }
+  },
+  "input_and_request_identity": {
+    "audited_fixture_inputs": {
+      "tests/fixtures/e2e_observations/chronology.csv": {
+        "path": "tests/fixtures/e2e_observations/chronology.csv",
+        "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+      },
+      "tests/fixtures/e2e_observations/context.json": {
+        "path": "tests/fixtures/e2e_observations/context.json",
+        "sha256": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc"
+      },
+      "tests/fixtures/e2e_observations/protocol.json": {
+        "path": "tests/fixtures/e2e_observations/protocol.json",
+        "sha256": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+      }
+    },
+    "replayed_adverse": {
+      "accepted_request_originals_sha256": {
+        "tests/fixtures/e2e_observations/chronology.csv": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+        "tests/fixtures/e2e_observations/context.json": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc",
+        "tests/fixtures/e2e_observations/protocol.json": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+      },
+      "changed_field": {
+        "changed": "1951/1",
+        "changed_byte_offset_zero_based": 12446,
+        "changed_context_sha256": "sha256:3abd65d0af58576642434cad24c70819c1bda11a50095a42883f101e36326959",
+        "field": "epoch_map.reference_epoch_ce",
+        "original": "1950/1",
+        "original_file": "tests/fixtures/e2e_observations/context.json"
+      },
+      "expected": "The altered context decodes as a valid JSON object and contains the substituted CE epoch. The original chronology roster still reconstructs, and replayOriginalCoordinates rejects the altered context.",
+      "positive_replay": {
+        "path": "release/formal-handoffs/GL-W38-E2E01/local-original-target-positive-replay.json",
+        "sha256": "sha256:86eca51870bfd46620bdaeab6ddb9911fb160f7e8994052d9bab2dd85173a30a"
+      },
+      "refused_request_originals_sha256": {
+        "tests/fixtures/e2e_observations/chronology.csv": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+        "tests/fixtures/e2e_observations/context.json": "sha256:3abd65d0af58576642434cad24c70819c1bda11a50095a42883f101e36326959",
+        "tests/fixtures/e2e_observations/protocol.json": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+      }
+    },
+    "replayed_positive": {
+      "ordered_targets": [
+        {
+          "chronology_id": "fit-age",
+          "partition": "fit",
+          "shared_error_group": "chronology-fit",
+          "supports": {
+            "bp_kiloyear": [
+              "1",
+              "11/10"
+            ],
+            "bp_year": [
+              "1000",
+              "1100"
+            ],
+            "ce_year": [
+              "850",
+              "950"
+            ],
+            "roundtrip_bp_year": [
+              "1000",
+              "1100"
+            ]
+          },
+          "target_identity": "sha256:37886a78c532f4cd5dcba3b5e4e52ac047aecd014bb98a54ddedf29c1eeae846"
+        },
+        {
+          "chronology_id": "calibration-age",
+          "partition": "calibration",
+          "shared_error_group": "chronology-calibration",
+          "supports": {
+            "bp_kiloyear": [
+              "9/10",
+              "1"
+            ],
+            "bp_year": [
+              "900",
+              "1000"
+            ],
+            "ce_year": [
+              "950",
+              "1050"
+            ],
+            "roundtrip_bp_year": [
+              "900",
+              "1000"
+            ]
+          },
+          "target_identity": "sha256:4b6aa668dbda4087ba7354069132541040b4f6579983df1eec5d1432b053e495"
+        },
+        {
+          "chronology_id": "confirmation-age",
+          "partition": "confirmation",
+          "shared_error_group": "chronology-confirmation",
+          "supports": {
+            "bp_kiloyear": [
+              "4/5",
+              "9/10"
+            ],
+            "bp_year": [
+              "800",
+              "900"
+            ],
+            "ce_year": [
+              "1050",
+              "1150"
+            ],
+            "roundtrip_bp_year": [
+              "800",
+              "900"
+            ]
+          },
+          "target_identity": "sha256:4e738a22e58b0b001662ec706b0666afbc22fda59ab2a601de04672edb6d8bed"
+        }
+      ],
+      "real_support": "The CE, BP kiloyear and round-trip BP real supports agree with the original BP support for each retained date."
+    }
+  },
+  "known_limits": [
+    "This formal publication binds the archived checked inputs and GeoLean proof candidate. The consumer is responsible for a fresh replay on the independently selected installed candidate and all field approvals."
+  ],
+  "named_axiom_audit": {
+    "fixture_replays": {
+      "GeoLean.OriginalChronologyEpochControl.changed_epoch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalChronologyTargetsFixture.original_roster_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalChronologyTargetsFixture.original_target_supports": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalChronologyTargetsFixture.original_targets_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "formal_statement": {
+      "ChronologyScopeAudit.original_projection_and_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.original_age_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.real_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayCoordinates_projection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayOriginalCoordinates_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "requirement_or_profile": {
+    "check": "W38-E2E01",
+    "formal_scope": "Preserve the original chronology name, partition, shared-error group, target identity and actual real support through all checked coordinate representations.",
+    "manifest": {
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "revision": "9fe156845ba3aef4335b8bb73eda83a6a62e4b53",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "requirement": "Bind this example to existing scientific contexts: physical and nondimensional time, BP/CE and age uncertainty, space/mesh/field units, parameters/laws, observation support and target. Provide actual interpretation/transport for the selected equations and quantities. All producers and statistical claims consume the same canonical identities; no fresh standalone type system.",
+    "requirement_record": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "revision": "944afe4f6b00b1f1b5e901461353add0f1a34399",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "task": "GL-W38-E2E01-HANDOFF",
+  "upstream_handoffs": [
+    {
+      "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+        "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+        "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f"
+      },
+      "formal_proof_candidate": "d38dab9eef34f09542d71dd7f8966c223ae5d4d6",
+      "matching_imports_sha256": {
+        "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "GeoLean/Wire/Scientific/Claims/ClaimCompleteness": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de",
+        "GeoLean/Wire/Scientific/Claims/ClaimContexts": "sha256:6ca89115d3655252f78ef2d96169e6cea858dfcd22049805c8ceed759cfd14f3",
+        "GeoLean/Wire/Scientific/Claims/ClaimSyntax": "sha256:588c43606ae9235ea510674fc2d3829821d795d8eba47bcc756e7986004dd251",
+        "GeoLean/Wire/Scientific/Claims/ClaimTerms": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163",
+        "GeoLean/Wire/Scientific/Claims/CoreAtoms": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d",
+        "GeoLean/Wire/Scientific/Claims/PropositionElaboration": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb",
+        "GeoLean/Wire/Scientific/TermWire": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+        "GeoLean/Wire/Scientific/Terms": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+      },
+      "measured_compatible_objects_reported_by_audit": [],
+      "other_upstream_objects": [],
+      "task": "GL-W04-A01-HANDOFF"
+    }
+  ]
+}
