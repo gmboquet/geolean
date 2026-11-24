@@ -1,0 +1,62 @@
+{
+  "control": {
+    "bytes": 600,
+    "path": "tests/fixtures/river_formation_r02_network_sediment/unregistered-receiver-v1.json",
+    "sha256": "sha256:f603b720088d8fb9b1a4cebd0652d401054d182939c09f5e679156e7f3906063"
+  },
+  "expected": {
+    "accepted_under_original": false,
+    "accepted_under_reselection": false,
+    "receiver_registered": false,
+    "recomputed_network_residual_kg": -6,
+    "same_roster_fluxes_stocks_and_transfer_masses": true
+  },
+  "format": "geolean-local-river-formation-r02-network-sediment-negative-fixture/1",
+  "originals": {
+    "bytes": 1877,
+    "path": "tests/fixtures/river_formation_r02_network_sediment/network-v1.json",
+    "sha256": "sha256:bac097463c196d9ac3146784e2bd405d79704bd465bb93a833cb1ac716ddd763"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-negative.log",
+      "bytes": 397,
+      "sha256": "sha256:86ffd898c9a4489ab1d9b79841656ee52674824618a60dba99e9e3baddf91238"
+    },
+    "named_axioms": {
+      "GeoLean.NetworkSedimentFixture.outside_receiver_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.NetworkSedimentFixture.outside_receiver_refused_under_reselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.NetworkSedimentFixture.recomputed_report_keeps_original_roster_and_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "NetworkSedimentFixtureNegative.olean",
+      "bytes": 80720,
+      "sha256": "sha256:569f18f4aa2dd70d26f1b45dcb0b7f394189b76b8badd957d0646c6bc8928b12"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 1697,
+    "path": "tests/lean/support/river_formation_r02_network_sediment/NetworkSedimentFixtureNegative.lean",
+    "sha256": "sha256:817aa3d1939477787f88a038776b982575c6d6d52367f7c697f899081bdf3bc5"
+  },
+  "scope": {
+    "bytes": 3021,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R02/local-network-sediment-scope.json",
+    "sha256": "sha256:75d4ab81943531df8718b2bf4ff74a238e9dc2d18b2fb4a4a81eaf0fdaa2daeb"
+  },
+  "scope_note": "The modified outgoing face still debits its donor and has no registered receiver to credit. The altered arithmetic is exact under that incomplete roster, and the registered network check refuses it.",
+  "task": "GL-PILOT-RIVER_FORMATION-R02-FIXTURE-NEGATIVE"
+}
