@@ -1,0 +1,82 @@
+{
+  "base_revision": "cfb98170f72f91eaa367c20af266c7c69173972b",
+  "continuation": {
+    "action": "Induct on the initialized declaration prefix to prove that initialization of an appended list first runs the prefix, then runs the suffix from the returned state on success. At the designated let binding apply the failing evalExpr premise and reduce the failing EvalM bind in execute. Preserve the failure, recorded steps and full trace without changing the evaluator.",
+    "build_command": "lake build +GeoLean.Language.V1.RuntimeSemantics +GeoLean.Language.V1.RuntimeProofs",
+    "depends_on": [
+      "GL-W39-LANG02-SCOPE"
+    ],
+    "expected": "Build GeoLean.Language.V1.RuntimeSemantics.execute_retains_initializer_failure. Add the named axiom audit alongside the scoped runtime controls at the audit stage.",
+    "source": "lean/GeoLean/Language/V1/RuntimeSemantics.lean",
+    "task": "GL-W39-LANG02-CHANGE-01"
+  },
+  "depends_on": [],
+  "fixtures": {
+    "negative": {
+      "expected": "Refuse a result that drops the failed-call event while retaining the failure and step count, and a forged successful result for the same accepted module. On the same program set maxSteps to seven and check an explicit RESOURCE_LIMIT at the denominator span with eight steps and the same trace pattern carrying RESOURCE_LIMIT instead of DIVISION_BY_ZERO.",
+      "task": "GL-W39-LANG02-FIXTURE-NEGATIVE"
+    },
+    "positive": {
+      "expected": "Construct an earlier scalar binding, a declared nonrecursive function that returns its argument divided by zero, a global initializer that calls it, and a later scalar binding. Check the exact DIVISION_BY_ZERO outcome at the division span, eight execution steps, and the three ordered events for the earlier binding, attempted call and failed call. The later binding contributes no event.",
+      "task": "GL-W39-LANG02-FIXTURE-POSITIVE"
+    },
+    "reference_controls": {
+      "declarations": [
+        "GeoLean.Language.V1.RuntimeProofs.function_trace_retained",
+        "GeoLean.Language.V1.RuntimeProofs.division_failure_retained",
+        "GeoLean.Language.V1.RuntimeProofs.zero_step_budget"
+      ],
+      "source": "lean/GeoLean/Language/V1/RuntimeProofs.lean"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_contract": {
+    "admission": "The runtime consumes one admitted RuntimeSemantics.Module, a requested global binding and explicit Limits. Module.Valid requires the declared source digest and byte count on every bounded span. The selected fragment uses exact scalars, dimensioned quantities, booleans, conditionals, immutable source-ordered bindings and direct nonrecursive pure calls.",
+    "language_source_version": "1.0",
+    "language_specification": "SCL-1.0-DRAFT-6",
+    "observation": "ExecutionResult compares the complete Outcome, exact step count and ordered TraceEvent list. A Failure retains its code, message and source span. Runtime RESOURCE_LIMIT and internal NATIVE_FUEL_EXHAUSTED remain distinct.",
+    "planning_contract": "scicert-scientific-language-plan/0.1"
+  },
+  "proposition": {
+    "name": "GeoLean.Language.V1.RuntimeSemantics.execute_retains_initializer_failure",
+    "proof_inputs": [
+      "GeoLean.Language.V1.RuntimeSemantics.initializeGlobals",
+      "GeoLean.Language.V1.RuntimeSemantics.evalExpr",
+      "GeoLean.Language.V1.RuntimeSemantics.execute",
+      "GeoLean.Language.V1.RuntimeSemantics.ExecutionResult"
+    ],
+    "statement": "For every module, runtime limits, result binding, declaration prefix, next let binding and suffix, suppose module.Valid = true and module.declarations = prefix ++ [Declaration.letBinding span name expr] ++ suffix. If initializeGlobals module limits prefix {} = Result.success () before and evalExpr module limits (limits.maxSteps + 8) [] expr before = Result.failure failure after, then execute module resultBinding limits = ⟨Outcome.failure failure, after.steps, after.trace⟩. The later declarations and result lookup contribute no observation.",
+    "status": "selected for CHANGE-01"
+  },
+  "remaining_obligations": [
+    "SciCert PP02 must supply the selected 1.0 source originals, typed program, exact runtime limits, runtime and module versions, observable outcome and trace, plus the approved environment through the proof request and original-input publication. The host bridge currently supplies original-byte identity, AST construction and literal decoding.",
+    "This selected theorem leaves general progress and preservation, denotational correspondence, stochastic laws, solver and scheduler effects, and scientific authority to the remaining W39-LANG02 tasks. DF02, DF04 and SCL-112, SCL-113, SCL-115 and SCL-118 remain open."
+  ],
+  "scope": "Select preservation of the first failing global initializer and its exact attempted-call trace in the bounded deterministic reference runtime.",
+  "source": "lean/GeoLean/Language/V1/RuntimeSemantics.lean",
+  "source_and_contract_sha256": {
+    "lean/GeoLean/Language/V1/RuntimeProofs.lean": "sha256:4e5192b8f75b887bc33890231df7e786f1975c383d45808d47508d0d9f922a19",
+    "lean/GeoLean/Language/V1/RuntimeSemantics.lean": "sha256:de780b1487dd810105778543512bc76efe4d541a9849407eb15960a84124d62b",
+    "provenance/scicert-formal-task-handoffs.json": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e",
+    "provenance/scicert-plan/contracts/scientific-language.json": "sha256:69d56df9f83cc3b2255b8429a55c2b0b51f17465d26b60febb8c7b050858da7a",
+    "provenance/scicert-plan/docs/scientific-language.md": "sha256:138e5a706be3d97865eba7f36d0df63ba944589938f3b3a0facb81711e358aa9",
+    "provenance/scicert-plan/docs/work-packages/02.md": "sha256:a74839a9a0d6463ad61952771d292bf57b2b2dc8aabd0cb09f0e374c1b82e7f5",
+    "release/formal-handoffs/GL-W06/exact-method-handoff.json": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480",
+    "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+  },
+  "task": "GL-W39-LANG02-SCOPE",
+  "upstream_roots": {
+    "candidate_handoffs": {
+      "GL-W06-HANDOFF": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+      "GL-W07-A01-HANDOFF": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json"
+    },
+    "candidate_inputs": [
+      "PROOF-REQUEST-W39-LANG02",
+      "W39-LANG02-PUBLISH-INPUTS"
+    ],
+    "replay_audits": [
+      "GL-W06-AUDIT",
+      "GL-W07-A01-AUDIT"
+    ]
+  }
+}
