@@ -110,6 +110,69 @@ theorem AuthorityOperation.path_retains_empirical_scope {source destination : Au
     have previous := accepted.retains_empirical_premise retained.1
     exact ⟨previous, accepted.2.1.2 (List.ne_nil_of_mem previous)⟩
 
+/-- Exact scope of a scientific claim expressed in one selected output coordinate. -/
+structure ScientificTransportScope where
+  unit : SourceIndex
+  dimension : GeoLean.Dimension
+  model : SourceIndex
+  law : SourceIndex
+  world : SourceIndex
+  conditioning : SourceIndex
+  authority : AuthorityReceipt
+  deriving DecidableEq
+
+structure ScientificTransportBounds where
+  failure : ℚ
+  error : ℚ
+  deriving DecidableEq
+
+/-- A carried upper bound may widen within the independently approved cap. -/
+def ScientificTransportBounds.Conservative (source destination approved : ScientificTransportBounds) : Prop :=
+  (0 ≤ source.failure ∧ source.failure ≤ destination.failure ∧
+    destination.failure ≤ approved.failure ∧ approved.failure ≤ 1) ∧
+  (0 ≤ source.error ∧ source.error ≤ destination.error ∧ destination.error ≤ approved.error)
+
+instance (source destination approved : ScientificTransportBounds) :
+    Decidable (source.Conservative destination approved) := by
+  unfold ScientificTransportBounds.Conservative
+  infer_instance
+
+structure ScientificTransportReceipt where
+  scope : ScientificTransportScope
+  bounds : ScientificTransportBounds
+
+def ScientificTransportReceipt.Admissible (source destination : ScientificTransportReceipt)
+    (approved : ScientificTransportBounds) : Prop :=
+  source.scope = destination.scope ∧ source.scope.authority.Valid ∧
+    source.bounds.Conservative destination.bounds approved
+
+instance (source destination : ScientificTransportReceipt) (approved : ScientificTransportBounds) :
+    Decidable (source.Admissible destination approved) := by
+  unfold ScientificTransportReceipt.Admissible
+  infer_instance
+
+def ScientificTransportReceipt.check (source destination : ScientificTransportReceipt)
+    (approved : ScientificTransportBounds) : Bool :=
+  decide (source.Admissible destination approved)
+
+theorem ScientificTransportReceipt.check_accepts {source destination : ScientificTransportReceipt}
+    {approved : ScientificTransportBounds} :
+    source.check destination approved = true ↔ source.Admissible destination approved := by
+  simp [check]
+
+/-- Carry the established bounds on the same scoped quantities into an admitted destination. -/
+theorem ScientificTransportReceipt.check_preserves_claim {source destination : ScientificTransportReceipt}
+    {approved : ScientificTransportBounds} {failureProbability absoluteError : ℚ}
+    (accepted : source.check destination approved = true)
+    (failure : failureProbability ≤ source.bounds.failure) (error : absoluteError ≤ source.bounds.error) :
+    destination.scope = source.scope ∧ destination.scope.authority.Valid ∧
+      (failureProbability ≤ destination.bounds.failure ∧ destination.bounds.failure ≤ approved.failure) ∧
+      (absoluteError ≤ destination.bounds.error ∧ destination.bounds.error ≤ approved.error) := by
+  obtain ⟨same, valid, ⟨_, failureWidens, failureCapped, _⟩, ⟨_, errorWidens, errorCapped⟩⟩ :=
+    check_accepts.mp accepted
+  exact ⟨same.symm, same ▸ valid, ⟨failure.trans failureWidens, failureCapped⟩,
+    ⟨error.trans errorWidens, errorCapped⟩⟩
+
 inductive ProfileOrigin where
   | builtIn | independent
   deriving DecidableEq
@@ -446,6 +509,8 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms AuthorityOperation.check_accepts
 #print axioms AuthorityOperation.Admissible.retains_empirical_premise
 #print axioms AuthorityOperation.path_retains_empirical_scope
+#print axioms ScientificTransportReceipt.check_accepts
+#print axioms ScientificTransportReceipt.check_preserves_claim
 #print axioms profileOrigin_preserves_admission
 #print axioms ProfileAdmission.check_accepts
 #print axioms ProfileAdmission.check_preserves_origin
