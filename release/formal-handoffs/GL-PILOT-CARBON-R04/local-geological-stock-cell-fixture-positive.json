@@ -1,0 +1,93 @@
+{
+  "application_boundary": "These synthetic originals exercise the committed geological transfer materials and receiver wires and FIT_ONLY host projection. They establish neither adopted geological observations nor the full R04 stock endpoint.",
+  "audit_log_sha256": "sha256:ca9be015076a43e679f030309a279a86777873787205b5cb70699c0c3b74a4f4",
+  "candidate": "85dc8852c828fd676408d83ad813a5858b4f6d48",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_LIB/GeoLean/Carbon/R04/GeologicalStockCellFixture.olean",
+    "release/formal-handoffs/GL-PILOT-CARBON-R04/fixtures/GeologicalStockCellFixture.lean"
+  ],
+  "depends_on": [
+    "GL-PILOT-CARBON-R04-SCOPE"
+  ],
+  "fixture": "release/formal-handoffs/GL-PILOT-CARBON-R04/fixtures/GeologicalStockCellFixture.lean",
+  "fixture_object_sha256": "sha256:3556941f61b5388108e402e734b1d23b5383fa8d294193cde0c07df6ecc9828c",
+  "fixture_stdout": "GeoLean.Carbon.R04.GeologicalStockCellFixture.Outcome.accepted [43, 31, 37] (some (31, 43))\n",
+  "independent_expected": {
+    "calibration_cell": 3,
+    "durations_bp_years": [
+      "20/1",
+      "14/1",
+      "17/1"
+    ],
+    "history": "test-history",
+    "ordered_retained_carbon_kg": [
+      "43/1",
+      "31/1",
+      "37/1"
+    ],
+    "whole_cell_band_carbon_kg": [
+      "31/1",
+      "43/1"
+    ]
+  },
+  "named_source_audit": {
+    "GeoLean.Carbon.R04.GeologicalStockCell.Checked.retainedCarbon_enclosed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Carbon.R04.GeologicalStockCell.StockLaw.encloses_fit_cell": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_exit": 0,
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-CARBON-R04/fixtures/GeologicalStockCellFixture.lean": {
+      "bytes": 1700,
+      "sha256": "sha256:c52a432b8114c32008d81aabd458c09a171d7c52544e7c582ffa544df52e4aa7"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R04/fixtures/fit-projection.json": {
+      "bytes": 1290,
+      "sha256": "sha256:29a695b77a50960348561798772b25c0e82385338765d3e0d7f6f116f9e9dac2"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R04/fixtures/materials.json": {
+      "bytes": 344,
+      "sha256": "sha256:bc7d8cfa3c4979cd353e419fa9699317f2580147d68786a7485ef342505e81ec"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R04/fixtures/receiver.json": {
+      "bytes": 1233,
+      "sha256": "sha256:14df1d63a4340001bd25e628308d246454eb83c6d1ae6688315c1df52ca475b1"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R04/fixtures/transfer-request.json": {
+      "bytes": 561,
+      "sha256": "sha256:ed5ec42e19b2283daed34c29c661bdc4ed42a2c51912b50cdb3852153d7dd4cf"
+    }
+  },
+  "runtime_guard": "ordered carbon [43,31,37] kg-C with band [31,43] kg-C",
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-CARBON-R04/local-geological-stock-cell-scope.json",
+    "revision": "f94c479ec6fe2b0d8c6c49036a8bbc1f6e91e97c",
+    "sha256": "sha256:a3211b7736fb23fcc2d9a41c6314663581b5dc29ecea765bc6f526b2fefc55ff",
+    "task": "GL-PILOT-CARBON-R04-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "task": "GL-PILOT-CARBON-R04-FIXTURE-POSITIVE"
+}
