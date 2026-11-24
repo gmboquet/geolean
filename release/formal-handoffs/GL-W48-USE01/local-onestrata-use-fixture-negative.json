@@ -1,0 +1,91 @@
+{
+  "depends_on": [
+    "GL-W48-USE01-SCOPE"
+  ],
+  "expected": "The changed original still decodes as well-formed CSV. The selected OneStrata section still binds. The reference bind rejects the changed archive digest.",
+  "fixture": {
+    "command": "lake --no-ansi env sh -c 'export LEAN_PATH=\"$1:$LEAN_PATH\"; lean -j 1 --tstack=65536 -M 24576 --root=\"$1\" -o \"$1/OneStrataArchiveNegative.olean\" \"$1/OneStrataArchiveNegative.lean\"' _ \"$FIXTURE\"",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "environment_manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "named_axioms": {
+      "GeoLean.Proof.OneStrataReference.CheckedReference.disclosure_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "run_diagnostics_sha256": "sha256:2660f6b795605ea6395aa8a9322771fab7c4b8ecda0cf7f8562068b8896dc48e",
+    "run_object_sha256": "sha256:51a52f335eb62f9d835900e47dd7a674b921d70c6ea7e403bd830eb31f416aa8",
+    "source": {
+      "bytes": 976,
+      "path": "release/formal-handoffs/GL-W48-USE01/fixtures/OneStrataArchiveNegative.lean",
+      "sha256": "sha256:c1bf1548e1a3fff2d264cc9d94a198533aca15d42ab8603e0d2c393db68932fe"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "mutation": {
+    "base_sha256": "sha256:4f22da968ae738853da794318e01c9c14d7c3c00db70f0e56ec70d09d560600f",
+    "field": "Bed 22 analytical_2sigma_ma",
+    "file": "meishan_ash_beds.csv",
+    "mutated_sha256": "sha256:425edc24e132c8b914ecce1197ba4c6d6b05c84427b4f7634eb6e6387ff873d6",
+    "new_byte": 49,
+    "offset_from_zero": 121,
+    "old_byte": 48,
+    "previous": "0.060",
+    "replacement": "0.061",
+    "request_changed": false
+  },
+  "next": "Compile the positive fixture first and retain its object in \"$FIXTURE\". Perform the registered REPLAY-NEGATIVE after REPLAY-POSITIVE.",
+  "positive_fixture": {
+    "bytes": 4847,
+    "path": "release/formal-handoffs/GL-W48-USE01/local-onestrata-use-fixture-positive.json",
+    "sha256": "sha256:46309aea572660225edfda15dcdda1e16bea377d9d713d23ad2073bc74da6ed5"
+  },
+  "scope": "Fixed archived development fixture. Recorded expected comparisons concern the archived original disclosure and leave genuine scientific independence and installed delivery open.",
+  "scoped_selection": {
+    "bytes": 6044,
+    "path": "release/formal-handoffs/GL-W48-USE01/local-onestrata-use-scope.json",
+    "sha256": "sha256:dc7baa7e7bc9f5d160b08e9e050fb9ca980ee6260419f44c278b600ce93c0657"
+  },
+  "staging": {
+    "inputs": {
+      "meishan_ash_beds.csv": {
+        "bytes": 286,
+        "path": "examples/onestrata/reference/meishan_ash_beds.csv",
+        "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+        "sha256": "sha256:4f22da968ae738853da794318e01c9c14d7c3c00db70f0e56ec70d09d560600f"
+      },
+      "metadata.json": {
+        "bytes": 4526,
+        "path": "examples/onestrata/metadata.json",
+        "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+        "sha256": "sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5"
+      },
+      "precomputed.json": {
+        "bytes": 39380,
+        "path": "examples/onestrata/precomputed.json",
+        "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+        "sha256": "sha256:1c3af7cbb52ac37a6acded134ecb4216a268f94af3499bd83affcf675d533f87"
+      },
+      "section-request.json": {
+        "bytes": 365,
+        "path": "examples/onestrata/section-request.json",
+        "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+        "sha256": "sha256:018b956f5ff487a8d76f3bd3039bef830e79ff30b557c8f224a5eaf1e55776fe"
+      }
+    },
+    "instructions": "For each input, read the exact path at its recorded commit using git -C \"$SCICERT\" show \"$REVISION:$PATH_IN_REPO\". Save it in \"$FIXTURE\" under its recorded filename and verify byte length and SHA-256 before compiling from the pinned GeoLean lake environment.",
+    "original_repo": "SciCert",
+    "source_build": "lake --no-ansi build +GeoLean.Proof.OneStrataReference"
+  },
+  "task": "GL-W48-USE01-FIXTURE-NEGATIVE"
+}
