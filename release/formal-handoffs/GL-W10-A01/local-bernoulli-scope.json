@@ -1,0 +1,51 @@
+{
+  "candidate_revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+  "coordinate_kernel": {
+    "bytes": 7849,
+    "path": "lean/GeoLean/General/SolverCertificates.lean",
+    "revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+    "sha256": "sha256:1fc89a4a1ead3cddddec2466c40fe50675aaaf208908c02aacac0ffc34376a04"
+  },
+  "decision": "Expose the phase evidence already implemented in the immutable typed Bernoulli candidate. No change to the published report format or dependent upstream identities.",
+  "fixed_fixture": {
+    "bytes": 5286,
+    "path": "tests/lean/accept/SourceBernoulliEnclosure.lean",
+    "revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+    "sha256": "sha256:a51f6490b78224f4a9d100f2b0fb10f14b6901bb83c08e7ad0dc18d4a015c5be"
+  },
+  "format": "geolean-w10-bernoulli-scope/1",
+  "limits": [
+    "The coordinate and stability witness must be for the resolved source model.",
+    "The report checker checks the declared fixed roster, order, sealed flag and rational arithmetic. Its premises do not authenticate a sampling run."
+  ],
+  "published_source": {
+    "bytes": 27443,
+    "path": "release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json",
+    "revision": "2052efbca4329e5bd3453752f5f2917aa1f00362",
+    "sha256": "sha256:da413f0cb1a1d116c5e8452882c30514199b3c535ad52be1f0087ca6f764e3e4"
+  },
+  "scope": {
+    "check": "W10-A01",
+    "formal_scope": "Prove QoI and pointwise enclosures from checked stability and residuals.",
+    "linear_certificate_profile": "coordinate-qoi/v1",
+    "manifest": {
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "procedure_profile": "enclosed-bernoulli-mean/v1",
+    "requirement": "Recompute both Bernoulli input enclosures and sealed exact-rational reports with success and failure. Reject a narrowed fallback and support declarations that omit either true value.",
+    "requirement_record": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "selected_statements": [
+    "GeoLean.General.coordinate_enclosure",
+    "GeoLean.Scientific.Methods.RecordedReportCertificate.observed_interval",
+    "GeoLean.Scientific.Methods.RecordedReportCertificate.support",
+    "GeoLean.Scientific.Methods.certifyEnclosureSupport",
+    "GeoLean.Scientific.Methods.pointwiseBounds_sound",
+    "GeoLean.Scientific.Methods.pointwise_from_coordinate"
+  ],
+  "task": "GL-W10-A01-SCOPE"
+}
