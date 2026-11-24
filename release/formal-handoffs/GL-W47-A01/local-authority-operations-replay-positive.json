@@ -1,0 +1,434 @@
+{
+  "builds": [
+    {
+      "command": "\"$LAKE\" build +GeoLean.General.AuthorityEffects",
+      "exit_code": 0,
+      "log_sha256": "sha256:20cf1095357c0e62652abbaf8ce1306b9bca1870f20824ac0d36f63362872837",
+      "module": "GeoLean.General.AuthorityEffects"
+    },
+    {
+      "command": "\"$LAKE\" build +GeoLean.Historical.IdentificationWarrant",
+      "exit_code": 0,
+      "log_sha256": "sha256:e67552a59436490702c5e978b29f1040ba5317bf5ab50375e20279b7477763be",
+      "module": "GeoLean.Historical.IdentificationWarrant"
+    }
+  ],
+  "candidate_revision": "32d9369408ee8d7a42799aa438bb95c56d44df51",
+  "contract": "geolean-authority-operation/1",
+  "depends_on": [
+    "GL-W47-A01-READY",
+    "GL-W47-A01-FIXTURE-POSITIVE",
+    "GL-W07-A01-AUDIT",
+    "GL-W38-A02-AUDIT"
+  ],
+  "environment_sha256": "sha256:d0e765eaa31cc0aba4fb15caede3acca5678af578885cf5f631357f9b0a721de",
+  "fixture": {
+    "input_pins": {
+      "conclusion": {
+        "bytes": 39,
+        "exact_synthetic_preimage": "synthetic physical discrepancy claim v1",
+        "sha256": "sha256:d974a24e00eec0453fb2e5e3ec7750346133f25f3b41d6da82acbda3bfa4c9e1"
+      },
+      "gauge": {
+        "bytes": 30,
+        "exact_synthetic_preimage": "synthetic gauge observation v1",
+        "sha256": "sha256:536b069e04e6cf92fe539cdba76cf7e88e0f804339914567c78efac172bc5f7c"
+      },
+      "survey": {
+        "bytes": 31,
+        "exact_synthetic_preimage": "synthetic survey observation v1",
+        "sha256": "sha256:552797cbd3d86dc4a6f9b3d9a479ec7f42dbed045b0160a965c72a4fc5004a82"
+      }
+    },
+    "path": "tests/lean/accept/AuthorityTransport.lean",
+    "receipt": {
+      "path": "release/formal-handoffs/GL-W47-A01/local-authority-operations-fixture-positive.json",
+      "revision": "2ded81577f44a37f38f4cbc4b9ad95dca038e11b",
+      "sha256": "sha256:3db135c6d423427d7b109945f82841db49ea14923c24fafd5161153f88eb0123",
+      "task": "GL-W47-A01-FIXTURE-POSITIVE"
+    },
+    "required_names": [
+      "GeoLean.AuthorityTransportFixture.exact_operation_sequence_accepted",
+      "GeoLean.AuthorityTransportFixture.each_operation_accepts_the_unchanged_receipt",
+      "GeoLean.AuthorityTransportFixture.original_empirical_authority_retained"
+    ],
+    "sha256": "sha256:929d694ef73c9bd7d0fb28fd21dd699385506cd499c66ca3421031e248777e74"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "identification_regression": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/AuthorityIdentification.olean\" tests/lean/accept/IdentificationWarrant.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:cd5e9d8c5bd4c701ea95327917f41dab7455a12494a5ef67ea4db0fcbbc69607",
+    "named_axioms": {
+      "IdentificationWarrantFixture.ambiguous_set_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.causal_overclaim_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_has_no_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.point_authority_refused_when_both_worlds_realize_targets": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.reused_fit_source_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.unsupported_point_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:a7769c70430eb834e5cc0cb5e1dbc704e884214dce967b4d91e4c42c0abdd5db",
+    "path": "tests/lean/accept/IdentificationWarrant.lean",
+    "source_sha256": "sha256:d965c7e5b71379b54f38157982374a6c0ed4404e22016b0557a23fa2e5e3807f"
+  },
+  "observed": {
+    "conclusion_pin": "conclusion",
+    "mathematical_authority": false,
+    "operations": [
+      {
+        "accepted": true,
+        "operation": "cut"
+      },
+      {
+        "accepted": true,
+        "operation": "cache"
+      },
+      {
+        "accepted": true,
+        "operation": "extension"
+      },
+      {
+        "accepted": true,
+        "operation": "sourceMigration"
+      }
+    ],
+    "receipt_sequence": [
+      {
+        "authority": "empirical",
+        "premises": [
+          "gauge"
+        ]
+      },
+      {
+        "authority": "review",
+        "premises": [
+          "gauge"
+        ]
+      },
+      {
+        "authority": "review",
+        "premises": [
+          "gauge"
+        ]
+      },
+      {
+        "authority": "operational",
+        "premises": [
+          "gauge",
+          "survey"
+        ]
+      },
+      {
+        "authority": "operational",
+        "premises": [
+          "gauge",
+          "survey"
+        ]
+      }
+    ],
+    "unconditional_physical": false
+  },
+  "predecessor_audits": {
+    "GL-W07-A01-AUDIT": {
+      "application": "The archived checked circular cut retains its source-bound hypothesis. The authority projection continues to carry an independently selected empirical premise through every checked operation.",
+      "audit_entry": "formal_audit",
+      "evidence_sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f",
+      "method_original_source": "sha256:f5ede9b690847b771531478f05630dc3f0e98a69962997ed43dd2f3eee37ae1b",
+      "named_axioms": {
+        "GeoLean.AssumptionKernel.checkedCircularSource": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.AssumptionKernel.circularContextRetained": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+      "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+      "source_revision": "3e8f5d8ee7583e86fc15c07aa33175dadbd373d1",
+      "verified_executions": {
+        "accepted": 5,
+        "rejected": 8
+      }
+    },
+    "GL-W38-A02-AUDIT": {
+      "application": "The audited target/world discipline requires actual supports and selected premises. A retained operation projection cannot supply world applicability on its own.",
+      "audit_entry": "scoped_audit",
+      "evidence_sha256": "sha256:7349b9c79bf476757847bf77b8d20c19d44373e121f1c70634dfc6b8dd99662c",
+      "named_axioms": {
+        "GeoLean.VariationalTargetSignature.actualState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.distinctOutputs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.noSolution": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.worldOutput": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.worldState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W38-A02/local-variational-target.json",
+      "revision": "0de7d18447385baf743359dc3c4c4a387d90725c",
+      "same_declarations_in_current_scientific_types": {
+        "def TargetMode.Valid": "sha256:33abf7348e1b0a3f9ff4c44751436110be6be9125f76d2622278c8538facebd7",
+        "theorem ResolvedVariationalTarget.nonunique_requires_setValued": "sha256:e00e8a6fc9418d6b43f365af1f42d63cf03c75dbf0836a77e323979ddc8a2fca"
+      },
+      "signature_sha256": "sha256:d9ae0aec900736f10f78f3c7884d6db54cd76b5bdd25d76ede2e6acc201a1404",
+      "source_revision": "4d857080108ebdaa0022b30b16ab3d65027d4bbc"
+    }
+  },
+  "proof": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/AuthorityPositive.olean\" tests/lean/accept/AuthorityTransport.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:512c1fdd7a9c7bd300793baeeafdda0105e17395cdc4638a8ab8e0aecd306da6",
+    "named_axioms": {
+      "GeoLean.AuthorityTransportFixture.each_operation_accepts_the_unchanged_receipt": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.exact_operation_sequence_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.original_empirical_authority_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:2a2b0725cc45c05eaecd5338a3bfb5a06b2939e472ea3a01f54577729272aeef",
+    "path": "tests/lean/accept/AuthorityTransport.lean",
+    "source_sha256": "sha256:929d694ef73c9bd7d0fb28fd21dd699385506cd499c66ca3421031e248777e74"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W47-A01/local-authority-operations-ready.json",
+    "revision": "4cc9afab57cffa6f05cba8e6d3522acbdd7978d2",
+    "sha256": "sha256:30778b25422d3e66f6b243cffa3adfd9bccb52cb715eb5dc1f9aa0bd13c2a722",
+    "task": "GL-W47-A01-READY"
+  },
+  "remaining": [
+    "Independent selection and authentication of the original conclusion, complete empirical premise lineage and scientific justification for the physical premise.",
+    "An adopted production route must bind this exact scoped projection to the checked cut, cache, extension or migration and retain the relevant environment and source identities.",
+    "Same-candidate GL-W07-A01 and GL-W38-A02 handoffs and independent installed replay."
+  ],
+  "source_audit": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/AuthorityDeclarations.olean\" .lake/w47-a01/AuthorityDeclarations.lean",
+    "declaration_signatures": "GeoLean.General.AuthorityOperation.Admissible.retains_empirical_premise {operation : GeoLean.General.AuthorityOperation}\n  {source destination : GeoLean.General.AuthorityReceipt} {premise : GeoLean.General.SourceIndex}\n  (accepted : operation.Admissible source destination) (member : premise ∈ source.empiricalPremises) :\n  premise ∈ destination.empiricalPremises\nGeoLean.General.AuthorityOperation.check_accepts {operation : GeoLean.General.AuthorityOperation}\n  {source destination : GeoLean.General.AuthorityReceipt} :\n  operation.check source destination = true ↔ operation.Admissible source destination\nGeoLean.General.AuthorityOperation.path_retains_empirical_scope {source destination : GeoLean.General.AuthorityReceipt}\n  (path :\n    Relation.ReflTransGen (fun previous next => ∃ operation, operation.Admissible previous next) source destination)\n  (valid : source.Valid) {premise : GeoLean.General.SourceIndex} (member : premise ∈ source.empiricalPremises) :\n  premise ∈ destination.empiricalPremises ∧\n    destination.authority ≠ GeoLean.General.Authority.mathematical ∧ destination.unconditionalPhysical = false\nGeoLean.General.empirical_cut_cannot_create_mathematical_authority (transport : GeoLean.General.ScientificTransport)\n  (conservative : GeoLean.General.ConservativeTransport transport)\n  (empirical : transport.sourceAuthority = GeoLean.General.Authority.empirical) :\n  transport.destinationAuthority ≠ GeoLean.General.Authority.mathematical",
+    "exit_code": 0,
+    "log_sha256": "sha256:1a5b159513625fb599f06105445b649649145c60e4a0b6917a8c94daf88a0a65",
+    "named_axioms": {
+      "GeoLean.General.AuthorityOperation.Admissible.retains_empirical_premise": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.AuthorityOperation.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.AuthorityOperation.path_retains_empirical_scope": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.empirical_cut_cannot_create_mathematical_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:eeea864e8f853262000919a79992f6eeb3f3b2d365888cd53f9705c23aa4ee91",
+    "source": "import GeoLean.General.AuthorityEffects\n\n#check GeoLean.General.AuthorityOperation.Admissible.retains_empirical_premise\n#check GeoLean.General.AuthorityOperation.check_accepts\n#check GeoLean.General.AuthorityOperation.path_retains_empirical_scope\n#check GeoLean.General.empirical_cut_cannot_create_mathematical_authority\n\n#print axioms GeoLean.General.AuthorityOperation.Admissible.retains_empirical_premise\n#print axioms GeoLean.General.AuthorityOperation.check_accepts\n#print axioms GeoLean.General.AuthorityOperation.path_retains_empirical_scope\n#print axioms GeoLean.General.empirical_cut_cannot_create_mathematical_authority\n",
+    "source_sha256": "sha256:eae28830346e129e28f381a7d5daca7f5c5447251aecd415f282b3ba027fb122"
+  },
+  "status": "COMPLETE_SCOPED_POSITIVE_AUTHORITY_REPLAY",
+  "task": "GL-W47-A01-REPLAY-POSITIVE"
+}
