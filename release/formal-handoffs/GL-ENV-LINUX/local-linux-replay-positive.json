@@ -1,0 +1,247 @@
+{
+  "candidate_revision": "ca260f4447e87820429df95edff344c6668a3091",
+  "checker_build": "sha256:ae3227e4369b153a2ef3b7e4945d3f5f82ce61db18d04f51f3953f5662a67e8e",
+  "command": "python3 -B tools/replay_linux_environment.py --bundle \"$BUNDLE\" --expected \"$MANIFEST_PIN\" --compiler-sha256 \"$COMPILER_PIN\" --checker-build \"$CHECKER_PIN\" --lock-project \"$ORIGINAL_LOCKS\" --destination \"$NEW_RESTORE_AND_PROOFS\" --seconds 240",
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "format": "geolean-linux-native-positive-replay/1",
+  "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "network_evidence": {
+    "bytes": 323,
+    "path": "replay-network.log",
+    "sha256": "sha256:dcee31fcbec3e6c05cc28dd7f68c6ce4dd33ec6c92104c80ecac9d1aac3f79c0"
+  },
+  "observed_receipt": {
+    "checker_build": "sha256:ae3227e4369b153a2ef3b7e4945d3f5f82ce61db18d04f51f3953f5662a67e8e",
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "format": "geolean-linux-environment-replay/1",
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "platform": {
+      "machine": "aarch64",
+      "system": "Linux"
+    },
+    "project_configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "replay": {
+      "accepted_cases": [
+        "for_accumulation",
+        "while_bound_once",
+        "while_exhaustion"
+      ],
+      "path": "replay/report.json",
+      "rejected_controls": [
+        "changed_source",
+        "wrong_result"
+      ],
+      "sha256": "sha256:69cee66608ec8374c8120a33483af070f7060f0e8850be20d663eccde2a911a2"
+    },
+    "restored": {
+      "file_bytes": 9839811649,
+      "inventory_entries": 86498,
+      "path": "bundle/data"
+    }
+  },
+  "raw_report": {
+    "bytes": 60316,
+    "path": "release/formal-handoffs/GL-ENV-LINUX/linux-current-iteration-replay.json",
+    "sha256": "sha256:69cee66608ec8374c8120a33483af070f7060f0e8850be20d663eccde2a911a2"
+  },
+  "readiness": {
+    "bytes": 3854,
+    "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-ready.json",
+    "sha256": "sha256:93182c065333331703a7f66b77474db903b824f3d3c0bd665e53c6b0196c4081"
+  },
+  "remaining": "Independent host approval and installed artifact selection remain open.",
+  "restoration": {
+    "bytes": 2361,
+    "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-current-restore.json",
+    "sha256": "sha256:539e05b8479c8224dbd6f835a7c8d2560693cb844b76d8fbd543607d15b8831e"
+  },
+  "result": {
+    "accepted_proofs": {
+      "for_accumulation": {
+        "accepted_input_declarations": {
+          "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "proof_object": {
+          "bytes": 592088,
+          "path": "for_accumulation/Proof.olean",
+          "sha256": "sha256:c431d214d30a213b92ecda5ae6ab46991aa170db989ddbd89e78052e5f621cc8"
+        },
+        "proof_source": {
+          "bytes": 4450,
+          "path": "for_accumulation/Proof.lean",
+          "sha256": "sha256:1ce28a3f3964f0a2322e1ec94e5be85da37043122bc0c2d02538109b1dfb097b"
+        }
+      },
+      "while_bound_once": {
+        "accepted_input_declarations": {
+          "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "proof_object": {
+          "bytes": 538248,
+          "path": "while_bound_once/Proof.olean",
+          "sha256": "sha256:267469174806accef1dc91d445d73c8de322b119ca94054233f685b1a638ed6f"
+        },
+        "proof_source": {
+          "bytes": 4391,
+          "path": "while_bound_once/Proof.lean",
+          "sha256": "sha256:2fbe65aae14a3d4f419ce0dfe97b8dfc8572b20cb4e3b8c094b8acb508b7ea92"
+        }
+      },
+      "while_exhaustion": {
+        "accepted_input_declarations": {
+          "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "proof_object": {
+          "bytes": 456792,
+          "path": "while_exhaustion/Proof.olean",
+          "sha256": "sha256:fdbb5e40b60218a8c845d3f24dea9b5d3fa973b6ea769da788662cb4e58511d2"
+        },
+        "proof_source": {
+          "bytes": 3808,
+          "path": "while_exhaustion/Proof.lean",
+          "sha256": "sha256:7f38f6b24851b777fb8d1c81cf3b2d7dcfdcef29a44af2952613a3bdea7fd116"
+        }
+      }
+    },
+    "named_input_axioms_passed": 15,
+    "rejected_original_proof_controls": {
+      "changed_source": "INPUT_KERNEL_REJECTED",
+      "wrong_result": "INPUT_KERNEL_REJECTED"
+    }
+  },
+  "scope": "Exact newly exported candidate, freshly restored on the same local Linux aarch64 host.",
+  "task": "GL-ENV-LINUX-REPLAY-POSITIVE"
+}
