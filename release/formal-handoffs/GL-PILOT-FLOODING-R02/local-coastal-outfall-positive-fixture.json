@@ -1,0 +1,146 @@
+{
+  "expected": {
+    "accepted": true,
+    "coastal_stage_m": [
+      2,
+      3
+    ],
+    "conductance_m2_s": [
+      1,
+      2
+    ],
+    "gate": "OUTFLOW_ONLY",
+    "gross_into_coast_m3": [
+      2,
+      12
+    ],
+    "gross_into_inland_m3": [
+      0,
+      0
+    ],
+    "head_m": [
+      -3,
+      -1
+    ],
+    "inland_stage_m": [
+      4,
+      5
+    ],
+    "net_into_coast_m3": [
+      2,
+      12
+    ],
+    "net_into_inland_m3": [
+      -12,
+      -2
+    ],
+    "realized_coastal_residual_m3": 0,
+    "realized_inland_residual_m3": 0,
+    "realized_net_into_inland_m3": -2,
+    "window_s": [
+      20,
+      22
+    ]
+  },
+  "format": "geolean-local-flooding-r02-coastal-outfall-positive-fixture/1",
+  "originals": {
+    "bytes": 2005,
+    "path": "tests/fixtures/flooding_r02_coastal_outfall/period-v1.json",
+    "sha256": "sha256:a430d6674ebcc70db843f7c02aa7ac3902b9bf30da4c472a64977e2b176551d6"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-positive.log",
+      "bytes": 598,
+      "sha256": "sha256:1a81ada5bdf2c269fbd6d23f42a8043e11a2335b0723b1d88c8c53d7baf71570"
+    },
+    "named_axioms": {
+      "GeoLean.CoastalOutfallFixture.exact_directional_bands": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.CoastalOutfallFixture.exact_realized_period_balances": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.CoastalOutfallFixture.gate_modes_have_distinct_forward_and_reverse_behaviour": [
+        "propext"
+      ],
+      "GeoLean.CoastalOutfallFixture.original_outfall_admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "CoastalOutfall.olean",
+      "bytes": 120224,
+      "sha256": "sha256:15621b2b5da6995d8d624fd245f27fa1008fb6b1fcb4a1598abfcb1aeea74b75"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 3095,
+    "path": "tests/lean/support/flooding_r02_coastal_outfall/CoastalOutfall.lean",
+    "sha256": "sha256:94eb78f4a95fcedb21998264046c822050b585bff41676b5d6df17ea2fefb409"
+  },
+  "role_pins": {
+    "boundaryForcing": {
+      "bytes": 126,
+      "sha256": "sha256:df7e96d807caa7e3c0138a3a9b38d62c77e510d4cacaa9457f3e5ae3ef3ddf82"
+    },
+    "boundaryModel": {
+      "bytes": 86,
+      "sha256": "sha256:697154db7b31bf6296a2c3c92c2630913f5fafac4df685aa2975ba24e9b6de61"
+    },
+    "boundaryPlan": {
+      "bytes": 186,
+      "sha256": "sha256:c7ab41f6127e4ac90df7edf8d6304eee1a8e613b5ba4117f07bbb734bfdf52e7"
+    },
+    "boundaryWitness": {
+      "bytes": 178,
+      "sha256": "sha256:cf34307f6dcf838e3c3da76decc1128d292bcb3fced05ce51c5e1ac4e09b0ce1"
+    },
+    "clock": {
+      "bytes": 53,
+      "sha256": "sha256:900da9d16086bbef0c84bb16cacd6ec275564f221cde69ebcc5ff5048003357c"
+    },
+    "coast": {
+      "bytes": 126,
+      "sha256": "sha256:7fc9c901fe72d612327bba32c8d21ac72ded2b06ae5655beb0cd2577ce8aae41"
+    },
+    "inland": {
+      "bytes": 126,
+      "sha256": "sha256:a664d12ed2a6ecce6c6875213d7247aefa84595e02ffe7d8c7df286d591b95f8"
+    },
+    "mesh": {
+      "bytes": 50,
+      "sha256": "sha256:76ef1627b3d1a490fa93bff50665fa0ea725b8a158a185e6d1259a05f5ac5b4b"
+    },
+    "registration": {
+      "bytes": 314,
+      "sha256": "sha256:a03e3c6fb537548261acef02e2592b826e9c8c3d55bdd3b582d401b920b480a9"
+    },
+    "targetMap": {
+      "bytes": 223,
+      "sha256": "sha256:f33267d1624927302f406485b32444c1e255dd8b5bcb84d2372a3b5c6a165a75"
+    },
+    "verticalDatum": {
+      "bytes": 51,
+      "sha256": "sha256:c3e87bffd4752f518b88cef7c12147697024acb063c4e0843c5ad4c8ac9ce606"
+    },
+    "waterBudgetWitness": {
+      "bytes": 237,
+      "sha256": "sha256:fbec776ecc1ab93e060f57584c3d0a7baf7c26a435ed0eee18b75955adc2d37a"
+    }
+  },
+  "scope": {
+    "bytes": 3336,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R02/local-coastal-outfall-scope.json",
+    "sha256": "sha256:0ccc40ab840807a4ebfcc791f8be8b778e468e213fa2672a258defcd93715b88"
+  },
+  "scope_note": "This synthetic mesh has one exact internal outfall. The product of four rational corner values gives the head/conductance flow band. Outflow-only zero-clipping followed by the two-second width yields the signed bands. Independent storage and external-transfer arithmetic closes both local periods for the stated realization.",
+  "task": "GL-PILOT-FLOODING-R02-FIXTURE-POSITIVE"
+}
