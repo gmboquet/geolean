@@ -1,0 +1,619 @@
+{
+  "audited_names": {
+    "module": {
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedBoundary.accepts_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedBoundary.realizes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedCell.mass_balance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedCell.real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedChain.clock_ordered": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedChain.conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedChain.real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedReaction.accepts_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedReaction.errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSplit.grid_mass_conserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSplit.real_outputs": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSubstep.clock_advances": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSubstep.conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSubstep.encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.Equations.mobile_le_before": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.balance_is_physical": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.exists_unique": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.mass_error_le_balance_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.residual_bounds_mobile": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "negative": {
+      "GeoLean.QuadraticReactiveTransportFixture.actual_wet_substep_keeps_its_stiff_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.independently_solved_wet_real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.rational_bounds_cover_nonzero_wet_concentration_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.reported_grid_mass_is_twenty_two": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "positive": {
+      "GeoLean.QuadraticReactiveTransportFixture.actual_wet_substep_keeps_its_stiff_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.independently_solved_wet_real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.rational_bounds_cover_nonzero_wet_concentration_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.reported_grid_mass_is_twenty_two": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "checked_claim": {
+    "module": {
+      "object_sha256": "sha256:72b97c10fd688972a39bc30d13d27367a9ee34c2814e8bfcd510c8d1b3378c33",
+      "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+      "source_sha256": "sha256:89dfc1bec5aeddb6488a5edaa01e7daac24c97aac68dfeedb4d455a4fadde81f"
+    },
+    "premises": "Build a finite periodic upwind transport and stiff quadratic reaction split profile. The mobile mass obeys the selected implicit quadratic reaction at every substep. Product mass closes the local balance. Concentration is an algebraic variable tied to the active volume, which can reset at an exact declared boundary while conserving mass. The original partial discretization and selected clock are kept separate from the computed candidate and exact split reference.",
+    "signature": "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSplit.grid_mass_conserved\n  {selected : GeoLean.Dynamics.QuadraticReactiveTransport.SplitSelection}\n  {original : GeoLean.Dynamics.QuadraticReactiveTransport.SplitOriginal selected}\n  (certificate : GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSplit selected original) :\n  ∑ cell, (original.terminal cell).total =\n    ∑ cell, (selected.transport.parameters.width * selected.transport.value cell + (selected.cells cell).storedProduct)\nGeoLean.Dynamics.QuadraticReactiveTransport.CheckedSplit.real_outputs\n  {selected : GeoLean.Dynamics.QuadraticReactiveTransport.SplitSelection}\n  {original : GeoLean.Dynamics.QuadraticReactiveTransport.SplitOriginal selected}\n  (certificate : GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSplit selected original)\n  (cell : Fin selected.transport.initial.length) :\n  have selectedCell := selected.cells cell;\n  have initial := (selectedCell.initial selected.transport cell).value.real;\n  ∃ reference,\n    GeoLean.Dynamics.QuadraticReactiveTransport.RealReactionPath initial selectedCell.schedule reference ∧\n      reference.total = initial.total ∧\n        (List.foldl GeoLean.Dynamics.QuadraticReactiveTransport.Radius.advance\n              GeoLean.Dynamics.QuadraticReactiveTransport.Radius.zero selectedCell.schedule).Encloses\n          (original.terminal cell) reference"
+  },
+  "compiler_and_imports": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Analysis": {
+        "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+        "source": "lean/GeoLean/Analysis.lean",
+        "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport": {
+        "object_sha256": "sha256:72b97c10fd688972a39bc30d13d27367a9ee34c2814e8bfcd510c8d1b3378c33",
+        "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+        "source_sha256": "sha256:89dfc1bec5aeddb6488a5edaa01e7daac24c97aac68dfeedb4d455a4fadde81f"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+        "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+        "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      },
+      "GeoLean.FEM.FiniteVolumeTransport": {
+        "object_sha256": "sha256:7962fc94d190dd110e75eb8f4805eb9fe740eb1e63912e1d3002883fcba81c37",
+        "source": "lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+        "source_sha256": "sha256:ec0a82509e71d37ed49b07d8c88aede2d68026a1af5b323c171f5617dda661b7"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+        "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+        "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+        "source": "lean/GeoLean/General/PhysicalChart.lean",
+        "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "source": "lean/GeoLean/General/ScientificTypes.lean",
+        "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+        "source": "lean/GeoLean/Scientific/Dimensions.lean",
+        "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      },
+      "GeoLean.Scientific.Measures": {
+        "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+        "source": "lean/GeoLean/Scientific/Measures.lean",
+        "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+        "source": "lean/GeoLean/Scientific/UnitScales.lean",
+        "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+        "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+        "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      },
+      "GeoLean.Units": {
+        "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+        "source": "lean/GeoLean/Units.lean",
+        "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lakefile_sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d",
+    "toolchain_file_sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  },
+  "depends_on": [
+    "GL-W43-SCI01-REPLAY-POSITIVE",
+    "GL-W43-SCI01-REPLAY-NEGATIVE"
+  ],
+  "development_revision": "6a569f6b17d9800d272a7e5c458eaedfbc1ddd96",
+  "external_import_evidence_sha256": "sha256:2850be540225a4197aff623e1f12f5cbc3226a80693c38cfb0c7114076811d0b",
+  "format": "geolean-local-development-handoff/1",
+  "historical_local_audit": {
+    "path": "release/formal-handoffs/GL-W43-SCI01/local-quadratic-reactive-transport.json",
+    "scope": "The historical local audit validated fixture development. The fresh audit checks the separately registered replay records, identical import environment, and both upstream audit identities.",
+    "sha256": "sha256:8ff6c041acab18e09c952a0c58be4a72d1746fe1e7ddebe8f8a431abf2f7035a",
+    "source_revision": "1a41026e40d1bf5254128a4ad5f3eec69cbccc47"
+  },
+  "observed_outcomes": {
+    "negative": {
+      "absent_volume_reset": {
+        "checked_expression": "wetFailure (withSecondReset none) (withSecondObservation {observedWetSecond with reset := none}) ==\n  some (.cellRejected 0 .boundaryRejected)",
+        "checked_expression_sha256": "sha256:14fe5a15aa9456a5b675d589154beed8abe4b84c55f4888b9b80129ba3020959",
+        "observed_typed_result": "(.cellRejected 0 .boundaryRejected)"
+      },
+      "altered_spatial_report": {
+        "checked_expression": "failureCode selected {original with transportReport := {gridReport with values := [20, 0]}} ==\n  some .transportReportMismatch",
+        "checked_expression_sha256": "sha256:30c033d895fc1e7fc3ad600200bb860dedb65c1efc00a1c4774447a5f672ecac",
+        "observed_typed_result": ".transportReportMismatch"
+      },
+      "foreign_rate": {
+        "checked_expression": "wetFailure wetCell (withSecondObservation {observedWetSecond with reaction := {secondWet with rate := 15}}) ==\n  some (.cellRejected 0 .foreignSubstep)",
+        "checked_expression_sha256": "sha256:c2f06d732173baa892619d8cdbb91907853a14d8027e6fc93ea4acb343617de8",
+        "observed_typed_result": "(.cellRejected 0 .foreignSubstep)"
+      },
+      "foreign_terminal_even_if_reference": {
+        "checked_expression": "failureCode selected {original with terminal := ![⟨1 / 2, 19 / 2, 1 / 4⟩, dryTerminal]} ==\n  some (.terminalMismatch 0)",
+        "checked_expression_sha256": "sha256:357e307c1b71685e7fff725a7caaeca12efe106997dc30de18da90417e51c350",
+        "observed_typed_result": "(.terminalMismatch 0)"
+      },
+      "insufficient_defect_cap": {
+        "checked_expression": "wetFailure {wetCell with schedule := [⟨wetFirstKey, firstWet, none, 0⟩,\n    ⟨wetSecondKey, secondWet, some reset, 1 / 10⟩]} observedWet ==\n  some (.cellRejected 0 .reactionRejected)",
+        "checked_expression_sha256": "sha256:a0a63f9b4854331d8d24cac77c3ed553543620e33dd87cb0956cb0ab2bb8dcdb",
+        "observed_typed_result": "(.cellRejected 0 .reactionRejected)"
+      },
+      "missing_substep": {
+        "checked_expression": "wetFailure wetCell {observedWet with stages := [observedWetFirst]} ==\n  some (.cellRejected 0 .sequenceMismatch)",
+        "checked_expression_sha256": "sha256:79066d3ae49193d57ed913ec6de5d22d46f1170e80ee4e62e27a6caa9accf502",
+        "observed_typed_result": "(.cellRejected 0 .sequenceMismatch)"
+      },
+      "shifted_volume_reset": {
+        "checked_expression": "(let shifted := {reset with time := 3 / 4}\n  wetFailure (withSecondReset (some shifted))\n    (withSecondObservation {observedWetSecond with reset := some shifted})) ==\n  some (.cellRejected 0 .boundaryRejected)",
+        "checked_expression_sha256": "sha256:ab94f09b39168bf8834844a3db4d305758835a7683806f845d6f41c3c644e2dd",
+        "observed_typed_result": "(.cellRejected 0 .boundaryRejected)"
+      },
+      "stale_post_transport_stock": {
+        "checked_expression": "wetFailure wetCell {observedWet with postTransport := wetMiddle} ==\n  some (.cellRejected 0 .initialAfterTransportMismatch)",
+        "checked_expression_sha256": "sha256:6e46c117b269d7c7142d328b5e06898e8ba1ce3fa2378be49fec834a6394e169",
+        "observed_typed_result": "(.cellRejected 0 .initialAfterTransportMismatch)"
+      },
+      "stale_prepared_concentration": {
+        "checked_expression": "wetFailure wetCell (withSecondObservation {observedWetSecond with prepared := wetMiddle}) ==\n  some (.cellRejected 0 .boundaryRejected)",
+        "checked_expression_sha256": "sha256:d78e8d8097df959bd14955551ef78fb1c3e21dac0c47de5ef3fa4a3e07cf2d99",
+        "observed_typed_result": "(.cellRejected 0 .boundaryRejected)"
+      },
+      "subcycle_limit_one": {
+        "checked_expression": "wetFailure {wetCell with maximumSubsteps := 1} observedWet ==\n  some (.cellRejected 0 .unapprovedHorizon)",
+        "checked_expression_sha256": "sha256:82da2d4246115d38005ce5e2ba55da090c0771d2e5e55933e996e6afa9b9638f",
+        "observed_typed_result": "(.cellRejected 0 .unapprovedHorizon)"
+      }
+    },
+    "positive": {
+      "absolute_wet_concentration_error": "1/32",
+      "accepted_exact_split": true,
+      "boundary_reset": {
+        "clock": "1/2",
+        "prepared_concentration": "1/2",
+        "preserves_both_mass_stocks": true,
+        "volume_after": "2/1",
+        "volume_before": "1/1"
+      },
+      "first_implicit_coefficient": "9/1",
+      "opening_mobile": [
+        "20/1",
+        "0/1"
+      ],
+      "periodic_report_after_transport": [
+        "10/1",
+        "10/1"
+      ],
+      "propagated_radii": {
+        "concentration": "25/256",
+        "mobile": "25/128",
+        "product": "25/128"
+      },
+      "reported_wet_concentration": "9/32",
+      "second_wet_observed_residual": "25/128",
+      "terminal_total_mass": "22/1",
+      "wet_reference": {
+        "concentration": "1/4",
+        "mobile": "1/2",
+        "product": "19/2"
+      }
+    }
+  },
+  "open_handoff": {
+    "depends_on": [
+      "GL-W43-SCI01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
+    ],
+    "missing": [
+      "Approved spatial and reaction model, source originals and normalized unit correspondence for the actual selected case.",
+      "Continuum discretization, splitting and lag error for the unsplit PDE/ODE/DAE, and broader nonlinear reaction, geometry and event regimes.",
+      "Independent installed observations and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Bind approved installed original model, grid, clock, reset and reaction inputs and publish exact source, replay and remaining mathematical premises.",
+    "status": "open",
+    "task": "GL-W43-SCI01-HANDOFF"
+  },
+  "replays": [
+    {
+      "path": "release/formal-handoffs/GL-W43-SCI01/local-quadratic-reactive-transport-replay-positive.json",
+      "revision": "cb22c40a2261b32a3c5043114698dcd954adc107",
+      "sha256": "sha256:6a6ac810cee7b12195ba8feaf55afe368327f6dc4ac8d8731044fa258615df19",
+      "task": "GL-W43-SCI01-REPLAY-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W43-SCI01/local-quadratic-reactive-transport-replay-negative.json",
+      "revision": "3720efe1601d3b67aba48b744fba6a1be5bd1c1a",
+      "sha256": "sha256:1a751baf2784ffe0629491fbe2b4318bdff079aa94b9dcd00d5193ef4ab82303",
+      "task": "GL-W43-SCI01-REPLAY-NEGATIVE"
+    }
+  ],
+  "retained_upstream_audits": [
+    {
+      "applicability": "The upstream enclosure uses independently selected original operator, right-hand side and candidate, with positive admitted stability and an explicit algebraic radius. The finite split fixture uses its own exact nonlinear residual and constrained reference. The W41 algebraic bound can enter a broader application only after matching original operator and residual premises.",
+      "exact_local_proposition": {
+        "conclusion": "The original selected discrete system has a unique solution and every coordinate lies within the requested radius around the independently selected candidate.",
+        "declaration": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+        "kernel_signature": "GeoLean.General.SolverCertificate.encloses_requested_original_solution.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]\n  (certificate : GeoLean.General.SolverCertificate ι) (operator : ι → ι → ℝ) (rhs candidate : ι → ℝ) (radius : ℝ)\n  (operator_matches : certificate.operator = operator) (rhs_matches : certificate.rhs = rhs)\n  (candidate_matches : certificate.candidate = candidate)\n  (radius_covers : certificate.residualUpper / certificate.stabilityLower ≤ radius) :\n  ∃! solution,\n    GeoLean.MatrixBounds.applyMatrix operator solution = rhs ∧\n      ∀ (coordinate : ι), |solution coordinate - candidate coordinate| ≤ radius",
+        "premises": "A finite typed SolverCertificate supplies positive original stability, symmetry, diagonal dominance and the true residual bound. Its operator, RHS, and candidate must match the independently selected ones, and its derived algebraic radius must be at most the requested radius."
+      },
+      "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df",
+      "task": "GL-W41-A01-AUDIT",
+      "verified_shared_compiled_imports": {
+        "GeoLean.Analysis": {
+          "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+          "source": "lean/GeoLean/Analysis.lean",
+          "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+        }
+      }
+    },
+    {
+      "applicability": "The upstream audit composes independently selected solver, refinement and same-law statistical terms under the admitted risk and field premises. The W42 refinement audit retains separate solver, refinement and statistical allowances. The present finite split enclosure establishes a reference for the selected split discretization. Unsplit continuum and same-law conclusions require independently admitted bounds and model correspondence.",
+      "checked_positive_replay": {
+        "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-positive.json",
+        "revision": "f6a3f1e849e6199ad025a5778cea60fdb144a2ac",
+        "sha256": "sha256:e99dbddc97ea31522c487b3e49c8b10a2b6bf71bf81c688a6eaf77ff26834a3c",
+        "task": "GL-W42-A03-REPLAY-POSITIVE"
+      },
+      "declared_scope": {
+        "conclusion": "The finite adjacent, tail and solver allowances yield the numerical radius, widened by the selected statistical allowance. Under the two supplied same-law budgets, coverage is at least one minus the sum of both failure budgets. The conditional proof does not assume independence or future refinement.",
+        "contract": "geolean-refinement-qoi-coverage/1",
+        "kernel_signatures": {
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection} :\n  (GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check selected submitted).isSome = true ↔\n    submitted = selected ∧ selected.Valid",
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted) {index : ℕ}\n  (step : index < selected.radii.adjacent.length) :\n  index < selected.meshLevels.length ∧ index + 1 < selected.meshLevels.length",
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage.{u_1} {Ω : Type u_1} [MeasurableSpace Ω]\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (_checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted)\n  (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (evidence : GeoLean.FEM.RefinedQoICoverage.CoverageEvidence trace) (targetMeasurable : Measurable trace.target)\n  (reportMeasurable : Measurable trace.reported) :\n  evidence.lawSource = selected.law ∧\n    1 - evidence.numericalRisk - evidence.statisticalRisk ≤\n      evidence.law.measure.real (trace.coverageEvent targetMeasurable reportMeasurable).good",
+          "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered": "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) (statistical : trace.StatisticalAt world) : trace.CoveredAt world",
+          "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure": "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) :\n  |trace.target world - trace.solver world| ≤ ↑selected.radii.numerical",
+          "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure": "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure (values radius : ℕ → ℝ) (steps : ℕ)\n  (target delivered tail solver : ℝ) (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i)\n  (tailBound : |target - values steps| ≤ tail) (solverBound : |values 0 - delivered| ≤ solver) :\n  |target - delivered| ≤ tail + ∑ i ∈ Finset.range steps, radius i + solver",
+          "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping": "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping (values radius : ℕ → ℝ) (steps : ℕ)\n  (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i) :\n  |values steps - values 0| ≤ ∑ i ∈ Finset.range steps, radius i"
+        },
+        "premises": "The same selected original model, scalar target, chronological mesh roster, law, procedure and nonnegative radii match. Every adjacent change in the finite trace has an exact allowance, the fine target tail and coarse solver each have a separate allowance, and the reports and target are measurable. The pointwise numerical and statistical implications and both measured bad-event budgets refer to the same probability law."
+      },
+      "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-audit.json",
+      "revision": "5d19e48359daa074ae750db3413b3eb694db6bf3",
+      "sha256": "sha256:3c0d920219745b6b37041abcbed4d3b80d47211ef2206c2a793f30b9e95bd8aa",
+      "task": "GL-W42-A03-AUDIT",
+      "verified_shared_compiled_imports": {
+        "GeoLean.Analysis": {
+          "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+          "source": "lean/GeoLean/Analysis.lean",
+          "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+        },
+        "GeoLean.FEM.CoerciveProblem": {
+          "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+          "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+          "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+        },
+        "GeoLean.Foundation.LaxMilgram": {
+          "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+          "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+          "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+        },
+        "GeoLean.General.PhysicalChart": {
+          "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+          "source": "lean/GeoLean/General/PhysicalChart.lean",
+          "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+        },
+        "GeoLean.General.ScientificTypes": {
+          "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+          "source": "lean/GeoLean/General/ScientificTypes.lean",
+          "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        },
+        "GeoLean.Scientific.Dimensions": {
+          "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+          "source": "lean/GeoLean/Scientific/Dimensions.lean",
+          "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+        },
+        "GeoLean.Scientific.Measures": {
+          "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+          "source": "lean/GeoLean/Scientific/Measures.lean",
+          "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+        },
+        "GeoLean.Scientific.UnitScales": {
+          "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+          "source": "lean/GeoLean/Scientific/UnitScales.lean",
+          "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+        },
+        "GeoLean.Scientific.VariationalTransport": {
+          "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+          "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+          "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+        },
+        "GeoLean.Units": {
+          "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+          "source": "lean/GeoLean/Units.lean",
+          "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+        }
+      }
+    }
+  ],
+  "status": "COMPLETE_SCOPED_FORMAL_AUDIT",
+  "task": "GL-W43-SCI01-AUDIT",
+  "transport_implementation_prerequisite": {
+    "compiled_import": {
+      "object_sha256": "sha256:7962fc94d190dd110e75eb8f4805eb9fe740eb1e63912e1d3002883fcba81c37",
+      "source": "lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+      "source_sha256": "sha256:ec0a82509e71d37ed49b07d8c88aede2d68026a1af5b323c171f5617dda661b7"
+    },
+    "historical_evidence": {
+      "entry": "exact_periodic_method_and_full_state_report",
+      "path": "release/formal-handoffs/GL-W42-PIL01/local-finite-volume-transport.json",
+      "sha256": "sha256:c17a5e13ce4835da0c8e9feb2dc3e0caa2138f76833862a5b8031b8a9c6c1f93"
+    },
+    "matched_exact_qualified_names": {
+      "GeoLean.FEM.FiniteVolumeTransport.CheckedStep.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.FiniteVolumeTransport.CheckedStep.matchesReport_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.FiniteVolumeTransport.CheckedStep.no_dry_outflow": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.FiniteVolumeTransport.CheckedStep.nonnegative_output": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "scope": "The exact original method, grid, clock and field are checked before using the canonical periodic neighbor permutation and computed Courant number. A receiver report must match every value, outgoing flux and wet/dry flag. A zero source state has zero outgoing flux.",
+    "source_revision": "161b078521e224f3fdd212d211d2c72e18d1f8c7",
+    "task": "GL-W42-PIL01-CHANGE-03"
+  }
+}
