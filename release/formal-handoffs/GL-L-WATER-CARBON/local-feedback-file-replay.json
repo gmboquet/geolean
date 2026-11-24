@@ -1,0 +1,443 @@
+{
+  "base_revision": "f237277453df0f3784d6f25d95b0518319755b3d",
+  "depends_on": [
+    "GL-L-WATER-CARBON-CHANGE-22"
+  ],
+  "format": "geolean-water-carbon-feedback-file-replay/1",
+  "native_replay": {
+    "approval_sha256": "sha256:633d526b896413d0b302b43042f697132f57a5834fe13c5a441a084b90fdfc13",
+    "archive": {
+      "bytes": 2256260,
+      "members": {
+        "accepted.log": {
+          "bytes": 217,
+          "sha256": "sha256:c4882d031df030adabf4d6e212fbc5860b1279f40606bcceab2e4845361bd1e7"
+        },
+        "accepted/Proof.lean": {
+          "bytes": 7209,
+          "sha256": "sha256:3d0785523770f8cf449bd693051aa16a9a394052b7862042393996bb78930ffd"
+        },
+        "accepted/Proof.olean": {
+          "bytes": 212504,
+          "sha256": "sha256:9012ff8ec29b0ba739057f885a6a1809cbc0ebbcbf112b60f51e12fd90fb296a"
+        },
+        "accepted/approval.json": {
+          "bytes": 2696,
+          "sha256": "sha256:633d526b896413d0b302b43042f697132f57a5834fe13c5a441a084b90fdfc13"
+        },
+        "accepted/claim.json": {
+          "bytes": 1808,
+          "sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d"
+        },
+        "accepted/compiler-executions.json": {
+          "bytes": 172357,
+          "sha256": "sha256:bac646a02e51e42f3e379a87d02a7a0809fdfb407f9cbf56b8038bfa06bd81a8"
+        },
+        "accepted/originals/baseline_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:a25e1c7a23a233e5f4d52e92bfe2cb4a148fa3d227d61aa8c22032df619dd5de"
+        },
+        "accepted/originals/baseline_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:e967e30f93bc1b7853a60d03f0df7537171fa73daba8d37c98d49388ffb49c98"
+        },
+        "accepted/originals/carbon_measurement.json": {
+          "bytes": 1368,
+          "sha256": "sha256:39b32c4364ea5e9964996b56ec361866d28d969c8a961bec4e3042ec0c45067b"
+        },
+        "accepted/originals/carbon_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:3aeec6a8c15c497c4a19ad975c19d7025839ffa1e32c1764cd2262cce6275054"
+        },
+        "accepted/originals/carbon_selection.json": {
+          "bytes": 1293,
+          "sha256": "sha256:72101c6b32cbd9ca5815f8747008b841dc0ffd99761d6ada6f19d72666e27844"
+        },
+        "accepted/originals/carbon_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:f506f45567144c7e8dedc1521ca065f4f4988957e823794aedf5faae0d1d294e"
+        },
+        "accepted/originals/configuration.json": {
+          "bytes": 1676,
+          "sha256": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2"
+        },
+        "accepted/originals/model.json": {
+          "bytes": 787,
+          "sha256": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21"
+        },
+        "accepted/originals/protocol.json": {
+          "bytes": 1108,
+          "sha256": "sha256:a833ce6facc3aa463b146458e04eb30ec86791347905ecfddf6467e849dc6fd4"
+        },
+        "accepted/originals/stock_candidate.json": {
+          "bytes": 488,
+          "sha256": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6"
+        },
+        "accepted/originals/stock_output.json": {
+          "bytes": 1047,
+          "sha256": "sha256:1949d991ff4da1f1734414909cfc84b2a20a30aa9ddb0f5f2e36d1145655600f"
+        },
+        "accepted/originals/stock_registration.json": {
+          "bytes": 2311,
+          "sha256": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032"
+        },
+        "accepted/originals/water_measurement.json": {
+          "bytes": 1367,
+          "sha256": "sha256:0728e49abcbc814f7b70f644f31b23eb4167190a4967a87bae7b84f33c655924"
+        },
+        "accepted/originals/water_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:da2d32257951d0401ebd7e88e0ac308d70dfa6fc96ee4a0d81c51e6f2d08d612"
+        },
+        "accepted/originals/water_selection.json": {
+          "bytes": 1292,
+          "sha256": "sha256:6a2e716ebe58d80e4320956b1c80ba62766249eb7a8d15b8482fe9c9599c8752"
+        },
+        "accepted/originals/water_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:fac937b58ed768727bfc007a6644500496150840bee3479a0ddfa130e4b97102"
+        },
+        "accepted/receipt.json": {
+          "bytes": 106694,
+          "sha256": "sha256:8d1fcfa93319cc9fdc721c5d9fb3f3ebaee039b266e5805cbbfd50412022b72e"
+        },
+        "environment/manifest.json": {
+          "bytes": 9401003,
+          "sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b"
+        },
+        "fresh-pin-refusals/claim-omitted-date.log": {
+          "bytes": 203,
+          "sha256": "sha256:7a492e13fd481a8282e25eb6a0e8e5a66a66e0ca675718a8a541f94a46b94e60"
+        },
+        "fresh-pin-refusals/claim-omitted-date/Proof.lean": {
+          "bytes": 7209,
+          "sha256": "sha256:045e0238febdf1ed39fea2f57752750f08a6092fe3f756c3222e84af83b2778f"
+        },
+        "fresh-pin-refusals/claim-omitted-date/claim.json": {
+          "bytes": 1414,
+          "sha256": "sha256:f7cfa6f979eade1762613f476d2d8272963cbc8216f49a3e51c4c846f6c2fe11"
+        },
+        "fresh-pin-refusals/claim-wrong-verdict.log": {
+          "bytes": 203,
+          "sha256": "sha256:7a492e13fd481a8282e25eb6a0e8e5a66a66e0ca675718a8a541f94a46b94e60"
+        },
+        "fresh-pin-refusals/claim-wrong-verdict/Proof.lean": {
+          "bytes": 7209,
+          "sha256": "sha256:c5b8204fc84646211f71a7b51a786ae9ce92bd02ccf0e339ff74b2b83beaa963"
+        },
+        "fresh-pin-refusals/claim-wrong-verdict/claim.json": {
+          "bytes": 1816,
+          "sha256": "sha256:5bf97802c0f262a11947d3dd3085c9db84f8b27c8eb73dbee6f1874fe92af6c2"
+        },
+        "fresh-pin-refusals/method.log": {
+          "bytes": 516,
+          "sha256": "sha256:d3c334a295aa41b2ba19c4832339b9180da633dd0d99e4af6aee6a2eae641afc"
+        },
+        "geolean/core/water_carbon_feedback_native.py": {
+          "bytes": 9922,
+          "sha256": "sha256:b4ecbc35f1bec3b1fe7a77a9627961560218935ed0a9a4b55685a9921871bcee"
+        },
+        "lean/GeoLean/Coupling/WaterCarbonFeedbackClaim.lean": {
+          "bytes": 5299,
+          "sha256": "sha256:8ea9cd3f941c7585ef394a0fd84474b9c6710343ad5e40c64e9527d624eea160"
+        },
+        "preflight/missing.log": {
+          "bytes": 43,
+          "sha256": "sha256:2b7294f8182820df0f52e67fa3d64c08554b06d2dbfdcda4be15982e9fec24bb"
+        },
+        "preflight/swapped.log": {
+          "bytes": 54,
+          "sha256": "sha256:e3742dae7f21cdf2a4d60420d0d8ba0f2226067c07215cb156dbfe6e1c3d96c0"
+        },
+        "preflight/wrong-claim.log": {
+          "bytes": 57,
+          "sha256": "sha256:26ca9f740b21e2033e02af43a107d17fd91d1c62a1ebdfb053e623d6d77fdbde"
+        },
+        "tests/test_water_carbon_feedback_native.py": {
+          "bytes": 3354,
+          "sha256": "sha256:c5bacf0b48b6fb0b8607c72f37c9a3a009d4a37d66a37f6066548253f2e7da79"
+        },
+        "tools/replay_water_carbon_feedback.py": {
+          "bytes": 3311,
+          "sha256": "sha256:34a5cbf604faa2cbf1cbd335da535bb2dd7c9bf075681e96aa8d91826c87e6ea"
+        },
+        "unit.log": {
+          "bytes": 796,
+          "sha256": "sha256:8817f9e30deb4d2328ef9feb128208dabb043135f25589b1a17eb3da1c52da8b"
+        }
+      },
+      "path": "release/formal-handoffs/GL-L-WATER-CARBON/feedback-file-replay-native-evidence.tar.gz",
+      "sha256": "sha256:c8c7d277cd806404e6fb5bbc166fbc2a9ca80464ea535316feada64368b529da"
+    },
+    "claim_sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d",
+    "command": "python3 -B tools/replay_water_carbon_feedback.py --originals ROLE_DIRECTORY --approval APPROVAL --approval-sha256 APPROVAL_PIN --claim CLAIM --claim-sha256 CLAIM_PIN --bundle BUNDLE --environment-sha256 ENVIRONMENT_PIN --destination FRESH_DIRECTORY --seconds 1200",
+    "compiled_original_replay": true,
+    "compiled_owned_modules": 62,
+    "compiler_executions": 63,
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "environment": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 4868452327,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 46428,
+      "manifest_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+      "platform": {
+        "machine": "arm64",
+        "system": "Darwin"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    },
+    "environment_origin": {
+      "additional_directories": [
+        "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/ODE"
+      ],
+      "base_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "five_rebuilt_objects": {
+        "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/ODE/PicardLindelof.olean": {
+          "bytes": 1242584,
+          "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/ODE/PicardLindelof.olean",
+          "sha256": "sha256:121037b9b7637fea6f69188ee09c51515944da19afca6fa290694a6ae32e2312"
+        },
+        "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Dynamics/FixedPoints/Topology.olean": {
+          "bytes": 51280,
+          "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Dynamics/FixedPoints/Topology.olean",
+          "sha256": "sha256:f9e45c0bba955c70a6fae3b2c8c260c61dc31321ca2bffd0cbcf3aa0662c611a"
+        },
+        "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Order/Filter/AtTopBot/Floor.olean": {
+          "bytes": 80344,
+          "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Order/Filter/AtTopBot/Floor.olean",
+          "sha256": "sha256:c69f9a884ae1cec35516c779c106b45567c5302f816e75b41722df1730d11653"
+        },
+        "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/Floor.olean": {
+          "bytes": 491760,
+          "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/Floor.olean",
+          "sha256": "sha256:3b3c84f222f44d8cb12e3363e305ac1a63e4de9615ba9b607e43e1b79d5b0a8d"
+        },
+        "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/Contracting.olean": {
+          "bytes": 333704,
+          "path": "project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/Contracting.olean",
+          "sha256": "sha256:bfdeedcbb1167470472b171c04abdb1107c69cc55b216ef12413da6647f403e7"
+        }
+      },
+      "independent_host_approval": "open",
+      "locally_pinned_manifest_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+      "rebuild_evidence": "release/formal-handoffs/GL-L-WATER-CARBON/feedback-existence-native-evidence.tar.gz"
+    },
+    "input_audits": {
+      "WaterCarbonFeedbackInput.checkedClaim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "WaterCarbonFeedbackInput.checkedRolePins": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "method_audits": {
+      "GeoLean.Coupling.WaterCarbonFeedbackClaim.Accepted.original_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Coupling.WaterCarbonFeedbackClaim.Accepted.rejects_adverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.original_roles": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.stock_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "owned_cohort": {
+      "binding_sha256": "sha256:c32995bf897e606afb0cdd28a65570ccd8b542c6b5bfa704ad2e0a343a13ec16",
+      "build_origin": "fresh-local-build",
+      "compiled_imports_in_tcb": true,
+      "compiler_execution_sha256s": [
+        "sha256:b98b46924b041d2cb14dedb58e35bd728514f1cb9b401cc286cb2378b9aad970",
+        "sha256:fa44dd5b3bd6f33321020d152360465bc5ceb1e4bafb0833473a5dbee332630d",
+        "sha256:9dca5b4a6d6a48a732ad153dc4aa73f50ebf92c434a022ba5853f3b91f323943",
+        "sha256:413d0dd97c95725d9c0bcd59e5b51b33c100b46efef635e60916315a6d49cb50",
+        "sha256:84e1b8ca8b1ec0442b185571d24ce03a351b49c219b5c9784198e9f63929742d",
+        "sha256:47eae18cf6abd83cd14b6e2a338be842886ffc4de1a4deebdbe6fb498e42c908",
+        "sha256:993e2055a12092a0e803671ca18f8307a50914e1b13c9edaa06ca48e2135811e",
+        "sha256:2a1c7f728c4ceba5caaad73dc0583c493e2816146904812d9a88ef066fcb8520",
+        "sha256:28deb92d02af90ab07135f6392933c1ee4bb1e973df516f97af1c97517868cdc",
+        "sha256:430b4d0ecd9e73dc5c2d6b766809fb3d749ace191ee8526d31dfddd20506f9f4",
+        "sha256:5187146a9fcaa34bbf39c36a28cee8afba28fa808e53c20c960a441eb0ed771e",
+        "sha256:bc0282a49c90e300f6794669b5b05049bfe438b060faea647be6a2c5ef2edec1",
+        "sha256:71cb49fe504d9cc359028af63e7864f8391af21e5736e58bf7b435fe4102d024",
+        "sha256:422101225bd2361f182d68fe8198a6ed40260fb9c746778b4fdbea2dc09e2392",
+        "sha256:339a72a60adeec3699fe0e527678ee6e22ab0410081759b5fa3e4f0ab37a90c3",
+        "sha256:6a8dd275f96a07f2f5fb11c9d1cba67f8c380fd2ba8f41cb58cab4af776b4680",
+        "sha256:816b0cac4258bc48b538bbb5f39196f09e0ee0146bd5aa967b48276d5d29dc45",
+        "sha256:1db1890e0e71c76baa78c6a77b25602b4e88e10aa419dc7dda003f49b9ca4932",
+        "sha256:8a9f379ee4dc1de9503b7abd77bfe66b160ec40a29ffd12136456a02549c8019",
+        "sha256:66032bed3c4f2f0a4033feff6b871428b1afc1ee0d909fe849734f21cd0d4738",
+        "sha256:b39bab4f52605bbf13089785383f73dcfa352c07105286ebfb35b943af73faa8",
+        "sha256:991b9f20ca57d5d95422520714d53a81ea99c2eb49efaf920d24aee16c02d0dc",
+        "sha256:581a3323f714829b03012b9000790ff79af3dfc655e351a8250a30317d392da2",
+        "sha256:c69d888839aa41f70088086b596a4f4d32deab2b69b27028e493f8d35d7ce5db",
+        "sha256:4bb2dc40cfd235a661bc5228bf5401970dfc0a06b93a3b80f8263dad6e2d67c0",
+        "sha256:393193137948a49a077cfd27c9f100d1636ae4a8dd75884355bcf35e254b4426",
+        "sha256:fa2b5c80402b18bafc6b6df93ec93b7ba6f8ff8d1215eb36bcaf709c7e1d479f",
+        "sha256:c974ce1e0d2e480a6ea186d15a31072fda7433e9a1b05eb8f7ed1dd8ddfd23d3",
+        "sha256:f8bac630fe9f23b51e9db3e62c6a15c0c1b00f8eb59e461051573ceb1d3a6ac0",
+        "sha256:e787e73c06af5d9d2d3913ce5f2257144756e3f250143999ec8208792d7280f8",
+        "sha256:19e23ea6794196eb445f92444e0146f4c3386606e7aab340fd0378fce9fe4a72",
+        "sha256:6c9505e0700d62a69b579a9d8252798c312fc7254a4cf27f969d932ca8593a0e",
+        "sha256:e2d8f6c69573c8df0d02f432cc60cd68a680aec93da8a35f74ffad8287937d5e",
+        "sha256:93e0feacead9c6a0492373396ca760333cd9b71179ab26b3e9eae73d868f688b",
+        "sha256:2cf61559a1e1a5c7372dc143363c75f1958878642dcf200a1f0f47e9c4a8de19",
+        "sha256:643477bab731ae186e9ec0e98fac5b1f78c22f59be828eb4e41a753218a14e25",
+        "sha256:6873920dc0361fd15d40c7bb479a16d81e3cadf62a382f6e4266d6322bbda871",
+        "sha256:209b9fda6fc05ccb0cb2f622bf480620200340a261ffff90f3b2942d67daace8",
+        "sha256:44272533a60dcfee3e33f3af2f7808def89403369da4eceb24c7c7a4f5b1005e",
+        "sha256:a80e8013d69b17400e61be39b200b7d36478f2e946e32dcbaed5895553185344",
+        "sha256:8787682d94c3802c235fa1bf2a100ea55d908cf29f12bcc297ccf1a2220cffd4",
+        "sha256:a92703b9b4d27b57de403973b513f60f18c539ade2f0e48f61e7dc631ad0d2b0",
+        "sha256:cb6d1ab90394a5bc65c381b62ed7ad74d3c6840d54dc69bc0eceee00d5ae3d33",
+        "sha256:c03a1f272666d4ec0fd3ed40802e2e00465d6ef5ed63ab5a76e1867c01811f98",
+        "sha256:0920a6342419d8ba178b8f468875f39d9f2fb917ba5b3b1e0d25caa77e938573",
+        "sha256:9065f12b4805faeba79196e44f364ada1c929db68d5b843e1b89c4cb99ecc50a",
+        "sha256:c86d9610cf6d8f0d1c8dfec04b88f2f6a1fe163bbccb613b52cfa98397ff6340",
+        "sha256:2e8ddfe9f648b73714480c6106e862bd7cc93d3060c1e2ca92055695c9e7e5d1",
+        "sha256:079bc1ad39a8feb9c8a5a725c3c3d7b5d867ffa4cfefbda60d9673130e7cf607",
+        "sha256:e8c5289b28f908e7fb6b3695293b46ef2a8f68c92f9ee6beecab3188917e33cf",
+        "sha256:b99ff2121adbcd557a04eed467dc30502c98d07520f64dd2a997455f888f1631",
+        "sha256:806c1f5f4bd8561647967246470054e2aace916ccc4be007fd4edc8a50aa98f0",
+        "sha256:7a537c9251d72a09c48bd50adb9ca5507ad710605018d107afe3116f420e832f",
+        "sha256:2a62ce47ec2160b25ee3eaf0f86ced9e53045823376a4324ae6ef7e6d426d3c4",
+        "sha256:74f0e043fe97771591c3c8218470408957bfc9caabb4df6288c2fe20d7f57c44",
+        "sha256:08762c5adc888a6e1b66321de2fbd8fe0e0aff79809f4bba82490c971e349fb8",
+        "sha256:bf7cdfb23a4e8f1e5f09280ee5f956cde5562431e63b511f26215c408c9c092e",
+        "sha256:34a16e751cc036759f6a858012fce9da7cf14c952aec03ff09533831507339b9",
+        "sha256:ac2744a685244e2902340359e1cf62b42bab585dee4057c334b8490ae3f7a35a",
+        "sha256:0095d2a1cfd1789b687b3cce463855549871fe9c75dd2c3821a055ee3e77c715",
+        "sha256:fa100040cce4551d3a1143a9bc99745cf0dca7d64f788346b9f1c2dba59f4851",
+        "sha256:84411e6c1e9991e0cb1d2183dea1f5ff44dbde2be0752a5f46d78e4462846e73"
+      ],
+      "format": "geolean-owned-library/0.1",
+      "fresh_compilations": 62,
+      "host_pin": null,
+      "input_proof_reused": false,
+      "manifest_sha256": "sha256:409bd7da3b3326dfb17c2e3bde413eeb4367139f18c188e1b5c1aa7bab5bd694",
+      "modules": 62,
+      "origin": "fresh-local-build",
+      "requested_binding_sha256": "sha256:c32995bf897e606afb0cdd28a65570ccd8b542c6b5bfa704ad2e0a343a13ec16",
+      "requested_modules": 62
+    },
+    "per_input_kernel_proof": false,
+    "proof_object_sha256": "sha256:9012ff8ec29b0ba739057f885a6a1809cbc0ebbcbf112b60f51e12fd90fb296a",
+    "proof_source_sha256": "sha256:3d0785523770f8cf449bd693051aa16a9a394052b7862042393996bb78930ffd"
+  },
+  "observed_synthetic_fixtures": {
+    "adverse_date_seconds": "900",
+    "conditional_status": "REJECTED",
+    "file_admission_unit_tests": 5,
+    "originals": {
+      "baseline_request": "sha256:a25e1c7a23a233e5f4d52e92bfe2cb4a148fa3d227d61aa8c22032df619dd5de",
+      "baseline_trajectory": "sha256:e967e30f93bc1b7853a60d03f0df7537171fa73daba8d37c98d49388ffb49c98",
+      "carbon_measurement": "sha256:39b32c4364ea5e9964996b56ec361866d28d969c8a961bec4e3042ec0c45067b",
+      "carbon_request": "sha256:3aeec6a8c15c497c4a19ad975c19d7025839ffa1e32c1764cd2262cce6275054",
+      "carbon_selection": "sha256:72101c6b32cbd9ca5815f8747008b841dc0ffd99761d6ada6f19d72666e27844",
+      "carbon_trajectory": "sha256:f506f45567144c7e8dedc1521ca065f4f4988957e823794aedf5faae0d1d294e",
+      "configuration": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2",
+      "model": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21",
+      "protocol": "sha256:a833ce6facc3aa463b146458e04eb30ec86791347905ecfddf6467e849dc6fd4",
+      "stock_candidate": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6",
+      "stock_output": "sha256:1949d991ff4da1f1734414909cfc84b2a20a30aa9ddb0f5f2e36d1145655600f",
+      "stock_registration": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032",
+      "water_measurement": "sha256:0728e49abcbc814f7b70f644f31b23eb4167190a4967a87bae7b84f33c655924",
+      "water_request": "sha256:da2d32257951d0401ebd7e88e0ac308d70dfa6fc96ee4a0d81c51e6f2d08d612",
+      "water_selection": "sha256:6a2e716ebe58d80e4320956b1c80ba62766249eb7a8d15b8482fe9c9599c8752",
+      "water_trajectory": "sha256:fac937b58ed768727bfc007a6644500496150840bee3479a0ddfa130e4b97102"
+    },
+    "pre_kernel_refusals": {
+      "missing": "WATER_CARBON_INPUT_FILE",
+      "swapped": "WATER_CARBON_ORIGINAL_IDENTITY",
+      "wrong-claim": "WATER_CARBON_ORIGINAL_IDENTITY"
+    },
+    "repinned_false_claims": {
+      "claim-omitted-date": {
+        "compiled_refusal": "GEOLEAN_WATER_CARBON_REFUSED",
+        "supplied_claim_sha256": "sha256:f7cfa6f979eade1762613f476d2d8272963cbc8216f49a3e51c4c846f6c2fe11"
+      },
+      "claim-wrong-verdict": {
+        "compiled_refusal": "GEOLEAN_WATER_CARBON_REFUSED",
+        "supplied_claim_sha256": "sha256:5bf97802c0f262a11947d3dd3085c9db84f8b27c8eb73dbee6f1874fe92af6c2"
+      }
+    }
+  },
+  "premises": [
+    "The approval and claim digests and environment manifest are supplied by independently configured host selections in a real run. The observed fixture used locally prepared pins and the previously reproduced ODE objects.",
+    "Lean checks a closed role-pin theorem and an input-specific conditional soundness theorem. The arithmetic decision runs in the pinned compiled checker. A closed decision proof remains open after direct reduction exhausted practical memory. Authentic custody and candidate-specific signed handoff remain open."
+  ],
+  "previous_change": {
+    "bytes": 63270,
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-feedback-replay.json",
+    "revision": "f237277453df0f3784d6f25d95b0518319755b3d",
+    "sha256": "sha256:0d736a68547bd62d1147a9d22102bf1b43b579bfd4b73d8094036ee1d182fcad"
+  },
+  "remaining": "Before claiming closed input acceptance, split kernel reduction across the original field, registered-run and signed stock admission witnesses and retain exact equations at the conditional decision boundary. Connect the replay to the existing signed-consumer publication role inventory and bind the projection to the adopted native feedback decision and independent Flooding and Carbon endpoint roots. Obtain the accepted environment, exact W43/W44 dependencies and original-input publication before closing GL-L-WATER-CARBON-BIND-REQUEST and GL-L-WATER-CARBON-HANDOFF.",
+  "scope": "Measure the independent approval, complete sixteen-role roster and conditional decision claim before running the pinned byte replay. Publish the verified stock and control result with its original bytes and proof evidence.",
+  "source_overlays": [
+    {
+      "bytes": 5299,
+      "path": "lean/GeoLean/Coupling/WaterCarbonFeedbackClaim.lean",
+      "sha256": "sha256:8ea9cd3f941c7585ef394a0fd84474b9c6710343ad5e40c64e9527d624eea160"
+    },
+    {
+      "bytes": 9922,
+      "path": "geolean/core/water_carbon_feedback_native.py",
+      "sha256": "sha256:b4ecbc35f1bec3b1fe7a77a9627961560218935ed0a9a4b55685a9921871bcee"
+    },
+    {
+      "bytes": 3311,
+      "path": "tools/replay_water_carbon_feedback.py",
+      "sha256": "sha256:34a5cbf604faa2cbf1cbd335da535bb2dd7c9bf075681e96aa8d91826c87e6ea"
+    },
+    {
+      "bytes": 3354,
+      "path": "tests/test_water_carbon_feedback_native.py",
+      "sha256": "sha256:c5bacf0b48b6fb0b8607c72f37c9a3a009d4a37d66a37f6066548253f2e7da79"
+    }
+  ],
+  "status": "bounded_file_roles_kernel_checked_and_conditional_claim_compiled_replay",
+  "task": "GL-L-WATER-CARBON-CHANGE-23"
+}

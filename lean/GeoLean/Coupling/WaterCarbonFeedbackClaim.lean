@@ -1,0 +1,108 @@
+import GeoLean.Coupling.WaterCarbonFeedbackReplay
+
+/-! Decode the conditional balance and measured-control projection from the
+original claim bytes. The adapter checks this projection under the approved
+original-role roster. Signatures and release authority are host premises. -/
+namespace GeoLean.Coupling.WaterCarbonFeedbackClaim
+
+open GeoLean.Coupling.WaterCarbonFeedbackBalance (StockComparison StockPair TerminalReview)
+open GeoLean.Coupling.WaterCarbonFeedbackReplay (Approval Originals Claim Verified verify)
+open GeoLean.Validation.RegisteredAllowanceCriteria (Decision)
+open GeoLean.Validation.SharedSystematicConsistency (Band)
+open GeoLean.Wire GeoLean.Wire.Fields
+
+private def stateNames := ["receiving-water-volume", "dissolved-carbon-stock"]
+
+def decisionName : Decision → String
+  | .within => "WITHIN_TOLERANCE"
+  | .rejected => "REJECTED"
+  | .unresolved => "OPEN"
+
+private def decision? : Value → Option Decision
+  | .string "WITHIN_TOLERANCE" => some .within
+  | .string "REJECTED" => some .rejected
+  | .string "OPEN" => some .unresolved
+  | _ => none
+
+private def statePair? (read : Value → Option α) (value : Value) : Option (α × α) := do
+  let fields ← object? stateNames value
+  return (← field? fields "receiving-water-volume" >>= read,
+    ← field? fields "dissolved-carbon-stock" >>= read)
+
+private def band? (bits : Nat) : Value → Option Band
+  | .array [lower, upper] => do
+    let lo ← rational? bits lower
+    let hi ← rational? bits upper
+    guard (lo ≤ hi)
+    return (lo, hi)
+  | _ => none
+
+private def nullable? (read : Value → Option α) : Value → Option (Option α)
+  | .null => some none
+  | value => some <$> read value
+
+private def stockRow? (bits : Nat) (value : Value) : Option StockComparison := do
+  let fields ← object? ["signed_budget_endpoint", "maximum_absolute_balance_error",
+    "balance_residual_enclosure", "conditional_status"] value
+  let target ← field? fields "signed_budget_endpoint" >>= rational? bits
+  let tolerance ← field? fields "maximum_absolute_balance_error" >>= rational? bits
+  guard (0 ≤ tolerance)
+  let residual ← field? fields "balance_residual_enclosure" >>= nullable? (band? bits)
+  let claimed ← field? fields "conditional_status" >>= decision?
+  let row : StockComparison := ⟨target, tolerance, residual⟩
+  guard (row.decision = claimed)
+  return row
+
+private def checkpoint? (bits : Nat) (value : Value) : Option (ℚ × StockPair) := do
+  let fields ← object? ["time_seconds", "balance_checks"] value
+  return (← field? fields "time_seconds" >>= rational? bits,
+    ← field? fields "balance_checks" >>= statePair? (stockRow? bits))
+
+private def fieldDecision? (value : Value) : Option Decision := do
+  let fields ← object? ["conditional_status"] value
+  field? fields "conditional_status" >>= decision?
+
+def decodeClaim (bits : Nat) (value : Value) : Option Claim := do
+  let .object entries := value | none
+  let horizon ← field? entries "baseline_balance_checks" >>= nullable? (statePair? (stockRow? bits))
+  let keys := ["baseline_balance_checks", "baseline_checkpoint_checks", "controls", "conditional_status"]
+  let fields ← object? (if horizon.isSome then keys else "legacy_terminal_candidate" :: keys) value
+  let terminal ← match horizon with
+    | some paired => pure (TerminalReview.enclosed paired)
+    | none => TerminalReview.candidateOnly <$>
+        (field? fields "legacy_terminal_candidate" >>= statePair? (rational? bits))
+  let dated ← field? fields "baseline_checkpoint_checks" >>= nullable? (array? (checkpoint? bits))
+  let (water, carbon) ← field? fields "controls" >>= statePair? fieldDecision?
+  let status ← field? fields "conditional_status" >>= decision?
+  return ⟨⟨terminal, dated.getD [], water, carbon⟩, status⟩
+
+structure Accepted (limits : Limits) (bits : Nat) (approved : Approval) (sources : Originals)
+    (raw : List UInt8) where
+  claim : Claim
+  decoded : decodeBytes (decodeClaim bits) raw limits = some claim
+  verified : Verified limits approved sources claim
+
+def verifyBytes (limits : Limits) (bits : Nat) (approved : Approval) (sources : Originals)
+    (raw : List UInt8) : Option (Accepted limits bits approved sources raw) :=
+  match decoded : decodeBytes (decodeClaim bits) raw limits with
+  | none => none
+  | some claim => (verify limits approved sources claim).toOption.map fun verified =>
+      ⟨claim, decoded, verified⟩
+
+theorem Accepted.original_claim {limits bits approved sources raw}
+    (accepted : Accepted limits bits approved sources raw) :
+    ∃ value, Grammar.ByteDocument raw value ∧ Grammar.Admissible limits raw value ∧
+      decodeClaim bits value = some accepted.claim :=
+  decodeBytes_sound accepted.decoded
+
+theorem Accepted.rejects_adverse {limits bits approved sources raw}
+    (accepted : Accepted limits bits approved sources raw)
+    (adverse : .rejected ∈ accepted.claim.report.decisions) : accepted.claim.decision = .rejected :=
+  accepted.verified.rejects_adverse adverse
+
+#print axioms Accepted.original_claim
+#print axioms Accepted.rejects_adverse
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.original_roles
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.stock_sound
+
+end GeoLean.Coupling.WaterCarbonFeedbackClaim
