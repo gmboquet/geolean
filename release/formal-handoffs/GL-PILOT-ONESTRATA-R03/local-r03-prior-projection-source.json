@@ -1,0 +1,38 @@
+{
+  "format": "geolean-onestrata-r03-prior-projection-source/1",
+  "next": "Pin a two-group fit with an active prior and monotone edge. Change one exact active bound multiplier and verify stationarity rejection.",
+  "preflight": {
+    "axioms": {
+      "GeoLean.OneStrata.R03.PriorProjection.checkedOptimal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R03.PriorProjection.fittedFeasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R03.PriorProjection.squaredChange_nonnegative": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "build": "lake build +GeoLean.OneStrata.R03.PriorProjection",
+    "named_diagnostics_sha256": "sha256:ea0181f36858a119f95fedb2d88d496bd1bd749b25f8934f38ca42b9372958ca",
+    "object_sha256": "sha256:83b2a12e52fcc832b302ff96ad378989feb4ff59d85df3dfad6046b71f074e89"
+  },
+  "result": "The verifier checks one exact ordered roster and its half-gradient and effective bound and edge multipliers. The proof establishes feasibility of the supplied fit and a nonnegative weighted quadratic objective gap against every feasible alternative.",
+  "scope": {
+    "bytes": 2449,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R03/local-r03-prior-projection-scope.json",
+    "sha256": "sha256:3ffcc05e26e4b5fadcc16dab70d517ac8cd4e45389801ac2e5b1762d682f4086"
+  },
+  "source": {
+    "bytes": 8338,
+    "path": "lean/GeoLean/OneStrata/R03/PriorProjection.lean",
+    "sha256": "sha256:5ed9fd7d174f214df9d51aa27b0a7fb7ae2f4655f8cb1b7550f6c6dea0bc8359"
+  },
+  "task": "GL-PILOT-ONESTRATA-R03-CHANGE-01"
+}
