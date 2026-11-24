@@ -448,6 +448,177 @@ theorem ResearchMeasurementEvidence.credit_requires_selection {task measurement 
       simp [credit, missing] at accepted
     exact ⟨selected, rfl, bound⟩
 
+/-- A selected historical premise retains its original source identity. -/
+structure HistoricalPremise (History : Type*) where
+  source : SourceIndex
+  holds : History → Bool
+
+structure HistoricalWorldClass (History : Type*) where
+  source : SourceIndex
+  worlds : List History
+  chronology : HistoricalPremise History
+  physics : HistoricalPremise History
+  observation : HistoricalPremise History
+  sampling : HistoricalPremise History
+  target : History → ℚ
+  mechanism : History → String
+  precedes : History → Bool
+  predicts : History → Bool
+
+structure HistoricalReading (History : Type*) where
+  study : SourceIndex
+  source : SourceIndex
+  observed : ℚ
+  predicted : History → ℚ
+
+structure HistoricalIntervention (History : Type*) where
+  study : SourceIndex
+  design : SourceIndex
+  warrant : SourceIndex
+  mechanism : String
+  applies : History → Bool
+  control : History → ℚ
+  treated : History → ℚ
+
+inductive HistoricalClaim where
+  | identifiedSet (values : List ℚ)
+  | temporalPrecedence
+  | predictiveFit
+  | preferredMechanism (mechanism : String)
+  | interventionEffect (mechanism : String) (design : SourceIndex) (effect : ℚ)
+
+def HistoricalWorldClass.fitSources {History : Type*} (study : HistoricalWorldClass History) : List String :=
+  [study.chronology.source.digest, study.physics.source.digest,
+    study.observation.source.digest, study.sampling.source.digest]
+
+def HistoricalWorldClass.baseline {History : Type*} (study : HistoricalWorldClass History) :
+    FiniteTarget History ℚ :=
+  ⟨study.source, study.worlds,
+    [study.chronology.holds, study.physics.holds, study.observation.holds, study.sampling.holds], study.target⟩
+
+def HistoricalWorldClass.compatible {History : Type*} (study : HistoricalWorldClass History)
+    (reading : Option (HistoricalReading History)) : List History :=
+  study.baseline.admittedStates.filter (fun world =>
+    reading.elim true (fun selected => decide (selected.predicted world = selected.observed)))
+
+def HistoricalWorldClass.ReadingAdmissible {History : Type*} (study : HistoricalWorldClass History)
+    (reading : Option (HistoricalReading History)) : Prop :=
+  match reading with
+  | none => True
+  | some selected => selected.study = study.source ∧
+    selected.source.digest ∉ study.source.digest :: study.fitSources
+
+instance {History : Type*} (study : HistoricalWorldClass History) (reading : Option (HistoricalReading History)) :
+    Decidable (study.ReadingAdmissible reading) := by
+  cases reading <;> unfold HistoricalWorldClass.ReadingAdmissible <;> infer_instance
+
+def HistoricalWorldClass.Preferred {History : Type*} (study : HistoricalWorldClass History)
+    (reading : Option (HistoricalReading History)) (mechanism : String) : Prop :=
+  reading.isSome = true ∧
+    study.baseline.admittedStates.any (fun world => decide (study.mechanism world ≠ mechanism)) = true ∧
+    (study.compatible reading).all (fun world => decide (study.mechanism world = mechanism)) = true
+
+def HistoricalWorldClass.InterventionSupports {History : Type*} (study : HistoricalWorldClass History)
+    (reading : Option (HistoricalReading History)) (mechanism : String) (design : SourceIndex) (effect : ℚ)
+    (intervention : Option (HistoricalIntervention History)) : Prop :=
+  match intervention with
+  | none => False
+  | some selected => selected.study = study.source ∧ selected.design = design ∧
+    selected.mechanism = mechanism ∧
+    selected.warrant.digest ∉ study.source.digest :: design.digest :: study.fitSources ∧
+    reading.map (·.source.digest) ≠ some selected.warrant.digest ∧
+    (study.compatible reading).all (fun world => selected.applies world &&
+      decide (selected.treated world - selected.control world = effect)) = true
+
+instance {History : Type*} (study : HistoricalWorldClass History) (reading : Option (HistoricalReading History))
+    (mechanism : String) (design : SourceIndex) (effect : ℚ) (intervention : Option (HistoricalIntervention History)) :
+    Decidable (study.InterventionSupports reading mechanism design effect intervention) := by
+  cases intervention <;> unfold HistoricalWorldClass.InterventionSupports <;> infer_instance
+
+/-- Every claim uses the same nonempty intersection of the selected original premises. -/
+def HistoricalWorldClass.Supports {History : Type*} (study : HistoricalWorldClass History)
+    (reading : Option (HistoricalReading History)) (intervention : Option (HistoricalIntervention History))
+    (claim : HistoricalClaim) : Prop :=
+  study.fitSources.Nodup ∧ study.ReadingAdmissible reading ∧ study.compatible reading ≠ [] ∧
+  match claim with
+  | .identifiedSet selected =>
+    let actual := (study.compatible reading).map study.target
+    selected.all (fun value => decide (value ∈ actual)) = true ∧
+      actual.all (fun value => decide (value ∈ selected)) = true
+  | .temporalPrecedence => (study.compatible reading).all study.precedes = true
+  | .predictiveFit => (study.compatible reading).all study.predicts = true
+  | .preferredMechanism mechanism => study.Preferred reading mechanism
+  | .interventionEffect mechanism design effect =>
+    study.Preferred reading mechanism ∧ study.InterventionSupports reading mechanism design effect intervention
+
+instance {History : Type*} [DecidableEq History] (study : HistoricalWorldClass History)
+    (reading : Option (HistoricalReading History)) (intervention : Option (HistoricalIntervention History))
+    (claim : HistoricalClaim) : Decidable (study.Supports reading intervention claim) := by
+  unfold HistoricalWorldClass.Supports HistoricalWorldClass.Preferred
+  cases claim <;> infer_instance
+
+def HistoricalWorldClass.check {History : Type*} [DecidableEq History] (study : HistoricalWorldClass History)
+    (reading : Option (HistoricalReading History)) (intervention : Option (HistoricalIntervention History))
+    (claim : HistoricalClaim) : Bool :=
+  decide (study.Supports reading intervention claim)
+
+theorem HistoricalWorldClass.check_accepts {History : Type*} [DecidableEq History]
+    {study : HistoricalWorldClass History} {reading : Option (HistoricalReading History)}
+    {intervention : Option (HistoricalIntervention History)} {claim : HistoricalClaim} :
+    study.check reading intervention claim = true ↔ study.Supports reading intervention claim := by
+  simp [check]
+
+theorem HistoricalWorldClass.check_identified_set {History : Type*} [DecidableEq History]
+    {study : HistoricalWorldClass History} {reading : Option (HistoricalReading History)}
+    {intervention : Option (HistoricalIntervention History)} {selected : List ℚ}
+    (accepted : study.check reading intervention (.identifiedSet selected) = true) :
+    study.compatible reading ≠ [] ∧ ∀ value, value ∈ selected ↔
+      ∃ world ∈ study.compatible reading, study.target world = value := by
+  obtain ⟨_, _, nonempty, exact, complete⟩ := check_accepts.mp accepted
+  refine ⟨nonempty, fun value => ⟨?_, ?_⟩⟩
+  · exact fun member => List.mem_map.mp (of_decide_eq_true (List.all_eq_true.mp exact value member))
+  · rintro ⟨world, member, output⟩
+    exact of_decide_eq_true (List.all_eq_true.mp complete value (List.mem_map.mpr ⟨world, member, output⟩))
+
+/-- A preferred mechanism has a retained witness and a previously compatible rival
+whose prediction conflicts with the exact selected reading. -/
+theorem HistoricalWorldClass.check_preferred_excludes_rival {History : Type*} [DecidableEq History]
+    {study : HistoricalWorldClass History} {reading : Option (HistoricalReading History)}
+    {intervention : Option (HistoricalIntervention History)} {mechanism : String}
+    (accepted : study.check reading intervention (.preferredMechanism mechanism) = true) :
+    study.compatible reading ≠ [] ∧
+    (∀ world ∈ study.compatible reading, study.mechanism world = mechanism) ∧
+    ∃ selected, reading = some selected ∧ ∃ rival ∈ study.baseline.admittedStates,
+      study.mechanism rival ≠ mechanism ∧ selected.predicted rival ≠ selected.observed := by
+  obtain ⟨_, _, nonempty, hasReading, earlier, retained⟩ := check_accepts.mp accepted
+  have preferred : ∀ world ∈ study.compatible reading, study.mechanism world = mechanism := fun world member =>
+    of_decide_eq_true (List.all_eq_true.mp retained world member)
+  refine ⟨nonempty, preferred, ?_⟩
+  cases reading with
+  | none => contradiction
+  | some selected =>
+    obtain ⟨rival, member, other⟩ := List.any_eq_true.mp earlier
+    have different := of_decide_eq_true other
+    refine ⟨selected, rfl, rival, member, different, fun same => different (preferred rival ?_)⟩
+    exact List.mem_filter.mpr ⟨member, by simp [same]⟩
+
+theorem HistoricalWorldClass.check_intervention_effect {History : Type*} [DecidableEq History]
+    {study : HistoricalWorldClass History} {reading : Option (HistoricalReading History)}
+    {intervention : Option (HistoricalIntervention History)} {mechanism : String} {design : SourceIndex} {effect : ℚ}
+    (accepted : study.check reading intervention (.interventionEffect mechanism design effect) = true) :
+    study.compatible reading ≠ [] ∧ ∃ selected, intervention = some selected ∧
+      selected.study = study.source ∧ selected.design = design ∧ selected.mechanism = mechanism ∧
+      ∀ world ∈ study.compatible reading, selected.applies world = true ∧
+        selected.treated world - selected.control world = effect := by
+  obtain ⟨_, _, nonempty, _, warrant⟩ := check_accepts.mp accepted
+  refine ⟨nonempty, ?_⟩
+  cases intervention with
+  | none => exact False.elim warrant
+  | some selected =>
+    obtain ⟨exactStudy, exactDesign, exactMechanism, _, _, proves⟩ := warrant
+    refine ⟨selected, rfl, exactStudy, exactDesign, exactMechanism, fun world member => ?_⟩
+    simpa only [Bool.and_eq_true, decide_eq_true_eq] using List.all_eq_true.mp proves world member
+
 inductive ProfileOrigin where
   | builtIn | independent
   deriving DecidableEq
@@ -796,6 +967,10 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms ResearchRewardPolicy.full_range_refused
 #print axioms ResearchCredit.abstentions_fail_informative_quota
 #print axioms ResearchMeasurementEvidence.credit_requires_selection
+#print axioms HistoricalWorldClass.check_accepts
+#print axioms HistoricalWorldClass.check_identified_set
+#print axioms HistoricalWorldClass.check_preferred_excludes_rival
+#print axioms HistoricalWorldClass.check_intervention_effect
 #print axioms profileOrigin_preserves_admission
 #print axioms ProfileAdmission.check_accepts
 #print axioms ProfileAdmission.check_preserves_origin
