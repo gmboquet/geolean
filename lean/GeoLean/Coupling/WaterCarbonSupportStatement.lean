@@ -31,7 +31,7 @@ private def index? (value : Value) : Option SourceIndex := do
   guard (0 < bytes)
   return ⟨digest, bytes⟩
 
-private def support? (value : Value) : Option Support := do
+def decodeSupport (value : Value) : Option Support := do
   let fields ← object? ["transferRequest", "donorField", "donorMesh", "receiverMesh",
     "overlapAreas", "commonClock", "receiverDeclaration"] value
   let get name := field? fields name >>= index?
@@ -49,7 +49,7 @@ def decodeStatement (context : Context) (value : Value) : Option Support := do
   literal? context.linkGraph (← field? fields "link_graph_sha256")
   literal? context.publishedApproval (← field? fields "published_approval_sha256")
   candidateMatches context.candidate (← field? fields "candidate")
-  field? fields "support" >>= support?
+  field? fields "support" >>= decodeSupport
 
 def matchesBytes (limits : Limits) (context : Context) (selected : Support) (raw : List UInt8) : Bool :=
   decide (decodeBytes (decodeStatement context) raw limits = some selected)

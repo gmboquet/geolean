@@ -55,6 +55,16 @@ def select_support_statement(inputs, *, budget):
     return SelectedSupportStatement(context, raw, select_shared_support(inputs, budget=budget))
 
 
+def render_support_fields(indices, code):
+    fields = []
+    for role in _ROLES:
+        index = indices[role]
+        size = index["bytes"]
+        require(type(size) is int and 0 < size <= 4 * 1024 * 1024, code)
+        fields.append(f'  {role} := ⟨{json.dumps(_pin(index["digest"], code))}, {size}⟩')
+    return "\n".join(fields)
+
+
 def _render(selected, budget):
     def quote(pin):
         return json.dumps(_pin(pin, _CODE))
@@ -62,13 +72,7 @@ def _render(selected, budget):
     context = selected.context
     pins = ", ".join(quote(context[name]) for name in _CONTEXT)
     candidate = ", ".join(quote(context["candidate"][name]) for name in _CANDIDATE)
-    indices = []
-    for role in _ROLES:
-        index = selected.support.indices[role]
-        size = index["bytes"]
-        require(type(size) is int and 0 < size <= 4 * 1024 * 1024, _CODE)
-        indices.append(f'  {role} := ⟨{quote(index["digest"])}, {size}⟩')
-    fields = "\n".join(indices)
+    fields = render_support_fields(selected.support.indices, _CODE)
     limits = budget.limits
     return f"""import {MODULE}
 
