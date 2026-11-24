@@ -1,0 +1,95 @@
+{
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W49-LANG01/local-checkpoint-resume-scope.json",
+      "revision": "846493796b97934602045d63963bbab05d2a340e",
+      "sha256": "sha256:9a4f16aae0c725e44f7d2e1affe9d0efcbcaf7b854aeb634bfb46d0991c5a009",
+      "task": "GL-W49-LANG01-SCOPE"
+    }
+  ],
+  "expected": {
+    "exact_unchanged_risk": "1/15",
+    "fixed_original_outcome_identities": [
+      {
+        "bytes": 191,
+        "sha256": "sha256:67c73d82496e828e82193802ea915099210fa7c27bb894fde504b492bd3be455"
+      },
+      {
+        "bytes": 194,
+        "sha256": "sha256:78bf9c02752a8b080c39dcf6dc8f794ca4bde01fefd8407bd75dcadc69d224e8"
+      },
+      {
+        "bytes": 195,
+        "sha256": "sha256:9143eaa26cc7f920c8007c26df59bdcf17d59c2b3529b59ee01aa0220f72ed6a"
+      },
+      {
+        "bytes": 194,
+        "sha256": "sha256:87de2b19a9f23b2b3ca9fa885eae6d0cf86cb1bc965a2b7aaeb494243127d09d"
+      }
+    ],
+    "resume_failure": "CheckpointResumptionFailure.changedReport",
+    "single_report_replay": "ACCEPTED",
+    "typed_observation": "REFUSED: changed issuance after independent report admission"
+  },
+  "format": "geolean-local-checkpoint-resume-negative-fixture/1",
+  "inputs": {
+    "original_report": {
+      "path": "tests/fixtures/checkpoint_campaign/issued-report.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:ffc2cc780a0eb8802cdba1b2b76c107af316ae6debe4b04c47d3ff61cbb0de16"
+    },
+    "request": {
+      "path": "tests/fixtures/checkpoint_campaign/request.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:70d3dfb8b39cb223b6766ca110513b91918f5f52e6b5c2ed56e17a9740eb6371"
+    },
+    "resumed_report": {
+      "path": "tests/fixtures/checkpoint_campaign/declined-report.json",
+      "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+      "sha256": "sha256:9702a141272a5a8aa5f3f350d79e3ad8a68f2eff5fcafdfc257b2998f03e3502"
+    }
+  },
+  "one_field_mutation": {
+    "changed": null,
+    "changed_byte_range": "\"issued\":null",
+    "original": {
+      "bytes": 306,
+      "sha256": "sha256:1d7e0af613edff0c67a034304c8690b8b4d2dd1a65a0f702c8903495885d7f5d"
+    },
+    "original_byte_range": "\"issued\":{\"bytes\":306,\"sha256\":\"sha256:1d7e0af613edff0c67a034304c8690b8b4d2dd1a65a0f702c8903495885d7f5d\"}",
+    "selector": "$.issued"
+  },
+  "positive_fixture": {
+    "path": "release/formal-handoffs/GL-W49-LANG01/local-checkpoint-resume-positive-fixture.json",
+    "revision": "4cd89191fd217ae6d39c9155d943fbd8ef619ff9",
+    "sha256": "sha256:710c3ed72b28784e37c6ae571a86351436bab32926f362358b1afe84e2458919",
+    "task": "GL-W49-LANG01-FIXTURE-POSITIVE"
+  },
+  "prepared_check": {
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.CheckpointResumptionFixture.unchanged_resume_preserves_exact_history": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object": {
+      "bytes": 167488,
+      "sha256": "sha256:9ad369f7a57473cebedf9ad7a08ea20ba315b05ef9c28be19da5afc31944fa35"
+    },
+    "output_sha256": "sha256:49168829d650006784afa458459093a18dfa94729cfaee56c30cccf52cb11c60"
+  },
+  "same_paired_fixture": {
+    "bytes": 2399,
+    "path": "tests/lean/accept/CheckpointResumption.lean",
+    "sha256": "sha256:aeffd350d997100845e401adb99fc7fc10ae8c95480eb79e39b38eab59f41c9e"
+  },
+  "scope": "The exact alternate decline is a valid standalone original report. It cannot be treated as an unchanged resume of the selected issued report.",
+  "status": "prepared",
+  "task": "GL-W49-LANG01-FIXTURE-NEGATIVE"
+}
