@@ -1,0 +1,226 @@
+{
+  "application_boundary": "Committed GeoLean development fixtures only. Applicable measurement, population, release, external originals and named handoff prerequisites retain their original scope. No new native replay is claimed by this fixture-selection receipt.",
+  "candidate": "dd72fd3368829df5f340859700522119fd379499",
+  "depends_on": [
+    "GL-W46-RSI03-SCOPE"
+  ],
+  "fixture": {
+    "bytes": 12302,
+    "path": "tests/lean/accept/CoDatumFloodReplay.lean",
+    "revision": "f33eb3d292fa560fd96f20a61378a43fb272b863",
+    "sha256": "sha256:011a061dcc65529adc0cf8b032eb890fbf8ede0c84df50fe49a17fb42c5220fd"
+  },
+  "format": "geolean-retained-fixture-selection/1",
+  "originals": {
+    "canonical_inventory_sha256": "sha256:2b373c7d4c2b2002c5853351e06a6fd3f1fe01a000ca046612ace1a44de716cd",
+    "count": 42,
+    "root": "tests/fixtures/codatum_flood"
+  },
+  "prerecorded_evidence": {
+    "native": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/CoDatumFloodReplay.olean\" \"$POSITIVE_OUTPUT/tests/lean/accept/CoDatumFloodReplay.lean\"",
+      "diagnostic_sha256": "sha256:33ee470c3805f7fb100fede3d538380d15a60f29421b15ec1c267808987d498f",
+      "exit_code": 0,
+      "fixture": {
+        "depends_on": [
+          "GL-W46-RSI03-CHANGE-19"
+        ],
+        "named_declarations": 10,
+        "path": "tests/lean/accept/CoDatumFloodReplay.lean",
+        "revision": "f33eb3d292fa560fd96f20a61378a43fb272b863",
+        "sha256": "sha256:011a061dcc65529adc0cf8b032eb890fbf8ede0c84df50fe49a17fb42c5220fd"
+      },
+      "guard_execution": "Lean elaboration checked each exact original typed guard.",
+      "named_axiom_audit": {
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:91567367ee29bb8c5412b9de2fa6e692adb81570ab4fd67796d8f74cd3f6607e"
+    },
+    "ready": {
+      "bytes": 42217,
+      "path": "release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-readiness.json",
+      "revision": "f44e7540b382655215640d79cc2f2cbcfbd2a201",
+      "sha256": "sha256:e57e3eea070b3fa0a002694a439bb6944c02bdccc431ff341fa14e42e741fefa"
+    },
+    "replay": {
+      "bytes": 40524,
+      "path": "release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-replay-positive.json",
+      "revision": "df68de19485402865cafc94ed656a5b5721ac6b2",
+      "sha256": "sha256:21225f54166d372b6731ca39abee26392886116a1aed3d0e6c91b08b51783bb8"
+    }
+  },
+  "scope": {
+    "bytes": 2831,
+    "path": "release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-observation.json",
+    "revision": "7862f8df0ec5197d7c65c844a94067070ae139bf",
+    "sha256": "sha256:753030113714980a1d29ce52e0cefbb3fd27fa1a6ed96a6155c14bb424fccf84"
+  },
+  "scope_contract": "geolean-codatum-flood-observation/1",
+  "selection": {
+    "expected_and_observed": {
+      "covariance_classifications": [
+        "positive-definite",
+        "singular",
+        "singular"
+      ],
+      "extent": [
+        "2",
+        "6"
+      ],
+      "mean_depths": {
+        "alpha": [
+          "1",
+          "31/10"
+        ],
+        "beta": [
+          "0",
+          null
+        ]
+      },
+      "patches": [
+        {
+          "lower": "5/2",
+          "upper": "11/2",
+          "variance": "4"
+        },
+        {
+          "lower": "0",
+          "upper": "3/2",
+          "variance": "1"
+        },
+        {
+          "lower": "0",
+          "upper": null,
+          "variance": "0"
+        }
+      ],
+      "retained_comparisons": {
+        "alpha": {
+          "absolute_error": [
+            "0",
+            "8/5"
+          ],
+          "decision": "within"
+        },
+        "beta": {
+          "absolute_error": [
+            "0",
+            null
+          ],
+          "decision": "unresolved"
+        },
+        "extent": {
+          "absolute_error": [
+            "1",
+            "6"
+          ],
+          "decision": "rejected"
+        }
+      },
+      "risk": {
+        "events": 1,
+        "failure": "1/10",
+        "success": "9/10",
+        "uses": 2
+      },
+      "shared_bed_by_patch": {
+        "context/alpha-dry.json": "released/shared-bed.json",
+        "context/alpha-wet.json": "released/shared-bed.json",
+        "context/beta-missing.json": "released/beta-bed.json"
+      }
+    },
+    "independent_check": "Recomputed area weighting and possible wet extent from retained synthetic patch bands and the original public fixture area plan. Kept the missing upper depth and adverse extent decision.",
+    "native_guard": "exactOriginalOutcome"
+  },
+  "status": "SELECTED_AND_VERIFIED_AGAINST_RETAINED_NATIVE_REPLAY",
+  "task": "GL-W46-RSI03-FIXTURE-POSITIVE"
+}
