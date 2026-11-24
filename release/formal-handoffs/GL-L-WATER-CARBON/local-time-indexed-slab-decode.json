@@ -1,0 +1,538 @@
+{
+  "format": "geolean-water-carbon-local-time-indexed-slab-decode-evidence/1",
+  "task": "GL-L-WATER-CARBON-CHANGE-43",
+  "status": "local_time_indexed_slab_geometry_bytes_kernel_checked",
+  "depends_on": [
+    "GL-L-WATER-CARBON-CHANGE-42"
+  ],
+  "base_revision": "4308648f632b356d8c667641e002995ac732d628",
+  "predecessor": {
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-signed-time-indexed-prefix.json",
+    "bytes": 11318,
+    "sha256": "sha256:ffa82607184aa95e7e4f48c8d5bb6288a5b7f570f4abfccfbcacc986c96c338e"
+  },
+  "scope": "Decode the measured geometry envelope and its slab rows in Lean. Match the selected publication, support, frame, time datum, order and clock widths. Validate each local donor and receiver area-time balance and compare each row's domain measure against the independently staged host measurement.",
+  "checked_interface": {
+    "format": "geolean-water-carbon-time-slab-geometry/1",
+    "entry": "geolean.core.water_carbon_slab_native.replay_time_indexed_geometry(selected, installation, stage, budget=budget)",
+    "input_declaration": "WaterCarbonSlabInput.checkedTimeIndexedSlabs",
+    "fixed_mode": "The separate fixed-weight checker still requires AVAILABLE and certifies the common matrix. Time-indexed admission checks each slab using its own active rosters.",
+    "host_premise": "The host measures the selected archive and reconstructs exact clipped geometry. The kernel validates the decoded partition and clock equations with the independently selected area-time and identity roster."
+  },
+  "sources": [
+    {
+      "path": "lean/GeoLean/Coupling/WaterCarbonSlabWeights.lean",
+      "bytes": 13759,
+      "sha256": "sha256:602d0a53355a81780810c4435d321fc87ab94e3f9dff4490465b2007f00d3cde"
+    },
+    {
+      "path": "geolean/core/water_carbon_slab_native.py",
+      "bytes": 6599,
+      "sha256": "sha256:d28d0b8ad5196fa0cd0b84606b7bb9ad56a53c1f6a121d40e6c90029c7060372"
+    },
+    {
+      "path": "geolean/core/water_carbon_shared_support.py",
+      "bytes": 22316,
+      "sha256": "sha256:cc5589817de28e9d4a9c2bc917f7fc4fa504ad1094d7f98130d6a23ea8752f2c"
+    },
+    {
+      "path": "tests/test_water_carbon_slab_native.py",
+      "bytes": 5307,
+      "sha256": "sha256:13bda1e14695e4263bf38a166f11698daf8559b62057418e62e23dca828c3950"
+    },
+    {
+      "path": "tests/test_water_carbon_nominal_inputs.py",
+      "bytes": 11855,
+      "sha256": "sha256:c2925324939f3c8f538d8f9a71e37d394bbaab1672d69d9471abced10c48b1e6"
+    }
+  ],
+  "verification": {
+    "reproduce": [
+      "PYTHONPATH=tests:. python3 -B RETAINED/replay_fixtures.py FRESH_OUTPUT BUNDLE ENVIRONMENT_SHA256 indexed",
+      "PYTHONPATH=tests:. python3 -B RETAINED/replay_fixtures.py FRESH_OUTPUT BUNDLE ENVIRONMENT_SHA256 fixed"
+    ],
+    "proof_environment_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "time_indexed_method_audits": {
+      "GeoLean.Coupling.WaterCarbonSlabWeights.CheckedTimeIndexed.local_coverage": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.WaterCarbonSlabWeights.CheckedTimeIndexed.ordered_measurements": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.WaterCarbonSlabWeights.CheckedTimeIndexed.original": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.WaterCarbonSlabWeights.decideTimeIndexed": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      }
+    },
+    "fixed_method_audits": {
+      "GeoLean.Coupling.WaterCarbonSlabWeights.Checked.balanced": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.WaterCarbonSlabWeights.Checked.factorization": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.WaterCarbonSlabWeights.Checked.original": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.WaterCarbonSlabWeights.decideChecked": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      }
+    },
+    "scheduled_geometry": {
+      "windows": [
+        [
+          "0/1",
+          "1/3"
+        ],
+        [
+          "1/3",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "1/1"
+        ]
+      ],
+      "widths": [
+        "1/3",
+        "1/6",
+        "1/2"
+      ],
+      "donor_rosters": [
+        [
+          "west"
+        ],
+        [
+          "west"
+        ],
+        [
+          "west"
+        ]
+      ],
+      "receiver_rosters": [
+        [
+          "down"
+        ],
+        [
+          "up"
+        ],
+        [
+          "up"
+        ]
+      ],
+      "domain_area_time": [
+        "1/6",
+        "1/12",
+        "1/4"
+      ],
+      "fixed_weight_factorization": {
+        "reason": "CELL_ROSTER_VARIES_BY_SLAB",
+        "status": "UNAVAILABLE"
+      }
+    },
+    "fixtures": {
+      "indexed": {
+        "scheduled": {
+          "request_sha256": "sha256:dbc1832ea12893528c1977214302bf19b46050c87feb4b0b7cd716973d4f97fc",
+          "publication_sha256": "sha256:0f91d7ae3d0b60e0c703cf89a6b8127140c0bcdda05151fe0145015c7671cf74",
+          "context_sha256": "sha256:c8887a593084b8f81ce6aa80ebd4e894e3a4538121bdc6d850f75997af2898c1",
+          "ordered_slab_sha256s": [
+            "sha256:515e126e3ca5341a064d5c9922aa494535b2de8f5702c377adb2d9585a87c51f",
+            "sha256:a22e6e7593b58839915e5106c0251bccd4b215257137f6caf7993d016c9f70cf",
+            "sha256:0b029bbadbabefcd2884f256f098f8514d10f2ee75ae18892bd0775e91a3ab00"
+          ],
+          "staged_witness_sha256": "sha256:c92f93433e875235833c0a3355927307ced86a4e57ec0d39742e88ecff531d27",
+          "measured_witness_sha256": "sha256:c92f93433e875235833c0a3355927307ced86a4e57ec0d39742e88ecff531d27",
+          "proof_source_sha256": "sha256:fca5a888bccd28d1ce015669f19890daca6ba952ec4a1b845c753284222a2a90",
+          "proof_object_sha256": "sha256:c7b4d9b438f3d54fa6a81002975e4f6ad35a8b299bccee6f796e952dab504f9c",
+          "compiler_execution_sha256": "sha256:53827581f30e977148b767dd71253194818526f337d7ef4901a0a7d778636fa8",
+          "input_audit": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "kernel_diagnostic": "GEOLEAN_WATER_CARBON_TIME_INDEXED_SLABS=MATCHED",
+          "outcome": "KERNEL_CHECKED",
+          "certificate_emitted": true
+        },
+        "changed-edge": {
+          "request_sha256": "sha256:dbc1832ea12893528c1977214302bf19b46050c87feb4b0b7cd716973d4f97fc",
+          "publication_sha256": "sha256:0f91d7ae3d0b60e0c703cf89a6b8127140c0bcdda05151fe0145015c7671cf74",
+          "context_sha256": "sha256:c8887a593084b8f81ce6aa80ebd4e894e3a4538121bdc6d850f75997af2898c1",
+          "ordered_slab_sha256s": [
+            "sha256:515e126e3ca5341a064d5c9922aa494535b2de8f5702c377adb2d9585a87c51f",
+            "sha256:a22e6e7593b58839915e5106c0251bccd4b215257137f6caf7993d016c9f70cf",
+            "sha256:0b029bbadbabefcd2884f256f098f8514d10f2ee75ae18892bd0775e91a3ab00"
+          ],
+          "staged_witness_sha256": "sha256:ed25d362ec2358998dbe341434ef86eae708a8139edc10340a1c9d90fcc03244",
+          "measured_witness_sha256": "sha256:c92f93433e875235833c0a3355927307ced86a4e57ec0d39742e88ecff531d27",
+          "proof_source_sha256": "sha256:fca5a888bccd28d1ce015669f19890daca6ba952ec4a1b845c753284222a2a90",
+          "proof_object_sha256": "sha256:2c0265aefb98ab6518d3fdd0a1a09d2411026142742b658bb2799e1f00e488ea",
+          "compiler_execution_sha256": "sha256:d2e94a9070b668dffb70fcf36290cbde75f068ae7f99cac3814516cf8a6953d9",
+          "input_audit": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "kernel_diagnostic": "GEOLEAN_WATER_CARBON_TIME_INDEXED_SLABS=REFUSED",
+          "outcome": "WATER_CARBON_TIME_INDEXED_SLAB_GEOMETRY",
+          "certificate_emitted": false
+        },
+        "changed-width": {
+          "request_sha256": "sha256:dbc1832ea12893528c1977214302bf19b46050c87feb4b0b7cd716973d4f97fc",
+          "publication_sha256": "sha256:0f91d7ae3d0b60e0c703cf89a6b8127140c0bcdda05151fe0145015c7671cf74",
+          "context_sha256": "sha256:c8887a593084b8f81ce6aa80ebd4e894e3a4538121bdc6d850f75997af2898c1",
+          "ordered_slab_sha256s": [
+            "sha256:515e126e3ca5341a064d5c9922aa494535b2de8f5702c377adb2d9585a87c51f",
+            "sha256:a22e6e7593b58839915e5106c0251bccd4b215257137f6caf7993d016c9f70cf",
+            "sha256:0b029bbadbabefcd2884f256f098f8514d10f2ee75ae18892bd0775e91a3ab00"
+          ],
+          "staged_witness_sha256": "sha256:f7f8ff523a050813e1ed6d9d2c96029d45ee32102c8cd2806028786fbab77c1a",
+          "measured_witness_sha256": "sha256:c92f93433e875235833c0a3355927307ced86a4e57ec0d39742e88ecff531d27",
+          "proof_source_sha256": "sha256:fca5a888bccd28d1ce015669f19890daca6ba952ec4a1b845c753284222a2a90",
+          "proof_object_sha256": "sha256:778cc29b7524c9813003ab88aa1089805a5952e1a217939590d24f6e46f162bb",
+          "compiler_execution_sha256": "sha256:e3fb56e509676b519adba6d3f475e289119bf6859480846aa257785e77b865ed",
+          "input_audit": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "kernel_diagnostic": "GEOLEAN_WATER_CARBON_TIME_INDEXED_SLABS=REFUSED",
+          "outcome": "WATER_CARBON_TIME_INDEXED_SLAB_GEOMETRY",
+          "certificate_emitted": false
+        },
+        "changed-domain": {
+          "request_sha256": "sha256:dbc1832ea12893528c1977214302bf19b46050c87feb4b0b7cd716973d4f97fc",
+          "publication_sha256": "sha256:0f91d7ae3d0b60e0c703cf89a6b8127140c0bcdda05151fe0145015c7671cf74",
+          "context_sha256": "sha256:c8887a593084b8f81ce6aa80ebd4e894e3a4538121bdc6d850f75997af2898c1",
+          "ordered_slab_sha256s": [
+            "sha256:515e126e3ca5341a064d5c9922aa494535b2de8f5702c377adb2d9585a87c51f",
+            "sha256:a22e6e7593b58839915e5106c0251bccd4b215257137f6caf7993d016c9f70cf",
+            "sha256:0b029bbadbabefcd2884f256f098f8514d10f2ee75ae18892bd0775e91a3ab00"
+          ],
+          "staged_witness_sha256": "sha256:5635ae052af80491adb9d5e8da237b2c3367776bcf853d8c4e9216d8b36b288a",
+          "measured_witness_sha256": "sha256:c92f93433e875235833c0a3355927307ced86a4e57ec0d39742e88ecff531d27",
+          "proof_source_sha256": "sha256:fca5a888bccd28d1ce015669f19890daca6ba952ec4a1b845c753284222a2a90",
+          "proof_object_sha256": "sha256:73bb7823df7f9255a25d357a9a12bae2ab4c815d7d317a63478212f1ac19030f",
+          "compiler_execution_sha256": "sha256:7f746f7f0aac5d08fba09deb45528960feb4199f3210958cf20d939cce330a68",
+          "input_audit": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "kernel_diagnostic": "GEOLEAN_WATER_CARBON_TIME_INDEXED_SLABS=REFUSED",
+          "outcome": "WATER_CARBON_TIME_INDEXED_SLAB_GEOMETRY",
+          "certificate_emitted": false
+        }
+      },
+      "fixed": {
+        "prism": {
+          "request_sha256": "sha256:869f99000c1da4a30224ca8ac19379c5ac42dfeceae8021d59dd82fe3c0d544e",
+          "publication_sha256": "sha256:71a3c5755e22c5732474aad9aa02cd88c543ae3bad315aa09d21cf7de53364a2",
+          "context_sha256": "sha256:6b5c35fe3533afb59fa27d870cb3c1689e37f3207cb55eaa420fecd6f0640f57",
+          "ordered_slab_sha256s": [
+            "sha256:870e83cdc8ed39696dd19208b5cada2fffb1dd0b6f2c1d53775e8b28971de377",
+            "sha256:f30e1c8793a9a44b5eb1c16c2075db2942c31c384014375c12b585707cfcfed1",
+            "sha256:7f3127e5e4ae1637bd626ec686928c54613b8619d5f60b57d53cbf9811feb6ad"
+          ],
+          "staged_witness_sha256": "sha256:e862ab0db48f970b3da870d09b026aa76672113cfc41aab2cabbb6d9f5ddc691",
+          "measured_witness_sha256": "sha256:e862ab0db48f970b3da870d09b026aa76672113cfc41aab2cabbb6d9f5ddc691",
+          "proof_source_sha256": "sha256:f8bbebc841676f6d7bcb79b4af439f30cf15d9ac5b38196c56b7f794aa6d4d95",
+          "proof_object_sha256": "sha256:369550dc9fd5bc4247071e456408a2e8a8b631e6df8e9de2c8d5cc8cbf9aece8",
+          "compiler_execution_sha256": "sha256:8b0af388bdee7b76db25793489b2abe985b8df4a342aed0f252549fe7578fd16",
+          "input_audit": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "kernel_diagnostic": "GEOLEAN_WATER_CARBON_FIXED_SLABS=MATCHED",
+          "outcome": "KERNEL_CHECKED",
+          "certificate_emitted": true
+        },
+        "unavailable": {
+          "request_sha256": "sha256:9d0b47166f18f18e5bc5a7210df4d98bd089ea77757c21df0b2c3e72d88a3564",
+          "publication_sha256": "sha256:7b9166740e39a43527fac0474f12337b2262c6cb3451a1f443789ad2ef9d1b0c",
+          "context_sha256": "sha256:589994591f3633d9866ba73d2ef619c006de6ac087564167a8f6f9ea6c1f0f2a",
+          "ordered_slab_sha256s": [
+            "sha256:7452d0d8837aecd780f0f39db312e69d6d96e8a242cacfa9cafc5ba5d3d6c5ea",
+            "sha256:02c26b77286cea678f0cc75dbdeea046c9457ef6e2a302d25079aa3c87be6ee2"
+          ],
+          "staged_witness_sha256": "sha256:3d586770a0b2b704efe685c2481ea3680b342d3e33828fc9d4024b94bef1613e",
+          "measured_witness_sha256": "sha256:3d586770a0b2b704efe685c2481ea3680b342d3e33828fc9d4024b94bef1613e",
+          "proof_source_sha256": "sha256:8d8ba016f84bf5336aca6057b0120b592a3706857b0b8f7233fefe50b88d4c7e",
+          "proof_object_sha256": "sha256:eef71ff2f9c43ef0aad0af4976691c78fea438e8a621224f6011aa069600d988",
+          "compiler_execution_sha256": "sha256:ff3cef90fcc25c32eaa97fefdceab6157b5fc7b117ae3b3c14073578ac135b7c",
+          "input_audit": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "kernel_diagnostic": "GEOLEAN_WATER_CARBON_FIXED_SLABS=REFUSED",
+          "outcome": "WATER_CARBON_FIXED_SLAB_WEIGHTS",
+          "certificate_emitted": false
+        }
+      }
+    },
+    "archive": {
+      "path": "release/formal-handoffs/GL-L-WATER-CARBON/time-indexed-slab-geometry-native-evidence.tar.gz",
+      "bytes": 340654,
+      "sha256": "sha256:ac783cd0378048f0231d414fe33bc51666d7ea6779226e4087b13b114ba866f9",
+      "members": [
+        "measured/fixed/compiler-executions.json",
+        "measured/fixed/prism/archive/claim-controlled_feedback",
+        "measured/fixed/prism/archive/claim-shared_support",
+        "measured/fixed/prism/archive/claim-shared_uncertainty",
+        "measured/fixed/prism/archive/claim-signed_nominal_conservation",
+        "measured/fixed/prism/archive/publication/objects/0b4bcd42c4c6ec9900e7dfc5e19d5c305d29d9b16f831fff4a579cbeb3d2b96a",
+        "measured/fixed/prism/archive/publication/objects/1a0b2383583f7513f36c6c8ed6892f59c1773c7c36e967c6d3a678727331323f",
+        "measured/fixed/prism/archive/publication/objects/2035a0a41b508e0522b83753a702466a40d5b87bc20bed381cae60f3ece4413c",
+        "measured/fixed/prism/archive/publication/objects/23b3c2890f1c13caca021311516577a1101e668d1df930773c7fd0d3b5967074",
+        "measured/fixed/prism/archive/publication/objects/246406777fab90e4ad12e548f76204bccc0e3729b4f8245532d5b9e41b03e90b",
+        "measured/fixed/prism/archive/publication/objects/25bf12b8c015fdca851a02b1fe4d3f6b2c8f615e9789a9d158aa44ffbcc804b0",
+        "measured/fixed/prism/archive/publication/objects/2a721c382ed49cbffea9b45e14fb6bf212eb949bc4d6b594e97fa5178217a9d6",
+        "measured/fixed/prism/archive/publication/objects/33a194a48240051f0beac2bc314c6d38437db4aee915a93e19701f07592f49c8",
+        "measured/fixed/prism/archive/publication/objects/3839adc78a76f2da39f3652e8e1e42dadd3501025fd01db5583c48cf080f5722",
+        "measured/fixed/prism/archive/publication/objects/3e7eb5a253736c73ea094d54288644df9f36d48ed33875600fe70af59d96407f",
+        "measured/fixed/prism/archive/publication/objects/41da134fc4860987e7bca3f601c8b04bca22042d3fbe7484a0469ac19578ac8f",
+        "measured/fixed/prism/archive/publication/objects/48d72694c525d6e30ff9fdb76bd696b6e09cdfa689e272e212c88fa66227ed3d",
+        "measured/fixed/prism/archive/publication/objects/6780a9de1f5208618fbf11d26ce293247fe65b6cf2406ed712eaa7b2134e6b48",
+        "measured/fixed/prism/archive/publication/objects/7deb7c494c06ca48350b1e646eff432a74914de1cc813e251a2121ee52296c64",
+        "measured/fixed/prism/archive/publication/objects/80ad563b87b2e2e49b5e0e999e7de1de0159f9939bb85761d710c7ef64246e9a",
+        "measured/fixed/prism/archive/publication/objects/8761c11f703e6a2ed7a03fcbb6cd2816107efc69521740ba9a987abd9981d24e",
+        "measured/fixed/prism/archive/publication/objects/88f7ac725e09d2ff666f4df407ddeade2798381ddfd8cd3b6ec6fa0d3b6e50e5",
+        "measured/fixed/prism/archive/publication/objects/88f92e9ae662262d63ae36ebc2471002a52334b8cefd87b0249b499c3427b068",
+        "measured/fixed/prism/archive/publication/objects/8b8573f14dd121338ca720b5976f653a66edc1072207691f12757b672ec55ceb",
+        "measured/fixed/prism/archive/publication/objects/8c6de6c2b4e416cbb464e33a636132f198155307dc1ad2559ca78419cbd5c586",
+        "measured/fixed/prism/archive/publication/objects/8da9d9a9eb3e440aa3c9e7bbb747ea9bdfb42045e7369ecd151c56349e73f5b9",
+        "measured/fixed/prism/archive/publication/objects/911bee9516370a34230af289ffa3d9b1664a3084dfe0224da6a1d5ba7a463391",
+        "measured/fixed/prism/archive/publication/objects/989acee612e68e7141892cd66b4b1e3845c489b79b9beb32825391229c6084fa",
+        "measured/fixed/prism/archive/publication/objects/aba15e9bdc5b05d41a7cc65f9d58c772730aa7f5959726161bff5b8f43d3a37c",
+        "measured/fixed/prism/archive/publication/objects/bb58f9e69ef54aa188ed245dbcafc9cbb217cff2c3d7426b48b1616b7b582322",
+        "measured/fixed/prism/archive/publication/objects/c16e94cf39555bdde606043246f4df865875587bf0d55431f29eea03ce3cd3a6",
+        "measured/fixed/prism/archive/publication/objects/c3c70f7c443167489c3516c65b12b147d003023ce1a053ef9b41e29e8d11e97c",
+        "measured/fixed/prism/archive/publication/objects/c78450a84349f7f1c6a4ca5d6937b796684733fa7d35a6cb1e004cd5cf88a2be",
+        "measured/fixed/prism/archive/publication/objects/d9848324cf7c8dc4566a07a550b05b4bfac22716c9d63646d1359c75e14886ef",
+        "measured/fixed/prism/archive/publication/objects/ef42e1be0a6203b1e38537c11607db9d25fb152c30b1f82fc4232d2922f045d2",
+        "measured/fixed/prism/archive/publication/objects/f4cd57b760ef9895410c8942e846dd488ed70fc19e1aaf7339028b20538755d0",
+        "measured/fixed/prism/archive/publication/objects/fcfff1b3da8ee8a6e205cdd983639e6ca5e46989b3698c3802186d58f2e0f9c6",
+        "measured/fixed/prism/archive/publication/water-carbon-originals.json",
+        "measured/fixed/prism/archive/request.json",
+        "measured/fixed/prism/measured-slab-geometry.json",
+        "measured/fixed/prism/proof/Proof.lean",
+        "measured/fixed/prism/proof/Proof.olean",
+        "measured/fixed/prism/proof/kernel-attempt.json",
+        "measured/fixed/prism/proof/receipt.json",
+        "measured/fixed/prism/proof/time-slab-geometry.json",
+        "measured/fixed/results.json",
+        "measured/fixed/unavailable/archive/claim-controlled_feedback",
+        "measured/fixed/unavailable/archive/claim-shared_support",
+        "measured/fixed/unavailable/archive/claim-shared_uncertainty",
+        "measured/fixed/unavailable/archive/claim-signed_nominal_conservation",
+        "measured/fixed/unavailable/archive/publication/objects/0b4bcd42c4c6ec9900e7dfc5e19d5c305d29d9b16f831fff4a579cbeb3d2b96a",
+        "measured/fixed/unavailable/archive/publication/objects/170a2d9697491f7ed06b31aae6aab9f403f7c9e0cd5a12e16cf5d046d4c9c851",
+        "measured/fixed/unavailable/archive/publication/objects/1fd11c865edd82fe0c86dbb67b4c037512a4b95cc40946b08314b4f646b99f84",
+        "measured/fixed/unavailable/archive/publication/objects/23b3c2890f1c13caca021311516577a1101e668d1df930773c7fd0d3b5967074",
+        "measured/fixed/unavailable/archive/publication/objects/25bf12b8c015fdca851a02b1fe4d3f6b2c8f615e9789a9d158aa44ffbcc804b0",
+        "measured/fixed/unavailable/archive/publication/objects/2a721c382ed49cbffea9b45e14fb6bf212eb949bc4d6b594e97fa5178217a9d6",
+        "measured/fixed/unavailable/archive/publication/objects/2eb000d7989aa181a767f54279dfb3b5207e1c5330ffcdcfafedd99af5101c18",
+        "measured/fixed/unavailable/archive/publication/objects/31566885e0f278e8c81d4fde04ebb1d3168fd3b05795de2742c34dd47c4ec540",
+        "measured/fixed/unavailable/archive/publication/objects/41da134fc4860987e7bca3f601c8b04bca22042d3fbe7484a0469ac19578ac8f",
+        "measured/fixed/unavailable/archive/publication/objects/42d2e9cf4cfad13704d72c23943c1b1dd2f3a0f7ff0d5bedf777972735447de6",
+        "measured/fixed/unavailable/archive/publication/objects/5b90a8a8d8d4cd634eef384838a869ddea9a4244dcdc4e5153e61a27efaa0a4e",
+        "measured/fixed/unavailable/archive/publication/objects/6780a9de1f5208618fbf11d26ce293247fe65b6cf2406ed712eaa7b2134e6b48",
+        "measured/fixed/unavailable/archive/publication/objects/7a6a589ed4befe1699fceaee2e3c8c2c6a67ee367d8fcc4c4dfe59497ce6832a",
+        "measured/fixed/unavailable/archive/publication/objects/7deb7c494c06ca48350b1e646eff432a74914de1cc813e251a2121ee52296c64",
+        "measured/fixed/unavailable/archive/publication/objects/7e882f662622fabc66c91ebcefc18f2611bbc9012b4def4d7f1d7671c8abce5a",
+        "measured/fixed/unavailable/archive/publication/objects/80ad563b87b2e2e49b5e0e999e7de1de0159f9939bb85761d710c7ef64246e9a",
+        "measured/fixed/unavailable/archive/publication/objects/8761c11f703e6a2ed7a03fcbb6cd2816107efc69521740ba9a987abd9981d24e",
+        "measured/fixed/unavailable/archive/publication/objects/8b8573f14dd121338ca720b5976f653a66edc1072207691f12757b672ec55ceb",
+        "measured/fixed/unavailable/archive/publication/objects/8da9d9a9eb3e440aa3c9e7bbb747ea9bdfb42045e7369ecd151c56349e73f5b9",
+        "measured/fixed/unavailable/archive/publication/objects/911bee9516370a34230af289ffa3d9b1664a3084dfe0224da6a1d5ba7a463391",
+        "measured/fixed/unavailable/archive/publication/objects/9828b89ffd55767c39ae563548f6c469f65e0d0890605c29dc6bad93b4f3de49",
+        "measured/fixed/unavailable/archive/publication/objects/9983ef05761ab950f1131347ee56cbcb985b1ee2fc74d94d82d576ea55b3dbbc",
+        "measured/fixed/unavailable/archive/publication/objects/9bebef316bc3d6d4c4ebdc0d35fa28512020ae7c4ca26e4642e4bf7ea780e680",
+        "measured/fixed/unavailable/archive/publication/objects/ac5defa89b3b3a8db9395bdbe9d9d118c52ea28a4a8853ba8310932050c3dd70",
+        "measured/fixed/unavailable/archive/publication/objects/bb58f9e69ef54aa188ed245dbcafc9cbb217cff2c3d7426b48b1616b7b582322",
+        "measured/fixed/unavailable/archive/publication/objects/c16e94cf39555bdde606043246f4df865875587bf0d55431f29eea03ce3cd3a6",
+        "measured/fixed/unavailable/archive/publication/objects/c3c70f7c443167489c3516c65b12b147d003023ce1a053ef9b41e29e8d11e97c",
+        "measured/fixed/unavailable/archive/publication/objects/ce80c08cdda43900d69c8f688255433d0ecb586f158e64f247ad66aefa4cf388",
+        "measured/fixed/unavailable/archive/publication/objects/d9848324cf7c8dc4566a07a550b05b4bfac22716c9d63646d1359c75e14886ef",
+        "measured/fixed/unavailable/archive/publication/objects/ef42e1be0a6203b1e38537c11607db9d25fb152c30b1f82fc4232d2922f045d2",
+        "measured/fixed/unavailable/archive/publication/objects/f4cd57b760ef9895410c8942e846dd488ed70fc19e1aaf7339028b20538755d0",
+        "measured/fixed/unavailable/archive/publication/objects/fcfff1b3da8ee8a6e205cdd983639e6ca5e46989b3698c3802186d58f2e0f9c6",
+        "measured/fixed/unavailable/archive/publication/water-carbon-originals.json",
+        "measured/fixed/unavailable/archive/request.json",
+        "measured/fixed/unavailable/measured-slab-geometry.json",
+        "measured/fixed/unavailable/proof/Proof.lean",
+        "measured/fixed/unavailable/proof/Proof.olean",
+        "measured/fixed/unavailable/proof/kernel-attempt.json",
+        "measured/fixed/unavailable/proof/time-slab-geometry.json",
+        "measured/fixed.log",
+        "measured/indexed/changed-domain/archive/request.json",
+        "measured/indexed/changed-domain/measured-slab-geometry.json",
+        "measured/indexed/changed-domain/proof/Proof.lean",
+        "measured/indexed/changed-domain/proof/Proof.olean",
+        "measured/indexed/changed-domain/proof/kernel-attempt.json",
+        "measured/indexed/changed-domain/proof/time-slab-geometry.json",
+        "measured/indexed/changed-edge/archive/request.json",
+        "measured/indexed/changed-edge/measured-slab-geometry.json",
+        "measured/indexed/changed-edge/proof/Proof.lean",
+        "measured/indexed/changed-edge/proof/Proof.olean",
+        "measured/indexed/changed-edge/proof/kernel-attempt.json",
+        "measured/indexed/changed-edge/proof/time-slab-geometry.json",
+        "measured/indexed/changed-width/archive/request.json",
+        "measured/indexed/changed-width/measured-slab-geometry.json",
+        "measured/indexed/changed-width/proof/Proof.lean",
+        "measured/indexed/changed-width/proof/Proof.olean",
+        "measured/indexed/changed-width/proof/kernel-attempt.json",
+        "measured/indexed/changed-width/proof/time-slab-geometry.json",
+        "measured/indexed/compiler-executions.json",
+        "measured/indexed/results.json",
+        "measured/indexed/scheduled/archive/claim-controlled_feedback",
+        "measured/indexed/scheduled/archive/claim-shared_support",
+        "measured/indexed/scheduled/archive/claim-shared_uncertainty",
+        "measured/indexed/scheduled/archive/claim-signed_nominal_conservation",
+        "measured/indexed/scheduled/archive/publication/objects/0b4bcd42c4c6ec9900e7dfc5e19d5c305d29d9b16f831fff4a579cbeb3d2b96a",
+        "measured/indexed/scheduled/archive/publication/objects/12cb781c6c857463ac41154be561040891a92fe457ac8ccda01d6d07849c33c7",
+        "measured/indexed/scheduled/archive/publication/objects/2035a0a41b508e0522b83753a702466a40d5b87bc20bed381cae60f3ece4413c",
+        "measured/indexed/scheduled/archive/publication/objects/20360685e64e0540bfa888408ffd69f0b1a565f2f3517e86da747dfe41182f8e",
+        "measured/indexed/scheduled/archive/publication/objects/211b62c0298451868ce42f6d3fd3eea3e62c1e26c7c4b378fe9a396c6d690133",
+        "measured/indexed/scheduled/archive/publication/objects/23b3c2890f1c13caca021311516577a1101e668d1df930773c7fd0d3b5967074",
+        "measured/indexed/scheduled/archive/publication/objects/25bf12b8c015fdca851a02b1fe4d3f6b2c8f615e9789a9d158aa44ffbcc804b0",
+        "measured/indexed/scheduled/archive/publication/objects/2a721c382ed49cbffea9b45e14fb6bf212eb949bc4d6b594e97fa5178217a9d6",
+        "measured/indexed/scheduled/archive/publication/objects/2dc4fbf3d45fb77f49573901caed5bf1c925d1f287fcd444427f29edde15d688",
+        "measured/indexed/scheduled/archive/publication/objects/33a194a48240051f0beac2bc314c6d38437db4aee915a93e19701f07592f49c8",
+        "measured/indexed/scheduled/archive/publication/objects/41da134fc4860987e7bca3f601c8b04bca22042d3fbe7484a0469ac19578ac8f",
+        "measured/indexed/scheduled/archive/publication/objects/45ad8b0e6c45407e1e59d4d8fc8dd252e1e839fa22ca8886f09eb3889667e23a",
+        "measured/indexed/scheduled/archive/publication/objects/6780a9de1f5208618fbf11d26ce293247fe65b6cf2406ed712eaa7b2134e6b48",
+        "measured/indexed/scheduled/archive/publication/objects/7a84b78898ea2727fe474909b29e75c81449923c3c44d0a260b4fa649747576a",
+        "measured/indexed/scheduled/archive/publication/objects/7deb7c494c06ca48350b1e646eff432a74914de1cc813e251a2121ee52296c64",
+        "measured/indexed/scheduled/archive/publication/objects/80ad563b87b2e2e49b5e0e999e7de1de0159f9939bb85761d710c7ef64246e9a",
+        "measured/indexed/scheduled/archive/publication/objects/812e6e0c2badb4b8e3cd303bdd06f70593d98af0f586ab2a0022178d46ccfdc3",
+        "measured/indexed/scheduled/archive/publication/objects/82696ad11489d3fef8fb22ac6f108f2a66a06808617bd0abd10d7f0acb829548",
+        "measured/indexed/scheduled/archive/publication/objects/8761c11f703e6a2ed7a03fcbb6cd2816107efc69521740ba9a987abd9981d24e",
+        "measured/indexed/scheduled/archive/publication/objects/8b8573f14dd121338ca720b5976f653a66edc1072207691f12757b672ec55ceb",
+        "measured/indexed/scheduled/archive/publication/objects/8b9973f93921fa074ec3503b58f78d716bf18c1ba75f3767fab1d9ea7943f5ac",
+        "measured/indexed/scheduled/archive/publication/objects/8c6de6c2b4e416cbb464e33a636132f198155307dc1ad2559ca78419cbd5c586",
+        "measured/indexed/scheduled/archive/publication/objects/8da9d9a9eb3e440aa3c9e7bbb747ea9bdfb42045e7369ecd151c56349e73f5b9",
+        "measured/indexed/scheduled/archive/publication/objects/9113978abe0f39c49788de153702821777597c99fdc47286c217050784c00d6a",
+        "measured/indexed/scheduled/archive/publication/objects/911bee9516370a34230af289ffa3d9b1664a3084dfe0224da6a1d5ba7a463391",
+        "measured/indexed/scheduled/archive/publication/objects/bb58f9e69ef54aa188ed245dbcafc9cbb217cff2c3d7426b48b1616b7b582322",
+        "measured/indexed/scheduled/archive/publication/objects/c16e94cf39555bdde606043246f4df865875587bf0d55431f29eea03ce3cd3a6",
+        "measured/indexed/scheduled/archive/publication/objects/c3c70f7c443167489c3516c65b12b147d003023ce1a053ef9b41e29e8d11e97c",
+        "measured/indexed/scheduled/archive/publication/objects/c78450a84349f7f1c6a4ca5d6937b796684733fa7d35a6cb1e004cd5cf88a2be",
+        "measured/indexed/scheduled/archive/publication/objects/d08fe597580b62db72cdb37942c270b87721af69b3ca7e8dad9a06d465c49fcd",
+        "measured/indexed/scheduled/archive/publication/objects/d4e998881acfe0b4040d491b6d70b3d9509a9d1c9782f74690a2be927db7089a",
+        "measured/indexed/scheduled/archive/publication/objects/d9848324cf7c8dc4566a07a550b05b4bfac22716c9d63646d1359c75e14886ef",
+        "measured/indexed/scheduled/archive/publication/objects/d9fb3cdd3eb8f8633531757d94520d34f7710eeb169e1f545193f6025ac1c16c",
+        "measured/indexed/scheduled/archive/publication/objects/ea7a1df1966c7da101cd203b549bff846585158538510ce1c8490b2ff127047e",
+        "measured/indexed/scheduled/archive/publication/objects/ef42e1be0a6203b1e38537c11607db9d25fb152c30b1f82fc4232d2922f045d2",
+        "measured/indexed/scheduled/archive/publication/objects/f4cd57b760ef9895410c8942e846dd488ed70fc19e1aaf7339028b20538755d0",
+        "measured/indexed/scheduled/archive/publication/objects/f4edddc56c4239d598b92dc33aebb1357d2e2fb2e21f84999b0130164ed343ac",
+        "measured/indexed/scheduled/archive/publication/objects/f624deda69959c92590c9886a002d6ddc79acd2c066d638a5e0cc2a0a010036e",
+        "measured/indexed/scheduled/archive/publication/objects/fcfff1b3da8ee8a6e205cdd983639e6ca5e46989b3698c3802186d58f2e0f9c6",
+        "measured/indexed/scheduled/archive/publication/objects/fe26b4a1f6dce025aec99e5fda4dc030432869439f2daf1009f8d3a53783f0c6",
+        "measured/indexed/scheduled/archive/publication/water-carbon-originals.json",
+        "measured/indexed/scheduled/archive/request.json",
+        "measured/indexed/scheduled/measured-slab-geometry.json",
+        "measured/indexed/scheduled/proof/Proof.lean",
+        "measured/indexed/scheduled/proof/Proof.olean",
+        "measured/indexed/scheduled/proof/kernel-attempt.json",
+        "measured/indexed/scheduled/proof/receipt.json",
+        "measured/indexed/scheduled/proof/time-slab-geometry.json",
+        "measured/indexed.log",
+        "replay_fixtures.py"
+      ]
+    },
+    "python_regression": {
+      "command": "python3 -B -m unittest discover -s tests -p 'test_water_carbon*'",
+      "passed": 56
+    },
+    "plan_check": "python3 -B tools/work_plan.py check"
+  },
+  "remaining": [
+    {
+      "task": "GL-L-WATER-CARBON-CHANGE-44",
+      "depends_on": [
+        "GL-L-WATER-CARBON-CHANGE-43"
+      ],
+      "action": "Decode the exact admitted scicert-spacetime-cell-field/1 donor field in Lean and bind the measured donor mesh, clock and selected active roster. Use the checked time-indexed geometry to derive each signed nominal donor density from its original extensive mean, active duration and full measured area-time. Use those densities to construct WaterCarbonSignedPrefix slab inputs with independent nominal-rate correspondence to the retained host projection. Exercise the scheduled prism and a changed donor mean or source grid. Leave the original receiver checkpoint comparison and signed claim packaging to subsequent tasks."
+    },
+    "The observed replays use synthetic archives. The original donor-rate decoder, signed checkpoint comparison, field custody and adopted candidate handoff remain open."
+  ]
+}
