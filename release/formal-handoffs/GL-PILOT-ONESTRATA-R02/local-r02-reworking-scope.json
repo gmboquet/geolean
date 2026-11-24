@@ -1,0 +1,48 @@
+{
+  "contract": {
+    "claim": "hiatus_reworking",
+    "files": [
+      {
+        "bytes": 17243,
+        "path": "scicert/evidence/onestrata_r02_geolean.py",
+        "sha256": "sha256:714c1f36d9165711c6e2f79babcbb8e656b2118abfdc92150998e4b43b9da133"
+      },
+      {
+        "bytes": 22311,
+        "path": "scicert/evidence/onestrata_r02_preflight.py",
+        "sha256": "sha256:2d2f316d32330a04768add23dbae3b33b4186879c0e9e142a712bed83d66de07"
+      },
+      {
+        "bytes": 15438,
+        "path": "scicert/evidence/onestrata_r02_contacts.py",
+        "sha256": "sha256:6562c3a5877c718c9317b29db0f0672d451bec76504f4c00b39ef6ad05f03d00"
+      },
+      {
+        "bytes": 9980,
+        "path": "scicert/evidence/onestrata_r02_reworking.py",
+        "sha256": "sha256:adacf535d81316fb55e30524e4cbc8061d4546b0d001dc1ac0e8b9fdd520d6a0"
+      }
+    ],
+    "original_wires": [
+      "scicert-onestrata-r02-geolean-endpoint-original/1",
+      "scicert-onestrata-r02-reworking-support/1"
+    ],
+    "published_declaration": "GeoLean.OneStrata.R02.checkedHiatusReworking",
+    "revision": "51274a03983f88b11254809a3ab0818d6a668778"
+  },
+  "controlled_fixture": "A paired relative improvement passes at both points even where independent marginal extrema span both sides of zero. Changing only the exact reference deposition coordinate at the first point must refuse the pair.",
+  "format": "geolean-onestrata-r02-fit-loss-scope/1",
+  "named_scope": "GeoLean.OneStrata.R02.ReworkingDecision.checkedFitOnlyLoss",
+  "premises": [
+    "Selected intervals are authoritative conditional loss enclosures from the common original held-out event law for the same acquisition roster.",
+    "The finite roster is the exact externally authenticated fit-only projection. Coverage of the original continuous fit cell and original raw evidence interpretation are separate premises."
+  ],
+  "regime": "hiatus_reworking_and_preservation",
+  "remaining": [
+    "Authentic original publication, approved dated contacts and one-sided durations, original fossil acquisition/response/process reconstruction, alternative-history and ablation decisions, and separate upstream compatible handoffs.",
+    "Declaration coverage for all four external claims, deployed replay, and field qualification remain separately gated."
+  ],
+  "selected_obligation": "For an independently selected finite roster of fit-only chronology history/cell/parameter witnesses, validate candidate and reference interval loss at the same exact witness. Compute the paired margin with factor 1 minus the adopted minimum relative improvement before taking extrema. Classify its exact hull and preserve the strict positive-reference requirement.",
+  "source": "lean/GeoLean/OneStrata/R02/ReworkingDecision.lean",
+  "task": "GL-PILOT-ONESTRATA-R02-SCOPE"
+}
