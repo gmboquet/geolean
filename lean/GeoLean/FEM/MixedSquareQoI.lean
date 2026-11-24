@@ -92,6 +92,18 @@ def cellContribution (qoi : EnergyDual) (state : Space) (cell : Fin 2) : ℝ :=
   ∫ point in (mesh.cell cell).domain,
     ⟪weightVector qoi cell, (gradients state : Point → Vector) point⟫_ℝ
 
+/-- Pull the scalar output density back through the selected cell map. The
+physical gradient in the pairing is evaluated at the mapped point. -/
+def referenceContribution (qoi : EnergyDual) (state : Space) (cell : Fin 2)
+    (map : Point → Point) : ℝ :=
+  ∫ point in reference 2,
+    ⟪weightVector qoi cell, (gradients state : Point → Vector) (map point)⟫_ℝ
+
+theorem cellContribution_reference (qoi : EnergyDual) (state : Space) (cell : Fin 2) :
+    cellContribution qoi state cell = referenceContribution qoi state cell (mesh.cell cell).map := by
+  unfold cellContribution referenceContribution
+  rw [(mesh.cell cell).integral_change, E2ETwoCellBalance.jacobian_one, one_mul]
+
 /-- The continuum output uses the signed offset and a sum of integrals
 pairing the original cell weights with the actual weak gradient. -/
 theorem output_eq_cell_integrals (qoi : EnergyDual) (state : Space) :

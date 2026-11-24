@@ -1208,6 +1208,13 @@ formal consumers and preserve original theorem statements and provenance.
   changed boundary dimension while retaining all coordinates and
   coefficient values. Coordinate, load, gradient and output units need
   further original declarations and physical interpretation.
+- `GL-W38-E2E01-CHANGE-30` depends on CHANGE-26 and CHANGE-29.
+  Recover the affine cell maps from the exact ordered vertices in the
+  FEM request. Apply the verified cell change of variables to the
+  continuum output density and retain the original offset and dual
+  weights. Replay both maps against the archived coordinates and reject
+  a request that reverses the second triangle while preserving its
+  vertex set. Keep physical scale and field-unit declarations open.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

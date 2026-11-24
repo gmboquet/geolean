@@ -27,6 +27,7 @@ ROOTS = tuple("ArchivedForward." + declaration for declaration in (
     "registeredSpatialLoad", "changedMeshRefused",
     "registeredSpatialOutput", "changedOutputWeightRefused",
     "originalMeshContext", "changedBoundaryDimensionRefused",
+    "originalReferenceOutput", "reversedReferenceCellRefused",
 ))
 FORWARD_INVENTORY_FORMAT = "scicert-e2e-forward-original-publication/1"
 _DOCUMENTS = e2e_forward_native.DOCUMENTS
@@ -182,6 +183,8 @@ def inputs_and_proof():
     changed_output_weight["qoi"]["weights"][1][1] = "3/4"
     changed_boundary_dimension = decode(archived["request.json"])
     changed_boundary_dimension["mesh"]["boundaries"][0]["unit"][0] = 1
+    reversed_reference_cell = decode(archived["request.json"])
+    reversed_reference_cell["mesh"]["elements"][1] = [1, 2, 3]
     inputs = {
         "sourceProtocol": canonical(source),
         "executionProtocol": canonical(execution),
@@ -195,6 +198,7 @@ def inputs_and_proof():
         "changedMesh": canonical(changed_mesh),
         "changedOutputWeight": canonical(changed_output_weight),
         "changedBoundaryDimension": canonical(changed_boundary_dimension),
+        "reversedReferenceCell": canonical(reversed_reference_cell),
     }
     model = report["diffusion"]
     reservoir = report["reservoirs"]

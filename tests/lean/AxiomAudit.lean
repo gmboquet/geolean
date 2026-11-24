@@ -318,6 +318,10 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.FEM.AnisotropicSource.Wire.decodeRequest_normalized_boundaries
 #print axioms GeoLean.FEM.E2ETwoCellBalance.selected_mesh_vertex
 #print axioms GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_mesh_context
+#print axioms GeoLean.FEM.SimplexIntegration.Cell.map_from_vertices
+#print axioms GeoLean.FEM.MixedSquareQoI.cellContribution_reference
+#print axioms GeoLean.Dynamics.E2EForwardPublication.MeshContext.cell_map
+#print axioms GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_reference_output
 #print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
 #print axioms GeoLean.Statistics.E2EFossilCounts.readOriginalRoster_sourceCells
 #print axioms GeoLean.Statistics.E2EObservationReplay.original_observations
