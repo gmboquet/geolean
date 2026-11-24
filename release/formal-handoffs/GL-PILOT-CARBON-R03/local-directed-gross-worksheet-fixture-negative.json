@@ -1,0 +1,86 @@
+{
+  "application_boundary": "The only measurement mutation is the unsigned amount's direction label. The changed bytes have their own pin, so the native verifier reaches the unchanged target/configuration/worksheet correspondence check.",
+  "audit_log_sha256": "sha256:129bdc556426bc11f77aad79f088e762fceb50a2fd5dacf5d338977e9174922b",
+  "audit_stdout": "GeoLean.Carbon.R03.DirectedGrossWorksheetFixture.Outcome.rejected\n  (GeoLean.Carbon.R03.DirectedGrossWorksheet.Failure.sourceScopeRejected)\n",
+  "baseline_fixture": {
+    "path": "release/formal-handoffs/GL-PILOT-CARBON-R03/local-directed-gross-worksheet-fixture-positive.json",
+    "revision": "2a25d1afd6b8695e0d58a29d2a59193e984a33ad",
+    "sha256": "sha256:ef7c73ce1f3fde8fd8485f11cbd8873b810e2b1e90cfc10afb087eab474af80a",
+    "task": "GL-PILOT-CARBON-R03-FIXTURE-POSITIVE"
+  },
+  "candidate": "5abf9665226a6612ac00629d1f1f1c3d3716a50b",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_OUT/Rejected.olean",
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/RejectDirectionSubstitution.lean"
+  ],
+  "depends_on": [
+    "GL-PILOT-CARBON-R03-SCOPE"
+  ],
+  "fixture": "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/RejectDirectionSubstitution.lean",
+  "negative_contrast": {
+    "all_other_bytes_preserved": true,
+    "field": "direction",
+    "original": "out",
+    "original_digest": "sha256:52ef2eee23ef7a20d60ca93ea6f1f4083c4eeef8906f9499310ddd5d99057f2e",
+    "variant": "in",
+    "variant_digest": "sha256:9e9541f12f296e12e730daaa6a341a81239d4882561934f2d289c03e8ddbba70"
+  },
+  "object_sha256": "sha256:fbe5d7f3c12a42fc4f8dbcf002645e9d1043318d943ccba4a6f7475d1da076a6",
+  "observed_exit": 0,
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/DirectedGrossWorksheetFixture.lean": {
+      "bytes": 2289,
+      "sha256": "sha256:b87ec2fabb256301159778d74e52b3ea8005649d1dea7de0b8afe168fcfbc1c1"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/RejectDirectionSubstitution.lean": {
+      "bytes": 670,
+      "sha256": "sha256:626654620583a084f7682e5c95a8af80692b8c05e4e2ab2937a833f9151c870c"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/calibration.json": {
+      "bytes": 371,
+      "sha256": "sha256:54c6ce24b25bad7222b4eb9e8f5410c6edd01cf167463ddbf4c86d20f4862b2e"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/configuration.json": {
+      "bytes": 585,
+      "sha256": "sha256:b4a6f5d30a69ca6c2801af3fcf0c900b7a999c48370e29ee91ccfd7684af49a3"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/measurement-reversed-direction.json": {
+      "bytes": 673,
+      "sha256": "sha256:9e9541f12f296e12e730daaa6a341a81239d4882561934f2d289c03e8ddbba70"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/measurement.json": {
+      "bytes": 674,
+      "sha256": "sha256:52ef2eee23ef7a20d60ca93ea6f1f4083c4eeef8906f9499310ddd5d99057f2e"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/procedure.json": {
+      "bytes": 698,
+      "sha256": "sha256:b30d9225f8f34202c59d2da577b612530684a20de3b693eb6ba72bec608609c2"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/target.json": {
+      "bytes": 1323,
+      "sha256": "sha256:027bca95604a3087bb247f6bb69ab26ee62034e00d6e30aea30bd8209f731d5a"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R03/fixtures/worksheet.json": {
+      "bytes": 660,
+      "sha256": "sha256:2bbcea1172ebf3281f64b854c7d3039dfd48003fb247e35b28e0e36e9c444b19"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-CARBON-R03/local-directed-gross-worksheet-scope.json",
+    "revision": "681a04e1d0ff862bc4b55f2c3052bec61f4bb3db",
+    "sha256": "sha256:ef9124f11fd8ec9d90954fe67641b9caba7698af74f5822aafd0ad8d34f6d24a",
+    "task": "GL-PILOT-CARBON-R03-SCOPE"
+  },
+  "status": "EXACT_DIRECTION_SUBSTITUTION_REFUSED",
+  "support_object_sha256": "sha256:bc91b91ff7166cbe908d8b4f16377a91887f1203663f79f6333a67223a9aec64",
+  "task": "GL-PILOT-CARBON-R03-FIXTURE-NEGATIVE",
+  "typed_refusal": "sourceScopeRejected"
+}
