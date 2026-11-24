@@ -881,6 +881,259 @@
       "source": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-retained-history.json"
     }
   },
+  "local_original_reference_covector_output": {
+    "archive_replay": {
+      "command": "PYTHONPATH=. python3 -B tools/replay_e2e_forward.py --lake LAKE --destination OUTPUT --seconds 720",
+      "confirmed": [
+        "The reference output directions computed using the two original triangle vertex lists are (1, 0) and (1/2, 0).",
+        "The original second physical output direction (0, 1/2) differs from its required reference direction.",
+        "The reference covector integral retains the original signed offset and the exact continuum value.",
+        "The changed output weight and reoriented triangle are both refused on independent original-request controls."
+      ],
+      "inputs": {
+        "changedBoundaryDimension": "sha256:1ebed86cd4060b134ee169e98049a7a7167e638deeedd1b6b83a835606afad6c",
+        "changedMesh": "sha256:42570822531c1f4f827c781575ca4c03c737f538b6d81277271cc823fd3c6600",
+        "changedObservationUse": "sha256:1822dedecf432e27f6e681022f627539e2972a5c58b18b770371a3a4193fdf7d",
+        "changedOutputWeight": "sha256:3bb5d13c445abcb2b6a1befec97724a5620a2dc35ed0c2cc0f053e8079ccddc9",
+        "changedRequest": "sha256:42c21223bb0f5e0d957906d2510b3884537d96c341ced86bda07eb0dcf46f921",
+        "changedTerminal": "sha256:570774596e868181de6009f35d0dae82bff9c6d515bc4f0f03168f154b2a56d1",
+        "executionProtocol": "sha256:6666015abb064977afbfe463a9ddf1bc2134a28348f7208aaf284a968d545306",
+        "forward": "sha256:aa70c0eb4b6001dd8ad2f07d5bf0ccf324dc6d2f7bdcc7c48d83f249ca3e2d53",
+        "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+        "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+        "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+        "reversedReferenceCell": "sha256:bf34dc1417dd3a86714ca27f04231663ec5d3a6c6efbfde160ae44953731794f",
+        "sourceProtocol": "sha256:fba2dc3816376119fe8363e5c004f20a556297205b315627671542cbc26c166a"
+      },
+      "proof": {
+        "audit": {
+          "ArchivedForward.certified": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.changedBoundaryDimensionRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.changedMeshRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.changedOutputWeightRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.checked": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.observationUseRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.originalMeshContext": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.originalReferenceCovectorOutput": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.originalReferenceOutput": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.registeredSpatialLoad": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.registeredSpatialOutput": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.reversedReferenceCellRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.wrongFEMRequestRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.wrongTerminalRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object_sha256": "sha256:330e6e85d1466b14efa8e6059ac778ef6eb653bd593ffb3ecd5da03133d2d84c",
+        "source_sha256": "sha256:cc8347d2f1c4f80263e002c34c419c84ab68ed1cfa7abef538ea28b911f88c08"
+      },
+      "report_sha256": "sha256:054430911d63b2692eef34ed061c9eaab17259e46863877b949ffbbc4aab2502"
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-30"
+    ],
+    "matched_w04_handoff": {
+      "matching_imports": 9,
+      "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f",
+      "source": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json"
+    },
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "public_axiom_audit": {
+      "added_declarations": {
+        "GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_reference_covector_output": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Dynamics.E2EForwardPublication.MeshContext.cell_edge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FEM.MixedSquareQoI.referenceContribution_eq_covector": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FEM.MixedSquareQoI.referenceWeight_image": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FEM.SimplexIntegration.Cell.edge_from_vertices": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FEM.SimplexIntegration.Cell.pullback_pairing": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": "lake env lean -j 1 --tstack=65536 -o OUTPUT/AxiomAudit.olean tests/lean/AxiomAudit.lean",
+      "declarations": 703,
+      "diagnostics_sha256": "sha256:c34b67026825fb2c365bb869e3d4f0b8c245cfee5f79d8b137da0961cf306653",
+      "object_sha256": "sha256:aac4f97dcc8fc34aff92833b6c9180a4ca4d11cf845142c12a161c0ae72d1e88"
+    },
+    "remaining": [
+      "The selected original study must declare physical coordinate, load, gradient and output units and scales. The affine reference-coordinate transport is now proved for the archived geometry.",
+      "The exact candidate scientific context and complete study originals remain to be selected.",
+      "An installed SciCert consumer replay requires independent approval of the selected candidate and inputs."
+    ],
+    "scope": "The same real weak-gradient output is preserved when each original cell edge matrix pulls the gradient covector back by transpose and the output direction back by inverse. The same selected output, offset and cell maps supply the reservoir forcing.",
+    "source_and_original_sha256": {
+      "docs/work-plan.md": "sha256:1df01359ab72b501718070a26e1f9f35a5d3f632cb92074d05a57b223725ff56",
+      "lean/GeoLean/Dynamics/E2EForwardPublication.lean": "sha256:4e297b11ae5a3b8f24927c994ace04fdfa1192005bd6b1819a949cf600f29384",
+      "lean/GeoLean/FEM/AffineCell.lean": "sha256:8c1e77b8c030a2d4ab6aa5665f1d0dae672c8bd0a3ce7892ae5096952bb1ff96",
+      "lean/GeoLean/FEM/AffinePiola.lean": "sha256:00c7ed1e5898d6e00952e0a977efc4778f52036151db050cbdcdab17f96b1f1d",
+      "lean/GeoLean/FEM/E2ETwoCellBalance.lean": "sha256:b25be462b88c1f2933dc98534f357f3e5449d7121d2c7c6da97518afd20c91c5",
+      "lean/GeoLean/FEM/MixedSquareQoI.lean": "sha256:d37ebefdab0977a1b7fc43bf7d128e05f5d553eabb131f56d43bcc7dd4519d67",
+      "tests/fixtures/e2e_registered_fem/development-inputs.tar.gz": "sha256:fd0d3501f4de82c3bd7a8011b753352b95a4fb75e92c53482787fc732cdefd11",
+      "tests/lean/AxiomAudit.lean": "sha256:5552845931d12f3594b23186637b0e3025475ad5d199d410e13bbd1695813937",
+      "tests/lean/support/RegisteredForwardPublication.lean.in": "sha256:582c89922fa007869aeb94facb0fbd50e6e2fd727327a72dd336e8ef79f23bac",
+      "tools/replay_e2e_forward.py": "sha256:d7f163da68cd8610b7fb0f5c52a53a9498e2b8ee90cd45e8b788598da80ded9c"
+    },
+    "source_revision": "64a4b742143ecbee07ce5c88bcd484ef5e84f224",
+    "task": "GL-W38-E2E01-CHANGE-31",
+    "verification_base_revision": "cfb98170f72f91eaa367c20af266c7c69173972b"
+  },
   "local_original_reference_output": {
     "archive_replay": {
       "command": "python3 -B tools/replay_e2e_forward.py --lake LAKE --destination OUTPUT --seconds 420",
