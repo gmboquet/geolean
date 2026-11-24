@@ -1,0 +1,272 @@
+{
+  "candidate_revision": "2e73067c06777cf8059921d59e9be1b98286cacf",
+  "contract": "geolean-scientific-transport/1",
+  "depends_on": [
+    "GL-W47-A03-REPLAY-POSITIVE",
+    "GL-W47-A03-FIXTURE-NEGATIVE"
+  ],
+  "environment_sha256": "sha256:515f05201e765707ec33495e62f14cbbd64b69e51257c91bc96af82ff2a22a9c",
+  "fixture": {
+    "input_pins": {
+      "conclusion": {
+        "bytes": 29,
+        "exact_synthetic_preimage": "synthetic slope prediction v1",
+        "sha256": "sha256:62f2c88d02dcdf4580f6815db6287d824635153963ea51ac40d7a93e62aff8b4"
+      },
+      "conditioning": {
+        "bytes": 29,
+        "exact_synthetic_preimage": "synthetic uphill condition v1",
+        "sha256": "sha256:b225c6b7833e7517aaa9ce7d0044588b6c46607fb582e11f4a73ebe8d373d0ea"
+      },
+      "foreign_pin": {
+        "bytes": 28,
+        "exact_synthetic_preimage": "synthetic replaced source v1",
+        "sha256": "sha256:4eca656a2aa6747c9a7090a79c12349b5e6c2e47223fce9ecd8aec1a1f55525b"
+      },
+      "law": {
+        "bytes": 32,
+        "exact_synthetic_preimage": "synthetic slope parameter law v1",
+        "sha256": "sha256:8ebd40ebde52084176d3b1c0fab04e3b3ba6477f30b89421c74c756096839183"
+      },
+      "model": {
+        "bytes": 24,
+        "exact_synthetic_preimage": "synthetic slope model v1",
+        "sha256": "sha256:55fc1543e64bd459d48e2c63477e5a5e0f821ae54eead79eedbdaca449e67a0a"
+      },
+      "premise": {
+        "bytes": 28,
+        "exact_synthetic_preimage": "synthetic held-out survey v1",
+        "sha256": "sha256:debe046ab19095b6afc762eb36b9fd99cb97b13379dc52af016988d9bc34da26"
+      },
+      "unit": {
+        "bytes": 30,
+        "exact_synthetic_preimage": "synthetic metre output unit v1",
+        "sha256": "sha256:ef07b146bc02d139bc1c0575409f95fd664c29fe761988ae583296e163ecb438"
+      },
+      "world": {
+        "bytes": 24,
+        "exact_synthetic_preimage": "synthetic slope world v1",
+        "sha256": "sha256:620cba14ef0b24e87e66151d339c4358ee5f2066439a2409a36a712081e62e57"
+      }
+    },
+    "path": "tests/lean/accept/ScientificTransport.lean",
+    "receipt": {
+      "path": "release/formal-handoffs/GL-W47-A03/local-scientific-transport-fixture-negative.json",
+      "revision": "2e73067c06777cf8059921d59e9be1b98286cacf",
+      "sha256": "sha256:0ff67e107710bcfd70854e5f130a3a992d6792967937cb4cf74618360b4cf156",
+      "task": "GL-W47-A03-FIXTURE-NEGATIVE"
+    },
+    "required_names": [
+      "GeoLean.ScientificTransportFixture.scoped_transport_accepts_conservative_bounds",
+      "GeoLean.ScientificTransportFixture.checked_transport_preserves_scope_and_established_bounds",
+      "GeoLean.ScientificTransportFixture.transport_at_exact_approved_caps_is_admitted",
+      "GeoLean.ScientificTransportFixture.scope_substitutions_refused",
+      "GeoLean.ScientificTransportFixture.invalid_empirical_authority_refused_in_matching_scope",
+      "GeoLean.ScientificTransportFixture.tightened_bounds_refused",
+      "GeoLean.ScientificTransportFixture.over_cap_bounds_refused",
+      "GeoLean.ScientificTransportFixture.invalid_numeric_domains_refused"
+    ],
+    "sha256": "sha256:e49dfb6426f068bcefb05a328c6d0a84dabcb113510edb6706901f901bd63cf5"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "observed": [
+    {
+      "changes": [
+        {
+          "changed_to": "foreign_pin",
+          "field": "destination.scope.unit"
+        },
+        {
+          "changed_to": "foreign_pin",
+          "field": "destination.scope.model"
+        },
+        {
+          "changed_to": "foreign_pin",
+          "field": "destination.scope.law"
+        },
+        {
+          "changed_to": "foreign_pin",
+          "field": "destination.scope.world"
+        },
+        {
+          "changed_to": "foreign_pin",
+          "field": "destination.scope.conditioning"
+        },
+        {
+          "changed_to": "foreign_pin",
+          "field": "destination.scope.authority.conclusion"
+        },
+        {
+          "changed_to": "time",
+          "field": "destination.scope.dimension"
+        },
+        {
+          "changed_to": "review",
+          "field": "destination.scope.authority.authority"
+        },
+        {
+          "changed_to": [],
+          "field": "destination.scope.authority.empiricalPremises"
+        }
+      ],
+      "proved_group": "GeoLean.ScientificTransportFixture.scope_substitutions_refused"
+    },
+    {
+      "changes": [
+        {
+          "changed_to": "mathematical",
+          "field": "shared.scope.authority.authority"
+        },
+        {
+          "changed_to": true,
+          "field": "shared.scope.authority.unconditionalPhysical"
+        }
+      ],
+      "proved_group": "GeoLean.ScientificTransportFixture.invalid_empirical_authority_refused_in_matching_scope"
+    },
+    {
+      "changes": [
+        {
+          "changed_to": "1/25",
+          "field": "destination.bounds.failure"
+        },
+        {
+          "changed_to": "1/5",
+          "field": "destination.bounds.error"
+        }
+      ],
+      "proved_group": "GeoLean.ScientificTransportFixture.tightened_bounds_refused"
+    },
+    {
+      "changes": [
+        {
+          "changed_to": "1/9",
+          "field": "destination.bounds.failure"
+        },
+        {
+          "changed_to": "5/8",
+          "field": "destination.bounds.error"
+        }
+      ],
+      "proved_group": "GeoLean.ScientificTransportFixture.over_cap_bounds_refused"
+    },
+    {
+      "changes": [
+        {
+          "changed_to": "-1/20",
+          "field": "source.bounds.failure"
+        },
+        {
+          "changed_to": "-1/4",
+          "field": "source.bounds.error"
+        },
+        {
+          "changed_to": "2/1",
+          "field": "approved.failure"
+        }
+      ],
+      "proved_group": "GeoLean.ScientificTransportFixture.invalid_numeric_domains_refused"
+    }
+  ],
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W47-A03/local-scientific-transport-replay-positive.json",
+    "revision": "a506c32e7ced2a943592c5d1ae8eaa5ce3df2acd",
+    "sha256": "sha256:2f9e1edf88b2bf3d27e50cac564d330bc1caec54ac01824a70b840dc507daa77",
+    "task": "GL-W47-A03-REPLAY-POSITIVE"
+  },
+  "proof": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/ScientificTransportNegative.olean\" tests/lean/accept/ScientificTransport.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:3f2aeb113a3f4e5295e5e72a41ccf1162b48157f2f47c5296f68a6c3ca7699a4",
+    "named_axioms": {
+      "GeoLean.ScientificTransportFixture.checked_transport_preserves_scope_and_established_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.invalid_empirical_authority_refused_in_matching_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.invalid_numeric_domains_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.over_cap_bounds_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scope_substitutions_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scoped_transport_accepts_conservative_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.tightened_bounds_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.transport_at_exact_approved_caps_is_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:e715da0c780d55af1d7e1cc17b7f7c15c3e487bb330b73b86cd21a2542f1d468",
+    "path": "tests/lean/accept/ScientificTransport.lean",
+    "source_sha256": "sha256:e49dfb6426f068bcefb05a328c6d0a84dabcb113510edb6706901f901bd63cf5"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W47-A03/local-scientific-transport-ready.json",
+    "revision": "87ecb2d3f2ff4549ef08070cf3f52b058e5de701",
+    "sha256": "sha256:81348b2b2a10d06880951d64a503d387f1ecbac471769b5b3ea713d16a563626",
+    "task": "GL-W47-A03-READY"
+  },
+  "remaining": [
+    "Independently authenticate the original model, law, world, conditions, unit coordinate, empirical premises and complete authority receipt.",
+    "Validate the actual source event probability and numerical error, select adopted caps before the comparison, and prove correspondence to the installed destination claim.",
+    "Mapped coordinate changes require their own approved model and unit conversion proof. Obtain exact same-candidate GL-W07-A01 and GL-W38-A02 upstream handoffs."
+  ],
+  "status": "COMPLETE_SCOPED_SCIENTIFIC_TRANSPORT_REFUSALS",
+  "task": "GL-W47-A03-REPLAY-NEGATIVE"
+}
