@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackBalance
+import GeoLean.Coupling.WaterCarbonFeedbackReplay
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -607,6 +607,68 @@ private def datedBudget : Option (Option Band × Option Band) := do
 
 #eval "Water–Carbon verified terminal stock, all dated residuals, first-stage knot radii, and independent coordinate budgets"
 
+private def feedbackOriginals : WaterCarbonFeedbackReplay.Originals :=
+  ⟨ledgerProtocol, ledgerConfiguration, modelOriginal, ⟨baselineRequest, baselineTrajectory⟩,
+    ⟨⟨waterRequest, waterTrajectory⟩, ledgerWaterSelection, ledgerWaterMeasurement⟩,
+    ⟨⟨carbonRequest, carbonTrajectory⟩, ledgerCarbonSelection, ledgerCarbonMeasurement⟩,
+    ⟨ledgerReceiver, ledgerCandidate, ledgerOutput⟩⟩
+
+private def feedbackApproval : WaterCarbonFeedbackReplay.Approval where
+  transfer := "sha256:9a1e09fa4e3735f686f3c453a5b96608b2b5516c101417c3965bd9e1f98136ee"
+  receiver := ledgerReceiver.measuredDigest
+  protocol := ledgerProtocol.measuredDigest
+  configuration := ledgerConfiguration.measuredDigest
+  model := modelOriginal.measuredDigest
+  baseline := ⟨baselineRequest.measuredDigest, baselineTrajectory.measuredDigest⟩
+  water := ⟨⟨waterRequest.measuredDigest, waterTrajectory.measuredDigest⟩,
+    makeApproved ledgerWaterSelection ledgerWaterMeasurement ledgerProtocol⟩
+  carbon := ⟨⟨carbonRequest.measuredDigest, carbonTrajectory.measuredDigest⟩,
+    makeApproved ledgerCarbonSelection ledgerCarbonMeasurement ledgerProtocol⟩
+  stock := ⟨ledgerCandidate.measuredDigest, ledgerOutput.measuredDigest⟩
+
+private def feedbackClaim : WaterCarbonFeedbackReplay.Claim :=
+  ⟨⟨.enclosed (stockRow 13 0, stockRow 10 0),
+    [(900, (stockRow 12 (-5 / 4), stockRow (43 / 4) (-3))),
+     (1800, (stockRow 11 (1 / 2), stockRow 8 (1 / 2))),
+     (3600, (stockRow 13 0, stockRow 10 0))],
+    .within, .within⟩, .rejected⟩
+
+private def replayFailure (approved : WaterCarbonFeedbackReplay.Approval)
+    (originals : WaterCarbonFeedbackReplay.Originals) (claim : WaterCarbonFeedbackReplay.Claim) :
+    Option WaterCarbonFeedbackReplay.Failure :=
+  match WaterCarbonFeedbackReplay.verify limits approved originals claim with
+  | .ok _ => none
+  | .error reason => some reason
+
+#guard replayFailure feedbackApproval feedbackOriginals feedbackClaim = none
+
+#guard replayFailure feedbackApproval feedbackOriginals { feedbackClaim with decision := .within } =
+  some .claimMismatch
+
+private def omittedCheckpoint : WaterCarbonFeedbackReplay.Claim :=
+  { feedbackClaim with report := { feedbackClaim.report with dated := feedbackClaim.report.dated.drop 1 } }
+
+#guard replayFailure feedbackApproval feedbackOriginals omittedCheckpoint = some .claimMismatch
+
+private def exchangedControls : WaterCarbonFeedbackReplay.Originals :=
+  { feedbackOriginals with water := feedbackOriginals.carbon, carbon := feedbackOriginals.water }
+
+#guard replayFailure feedbackApproval exchangedControls feedbackClaim = some .identityMismatch
+
+#guard replayFailure
+  { feedbackApproval with water := feedbackApproval.carbon, carbon := feedbackApproval.water }
+  exchangedControls feedbackClaim = some (.controlMismatch .water)
+
+#guard replayFailure feedbackApproval
+  { feedbackOriginals with stock := { feedbackOriginals.stock with output := forgedCheckpoint } }
+  feedbackClaim = some .identityMismatch
+
+#guard replayFailure { feedbackApproval with stock := { feedbackApproval.stock with output := forgedCheckpoint.measuredDigest } }
+  { feedbackOriginals with stock := { feedbackOriginals.stock with output := forgedCheckpoint } }
+  feedbackClaim = some (.ledgerRejected .ledgerRejected)
+
+#eval "Water–Carbon replay verified all original roles and the adverse claim and refused both claim and role substitutions"
+
 private def pathStop (segment : Segment) : Option (Stop × Nat × Option ℚ) := do
   let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
   let result := transportPath registered.model [segment]
@@ -808,5 +870,8 @@ theorem original_baseline_has_solution_through_horizon :
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.Review.within_each
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.Review.rejects_any
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackBalance.review_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.original_roles
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.stock_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.rejects_adverse
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
