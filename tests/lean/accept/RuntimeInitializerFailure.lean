@@ -72,4 +72,15 @@ theorem exact_failed_initializer_trace : execute admittedModule "requested" defa
 #print axioms projected_spans_match_original
 #print axioms exact_failed_initializer_trace
 
+private def missingFailedCall : ExecutionResult :=
+  { expected with trace := expected.trace.dropLast }
+
+/-- Keeping the original failure and step count does not admit an incomplete trace. -/
+theorem missing_failed_call_trace_refused :
+    execute admittedModule "requested" defaultLimits ≠ missingFailedCall := by
+  rw [exact_failed_initializer_trace]
+  decide +kernel
+
+#print axioms missing_failed_call_trace_refused
+
 end GeoLean.RuntimeInitializerFailureFixture
