@@ -381,7 +381,7 @@ def FromOriginal (limits : Limits) (bits : Nat) (pins : Custody) (raw : Original
 
 open MeasureTheory
 open E2ETwoCellBalance (mesh)
-open MixedSquareProblem (Point source)
+open MixedSquareProblem (Point Vector problem source weak_solution_exists)
 
 /-- The actual source field of the forward FEM problem uses the registered
 cell loads on the original mesh, with its corresponding area integral. -/
@@ -398,6 +398,30 @@ theorem FromOriginal.registered_spatial_load {limits bits pins raw result}
   refine ⟨fun cell => ?_, ?_⟩
   · simpa only [requestLoads] using fem.resolved_context.load_on_cell cell
   · simpa only [requestLoads] using fem.resolved_context.load_integral
+
+/-- The continuum value consumed by the reservoir proof is the output
+functional from the separate original FEM request. -/
+theorem FromOriginal.registered_spatial_output {limits bits pins raw result}
+    (original : FromOriginal limits bits pins raw result) :
+    ∃ qoi, result.fem.claim.request.qoi = some qoi ∧
+      (∀ cell : Fin 2,
+        (MixedSquareQoI.piecewise (MixedSquareQoI.weights qoi) : Point → Vector) =ᵐ[
+          volume.restrict (mesh.cell cell).domain] fun _ => MixedSquareQoI.weightVector qoi cell) ∧
+      let load := source result.fem.packet
+      let state := (problem load).value (weak_solution_exists load)
+      physicalOutput result.fem.packet =
+        (qoi.offset : ℝ) + ∑ cell : Fin 2, MixedSquareQoI.cellContribution qoi state cell := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, fem, _, _, _⟩ := original
+  cases selected : result.fem.packet.qoi with
+  | none =>
+    have impossible : False := by
+      simpa only [MixedSquareQoI.OutputConditions, selected] using fem.output
+    exact impossible.elim
+  | some qoi =>
+    refine ⟨qoi, fem.sameOutput.symm.trans selected, MixedSquareQoI.output_weight_on_cell qoi, ?_⟩
+    dsimp only
+    rw [physicalOutput, selected]
+    exact MixedSquareQoI.output_eq_cell_integrals qoi _
 
 private theorem original_document {raw limits value}
     (decoded : decodeBytes some raw limits = some value) :

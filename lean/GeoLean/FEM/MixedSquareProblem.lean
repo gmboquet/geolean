@@ -19,6 +19,14 @@ abbrev Point := Coordinates 2
 abbrev Vector := DirichletGraph.Vector 1
 
 def measure : Measure Point := volume.restrict square
+theorem cell_measure_le (cell : Fin 2) :
+    volume.restrict (E2ETwoCellBalance.mesh.cell cell).domain ≤ measure := by
+  have subset : (E2ETwoCellBalance.mesh.cell cell).domain ⊆ E2ETwoCellBalance.mesh.domain := by
+    intro point member
+    exact Set.mem_iUnion.mpr ⟨cell, member⟩
+  rw [measure, ← E2ETwoCellBalance.domain_eq_square]
+  exact Measure.restrict_mono subset le_rfl
+
 abbrev Values := Lp ℝ 2 measure
 abbrev Gradients := Lp Vector 2 measure
 abbrev Pair := WithLp 2 (Values × Gradients)

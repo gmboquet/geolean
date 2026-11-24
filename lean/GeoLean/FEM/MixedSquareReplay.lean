@@ -137,14 +137,9 @@ theorem ResolvedContext.load_on_cell {packet claim} (resolved : ResolvedContext 
     (cell : Fin 2) :
     (source packet : Point → ℝ) =ᵐ[volume.restrict (mesh.cell cell).domain]
       fun _ => (claim.request.model.loads[cell.val]! : ℝ) := by
-  have subset : (mesh.cell cell).domain ⊆ mesh.domain := by
-    intro point member
-    exact Set.mem_iUnion.mpr ⟨cell, member⟩
-  have restricted : volume.restrict (mesh.cell cell).domain ≤ MixedSquareProblem.measure := by
-    rw [resolved.measure_exact]
-    exact Measure.restrict_mono subset le_rfl
   have represented : (source packet : Point → ℝ) =ᵐ[volume.restrict (mesh.cell cell).domain]
-      E2ETwoCellBalance.volumeLoad packet := ae_mono restricted (MixedSquareProblem.source_ae packet)
+      E2ETwoCellBalance.volumeLoad packet :=
+    ae_mono (MixedSquareProblem.cell_measure_le cell) (MixedSquareProblem.source_ae packet)
   rw [E2ETwoCellBalance.volumeLoad] at represented
   refine represented.trans ?_
   simpa only [resolved.cell_load] using

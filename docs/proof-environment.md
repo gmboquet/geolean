@@ -529,9 +529,12 @@ per-input proof source, compiled object and named axiom audits. An independent
 alternating series checks both continuum endpoints for each terminal interval.
 The spatial proof recovers load 1 on the first original triangle and load
 2 on the second almost everywhere. Their half-unit areas give total load
-3/2. The adverse controls change a terminal endpoint, declare observation
-use, change the requested error radius, and move a vertex in the separate
-FEM request. The SciCert proof request and independent candidate environment
+3/2. The continuum output used by the reservoir proof uses original dual
+weights (1, 0) and (0, 1/2) on the two triangles. The proof writes it as
+the sum of the two integrals against the weak gradient with the archived
+zero offset. The adverse controls change a terminal endpoint, declare
+observation use and independently alter the error radius, a mesh vertex
+or one component of the output weight in the separate FEM request. The SciCert proof request and independent candidate environment
 remain required for the formal handoff.
 
 For the selected study, supply the original file inventory, the exact

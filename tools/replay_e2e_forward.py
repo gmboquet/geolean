@@ -25,6 +25,7 @@ ROOTS = tuple("ArchivedForward." + declaration for declaration in (
     "checked", "certified", "wrongTerminalRefused", "observationUseRefused",
     "wrongFEMRequestRefused",
     "registeredSpatialLoad", "changedMeshRefused",
+    "registeredSpatialOutput", "changedOutputWeightRefused",
 ))
 FORWARD_INVENTORY_FORMAT = "scicert-e2e-forward-original-publication/1"
 _DOCUMENTS = e2e_forward_native.DOCUMENTS
@@ -176,6 +177,8 @@ def inputs_and_proof():
     changed_request["energy_error_bound"] = "3/1"
     changed_mesh = decode(archived["request.json"])
     changed_mesh["mesh"]["vertices"][3][0] = "2/1"
+    changed_output_weight = decode(archived["request.json"])
+    changed_output_weight["qoi"]["weights"][1][1] = "3/4"
     inputs = {
         "sourceProtocol": canonical(source),
         "executionProtocol": canonical(execution),
@@ -187,6 +190,7 @@ def inputs_and_proof():
         "changedObservationUse": canonical({**report, "observations_used_in_projection": True}),
         "changedRequest": canonical(changed_request),
         "changedMesh": canonical(changed_mesh),
+        "changedOutputWeight": canonical(changed_output_weight),
     }
     model = report["diffusion"]
     reservoir = report["reservoirs"]
