@@ -87,4 +87,13 @@ theorem certified_enclosed_mean {Ω : Type*} [MeasurableSpace Ω] (μ : Measure 
   apply concentration.trans
   simpa only [neg_mul, neg_div] using risk
 
+/-- Read a bound on the failure event as a lower probability of its exact
+measurable success event under the same probability law. -/
+theorem coverage_probability_of_failure_bound {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsProbabilityMeasure μ] (success : Set Ω) (measurable : MeasurableSet success) (δ : ℝ)
+    (failure : μ.real successᶜ ≤ δ) : 1 - δ ≤ μ.real success := by
+  have total := measureReal_add_measureReal_compl (μ := μ) measurable
+  rw [measureReal_univ_eq_one] at total
+  linarith
+
 end GeoLean.Analysis

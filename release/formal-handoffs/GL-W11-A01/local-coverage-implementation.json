@@ -1,0 +1,58 @@
+{
+  "build": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.BoundedMean +GeoLean.Wire.Scientific.Methods.MethodConstruction",
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "toolchain": "leanprover/lean4:v4.24.0"
+    },
+    "exit_code": 0,
+    "log": {
+      "artifact": "build.log",
+      "bytes": 119777,
+      "sha256": "sha256:69fd030f82ee7b7376cc308258d4580ebdf8bc428a9292a372225d2b9e0e24c9"
+    }
+  },
+  "dependency_candidate_revision": "b69bff8749b02775672371fac4a942cf347c7a05",
+  "formal_audit": {
+    "log": {
+      "artifact": "source-audit.log",
+      "bytes": 417,
+      "sha256": "sha256:3a63e7aa53c124289fa2948d20a2d4c844347b9b81a0b0c46ce30e856a643078"
+    },
+    "named_axioms": {
+      "GeoLean.Analysis.coverage_probability_of_failure_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "signature": "@GeoLean.Analysis.coverage_probability_of_failure_bound : \u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9]\n  (\u03bc : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure \u03bc] (success : Set \u03a9),\n  MeasurableSet success \u2192 \u2200 (\u03b4 : \u211d), \u03bc.real success\u1d9c \u2264 \u03b4 \u2192 1 - \u03b4 \u2264 \u03bc.real success"
+  },
+  "format": "geolean-local-w11-a01-coverage-implementation/1",
+  "next": "Derive direct fixed 16 and 10000 draw simultaneous coverage over exactly the original event and replay the retained typed controls.",
+  "proof_object": {
+    "artifact": "BoundedMean.olean",
+    "bytes": 338840,
+    "sha256": "sha256:eddb68dded347e8f162141507278f90dc8193095ed300e0d2b8f68dac0f65f35"
+  },
+  "scope": {
+    "bytes": 1601,
+    "path": "release/formal-handoffs/GL-W11-A01/local-coverage-scope.json",
+    "sha256": "sha256:193647d211134411239436f9b2a765053e2d6f2f9376fdbab3de6b2991c71d68"
+  },
+  "selected_analysis_source": {
+    "bytes": 5512,
+    "path": "lean/GeoLean/Analysis.lean",
+    "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+  },
+  "source": {
+    "bytes": 5369,
+    "path": "lean/GeoLean/BoundedMean.lean",
+    "sha256": "sha256:6f352263d3a2c6a87f807f871385f0a2e46973b1f02a1474e57ff2251b33887b"
+  },
+  "task": "GL-W11-A01-CHANGE-01"
+}
