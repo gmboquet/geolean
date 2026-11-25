@@ -1,0 +1,159 @@
+{
+  "format": "geolean-vector-quadratic-trajectory-negative-fixture/1",
+  "task": "GL-W43-A01-FIXTURE-NEGATIVE",
+  "depends_on": [
+    "GL-W43-A01-SCOPE"
+  ],
+  "scope": {
+    "path": "release/formal-handoffs/GL-W43-A01/local-proof-scope.json",
+    "bytes": 11607,
+    "sha256": "sha256:062dd741f60b4833e750a4234a2b6274cfc6665a04a3df86f45d6de7e9fe407e"
+  },
+  "input_contract": {
+    "request": "geolean-vector-quadratic-trajectory-request/1",
+    "solver": "scicert-dynamics-certificate/0.6"
+  },
+  "unchanged_positive_fixture": {
+    "path": "release/formal-handoffs/GL-W43-A01/local-positive-fixture.json",
+    "bytes": 5166,
+    "sha256": "sha256:05314702929b396a3e28757f60cd7647ff19220bd31ee584529cc9498a57a15c"
+  },
+  "fixture": {
+    "revision": "9134226a3a4d7dc582d141031136d40977545fe2",
+    "path": "tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
+    "bytes": 9807,
+    "sha256": "sha256:cad1ddeac8bcfc77833022fb58b8681c24a024a61e2ca81f880779170c282cd8"
+  },
+  "single_change": {
+    "field": "maximum_error",
+    "original": "1/3",
+    "changed": "1/4",
+    "original_request": {
+      "path": "tests/fixtures/vector_quadratic_trajectory/request.json",
+      "bytes": 557,
+      "sha256": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38"
+    },
+    "changed_request": {
+      "sha256": "sha256:42ee4378e21a8b9937ae69e6939f111af9e99e74c7ee2d3fcbc36e90a8fbb7dc",
+      "bytes": 557,
+      "construction": "Replace the unique byte fragment \"maximum_error\":\"1/3\" with \"maximum_error\":\"1/4\"."
+    },
+    "unchanged_solver": {
+      "path": "tests/fixtures/vector_quadratic_trajectory/solver.json",
+      "bytes": 1321,
+      "sha256": "sha256:9ce2daf76bf64f06ff5abc2388d59f061d17571f77a055cfc16094cd01f5400f"
+    }
+  },
+  "expected_result": {
+    "failure": "GeoLean.Dynamics.VectorQuadraticTrajectory.Failure.maximumErrorExceeded",
+    "independent_reason": "The original packet and endpoint still agree. The independently computed exact radius exceeds 1/4 and fits 1/3, so the tightened request reaches the maximum-error check and refuses.",
+    "named_kernel_proof": "GeoLean.VectorQuadraticTrajectoryReplayFixture.independently_selected_tighter_radius_refused"
+  },
+  "verification": {
+    "compiled_object": {
+      "bytes": 412400,
+      "sha256": "sha256:b88eed6be88a2c7b3e4690e57c23f2b47a7b0c143e192dd366ab83f4e83ebb5e"
+    },
+    "diagnostics": {
+      "bytes": 1376,
+      "sha256": "sha256:5439f3a514f21a99d0b5804264632df2fcc968d5dae49203bffeea8505b8d5ef"
+    },
+    "axiom_audits": {
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.changed_quadratic_model_refused_by_both_original_readers": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.changed_second_clock_refused": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.convergence_header_alone_refused": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.independently_selected_foreign_endpoint_refused": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.independently_selected_tighter_radius_refused": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.original_model_request_and_solver_replayed": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.original_outputs_bound_actual_in_box_solution": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.readable_false_second_midpoint_refused": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.selected_radius_is_between_quarter_and_third": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      }
+    },
+    "retained_original_runtime_replay": {
+      "path": "release/formal-handoffs/GL-W43-A01/local-vector-quadratic-trajectory-replay-negative.json",
+      "bytes": 8322,
+      "sha256": "sha256:0ff6e4c795829bb98a2d1a3fb78897194abd4d5bac9b12ecd5fcb3944f41ce17"
+    },
+    "other_preserved_control_results": {
+      "changed_model_in_packet": "packetRejected",
+      "changed_model_in_request_and_packet": "requestRejected",
+      "convergence_header_only": "packetRejected",
+      "readable_changed_second_midpoint": "stageArithmeticRejected",
+      "second_step_end_1_over_4": "packetRejected",
+      "selected_foreign_endpoint": "endpointMismatch"
+    }
+  },
+  "scope_boundary": "The control changes only the mathematical fixture demand. Independently adopted inputs, existence and box invariance, and candidate-bound installed qualification remain open."
+}
