@@ -1,0 +1,111 @@
+{
+  "depends_on": [],
+  "editable_source": {
+    "bytes": 10183,
+    "path": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+    "revision": "92021f606b844e7dc3ce09f4a7d2279ba9ed656f",
+    "sha256": "sha256:6f1320dfbe6fe382f22de5b869d269cc0e9591f22cfee47651e3a56431d03437"
+  },
+  "format": "geolean-scientific-solver-assembly-obligation-scope/1",
+  "input_contracts": {
+    "assembly": "geolean-scientific-solver-assembly/1",
+    "independent_solve_claim": "scicert-linear-solve-claim/0.1",
+    "solver": "scicert-solver-certificate/0.1"
+  },
+  "native_verification": {
+    "archive": {
+      "bytes": 1196536,
+      "path": "release/formal-handoffs/GL-W41-A04/local-native-replay-evidence.tar.gz",
+      "sha256": "sha256:2a165ac53772cae484b5dba9450824b4ddf8639ec71d531a3115cfefffa2edab"
+    },
+    "audit": {
+      "bytes": 34837,
+      "path": "release/formal-handoffs/GL-W41-A04/local-scientific-assembly-audit.json",
+      "revision": "658aebd0af385fc274234223e686e85447a712d3",
+      "sha256": "sha256:46f4b36d35d426c9a08c0f7f5c06e25fb61694845634338bae5a26ccd5ba553d"
+    },
+    "candidate_record": {
+      "bytes": 17809,
+      "path": "release/formal-handoffs/GL-W41-A04/local-consumer-candidate.json",
+      "revision": "b30f2698718b5c2a279b31f44dd8913c35c05388",
+      "sha256": "sha256:de7f21badf9d5ccbc9573588b576a49bfdd3d1378b02798eb0a7d7d99cd9b135"
+    },
+    "compiled_diagnostic": {
+      "bytes": 6824,
+      "path_in_archive": "audit/source.log",
+      "sha256": "sha256:051797c8c8c88d64721966a5e806b62938738bea7f7b767bb6c976859e147a53"
+    },
+    "method": "Compared the current tracking source with the original native object\u2019s recorded source and reopened the exact audited compiler declarations from the immutable archive.",
+    "named_axioms": {
+      "GeoLean.General.ScientificSolverAssembly.Checked.affineAlgebraicError_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ScientificSolverAssembly.Checked.checkAffineErrorBudget_refuses_unresolved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ScientificSolverAssembly.Checked.scientific_request": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ScientificSolverAssembly.replayScientific_checks": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "proof_object": {
+      "bytes": 550632,
+      "path_in_archive": "proof-library/GeoLean.General.ScientificSolverAssembly.olean",
+      "sha256": "sha256:ace07cc19146fcca52d5d3deb99a84c57cccf95747a741e5cf5c4215df69c7bb"
+    }
+  },
+  "next": {
+    "obligation": "Expose a proof that the exact raw original packet and separate original claim decode to the same reconstructed selected scientific approximation, while retaining the original accepted arithmetic and scientific selection identities.",
+    "task": "GL-W41-A04-CHANGE-01"
+  },
+  "original_inputs": [
+    "Independently select the exact model, mesh, material, load and quantity sources and admit the corresponding scientific model used by the assembly function.",
+    "Reopen and replay the exact original solver packet and the separate consumer claim under the selected independent limits. Retain arithmetic witness, exact error enclosure and reconstructed approximation.",
+    "Use the original affine quantity and original discrete solution for the algebraic contribution. Supply an independently justified exact decomposition and separate evidence for the other scientific error channels."
+  ],
+  "pending_domain_input": "An approved actual scientific assembly and its installed original source, solver packet and independent request are missing. The source identities in the local fixture are controlled inputs rather than field qualification.",
+  "remaining": [
+    "Independently approved scientific model originals and installed solver intake for the exact chosen candidate.",
+    "Proof of the actual scientific error decomposition, observed timing, and resource evidence for the candidate.",
+    "The model indices and science source roles are local selected test values. Installed original-byte source approval and assembly correspondence remain necessary for an operational scientific result.",
+    "The controlled independent foreign packet is a valid alternate solve only for its own exact request. Qualification of a particular installed scientific recipe still requires its own model, solver and independent consumer originals.",
+    "The exact experimental error decomposition, any independently measured resource/timing bounds and eligible candidate-specific W09/W10/W12 handoff selections remain open."
+  ],
+  "selected_obligation": {
+    "associated_declarations": [
+      "GeoLean.General.ScientificSolverAssembly.Checked.scientific_request",
+      "GeoLean.General.ScientificSolverAssembly.Checked.affineAlgebraicError_radius",
+      "GeoLean.General.ScientificSolverAssembly.Checked.checkAffineErrorBudget_refuses_unresolved"
+    ],
+    "result": "Accept the original solver replay for this scientific target precisely when the submitted selection is identical to the independent selection, the selected model assembles to the exact requested operator, load, candidate, and quantity, and the original solver result uses that same request.",
+    "theorem": "GeoLean.General.ScientificSolverAssembly.replayScientific_checks"
+  },
+  "status": "complete_scoped_exact_assembly_obligation",
+  "task": "GL-W41-A04-SCOPE"
+}
