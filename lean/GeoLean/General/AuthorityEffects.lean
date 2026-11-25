@@ -832,6 +832,27 @@ theorem ProfileAdmission.admitPilotMethod_accepts {Statement : Type} [DecidableE
   · simp [current, bindProofConsumer_accepts]
   · simp [current]
 
+/-- Extract the exact selected binding, current authority and both checked
+obligations from an admitted pilot method. -/
+theorem ProfileAdmission.admitPilotMethod_exact {Statement : Type} [DecidableEq Statement]
+    {authenticated : ProfileApproval → Prop} {verifier application approval}
+    (admitted : ProfileAdmission authenticated verifier application approval)
+    (applicable obligation : PilotMethodTarget Statement → Prop)
+    (isCurrent : ProfileContract → PilotMethodScope → Bool)
+    (expected supplied : ProofConsumerBinding (PilotMethodTarget Statement))
+    (proof : PilotMethodTarget.satisfies applicable obligation supplied.target)
+    {checked : CheckedPilotMethod applicable obligation isCurrent application.contract expected}
+    (accepted : admitted.admitPilotMethod applicable obligation isCurrent expected supplied proof =
+      some checked) :
+    isCurrent application.contract expected.target.scope = true ∧
+      expected.consumer = application.contract ∧ supplied = expected ∧
+      applicable expected.target ∧ obligation expected.target := by
+  have present : (admitted.admitPilotMethod applicable obligation isCurrent expected supplied proof).isSome =
+      true := by simp [accepted]
+  obtain ⟨current, profile, binding⟩ :=
+    (admitted.admitPilotMethod_accepts applicable obligation isCurrent expected supplied proof).mp present
+  exact ⟨current, profile, binding, checked.proof.checked⟩
+
 inductive MilestoneRole where
   | forecastIssue | inputAvailability | targetAvailability | ignition | assayAvailability
   deriving DecidableEq
@@ -1148,6 +1169,7 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms ProfileAdmission.bindProofConsumer_accepts
 #print axioms ProfileAdmission.bindProofConsumer_exact
 #print axioms ProfileAdmission.admitPilotMethod_accepts
+#print axioms ProfileAdmission.admitPilotMethod_exact
 #print axioms Identification.point_valid_iff
 #print axioms Identification.nonunique_requires_set_or_unresolved
 #print axioms causal_point_is_identified
