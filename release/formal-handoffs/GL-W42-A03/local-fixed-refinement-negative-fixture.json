@@ -1,0 +1,139 @@
+{
+  "changed_field": {
+    "changed": "0/1",
+    "original": "1/8",
+    "path": "selection.radii.terminal"
+  },
+  "changed_typed_input": {
+    "law": {
+      "atom_mass": {
+        "false": "1/2",
+        "true": "1/2"
+      },
+      "numerical_failure_budget": "0/1",
+      "numerical_good": [
+        "false",
+        "true"
+      ],
+      "statistical_failure_budget": "1/2",
+      "statistical_good": [
+        "false"
+      ]
+    },
+    "selection": {
+      "law": {
+        "ordinal": 43,
+        "role": "two-outcome-law"
+      },
+      "mesh_levels": [
+        {
+          "ordinal": 31,
+          "role": "coarse-mesh"
+        },
+        {
+          "ordinal": 37,
+          "role": "medium-mesh"
+        },
+        {
+          "ordinal": 41,
+          "role": "fine-mesh"
+        }
+      ],
+      "procedure": {
+        "ordinal": 47,
+        "role": "registered-observation-procedure"
+      },
+      "quantity": {
+        "ordinal": 29,
+        "role": "original-discharge-qoi"
+      },
+      "radii": {
+        "adjacent": [
+          "1/4",
+          "1/8"
+        ],
+        "solver": "1/8",
+        "statistical": "1/8",
+        "terminal": "0/1"
+      },
+      "scientific_context": {
+        "ordinal": 23,
+        "role": "original-scientific-model"
+      }
+    },
+    "trace": {
+      "mesh_values": [
+        "2/1",
+        "9/4",
+        "19/8"
+      ],
+      "reported": {
+        "false": "7/4",
+        "true": "0/1"
+      },
+      "solver": "15/8",
+      "target": "5/2"
+    }
+  },
+  "depends_on": [
+    "GL-W42-A03-SCOPE"
+  ],
+  "expected": [
+    "The independently selected original request refuses the changed terminal radius.",
+    "The same target 5/2 and fine-mesh value 19/8 violate the zero terminal allowance, so the numerical premise is false even under the changed declared scope."
+  ],
+  "fixture": {
+    "bytes": 1204,
+    "path": "release/formal-handoffs/GL-W42-A03/fixtures/RefinedQoIZeroTail.lean",
+    "sha256": "sha256:9e10ec900192b62e4cc7a5062ea1f4cae57bf1ebe531e4616cc51921643ea454"
+  },
+  "format": "geolean-refinement-qoi-zero-tail-fixture/1",
+  "input_contract": "geolean-refinement-qoi-coverage/1",
+  "local_verification": {
+    "command": "Use the positive fixture\u2019s retained native/positive object on LEAN_PATH and run lake env lean -j 1 --root=release/formal-handoffs/GL-W42-A03/fixtures -o RefinedQoIZeroTail.olean release/formal-handoffs/GL-W42-A03/fixtures/RefinedQoIZeroTail.lean.",
+    "compiled_fixture": {
+      "bytes": 167976,
+      "sha256": "sha256:c33c83ada46953adbf93c61a45ab4fdf8239e90b2a285f1381efe38cc1534d12"
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "environment": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "named_axioms": {
+      "RefinedQoIZeroTail.existing_target_needs_nonzero_terminal_allowance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RefinedQoIZeroTail.foreign_terminal_allowance_is_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "network": "disabled",
+    "observed": "Both exact refusal theorems passed the offline Lean audit under the fixed original roster."
+  },
+  "next": {
+    "status": "open_required_installed_originals_and_upstream_receipts",
+    "task": "GL-W42-A03-HANDOFF"
+  },
+  "positive_fixture": {
+    "bytes": 5165,
+    "path": "release/formal-handoffs/GL-W42-A03/local-fixed-refinement-positive-fixture.json",
+    "revision": "ada96586d2bad707279e96ca8823456857d2cf06",
+    "sha256": "sha256:2b5656246e442644b38208f134063c44343d2be8868d6c4f63ea7b34776afcd2"
+  },
+  "remaining": [
+    "Approved exact installed original refinement outputs, solver and tail proofs, scientific QoI, procedure and actual law.",
+    "Independent coverage premises and candidate bindings for each error contribution.",
+    "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+  ],
+  "task": "GL-W42-A03-FIXTURE-NEGATIVE"
+}
