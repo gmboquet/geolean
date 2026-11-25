@@ -56,6 +56,7 @@ import GeoLean.FEM.Reliability
 import GeoLean.FEM.MixedSquareReplay
 import GeoLean.FEM.RefinedQoICoverage
 import GeoLean.FEM.ConservativeCellTransfer
+import GeoLean.FEM.ConservativeCellTransferError
 import GeoLean.FEM.FiniteVolumeTransport
 import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.VectorQuadraticTrajectory
