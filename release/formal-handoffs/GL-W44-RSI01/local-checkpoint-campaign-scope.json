@@ -1,0 +1,298 @@
+{
+  "application_risk_theorems": {
+    "family_risk_bound": {
+      "checked_statement": "@GeoLean.Statistics.CheckpointCampaign.Interpretation.family_bound : \u2200 {\u03a9 : Type} [inst : MeasurableSpace \u03a9]\n  {selected : GeoLean.Statistics.CheckpointCampaign.Declaration}\n  (meaning : GeoLean.Statistics.CheckpointCampaign.Interpretation \u03a9 selected),\n  selected.Valid \u2192 GeoLean.Statistics.Risk.Bound meaning.law.measure meaning.familyFailure \u2191selected.maximumRisk",
+      "declaration": "GeoLean.Statistics.CheckpointCampaign.Interpretation.family_bound"
+    },
+    "marginal_from_prior_history": {
+      "checked_statement": "@GeoLean.Statistics.CheckpointCampaign.HistoryEvidence.bound : \u2200 {\u03a9 : Type} [inst : MeasurableSpace \u03a9]\n  {law : MeasureTheory.Measure \u03a9} [MeasureTheory.IsProbabilityMeasure law]\n  {warrantOriginal : GeoLean.General.SourceIndex} {risk : \u211a}\n  (witness : GeoLean.Statistics.CheckpointCampaign.HistoryEvidence law warrantOriginal risk),\n  GeoLean.Statistics.Risk.Bound law witness.falsePromotion \u2191risk",
+      "declaration": "GeoLean.Statistics.CheckpointCampaign.HistoryEvidence.bound"
+    },
+    "original_conditional_issuance_bound": {
+      "checked_statement": "@GeoLean.Statistics.CheckpointCampaignSource.OriginalCertificate.conditional_issued_bound : \u2200\n  {requestBytes reportBytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  (certificate : GeoLean.Statistics.CheckpointCampaignSource.OriginalCertificate requestBytes reportBytes limits)\n  {\u03a9 : Type} [inst : MeasurableSpace \u03a9]\n  (meaning : GeoLean.Statistics.CheckpointCampaign.Interpretation \u03a9 certificate.selected)\n  (select : \u03a9 \u2192 Option (GeoLean.Statistics.CheckpointCampaign.IssuedComparison certificate.selected)),\n  meaning.law.measure.real {\u03c9 | \u2203 chosen, select \u03c9 = some chosen \u2227 \u03c9 \u2208 meaning.ordinalFailure chosen.fst \u2191chosen.snd} \u2264\n    \u2191certificate.report.conditionalFamilyLimit",
+      "declaration": "GeoLean.Statistics.CheckpointCampaignSource.OriginalCertificate.conditional_issued_bound"
+    }
+  },
+  "continuation": {
+    "existing_exact_implementation": {
+      "bytes": 31335,
+      "entry": "whole_protected_inference_blocks",
+      "path": "release/formal-handoffs/GL-W44-RSI01/local-checkpoint-campaign.json",
+      "revision": "be2f7371cd17eba9697092610ef7aa4287de6c6c",
+      "sha256": "sha256:07bb58e933d767de67b4377b3a125be90af75b54691efda458f4d5f009e1c0b1"
+    },
+    "task": "GL-W44-RSI01-CHANGE-01"
+  },
+  "depends_on": [],
+  "formal_handoff_prerequisites": {
+    "GL-W11-A01-HANDOFF": {
+      "bytes": 103433,
+      "path": "release/formal-handoffs/GL-W11-A01/current-coverage-handoff.json",
+      "revision": "73574a2a47ef6361ba8fdd471b7cc96186441d6d",
+      "sha256": "sha256:f2503b04d2c0fc404b0d02feeae218f5aceca609fe7affb9b5b34448c77a3102"
+    },
+    "GL-W13-HANDOFF": {
+      "bytes": 91545,
+      "path": "release/formal-handoffs/GL-W13/common-event-risk-handoff.json",
+      "revision": "ba7b8e78256e1d50031dadfed5c8446aa4e661ed",
+      "sha256": "sha256:7f83d82bd0298b1552efa0e2aa48916237ecb8bc3d5adfd79fd468f9dc7af1cd"
+    },
+    "GL-W38-A01-HANDOFF": {
+      "retained_local_candidate": {
+        "bytes": 35969,
+        "path": "release/formal-handoffs/GL-W38-A01/local-consumer-candidate.json",
+        "revision": "657f786a977e8475215aaaa29d664f3c527bc011",
+        "sha256": "sha256:f0b80be3235d53ccc9fdd30507b19cf9e9b981bc576edd01d95ce27a40581111"
+      },
+      "status": "open"
+    }
+  },
+  "format": "geolean-w44-rsi01-checkpoint-scope/1",
+  "input_contracts": {
+    "report": "geolean-checkpoint-campaign-report/1",
+    "request": "geolean-checkpoint-campaign-request/1"
+  },
+  "missing_domain_input": "The genuine protected block roster and independently authenticated freeze, exposure and eligibility journal for one deployed checkpoint family.",
+  "observed_reference": {
+    "completed_only_charge": "1/60",
+    "conditional_family_limit": "1/10",
+    "irreversible_charges": [
+      "1/40",
+      "1/120",
+      "1/40",
+      "1/120"
+    ],
+    "retained_dispositions": [
+      "failed",
+      "completed",
+      "withheld",
+      "completed"
+    ],
+    "selected_reference_failure": "1/60",
+    "single_completed_charge": "1/120",
+    "total_charged": "1/15"
+  },
+  "original_scope": {
+    "checked_positive_inventory": {
+      "bytes": 14350,
+      "original_count": 56,
+      "path": "release/formal-handoffs/GL-W44-RSI01/local-positive-fixture.json",
+      "revision": "287da7a57357be6b771c1c4d9d6b09e912aff12a",
+      "sha256": "sha256:b2bf433159f2b85cfc9231410dd539432b68699513223e088c516d2001e42622"
+    },
+    "declined_report": {
+      "bytes": 9844,
+      "path": "tests/fixtures/checkpoint_campaign/declined-report.json",
+      "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+      "sha256": "sha256:9702a141272a5a8aa5f3f350d79e3ad8a68f2eff5fcafdfc257b2998f03e3502"
+    },
+    "development": [
+      {
+        "bytes": 83,
+        "path": "tests/fixtures/checkpoint_campaign/development.json",
+        "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+        "sha256": "sha256:f8622d76e58e819ce28d0faddb11f2e8f1481ebb3c1079407d8dc54c2042fe2d"
+      }
+    ],
+    "exact_comparison_roles": [
+      "baseline_checkpoint",
+      "candidate_checkpoint",
+      "evaluation_rule",
+      "generation",
+      "original",
+      "prior_history_validity",
+      "prompt",
+      "source_family",
+      "task_family"
+    ],
+    "issued_report": {
+      "bytes": 9936,
+      "path": "tests/fixtures/checkpoint_campaign/issued-report.json",
+      "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+      "sha256": "sha256:ffc2cc780a0eb8802cdba1b2b76c107af316ae6debe4b04c47d3ff61cbb0de16"
+    },
+    "protected_whole_blocks": [
+      {
+        "block": {
+          "bytes": 797,
+          "path": "tests/fixtures/checkpoint_campaign/block-1.json",
+          "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+          "sha256": "sha256:4aabaa33013f2f45e740f02fd98301793c79f7ba3d27e2498aee553758405955"
+        },
+        "dependence": {
+          "bytes": 56,
+          "path": "tests/fixtures/checkpoint_campaign/block-1-dependence.json",
+          "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+          "sha256": "sha256:a83ffd7ec5f53d01aefbefd55f416542fdb5f052de9fae033db21bb80eff8f5f"
+        },
+        "observations": [
+          {
+            "bytes": 73,
+            "path": "tests/fixtures/checkpoint_campaign/block-1-observation-1.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:7aa2bfd02e7526d251bc05a9463cb59880e41014a747ce9376c86c3e1932aef5"
+          },
+          {
+            "bytes": 73,
+            "path": "tests/fixtures/checkpoint_campaign/block-1-observation-2.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:fc4562cc74cdf5773a9328a3007f2248801679d467f146bb45eae7878556066a"
+          }
+        ],
+        "physical_support": {
+          "event": {
+            "bytes": 48,
+            "path": "tests/fixtures/checkpoint_campaign/block-1-event.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:47176a708949bd214ee5680ebc885bf8ae7cea5d3913449a82ba4cadb2eccd34"
+          },
+          "footprint": {
+            "bytes": 47,
+            "path": "tests/fixtures/checkpoint_campaign/block-1-footprint.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:fdc548cf3d5680732a893522604ff9d26a88be6dee6629eec8ef2e2c1e18f26e"
+          },
+          "instrument": {
+            "bytes": 49,
+            "path": "tests/fixtures/checkpoint_campaign/block-1-instrument.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:cca39b84156da69add44df844f61115dddbc8fe76b17d4a93923f8a3115a6abf"
+          },
+          "time_window": {
+            "bytes": 56,
+            "path": "tests/fixtures/checkpoint_campaign/block-1-time-window.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:99f7664292422bce6cf43a43dc3e2a92fddf47bac313221ce2c364dbaf5c8834"
+          }
+        }
+      },
+      {
+        "block": {
+          "bytes": 797,
+          "path": "tests/fixtures/checkpoint_campaign/block-2.json",
+          "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+          "sha256": "sha256:38b14d042c5a70e22b0b0cd6382d84f64f03dfe111a74449a6962520320bb686"
+        },
+        "dependence": {
+          "bytes": 56,
+          "path": "tests/fixtures/checkpoint_campaign/block-2-dependence.json",
+          "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+          "sha256": "sha256:ff991e67df061c06212725d985c4358de56b127b015e9a916376377f01c0bfac"
+        },
+        "observations": [
+          {
+            "bytes": 73,
+            "path": "tests/fixtures/checkpoint_campaign/block-2-observation-1.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:f7cde89a865a5523b6cfa012220de0dbf9c38abc22af0631d9e3cf24cd96edd0"
+          },
+          {
+            "bytes": 73,
+            "path": "tests/fixtures/checkpoint_campaign/block-2-observation-2.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:163626afc9c234bffd263e1f275bc42be273eb0deda69bd11237417fe93d3f17"
+          }
+        ],
+        "physical_support": {
+          "event": {
+            "bytes": 48,
+            "path": "tests/fixtures/checkpoint_campaign/block-2-event.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:cc9815058536db3c9d335249301cca135645e6a3c28958aa9a26c3843257364c"
+          },
+          "footprint": {
+            "bytes": 47,
+            "path": "tests/fixtures/checkpoint_campaign/block-2-footprint.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:9b34b742da62dbbd3cc7e1ce0c21b45dc90f6bc6402b2603dc437067f83fd244"
+          },
+          "instrument": {
+            "bytes": 49,
+            "path": "tests/fixtures/checkpoint_campaign/block-2-instrument.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:ce5a32c2adc700b17b17b39a928f35cf45619f3606abcbffcdcec31b3d46c478"
+          },
+          "time_window": {
+            "bytes": 56,
+            "path": "tests/fixtures/checkpoint_campaign/block-2-time-window.json",
+            "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+            "sha256": "sha256:b94941977c0f6e11c98bd42dd5ab8008e3526bc1909523a8f58e322c0c7f449a"
+          }
+        }
+      }
+    ],
+    "request": {
+      "bytes": 8746,
+      "path": "tests/fixtures/checkpoint_campaign/request.json",
+      "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+      "sha256": "sha256:70d3dfb8b39cb223b6766ca110513b91918f5f52e6b5c2ed56e17a9740eb6371"
+    },
+    "roster": {
+      "bytes": 1916,
+      "path": "tests/fixtures/checkpoint_campaign/roster.json",
+      "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+      "sha256": "sha256:44bd02b1767cbfa3b60fc8a58e5e9c30487f6afd35477a611582e162ef6053be"
+    }
+  },
+  "owning_source": {
+    "bytes": 9177,
+    "path": "lean/GeoLean/Statistics/CheckpointCampaign.lean",
+    "revision": "97e28fe7c1b6b6f89225933029c9ee631d520f9e",
+    "sha256": "sha256:98716162427039107be1337893e47def08fed77a4d37e277f89de155e9b67a4a"
+  },
+  "paired_control": {
+    "changed_report": {
+      "bytes": 9844,
+      "path": "tests/fixtures/checkpoint_campaign/declined-report-completed-only.json",
+      "revision": "8c751d4fb5d4b325459b34bd3f1d9551c4a5d3a3",
+      "sha256": "sha256:e08fcc6b081438f29aecbbe8cc11cbc0914bed31270932c65e831d168212c03a"
+    },
+    "expected_refusal": "CheckpointCampaignSource.Failure.chargeMismatch",
+    "only_change": {
+      "original": "1/15",
+      "path": "/charged_risk",
+      "replacement": "1/60"
+    },
+    "unchanged_request": {
+      "bytes": 8746,
+      "path": "tests/fixtures/checkpoint_campaign/request.json",
+      "revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+      "sha256": "sha256:70d3dfb8b39cb223b6766ca110513b91918f5f52e6b5c2ed56e17a9740eb6371"
+    }
+  },
+  "proof_target": {
+    "checked_statement": "@GeoLean.Statistics.CheckpointCampaign.Roster.exact_whole_block : \u2200\n  {roster : GeoLean.Statistics.CheckpointCampaign.Roster},\n  roster.Valid \u2192\n    \u2200 {original : GeoLean.General.SourceIndex},\n      original \u2208 roster.blockOriginals \u2192 \u2203! block, block \u2208 roster.protectedBlocks \u2227 block.original = original",
+    "declaration": "GeoLean.Statistics.CheckpointCampaign.Roster.exact_whole_block"
+  },
+  "remaining_application_premises": [
+    "Authenticate distinct protected observations and complete physical inference blocks with footprint, time, event, instrument and dependence witnesses selected for the deployment question.",
+    "Establish independent freeze, reservation, exposure and receipt chronology and eligibility for the actual prompts, checkpoints, task family, source family and generation selections.",
+    "Prove prior-history conditional validity for each real opportunity on the selected common law. Within-run proofs and duplicate identifiers do not establish independent opportunities or between-checkpoint risk.",
+    "Complete the compatible W38-A01 handoff and independent installed candidate selection."
+  ],
+  "requirement": "W44-RSI01",
+  "scope_basis": {
+    "registered_checkpoint_scope": {
+      "bytes": 31335,
+      "entry": "scope",
+      "path": "release/formal-handoffs/GL-W44-RSI01/local-checkpoint-campaign.json",
+      "revision": "be2f7371cd17eba9697092610ef7aa4287de6c6c",
+      "sha256": "sha256:07bb58e933d767de67b4377b3a125be90af75b54691efda458f4d5f009e1c0b1"
+    },
+    "retained_whole_block_change": {
+      "bytes": 31335,
+      "entry": "whole_protected_inference_blocks",
+      "path": "release/formal-handoffs/GL-W44-RSI01/local-checkpoint-campaign.json",
+      "revision": "be2f7371cd17eba9697092610ef7aa4287de6c6c",
+      "sha256": "sha256:07bb58e933d767de67b4377b3a125be90af75b54691efda458f4d5f009e1c0b1"
+    },
+    "standalone_checkpoint_audit": {
+      "bytes": 18420,
+      "path": "release/formal-handoffs/GL-W44-RSI01/local-checkpoint-campaign-audit.json",
+      "revision": "b288af628376b6f632e1bd1ff851cc00445f0413",
+      "sha256": "sha256:6c3cf18efa9378e8a51ca7cea9c62ee4d933dec9a1073c6d163076359b69b22b"
+    }
+  },
+  "status": "selected_exact_whole_block_and_conditional_family_accounting",
+  "task": "GL-W44-RSI01-SCOPE"
+}
