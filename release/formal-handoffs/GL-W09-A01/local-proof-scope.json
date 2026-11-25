@@ -1,0 +1,63 @@
+{
+  "editable_source": "lean/GeoLean/MatrixBounds.lean",
+  "exact_reference": {
+    "coordinate_radius": "1/4",
+    "original_residual_b_minus_Ax": [
+      "-1/8",
+      "3/8"
+    ],
+    "residual_squared_norm": "5/32",
+    "residual_upper": "1/2",
+    "row_margins": [
+      "2",
+      "2"
+    ]
+  },
+  "existing_audit": {
+    "path": "release/formal-handoffs/GL-W09-A01/local-scoped-audit.json",
+    "sha256": "sha256:fd0c4c084fa4f1790aaf9c714b0b51d1b19be2872a21b3e44b479018d4ce685b"
+  },
+  "format": "geolean-selected-proof-scope/1",
+  "input_contracts": [
+    "scicert-linear-solve-claim/0.1",
+    "scicert-solver-certificate/0.1",
+    "csr/v1",
+    "spd-gershgorin/v1"
+  ],
+  "next": {
+    "obligation": "Characterize the exact computed finite margin by its all-row bound and attained row in the owning MatrixBounds module.",
+    "task": "GL-W09-A01-CHANGE-01"
+  },
+  "original_sha256": {
+    "lean/GeoLean/MatrixBounds.lean": "sha256:a37e2fb1473b0bfe2eae372b8feb7b3bdf65b5a7d85b9062b1cd6b6df6f71304",
+    "tests/fixtures/solver_replay/fixed-spd-packet.json": "sha256:d2b725c4ca9ff81fd97ac200717e520039cc91a29abcb50c37d830db82800182",
+    "tests/fixtures/solver_replay/fixed-spd-request.json": "sha256:39f5b2424ee937a681a0b26e39eaa363235f1d885f74431ed611a3366cb38e89"
+  },
+  "remaining_premises": [
+    "The installed consumer needs the independently selected candidate, exact assembly and right-hand-side originals, and its measured replay environment.",
+    "Continuous model, physical data and discretization errors require separate domain evidence."
+  ],
+  "requirement": "W09-A01",
+  "selected_proposition": {
+    "consumer_declarations": [
+      "GeoLean.MatrixBounds.squared_stability",
+      "GeoLean.MatrixBounds.coordinate_error",
+      "GeoLean.MatrixBounds.unique_solution"
+    ],
+    "native_controls": [
+      "asymmetric row entries",
+      "nonpositive recomputed margin",
+      "foreign original operator",
+      "understated residual enclosure"
+    ],
+    "owner": "GeoLean.MatrixBounds.gershgorinLower_spec",
+    "statement": "For the exact admitted rational operator, the computed row margin is a lower bound at every row and is attained by a row. Its positive lower bound yields squared stability under symmetry. The original-system Euclidean residual enclosure divided by that bound gives a coordinate error radius."
+  },
+  "source_revision": "8c4a196a0b52428ee599a42d6990d114165f19cf",
+  "task": "GL-W09-A01-SCOPE",
+  "upstream_original_csr_delivery": {
+    "path": "release/formal-handoffs/GL-W08-A01/current-exact-arrays-handoff.json",
+    "revision": "890ac825fc1a4fd61cf7a6be290aa7e0d2bca7d0",
+    "sha256": "sha256:d43941d9cabf69188504d8d7e39204fa16d02a2b417f9bd577c9c253e0e5cbe3"
+  }
+}
