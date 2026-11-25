@@ -32,15 +32,27 @@ class SelectedSupportStatement:
     support: SharedSupport
 
 
-def statement_context(inputs):
-    """Return the expected envelope of the host-selected original statement."""
+def publication_context(inputs):
+    """Return the publication bindings carried by a host-selected statement."""
     roots = inputs.request["inputs"]
     return {
-        "format": FORMAT, "role": ROLE, "declaration": DECLARATION,
         "publication_sha256": roots["publication"], "proof_request_sha256": roots["proof_request"],
         "link_graph_sha256": roots["link_graph"], "published_approval_sha256": inputs.publication["approval_sha256"],
         "candidate": inputs.request["candidate"].copy(),
     }
+
+
+def statement_context(inputs):
+    return {"format": FORMAT, "role": ROLE, "declaration": DECLARATION, **publication_context(inputs)}
+
+
+def render_publication_context(context, code):
+    def quote(pin):
+        return json.dumps(_pin(pin, code))
+
+    pins = ", ".join(quote(context[name]) for name in _CONTEXT)
+    candidate = ", ".join(quote(context["candidate"][name]) for name in _CANDIDATE)
+    return f"⟨{pins}, ({candidate})⟩"
 
 
 def select_support_statement(inputs, *, budget):
@@ -66,12 +78,7 @@ def render_support_fields(indices, code):
 
 
 def _render(selected, budget):
-    def quote(pin):
-        return json.dumps(_pin(pin, _CODE))
-
-    context = selected.context
-    pins = ", ".join(quote(context[name]) for name in _CONTEXT)
-    candidate = ", ".join(quote(context["candidate"][name]) for name in _CANDIDATE)
+    context = render_publication_context(selected.context, _CODE)
     fields = render_support_fields(selected.support.indices, _CODE)
     limits = budget.limits
     return f"""import {MODULE}
@@ -86,7 +93,7 @@ open GeoLean.Wire (Limits)
 open GeoLean.Wire.Fields (decodeBytes)
 
 def wireLimits : Limits := ⟨{min(limits.bytes, _LIMIT)}, {limits.depth}, {limits.nodes}, {limits.string_chars}⟩
-def context : Context := ⟨{pins}, ({candidate})⟩
+def context : Context := {context}
 def selected : Support where
 {fields}
 

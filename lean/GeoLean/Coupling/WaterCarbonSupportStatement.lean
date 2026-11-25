@@ -24,6 +24,13 @@ private def candidateMatches (candidate : String × String × String) (value : V
   literal? candidate.2.1 (← field? fields "build_digest")
   literal? candidate.2.2 (← field? fields "registry_digest")
 
+def contextMatches (context : Context) (fields : List (String × Value)) : Option Unit := do
+  literal? context.publication (← field? fields "publication_sha256")
+  literal? context.proofRequest (← field? fields "proof_request_sha256")
+  literal? context.linkGraph (← field? fields "link_graph_sha256")
+  literal? context.publishedApproval (← field? fields "published_approval_sha256")
+  candidateMatches context.candidate (← field? fields "candidate")
+
 private def index? (value : Value) : Option SourceIndex := do
   let fields ← object? ["digest", "bytes"] value
   let .string digest ← field? fields "digest" | none
@@ -44,11 +51,7 @@ def decodeStatement (context : Context) (value : Value) : Option Support := do
   literal? "geolean-water-carbon-shared-support-statement/1" (← field? fields "format")
   literal? "shared_support" (← field? fields "role")
   literal? "WaterCarbonSupportInput.checkedSharedSupport" (← field? fields "declaration")
-  literal? context.publication (← field? fields "publication_sha256")
-  literal? context.proofRequest (← field? fields "proof_request_sha256")
-  literal? context.linkGraph (← field? fields "link_graph_sha256")
-  literal? context.publishedApproval (← field? fields "published_approval_sha256")
-  candidateMatches context.candidate (← field? fields "candidate")
+  contextMatches context fields
   field? fields "support" >>= decodeSupport
 
 def matchesBytes (limits : Limits) (context : Context) (selected : Support) (raw : List UInt8) : Bool :=
