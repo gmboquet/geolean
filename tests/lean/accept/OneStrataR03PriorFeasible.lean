@@ -21,32 +21,36 @@ def ablationRequest := fixture (include_str "../../fixtures/onestrata-r03-prior-
 def prior := fixture (include_str "../../fixtures/onestrata-r03-prior-feasible/prior.json")
   "sha256:56e80a75c6a85338df657c8ec17a44b51dc461aa68f1083d3ad58fad9ee05a29"
 def feasible := fixture (include_str "../../fixtures/onestrata-r03-prior-feasible/feasible.json")
-  "sha256:bec9f786936ec56db6150641862943ecf48e8be92eba849b34fdebb251b06643"
+  "sha256:5820d3a545cef6722802c4b31edfaf471b065b4a7ce464aa2ae1974ac6e8aaf0"
 def changedRequest := fixture (include_str "../../fixtures/onestrata-r03-prior-feasible/changed-ablation-request.json")
   "sha256:99121c0adabfa3db1be35fbc122934ddffe5611ab1e3dccd88265e6cf6bc7e44"
 def changedWeight := fixture (include_str "../../fixtures/onestrata-r03-prior-feasible/changed-weight.json")
-  "sha256:00d293251141d2f7f6ba91e37221ad00ebd714a80c25c1a0e6c3c34431728b4d"
+  "sha256:359f919c5d58268e999e249caa8dfccae947d4ba39fb6b829b73cce2e6ac08b6"
 def splitDepth := fixture (include_str "../../fixtures/onestrata-r03-prior-feasible/split-depth.json")
-  "sha256:31f29d9fc927e0652d72e314efa28461c424435d2623b13bd3b24caa5f71695c"
+  "sha256:784ca90d51280edb552d6e0ebdeff6d8f7932fcb32d78aadab246bcc12a32336"
 def changedDisplay := fixture
   (include_str "../../fixtures/onestrata-r03-published-positions/changed-adjusted-display.json")
-  "sha256:c55a70b4b9ea62ee9e23dbcc01326a95f48b239b119f380cf46219c7151d1526"
+  "sha256:a7ab8461661c93a9238068e39a663015bbb01527ba57c2fb7352eeda3c6a3b89"
 def pooledSection := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/section.json")
-  "sha256:c892610ac2dcc328c4ffec30250556879034f50e58c38dcb1db805519703b467"
+  "sha256:ed70b9d9f0928f350c383a60f0a1463f05c0db96231edee97e9d8d19e283d065"
 def pooledSectionRequest := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/section-request.json")
-  "sha256:c24a2fb13f5dc49707eb36f501c91db395e1c0f17c61eaf7b38ec52c27a6761a"
+  "sha256:e79fda9f3718b0961b623b7e50bd5b698a41f8f3491d5e21b17777d39209330e"
 def pooledAblationRequest := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/ablation-request.json")
-  "sha256:47fac614cb0235bc57b75a18aeadaecf28839ccc49258601d5ec6ab58015f961"
+  "sha256:9228299c11fb3a60d35e68cfc4c4a9001ee3435f9f2cfa8cfea785f3cf7ccfd5"
 def pooled := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/pooled.json")
-  "sha256:f8ca876bdd3809abac64d2125489e2e89d556db595dc99a1347a6762f88bd523"
+  "sha256:749b02867a7b06a329ab1069d2945278728a404f2702d5503683ee999eec4679"
 def changedSummary := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/changed-summary.json")
-  "sha256:2bb5fc7e9ffd9956accf5c62292d094c87682b000ef15cd3de64f4c30e8eda3a"
+  "sha256:8eccc8e4a7863841b6f66d70590fce30861bd27492caa0d76e3dd00633b7ca74"
 def splitCoincident := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/split-coincident.json")
-  "sha256:6712d9040a8a6c0722c22d559e3bbdd86817ace697c957dd853e9f9ed1fb535b"
+  "sha256:87761a47974ee2dbf7ab83bbce2b1f860f6c0159a7a078c6debf073a9030546c"
 def staleDigest := fixture (include_str "../../fixtures/onestrata-r03-report-digest/stale-inner-digest.json")
-  "sha256:b4b0fa774e45f809ff312b67baa2a9130844e15f19c205fd4b9c5ceb401af070"
+  "sha256:d11c710ca7d1a358e171cfba1e41cd586a908e44e28f9a3fcc004360d039b056"
+def removedMiss := fixture (include_str "../../fixtures/onestrata-r03-section-summary/removed-window-miss.json")
+  "sha256:e807c25ad615e98f22f6b2e2fbd9cb6bff43ef1c360910d6ef5160a227dc7804"
+def liftedCheckpoint := fixture (include_str "../../fixtures/onestrata-r03-section-summary/lifted-checkpoint-flag.json")
+  "sha256:045cb38387f9d71080c9b6ed972ec68c178fbf04588a05fa1d034514863a1677"
 def canonicalFixture := fixture (include_str "../../fixtures/onestrata-r03-report-digest/canonical-preimages.json")
-  "sha256:37ecbf69ed541a6e099f93df5b5607f05a302218dcc0998fef6d34d47cc17a09"
+  "sha256:15f897f5b5c29e4c608f6f9a04efed165d65f85a4e8f65ea8b3d2e79f291ff3a"
 
 def digestPreimages : List Fixture :=
   match GeoLean.Wire.parseBytes canonicalFixture.1 ⟨131072, 2, 64, 8192⟩ with
@@ -54,13 +58,14 @@ def digestPreimages : List Fixture :=
       match value with | .string text => some (fixture text pin) | _ => none
   | _ => []
 
-#guard digestPreimages.length == 14
+#guard digestPreimages.length == 16
 
 /-- The synthetic hasher uses independently measured originals and canonical bodies. -/
 def hashKnown (raw : List UInt8) : String :=
   let originals := [sectionRequest, originalSection, service, ablationRequest, prior, feasible,
     changedRequest, changedWeight, splitDepth, changedDisplay,
-    pooledSection, pooledSectionRequest, pooledAblationRequest, pooled, changedSummary, splitCoincident, staleDigest]
+    pooledSection, pooledSectionRequest, pooledAblationRequest, pooled, changedSummary, splitCoincident,
+    staleDigest, removedMiss, liftedCheckpoint]
   let matchesRaw := fun (item : Fixture) => item.1 == raw
   (((originals.find? matchesRaw).orElse fun _ => digestPreimages.find? matchesRaw).map Prod.snd).getD ""
 
@@ -187,11 +192,43 @@ def pooledCertificateOnly (report : Fixture) := do
 #guard (replay ablationRequest staleDigest .priorOnly).isSome
 #guard (unifiedFeasible staleDigest).isNone
 
+def reportedSummary := do
+  let selected ← pooledProducer
+  let accepted ← PriorReport.check selected (originals pooledAblationRequest pooled)
+  let summary := accepted.sectionSummary.published
+  return (summary.positions, summary.rawReversals, summary.suppliedWindows, summary.windowMisses,
+    summary.adjustedRange.lower, summary.adjustedRange.upper)
+
+#guard reportedSummary == some (4, 1, 2, [4], 2 / 5, 9 / 10)
+
+def digestAndFit (report : Fixture) := do
+  let selected ← pooledProducer
+  let .ok value := GeoLean.Wire.parseBytes report.1 PriorContradiction.ablationLimits | none
+  let _ ← ReportDigest.check hashKnown value
+  let _ ← check selected (originals pooledAblationRequest report) .independentMonotone
+  return true
+
+-- A fresh digest and valid optimum cannot stand in for the original summary.
+#guard digestAndFit removedMiss == some true
+#guard (pooledReport removedMiss).isNone
+#guard digestAndFit liftedCheckpoint == some true
+#guard (pooledReport liftedCheckpoint).isNone
+
+def printedAgeEffect : Option ℚ := do
+  let input := String.mk (List.replicate 61 '9') ++ "e12"
+  let .number original ← GeoLean.Proof.OneStrataDecimal.decodeBytes input.toUTF8.data.toList ⟨64, 1, 1, 64⟩ | none
+  let printed := "9." ++ String.mk (List.replicate 60 '9') ++ "E+72"
+  let reconstructed ← GeoLean.Proof.OneStrataDecimal.decimalText? printed
+  return original - reconstructed
+
+#guard printedAgeEffect == some 0
+
 #print axioms Checked.optimal
 #print axioms Checked.pooled_blocks
 #print axioms DepthGroup.loss_difference
 #print axioms PriorReport.Checked.original_report
 #print axioms PriorReport.Checked.original_positions
 #print axioms PriorReport.Checked.internal_result_digest
+#print axioms PriorReport.Checked.original_section_summary
 
 end GeoLean.OneStrataR03PriorFeasibleFixture

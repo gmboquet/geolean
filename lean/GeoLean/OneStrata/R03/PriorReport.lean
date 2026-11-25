@@ -1,6 +1,7 @@
 import GeoLean.OneStrata.R03.PriorFeasible
 import GeoLean.OneStrata.R03.PublishedPositions
 import GeoLean.OneStrata.R03.ReportDigest
+import GeoLean.OneStrata.R03.SectionSummary
 
 /-! A single OneStrata R03 numerical ablation decision. The three projections
 refer to one verifier-selected, original ablation report and its exact sources. -/
@@ -25,6 +26,7 @@ structure Checked {hash selected request sectionRaw service limits}
   inputs : CheckedInputs producer original
   envelope : CheckedEnvelope inputs
   internalDigest : ReportDigest.Checked hash envelope.value
+  sectionSummary : SectionSummary.Checked envelope
   positions : PublishedPositions.Checked envelope
   independent : PriorFeasible.Checked producer original .independentMonotone
   priors : PriorOutcome producer original
@@ -37,6 +39,7 @@ def check {hash selected request sectionRaw service limits}
   let inputs ← bindInputs producer original
   let envelope ← inputs.readEnvelope
   let internalDigest ← ReportDigest.check hash envelope.value
+  let sectionSummary ← SectionSummary.check envelope
   let positions ← PublishedPositions.check envelope
   let independent ← PriorFeasible.checkEnvelope producer envelope .independentMonotone
   let priors ← match PriorContradiction.checkEnvelope producer envelope with
@@ -45,7 +48,7 @@ def check {hash selected request sectionRaw service limits}
       let constrained ← PriorFeasible.checkEnvelope producer envelope .priorConstrained
       let priorOnly ← PriorFeasible.checkEnvelope producer envelope .priorOnly
       pure (PriorOutcome.feasible constrained priorOnly)
-  return ⟨inputs, envelope, internalDigest, positions, independent, priors⟩
+  return ⟨inputs, envelope, internalDigest, sectionSummary, positions, independent, priors⟩
 
 def ProjectionVerified (rows : List Row) : Prop :=
   Feasible rows (rows.map Row.fitted) ∧
@@ -79,6 +82,18 @@ theorem Checked.internal_result_digest {hash selected request sectionRaw service
   ⟨checked.inputs.reportPin, checked.internalDigest.bodyRead,
     checked.internalDigest.canonical_preimage.1, checked.internalDigest.digest⟩
 
+/-- The summary derives from the same admitted trajectory as the original
+section, service metadata and scoped report used by the ablations. -/
+theorem Checked.original_section_summary {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
+    (checked : Checked producer original) :
+    SectionSummary.published? producer.target selected checked.envelope.fields =
+        some checked.sectionSummary.published ∧
+      producer.trajectory = some checked.inputs.trajectory ∧ checked.inputs.trajectory.passes = true ∧
+      SectionSummary.summarize checked.inputs.trajectory = checked.sectionSummary.published := by
+  refine ⟨?_, checked.inputs.trajectoryRead, checked.inputs.trajectoryPasses, checked.sectionSummary.correspondence⟩
+  simpa [Fields.decodeBytes, checked.envelope.parsed, checked.envelope.bound] using checked.sectionSummary.reportRead
+
 /-- Every displayed position and exact value agrees with the corresponding
 original section, chart, weights and prior, independent of object member order. -/
 theorem Checked.original_positions {hash selected request sectionRaw service limits}
@@ -104,6 +119,7 @@ theorem Checked.verified {hash selected request sectionRaw service limits}
 
 #print axioms Checked.original_report
 #print axioms Checked.internal_result_digest
+#print axioms Checked.original_section_summary
 #print axioms Checked.original_positions
 #print axioms Checked.verified
 

@@ -8,7 +8,7 @@ namespace GeoLean.OneStrata.R03.PriorContradiction
 
 open GeoLean.Wire
 open GeoLean.Proof.ControlledStudyOriginals (Hasher Pinned)
-open GeoLean.Proof.OneStrataUseSource (CheckedSection Interval Position Request)
+open GeoLean.Proof.OneStrataUseSource (CheckedSection Interval Position Request Trajectory)
 open GeoLean.Proof.OneStrataRegisteredChart (Chart chart? pin? literalAt)
 
 private def regime := "raw_monotone_and_prior_constrained_outputs"
@@ -188,6 +188,9 @@ structure CheckedInputs {hash selected request sectionRaw service limits}
   requestRead : Fields.decodeBytes request? original.request ablationLimits = some ablation
   priorRead : Fields.decodeBytes (prior? producer.observed.profile ablation.chart) original.prior priorLimits = some windows
   sectionSelection : ablation.sectionRequest = selected
+  trajectory : Trajectory
+  trajectoryRead : producer.trajectory = some trajectory
+  trajectoryPasses : trajectory.passes = true
 
 def CheckedInputs.envelope? {hash selected request sectionRaw service limits}
     {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
@@ -255,14 +258,16 @@ def bindInputs {hash selected request sectionRaw service limits}
   guard ([original.requestPin, original.reportPin, ablation.prior, selected,
     producer.target.sectionDigest, producer.target.metadataDigest].Nodup)
   guard (sectionRaw.length ≤ sectionBytes && service.length ≤ sectionBytes)
-  let trajectory ← producer.trajectory
-  guard (trajectory.passes && trajectory.positions ≤ 4096)
+  let ⟨trajectory, trajectoryRead⟩ ← producer.trajectory.attach
+  let .isTrue trajectoryPasses := inferInstanceAs (Decidable (trajectory.passes = true)) | none
+  guard (trajectory.positions ≤ 4096)
   let ids := producer.observed.positions.map Position.index
   guard (List.Perm (ablation.weights.map Prod.fst) ids)
   let ⟨windows, priorRead⟩ ←
     (Fields.decodeBytes (prior? producer.observed.profile ablation.chart) original.prior priorLimits).attach
   guard (windows.all fun item => ids.contains item.1)
-  return ⟨ablation, windows, requestPinned, priorPinned, reportPinned, requestRead, priorRead, sectionSelection⟩
+  return ⟨ablation, windows, requestPinned, priorPinned, reportPinned, requestRead, priorRead, sectionSelection,
+    trajectory, trajectoryRead, trajectoryPasses⟩
 
 def checkEnvelope {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits)

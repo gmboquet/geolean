@@ -25,19 +25,19 @@ def prior := fixture (include_str "../../fixtures/onestrata-r03-prior-contradict
   "sha256:29111c3d53f8a8cd9ddedf76e33c918b335674e2450d62b580cce24e31e51093"
 
 def contradiction := fixture (include_str "../../fixtures/onestrata-r03-prior-contradiction/contradiction.json")
-  "sha256:ba7a41d340fdb03ca2ec05433eebb747d357890b77a9c615d561132a4caa78b2"
+  "sha256:f89fa11a84011af7e1048eabd11ad5383ba8855d82cc518364b0455e261427f7"
 
 def changedBound := fixture (include_str "../../fixtures/onestrata-r03-prior-contradiction/changed-bound.json")
-  "sha256:1898ba672696454d13137c2970a53b7633d64e66d46f1a745a8669c9d0bc73d3"
+  "sha256:e11fe3df7d8179d3ff4e6a717d4918caaa0c1bb4bdcd09af748f8cbb4ef7df04"
 
 def splitVariants := fixture (include_str "../../fixtures/onestrata-r03-prior-contradiction/split-variants.json")
-  "sha256:0bc49f39f560c1f5a870c761a3760d23a6358e194a96ae192877591fb06d28b6"
+  "sha256:bbc53e7a520698b26013f87498880b7106f7f72c4a3cb18a8b119cee6c4bad0f"
 
 def mixedPriors := fixture (include_str "../../fixtures/onestrata-r03-prior-report/mixed-prior-status.json")
-  "sha256:679bf1c2994a88d6ef651d331453cfe5d579f311d963c1cd2f223b458665c95c"
+  "sha256:5e9f85f1fe227dccdfa2555cb29e1b8735861f5127326e72dbf1396d292a8907"
 
 def invalidIndependent := fixture (include_str "../../fixtures/onestrata-r03-prior-report/invalid-independent.json")
-  "sha256:f33a3b6ae3af35e4d3d102babce37b13874b46d7ab32b952843219e83ca802b2"
+  "sha256:3ab059339ae1d0c103b2b4237f97df8bde056fc8336a1d23d07cb4b9126bbf59"
 
 def disjointPrior := fixture (include_str "../../fixtures/onestrata-r03-published-positions/disjoint-prior.json")
   "sha256:627da8be42da8966e5873796e60d1c4c97ea9d8e31b427b371eaf1bceb618f22"
@@ -47,10 +47,10 @@ def disjointRequest := fixture
   "sha256:24424af4b40da7c12af8e9b00c85bc074d3e2625048aee55140ea7b8245ded16"
 
 def disjointReport := fixture (include_str "../../fixtures/onestrata-r03-published-positions/disjoint-prior-report.json")
-  "sha256:d8cfa8f5361513d150bd10783d5bfdab8daabacfe0d85d2002a4d3f4099fe83a"
+  "sha256:cccfa5e925d5f738b486dad38fee4a37cd77e84dce9d2ee6a0cfc9de1b4a7d62"
 
 def canonicalFixture := fixture (include_str "../../fixtures/onestrata-r03-report-digest/canonical-preimages.json")
-  "sha256:37ecbf69ed541a6e099f93df5b5607f05a302218dcc0998fef6d34d47cc17a09"
+  "sha256:15f897f5b5c29e4c608f6f9a04efed165d65f85a4e8f65ea8b3d2e79f291ff3a"
 
 def escapedEnvelope := fixture (include_str "../../fixtures/onestrata-r03-report-digest/escaped-envelope.json")
   "sha256:a5b3b98facb4166306c3565a44097769cc41bced08da5a1414733587c130520e"
@@ -61,7 +61,7 @@ def digestPreimages : List Fixture :=
       match value with | .string text => some (fixture text pin) | _ => none
   | _ => []
 
-#guard digestPreimages.length == 14
+#guard digestPreimages.length == 16
 
 /-- The synthetic hasher uses independently measured originals and canonical bodies. -/
 def hashKnown (raw : List UInt8) : String :=

@@ -49,10 +49,10 @@ private def exponent? (remaining : Nat) : List Char → Option (Int × List Char
   | 'e' :: input | 'E' :: input => signedExponent? (remaining - 1) input
   | input => some (0, input)
 
-private def number? (input : List Char) : Option (Rat × List Char) := do
+private def number? (maximum : Nat) (input : List Char) : Option (Rat × List Char) := do
   let (body, remaining, negative) := match input with
-    | '-' :: rest => (rest, 63, true)
-    | _ => (input, 64, false)
+    | '-' :: rest => (rest, maximum - 1, true)
+    | _ => (input, maximum, false)
   let whole ← digits? remaining body
   guard (whole.count = 1 ∨ body.head? ≠ some '0')
   let (fraction, available) ← fraction? (remaining - whole.count) whole.rest
@@ -64,6 +64,13 @@ private def number? (input : List Char) : Option (Rat × List Char) := do
   let scale : Nat := 10 ^ power.natAbs
   let value := if power < 0 then mkRat coefficient scale else mkRat (coefficient * Int.ofNat scale) 1
   return (value, rest)
+
+/-- A producer summary prints the original bounded decimal as a string.
+Scientific notation can add a decimal point and an explicit exponent sign. -/
+def decimalText? (text : String) : Option Rat := do
+  let (value, rest) ← number? 72 text.toList
+  guard rest.isEmpty
+  return value
 
 private structure Parsed where
   value : Value
@@ -102,7 +109,7 @@ mutual
         return ⟨.null, tail, remaining⟩
       | c :: _ => do
         guard (digit c || c == '-')
-        let (value, tail) ← number? input
+        let (value, tail) ← number? 64 input
         return ⟨.number value, tail, remaining⟩
       | [] => none
   termination_by structural fuel _ _ _ => fuel
