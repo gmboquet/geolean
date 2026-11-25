@@ -123,6 +123,16 @@ theorem selected_original_statement :
   simpa only [nested_statement_height, show 3 < 4 by decide, if_true] using
     decodeStatementBytes_replay_fuel_exact exact_fuel_accepts_original 4
 
+private def negativeSelection := include_str "../../fixtures/w38-a01-statement-fuel/negative-selection.json"
+
+#guard Fields.decodeBytes readSelection? (bytes negativeSelection) limits == some 3
+#guard (replaySelection negativeSelection).isNone
+
+theorem selected_short_fuel_refuses_original :
+    Fields.decodeBytes (decodeStatement 3) (bytes original) limits = none := by
+  simpa only [nested_statement_height, Nat.lt_irrefl, if_false] using
+    decodeStatementBytes_replay_fuel_exact exact_fuel_accepts_original 3
+
 #print axioms nested_statement_height
 #print axioms exact_fuel_accepts_original
 #print axioms insufficient_fuel_refused
@@ -136,5 +146,6 @@ theorem selected_original_statement :
 #print axioms referenced_statement_refuses_short_fuel
 #print axioms referenced_statement_refuses_changed_digest
 #print axioms selected_original_statement
+#print axioms selected_short_fuel_refuses_original
 
 end GeoLean.StatementSyntaxFuelFixture
