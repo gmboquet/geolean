@@ -1,0 +1,130 @@
+{
+  "depends_on": [
+    "GL-W44-A02-SCOPE"
+  ],
+  "exact_existing_source_change": {
+    "audited_entry": {
+      "bytes": 24327,
+      "entry": "parameter_law_and_execution",
+      "path": "release/formal-handoffs/GL-W44-A02/local-complete-execution.json",
+      "revision": "aa4bb4bcef96b2ec8286d7bdedcf6759c7719fa9",
+      "sha256": "sha256:b85f7759f600a42724cc7593f9c9dc1af7016c406d6c43d7183513c6a1408bbc"
+    },
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44CompleteExecution.olean PROJECT/lean/GeoLean/Statistics/CompleteExecution.lean",
+    "compiled_object_sha256": "sha256:72c10e48e7ea6bcb44210ebe6989fe79144c4018ce6a87eeb5baa8686140b587",
+    "introduced_source": {
+      "bytes": 4172,
+      "path": "lean/GeoLean/Statistics/CompleteExecution.lean",
+      "revision": "d93d2e6968c5918811db18f5d9503311a5323ea6",
+      "sha256": "sha256:b37c7912bef0c398ddef7878b0b6eca4ea8fd3ec3dea5bfd62c4e5d4f7d9c8a5"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Statistics.CompleteExecution.Execution.failed_in_envelope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CompleteExecution.Execution.success_on_common_event": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "statement": "The selected parameter space is nonempty. Every parameter has its declared probability law and exact typed fixed target. Each complete data-dependent execution retains an ordinary enclosure, conservative fallback or typed failure for every world. Every failure lies inside the declared execution envelope, and every execution covers on the same ideal-sampling and completion intersection."
+  },
+  "format": "geolean-w44-a02-parameter-law-implementation/1",
+  "fresh_scoped_recheck": {
+    "command": "lake env lean -j 1 --tstack=65536 --root=PROBE -o PROBE/SelectedCompleteExecutionAudit.olean PROBE/SelectedCompleteExecutionAudit.lean",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "diagnostics": {
+      "bytes": 2147,
+      "sha256": "sha256:05595a79e029190851eaf960cc28b8c61be6f07dfeecb18ef6f983af97593bf8",
+      "text": "GeoLean.Statistics.CompleteExecution.Execution.failed_in_envelope.{u_1, u_2} {Parameter : Type u_1} {\u03a9 : Type u_2}\n  [MeasurableSpace \u03a9] {selected : GeoLean.Statistics.CompleteExecution.Declaration}\n  {meaning : GeoLean.Statistics.CompleteExecution.Interpretation Parameter \u03a9 selected} {parameter : Parameter}\n  (execution : GeoLean.Statistics.CompleteExecution.Execution meaning parameter) {\u03c9 : \u03a9}\n  {reason : GeoLean.Statistics.CompleteExecution.FailureReason}\n  (failed : execution.outcome \u03c9 = GeoLean.Statistics.CompleteExecution.Outcome.failed reason) :\n  \u03c9 \u2208 (meaning.completed parameter).bad\nGeoLean.Statistics.CompleteExecution.Execution.success_on_common_event.{u_1, u_2} {Parameter : Type u_1} {\u03a9 : Type u_2}\n  [MeasurableSpace \u03a9] {selected : GeoLean.Statistics.CompleteExecution.Declaration}\n  {meaning : GeoLean.Statistics.CompleteExecution.Interpretation Parameter \u03a9 selected} {parameter : Parameter}\n  (execution : GeoLean.Statistics.CompleteExecution.Execution meaning parameter) {\u03c9 : \u03a9}\n  (good : \u03c9 \u2208 (meaning.sampling parameter).good \u2229 (meaning.completed parameter).good) :\n  (execution.outcome \u03c9).contains (meaning.target parameter).value\nGeoLean.Statistics.CompleteExecution.RiskEvidence.all_executions_failure_bound.{u_1, u_2} {Parameter : Type u_1}\n  {\u03a9 : Type u_2} [MeasurableSpace \u03a9] {selected : GeoLean.Statistics.CompleteExecution.Declaration}\n  {meaning : GeoLean.Statistics.CompleteExecution.Interpretation Parameter \u03a9 selected}\n  (evidence : GeoLean.Statistics.CompleteExecution.RiskEvidence meaning) (parameter : Parameter) :\n  (meaning.law parameter).measure.real\n      {\u03c9 | \u2203 execution, \u00ac(execution.outcome \u03c9).contains (meaning.target parameter).value} \u2264\n    \u2191selected.totalRisk\n'GeoLean.Statistics.CompleteExecution.Execution.failed_in_envelope' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Statistics.CompleteExecution.Execution.success_on_common_event' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Statistics.CompleteExecution.RiskEvidence.all_executions_failure_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Statistics.CompleteExecution.Execution.failed_in_envelope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CompleteExecution.Execution.success_on_common_event": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CompleteExecution.RiskEvidence.all_executions_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "observed_exit": 0,
+    "probe_object": {
+      "bytes": 37552,
+      "sha256": "sha256:d82700901e11602455742c2bd32c4ba2ad4f094bf45ea4236997b3c5d1064f22"
+    },
+    "probe_source": "import GeoLean.Statistics.CompleteExecution\nset_option pp.explicit false\n#check GeoLean.Statistics.CompleteExecution.Execution.failed_in_envelope\n#check GeoLean.Statistics.CompleteExecution.Execution.success_on_common_event\n#check GeoLean.Statistics.CompleteExecution.RiskEvidence.all_executions_failure_bound\n#print axioms GeoLean.Statistics.CompleteExecution.Execution.failed_in_envelope\n#print axioms GeoLean.Statistics.CompleteExecution.Execution.success_on_common_event\n#print axioms GeoLean.Statistics.CompleteExecution.RiskEvidence.all_executions_failure_bound\n",
+    "resolved_module": "GeoLean.Statistics.CompleteExecution",
+    "resolved_object": {
+      "bytes": 556128,
+      "sha256": "sha256:fff1ade11208fe12d318b8d0abb4fada5a1a66f45b159c1438ddea0bf0c9d0a0"
+    },
+    "retained_offline_candidate_build": {
+      "bytes": 91545,
+      "path": "release/formal-handoffs/GL-W13/common-event-risk-handoff.json",
+      "revision": "ba7b8e78256e1d50031dadfed5c8446aa4e661ed",
+      "sha256": "sha256:7f83d82bd0298b1552efa0e2aa48916237ecb8bc3d5adfd79fd468f9dc7af1cd"
+    },
+    "source": {
+      "bytes": 8379,
+      "path": "lean/GeoLean/Statistics/CompleteExecution.lean",
+      "revision": "d699f517200325fab98301ecbe4cf89bcaba05ff",
+      "sha256": "sha256:ad88b65d095a22b824e2804aa3a60624d17623a70f1ff33da59eb24a7f4c4ca8"
+    }
+  },
+  "retained_next_phases": {
+    "missing": "Candidate-compatible GL-W38-A01-HANDOFF and exact independently selected original production law, procedure, and execution envelope tied to authenticated study attempts.",
+    "open_task": "GL-W44-A02-HANDOFF",
+    "same_law_risk_and_observed_replay": {
+      "bytes": 24327,
+      "path": "release/formal-handoffs/GL-W44-A02/local-complete-execution.json",
+      "revision": "aa4bb4bcef96b2ec8286d7bdedcf6759c7719fa9",
+      "sha256": "sha256:b85f7759f600a42724cc7593f9c9dc1af7016c406d6c43d7183513c6a1408bbc"
+    },
+    "standalone_complete_execution_audit": {
+      "bytes": 16745,
+      "path": "release/formal-handoffs/GL-W44-A02/local-complete-execution-audit.json",
+      "revision": "78538dffede64320a403702e2d6fb16bf08689a5",
+      "sha256": "sha256:51ef7bba16785a773873012ab2a31311b60ba6edb6b5d8028737dc809f89043f"
+    }
+  },
+  "scope": {
+    "bytes": 13413,
+    "path": "release/formal-handoffs/GL-W44-A02/local-all-execution-scope.json",
+    "revision": "fcb9056e6b43f5e09722b27e5b0ffe39ce34a0f8",
+    "sha256": "sha256:ba7944afda9e6c1cc195f074674a31061abb57d1d633a80d6c742af670c6e7c1"
+  },
+  "status": "completed_existing_source_change_and_native_recheck",
+  "task": "GL-W44-A02-CHANGE-01"
+}
