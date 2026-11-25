@@ -1,0 +1,67 @@
+{
+  "environment": {
+    "bundle_manifest_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "objects_sha256": {
+      "GeoLean/General/SolverReplay": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c",
+      "GeoLean/MatrixBounds": "sha256:5ab4389d488ee13c614588fdf828cd9a32c76559d34d8018e5fed5a0e6bd5cdc"
+    },
+    "offline_path_manifest_sha256": "sha256:e3a2642eb77e1c6d616ff472f3617f0a04967d659f7288391022211d4b5435f4",
+    "project_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+  },
+  "format": "geolean-focused-source-change/1",
+  "next": {
+    "fixture": "tests/lean/accept/FixedSPDResidual.lean",
+    "obligation": "Pin the original fixture and establish the two row bounds and an attaining row from its selected entries.",
+    "task": "GL-W09-A01-FIXTURE-POSITIVE"
+  },
+  "obligation": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "declaration": "GeoLean.MatrixBounds.gershgorinLower_eq_some_iff",
+    "law": "The exact returned margin is characterized by the all-row lower bound and an attaining row, including the impossibility of an attaining row in the empty system.",
+    "observed_signature": "@GeoLean.MatrixBounds.gershgorinLower_eq_some_iff : \u2200 {n : \u2115} {A : Fin n \u2192 Fin n \u2192 \u211a} {lower : \u211a},\n  GeoLean.MatrixBounds.gershgorinLower A = some lower \u2194\n    (\u2200 (i : Fin n), lower + \u2211 j, |GeoLean.MatrixBounds.rationalOff A i j| \u2264 A i i) \u2227\n      \u2203 i, lower = GeoLean.MatrixBounds.rationalRowMargin A i"
+  },
+  "scope": {
+    "path": "release/formal-handoffs/GL-W09-A01/local-proof-scope.json",
+    "sha256": "sha256:37052e41c3c13cd35b90664c7b0cd81f3d4f1feb9223ea20fbae178f31cadcd9"
+  },
+  "source": {
+    "path": "lean/GeoLean/MatrixBounds.lean",
+    "sha256": "sha256:5d6b1c97f7c30882466c2287c35309ac358e22bc8bc27e0d477cdac02de98a90"
+  },
+  "task": "GL-W09-A01-CHANGE-01",
+  "validation": {
+    "build": "lake --packages=.lake/package-overrides.json --no-cache --rehash --no-ansi build +GeoLean.MatrixBounds +GeoLean.General.SolverReplay",
+    "original_fixture": {
+      "declarations_audited": [
+        "GeoLean.FixedSPDResidualFixture.asymmetric_margin_and_residual",
+        "GeoLean.FixedSPDResidualFixture.asymmetric_original_refused",
+        "GeoLean.FixedSPDResidualFixture.asymmetric_symmetry_premise_fails",
+        "GeoLean.FixedSPDResidualFixture.different_operator_has_its_own_margin",
+        "GeoLean.FixedSPDResidualFixture.exact_margin",
+        "GeoLean.FixedSPDResidualFixture.exact_original_replay",
+        "GeoLean.FixedSPDResidualFixture.foreign_operator_refused",
+        "GeoLean.FixedSPDResidualFixture.non_dominant_original_refused",
+        "GeoLean.FixedSPDResidualFixture.non_dominant_row_premise_fails",
+        "GeoLean.FixedSPDResidualFixture.non_dominant_symmetry_and_residual",
+        "GeoLean.FixedSPDResidualFixture.original_coordinate_radius",
+        "GeoLean.FixedSPDResidualFixture.original_request_operator_bytes",
+        "GeoLean.FixedSPDResidualFixture.original_solution_bound",
+        "GeoLean.FixedSPDResidualFixture.original_source_consequences",
+        "GeoLean.FixedSPDResidualFixture.residual_squared",
+        "GeoLean.FixedSPDResidualFixture.understated_original_residual_refused",
+        "GeoLean.FixedSPDResidualFixture.understated_residual_premise_fails"
+      ],
+      "fixture": "tests/lean/accept/FixedSPDResidual.lean",
+      "fixture_sha256": "sha256:08daa62d2e507f9106c3b4b46830391a5521e7fca738b7bb269f910f130d271e",
+      "object_sha256": "sha256:d3e692dab17453556fefe11729a488bc66fa3126b1ac7485809d3a96560f4c45",
+      "result": "exit 0"
+    },
+    "result": "exit 0, 3268 jobs"
+  }
+}

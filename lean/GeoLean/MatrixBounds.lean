@@ -38,6 +38,28 @@ theorem gershgorinLower_spec {n : ℕ} {A : Fin n → Fin n → ℚ} {lower : �
     (List.mem_finRange i) (show row ∈ (List.finRange n).argmin (rationalRowMargin A) by simp [selected])
   exact le_sub_iff_add_le.mp least
 
+/-- A finite lower margin is exact precisely when every row bounds it and a row attains it. -/
+theorem gershgorinLower_eq_some_iff {n : ℕ} {A : Fin n → Fin n → ℚ} {lower : ℚ} :
+    gershgorinLower A = some lower ↔
+      (∀ i, lower + ∑ j, |rationalOff A i j| ≤ A i i) ∧
+      ∃ i, lower = rationalRowMargin A i := by
+  refine ⟨gershgorinLower_spec, ?_⟩
+  rintro ⟨bound, row, attained⟩
+  cases selected : (List.finRange n).argmin (rationalRowMargin A) with
+  | none =>
+    have empty := List.argmin_eq_none.mp selected
+    have member := List.mem_finRange row
+    simp [empty] at member
+  | some selectedRow =>
+    have computed : gershgorinLower A = some (rationalRowMargin A selectedRow) := by
+      simp [gershgorinLower, selected]
+    rw [computed]
+    apply congrArg some
+    apply le_antisymm
+    · rw [attained]
+      exact le_sub_iff_add_le.mpr ((gershgorinLower_spec computed).1 row)
+    · exact le_sub_iff_add_le.mpr (bound selectedRow)
+
 lemma pair_lower (a x y : ℝ) : -( |a| * (x ^ 2 + y ^ 2) / 2) ≤ a * x * y := by
   by_cases h : 0 ≤ a
   · rw [abs_of_nonneg h]
