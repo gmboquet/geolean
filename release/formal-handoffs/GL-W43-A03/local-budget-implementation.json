@@ -1,0 +1,97 @@
+{
+  "format": "geolean-registered-dynamics-budget-implementation/1",
+  "task": "GL-W43-A03-CHANGE-01",
+  "status": "completed_existing_source_change_and_native_recheck",
+  "depends_on": [
+    "GL-W43-A03-SCOPE"
+  ],
+  "scope": {
+    "revision": "f635bd1ed6eb983efe116fced4723686686f3c76",
+    "path": "release/formal-handoffs/GL-W43-A03/local-proof-scope.json",
+    "bytes": 7294,
+    "sha256": "sha256:f28fc404ac755b1d3708d2839eac853d07e4e1457e31f552c8f80ae6f93e1960"
+  },
+  "reproduced_source_change": {
+    "revision": "8f6e93142aab9158832aec8a64483b5691252dcb",
+    "parent": "803e351f0d09f414a1e44565b6c06d25037082b0",
+    "source": {
+      "path": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
+      "bytes": 1889,
+      "sha256": "sha256:0d9a7da50edaff0d7ccc9c75591a85405840fee117e568d4c72618191f4ae9d8"
+    },
+    "ledger_entry": {
+      "entry": "owned_original_and_workload_caps",
+      "path": "release/formal-handoffs/GL-W43-A03/local-registered-dynamics-replay.json",
+      "bytes": 14500,
+      "sha256": "sha256:bec16f508db8f4f83655609e374118f975bdc7c455382f4a8e707afc9d49262a"
+    },
+    "statement": "Common resource admission first compares the actual byte lengths. It admits a measured workload exactly when all independent selected caps hold for bytes, macro stages, updates, observation rows and finite series terms.",
+    "command": "LEAN -j 1 --tstack=65536 -M 8192 -o W43RegisteredBudget.olean GeoLean/Dynamics/RegisteredReplay.lean",
+    "compiled_object": {
+      "bytes": 267136,
+      "sha256": "sha256:6f14bec5e3c8340412ad00ecb5a61a8b5f4b6e353f44843937ba745496d2c66a"
+    },
+    "diagnostics": {
+      "bytes": 175,
+      "sha256": "sha256:3c8f6eccb38565f027791843151e2c05d746da1a142bb06f4d2e0f47ad852f0e"
+    }
+  },
+  "fresh_current_recheck": {
+    "candidate": "22430ee03d642c2f8ae354fc20d33ee32979cd88",
+    "selected_module": {
+      "object_sha256": "sha256:8e07d2953f6306afa7c7e44164d7dc4402ae306bce32abc025607d74b041ef84",
+      "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
+      "source_sha256": "sha256:d74ecd316ce15c8f494eabb0a92d7aaecdf9110fa21bfad63d29882ac66b12ab"
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "probe_source": "import GeoLean.Dynamics.RegisteredReplay\n\n#check GeoLean.Dynamics.RegisteredReplay.Budget.acceptsBytes_exact\n#print axioms GeoLean.Dynamics.RegisteredReplay.Budget.acceptsBytes_exact\n#check GeoLean.Dynamics.RegisteredReplay.Budget.admit_exact\n#print axioms GeoLean.Dynamics.RegisteredReplay.Budget.admit_exact\n",
+    "object": {
+      "bytes": 37552,
+      "sha256": "sha256:122bd3773418a42aa0429c857548f754571a768d703786a92ee6aedae74a9e8a"
+    },
+    "diagnostics": {
+      "bytes": 689,
+      "sha256": "sha256:9df9f0a19c32656439d1a5425aa6ec4484a7ae446c61d9e90f38db0cb871b49c"
+    },
+    "named_axiom_audits": {
+      "GeoLean.Dynamics.RegisteredReplay.Budget.acceptsBytes_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegisteredReplay.Budget.admit_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "checked_signatures": [
+      "GeoLean.Dynamics.RegisteredReplay.Certificate.work_fits {budget : GeoLean.Dynamics.RegisteredReplay.Budget}\n  {request : GeoLean.Dynamics.RegisteredReplay.Request}\n  (certificate : GeoLean.Dynamics.RegisteredReplay.Certificate budget request) : certificate.work.Fits budget\nGeoLean.Dynamics.RegisteredReplay.Budget.acceptsBytes_exact (budget : GeoLean.Dynamics.RegisteredReplay.Budget)\n  (documents : List GeoLean.Dynamics.RegisteredReplay.Bytes) :\n  budget.acceptsBytes documents = true ↔ GeoLean.Dynamics.RegisteredReplay.inputBytes documents ≤ budget.maximum.bytes\nGeoLean.Dynamics.RegisteredReplay.Budget.admit_exact (budget : GeoLean.Dynamics.RegisteredReplay.Budget)\n  (work : GeoLean.Dynamics.RegisteredReplay.Workload) : (budget.admit work).isSome = true ↔ work.Fits budget"
+    ]
+  },
+  "next_exact_subgoal": {
+    "task": "GL-W43-A03-CHANGE-02",
+    "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "statement": "The owned original-byte parser reconstructs the exact exchange key sequence, consumed and produced fields, and every reported checkpoint and discrepancy channel. The approved model and maximum error remain independent verifier inputs.",
+    "open_handoff": {
+      "target": "GEOLEAN-IN-W43-A03",
+      "status": "OPEN",
+      "required_upstream_handoffs": [
+        "GL-W41-A01-HANDOFF",
+        "GL-W42-A03-HANDOFF"
+      ],
+      "missing_domain_input": "Independent, approved original inputs, scientific unit and source authority, and broader admitted physical profiles.",
+      "remaining_premises": [
+        "Broader nonlinear dimensions and schemes, physical unit and source authentication, and separately approved model and solution premises.",
+        "Independent installed runtime and memory measurements and binding the selected inputs to the receiving candidate.",
+        "Formal GL-W41-A01 and GL-W42-A03 upstream candidate handoffs."
+      ]
+    }
+  }
+}
