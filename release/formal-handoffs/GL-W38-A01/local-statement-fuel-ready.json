@@ -1,0 +1,679 @@
+{
+  "audited_local_environment": {
+    "active_candidate_owned_source_matches": 71,
+    "compiled_import_inventory": {
+      "bytes": 3708490,
+      "sha256": "sha256:af16dc275d90a3bad9d9931cee882bb1595a0b3e6b3e0e05a6fdf64f1adb26fd"
+    },
+    "compiler_and_objects": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_configuration": {
+        "lake-manifest.json": {
+          "bytes": 3530,
+          "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+        },
+        "lakefile.toml": {
+          "bytes": 407,
+          "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+        },
+        "lean-toolchain": {
+          "bytes": 25,
+          "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+        }
+      },
+      "import_counts": {
+        "measured-binary-tcb": 4976,
+        "owned": 71
+      },
+      "lake": {
+        "bytes": 51296,
+        "sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618"
+      },
+      "lean": {
+        "bytes": 49968,
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "measured_import_inventory": {
+        "bytes": 3708490,
+        "sha256": "sha256:af16dc275d90a3bad9d9931cee882bb1595a0b3e6b3e0e05a6fdf64f1adb26fd"
+      },
+      "network": "denied",
+      "objects": {
+        "GeoLean.Wire.Scientific.Claims.ClaimCompleteness": {
+          "bytes": 3674112,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.olean",
+          "sha256": "sha256:17f5cb95ca5db4899e46eeabcc46002c94c217a4ce843ba48937ae724d904514"
+        },
+        "GeoLean.Wire.Scientific.Claims.ClaimTerms": {
+          "bytes": 1188584,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.olean",
+          "sha256": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163"
+        }
+      }
+    },
+    "matched_w04_term_wire": {
+      "kind": "owned",
+      "object": {
+        "bytes": 6490680,
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/TermWire.olean",
+        "sha256": "sha256:d1885ea208e4e87a41398b6a65b400f340a468310f7a18091b622d2925e00c9c"
+      },
+      "source": {
+        "bytes": 12981,
+        "path": "lean/GeoLean/Wire/Scientific/TermWire.lean",
+        "sha256": "sha256:6c8e883ad1a9a78b0ea005bb5e16064810a4c88c0492396836d39efef8c504a5"
+      }
+    }
+  },
+  "commands": {
+    "build": "lake --no-ansi build +GeoLean.Wire.Scientific.Claims.ClaimCompleteness +GeoLean.Wire.Scientific.Claims.PropositionElaboration",
+    "candidate_selection": "Stage the selected immutable source revision and the exact fixture driver selected for each role before invoking the pinned offline Lake runner.",
+    "replay": {
+      "negative": "lake env lean -j 1 --tstack=65536 -M 8192 -o StatementNegativeSelection.olean tests/lean/accept/StatementSyntaxFuel.lean",
+      "positive": "lake env lean -j 1 --tstack=65536 -M 8192 -o StatementPositiveSelection.olean tests/lean/accept/StatementSyntaxFuel.lean"
+    }
+  },
+  "depends_on": [
+    "GL-W38-A01-CHANGE-01"
+  ],
+  "fixtures": {
+    "negative": {
+      "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o StatementNegativeSelection.olean tests/lean/accept/StatementSyntaxFuel.lean",
+      "committed_inputs": {
+        "driver": {
+          "bytes": 7424,
+          "path": "tests/lean/accept/StatementSyntaxFuel.lean",
+          "revision": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+          "sha256": "sha256:e6df3e8bb786b6e9183abe19ad4b8b26c1d5f9232302fadc2e0a1e1196a03733"
+        },
+        "selection": {
+          "bytes": 312,
+          "path": "tests/fixtures/w38-a01-statement-fuel/negative-selection.json",
+          "revision": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+          "sha256": "sha256:1c4abece576ae3d31a751f84dd33b674ec1cccbce71ed6e3354265fee52af990"
+        },
+        "statement": {
+          "bytes": 275,
+          "path": "tests/fixtures/w38-a01-statement-fuel/original-statement.json",
+          "revision": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+          "sha256": "sha256:339a33ffd8f8cefb107cc7a873867dde48775a304fd64cc0a03c99e679fdd115"
+        }
+      },
+      "observed_fixture": {
+        "bytes": 6025,
+        "path": "release/formal-handoffs/GL-W38-A01/local-statement-fuel-fixture-negative.json",
+        "revision": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+        "sha256": "sha256:ea869e228e1139defebaf3246394c3c5e24bb3406b9b9e1dfb465956d1893076"
+      }
+    },
+    "positive": {
+      "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o StatementPositiveSelection.olean tests/lean/accept/StatementSyntaxFuel.lean",
+      "committed_inputs": {
+        "driver": {
+          "bytes": 6857,
+          "path": "tests/lean/accept/StatementSyntaxFuel.lean",
+          "revision": "0e540aecbdc818b2f0a6db1383babde91a686ecf",
+          "sha256": "sha256:d5d209380d760a183c4ab95f081d32b4cc11d97c2f51fbe203ea2020a19c4f85"
+        },
+        "selection": {
+          "bytes": 312,
+          "path": "tests/fixtures/w38-a01-statement-fuel/positive-selection.json",
+          "revision": "0e540aecbdc818b2f0a6db1383babde91a686ecf",
+          "sha256": "sha256:6165b85a8a0518ae35a1d302763a9aad685f7b421a8986c481e78c81565cfa2f"
+        },
+        "statement": {
+          "bytes": 275,
+          "path": "tests/fixtures/w38-a01-statement-fuel/original-statement.json",
+          "revision": "0e540aecbdc818b2f0a6db1383babde91a686ecf",
+          "sha256": "sha256:339a33ffd8f8cefb107cc7a873867dde48775a304fd64cc0a03c99e679fdd115"
+        }
+      },
+      "observed_fixture": {
+        "bytes": 5430,
+        "path": "release/formal-handoffs/GL-W38-A01/local-statement-fuel-fixture-positive.json",
+        "revision": "0e540aecbdc818b2f0a6db1383babde91a686ecf",
+        "sha256": "sha256:028654784f2e8f3fa09298e98a1e5649e7ab71ba85c3a35f9eed2998cb952ef4"
+      }
+    }
+  },
+  "format": "geolean-w38-statement-fuel-readiness/1",
+  "open_prerequisites": {
+    "installed_handoff": "The complete constructor and empirical interpretation obligations, compatible W04 selection for installed evidence and independent qualification remain governed by the W38 handoff.",
+    "positive_replay": [
+      "GL-W04-A01-AUDIT"
+    ],
+    "retained_historical_w04_audit": {
+      "bytes": 31957,
+      "path": "release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json",
+      "revision": "e2e432834c571940d99a0999a8649e7adeb27e48",
+      "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95"
+    },
+    "retained_w04_typed_symbol_handoff": {
+      "bytes": 33039,
+      "path": "release/formal-handoffs/GL-W04-A01/current-typed-symbol-handoff.json",
+      "revision": "d261554a650b5788adfa843a917940591491ad3c",
+      "sha256": "sha256:c569ec6fa96cbe0c9383fd6cec73a70ed986f1e19320a928d73cfba92bc3f0dd"
+    }
+  },
+  "scope": {
+    "bytes": 2584,
+    "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel-scope.json",
+    "revision": "4eb6103fa57c6798ddeb4d66bf938d50eab4c7a8",
+    "sha256": "sha256:24f242f68f1a2545babb6aa171556f5384865a1efc9cc622cefa185984a067e7"
+  },
+  "scoped_review": {
+    "01_through_11": "Selected original statement decoding, exact syntax fuel and graph-linked logical fixture.",
+    "12_through_17": "Related mathematical term and predicate checks recorded as historical evidence outside the selected fixture.",
+    "18_through_93": "Scientific type, geometry, vector, tensor, transport and norm evidence with their own remaining premises.",
+    "historical_originals": [
+      {
+        "bytes": 167895,
+        "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+        "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+      },
+      {
+        "bytes": 8040,
+        "path": "release/formal-handoffs/GL-W38-A01/local-named-vector-tensor-bytes.json",
+        "revision": "8c2ee8ba429ee9d2d1451ac5970614c0316c8a15",
+        "sha256": "sha256:4e9cca87983ae1d09eef9724cb1876c1eebe72a7f5a6dda383a03405e0dde009"
+      },
+      {
+        "bytes": 18637,
+        "path": "release/formal-handoffs/GL-W38-A01/local-original-norm-carrier.json",
+        "revision": "7736f8f51f017f21e0b0f005ed0b6d8daa5ac040",
+        "sha256": "sha256:f9cb3ddd5bf984577640391aa8689f9bb3de3fc79144aa09a1b65e3232ef5ed9"
+      },
+      {
+        "bytes": 21149,
+        "path": "release/formal-handoffs/GL-W38-A01/local-w42-compatible-norm-replay.json",
+        "revision": "67a60a3f29b957fa288e7b4aa0652db33da97dda",
+        "sha256": "sha256:2de4abf4dd72c7181d00b2c89389976490e891bc1ccdb96e6eee4525c8693899"
+      }
+    ],
+    "reviewed_tasks": [
+      {
+        "json_pointer": "",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-01"
+      },
+      {
+        "json_pointer": "/proposition",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-02"
+      },
+      {
+        "json_pointer": "/statement",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-03"
+      },
+      {
+        "json_pointer": "/statement_bytes",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-04"
+      },
+      {
+        "json_pointer": "/children",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-05"
+      },
+      {
+        "json_pointer": "/logical_complete",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-06"
+      },
+      {
+        "json_pointer": "/logical_exact",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-07"
+      },
+      {
+        "json_pointer": "/fixtures/logical_elaboration",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-08"
+      },
+      {
+        "json_pointer": "/referenced_statement",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-09"
+      },
+      {
+        "json_pointer": "/referenced_elaboration",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-10"
+      },
+      {
+        "json_pointer": "/fixtures/referenced_logical_elaboration",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-11"
+      },
+      {
+        "json_pointer": "/term_fuel",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-12"
+      },
+      {
+        "json_pointer": "/exp_lower_fuel",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-13"
+      },
+      {
+        "json_pointer": "/exp_lower_meaning",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-14"
+      },
+      {
+        "json_pointer": "/fixtures/exponential",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-15"
+      },
+      {
+        "json_pointer": "/statement_selected_source",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-16"
+      },
+      {
+        "json_pointer": "/statement_source_meaning",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-17"
+      },
+      {
+        "json_pointer": "/scientific_dimension",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-18"
+      },
+      {
+        "json_pointer": "/scientific_dimension_bytes",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-19"
+      },
+      {
+        "json_pointer": "/fixtures/scientific_dimension",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-20"
+      },
+      {
+        "json_pointer": "/fem_quantity_type",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-21"
+      },
+      {
+        "json_pointer": "/fem_original_reference_context",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-22"
+      },
+      {
+        "json_pointer": "/fixtures/fem_reference_context",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-23"
+      },
+      {
+        "json_pointer": "/affine_unit",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-24"
+      },
+      {
+        "json_pointer": "/affine_reference_conversion",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-25"
+      },
+      {
+        "json_pointer": "/fixtures/affine_units",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-26"
+      },
+      {
+        "json_pointer": "/measure_integer_dimension",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-27"
+      },
+      {
+        "json_pointer": "/measure_type",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-28"
+      },
+      {
+        "json_pointer": "/affine_unit_original_type",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-29"
+      },
+      {
+        "json_pointer": "/affine_unit_bytes",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-30"
+      },
+      {
+        "json_pointer": "/unit_scale_original_claim",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-31"
+      },
+      {
+        "json_pointer": "/unit_scale_original_witness",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-32"
+      },
+      {
+        "json_pointer": "/unit_scale_original_soundness",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-33"
+      },
+      {
+        "json_pointer": "/fixtures/unit_scale",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-34"
+      },
+      {
+        "json_pointer": "/typed_tensor_contraction",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-35"
+      },
+      {
+        "json_pointer": "/tensor_contraction_indices",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-36"
+      },
+      {
+        "json_pointer": "/tensor_contraction_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-37"
+      },
+      {
+        "json_pointer": "/fixtures/tensor_contraction",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-38"
+      },
+      {
+        "json_pointer": "/rectangular_domain_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-39"
+      },
+      {
+        "json_pointer": "/rectangular_domain_membership",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-40"
+      },
+      {
+        "json_pointer": "/fixtures/rectangular_domain",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-41"
+      },
+      {
+        "json_pointer": "/typed_boundary_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-42"
+      },
+      {
+        "json_pointer": "/typed_boundary_source",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-43"
+      },
+      {
+        "json_pointer": "/fixtures/typed_boundary",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-44"
+      },
+      {
+        "json_pointer": "/function_norm_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-45"
+      },
+      {
+        "json_pointer": "/function_norm_source",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-46"
+      },
+      {
+        "json_pointer": "/fixtures/function_norm",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-47"
+      },
+      {
+        "json_pointer": "/scientific_space_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-48"
+      },
+      {
+        "json_pointer": "/scientific_space_source",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-49"
+      },
+      {
+        "json_pointer": "/scientific_space_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-50"
+      },
+      {
+        "json_pointer": "/function_space_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-51"
+      },
+      {
+        "json_pointer": "/function_space_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-52"
+      },
+      {
+        "json_pointer": "/constitutive_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-53"
+      },
+      {
+        "json_pointer": "/constitutive_source_and_flux",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-54"
+      },
+      {
+        "json_pointer": "/constitutive_law_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-55"
+      },
+      {
+        "json_pointer": "/steady_conservation_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-56"
+      },
+      {
+        "json_pointer": "/steady_conservation_source_and_signatures",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-57"
+      },
+      {
+        "json_pointer": "/steady_conservation_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-58"
+      },
+      {
+        "json_pointer": "/physical_model_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-59"
+      },
+      {
+        "json_pointer": "/physical_model_source",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-60"
+      },
+      {
+        "json_pointer": "/physical_model_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-61"
+      },
+      {
+        "json_pointer": "/real_rectangular_membership",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-62"
+      },
+      {
+        "json_pointer": "/real_rectangle_closed_measurable",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-63"
+      },
+      {
+        "json_pointer": "/actual_compact_rectangular_membership",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-64"
+      },
+      {
+        "json_pointer": "/actual_rectangular_support_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-65"
+      },
+      {
+        "json_pointer": "/actual_rectangle_original_volume",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-66"
+      },
+      {
+        "json_pointer": "/positive_and_degenerate_rectangle_volume",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-67"
+      },
+      {
+        "json_pointer": "/checked_probability_law_declaration",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-68"
+      },
+      {
+        "json_pointer": "/probability_law_carrier_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-69"
+      },
+      {
+        "json_pointer": "/checked_random_variable_declaration",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-70"
+      },
+      {
+        "json_pointer": "/random_variable_declaration_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-71"
+      },
+      {
+        "json_pointer": "/typed_qoi_original_admission",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-72"
+      },
+      {
+        "json_pointer": "/typed_qoi_original_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-73"
+      },
+      {
+        "json_pointer": "/exact_original_model_transport_maps",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-74"
+      },
+      {
+        "json_pointer": "/original_model_transport_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-75"
+      },
+      {
+        "json_pointer": "/scoped_original_scientific_declaration_audit",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-76"
+      },
+      {
+        "json_pointer": "/exact_standalone_vector_carrier",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-77"
+      },
+      {
+        "json_pointer": "/original_vector_indices_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-78"
+      },
+      {
+        "json_pointer": "/original_tensor_type_indices",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-79"
+      },
+      {
+        "json_pointer": "/original_nonsquare_tensor_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-80"
+      },
+      {
+        "json_pointer": "/original_wire_vector_type",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-81"
+      },
+      {
+        "json_pointer": "/exact_existing_wire_vector_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-82"
+      },
+      {
+        "json_pointer": "/original_wire_vector_byte_binding",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-83"
+      },
+      {
+        "json_pointer": "/original_vector_bytes_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-84"
+      },
+      {
+        "json_pointer": "/versioned_scientific_vector_declaration",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-85"
+      },
+      {
+        "json_pointer": "/exact_versioned_named_vector_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-86"
+      },
+      {
+        "json_pointer": "/exact_versioned_tensor_source",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-87"
+      },
+      {
+        "json_pointer": "/exact_versioned_tensor_contract_fixture",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-88"
+      },
+      {
+        "json_pointer": "/local_original_vector_tensor_source_audit",
+        "record": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "task": "GL-W38-A01-CHANGE-89"
+      },
+      {
+        "json_pointer": "/source",
+        "record": "release/formal-handoffs/GL-W38-A01/local-named-vector-tensor-bytes.json",
+        "task": "GL-W38-A01-CHANGE-90"
+      },
+      {
+        "json_pointer": "/replay",
+        "record": "release/formal-handoffs/GL-W38-A01/local-named-vector-tensor-bytes.json",
+        "task": "GL-W38-A01-CHANGE-91"
+      },
+      {
+        "json_pointer": "",
+        "record": "release/formal-handoffs/GL-W38-A01/local-original-norm-carrier.json",
+        "task": "GL-W38-A01-CHANGE-92"
+      },
+      {
+        "json_pointer": "",
+        "record": "release/formal-handoffs/GL-W38-A01/local-w42-compatible-norm-replay.json",
+        "task": "GL-W38-A01-CHANGE-93"
+      }
+    ]
+  },
+  "selected_candidate_revision": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+  "selected_proof": "GeoLean.Scientific.Claims.decodeStatementBytes_replay_fuel_exact",
+  "source": {
+    "bytes": 14297,
+    "path": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
+    "revision": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+    "sha256": "sha256:ab9b5648c54495c540c4783958c646205e76e41f28263c66c4089c1ae7199a47"
+  },
+  "source_verification": {
+    "bytes": 10700,
+    "path": "release/formal-handoffs/GL-W38-A01/local-statement-replay-fuel-source.json",
+    "revision": "c949b69f84255951c4997870b7b2ac6399fd6bf1",
+    "sha256": "sha256:bc908fa5e50cf0d4be956358de9101f1dab6336921c137a434bdedbab95574a8"
+  },
+  "status": "scoped_source_and_fixtures_ready",
+  "task": "GL-W38-A01-READY"
+}
