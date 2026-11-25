@@ -1,0 +1,95 @@
+{
+  "depends_on": [],
+  "editable_source": {
+    "bytes": 9143,
+    "path": "lean/GeoLean/General/SolverCertificates.lean",
+    "revision": "00468bb5028b3fba9d84fe4bf3180dcd8812c75f",
+    "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+  },
+  "format": "geolean-solver-seven-channel-obligation-scope/1",
+  "guard_theorems": [
+    "GeoLean.General.CheckedSolverErrorBudget.refuses_unresolved",
+    "GeoLean.General.SolverErrorEvidence.zeroAllowance_sound"
+  ],
+  "input_contract": "scicert-solver-certificate/0.1",
+  "native_verification": {
+    "archive": {
+      "bytes": 961503,
+      "path": "release/formal-handoffs/GL-W41-A03/local-native-replay-evidence.tar.gz",
+      "sha256": "sha256:5db00a0056bf055efdd30a1d9fd46eb83012d73f268804d57b9633d346eceeee"
+    },
+    "audit": {
+      "bytes": 20615,
+      "path": "release/formal-handoffs/GL-W41-A03/local-solver-error-budget-audit.json",
+      "revision": "a4bd4ec274a2282b59b9c2f57e7067acdf92272e",
+      "sha256": "sha256:5e51f35e3ca03e939818fb53a92180f8807349755da9fb4242cbf29c2cee4386"
+    },
+    "candidate_record": {
+      "bytes": 13311,
+      "path": "release/formal-handoffs/GL-W41-A03/local-consumer-candidate.json",
+      "revision": "cfb05e084c3e20306a29a977453eaab8bd44dd6a",
+      "sha256": "sha256:caa8d080ae922f8a51ed66f6696c498b01e0638cea60f23b31a66d1a7dccf28d"
+    },
+    "method": "Verified current tracked source identity and reopened the actual original compiled object and compiler declarations from the retained offline replay evidence.",
+    "named_axioms": {
+      "GeoLean.General.CheckedSolverErrorBudget.refuses_unresolved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.CheckedSolverErrorBudget.sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverErrorEvidence.zeroAllowance_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "named_compiler_diagnostic": {
+      "bytes": 2727,
+      "path_in_archive": "audit/source.log",
+      "sha256": "sha256:d1fcd2d0b4d5df2d270a545bd64c2ee6233d656c8cc9fa042702f31a71b64fd3"
+    },
+    "owning_object": {
+      "bytes": 495192,
+      "sha256": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc"
+    },
+    "owning_object_member": "proof-library/GeoLean.General.SolverCertificates.olean"
+  },
+  "next": {
+    "obligation": "Prove that an accepted total of zero forces every channel allowance and every signed difference to be zero, even if distinct nonzero signed differences could cancel in an unproved decomposition.",
+    "task": "GL-W41-A03-CHANGE-01"
+  },
+  "pending_domain_input": "The exact installed scientific target decomposition with its channel-specific physical proofs and separate signed or otherwise independently authenticated sparse-run measurements is missing.",
+  "remaining": [
+    "Exact installed original problem, target and independently selected scientific decomposition with physical witnesses.",
+    "Measured sparse solver resource bounds under selected independent runtime and fixture.",
+    "Independent installed candidate selection of the compatible W09, W10 and W12 proof deliveries.",
+    "The one-coordinate fixture proves a conditional arithmetic and decomposition result. The original installed producer and scientific target decomposition with domain-backed contributions require independently selected inputs and proofs.",
+    "Large sparse resource limits require original measured runs and independent environment and candidate bindings."
+  ],
+  "selected_theorem": "GeoLean.General.CheckedSolverErrorBudget.sound",
+  "source_input_roles": [
+    "Independently select the original operator, right-hand side, delivered coordinates, and exact target decomposition.",
+    "Supply and normalize evidence for data, algebraic, roundoff, quadrature, geometry, boundary and reconstruction separately. A declared zero must follow from a proof on its actual signed difference. An unresolved contribution prevents a total claim.",
+    "Use the original exact solver error only for the algebraic channel. The installed producer resource claim needs measured workload and environment evidence from the selected representative large sparse case."
+  ],
+  "status": "complete_scoped_seven_channel_obligation",
+  "task": "GL-W41-A03-SCOPE",
+  "typed_obligation": "The exact signed reference-minus-report difference is the sum of the seven original channel differences. Each selected channel must have its own actual bound or exact-zero witness. The checked total is the sum of those seven nonnegative allowances."
+}
