@@ -1,0 +1,410 @@
+{
+  "format": "geolean-statistical-program-local-scope/1",
+  "task": "GL-W44-LANG01-SCOPE",
+  "depends_on": [],
+  "requirement": {
+    "id": "W44-LANG01",
+    "text_sha256": "sha256:decf7262099838648eabc4e838a10f112e24cbfbe14d6bc8109815cea48afcee",
+    "pinned_source": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850",
+      "bytes": 1601207
+    }
+  },
+  "selected_method": {
+    "source": {
+      "bytes": 12719,
+      "path": "lean/GeoLean/Statistics/StatisticalProgram.lean",
+      "sha256": "sha256:4cd9ab565f9c341007638348606fe507695e6657c58f77f61c1e1002eda879d5"
+    },
+    "exact_statement_name": "GeoLean.Statistics.StatisticalProgram.Declaration.selected_input_is_held_out",
+    "statement": "For every slot enrolled by a valid frozen declaration, its input belongs to that declaration’s held-out partition and is absent from its fitting and calibration partitions.",
+    "contract": {
+      "request": "geolean-statistical-program-request/1",
+      "trace": "geolean-statistical-program-trace/1",
+      "report": "geolean-statistical-program-report/1"
+    },
+    "runtime_follow_through": "GeoLean.Statistics.StatisticalProgramReplay.OriginalCertificate.conditional_failure checks the report against the original decoded declaration and trace. Valid declarations, complete traces and an exact same-law interpretation with per-slot enclosures, estimand correspondence and lawful registered stopping yield the reported noncoverage bound.",
+    "boundary": "The local mathematical witnesses treat two registered stream names as aliases of a single physical draw. The shared-law calculation charges the distinct marginal events once. Independently authenticated physical provenance and external inference authority remain open."
+  },
+  "selected_candidate": "310d5b312f6f28a4e645c7d3de541c7d72615830",
+  "selected_cases": {
+    "fixed": {
+      "documents": [
+        {
+          "bytes": 4400,
+          "path": "tests/fixtures/statistical_program/fixed-request.json",
+          "sha256": "sha256:0f7e06f6c4b52293a7aa1fb7e834e125609d81044b606a45780030f78308e9e5"
+        },
+        {
+          "bytes": 4271,
+          "path": "tests/fixtures/statistical_program/fixed-trace.json",
+          "sha256": "sha256:342e39a1a86e68d2232e9fd969c23b815dabcf1806dce228f38ed5c979f3e042"
+        },
+        {
+          "bytes": 241,
+          "path": "tests/fixtures/statistical_program/fixed-report.json",
+          "sha256": "sha256:dba4c06f65bbd0bd3cef1041e6a1e85db6b21c20ef56e0af4b7dd41d1db86976"
+        }
+      ],
+      "mode": "fixed",
+      "weights": [
+        "1/4",
+        "1/2",
+        "1/4"
+      ],
+      "attempted": 3,
+      "retained": 3,
+      "dispositions": [
+        "completed",
+        "failed",
+        "completed"
+      ],
+      "band": [
+        "1/80",
+        "77/80"
+      ],
+      "conditional_failure_upper": "3/20",
+      "registered_partition_identities": {
+        "calibration": [
+          "sha256:b4eae5dd224687774fad081d3e91e5ff892e50239769acb31c171399c01b899e"
+        ],
+        "fitting": [
+          "sha256:48a27a6719e35bac36a06f2fe30505d944efd2f7c359e23f6a9ada1e588d1467"
+        ],
+        "held_out": [
+          "sha256:789a522d270615a5d889c46f24f4c0468c05279e6dd01d563c1d5e515d75acaa"
+        ]
+      },
+      "stopping_identity": {
+        "kind": "fixed",
+        "original": {
+          "bytes": 55,
+          "sha256": "sha256:715dbe2076c4f30e184d947bc684d820b8decfce906785ad9f038aa470a77cb5"
+        }
+      },
+      "shared_physical_stream_identity": {
+        "bytes": 77,
+        "sha256": "sha256:09f14b6002fa6ad5ce041d0a46fd2be27325872bc8273554ab27c46fa02ec037"
+      },
+      "risk_law_identity": {
+        "bytes": 64,
+        "sha256": "sha256:5edfb3b543eafb684fc55d71be982e99ee5b3f728f04442dbc46a5483912f89a"
+      }
+    },
+    "stopped": {
+      "documents": [
+        {
+          "bytes": 4639,
+          "path": "tests/fixtures/statistical_program/stopped-request.json",
+          "sha256": "sha256:cf2defd407cd2159505f09b1a43d0354a64860832e90bad5a895e22d8a09c62c"
+        },
+        {
+          "bytes": 3992,
+          "path": "tests/fixtures/statistical_program/stopped-trace.json",
+          "sha256": "sha256:39ab43362091d83f57eb7f9d233f445367622793576dd928afa47ff4e8b414dd"
+        },
+        {
+          "bytes": 241,
+          "path": "tests/fixtures/statistical_program/stopped-report.json",
+          "sha256": "sha256:2834d6f8a49782ed146fd708a941b3ff95af8b04387c1fb7b31eca1a45383f8d"
+        }
+      ],
+      "mode": "registered",
+      "weights": [
+        "1/4",
+        "1/2",
+        "1/4"
+      ],
+      "attempted": 2,
+      "retained": 3,
+      "dispositions": [
+        "completed",
+        "failed",
+        "pending"
+      ],
+      "band": [
+        "1/80",
+        "79/80"
+      ],
+      "conditional_failure_upper": "3/20",
+      "registered_partition_identities": {
+        "calibration": [
+          "sha256:b4eae5dd224687774fad081d3e91e5ff892e50239769acb31c171399c01b899e"
+        ],
+        "fitting": [
+          "sha256:48a27a6719e35bac36a06f2fe30505d944efd2f7c359e23f6a9ada1e588d1467"
+        ],
+        "held_out": [
+          "sha256:789a522d270615a5d889c46f24f4c0468c05279e6dd01d563c1d5e515d75acaa"
+        ]
+      },
+      "stopping_identity": {
+        "filtration": {
+          "bytes": 93,
+          "sha256": "sha256:a4ab956b6cd7d71a3f3d84734ef5fda1057c9480c43d3fdac03a360d309c1f6c"
+        },
+        "kind": "registered",
+        "rule": {
+          "bytes": 187,
+          "sha256": "sha256:852417e035dff1b2e8d5774be13b01b8e301bf0fa1bc03b10072fd1c8a2539a0"
+        },
+        "time_uniform_warrant": {
+          "bytes": 273,
+          "sha256": "sha256:c8902e9bc89da89772300906387e179daa022fe37256097592bd6f6092cb12d3"
+        }
+      },
+      "shared_physical_stream_identity": {
+        "bytes": 77,
+        "sha256": "sha256:09f14b6002fa6ad5ce041d0a46fd2be27325872bc8273554ab27c46fa02ec037"
+      },
+      "risk_law_identity": {
+        "bytes": 64,
+        "sha256": "sha256:5edfb3b543eafb684fc55d71be982e99ee5b3f728f04442dbc46a5483912f89a"
+      }
+    }
+  },
+  "fixed_as_stopped_control": {
+    "changed_report": {
+      "bytes": 241,
+      "path": "tests/fixtures/statistical_program/stopped-report-fixed-upper.json",
+      "sha256": "sha256:fe0d56a17410174795a7c50e1b714de218ccdaf77e66b7585dcba32879ca5f54"
+    },
+    "guard": "StatisticalProgramReplay.Failure.summaryMismatch",
+    "upper_shortfall": "1/40"
+  },
+  "verification": {
+    "verified_audit_commit": "395dd178709167c63cfc900339b54576a65e7ec2",
+    "audit": {
+      "path": "release/formal-handoffs/GL-W44-LANG01/local-audit.json",
+      "bytes": 20271,
+      "sha256": "sha256:bfde6d4f8c01ec17cc352fb236c8ce0849f0f89fce92f1a5fc51975361d4f472"
+    },
+    "scope_ledger": {
+      "path": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
+      "bytes": 425453,
+      "sha256": "sha256:c2bb734b1a5c261610f52a09c62d53d6f4e1decc45878fedee762edb3c85b17d"
+    },
+    "archive": {
+      "path": "release/formal-handoffs/GL-W44-LANG01/statistical-program-audit-evidence.tar.gz",
+      "sha256": "sha256:e154afb5a096d951639d6bb04bab93fc7830e17db1c98c622a5fde38230cef03",
+      "bytes": 287604,
+      "members": [
+        "StatisticalProgram.olean",
+        "StatisticalProgramStoppedSummaryNegative.olean",
+        "module.log",
+        "negative.log",
+        "objects/GeoLeanExamples/StatisticalProgramTraces.olean",
+        "positive.log",
+        "recheck.py",
+        "source/tests/fixtures/statistical_program/fixed-report.json",
+        "source/tests/fixtures/statistical_program/fixed-request.json",
+        "source/tests/fixtures/statistical_program/fixed-trace.json",
+        "source/tests/fixtures/statistical_program/stopped-report-fixed-upper.json",
+        "source/tests/fixtures/statistical_program/stopped-report.json",
+        "source/tests/fixtures/statistical_program/stopped-request.json",
+        "source/tests/fixtures/statistical_program/stopped-trace.json",
+        "source/tests/lean/accept/StatisticalProgram.lean",
+        "source/tests/lean/accept/StatisticalProgramStoppedSummaryNegative.lean"
+      ]
+    },
+    "fresh_fixture_replay": {
+      "positive": {
+        "source": {
+          "bytes": 18081,
+          "path": "tests/lean/accept/StatisticalProgram.lean",
+          "sha256": "sha256:c3591c0109f9059f523d3e727138e79e64740ea5c16468eb4cb3c0600357955c"
+        },
+        "object": {
+          "bytes": 582144,
+          "sha256": "sha256:e0fa01097a66199fb2c2b213b551a1fed98e1f056f437a272c9a19464cddd6cf"
+        },
+        "diagnostics": {
+          "bytes": 688,
+          "sha256": "sha256:61c7d642d9838a764d5e6e5b5f331066a6029c7653e64c15c31bcd8ea5980319"
+        },
+        "exit_code": 0,
+        "axiom_audits": {
+          "GeoLean.StatisticalProgramFixture.admitted_reports_allow_real_misses": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.StatisticalProgramFixture.fixed_original_weighted_risk": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.StatisticalProgramFixture.lawful_stop_can_also_take_the_later_branch": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.StatisticalProgramFixture.named_aliases_share_draw_and_failed_or_pending_slots_keep_weight": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.StatisticalProgramFixture.stopped_original_weighted_risk": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        }
+      },
+      "negative": {
+        "source": {
+          "bytes": 1855,
+          "path": "tests/lean/accept/StatisticalProgramStoppedSummaryNegative.lean",
+          "sha256": "sha256:afc6d8f113ac1c2b775bc482821d430f2cfaa988f11a249d8e23614f706d1154"
+        },
+        "object": {
+          "bytes": 96552,
+          "sha256": "sha256:788470aebd0c8d6b6118fd24fabc0d277387162485750193575ab2c072ea5a77"
+        },
+        "diagnostics": {
+          "bytes": 315,
+          "sha256": "sha256:f80e89ba569c1bd7f35fa083c1ceb8a11ce8945c6d6fa25c8118158d57e776f2"
+        },
+        "exit_code": 0,
+        "axiom_audits": {
+          "GeoLean.StatisticalProgramStoppedSummaryNegativeFixture.fixed_upper_excludes_stopped_certificate": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.StatisticalProgramStoppedSummaryNegativeFixture.stopped_trace_retains_pending_upper": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        }
+      }
+    },
+    "measured_selected_module_objects": {
+      "GeoLean.BoundedMean": {
+        "bytes": 316056,
+        "path": ".lake/build/lib/lean/GeoLean/BoundedMean.olean",
+        "sha256": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c"
+      },
+      "GeoLean.EventBounds": {
+        "bytes": 56920,
+        "path": ".lake/build/lib/lean/GeoLean/EventBounds.olean",
+        "sha256": "sha256:b13e3444a71822c446f57a64296d8cb97c81bdd77c59ae711540af4b4fa01410"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "bytes": 4778904,
+        "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+        "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+      },
+      "GeoLean.Statistics.StatisticalProgram": {
+        "bytes": 1449504,
+        "path": ".lake/build/lib/lean/GeoLean/Statistics/StatisticalProgram.olean",
+        "sha256": "sha256:3d154f4d7e59d0cd5460b6d11a1bb6ab8e321460b320a678e0a4301af3a4e090"
+      },
+      "GeoLean.Statistics.StatisticalProgramMeaning": {
+        "bytes": 483696,
+        "path": ".lake/build/lib/lean/GeoLean/Statistics/StatisticalProgramMeaning.olean",
+        "sha256": "sha256:cd732789da17d34f5e89622cf20ecaadf2902cb87f68faffa4311b7057032b7c"
+      },
+      "GeoLean.Statistics.StatisticalProgramReplay": {
+        "bytes": 987304,
+        "path": ".lake/build/lib/lean/GeoLean/Statistics/StatisticalProgramReplay.olean",
+        "sha256": "sha256:3fe1a8b75bb3beb16bf664da891efaa1154ccca7f101af2fed4d3b092045aa70"
+      },
+      "GeoLean.Wire.Graph.EnvelopeCodec": {
+        "bytes": 828832,
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/EnvelopeCodec.olean",
+        "sha256": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b"
+      },
+      "GeoLeanExamples.StatisticalProgramTraces": {
+        "bytes": 263008,
+        "path": ".lake/build/lib/lean/GeoLeanExamples/StatisticalProgramTraces.olean",
+        "sha256": "sha256:62dcfba22dab2c1254d7ce49f552b9efe0e3ec08420a01e09ace188c7ee939db"
+      }
+    },
+    "compiler_and_bundle": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+    },
+    "retained_route_audits": [
+      {
+        "task": "GL-W44-LANG01-TRACE-LOCAL-AUDIT",
+        "candidate": "7238116b5d8522a8c138f383eec7a69af41e4b71",
+        "verified_original_count": 37,
+        "closure_sha256": "sha256:a5de0bca53d351977f9256e06b298d60d5af07aabc7a36a88e08c56ed2a70a1c"
+      },
+      {
+        "task": "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT",
+        "candidate": "152c14afd1efd411c1a7c3bd59ec2293bddc9242",
+        "verified_original_count": 202,
+        "closure_sha256": "sha256:d4c4dd7ab1248379071aebf37b77966f19c6b8323ba46b57e74ff1c114e6312c"
+      },
+      {
+        "task": "GL-W44-LANG01-DISCOVERY-LOCAL-AUDIT",
+        "candidate": "f232eab90462cc3a5b469fddb6de556f836d2475",
+        "verified_original_count": 91,
+        "closure_sha256": "sha256:4f7a026f0df72ab749c5f3491f6d1040ab30f9a0b71424e2ce5fa05fb3b0235f"
+      },
+      {
+        "task": "GL-W44-LANG01-GAIN-LOCAL-AUDIT",
+        "candidate": "8d61b973b0feef8957c414533175a96524bfc2d4",
+        "verified_original_count": 217,
+        "closure_sha256": "sha256:e779c0077e3b079fc1c4ebed6a5dc78b58ad2f6d2d6c51fbaf0c3b7fa4ee1fec"
+      },
+      {
+        "task": "GL-W44-LANG01-FRONTIER-LOCAL-AUDIT",
+        "candidate": "6d23ec0291d9c8c7aab2475b5e1618b4c43b42ed",
+        "verified_original_count": 474,
+        "closure_sha256": "sha256:9128e3e296e04fb9861ead589050bd54d2ea95a24ba156cb0fa3f9f4c3e1c49d"
+      }
+    ]
+  },
+  "handoff": {
+    "target": "GEOLEAN-IN-W44-LANG01",
+    "status": "OPEN",
+    "upstream": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "missing_domain_input": "An independently approved installed candidate with the original typed estimand and applicable law, frozen partition and acquisition evidence, authenticated random-state lineage and dependence, and a prospectively adopted stopping rule and expenditure record where used.",
+    "remaining_premises": [
+      "Authenticated candidate original scientific law, estimand, source applicability and depended execution.",
+      "Independent actual original cohorts, observed measured resources, reference selection, and installed verification.",
+      "Real custody, prospective registration and lawful spending when the opted-in method calls for them."
+    ]
+  }
+}
