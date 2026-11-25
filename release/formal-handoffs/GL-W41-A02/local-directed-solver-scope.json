@@ -1,0 +1,105 @@
+{
+  "current_scope_verification": {
+    "archive": {
+      "bytes": 4092990,
+      "path": "release/formal-handoffs/GL-W41-A02/local-solver-replay-artifacts.tar.gz",
+      "sha256": "sha256:66689e78336198e80249c2d19ae0acc398cbdeb8e3e8d65789351e41dcd0f119"
+    },
+    "audited_source_replay": {
+      "bytes": 24849,
+      "path": "release/formal-handoffs/GL-W41-A02/local-directed-solver-audit.json",
+      "revision": "caa2dbc618d7e4a33bf9f5bb782b275d873b656c",
+      "sha256": "sha256:760a68437c1cb928e0c60d857f23739f2de15fef13a980b601afbabc546c7501"
+    },
+    "diagnostic": {
+      "bytes": 2241,
+      "sha256": "sha256:0ddf0aff7858b54441beed1d34cbafdb0a7fcbb41e742d30001176549a82fd35"
+    },
+    "method": "Reopened the exact retained source and compiler output. Compared three audited source files to the current tracked bytes and verified the two signatures against the observed compiler diagnostic.",
+    "named_axioms": {
+      "GeoLean.General.SolverReplay.Consequences.ieee_outward_residual_upper": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverSource.ValidArithmetic.directed_rounding": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "retained_record": {
+      "bytes": 34133,
+      "path": "release/formal-handoffs/GL-W41-A02/local-consumer-candidate.json",
+      "revision": "4e719865dd4ceb7ff8c0db176986c2e19223e11d",
+      "sha256": "sha256:937c1eaeee28c4306be4886a7e7662c45ab2ea9a00abeed8c106fc1f86c68cdf"
+    },
+    "source_audit_member": "native/DirectedSourceAudit.log"
+  },
+  "depends_on": [],
+  "editable_ieee_solver_source": {
+    "bytes": 5991,
+    "path": "lean/GeoLean/General/SolverIEEESource.lean",
+    "revision": "f163bb7532a8c9b2ae18f64fa208945c8f728083",
+    "sha256": "sha256:70b89bcee53f9af50004b922ac555619542218ebbe39092626b6180f833072c4"
+  },
+  "format": "geolean-directed-ieee-solver-obligation-scope/1",
+  "input_contracts": {
+    "arithmetic": "exact-rational/v1",
+    "packet": "scicert-solver-certificate/0.1",
+    "residual_norm": "euclidean/v1",
+    "rounding": "finite-ieee-enclosure/v1",
+    "separate_request": "scicert-linear-solve-claim/0.1"
+  },
+  "installed_requirements": [
+    "Select and authenticate the installed solver packet, separate consumer request, admitted candidate and matching upstream handoff scope before publishing a formal return.",
+    "Exact installed independent solver source packet and separate request under current placement.",
+    "Independent resource evidence and arithmetic and physical channels outside the exact residual enclosure."
+  ],
+  "next": {
+    "obligation": "Expose the checked outward upper endpoint as a direct real Euclidean norm bound for the exact same original rational residual, preserving its raw finite word, containment and the independent original-system identity.",
+    "task": "GL-W41-A02-CHANGE-01"
+  },
+  "proof_input_roles": [
+    "The independent original claim and the original solver packet must decode and select the same exact approximation, including operator, right-hand side and candidate.",
+    "The packet uses a nonnegative exact rational upper radius. Independently decode the original finite IEEE lower and upper words and check their directed rounding identities and containment under the declared format.",
+    "Recompute the Euclidean squared residual from the same exact original approximation. The verified stability and coordinate enclosure premises remain part of the replay."
+  ],
+  "related_source": {
+    "original_replay": {
+      "bytes": 11720,
+      "path": "lean/GeoLean/General/SolverReplay.lean",
+      "revision": "4049fa4dd59f68ee730bae2241473f96cb9e056b",
+      "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+    },
+    "solver_certificates": {
+      "bytes": 9143,
+      "path": "lean/GeoLean/General/SolverCertificates.lean",
+      "revision": "00468bb5028b3fba9d84fe4bf3180dcd8812c75f",
+      "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+    }
+  },
+  "remaining": [
+    "The exercised binary32 packet is constructed locally from the archived dominance fixture, with an unchanged independent archived request. Source and artifact correspondence to a selected installed producer and consumer remains open.",
+    "This is exact discrete arithmetic for the selected finite algebraic system. Physical discretization, source-to-phenomenon correspondence, numerical effects outside the scoped residual enclosure, and independently measured resources require their own evidence."
+  ],
+  "selected_obligation": {
+    "conclusion": "The original finite outward upper word decodes to an exact rational whose square bounds the exact squared residual of the unchanged original operator, right-hand side and solver candidate.",
+    "directed_endpoint_theorem": "GeoLean.General.SolverSource.ValidArithmetic.directed_rounding",
+    "signatures": {
+      "GeoLean.General.SolverReplay.Consequences.ieee_outward_residual_upper": "GeoLean.General.SolverReplay.Consequences.ieee_outward_residual_upper {originalPacket originalRequest : List UInt8}\n  {limits : GeoLean.Wire.Limits} {bits : \u2115} {result : GeoLean.General.SolverReplay.Result}\n  {data : GeoLean.General.SolverSource.SourcePacket}\n  (accepted : GeoLean.General.SolverReplay.Consequences originalPacket originalRequest limits bits result)\n  (profile : result.witness = GeoLean.General.SolverReplay.Witness.ieee data) :\n  \u2203 upper,\n    GeoLean.Wire.IEEE.decode data.residualEnclosure.format data.residualEnclosure.upper = some upper \u2227\n      \u2211 i, GeoLean.General.LinearSystem.residual data.linear.approximation i ^ 2 \u2264 upper.rational ^ 2",
+      "GeoLean.General.SolverSource.ValidArithmetic.directed_rounding": "GeoLean.General.SolverSource.ValidArithmetic.directed_rounding {packet : GeoLean.General.SolverSource.SourcePacket}\n  (verified : GeoLean.General.SolverSource.ValidArithmetic packet) :\n  packet.residualEnclosure.Valid packet.linear.residualUpper"
+    },
+    "theorem": "GeoLean.General.SolverReplay.Consequences.ieee_outward_residual_upper"
+  },
+  "status": "complete_scoped_directed_ieee_residual_obligation",
+  "task": "GL-W41-A02-SCOPE"
+}
