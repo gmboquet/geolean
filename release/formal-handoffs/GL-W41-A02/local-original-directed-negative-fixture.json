@@ -1,0 +1,72 @@
+{
+  "changed_field": {
+    "byte_changes": 1,
+    "byte_length": 1411,
+    "changed": "0x3fd55555",
+    "original": "0x3fd55556",
+    "path": "arithmetic.residual_upper_enclosure.upper"
+  },
+  "changed_packet": {
+    "bytes": 1411,
+    "path": "tests/fixtures/solver_replay/directed-binary32-inward-upper.json",
+    "sha256": "sha256:e27d1fa03e4c91f8c033bbcd8731d39720f861f006f7c667a85dc6d07a7be23d"
+  },
+  "depends_on": [
+    "GL-W41-A02-SCOPE"
+  ],
+  "expected": "GeoLean.General.SolverReplay.Refusal.arithmetic",
+  "fixed_request": {
+    "bytes": 268,
+    "path": "tests/fixtures/solver_replay/dominance-request.json",
+    "sha256": "sha256:258ad888a1253215de373f08d2a269bd71dd1e509d581d8913a7d7050b74da31"
+  },
+  "format": "geolean-directed-solver-inward-upper-negative-fixture/1",
+  "independent_check": "The substituted finite binary32 upper word decodes to the original lower rational 13981013/8388608, which lies exactly 1/25165824 below the unchanged declared radius 5/3.",
+  "lean_fixture": {
+    "bytes": 538,
+    "path": "tests/lean/accept/DirectedSolverInwardUpperFixture.lean",
+    "sha256": "sha256:94c3f44873cd55b150e24e1e3f97c14f10df07cdf18c6ca50e2391b4d8c57182"
+  },
+  "local_verification": {
+    "command": "Compile DirectedSolverOriginalFixture.lean as in the positive record. In the pinned Lake environment prepend its object directory to LEAN_PATH and run lake env lean -j 1 --root=tests/lean/accept -o DirectedSolverInwardUpperFixture.olean tests/lean/accept/DirectedSolverInwardUpperFixture.lean.",
+    "compiled_fixture": {
+      "bytes": 58400,
+      "sha256": "sha256:7db479fd91dcf60fd46c32f939a3e65a722bf43ae630f9e587e8f016cfb1d1c0"
+    },
+    "compiler": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "toolchain": {
+        "path": "lean-toolchain",
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "network": "disabled",
+    "observed": "The fixed original packet and request were accepted. The substituted packet reached the arithmetic refusal under the same request rather than a malformed or mismatched problem outcome."
+  },
+  "next": {
+    "status": "open_installed_packet_request_and_upstream_handoffs",
+    "task": "GL-W41-A02-HANDOFF"
+  },
+  "original_packet": {
+    "bytes": 1411,
+    "path": "tests/fixtures/solver_replay/directed-binary32-packet.json",
+    "sha256": "sha256:8e236fefce4756607836f2d97a064500ee3189f44beaef44bdf7c977f2fc839f"
+  },
+  "positive_fixture": {
+    "bytes": 4381,
+    "path": "release/formal-handoffs/GL-W41-A02/local-original-directed-positive-fixture.json",
+    "revision": "b0719de06e6e9810b842d20f23901e4eb12946fb",
+    "sha256": "sha256:4fb52ea63d8b213f4e224968a49e0029bcc95980c46dc166bd91b40b7dc44c15"
+  },
+  "remaining": [
+    "Select and authenticate the installed solver packet, separate consumer request, admitted candidate and matching upstream handoff scope before publishing a formal return.",
+    "Exact installed independent solver source packet and separate request under current placement.",
+    "Independent resource evidence and arithmetic and physical channels outside the exact residual enclosure.",
+    "The exercised binary32 packet is constructed locally from the archived dominance fixture, with an unchanged independent archived request. Source and artifact correspondence to a selected installed producer and consumer remains open.",
+    "This is exact discrete arithmetic for the selected finite algebraic system. Physical discretization, source-to-phenomenon correspondence, numerical effects outside the scoped residual enclosure, and independently measured resources require their own evidence."
+  ],
+  "task": "GL-W41-A02-FIXTURE-NEGATIVE"
+}
