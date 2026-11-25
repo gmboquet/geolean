@@ -16,6 +16,7 @@ stages:
 
 lean:
   stage: verify
+  timeout: 2 hours
   before_script:
     - apt-get update
     - apt-get install -y --no-install-recommends zstd
@@ -61,7 +62,7 @@ lean:
       subprocess.run([*git, "checkout", "--quiet", "--detach", "FETCH_HEAD"], check=True)
       PY
     - lake exe cache get
-    - python3 tools/check_lean.py --jobs 4
+    - python3 tools/check_lean.py --jobs 4 --fixture-timeout 600
 
 python:
   stage: verify
