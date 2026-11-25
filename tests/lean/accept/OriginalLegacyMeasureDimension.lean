@@ -21,10 +21,12 @@ theorem original_legacy_byte_correspondence :
       Grammar.ByteDocument original document ∧ Grammar.Admissible limits original document ∧
       document = .array ((Dimensions.integerWire declared).map Value.integer) ∧
       canonicalDimension? document = some (Dimensions.embed declared) := by
-  have decoded : Fields.decodeBytes dimension? original limits = some declared := by decide +kernel
-  obtain ⟨document, source, admissible, adapted⟩ := Fields.decodeBytes_sound decoded
-  obtain ⟨axes, bounded⟩ := integerDimension_exact.mp adapted
-  exact ⟨document, source, admissible, axes, canonicalDimension_exact.mpr ⟨declared, axes, bounded, rfl⟩⟩
+  have decoded : Fields.decodeBytes canonicalDimension? original limits = some (Dimensions.embed declared) := by
+    decide +kernel
+  obtain ⟨dimension, source, admissible, bounded, canonical⟩ := canonicalDimension_bytes_exact.mp decoded
+  have same := Dimensions.embed_injective canonical
+  subst dimension
+  exact ⟨_, source, admissible, rfl, canonicalDimension_exact.mpr ⟨declared, rfl, bounded, rfl⟩⟩
 
 #print axioms original_canonical_rational_axes
 #print axioms original_legacy_byte_correspondence

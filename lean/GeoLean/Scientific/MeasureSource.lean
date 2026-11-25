@@ -83,6 +83,24 @@ theorem canonicalDimension_source_unique {first second result}
   have same := Dimensions.embed_injective (firstCanonical.trans secondCanonical.symm)
   exact firstAxes.trans (same ▸ secondAxes).symm
 
+/-- The bounded byte decoder selects the canonical rational image of the
+ordered integer axes in the original grammar document. -/
+theorem canonicalDimension_bytes_exact {bytes limits result} :
+    Fields.decodeBytes canonicalDimension? bytes limits = some result ↔
+      ∃ dimension,
+        let document := Value.array ((Dimensions.integerWire dimension).map Value.integer)
+        Grammar.ByteDocument bytes document ∧ Grammar.Admissible limits bytes document ∧
+          Dimensions.integerWireBounded dimension ∧ Dimensions.embed dimension = result := by
+  constructor
+  · intro decoded
+    obtain ⟨document, grammar, admissible, selected⟩ := Fields.decodeBytes_sound decoded
+    obtain ⟨dimension, rfl, bounded, canonical⟩ := canonicalDimension_exact.mp selected
+    exact ⟨dimension, grammar, admissible, bounded, canonical⟩
+  · rintro ⟨dimension, grammar, admissible, bounded, canonical⟩
+    unfold Fields.decodeBytes
+    rw [Grammar.decoder_complete _ _ _ grammar admissible]
+    exact canonicalDimension_exact.mpr ⟨dimension, rfl, bounded, canonical⟩
+
 def type? (value : GeoLean.Wire.Value) : Option Ty := do
   match value with
   | .object fields =>
@@ -437,6 +455,7 @@ theorem calculation_original_bytes_sound {bits bytes limits result}
 #print axioms integerDimension_exact
 #print axioms canonicalDimension_exact
 #print axioms canonicalDimension_source_unique
+#print axioms canonicalDimension_bytes_exact
 #print axioms differenceType_exact
 #print axioms pointType_exact
 #print axioms measureType_exact
