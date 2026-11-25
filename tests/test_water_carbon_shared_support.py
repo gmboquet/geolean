@@ -55,7 +55,8 @@ def _geometry_fixture(shape):
 
 def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap=False,
                  unsupported=False, gap=False, shape="split", candidate_values=None,
-                 linear_coefficients=None, weighted_functionals=None):
+                 linear_coefficients=None, weighted_functionals=None, split_donors=False,
+                 source_mean_errors=None, error_bases=None, approve_error_bases=True):
     packet = Packet(folder)
     manifest = packet.publication
     scope = manifest["scope"]
@@ -69,7 +70,12 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
     domain = packet.add({"format": "scicert-planar-spacetime-domain/1", **context,
                          "vertices": vertices, "elements": elements})
     mesh = {"format": "scicert-planar-spacetime-mesh/1", **context}
-    source = packet.add({**mesh, "vertices": vertices, "cells": [{"cell": "west", "elements": elements}]})
+    source_cells = [{"cell": "west", "elements": elements}]
+    source_vertices = vertices
+    if split_donors:
+        source_cells = [{**cell, "cell": "west-" + cell["cell"]} for cell in rx_cells]
+        source_vertices = rx_vertices
+    source = packet.add({**mesh, "vertices": source_vertices, "cells": source_cells})
     destination_doc = {**mesh, "vertices": rx_vertices, "cells": rx_cells}
     if gap:
         destination_doc["vertices"] = [vertices[i] for i in (0, 2, 3)] + [["1/2", "0/1", "0/1"]]
@@ -93,7 +99,8 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
     field = packet.add({"format": "scicert-spacetime-cell-field/1", **reading,
                         "source_grid": source, "density_unit": [1, 0, -1, 0, 0, 0, 0],
                         "reconstruction": "constant-density-on-each-cell-support",
-                        "rows": [{"cell": "west", "value": "-6/1", "density_deviation": "0/1"}]})
+                        "rows": [{"cell": cell["cell"], "value": "-6/1", "density_deviation": "0/1"}
+                                 for cell in source_cells]})
     candidate_values = {} if candidate_values is None else candidate_values
     candidate = packet.add({"format": "scicert-spacetime-cell-candidate/1", **reading,
                             "destination_grid": destination, "source_field": field,
@@ -104,7 +111,7 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
     }
     functional = {"coefficients": coefficients,
                   "maximum_absolute_error": "0/1",
-                  "source_mean_errors": {}}
+                  "source_mean_errors": source_mean_errors or {}}
     extra = {} if weighted_functionals is None else {"weighted_functionals": weighted_functionals}
     remap = packet.add({"format": "scicert-unstructured-transfer-request/2", **reading,
                         "domain": domain, "source_grid": source, "destination_grid": destination, "field": field,
@@ -115,6 +122,7 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
     if shape == "changing-roster":
         receiver_support["down"]["time_interval"] = ["0/1", "1/3"]
         receiver_support["up"]["time_interval"] = ["1/3", "1/1"]
+    basis_pins = {name: packet.add(raw) for name, raw in (error_bases or {}).items()}
     cell = receiver_support["down"]
     receiver = packet.add({"format": "scicert-water-carbon-receiver-input/2", **reading, "target": "down",
                            "destination_grid": decoy if substitute else destination, "candidate": candidate,
@@ -122,19 +130,22 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
                            "linear_functional": functional,
                            "functional_target_supports": {name: receiver_support[name] for name in coefficients
                                                           if coefficients[name] != "0/1"},
-                           "alternative_source_fields": {}, "source_mean_error_basis": {}, **extra})
+                           "alternative_source_fields": {}, "source_mean_error_basis": basis_pins, **extra})
     link = packet.add({"format": "scicert-pilot-link-transfer-request/1", "link_id": "L-WATER-CARBON",
                        "source_case": "FLOODING", "destination_case": "CARBON",
                        "transfer_request": remap, "receiver_input": receiver})
     overlap_rows = []
     for name, amount in expected_receivers.items():
-        fraction = Fraction(amount) / Fraction(area_time)
-        overlap_rows.append({"source": "west", "destination": name, "area_time": amount,
+        fraction = Fraction(1) if split_donors else Fraction(amount) / Fraction(area_time)
+        donor_cell = "west-" + name if split_donors else "west"
+        overlap_rows.append({"source": donor_cell, "destination": name, "area_time": amount,
                              "source_fraction": f"{fraction.numerator}/{fraction.denominator}",
                              "destination_fraction": "1/1"})
+    source_support = ({"west-" + name: row for name, row in receiver_support.items()} if split_donors
+                      else {"west": {"area_time": area_time, "time_interval": window}})
     geometry = canonical({"format": "scicert-native-spacetime-overlay-projection/1", "request_digest": remap,
                           "domain_area_time": "1/5" if wrong_overlap else area_time,
-                          "source_support": {"west": {"area_time": area_time, "time_interval": window}},
+                          "source_support": source_support,
                           "destination_support": receiver_support,
                           "overlap_weights": overlap_rows})
     claim = {"format": "scicert-native-spacetime-overlay-claim/1",
@@ -156,7 +167,9 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
     )
     approval, receipt, selection = (decode(packet.originals[pin]) for pin in (old_approval, old_receipt, old_selection))
     new_finite = {link, remap, receiver, domain, source, destination, decoy, field, candidate}
-    approval["originals"].update(packet.references(new_finite | {basis_pin}))
+    error_pins = set(basis_pins.values())
+    approval["originals"].update(packet.references(new_finite | {basis_pin} | (error_pins if approve_error_bases else set())))
+    new_finite.update(error_pins)
     approval["transfer_request_sha256"] = link
     approval_pin = packet.add(approval)
     receipt.pop("result_sha256")
