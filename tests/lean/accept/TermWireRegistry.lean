@@ -78,10 +78,31 @@ private def selectedPositive :=
       some (.quantity length, [.observed "selection", .calibration "scale", .latent "value"]) ∧
     checkedTypeAndEffects selected selected.replayFuel = checkedTypeAndEffects selected selected.initialFuel))
 
+private def selectedNegative :=
+  include_str "../../fixtures/w04-a01-registered-term/negative.json"
+
+private def unregisteredBranch : Json :=
+  callValue "if/v2" [variableWire 0, variableWire 1, variableWire 2]
+
+#guard (fixture? selectedNegative).any (fun selected =>
+  selected.initialFuel == 2 && selected.replayFuel == 32 &&
+  Canonical.valueEq (.array (selected.context.map binderValue)) (.array (branchContext.map binderValue)) &&
+  Canonical.valueEq selected.term unregisteredBranch &&
+  (checkedTypeAndEffects selected selected.initialFuel).isNone &&
+  (checkedTypeAndEffects selected selected.replayFuel).isNone)
+
+theorem unknown_conditional_version_refused (fuel : Nat) :
+    decodeTerm fuel branchContext unregisteredBranch = none := by
+  apply decodeTerm_unknown_call
+  rintro (version | ⟨operator, version⟩)
+  · exact (by decide : ("if/v2" : String) ≠ "if/v1") version
+  · cases operator <;> simp [Binary.symbol] at version
+
 #print axioms arithmetic_types
 #print axioms dimension_arithmetic_types
 #print axioms comparison_type
 #print axioms conditional_type_and_effects
 #print axioms larger_fuel_preserves_checked_conditional
+#print axioms unknown_conditional_version_refused
 
 end GeoLean.TermWireRegistryFixture
