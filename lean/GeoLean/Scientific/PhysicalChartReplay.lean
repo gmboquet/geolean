@@ -160,6 +160,26 @@ theorem OriginalPhysicalChartCertificate.rectangle_geometry
   simpa only [PhysicalChart.Chart.physicalVolume, PhysicalChart.Chart.absoluteJacobian, Rat.cast_mul, Rat.cast_abs]
     using image_volume chart.chart.continuous_realMapFin.measurable nonzero sourceVolume mapped
 
+/-- The admitted image is the set of physical points whose original inverse
+coordinates lie in the selected source region. -/
+theorem OriginalPhysicalChartCertificate.rectangle_inverse_image
+    {bytes requestBytes limits bits sourceDigest chart request source requestedTarget domain rectangle references resolve}
+    (original : OriginalPhysicalChartCertificate bytes requestBytes limits bits sourceDigest chart request)
+    (accepted : original.checkRectangle source requestedTarget (domain := domain) rectangle references resolve = true)
+    (axes : domain.frame.spatialDimension = 2) :
+    let region := rectangle.realRegion axes
+    let actual := chart.chart
+    (∀ role, resolve role (referenceNames chart role) = some (references.reference domain role)) ∧
+      actual.realMapFin '' region = actual.realInverseMapFin ⁻¹' region := by
+  refine ⟨(original.checkRectangle_exact.mp accepted).references_exact, ?_⟩
+  ext point
+  constructor
+  · rintro ⟨referencePoint, inside, rfl⟩
+    change chart.chart.realInverseMapFin (chart.chart.realMapFin referencePoint) ∈ rectangle.realRegion axes
+    simpa only [chart.chart.realInverseMapFin_map] using inside
+  · intro inside
+    exact ⟨chart.chart.realInverseMapFin point, inside, chart.chart.realMapFin_inverse point⟩
+
 theorem OriginalPhysicalChart3Certificate.rectangle_geometry
     {bytes requestBytes limits bits sourceDigest chart request source requestedTarget domain rectangle references resolve}
     (original : OriginalPhysicalChart3Certificate bytes requestBytes limits bits sourceDigest chart request)
@@ -241,6 +261,7 @@ theorem OriginalPhysicalChart3Certificate.rectangle_weakForm
 #print axioms OriginalPhysicalChart3Certificate.checkRectangle_exact
 #print axioms RectangleMatches.references_exact
 #print axioms OriginalPhysicalChartCertificate.rectangle_geometry
+#print axioms OriginalPhysicalChartCertificate.rectangle_inverse_image
 #print axioms OriginalPhysicalChart3Certificate.rectangle_geometry
 #print axioms OriginalPhysicalChartCertificate.rectangle_weakForm
 #print axioms OriginalPhysicalChart3Certificate.rectangle_weakForm
