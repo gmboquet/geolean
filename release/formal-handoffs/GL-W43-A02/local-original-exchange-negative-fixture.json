@@ -1,0 +1,70 @@
+{
+  "changed_field": {
+    "byte_changes": 1,
+    "byte_length": 1005,
+    "changed": "model-x",
+    "original": "model-1",
+    "path": "stages[0].model.digest"
+  },
+  "changed_packet": {
+    "bytes": 1005,
+    "path": "tests/fixtures/registered_dynamics/exchange-foreign-model.json",
+    "sha256": "sha256:91e8e1dad3c0a2fb3ba77ae82edcc6c3114b6100813c1ed62723769c04c0796d"
+  },
+  "depends_on": [
+    "GL-W43-A02-SCOPE"
+  ],
+  "expected": "GeoLean.Dynamics.RegisteredReplay.Failure.exchange GeoLean.Dynamics.CoupledExchangeHistory.Failure.originalMismatch",
+  "format": "geolean-coupled-exchange-original-negative-fixture/1",
+  "lean_fixture": {
+    "bytes": 583,
+    "path": "tests/lean/accept/CoupledExchangeForeignModelFixture.lean",
+    "sha256": "sha256:4c4087c011fbc916772e98735cb3b79989587603da62884d527c2fdf71a33225"
+  },
+  "local_verification": {
+    "command": "Compile CoupledExchangeOriginalFixture.lean as in the positive record. Set LEAN_PATH to include its object directory and run lake env lean -j 1 --root=tests/lean/accept -o CoupledExchangeForeignModelFixture.olean tests/lean/accept/CoupledExchangeForeignModelFixture.lean.",
+    "compiled_fixture": {
+      "bytes": 66832,
+      "sha256": "sha256:4632e1c711baf2d2ae3205553803362bbcae5374619518c3fc07a0c11c55fc2f"
+    },
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+    },
+    "named_check": "GeoLean.CoupledExchangeForeignModelFixture.result"
+  },
+  "method": "Use the positive fixture\u2019s independently selected stage keys, directional cap and byte/workload bounds. The changed model key cannot align to the selected key even though every clock entry, field observation and reported output is unchanged.",
+  "next": {
+    "status": "open_installed_originals_and_upstream_receipts",
+    "task": "GL-W43-A02-HANDOFF"
+  },
+  "observed": "The original packet passed under the fixed declaration. The one-byte substitution passed the wire/resource entry checks and failed with the precise originalMismatch exchange diagnostic.",
+  "original_packet": {
+    "bytes": 1005,
+    "path": "tests/fixtures/registered_dynamics/exchange.json",
+    "revision": "5d09ea3b45f4b98d567200799c8ee8594a100498",
+    "sha256": "sha256:b26f57a21304b0362cab92c250008f7c7b415906f675c2c5c76e99279caca85a"
+  },
+  "positive_fixture": {
+    "bytes": 5329,
+    "path": "release/formal-handoffs/GL-W43-A02/local-original-exchange-positive-fixture.json",
+    "revision": "121e54e482f68a8ffdc8a3412fe0ff59ec7281e7",
+    "sha256": "sha256:edd6da0840a35bace93c5e7f12e2ab6479533c718399148ef424c072a8de808d"
+  },
+  "remaining": [
+    "Independently approved installed candidate, actual affine model and forcing, calibrated or declared state-unit transformations, and original consumed/produced exchange values are still missing.",
+    "Correspondence with an independently admitted continuous PDE, ODE or DAE, well-posedness and scientifically meaningful long-horizon growth remain open.",
+    "Publishing GL-W43-A02-HANDOFF still requires installed same-candidate source and verified GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+  ],
+  "scope": {
+    "bytes": 9778,
+    "path": "release/formal-handoffs/GL-W43-A02/local-coupled-exchange-scope.json",
+    "revision": "e02fe1ffcaf79efb834292dde09dce789f4e50ee",
+    "sha256": "sha256:0eeeacd2f7514d1c9429b79f6f4810af455303f0f4e2747b0a908b0f28efcea0"
+  },
+  "task": "GL-W43-A02-FIXTURE-NEGATIVE"
+}
