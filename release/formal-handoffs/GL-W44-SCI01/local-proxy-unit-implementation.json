@@ -1,0 +1,139 @@
+{
+  "depends_on": [
+    "GL-W44-SCI01-SCOPE"
+  ],
+  "exact_existing_source_change": {
+    "audited_entry": {
+      "bytes": 29250,
+      "entry": "archive_specimen_and_inference_unit",
+      "path": "release/formal-handoffs/GL-W44-SCI01/local-joint-proxy-inference.json",
+      "revision": "da9534def633acce8c6b0eb2223fabd4b944e8a3",
+      "sha256": "sha256:9158f06412a3c40a66e89ef78856418e4a41e90616fe932f5e40ecca1eb9b7e0"
+    },
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ProxyRoster.olean PROJECT/lean/GeoLean/Statistics/JointProxyInference.lean",
+    "compiled_object_sha256": "sha256:a51c0a9ba641154a579c7c03674d09e1754df3dbbb64ee0fde682b4368302962",
+    "introduced_source": {
+      "bytes": 4610,
+      "path": "lean/GeoLean/Statistics/JointProxyInference.lean",
+      "revision": "bbf4a0ece9e0d2c14f1ec65f0fab6986d899ba5c",
+      "sha256": "sha256:8cabd10c3f61fc2383c6938c7ea86b0dfa53ecd54f8520e97e6739b34902efc0"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Statistics.JointProxyInference.Roster.exact_product_for_use": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.protected_origin_excludes_development": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.reencoding_preserves_unit_roster": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "statement": "Every selected use names one exact source product. Products of one archive or specimen have one physical inference unit even after re-encoding. The unique-unit roster is unchanged by repeated use of that origin, and development origins cannot contribute as protected originals."
+  },
+  "format": "geolean-w44-sci01-proxy-unit-implementation/1",
+  "fresh_scoped_recheck": {
+    "command": "lake env lean -j 1 --tstack=65536 --root=PROBE -o PROBE/SelectedProxyRosterAudit.olean PROBE/SelectedProxyRosterAudit.lean",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "diagnostics": {
+      "bytes": 2283,
+      "sha256": "sha256:8ce042580963545a133fd9ad6209185331ab65becfe5fa158dbdec27813e816f",
+      "text": "GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit\n  {selected : GeoLean.Statistics.JointProxyInference.Roster} (valid : selected.Valid)\n  {first second : GeoLean.Statistics.JointProxyInference.Product} (first_enrolled : first \u2208 selected.protectedProducts)\n  (second_enrolled : second \u2208 selected.protectedProducts)\n  (same : first.lineage.origin.SamePhysical second.lineage.origin) : first.unit = second.unit\nGeoLean.Statistics.JointProxyInference.Roster.reencoding_preserves_unit_roster\n  {selected : GeoLean.Statistics.JointProxyInference.Roster} (valid : selected.Valid)\n  {first reencoded : GeoLean.Statistics.JointProxyInference.Product}\n  (first_enrolled : first \u2208 selected.protectedProducts) (reencoded_enrolled : reencoded \u2208 selected.protectedProducts)\n  (same : reencoded.lineage.origin.SamePhysical first.lineage.origin) :\n  (reencoded.unit :: List.map GeoLean.Statistics.JointProxyInference.Product.unit selected.protectedProducts).dedup =\n    selected.unitOriginals\nGeoLean.Statistics.JointProxyInference.Roster.protected_origin_excludes_development\n  {selected : GeoLean.Statistics.JointProxyInference.Roster} (valid : selected.Valid)\n  {product : GeoLean.Statistics.JointProxyInference.Product} (enrolled : product \u2208 selected.protectedProducts)\n  {development : GeoLean.Statistics.JointProxyInference.Origin} (prepared : development \u2208 selected.development) :\n  \u00acproduct.lineage.origin.SamePhysical development\nGeoLean.Statistics.JointProxyInference.Roster.exact_product_for_use\n  {selected : GeoLean.Statistics.JointProxyInference.Roster} (valid : selected.Valid)\n  {use : GeoLean.Statistics.JointProxyInference.Use} (enrolled : use \u2208 selected.uses) :\n  \u2203! product, product \u2208 selected.protectedProducts \u2227 product.original = use.product\n'GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit' does not depend on any axioms\n'GeoLean.Statistics.JointProxyInference.Roster.reencoding_preserves_unit_roster' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Statistics.JointProxyInference.Roster.protected_origin_excludes_development' does not depend on any axioms\n'GeoLean.Statistics.JointProxyInference.Roster.exact_product_for_use' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Statistics.JointProxyInference.Roster.exact_product_for_use": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.protected_origin_excludes_development": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.reencoding_preserves_unit_roster": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "observed_exit": 0,
+    "probe_object": {
+      "bytes": 37552,
+      "sha256": "sha256:af3c750861f38b3c99ff9cd909137b465e8dbb7263697dbefcd878f7fb77b507"
+    },
+    "probe_source": "import GeoLean.Statistics.JointProxyInference\nset_option pp.explicit false\n#check GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit\n#check GeoLean.Statistics.JointProxyInference.Roster.reencoding_preserves_unit_roster\n#check GeoLean.Statistics.JointProxyInference.Roster.protected_origin_excludes_development\n#check GeoLean.Statistics.JointProxyInference.Roster.exact_product_for_use\n#print axioms GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit\n#print axioms GeoLean.Statistics.JointProxyInference.Roster.reencoding_preserves_unit_roster\n#print axioms GeoLean.Statistics.JointProxyInference.Roster.protected_origin_excludes_development\n#print axioms GeoLean.Statistics.JointProxyInference.Roster.exact_product_for_use\n",
+    "resolved_module": "GeoLean.Statistics.JointProxyInference",
+    "resolved_object": {
+      "bytes": 1042584,
+      "sha256": "sha256:53f5e176f85c32987b965d2164f0aae319076ef16513ebe73c7ce8f6447f100f"
+    },
+    "retained_offline_candidate_build": {
+      "bytes": 91545,
+      "path": "release/formal-handoffs/GL-W13/common-event-risk-handoff.json",
+      "revision": "ba7b8e78256e1d50031dadfed5c8446aa4e661ed",
+      "sha256": "sha256:7f83d82bd0298b1552efa0e2aa48916237ecb8bc3d5adfd79fd468f9dc7af1cd"
+    },
+    "source": {
+      "bytes": 11155,
+      "path": "lean/GeoLean/Statistics/JointProxyInference.lean",
+      "revision": "d699f517200325fab98301ecbe4cf89bcaba05ff",
+      "sha256": "sha256:38ed1bc7e944e73da08da3ed245da6da34d915506aca235cfb9e1bdecc360b52"
+    }
+  },
+  "retained_next_phases": {
+    "missing": "Candidate-compatible GL-W38-A01-HANDOFF and authenticated field archive aliases, chronology, calibrated observation, forcing and model ancestry correspondence.",
+    "open_task": "GL-W44-SCI01-HANDOFF",
+    "shared_world_and_censored_projection": {
+      "bytes": 29250,
+      "path": "release/formal-handoffs/GL-W44-SCI01/local-joint-proxy-inference.json",
+      "revision": "da9534def633acce8c6b0eb2223fabd4b944e8a3",
+      "sha256": "sha256:9158f06412a3c40a66e89ef78856418e4a41e90616fe932f5e40ecca1eb9b7e0"
+    },
+    "standalone_joint_proxy_audit": {
+      "bytes": 22419,
+      "path": "release/formal-handoffs/GL-W44-SCI01/local-joint-proxy-audit.json",
+      "revision": "00a983d60f6ade551a387f26a2b6a64b88dec5c8",
+      "sha256": "sha256:6e934eff73f5c5b87895ac1c4ab63bf875d3522b6a198e2f869f4b7a6ce91ac9"
+    }
+  },
+  "scope": {
+    "bytes": 14863,
+    "path": "release/formal-handoffs/GL-W44-SCI01/local-joint-proxy-scope.json",
+    "revision": "1089d58b8a220e2223a982e4407b6beae7e54e02",
+    "sha256": "sha256:c0e4f9ec6de6ddcf7b869d8dc5c5215fe7434f56290ca3c094e55ab18121ea93"
+  },
+  "status": "completed_existing_source_change_and_native_recheck",
+  "task": "GL-W44-SCI01-CHANGE-01"
+}
