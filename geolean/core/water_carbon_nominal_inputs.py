@@ -61,7 +61,7 @@ def _registered_stock(registration, configuration, output, geometry, budget):
     return periods, durations
 
 
-def _slab_rates(witness, geometry, inputs, output_rates, budget):
+def _slab_volumes(witness, geometry, inputs, budget):
     quantity = partial(_rational, budget=budget, max_bits=budget.limits.arithmetic_bits)
     source = geometry["source_support"]
     periods = _periods(source, quantity)
@@ -72,8 +72,6 @@ def _slab_rates(witness, geometry, inputs, output_rates, budget):
                                quantity(source[donor]["area_time"]))
         for donor, rate in inputs.items()
     }
-    mapped = dict.fromkeys(output_rates, 0)
-    slices = []
     for row in witness["slabs"]:
         budget.tick()
         donors = row["donor_area_time"]
@@ -86,13 +84,20 @@ def _slab_rates(witness, geometry, inputs, output_rates, budget):
             volumes[receiver] = budget.fraction(volumes[receiver] + densities[donor] * area_time)
         require(_sum_exact(donor_volumes.values(), budget) == _sum_exact(volumes.values(), budget),
                 _CODE + "_SLAB_CONSERVATION")
+        yield row, {donor: densities[donor] for donor in donors}, donor_volumes, volumes
+
+
+def _slab_rates(witness, geometry, inputs, output_rates, budget):
+    mapped = dict.fromkeys(output_rates, 0)
+    slices = []
+    for row, densities, donor_volumes, volumes in _slab_volumes(witness, geometry, inputs, budget):
         for receiver, volume in volumes.items():
             mapped[receiver] = budget.fraction(mapped[receiver] + volume)
         slices.append({
             "slab_sha256": row["sha256"], "time_interval": row["time_interval"],
-            "donor_density_m_s": {donor: _qtext(densities[donor]) for donor in donors},
+            "donor_density_m_s": {donor: _qtext(amount) for donor, amount in densities.items()},
             "donor_nominal_volume_m3": {donor: _qtext(amount) for donor, amount in donor_volumes.items()},
-            "receiver_cell_mean_discharge_m3_s": {cell: _qtext(output_rates[cell]) for cell in receivers},
+            "receiver_cell_mean_discharge_m3_s": {cell: _qtext(output_rates[cell]) for cell in volumes},
             "mapped_volume_by_receiver_m3": {cell: _qtext(amount) for cell, amount in volumes.items()},
         })
     return slices, mapped

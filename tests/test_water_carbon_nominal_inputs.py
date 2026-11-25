@@ -13,7 +13,7 @@ from test_water_carbon_shared_support import _publication
 from test_water_carbon_signed_inputs import tagged
 
 
-def _fixture(folder, variant="exact"):
+def _fixture(folder, variant="exact", **support_options):
     weights = {"down": "1/3", "up": "2/3"}
     prefix = {"down": "1/2" if variant == "wrong-functional" else "1/3", "up": "0/1"}
     functions = {}
@@ -25,7 +25,7 @@ def _fixture(folder, variant="exact"):
     functions["lateral-carbon-mass"] = functions["carbon-last"].copy()
     rates = {"down": "-9/1" if variant in ("adverse", "changed-rate") else "-6/1", "up": "-6/1"}
     packet, _, roles = _publication(folder, shape="changing-roster", candidate_values=rates,
-                                    linear_coefficients=weights, weighted_functionals=functions)
+                                    linear_coefficients=weights, weighted_functionals=functions, **support_options)
     manifest = packet.publication
     publication_scope = manifest["scope"]
     roots = publication_scope["input_roots"]
