@@ -136,6 +136,12 @@ theorem reordered_assumption_roster_refused :
       originalProof).isNone = true := by
   decide +kernel
 
+theorem current_authority_does_not_admit_a_foreign_request :
+    hostAuthorizes contract original.target.scope = true ∧
+      (checkMethod hostAuthorizes {original with request := {original.request with bytes := 108}}
+        originalProof).isNone = true := by
+  decide +kernel
+
 private def invalidTransfer : PilotMethodTarget CellTransfer :=
   {original.target with claim := {original.target.claim with transferred := 3}}
 
@@ -153,6 +159,7 @@ theorem excessive_flux_has_no_checked_applicability :
 #print axioms changed_domain_refused
 #print axioms changed_closure_refused
 #print axioms reordered_assumption_roster_refused
+#print axioms current_authority_does_not_admit_a_foreign_request
 #print axioms excessive_flux_has_no_checked_applicability
 
 end GeoLean.PilotMethodAdmissionFixture
