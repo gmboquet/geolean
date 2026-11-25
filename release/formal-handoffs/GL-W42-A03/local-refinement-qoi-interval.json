@@ -1,0 +1,118 @@
+{
+  "depends_on": [
+    "GL-W42-A03-SCOPE"
+  ],
+  "format": "geolean-refinement-qoi-interval/1",
+  "native_archive": {
+    "bytes": 70705,
+    "members": {
+      "lean/GeoLean/FEM/RefinementEnclosure.lean": {
+        "bytes": 1786,
+        "sha256": "sha256:74f9a0347d11e8aef857e00da73bdd900c032d7f13ba6b17d138244bca8715f9"
+      },
+      "proofs/RefinementEnclosure.olean": {
+        "bytes": 131984,
+        "sha256": "sha256:1e01a433957dfb934e0ba0a2b090f954b6d897a1bc867981f26b561c27ce6597"
+      },
+      "proofs/W42RefinementInterval.lean": {
+        "bytes": 1741,
+        "sha256": "sha256:24ad25d9cc8b3aa2fa1ec2505f551ec81aa987e565b47976dc9ba83206e2f9e6"
+      },
+      "proofs/W42RefinementInterval.olean": {
+        "bytes": 86656,
+        "sha256": "sha256:a7e8cfeeafaa6ce1179eb60366d9330c0ffbcac93b33987d3a4a24c2a76a2298"
+      },
+      "proofs/interval.log": {
+        "bytes": 466,
+        "sha256": "sha256:e391a8bf40e420c1041761e8b89fd57338833b245e5d1a17350d554348690cba"
+      }
+    },
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-interval-native-evidence.tar.gz",
+    "sha256": "sha256:32f90ae8d0cbf862b97499072d7d2b108eaf29a373bd00884fd9e2955a4c2588"
+  },
+  "next": {
+    "obligation": "Select a fixed three-mesh finite refinement report with the complete input/radius roster. Independently reconstruct the numerical and statistical widths, boundary inclusion, and same-law lower coverage.",
+    "task": "GL-W42-A03-FIXTURE-POSITIVE"
+  },
+  "remaining": [
+    "Approved exact installed original refinement outputs, solver and tail proofs, scientific QoI, procedure and actual law.",
+    "Independent coverage premises and candidate bindings for each error contribution.",
+    "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+  ],
+  "reproduction": {
+    "build": "lake build +GeoLean.FEM.RefinementEnclosure",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "environment": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "fixture": "Extract the existing refinement archive and include its native/positive directory on LEAN_PATH. In the pinned Lake environment compile proofs/W42RefinementInterval.lean with lean -j 1 --root=proofs -o proofs/W42RefinementInterval.olean proofs/W42RefinementInterval.lean.",
+    "named_axioms": {
+      "GeoLean.FEM.RefinementEnclosure.finite_qoi_interval": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinementEnclosure.reported_interval_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "W42RefinementInterval.adverse_world_stays_outside": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "W42RefinementInterval.covered_report_keeps_exact_upper_endpoint": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "network": "disabled"
+  },
+  "scope": {
+    "bytes": 6040,
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-scope.json",
+    "revision": "274093f75bedb0bb75694cf47366589be1816aa9",
+    "sha256": "sha256:933f1f5c71bbeebca593eea47a1979f9435e5999d675b025e228347c1513112d"
+  },
+  "scope_result": "The numerical error theorem yields a closed interval centered at the original delivered solve with the separate terminal, adjacent and solver radii. Printing the total selected radius around the original statistical report preserves exactly the existing covered event.",
+  "source": {
+    "bytes": 1786,
+    "path": "lean/GeoLean/FEM/RefinementEnclosure.lean",
+    "sha256": "sha256:74f9a0347d11e8aef857e00da73bdd900c032d7f13ba6b17d138244bca8715f9"
+  },
+  "task": "GL-W42-A03-CHANGE-01",
+  "unchanged_predecessor_archive": {
+    "bytes": 7049472,
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-artifacts.tar.gz",
+    "sha256": "sha256:59b838680b424744113d53c64ccd9a41c46a41f98a79cf5eb3e5dd0bce44a09e"
+  },
+  "verified_controlled_interval": {
+    "adverse_world_interval": [
+      "-3/4",
+      "3/4"
+    ],
+    "adverse_world_report": "0/1",
+    "covered_world_interval": [
+      "1/1",
+      "5/2"
+    ],
+    "covered_world_report": "7/4",
+    "target": "5/2"
+  }
+}
