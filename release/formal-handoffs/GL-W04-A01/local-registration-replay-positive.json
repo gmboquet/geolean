@@ -1,0 +1,312 @@
+{
+  "build": {
+    "command": "lake --no-ansi build +GeoLean.General.ScientificTypes +GeoLean.Wire.Scientific.TermWire +GeoLean.Wire.Scientific.Claims.PropositionElaboration",
+    "diagnostics": {
+      "bytes": 115938,
+      "sha256": "sha256:4dc50b583fdd02e772cc483f56976e9bdce2b58f0e832dfdfc6dedd37bda64f7"
+    },
+    "exit_code": 0
+  },
+  "candidate_revision": "f443b8609cb91fe76954c2b657e2dda1ab2d773d",
+  "depends_on": [
+    "GL-W04-A01-READY",
+    "GL-W04-A01-FIXTURE-POSITIVE"
+  ],
+  "environment": {
+    "bundle_manifest": {
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "compile_inputs": {
+      "GeoLean.General.ScientificTypes": {
+        "object": {
+          "bytes": 4778904,
+          "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+          "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+        },
+        "source": {
+          "bytes": 86502,
+          "path": "lean/GeoLean/General/ScientificTypes.lean",
+          "revision": "f443b8609cb91fe76954c2b657e2dda1ab2d773d",
+          "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.PropositionElaboration": {
+        "object": {
+          "bytes": 2245792,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.olean",
+          "sha256": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb"
+        },
+        "source": {
+          "bytes": 20457,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
+          "revision": "f443b8609cb91fe76954c2b657e2dda1ab2d773d",
+          "sha256": "sha256:acfa16c3540a16cbf8cbb1e524a278812fa41b44b95b6eb2ad30bfa3659f50ee"
+        }
+      },
+      "GeoLean.Wire.Scientific.TermWire": {
+        "object": {
+          "bytes": 6490680,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/TermWire.olean",
+          "sha256": "sha256:d1885ea208e4e87a41398b6a65b400f340a468310f7a18091b622d2925e00c9c"
+        },
+        "source": {
+          "bytes": 12981,
+          "path": "lean/GeoLean/Wire/Scientific/TermWire.lean",
+          "revision": "f443b8609cb91fe76954c2b657e2dda1ab2d773d",
+          "sha256": "sha256:6c8e883ad1a9a78b0ea005bb5e16064810a4c88c0492396836d39efef8c504a5"
+        }
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake": {
+      "bytes": 51296,
+      "sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618"
+    },
+    "lean": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "measured_replay_import_inventory": {
+      "bytes": 3708490,
+      "sha256": "sha256:af16dc275d90a3bad9d9931cee882bb1595a0b3e6b3e0e05a6fdf64f1adb26fd"
+    },
+    "network": "denied"
+  },
+  "format": "geolean-w04-registered-term-base-replay/1",
+  "native_evidence": {
+    "bytes": 168199,
+    "members": {
+      "W04PositiveReplay.olean": {
+        "bytes": 230408,
+        "sha256": "sha256:0e34ffc14768fa509da8ce061299bdad78ee1ecce3879f61dd87896870a776bd"
+      },
+      "W04PredicateReplay.olean": {
+        "bytes": 333392,
+        "sha256": "sha256:5290748bb6f0bd8d421ace4db8efd1fe48ff0530166d1e290f928486f0ff21bd"
+      },
+      "fixtures/positive.json": {
+        "bytes": 465,
+        "sha256": "sha256:fd4b9d13a697cd70423596d1522d6ac0f6165dd8cff33bc342edfec890ea99b6"
+      },
+      "sources/PredicateWireRegistry.lean": {
+        "bytes": 6492,
+        "sha256": "sha256:52ecf271e7ad6b08c0833aa54a290af44c7d01e9ac72f1796291b97c31dfa744"
+      },
+      "sources/TermWireRegistry.lean": {
+        "bytes": 4003,
+        "sha256": "sha256:f8ad4df69ecfb47b1d7f9c868a5c041125e26a3a0d8b00b4d3c10df550bc4942"
+      },
+      "w04-positive-replay.log": {
+        "bytes": 600,
+        "sha256": "sha256:034bbbcb7b9ba8e933add58d2b6569c9671635ca4771f180c4f7830a002301d6"
+      },
+      "w04-predicate-replay.log": {
+        "bytes": 1101,
+        "sha256": "sha256:460c47f055dbead4963c53c65a1d7cdc5d0b54bb8b84c6ae5d1d4eeeac3967b8"
+      },
+      "w04-replay-build.log": {
+        "bytes": 115938,
+        "sha256": "sha256:4dc50b583fdd02e772cc483f56976e9bdce2b58f0e832dfdfc6dedd37bda64f7"
+      }
+    },
+    "path": "release/formal-handoffs/GL-W04-A01/registered-term-replay-positive-native-evidence.tar.gz",
+    "sha256": "sha256:ce4acd8c32bcd63da5ec872767295d27066b4bd3af9c7af3e271c7aacea8a509"
+  },
+  "observations": {
+    "PredicateWireRegistry.lean": {
+      "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o W04PredicateReplay.olean tests/lean/accept/PredicateWireRegistry.lean",
+      "diagnostics": {
+        "bytes": 1101,
+        "sha256": "sha256:460c47f055dbead4963c53c65a1d7cdc5d0b54bb8b84c6ae5d1d4eeeac3967b8"
+      },
+      "driver": {
+        "bytes": 6492,
+        "path": "tests/lean/accept/PredicateWireRegistry.lean",
+        "revision": "f443b8609cb91fe76954c2b657e2dda1ab2d773d",
+        "sha256": "sha256:52ecf271e7ad6b08c0833aa54a290af44c7d01e9ac72f1796291b97c31dfa744"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GeoLean.PredicateWireRegistryFixture.exponential_exact_core_fuel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.exponential_original_denotation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.exponential_refuses_undefined_argument": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.guarded_exp_invalid_terms_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.guarded_exp_terms_accept": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.joint_failure_needs_event_and_risk": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.registered_signatures_round_trip": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.unknown_predicate_refused": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PredicateWireRegistryFixture.wrong_reference_kind_refused": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object": {
+        "bytes": 333392,
+        "sha256": "sha256:5290748bb6f0bd8d421ace4db8efd1fe48ff0530166d1e290f928486f0ff21bd"
+      }
+    },
+    "TermWireRegistry.lean": {
+      "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o W04PositiveReplay.olean tests/lean/accept/TermWireRegistry.lean",
+      "diagnostics": {
+        "bytes": 600,
+        "sha256": "sha256:034bbbcb7b9ba8e933add58d2b6569c9671635ca4771f180c4f7830a002301d6"
+      },
+      "driver": {
+        "bytes": 4003,
+        "path": "tests/lean/accept/TermWireRegistry.lean",
+        "revision": "b12c1b06c910d2a0374741104afaf136053d5172",
+        "sha256": "sha256:f8ad4df69ecfb47b1d7f9c868a5c041125e26a3a0d8b00b4d3c10df550bc4942"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GeoLean.TermWireRegistryFixture.arithmetic_types": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.comparison_type": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.conditional_type_and_effects": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.dimension_arithmetic_types": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.larger_fuel_preserves_checked_conditional": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object": {
+        "bytes": 230408,
+        "sha256": "sha256:0e34ffc14768fa509da8ce061299bdad78ee1ecce3879f61dd87896870a776bd"
+      }
+    }
+  },
+  "observed_outcome": "The schema-0.2 conditional selects the exact context, length dimension, complete ordered effects and original source at fuel two and fuel thirty-two. The companion predicate registry preserves its original admitted signatures.",
+  "original_fixture": {
+    "driver": {
+      "bytes": 4003,
+      "path": "tests/lean/accept/TermWireRegistry.lean",
+      "revision": "b12c1b06c910d2a0374741104afaf136053d5172",
+      "sha256": "sha256:f8ad4df69ecfb47b1d7f9c868a5c041125e26a3a0d8b00b4d3c10df550bc4942"
+    },
+    "original": {
+      "bytes": 465,
+      "path": "tests/fixtures/w04-a01-registered-term/positive.json",
+      "revision": "b12c1b06c910d2a0374741104afaf136053d5172",
+      "sha256": "sha256:fd4b9d13a697cd70423596d1522d6ac0f6165dd8cff33bc342edfec890ea99b6"
+    },
+    "task_record": {
+      "bytes": 3368,
+      "path": "release/formal-handoffs/GL-W04-A01/local-registration-fixture-positive.json",
+      "revision": "b12c1b06c910d2a0374741104afaf136053d5172",
+      "sha256": "sha256:491dced4a034072f86c8af5a7dae22ce81879e0d0f5ec2bc0d00507385725837"
+    }
+  },
+  "ready": {
+    "bytes": 8400,
+    "path": "release/formal-handoffs/GL-W04-A01/local-registration-ready.json",
+    "revision": "6f902ed12ef151d4b3cbaa9a0e04a6b3b5421651",
+    "sha256": "sha256:7339e4525b07fa0c1247b52bc8582bd36672569e33a95c2689e000aec99ea68a"
+  },
+  "remaining_domain_premises": [
+    "Fuel bounds syntax recursion for this legacy term wire. Host runtime limits and qualification remain separate.",
+    "Retain meanings of registered contexts, explicit evaluation preconditions and installed SciCert correspondence as separate premises."
+  ],
+  "task": "GL-W04-A01-REPLAY-POSITIVE"
+}
