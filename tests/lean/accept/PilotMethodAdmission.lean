@@ -93,6 +93,21 @@ theorem admitted_transfer_keeps_applicability_and_conservation :
   | none => simp [result] at present
   | some checked => exact ⟨checked, rfl, checked.proof.checked⟩
 
+theorem original_transfer_retains_current_authority_and_exact_masses :
+    ∃ checked, checkMethod hostAuthorizes original originalProof = some checked ∧
+      hostAuthorizes contract original.target.scope = true ∧
+      applicable original.target ∧ conserved original.target ∧
+      transferredMasses original.target.claim = ((7 / 4 : ℚ), (5 / 4 : ℚ)) := by
+  obtain ⟨checked, returned, _, _⟩ := admitted_transfer_keeps_applicability_and_conservation
+  have bound : (ProfileAdmission.check hostAuthenticates verifier application approval).bind
+      (fun admitted => admitted.admitPilotMethod applicable conserved hostAuthorizes original
+        original originalProof) = some checked := returned
+  obtain ⟨admitted, _, accepted⟩ := Option.bind_eq_some_iff.mp bound
+  obtain ⟨current, _, _, eligible, balanced⟩ :=
+    admitted.admitPilotMethod_exact applicable conserved hostAuthorizes original original
+      originalProof accepted
+  exact ⟨checked, returned, current, eligible, balanced, original_transfer_exact_projected_masses⟩
+
 theorem withdrawn_scope_refused_with_same_checked_transfer :
     (checkMethod (fun _ _ => false) original originalProof).isNone = true := by
   decide +kernel
@@ -132,6 +147,7 @@ theorem excessive_flux_has_no_checked_applicability :
 
 #print axioms original_transfer_exact_projected_masses
 #print axioms admitted_transfer_keeps_applicability_and_conservation
+#print axioms original_transfer_retains_current_authority_and_exact_masses
 #print axioms withdrawn_scope_refused_with_same_checked_transfer
 #print axioms changed_regime_refused
 #print axioms changed_domain_refused
