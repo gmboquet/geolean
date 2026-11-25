@@ -1,0 +1,90 @@
+{
+  "depends_on": [],
+  "format": "geolean-pilot-proof-scope/1",
+  "handoff": {
+    "required_upstream": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "status": "open",
+    "task": "GL-W44-PIL01-HANDOFF"
+  },
+  "input_contract": {
+    "selected_roles": [
+      "One registered pilot regime, endpoint, lead and original metric",
+      "Prospectively frozen criterion, threshold direction and exact power original",
+      "Retained whole-site or whole-event support and registered stopping rule",
+      "Independent original first exposure and observation chronology",
+      "Selected law, assessment procedure and frequentist coverage warrant",
+      "Exact ordered calibrated uncertainty band for the endpoint"
+    ],
+    "typed_subjects": [
+      "Criterion",
+      "Observation",
+      "Band"
+    ],
+    "version": "geolean-pilot-endpoint-risk-request/1",
+    "wire_reader": {
+      "bytes": 14597,
+      "path": "lean/GeoLean/Statistics/PilotEndpointSource.lean",
+      "revision": "aa29ea00b16b90133f1b6cd25873e6c5eb869202",
+      "sha256": "sha256:c2e8170dae9e47dd68970ac737299a2dc0425e7e2bd64d070898a5916f49651e"
+    }
+  },
+  "missing_domain_inputs": [
+    "Exact independently approved installed candidate, original pilot, regime and lead, and preregistered per-endpoint metric, comparator, criterion, direction and thresholds.",
+    "Complete eligible whole-event and whole-site originals, event and no-event controls, footprint/time/forcing provenance and independent disjoint support/custody across development and held-out cohorts.",
+    "Measured producer and independent field original observations, calibrated instruments and uncertainty, adopted physical dependence and power premises, and qualified repeated-sampling study and same-law family evidence where claimed.",
+    "The exact original installed endpoint requests, separate endpoint results and final noncompensating report, plus matching independently selected W11 and W13 handoffs and the still-open W38-A01 handoff."
+  ],
+  "named_proposition": {
+    "audited_candidate_revision": "570524f29111f2e9ac894c61bc9f2c2c2d623852",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "compiled_object": {
+      "bytes": 1663688,
+      "path": ".lake/build/lib/lean/GeoLean/Statistics/PilotEndpointRisk.olean",
+      "sha256": "sha256:eb82dd6a8c9a749715cb7cb9ef7cffec0361c82fddc7274c7454e2b50a198710"
+    },
+    "declaration": "GeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence",
+    "statement": "@GeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence : \u2200\n  {criterion : GeoLean.Statistics.PilotEndpointRisk.Criterion}\n  {observed : GeoLean.Statistics.PilotEndpointRisk.Observation},\n  GeoLean.Statistics.PilotEndpointRisk.assess criterion observed = GeoLean.Statistics.PilotEndpointRisk.Decision.pass \u2192\n    observed.SameScope criterion \u2227\n      observed.Qualifies criterion \u2227 \u2203 band, observed.estimate = some band \u2227 band.Ordered \u2227 criterion.Favorable band",
+    "statement_sha256": "sha256:d0e4fb8db65a16a8540091f93b3d64542a239e58eec378aa0ba09c14d541a3a3"
+  },
+  "remaining_premises": [
+    "Adopt actual independent whole-site or whole-event rules, producer and field originals, physical dependence, calibrated measurement and power premises, forcing correspondence and qualified repeated-sampling study evidence.",
+    "Select the exact installed candidate and acquire compatible upstream handoffs for a candidate-bound formal return."
+  ],
+  "requirement": "W44-PIL01",
+  "retained_original_records": {
+    "development_scope": {
+      "bytes": 41551,
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-risk.json",
+      "revision": "42ab5050399a3b94bf145966c937a81abebf72a9",
+      "sha256": "sha256:c4d73d2c03f51da8e194a91c0c73bbce945bc67175ff319604c87787d9790dac"
+    },
+    "open_consumer_candidate": {
+      "bytes": 36408,
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-consumer-candidate.json",
+      "revision": "e19093b4412c9ee485759e4c64446a64082b9b00",
+      "sha256": "sha256:78a29cdeeba3b61c59eb63736ed0e2b2d9fc521155623fee92a0494d26a4106a"
+    },
+    "standalone_audit": {
+      "bytes": 17746,
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-audit.json",
+      "revision": "d76789723b5a013e261dfc64ed24c57e93284d7c",
+      "sha256": "sha256:3ef33bae1ece661e495f39b1550d6624d0fbf61f9f50370c389094c999e3eda4"
+    }
+  },
+  "selected_obligation": "An accepted endpoint pass requires original scope correspondence, qualifying frozen support, and an ordered favorable band for the registered metric and threshold. Qualification requires the specified stopping, sample, exposure, power and frequentist authority premises for that endpoint.",
+  "source": {
+    "bytes": 11758,
+    "path": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+    "revision": "c9fd4b5be53f110d37dad53dedc8e01e28e5a682",
+    "sha256": "sha256:da5a2990c3e8bc6412861d8fecf7d4d5951f612b4e91d533b39291a120227737"
+  },
+  "status": "scope_selected",
+  "task": "GL-W44-PIL01-SCOPE"
+}
