@@ -1,4 +1,4 @@
-import GeoLean.General.AuthorityEffects
+import GeoLean.Scientific.ForecastChronology
 
 namespace GeoLean.ForecastChronologySourceFixture
 open GeoLean.General
@@ -33,6 +33,18 @@ theorem original_forecast_roster_order_retained :
         some (issue, [input, earlierInput], target) := by
   decide +kernel
 
+theorem original_roster_strict_target_boundary :
+    issue.clock = target.clock ∧ issue.coordinate < target.coordinate ∧
+      ∀ event ∈ [input, earlierInput], issue.clock = event.clock ∧ event.clock = target.clock ∧
+        event.coordinate ≤ issue.coordinate ∧ event.coordinate < target.coordinate := by
+  cases checked : ForecastRoster.check issue [input, earlierInput] target with
+  | none =>
+    have retained := original_forecast_roster_order_retained
+    rw [checked] at retained
+    contradiction
+  | some result =>
+    exact (ForecastRoster.check_milestones_exact checked).2.2.2
+
 theorem changed_second_input_clock_refused :
     (ForecastRoster.check issue [input, {earlierInput with clock := {clock with bytes := 32}}] target).isNone =
       true := by
@@ -51,6 +63,7 @@ theorem empty_roster_retains_issue_target_boundary :
 #print axioms input_available_after_issue_refused
 #print axioms target_already_available_at_issue_refused
 #print axioms original_forecast_roster_order_retained
+#print axioms original_roster_strict_target_boundary
 #print axioms changed_second_input_clock_refused
 #print axioms empty_original_roster_accepts_valid_issue_and_target
 #print axioms empty_roster_retains_issue_target_boundary
