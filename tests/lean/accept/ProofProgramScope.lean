@@ -1,8 +1,9 @@
-import GeoLean.Proof.Replay
+import GeoLean.Language.ProofProgram
 
 namespace GeoLean.ProofProgramScopeFixture
 
 open GeoLean.Wire GeoLean.Wire.Fields GeoLean.Proof.Replay GeoLean.Proof.Source
+open GeoLean.Scientific.Shared
 
 set_option maxRecDepth 50000
 set_option maxHeartbeats 10000000
@@ -122,6 +123,20 @@ theorem rebind_preserves_original_graph_request_and_proof :
   | none => simp [accepted] at present
   | some checked => exact ⟨checked, rfl, rfl, rfl, rfl, rfl⟩
 
+theorem rebound_confirms_original_identities_and_denotation :
+    ∃ checked, run valid (closedRequest validPin) = some checked ∧
+      let replacement := retainedDigestProvider checked.requests
+      replacement (Canonical.candidate valid) = checked.request.source ∧
+      (∀ entry ∈ checked.view.raw.entries,
+        replacement (Canonical.hashPreimage (Canonical.candidate entry.envelope)) = entry.reference) ∧
+      (Logic.holds GeoLean.Proof.Program.atomMeaning
+        (GeoLean.Proof.Program.assumption checked.view.selected.declarations)
+        checked.request.assumptions () →
+        Logic.meaning GeoLean.Proof.Program.atomMeaning checked.root.node.claim ()) := by
+  obtain ⟨checked, accepted, _⟩ := rebind_preserves_original_graph_request_and_proof
+  exact ⟨checked, accepted, GeoLean.Language.ProofProgram.selected_root_rebound
+    checked (retainedDigestProvider_agrees checked.requests)⟩
+
 private def changedPacketProvider (preimage : List UInt8) : String :=
   if preimage = Canonical.candidate valid then
     "sha256:0000000000000000000000000000000000000000000000000000000000000000"
@@ -139,6 +154,7 @@ theorem changed_digest_for_original_packet_is_refused :
 #print axioms unused_wrong_context_refused
 #print axioms stale_digest_preimage_refused
 #print axioms rebind_preserves_original_graph_request_and_proof
+#print axioms rebound_confirms_original_identities_and_denotation
 #print axioms changed_digest_for_original_packet_is_refused
 
 end GeoLean.ProofProgramScopeFixture
