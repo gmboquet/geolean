@@ -685,6 +685,13 @@ structure ProfileAdmission (authenticated : ProfileApproval → Prop) (verifier 
     (application : ProfileApplication) (approval : ProfileApproval) : Type where
   admitted : ProfileAdmissionRequirements authenticated verifier application approval
 
+/-- Changing only the producer origin retains the exact checked admission. -/
+def ProfileAdmission.rebindOrigin {authenticated verifier application approval}
+    (checked : ProfileAdmission authenticated verifier application approval) (origin : ProfileOrigin) :
+    ProfileAdmission authenticated verifier {application with origin := origin} approval :=
+  ⟨(profileOrigin_preserves_admission authenticated verifier application approval origin).mp
+    checked.admitted⟩
+
 /-- Check exact references against a host-selected authentication result. -/
 def ProfileAdmission.check (authenticate : ProfileApproval → Bool) (verifier : SourceIndex)
     (application : ProfileApplication) (approval : ProfileApproval) :
