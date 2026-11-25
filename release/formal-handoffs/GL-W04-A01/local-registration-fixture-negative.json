@@ -1,0 +1,110 @@
+{
+  "accepted_fixture_evidence": {
+    "bytes": 3368,
+    "path": "release/formal-handoffs/GL-W04-A01/local-registration-fixture-positive.json",
+    "revision": "b12c1b06c910d2a0374741104afaf136053d5172",
+    "sha256": "sha256:491dced4a034072f86c8af5a7dae22ce81879e0d0f5ec2bc0d00507385725837"
+  },
+  "changed_field": {
+    "accepted": "if/v1",
+    "changed_bytes": 1,
+    "field": "term.symbol",
+    "rejected": "if/v2",
+    "zero_based_byte_offset": 448
+  },
+  "depends_on": [
+    "GL-W04-A01-SCOPE"
+  ],
+  "driver": {
+    "bytes": 4999,
+    "path": "tests/lean/accept/TermWireRegistry.lean",
+    "sha256": "sha256:4b415dcc77c28af878ebbe4477b195da77f331c06cb8ab85536e910392696ca6"
+  },
+  "expected": {
+    "context_derived_effects": [
+      "Observed:selection",
+      "Calibration:scale",
+      "Latent:value"
+    ],
+    "context_derived_type": {
+      "tag": "quantity",
+      "unit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "operator": "if/v2",
+    "outcome": "none at both fuels because the requested operator version is unregistered",
+    "selected_fuels": [
+      2,
+      32
+    ],
+    "syntax_height": 1
+  },
+  "fixture_type": "local mathematical wire fixture",
+  "format": "geolean-w04-registered-term-fixture-evidence/1",
+  "historical_candidate": {
+    "bytes": 33039,
+    "path": "release/formal-handoffs/GL-W04-A01/current-typed-symbol-handoff.json",
+    "revision": "d261554a650b5788adfa843a917940591491ad3c",
+    "sha256": "sha256:c569ec6fa96cbe0c9383fd6cec73a70ed986f1e19320a928d73cfba92bc3f0dd"
+  },
+  "original_fixture": {
+    "bytes": 465,
+    "path": "tests/fixtures/w04-a01-registered-term/negative.json",
+    "sha256": "sha256:38a4f3e27863c1f712ab252eca64db83e0224b50aa6d4eda61efc824a9a8d170"
+  },
+  "remaining_domain_evidence": [
+    "Fuel bounds syntax recursion for this legacy term wire. Host runtime limits and qualification remain separate.",
+    "Retain meanings of registered contexts, explicit evaluation preconditions and installed SciCert correspondence as separate premises."
+  ],
+  "replay": {
+    "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o W04NegativeFixture.olean tests/lean/accept/TermWireRegistry.lean",
+    "compiled_object": {
+      "bytes": 244928,
+      "sha256": "sha256:7fbde8d580ea06f6f85b9a604abfbeb2244fcb76791d5828d36293232cb06453"
+    },
+    "diagnostics": {
+      "bytes": 731,
+      "sha256": "sha256:3ee8167cbf7576bc0558b83e956c1b4202385553bcab14e48039d89012f3ea6e"
+    },
+    "exit_code": 0,
+    "named_axiom_audit": {
+      "GeoLean.TermWireRegistryFixture.unknown_conditional_version_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "network": "denied"
+  },
+  "scope": {
+    "bytes": 2008,
+    "path": "release/formal-handoffs/GL-W04-A01/local-term-decoder-scope.json",
+    "revision": "668ba1282ba5239be436c06bd72ebb05f755f34f",
+    "sha256": "sha256:af9ff891efe3d938bc9a1786d87cd8e85ef6f0d7984c58fd9958feb75a91b1c3"
+  },
+  "task": "GL-W04-A01-FIXTURE-NEGATIVE",
+  "typed_term": {
+    "kind": "owned",
+    "object": {
+      "bytes": 6490680,
+      "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/TermWire.olean",
+      "sha256": "sha256:d1885ea208e4e87a41398b6a65b400f340a468310f7a18091b622d2925e00c9c"
+    },
+    "source": {
+      "bytes": 12981,
+      "path": "lean/GeoLean/Wire/Scientific/TermWire.lean",
+      "sha256": "sha256:6c8e883ad1a9a78b0ea005bb5e16064810a4c88c0492396836d39efef8c504a5"
+    }
+  }
+}
