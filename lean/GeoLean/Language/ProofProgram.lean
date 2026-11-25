@@ -18,6 +18,31 @@ private theorem checked_root_and_inventory {hash packet requestBytes limits bits
   have originalSelection := Source.selectRoot_source selectedRoot
   exact ⟨originalSelection.1, originalSelection.2.1, admitted.1⟩
 
+/-- Replay reconstructs the selected graph root and its claim from the original
+packet and the separate typed request. The root denotes its actual claim under
+the assumptions selected by the request. -/
+theorem selected_root_denotation {hash packet requestBytes limits bits formulaFuel graphFuel inputs}
+    (checked : Replay.Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs) :
+    (∃ program, Grammar.ByteDocument packet program ∧ Grammar.Admissible limits packet program ∧
+      Replay.view? bits formulaFuel graphFuel checked.request program = some checked.view) ∧
+    (∃ request, Grammar.ByteDocument requestBytes request ∧ Grammar.Admissible limits requestBytes request ∧
+      Source.request? bits formulaFuel request = some checked.request) ∧
+    checked.view.raw.roots[checked.request.index]? = some checked.request.reference ∧
+    checked.view.selected.root = checked.request.reference ∧
+    checked.root.node.reference = checked.request.reference ∧
+    checked.root.node.claim = checked.request.claim ∧
+    (∀ id, id ∈ checked.root.node.assumptions ↔ id ∈ checked.request.assumptions) ∧
+    hash packet = checked.request.source ∧
+    (Logic.holds Program.atomMeaning (Program.assumption checked.view.selected.declarations)
+      checked.request.assumptions () →
+      Logic.meaning Program.atomMeaning checked.root.node.claim ()) := by
+  obtain ⟨program, request, _⟩ := checked.source_meaning
+  obtain ⟨index, selected, _⟩ := checked_root_and_inventory checked
+  refine ⟨program, request, index, selected, checked.root.exact_reference, checked.root.exact_claim,
+    checked.root.effects, checked.bound_identities.1, ?_⟩
+  rw [checked.root.exact_claim]
+  exact checked.sound
+
 /-- A closed solver-and-mean root keeps the original selector, proof bytes,
 digest preimages and checked inventory. Its two denotations keep the premises
 internal to the selected scientific atoms. -/
@@ -60,6 +85,7 @@ theorem closed_solver_mean_root {hash packet requestBytes limits bits formulaFue
     noEffects, checked.bound_identities.1, checked.exact_preimages, hashes, complete, checked.inventory_valid,
     denotation⟩
 
+#print axioms selected_root_denotation
 #print axioms closed_solver_mean_root
 
 end GeoLean.Language.ProofProgram
