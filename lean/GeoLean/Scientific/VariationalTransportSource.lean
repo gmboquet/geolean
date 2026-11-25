@@ -138,10 +138,53 @@ theorem OriginalTransportCertificate.CheckedModels.transportTarget_exact
     exact ⟨witness, lookup, checkedMap role witness lookup approval⟩
   · exact target.transportOutput_exact transport destinationTarget output convert outputMap injective
 
+/-- The independently resolved destination retains the declared mode and the
+exact converted output image under the approved original transport. -/
+theorem OriginalTransportCertificate.CheckedModels.transportToOriginalTarget_exact
+    {bytes requestBytes limits sourceDigest declaration request source requestedTarget resolveModel origin destination approve}
+    {original : OriginalTransportCertificate bytes requestBytes limits sourceDigest declaration request}
+    (checked : original.CheckedModels source requestedTarget resolveModel origin destination approve)
+    {originModel : VariationalModel V} {destinationModel : VariationalModel W}
+    (origin_exact : originModel.source = origin.source)
+    (destination_exact : destinationModel.source = destination.source)
+    (target : ResolvedVariationalTarget originModel)
+    (transport : GeoLean.Scientific.VariationalTransport.Transport originModel.problem destinationModel.problem)
+    {mapApproved : SourceIndex → ModelTransportRole → String → SourceIndex → SourceIndex →
+      (V ≃L[ℝ] W) → Prop}
+    (checkedMap : ∀ role witness, declaration.witness.lookup role.field = some witness →
+      approve role witness (role.reference origin) (role.reference destination) = true →
+      mapApproved source role witness (role.reference origin) (role.reference destination) transport.map)
+    {targetBytes targetRequestBytes targetLimits targetDigest targetDeclaration targetRequest
+      targetSource requestedOutput resolveTargetModel unit output}
+    (originalTarget : OriginalTargetCertificate targetBytes targetRequestBytes targetLimits targetDigest
+      targetDeclaration targetRequest)
+    {witness : VariationalTargetWitness destinationModel output}
+    {result : ResolvedVariationalTarget destinationModel}
+    (accepted : originalTarget.resolveVariational targetSource requestedOutput resolveTargetModel unit witness =
+      some result)
+    (modeApproved : targetDeclaration.mode = targetModeName target.mode)
+    (convert : ℝ → ℝ)
+    (outputMap : ∀ state ∈ originModel.solutionSet, output (transport.map state) = convert (target.output state))
+    (injective : Set.InjOn convert target.values) :
+    origin.space.unit = destination.space.unit ∧
+      (∀ role, ∃ name, declaration.witness.lookup role.field = some name ∧
+        mapApproved source role name (role.reference origin) (role.reference destination) transport.map) ∧
+      result.source = targetSource ∧ result.mode = target.mode ∧ result.values = convert '' target.values := by
+  obtain ⟨matching, exactSource, exactMode, _, exactImage⟩ := originalTarget.resolveVariational_exact accepted
+  obtain ⟨_, _, _, _, _, _, declaredMode, _, _⟩ := matching
+  have compatibleMode : witness.mode = target.mode := by
+    have names := declaredMode.symm.trans modeApproved
+    cases witnessMode : witness.mode <;> cases originMode : target.mode <;>
+      simp_all [targetModeName]
+  obtain ⟨_, _, dimensions, maps, _, _, image⟩ := checked.transportTarget_exact origin_exact destination_exact
+    target transport checkedMap targetSource output convert outputMap injective
+  exact ⟨dimensions, maps, exactSource, exactMode.trans compatibleMode, exactImage.trans image⟩
+
 end TargetImage
 
 #print axioms OriginalTransportCertificate.checkModels_accepts
 #print axioms OriginalTransportCertificate.CheckedModels.witness_exact
 #print axioms OriginalTransportCertificate.CheckedModels.transportTarget_exact
+#print axioms OriginalTransportCertificate.CheckedModels.transportToOriginalTarget_exact
 
 end GeoLean.General.ScientificTypeSource

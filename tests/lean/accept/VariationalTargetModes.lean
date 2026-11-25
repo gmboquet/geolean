@@ -355,17 +355,16 @@ theorem original_transport_reaches_exact_destination_target :
       transportedSelection.values = doubleValue '' selectedSetTarget.values ∧
       (2 : ℝ) ∈ transportedSelection.values := by
   have bound := checkedOriginalTransport.get original_model_transport_selects_all_witnesses
-  have image := bound.transportTarget_exact rfl rfl selectedSetTarget checkedTransport
-    actual_map_matches_roles destinationSource doubledOutput doubleValue doubling_matches_output doubling_injective
-  obtain ⟨_, _, _, _, _, mode, values⟩ := image
-  refine ⟨?_, mode, values, ?_⟩
-  · unfold OriginalTargetCertificate.resolveVariational
+  have accepted : originalDestination.resolveVariational destinationSource destinationRequest.target
+      resolveTransportModel {} destinationWitness = some transportedSelection := by
+    unfold OriginalTargetCertificate.resolveVariational
     exact if_pos (by decide +kernel)
-  · change (2 : ℝ) ∈
-      (selectedSetTarget.transportOutput checkedTransport destinationSource doubledOutput doubleValue
-        doubling_matches_output doubling_injective).values
-    rw [values]
-    exact ⟨1, realized 1, by norm_num [doubleValue]⟩
+  obtain ⟨_, _, _, mode, values⟩ := bound.transportToOriginalTarget_exact rfl rfl selectedSetTarget
+    checkedTransport actual_map_matches_roles originalDestination accepted rfl
+    doubleValue doubling_matches_output doubling_injective
+  refine ⟨accepted, mode, values, ?_⟩
+  rw [values]
+  exact ⟨1, realized 1, by norm_num [doubleValue]⟩
 
 private def foreignLawBytes := bytes (include_str "../../fixtures/variational_transport/foreign-law.json")
 private def foreignLawRequestBytes := bytes (include_str "../../fixtures/variational_transport/foreign-law-request.json")
