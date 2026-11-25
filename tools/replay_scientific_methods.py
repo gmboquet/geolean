@@ -56,12 +56,12 @@ def lean_source_digest():
 def replay(lake, lean=None):
     provenance_raw = PROVENANCE.read_bytes()
     provenance = json.loads(provenance_raw)
-    archive = ROOT / provenance["archive"]["path"]
+    archive = ROOT / provenance["replay_archive"]["path"]
     archive_hash = sha(archive.read_bytes())
     harness_hash = sha(HARNESS.read_bytes())
     source_hash = lean_source_digest()
-    if archive_hash != "sha256:" + provenance["archive"]["sha256"]:
-        raise ValueError("Retained proof sources archive does not match its pinned digest")
+    if archive_hash != "sha256:" + provenance["replay_archive"]["sha256"]:
+        raise ValueError("Retained replay archive does not match its pinned digest")
     subjects, recorded, corpus_hash = retained_corpus(archive)
     for case, reference in zip(subjects, recorded):
         if (case["label"], case["mode"], sha(bytes.fromhex(case["raw_hex"]))) != (
@@ -122,6 +122,7 @@ def replay(lake, lean=None):
         "compiler_commit": compiler_commit,
         "lean_sources_sha256": source_hash,
         "archive_sha256": archive_hash,
+        "upstream_archive_sha256": "sha256:" + provenance["archive"]["sha256"],
         "corpus_sha256": corpus_hash,
         "source_manifest_sha256": sha(provenance_raw),
         "harness_sha256": harness_hash,

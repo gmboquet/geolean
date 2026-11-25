@@ -1,7 +1,0 @@
-import CanonicalSourceReplay
-import LegacyReceiptMigration
-
-#check GeoLean.CanonicalSourceFixture.well_keyed_object_reopens_under_the_same_limits
-#print axioms GeoLean.CanonicalSourceFixture.well_keyed_object_reopens_under_the_same_limits
-#check GeoLean.LegacyReceiptMigrationFixture.checked_migration_preserves_exact_original_scope
-#print axioms GeoLean.LegacyReceiptMigrationFixture.checked_migration_preserves_exact_original_scope

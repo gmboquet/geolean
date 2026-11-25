@@ -20,13 +20,13 @@ private def selected : Selection where
   workloadBytes := 184
 
 private def originals : Originals := ⟨
-  ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-PIL01/fixtures/registered.json"),
+  ⟨raw (include_str "../../fixtures/hydraulic_witness_applicability/registered.json"),
     "sha256:eb9311d90839d66e6dac6560d2fc49e635064e1875de1dae3fa1c7d17e97105d"⟩,
-  ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-PIL01/fixtures/endpoint.json"),
+  ⟨raw (include_str "../../fixtures/hydraulic_witness_applicability/endpoint.json"),
     "sha256:811ba463fefb1f36f7abce3771b7fdba7ad217cecb4af92926a72f2fbcdb909e"⟩,
-  ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-PIL01/fixtures/observer.json"),
+  ⟨raw (include_str "../../fixtures/hydraulic_witness_applicability/observer.json"),
     "sha256:7e6e5f565f1545fe1e0f089f909d679de021310fd7ab1e2cd02c72abefa7af2e"⟩,
-  ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-PIL01/fixtures/witness-v2.json"),
+  ⟨raw (include_str "../../fixtures/hydraulic_witness_applicability/witness-v2.json"),
     "sha256:eedd314dac6edceb55a2bfc7987a55877cb754e10d80a41af5c39639b4a9d948"⟩⟩
 
 private inductive Outcome where

@@ -1,7 +1,0 @@
-import ProofProgramScope
-
-set_option pp.universes false
-
-#check @GeoLean.ProofProgramScopeFixture.changed_digest_for_original_packet_is_refused
-
-#print axioms GeoLean.ProofProgramScopeFixture.changed_digest_for_original_packet_is_refused

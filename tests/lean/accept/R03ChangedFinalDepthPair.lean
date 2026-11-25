@@ -26,13 +26,13 @@ def baselineSelected : Selection where
   workloadBytes := 184
 
 def baselineOriginals : Originals where
-  protocol := ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-PIL01/fixtures/registered.json"),
+  protocol := ⟨raw (include_str "../../fixtures/hydraulic_witness_applicability/registered.json"),
     "sha256:eb9311d90839d66e6dac6560d2fc49e635064e1875de1dae3fa1c7d17e97105d"⟩
-  endpoint := ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-PIL01/fixtures/endpoint.json"),
+  endpoint := ⟨raw (include_str "../../fixtures/hydraulic_witness_applicability/endpoint.json"),
     "sha256:811ba463fefb1f36f7abce3771b7fdba7ad217cecb4af92926a72f2fbcdb909e"⟩
-  observation := ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-PIL01/fixtures/observer.json"),
+  observation := ⟨raw (include_str "../../fixtures/hydraulic_witness_applicability/observer.json"),
     "sha256:7e6e5f565f1545fe1e0f089f909d679de021310fd7ab1e2cd02c72abefa7af2e"⟩
-  witness := ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-PIL01/fixtures/witness-v2.json"),
+  witness := ⟨raw (include_str "../../fixtures/hydraulic_witness_applicability/witness-v2.json"),
     "sha256:eedd314dac6edceb55a2bfc7987a55877cb754e10d80a41af5c39639b4a9d948"⟩
 
 def changedSelected : Selection where
@@ -49,13 +49,13 @@ def changedSelected : Selection where
   workloadBytes := 188
 
 def changedOriginals : Originals where
-  protocol := ⟨raw (include_str "../../../release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/changed-run.json"),
+  protocol := ⟨raw (include_str "../../fixtures/flooding_final_depth/changed-run.json"),
     "sha256:d24d41c00e63b3c2219088290b0c9af2a61567a4c275247186af9f8182cae732"⟩
-  endpoint := ⟨raw (include_str "../../../release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/changed-endpoint.json"),
+  endpoint := ⟨raw (include_str "../../fixtures/flooding_final_depth/changed-endpoint.json"),
     "sha256:cffb06daa8074d071fdc2e7e82f8dd2fc5448cca766ab5ad754f0cf125debe14"⟩
-  observation := ⟨raw (include_str "../../../release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/changed-observer.json"),
+  observation := ⟨raw (include_str "../../fixtures/flooding_final_depth/changed-observer.json"),
     "sha256:cb42de01a51cb01df3524528b0739d7173641d30a6e49c4dcb2934bac643935d"⟩
-  witness := ⟨raw (include_str "../../../release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/changed-witness-v2.json"),
+  witness := ⟨raw (include_str "../../fixtures/flooding_final_depth/changed-witness-v2.json"),
     "sha256:e8be208c6008341387724ebfeb947f989ecc388245a0586f025a87c3bd541981"⟩
 
 def approved (planPin : String) : Approved :=
@@ -64,9 +64,9 @@ def approved (planPin : String) : Approved :=
 
 def documents (plan : Original) : Documents where
   plan := plan
-  targetMap := ⟨raw (include_str "../../../release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/target-map.json"),
+  targetMap := ⟨raw (include_str "../../fixtures/flooding_final_depth/target-map.json"),
     "sha256:4312579c73450f2a3c8d101c518a0faded148e9d3bc77f0f024fed6f13c9b2b9"⟩
-  equations := ⟨raw (include_str "../../../release/formal-handoffs/GL-PILOT-FLOODING-R03/fixtures/fixture-equations.txt"),
+  equations := ⟨raw (include_str "../../fixtures/flooding_final_depth/fixture-equations.txt"),
     "sha256:3d53dbe3605cf5b99fdfb6702a87286b8f40062a3a712752b566d15abb1fb553"⟩
 
 inductive Outcome where

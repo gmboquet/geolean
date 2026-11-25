@@ -5,7 +5,7 @@ namespace GeoLean.Flooding.R01.GroundwaterDirections.OriginalFixture
 open GeoLean.Validation.SharedBiasOriginals (Document)
 
 private def inputs : System.FilePath :=
-  "release/formal-handoffs/GL-PILOT-FLOODING-R01/fixtures"
+  "tests/fixtures/flooding_groundwater_directions"
 
 private def read (file pin : String) : IO Document := do
   let raw ← IO.FS.readBinFile (inputs / file)

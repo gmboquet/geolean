@@ -17,10 +17,6 @@ The numerical errors and output centers come from the retained producer.
 The replay verifies each recomputed stage and readout against the new
 publication.
 
-This fixture supplies local GeoLean evidence for the six-document proof
-interface. SciCert candidate delivery, independent host approval, and
-full inverse-UQ replay remain separate work-plan dependencies.
-
-The [local replay record](../../../release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-registered-publication.json)
-identifies each original document, the generated proof and compiled object,
-and the eight named axiom results.
+The [registered FEM replay](../../../docs/proof-environment.md#registered-fem-and-trajectory-publication)
+checks these six documents. Candidate qualification requires the applicable
+original inputs, approved environment, and downstream evidence.
