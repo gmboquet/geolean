@@ -1,0 +1,160 @@
+{
+  "checked_original_fixture": {
+    "first_exact_transfer": "100/1",
+    "second_rebased_exact_transfer": "1/2",
+    "selector": "The second exact reference step starts from the admitted first exact state. The submitted candidate residual and its existing discrepancy stay distinct."
+  },
+  "depends_on": [
+    "GL-W41-PIL01-SCOPE"
+  ],
+  "format": "geolean-implicit-phase-exact-transferred-amount/1",
+  "native_archive": {
+    "bytes": 105162,
+    "members": {
+      "lean/GeoLean/General/ImplicitPhaseTransferAmount.lean": {
+        "bytes": 940,
+        "sha256": "sha256:57a1e740b33bbf2d4367df4cfecca47ee5770f0c5239534d47d7a482d5c0dc94"
+      },
+      "proofs/ImplicitExactTransferFixture.lean": {
+        "bytes": 1563,
+        "sha256": "sha256:948a90db2a4c044582fb86bc5510868a1bf39d7e3c3c5e42eb2641901bdb6073"
+      },
+      "proofs/ImplicitExactTransferFixture.olean": {
+        "bytes": 65216,
+        "sha256": "sha256:5b62b4316e66c01971d6e1eef6c94cf4d63355f3398d70c9ebc08d9c3c72a243"
+      },
+      "proofs/ImplicitPhaseTransfer.lean": {
+        "bytes": 5956,
+        "sha256": "sha256:c94358bf98be932ac76eda4a991bd143a9052f235277f55b8f5cd60e3d9e4b11"
+      },
+      "proofs/ImplicitPhaseTransfer.olean": {
+        "bytes": 153016,
+        "sha256": "sha256:2df1d9730ed4656196a1b16a0eec56784900212d39176a4ad9319187956c3f2e"
+      },
+      "proofs/ImplicitPhaseTransferAmount.olean": {
+        "bytes": 130032,
+        "sha256": "sha256:a5b7bd417845c8e2791834c01e46695c61148e1192bda660227ed207045a39e5"
+      },
+      "proofs/transfer-baseline.log": {
+        "bytes": 1636,
+        "sha256": "sha256:479291ca544a74b2713e2cbdc27f58c20fddbcbdc7af834530346fcf9a1a4bca"
+      },
+      "proofs/transfer-fixture.log": {
+        "bytes": 361,
+        "sha256": "sha256:66d1dd12b0f15ac46d6c279901801492ccbae213306ebeff508db759ead3d736"
+      }
+    },
+    "path": "release/formal-handoffs/GL-W41-PIL01/exact-phase-transfer-native-evidence.tar.gz",
+    "sha256": "sha256:038cd85f8dc36a3ea9b087045538e2b2ec207df1c21da7cc205be3202091600c"
+  },
+  "next": {
+    "obligation": "Pin the exact two original scheduled requests and candidate masses and independently calculate both complete implicit residuals, transferred masses and propagated 1/100 amounts around the switched exact reference.",
+    "task": "GL-W41-PIL01-FIXTURE-POSITIVE"
+  },
+  "remaining": [
+    "A domain-approved operational phase model, clock/event semantics and installed original inputs.",
+    "Discretization, roundoff, field validity, nonlinear iteration and resource premises remain explicit.",
+    "Other stiff, constrained and switching pilot methods need separate applicability and error proofs.",
+    "The local typed fixture establishes exact backward Euler algebra. A selected installed model, independently approved clock and schedule, original candidate and measured resources remain necessary for operational qualification.",
+    "Continuum discretization, roundoff, nonlinear solver suitability, and physical model applicability require their own evidence. Candidate-specific W09, W10 and W12 handoff scopes must match the selected originals."
+  ],
+  "reproduction": {
+    "baseline_named_axioms": {
+      "GeoLean.ImplicitPhaseTransferFixture.consecutive_switch_steps_are_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.stiff_step_has_exact_nonnegative_conservative_update": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.switched_second_step_propagates_first_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build": "lake build +GeoLean.General.ImplicitPhaseTransferAmount",
+    "environment": {
+      "compiler": {
+        "bytes": 49968,
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "lake_lock": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "manifest": {
+        "bytes": 9399755,
+        "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      }
+    },
+    "fixture": "Compile the retained proofs/ImplicitPhaseTransfer.lean with lean -j 1 --root=proofs -o proofs/ImplicitPhaseTransfer.olean proofs/ImplicitPhaseTransfer.lean. Prepend proofs to LEAN_PATH and compile proofs/ImplicitExactTransferFixture.lean with the same flags.",
+    "named_axioms": {
+      "GeoLean.General.ImplicitPhaseTransferAmount.exact_transfer": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ImplicitExactTransferFixture.first_original_transfer": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ImplicitExactTransferFixture.second_original_reference_transfer": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "network": "disabled"
+  },
+  "result": "The exact donor loss and exact recipient gain both equal the nonnegative amount (finish \u2212 start) \u00d7 rate \u00d7 exact post-step donor from the admitted discrete conservation and implicit equation.",
+  "retained_original_fixture": {
+    "bytes": 5956,
+    "path": "tests/lean/accept/ImplicitPhaseTransfer.lean",
+    "sha256": "sha256:c94358bf98be932ac76eda4a991bd143a9052f235277f55b8f5cd60e3d9e4b11"
+  },
+  "scope": {
+    "bytes": 7258,
+    "path": "release/formal-handoffs/GL-W41-PIL01/local-original-implicit-phase-scope.json",
+    "revision": "2a4d45ecf51035723fa6cd151cf4bb0a9f0c3269",
+    "sha256": "sha256:cc72b01ff1e281b75aed7fb9e2b39044f1f6c2d0e902812af37dd1a97c5a4f1e"
+  },
+  "source": {
+    "bytes": 940,
+    "path": "lean/GeoLean/General/ImplicitPhaseTransferAmount.lean",
+    "sha256": "sha256:57a1e740b33bbf2d4367df4cfecca47ee5770f0c5239534d47d7a482d5c0dc94"
+  },
+  "task": "GL-W41-PIL01-CHANGE-01",
+  "unchanged_audited_module": {
+    "bytes": 685088,
+    "sha256": "sha256:b4ab979c138f351eb92fb255aa70a393393f68afd73d2be59a947a2f0a78a615"
+  }
+}
