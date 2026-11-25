@@ -1,0 +1,161 @@
+{
+  "depends_on": [
+    "GL-W42-A03-SCOPE"
+  ],
+  "expected": {
+    "coverage": "1/2",
+    "covered_worlds": [
+      "false"
+    ],
+    "exact_upper_endpoint_is_included": true,
+    "interval_by_world": {
+      "false": [
+        "1/1",
+        "5/2"
+      ],
+      "true": [
+        "-3/4",
+        "3/4"
+      ]
+    },
+    "numeric_radius": "5/8",
+    "total_radius": "3/4"
+  },
+  "fixture": {
+    "bytes": 1552,
+    "path": "release/formal-handoffs/GL-W42-A03/fixtures/RefinedQoIExactPositive.lean",
+    "sha256": "sha256:c43520ee8c5b3df3f48160dd6eb014198dc7e71e69f92a1c57e862ac5d3e5709"
+  },
+  "format": "geolean-refinement-qoi-exact-positive-fixture/1",
+  "independent_check": "Exact Python Fraction arithmetic recomputed both adjacent differences, final-mesh tail, original solver radius, actual favorable-world reporting difference, both intervals and the sum of the selected probability atoms in the exact covered set.",
+  "input_contract": "geolean-refinement-qoi-coverage/1",
+  "kind": "finite_development_fixture",
+  "local_verification": {
+    "command": "Extract the previous native/positive object from the original refinement archive. In the pinned Lake environment prepend native/positive to LEAN_PATH and run lake env lean -j 1 --root=release/formal-handoffs/GL-W42-A03/fixtures -o RefinedQoIExactPositive.olean release/formal-handoffs/GL-W42-A03/fixtures/RefinedQoIExactPositive.lean.",
+    "compiled_fixture": {
+      "bytes": 107120,
+      "sha256": "sha256:62af57c1cccabe35b4de0e48e44ec0e67356c6b81d188522bd2554875374645c"
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "environment": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "named_axioms": {
+      "RefinedQoIExactPositive.exact_interval_event": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RefinedQoIExactPositive.exact_same_law_probability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "network": "disabled",
+    "observed": "The exact reported closed-interval event is the singleton false and the retained law gives that event precisely one-half mass."
+  },
+  "next": {
+    "one_field_control": "Set only the selected terminal-radius submission to zero. Hold the original fine mesh value, target, solver, law and all other radii fixed. Require both independent selection refusal and failure of the terminal numerical premise.",
+    "task": "GL-W42-A03-FIXTURE-NEGATIVE"
+  },
+  "original_typed_input": {
+    "law": {
+      "atom_mass": {
+        "false": "1/2",
+        "true": "1/2"
+      },
+      "numerical_failure_budget": "0/1",
+      "numerical_good": [
+        "false",
+        "true"
+      ],
+      "statistical_failure_budget": "1/2",
+      "statistical_good": [
+        "false"
+      ]
+    },
+    "selection": {
+      "law": {
+        "ordinal": 43,
+        "role": "two-outcome-law"
+      },
+      "mesh_levels": [
+        {
+          "ordinal": 31,
+          "role": "coarse-mesh"
+        },
+        {
+          "ordinal": 37,
+          "role": "medium-mesh"
+        },
+        {
+          "ordinal": 41,
+          "role": "fine-mesh"
+        }
+      ],
+      "procedure": {
+        "ordinal": 47,
+        "role": "registered-observation-procedure"
+      },
+      "quantity": {
+        "ordinal": 29,
+        "role": "original-discharge-qoi"
+      },
+      "radii": {
+        "adjacent": [
+          "1/4",
+          "1/8"
+        ],
+        "solver": "1/8",
+        "statistical": "1/8",
+        "terminal": "1/8"
+      },
+      "scientific_context": {
+        "ordinal": 23,
+        "role": "original-scientific-model"
+      }
+    },
+    "trace": {
+      "mesh_values": [
+        "2/1",
+        "9/4",
+        "19/8"
+      ],
+      "reported": {
+        "false": "7/4",
+        "true": "0/1"
+      },
+      "solver": "15/8",
+      "target": "5/2"
+    }
+  },
+  "preceding_interval_proof": {
+    "bytes": 4591,
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-interval.json",
+    "revision": "5f9b95da80557ed377af5ee2b136b729bffaae4c",
+    "sha256": "sha256:af897c13f4f52275b35b0261f9484642f67c297859efa099216255346ad67046"
+  },
+  "remaining": [
+    "Approved exact installed original refinement outputs, solver and tail proofs, scientific QoI, procedure and actual law.",
+    "Independent coverage premises and candidate bindings for each error contribution.",
+    "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+  ],
+  "task": "GL-W42-A03-FIXTURE-POSITIVE",
+  "typed_input_archive": {
+    "bytes": 7049472,
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-artifacts.tar.gz",
+    "sha256": "sha256:59b838680b424744113d53c64ccd9a41c46a41f98a79cf5eb3e5dd0bce44a09e"
+  },
+  "typed_input_member": {
+    "bytes": 764,
+    "member": "fixtures/local-selection-projection.json",
+    "sha256": "sha256:e1c2bd5b44fb46f0bce059bd567bf20a139b5122eac80d5113ad42ba961824cd"
+  }
+}
