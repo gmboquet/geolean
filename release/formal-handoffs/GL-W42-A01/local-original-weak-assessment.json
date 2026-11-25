@@ -1,0 +1,151 @@
+{
+  "depends_on": [
+    "GL-W42-A01-SCOPE"
+  ],
+  "format": "geolean-original-fem-weak-assessment/1",
+  "native_archive": {
+    "bytes": 258607,
+    "members": {
+      "lean/GeoLean/FEM/OriginalWeakAssessment.lean": {
+        "bytes": 1962,
+        "sha256": "sha256:c97ea318743f8104b4d060dc671fcd1f895256888ad81072ed57bbe902338963"
+      },
+      "proofs/OriginalFEMWeakSolution.lean": {
+        "bytes": 6690,
+        "sha256": "sha256:ce933c1d57f39d8cfc9092ffeb794ae685c70a45888caffbc345fe4014831420"
+      },
+      "proofs/OriginalFEMWeakSolution.olean": {
+        "bytes": 219264,
+        "sha256": "sha256:7773c73ccea99eac34dd98764d3b991b9dadfe4bec67368d2e887547296549b1"
+      },
+      "proofs/OriginalWeakAssessment.olean": {
+        "bytes": 450464,
+        "sha256": "sha256:25a4587a243c4df6b7ba7b6f72cb32b3343e5b000a26170a4e505d7b8a36f959"
+      },
+      "proofs/WeakAssessmentFixture.lean": {
+        "bytes": 972,
+        "sha256": "sha256:3bb51879ad85061de70a747f404b6e5b24d18f67ff5751c22ad26a86d818f86f"
+      },
+      "proofs/WeakAssessmentFixture.olean": {
+        "bytes": 132200,
+        "sha256": "sha256:bc9365f968f8070152ac93c61f5860a6fbfdd2b28d962aaffa7260435b128410"
+      },
+      "proofs/value-fixture.log": {
+        "bytes": 236,
+        "sha256": "sha256:153ee0e22a8cf712eb089a6340c59da81dc383c89b9793816d843b509d4333a0"
+      },
+      "proofs/value-original.log": {
+        "bytes": 992,
+        "sha256": "sha256:545788acca8d8c42314390ca5ad39564777d34d0e4c304e2d6aa82814a757925"
+      }
+    },
+    "path": "release/formal-handoffs/GL-W42-A01/original-weak-assessment-native-evidence.tar.gz",
+    "sha256": "sha256:7748e05d197c70b68190d242b7e5a7fa0bac30421a7d7629eeebf45ee15afd93"
+  },
+  "next": {
+    "obligation": "Select the exact two original unit-triangle documents and independently integrate the rational flux residual, then confirm the unchanged decoder and requested enclosure.",
+    "task": "GL-W42-A01-FIXTURE-POSITIVE"
+  },
+  "original_fixture": {
+    "bytes": 6690,
+    "path": "tests/lean/accept/OriginalFEMWeakSolution.lean",
+    "sha256": "sha256:ce933c1d57f39d8cfc9092ffeb794ae685c70a45888caffbc345fe4014831420"
+  },
+  "original_local_fixture": {
+    "diffusion": "2/1",
+    "diffusion_scaled_squared_residual": "3/16",
+    "dimension": 2,
+    "exact_squared_residual": "3/8",
+    "load": "3/1",
+    "requested_energy_radius": "1/2"
+  },
+  "remaining": [
+    "The local result is the exact independently declared positive-diffusion unit triangle with zero boundary candidate and the selected finite flux witness. Other boundary conditions, meshes, materials and installed scientific scopes require corresponding verified originals.",
+    "The selected installed request, resource evidence and compatible candidate-bound W41-A01 and W38-A01 handoffs remain outstanding."
+  ],
+  "reproduction": {
+    "baseline_named_axioms": {
+      "GeoLean.OriginalFEMWeakSolutionFixture.computed_original_residual_and_requested_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.exact_original_packet_and_claim_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.independently_declared_load_has_unique_weak_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build": "lake build +GeoLean.FEM.OriginalWeakAssessment",
+    "environment": {
+      "compiler": {
+        "bytes": 49968,
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "lake_lock": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "manifest": {
+        "bytes": 9399755,
+        "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      }
+    },
+    "fixture": "Compile proofs/OriginalFEMWeakSolution.lean with lake env lean -j 1 --tstack=65536 --root=proofs -o proofs/OriginalFEMWeakSolution.olean proofs/OriginalFEMWeakSolution.lean. Prepend that directory to LEAN_PATH and compile proofs/WeakAssessmentFixture.lean with the same flags.",
+    "named_axioms": {
+      "GeoLean.FEM.OriginalWeakAssessment.checked_weak_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "WeakAssessmentFixture.same_original_weak_value_and_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "network": "disabled"
+  },
+  "result": "The exact original packet and independent request establish one selected model, a realized state of its original candidate, the actual unique weak solution, its energy difference from that state, and the exact recomputed diffusion-scaled squared residual. The theorem chooses the weak solution using the checked geometry and stability premises.",
+  "scope": {
+    "bytes": 6465,
+    "path": "release/formal-handoffs/GL-W42-A01/local-original-weak-fem-scope.json",
+    "revision": "421ba70dc9eda9ef734ad78f7240e874c9e08ceb",
+    "sha256": "sha256:092b2f8c9bce72e6c45ee3ba27d6b5b4d45be0e30e0a1202d761239aaca55017"
+  },
+  "source": {
+    "bytes": 1962,
+    "path": "lean/GeoLean/FEM/OriginalWeakAssessment.lean",
+    "sha256": "sha256:c97ea318743f8104b4d060dc671fcd1f895256888ad81072ed57bbe902338963"
+  },
+  "task": "GL-W42-A01-CHANGE-01",
+  "unchanged_source_wire_object": {
+    "bytes": 1066384,
+    "sha256": "sha256:041b70ad838e7a6712a80843a66e1faf83cd91a06be96d008f79862bb922621c"
+  }
+}
