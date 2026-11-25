@@ -1,4 +1,4 @@
-import GeoLean.Statistics.E2EChronologyObservations
+import GeoLean.Scientific.ChronologyTargetReplay
 
 namespace GeoLean.OriginalChronologyTargetsFixture
 open GeoLean.Statistics.E2EChronologyObservations EpochFrame
@@ -59,7 +59,8 @@ theorem original_target_supports :
   | some dates =>
     have replayed := accepted
     unfold decoded at replayed
-    obtain ⟨_, ordered, supports⟩ := replayOriginalCoordinates_support replayed
+    obtain ⟨_, _, _, _, _, ordered, supports⟩ :=
+      GeoLean.Scientific.ChronologyTargetReplay.replayOriginalCoordinates_projection_and_support replayed
     exact ⟨dates, rfl, ordered, fun date present => (supports date present).2⟩
 
 #print axioms original_roster_exact
