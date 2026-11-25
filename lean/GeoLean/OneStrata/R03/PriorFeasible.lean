@@ -1,5 +1,6 @@
 import GeoLean.OneStrata.R03.PriorContradiction
 import GeoLean.OneStrata.R03.PriorProjection
+import GeoLean.OneStrata.R03.PooledBlocks
 
 /-! Reconstruct each feasible R03 ablation from the selected original
 section, registered chart, weights and prior. The grouped optimum is
@@ -12,6 +13,7 @@ open GeoLean.Proof.OneStrataRegisteredChart (Chart literalAt)
 open PriorContradiction (AblationRequest Originals CheckedInputs CheckedEnvelope EnvelopeFields ablationFields? ablationLimits
   bindInputs calendarDomain effective roster?)
 open PriorProjection (Group Row Feasible costChange squaredChange)
+open PooledBlocks (position?)
 
 inductive Variant where
   | independentMonotone
@@ -117,11 +119,6 @@ structure CertificateRow where
   lower : Constraint
   upper : Constraint
 
-private def position? (value : Value) : Option Nat := do
-  let position ← Fields.natural? 4096 value
-  guard (0 < position)
-  return position
-
 private def constraint? (value : Value) : Option Constraint := do
   let fields ← Fields.object? ["position", "multiplier"] value
   return ⟨← fields.lookup "position" >>= position?, ← fields.lookup "multiplier" >>= Fields.rational? 8192⟩
@@ -140,6 +137,7 @@ structure Published where
   ages : List (Nat × ℚ)
   loss : ℚ
   certificate : List CertificateRow
+  blocks : List PooledBlocks.Block
 
 def published? (variant : Variant) : EnvelopeFields → Option Published := fun (envelope, ablation) => do
   let order ← envelope.lookup "ordered_positions" >>= Fields.array? position?
@@ -147,13 +145,12 @@ def published? (variant : Variant) : EnvelopeFields → Option Published := fun 
     "ages_bp_years", "blocks", "weighted_squared_loss_bp_years2", "optimality_certificate"]
   literalAt fields "status" "EXACT_PROJECTION"
   let .null ← fields.lookup "contradiction" | none
-  let .array _ ← fields.lookup "blocks" | none
   return ⟨order, ← fields.lookup "ages_bp_years" >>= roster? (Fields.rational? 8192),
     ← fields.lookup "weighted_squared_loss_bp_years2" >>= Fields.rational? 8192,
-    ← fields.lookup "optimality_certificate" >>= Fields.array? row?⟩
+    ← fields.lookup "optimality_certificate" >>= Fields.array? row?,
+    ← fields.lookup "blocks" >>= Fields.array? PooledBlocks.block?⟩
 
-/-- The projection certificate is checked against original points below. The
-producer's pooled-block display and other variants have separate obligations. -/
+/-- Decode the selected projection's certificate and pooled display. -/
 def report? (variant : Variant) (requestPin priorPin sectionRequestPin : String) (producer : Request)
     (chart : Chart) (domain : Interval) (value : Value) : Option Published :=
   ablationFields? requestPin priorPin sectionRequestPin producer chart domain value >>= published? variant
@@ -177,6 +174,9 @@ def projection? (groups : List DepthGroup) (published : Published) : Option (Lis
   guard (loss = published.loss)
   return rows
 
+def blockPieces (groups : List DepthGroup) (rows : List Row) : List PooledBlocks.Piece :=
+  (groups.zip rows).map fun (group, row) => ⟨group.members.map WeightedPoint.position, row.fitted, group.moments⟩
+
 structure Checked {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits)
     (original : Originals) (variant : Variant) where
@@ -191,6 +191,7 @@ structure Checked {hash selected request sectionRaw service limits}
     original.report ablationLimits = some published
   projectionRead : projection? groups published = some rows
   accepts : PriorProjection.accepts (groups.map DepthGroup.moments) rows = true
+  blocks : PooledBlocks.Checked (blockPieces groups rows) published.blocks
 
 def checkEnvelope {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits)
@@ -201,7 +202,8 @@ def checkEnvelope {hash selected request sectionRaw service limits}
     (groups? variant inputs.ablation producer.producer.domain inputs.windows producer.observed.positions).attach
   let ⟨rows, projectionRead⟩ ← (projection? groups published).attach
   if accepts : PriorProjection.accepts (groups.map DepthGroup.moments) rows = true then
-    return ⟨inputs, groups, published, rows, groupsRead, reportRead, projectionRead, accepts⟩
+    let blocks ← PooledBlocks.check (blockPieces groups rows) published.blocks
+    return ⟨inputs, groups, published, rows, groupsRead, reportRead, projectionRead, accepts, blocks⟩
   else none
 
 def check {hash selected request sectionRaw service limits}
@@ -222,7 +224,17 @@ theorem Checked.optimal {hash selected request sectionRaw service limits}
         0 ≤ squaredChange checked.rows ages ∧ squaredChange checked.rows ages ≤ costChange checked.rows ages :=
   PriorProjection.checkedOptimal checked.accepts
 
+/-- The original reported blocks are exactly described by a partition of
+the checked, consecutive original depth groups and their certified ages. -/
+theorem Checked.pooled_blocks {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits}
+    {original : Originals} {variant : Variant} (checked : Checked producer original variant) :
+    checked.blocks.partition.flatten = blockPieces checked.groups checked.rows ∧
+      checked.blocks.partition.mapM PooledBlocks.describe = some checked.published.blocks :=
+  ⟨checked.blocks.covers, checked.blocks.displays⟩
+
 #print axioms Checked.optimal
+#print axioms Checked.pooled_blocks
 #print axioms DepthGroup.loss_difference
 
 end GeoLean.OneStrata.R03.PriorFeasible

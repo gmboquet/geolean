@@ -31,11 +31,24 @@ def splitDepth := fixture (include_str "../../fixtures/onestrata-r03-prior-feasi
 def changedDisplay := fixture
   (include_str "../../fixtures/onestrata-r03-published-positions/changed-adjusted-display.json")
   "sha256:c55a70b4b9ea62ee9e23dbcc01326a95f48b239b119f380cf46219c7151d1526"
+def pooledSection := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/section.json")
+  "sha256:c892610ac2dcc328c4ffec30250556879034f50e58c38dcb1db805519703b467"
+def pooledSectionRequest := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/section-request.json")
+  "sha256:c24a2fb13f5dc49707eb36f501c91db395e1c0f17c61eaf7b38ec52c27a6761a"
+def pooledAblationRequest := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/ablation-request.json")
+  "sha256:47fac614cb0235bc57b75a18aeadaecf28839ccc49258601d5ec6ab58015f961"
+def pooled := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/pooled.json")
+  "sha256:f8ca876bdd3809abac64d2125489e2e89d556db595dc99a1347a6762f88bd523"
+def changedSummary := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/changed-summary.json")
+  "sha256:2bb5fc7e9ffd9956accf5c62292d094c87682b000ef15cd3de64f4c30e8eda3a"
+def splitCoincident := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/split-coincident.json")
+  "sha256:6712d9040a8a6c0722c22d559e3bbdd86817ace697c957dd853e9f9ed1fb535b"
 
 /-- The synthetic hasher admits only the SHA-256-measured fixture bytes. -/
 def hashKnown (raw : List UInt8) : String :=
   (([sectionRequest, originalSection, service, ablationRequest, prior, feasible,
-    changedRequest, changedWeight, splitDepth, changedDisplay].find?
+    changedRequest, changedWeight, splitDepth, changedDisplay,
+    pooledSection, pooledSectionRequest, pooledAblationRequest, pooled, changedSummary, splitCoincident].find?
       fun item => item.1 == raw).map Prod.snd).getD ""
 
 def producer := GeoLean.Proof.OneStrataUseSource.bind hashKnown sectionRequest.2
@@ -123,7 +136,39 @@ def displayedCoincident := do
 #guard (replay ablationRequest changedDisplay .priorOnly).isSome
 #guard (unifiedFeasible changedDisplay).isNone
 
+def pooledProducer := GeoLean.Proof.OneStrataUseSource.bind hashKnown pooledSectionRequest.2
+  pooledSectionRequest.1 pooledSection.1 service.1 ⟨4194304, 32, 100000, 4096⟩
+
+def pooledReport (report : Fixture) := do
+  let selected ← pooledProducer
+  let checked ← PriorReport.check selected (originals pooledAblationRequest report)
+  let blocks := checked.independent.published.blocks
+  let first ← blocks.head?
+  return (checked.independent.blocks.partition.map List.length,
+    blocks.map PooledBlocks.Block.positions, first.age, first.weight,
+    first.weightedTarget, first.lower, first.upper)
+
+-- The first pool spans two depths, one of which contains two positions.
+#guard pooledReport pooled == some ([2, 1], [[4, 2, 3], [1]], 652500, 6, 3915000, 1000, 1001000)
+
+def pooledCertificateOnly (report : Fixture) := do
+  let producer ← pooledProducer
+  let inputs ← PriorContradiction.bindInputs producer (originals pooledAblationRequest report)
+  let envelope ← inputs.readEnvelope
+  let published ← (envelope.select (published? .independentMonotone)).map Subtype.val
+  let groups ← groups? .independentMonotone inputs.ablation producer.producer.domain
+    inputs.windows producer.observed.positions
+  let rows ← projection? groups published
+  return PriorProjection.accepts (groups.map DepthGroup.moments) rows
+
+-- Both changes keep the same feasible optimum and alter only its block display.
+#guard pooledCertificateOnly changedSummary == some true
+#guard (pooledReport changedSummary).isNone
+#guard pooledCertificateOnly splitCoincident == some true
+#guard (pooledReport splitCoincident).isNone
+
 #print axioms Checked.optimal
+#print axioms Checked.pooled_blocks
 #print axioms DepthGroup.loss_difference
 #print axioms PriorReport.Checked.original_report
 #print axioms PriorReport.Checked.original_positions
