@@ -123,8 +123,8 @@ private def nonDominantPacket := eval% (originalPacket.replace matrixValues nonD
 private def nonDominantRequest := eval% (originalRequest.replace matrixValues nonDominantValues)
 private def foreignPacket := eval% (originalPacket.replace matrixValues foreignValues)
 private def foreignRequest := eval% (originalRequest.replace matrixValues foreignValues)
-private def understatedPacket :=
-  eval% (originalPacket.replace r#""upper":"1/2""# r#""upper":"3/8""#)
+private def understatedPacket : String :=
+  include_str "../../fixtures/solver_replay/fixed-spd-understated-residual-packet.json"
 
 theorem asymmetric_original_refused :
     check asymmetricPacket asymmetricRequest = .error .numerical := by decide +kernel
