@@ -157,6 +157,11 @@ theorem original_two_axis_region_volumes :
   · convert geometry.2.2 using 1
     norm_num [declaration, Declaration.chart, chart, Chart.physicalVolume, Chart.absoluteJacobian, Matrix2.det]
 
+theorem original_two_axis_image_uses_exact_inverse :
+    let region := rectangle.realRegion (dimension := 2) rfl
+    declaration.chart.realMapFin '' region = declaration.chart.realInverseMapFin ⁻¹' region :=
+  (originalChart.rectangle_inverse_image original_two_axis_rectangle_admitted rfl).2
+
 private def frame3 : CoordinateFrame := ⟨⟨"reference-frame-three", 0⟩, "reference", 3⟩
 private def domain3 : Domain := ⟨⟨"trial-domain-three", 0⟩, frame3, "trial-region-three", .none⟩
 private def rectangle3 : RectangularDomain frame3 := ⟨![0, 0, 0], ![2, 1, 3], by decide +kernel⟩
@@ -329,6 +334,7 @@ theorem three_axis_original_weak_form_has_value_eighty_four :
 #print axioms actual_field_derivative_on_original_chart
 #print axioms original_two_axis_rectangle_admitted
 #print axioms original_two_axis_region_volumes
+#print axioms original_two_axis_image_uses_exact_inverse
 #print axioms original_three_axis_rectangle_admitted
 #print axioms original_three_axis_region_volumes
 #print axioms wrong_reported_source_volume_refused
