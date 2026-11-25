@@ -1,0 +1,80 @@
+{
+  "archived_inputs": [
+    {
+      "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/changed-center.json",
+      "sha256": "sha256:53b2bec093a0359db12ed246c0cf3cf95bf24446ac6294f4a001a1eabb9c70fb"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/program.json",
+      "sha256": "sha256:076166d439d9f2751f43cd2eef47746876a5b9f9f1d209e3ba67229d27a5a9b2"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/report.json",
+      "sha256": "sha256:563112162a1cfcbc219770824a48be1ecc4188db12958b6c2d985a0f3484cae6"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/request.json",
+      "sha256": "sha256:2d56015d3db4c9507dccbc17116ddc527f8f88a7dd4058fed6de441b6300e413"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-A01/mean-report-originals/tightened-radius.json",
+      "sha256": "sha256:bf4378d7f3f25a015f08b4581faee20be9a9998d5a70c98950d4a1fe2c8702cf"
+    }
+  ],
+  "candidate_revision": "754bcdf77925c90fb92162e6ab750866dfc67450",
+  "consumer_open_record": {
+    "path": "release/formal-handoffs/GL-W39-A01/local-consumer-candidate.json",
+    "sha256": "sha256:036754d5f5187b01fc7afe5cc3c488ee28561ee257482a0e94ff4b9c52b6c11f"
+  },
+  "editable_source": {
+    "path": "lean/GeoLean/Language/ProofProgram.lean",
+    "sha256": "sha256:4ac34e937ff563ee909865016d969061f049f01394e139e8c4029a66257eafc9"
+  },
+  "existing_language_entry": "GeoLean.Language.ProofProgram.closed_solver_mean_root",
+  "format": "geolean-selected-proof-scope/1",
+  "next": "GL-W39-A01-CHANGE-01",
+  "prior_scoped_audit": {
+    "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-audit.json",
+    "sha256": "sha256:49046f885ea9f2608b259d8617d36e7f44e87703d9797bd900f1421da7d0e259"
+  },
+  "remaining_premises": [
+    "The receiving SciCert path must select the exact installed report bytes, separate host-approved proof request and authenticated digest provider on one candidate.",
+    "The realized report only follows under its explicit typed procedure premise. Actual observations, acquisition law and application coverage require separately reviewed scientific originals."
+  ],
+  "required_input_contracts": [
+    "scicert-proof-program/0.5",
+    "scicert-proof-request/0.5",
+    "scicert-mean-report-claim/0.1",
+    "mean-report/v1"
+  ],
+  "requirement": "W39-A01",
+  "selected_obligation": {
+    "name": "selected_root_denotation",
+    "owner": "GeoLean.Language.ProofProgram",
+    "selected_instance": {
+      "active_assumptions": [
+        {
+          "digest": "sha256:f3100f9f18a81f457ec4248bbdaaac140ed1b045292e9a270ae5b38d8bbb8c4f",
+          "kind": "assumption",
+          "schema_version": "0.5"
+        }
+      ],
+      "center": "1/2",
+      "denotation": "GeoLean.Statistics.MeanReport.Claim.denotation",
+      "expected_root": {
+        "digest": "sha256:da147e57f339a93068afb3d1833ac78917db4043e8ae2405c24e9bfa9d61bbe6",
+        "kind": "certificate",
+        "schema_version": "0.5"
+      },
+      "radius": "2",
+      "root": "GeoLean.Proof.Program.Atom.meanReport",
+      "source": "sha256:076166d439d9f2751f43cd2eef47746876a5b9f9f1d209e3ba67229d27a5a9b2",
+      "values": [
+        "1/4",
+        "3/4"
+      ]
+    },
+    "statement": "Every admitted replay reconnects the separately parsed original proof request with the exact requested root from the original submitted graph. The originally selected assumptions justify the denotation of that same typed root."
+  },
+  "task": "GL-W39-A01-SCOPE"
+}
