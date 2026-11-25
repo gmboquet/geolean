@@ -153,6 +153,11 @@ theorem proof_consumer_profile_version_mismatch_refused :
       originalBoundProof).isNone = true := by
   decide +kernel
 
+theorem matching_foreign_profile_version_still_refused :
+    let unreviewed := {exactConsumer with consumer := {contract with version := "1.0.1"}}
+    (bindCheckedConsumer unreviewed unreviewed originalBoundProof).isNone = true := by
+  decide +kernel
+
 #print axioms same_review_admits_both_profile_origins
 #print axioms same_checked_review_is_returned_for_both_origins
 #print axioms changed_original_profile_semantics_refused
@@ -167,5 +172,6 @@ theorem proof_consumer_profile_version_mismatch_refused :
 #print axioms answer_slot_mismatch_refused
 #print axioms alternate_true_typed_target_refused
 #print axioms proof_consumer_profile_version_mismatch_refused
+#print axioms matching_foreign_profile_version_still_refused
 
 end GeoLean.OriginIndependentProfileFixture
