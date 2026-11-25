@@ -40,6 +40,7 @@ import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Scientific.PhysicalChartReplay
 import GeoLean.General.TemporalAverageSource
+import GeoLean.Scientific.TemporalSupport
 import GeoLean.Scientific.VariationalTargetSource
 import GeoLean.Scientific.VariationalTransportSource
 import GeoLean.Scientific.NormSource

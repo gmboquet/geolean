@@ -1,4 +1,5 @@
 import GeoLean.General.TemporalAverageSource
+import GeoLean.Scientific.TemporalSupport
 import Mathlib.MeasureTheory.Measure.Dirac
 
 namespace GeoLean.TemporalTargetSourceFixture
@@ -246,6 +247,15 @@ private def windowCE : Target := {window with axis := some ce, support := ⟨185
 private def instantConversion := raw (include_str "../../fixtures/temporal_average/instant-conversion.json")
 private def averageConversion := raw (include_str "../../fixtures/temporal_average/average-conversion.json")
 
+theorem original_window_converts_the_entire_coordinate_support :
+    bp.convertReal ce '' window.support.realSupport = windowCE.support.realSupport := by
+  have accepted : decodeBytes decodeValidPacket averageConversion limits = some ⟨window, ce, windowCE⟩ := by
+    decide +kernel
+  obtain ⟨axis, sourceAxis, _, support⟩ := decodeBytes_coordinateSupport_exact accepted
+  change some bp = some axis at sourceAxis
+  cases Option.some.inj sourceAxis
+  exact support
+
 theorem original_conversions_preserve_approval_and_loss :
     UniformMeanEvidence instantCE windowCE approvedOperator field 2 fixtureApproval ∧
       windowCE.uniformCanonicalMean field - instantCE.pointValue field = -2 := by
@@ -275,6 +285,7 @@ theorem original_conversions_preserve_approval_and_loss :
 #print axioms original_average_refuses_foreign_point_identity
 #print axioms original_average_refuses_foreign_loss_selection
 #print axioms original_average_refuses_foreign_window_selection
+#print axioms original_window_converts_the_entire_coordinate_support
 #print axioms original_conversions_preserve_approval_and_loss
 
 end GeoLean.TemporalTargetSourceFixture
