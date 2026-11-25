@@ -1,0 +1,115 @@
+{
+  "format": "geolean-vector-quadratic-half-stage-implementation/1",
+  "task": "GL-W43-A01-CHANGE-01",
+  "status": "completed_existing_source_change_and_native_recheck",
+  "depends_on": [
+    "GL-W43-A01-SCOPE"
+  ],
+  "scope": {
+    "revision": "9d080e313c050793efff52aae30c4b7dd187a9d7",
+    "path": "release/formal-handoffs/GL-W43-A01/local-proof-scope.json",
+    "bytes": 11607,
+    "sha256": "sha256:062dd741f60b4833e750a4234a2b6274cfc6665a04a3df86f45d6de7e9fe407e"
+  },
+  "existing_focused_source": {
+    "revision": "a9a5b89b40f711b5e427dc203d471715b43973bd",
+    "parent": "a3ad8e9a18e951211d502fd2bf7c08cf8b2b9fb9",
+    "source": {
+      "path": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+      "bytes": 6232,
+      "sha256": "sha256:35ab51ad15ad8e7c69c3b3a51faa319005c948240307bd805c7e86e70335ce98"
+    },
+    "development_record": {
+      "entry": "continuous_half_stage",
+      "path": "release/formal-handoffs/GL-W43-A01/local-vector-quadratic-trajectory.json",
+      "bytes": 18105,
+      "sha256": "sha256:b36dcf5f6cbf428eaad81dc6bfdf9bd468962ae9d24a19013501ee48085e816f"
+    },
+    "statement": "In the original box the affine candidate has its exact endpoints and remains in the box. The coupled-vector residual and exact solution right derivatives imply the actual sup-norm Grönwall comparison at every time in that half-stage.",
+    "fresh_historical_object": {
+      "bytes": 294936,
+      "sha256": "sha256:dab233539999bc34dd27d629edb91fe26b960e82d2d28df95313e98e1d559f39"
+    },
+    "command": "LEAN -j 1 --tstack=65536 -M 8192 -o W43QuadraticHalfStage.olean GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "fresh_historical_diagnostics": {
+      "bytes": 487,
+      "sha256": "sha256:fa00a06f5c0af020728ace49e3e19106d4c103bf280b271112b76b29fb90fd3b"
+    }
+  },
+  "fresh_candidate_recheck": {
+    "candidate": "35c94bc5026e67c9ebb3898c10f330401f070092",
+    "source": {
+      "revision": "35c94bc5026e67c9ebb3898c10f330401f070092",
+      "path": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+      "bytes": 22116,
+      "sha256": "sha256:dcb37db5a4974c4c7c8b814bfda6a378eafe82c5eeb45acd12d4e45bece8fb7e"
+    },
+    "selected_module": {
+      "object_sha256": "sha256:0a54d5fd3bb8fd6730a575412da5f4c17c8a5dad93041ecdfd9de07612c411c2",
+      "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+      "source_sha256": "sha256:dcb37db5a4974c4c7c8b814bfda6a378eafe82c5eeb45acd12d4e45bece8fb7e"
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "command": "LEAN -j 1 --tstack=65536 -M 8192 -o AuditHalfStage.olean AuditHalfStage.lean",
+    "probe_source": "import GeoLean.Dynamics.VectorQuadraticTrajectory\n\n#check GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.at_finish\n#print axioms GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.at_finish\n#check GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.error_bound\n#print axioms GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.error_bound\n#check GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.in_box\n#print axioms GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.in_box\n#check GeoLean.Dynamics.VectorQuadraticTrajectory.box_lipschitz\n#print axioms GeoLean.Dynamics.VectorQuadraticTrajectory.box_lipschitz\n",
+    "object": {
+      "bytes": 37560,
+      "sha256": "sha256:667a210c7e06c5b6057cce2d1720d6701d71c4e9860d646859213a79e3e638b3"
+    },
+    "diagnostics": {
+      "bytes": 2147,
+      "sha256": "sha256:9faa1a9eed65bda5fd7f81a238bf18d7f1cdb41765f2d0ac7fbcd3d6e1752545"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.at_finish": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.error_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.in_box": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.VectorQuadraticTrajectory.box_lipschitz": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "checked_signatures": "GeoLean.Dynamics.VectorQuadraticTrajectory.Segment.at_finish (s : GeoLean.Dynamics.VectorQuadraticTrajectory.Segment)\n  (ordered : s.start < s.finish) : s.at s.finish = s.terminal"
+  },
+  "next_exact_subgoal": {
+    "task": "GL-W43-A01-CHANGE-02",
+    "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "statement": "Exact state and clock sharing are part of the path indices. A bound for the declared continuous model is propagated across all contiguous segments and applies to every interior point and the final state.",
+    "remaining_scientific_premises": [
+      "Independent scientific model and archived solver bytes selected by the receiving verifier.",
+      "Existence and box invariance for a separately approved physical solution.",
+      "Candidate-bound installed GeoLean proof inputs and W41-A01 and W42-A03 formal handoffs."
+    ]
+  }
+}
