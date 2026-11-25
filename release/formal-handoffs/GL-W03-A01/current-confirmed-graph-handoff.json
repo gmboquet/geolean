@@ -1,0 +1,615 @@
+{
+  "format": "geolean-w03-confirmed-graph-handoff/2",
+  "task": "GL-W03-A01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W03-A01",
+  "depends_on": [
+    "GL-W03-A01-AUDIT",
+    "GL-W02-A01-HANDOFF"
+  ],
+  "requirement_or_profile": {
+    "formal_contract": {
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "bytes": 90486,
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "requirement": "W03-A01",
+    "profile": "Prove role-checked resolved object graph and ordered derivation semantics."
+  },
+  "input_and_request_identity": {
+    "graph_protocol": "scicert-bundle/0.2",
+    "exact_originals": [
+      {
+        "bytes": 868,
+        "path": "tests/fixtures/graph_confirmation/full-inventory.json",
+        "sha256": "sha256:dac461e6d51ef731d33bd45e638f49f7027da8bd4aa0b5c2c77e0312ab766a5f"
+      },
+      {
+        "bytes": 160,
+        "path": "tests/fixtures/graph_confirmation/space-object.json",
+        "sha256": "sha256:798562ca6719fce169fd520dad49d94d3acbab95afb6dc4802d4726dc1af0f7e"
+      },
+      {
+        "bytes": 200,
+        "path": "tests/fixtures/graph_confirmation/vector-object.json",
+        "sha256": "sha256:47d82bb03ad0d6ec3ea803df2ce2f1f256a73d3e3aa5688b417d0762c8dcbf5b"
+      }
+    ],
+    "independent_object_sha256": [
+      {
+        "kind": "space",
+        "object_identity": "sha256:ddf491f9216eaaed8bc746c667cca322a0bd2f0a79358c393060c181dc00759f",
+        "raw_source": {
+          "bytes": 160,
+          "path": "tests/fixtures/graph_confirmation/space-object.json",
+          "sha256": "sha256:798562ca6719fce169fd520dad49d94d3acbab95afb6dc4802d4726dc1af0f7e"
+        }
+      },
+      {
+        "kind": "vector",
+        "object_identity": "sha256:5e01cb9c4f816ef28d70289dc705f57f1facd7cf7cab1aeaf4bf7e540f5ad6ad",
+        "raw_source": {
+          "bytes": 200,
+          "path": "tests/fixtures/graph_confirmation/vector-object.json",
+          "sha256": "sha256:47d82bb03ad0d6ec3ea803df2ce2f1f256a73d3e3aa5688b417d0762c8dcbf5b"
+        }
+      }
+    ]
+  },
+  "exact_proposition_and_remaining_premises": {
+    "declaration_signatures": {
+      "GeoLean.Proof.ConfirmedGraphHashScope.confirmation_iff": "@GeoLean.Proof.ConfirmedGraphHashScope.confirmation_iff : ∀ {hash : List UInt8 → String} {bytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : Nat} {packet : GeoLean.Wire.Graph.Packet},\n  GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet →\n    ((∃ root, GeoLean.Wire.Graph.confirmPacketRoot hash bytes limits selector inventory depth = Except.ok root) ↔\n      GeoLean.Wire.Graph.InventoryConditions packet inventory ∧\n        GeoLean.Wire.Graph.AdmissibleRoot packet selector depth ∧\n          GeoLean.Wire.Graph.HashesConfirmed hash (GeoLean.Wire.Graph.hashRequests packet.objects))",
+      "GeoLean.Proof.ConfirmedGraphHashScope.recheck_agreeing_hash": "@GeoLean.Proof.ConfirmedGraphHashScope.recheck_agreeing_hash : ∀ {first second : List UInt8 → String}\n  {bytes : List UInt8} {limits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : Nat}\n  (root : GeoLean.Wire.Graph.ConfirmedRoot first bytes limits selector inventory depth),\n  (∀ (request : GeoLean.Wire.Graph.HashRequest),\n      request ∈ GeoLean.Wire.Graph.hashRequests root.view.packet.objects →\n        first request.preimage = second request.preimage) →\n    ∃ replayed,\n      GeoLean.Wire.Graph.confirmPacketRoot second bytes limits selector inventory depth = Except.ok replayed ∧\n        replayed.view = root.view",
+      "GeoLean.Proof.ConfirmedGraphHashScope.refuse_unmatched_request": "@GeoLean.Proof.ConfirmedGraphHashScope.refuse_unmatched_request : ∀ {hash : List UInt8 → String} {bytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : Nat} {packet : GeoLean.Wire.Graph.Packet},\n  GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet →\n    ∀ {request : GeoLean.Wire.Graph.HashRequest},\n      request ∈ GeoLean.Wire.Graph.hashRequests packet.objects →\n        hash request.preimage ≠ request.declaredDigest →\n          ¬∃ root, GeoLean.Wire.Graph.confirmPacketRoot hash bytes limits selector inventory depth = Except.ok root",
+      "GeoLean.ConfirmedGraphHandoff.canonical_source_packet": "{hash input limits selector inventory depth}\n    (source : CheckedSource input limits)\n    (root : ConfirmedRoot hash input limits selector inventory depth) :\n    Grammar.ByteDocument input source.value ∧ Grammar.Admissible limits input source.value ∧\n      normalize source.value = packetValue root.view.packet ∧\n      ObjectsHashBound hash root.view.packet.objects"
+    },
+    "remaining_premises": [
+      "The host supplies the actual hash evaluation on the exact canonical preimages.",
+      "Graph admission uses the selected root, authenticated bytes and the declared inventory limits."
+    ]
+  },
+  "geolean_source_revision_and_proof_input": {
+    "revision": "2464c638b270a0f83d8266f2d15576fc2af4471b",
+    "proof_owner": {
+      "kind": "owned",
+      "object": {
+        "bytes": 77736,
+        "path": ".lake/build/lib/lean/GeoLean/Proof/ConfirmedGraphHashScope.olean",
+        "sha256": "sha256:24befcb9a5af25faed215ff914d2eb8143f964a3acd2273c1706fdbd27d7f4b9"
+      },
+      "source": {
+        "bytes": 2964,
+        "path": "lean/GeoLean/Proof/ConfirmedGraphHashScope.lean",
+        "sha256": "sha256:466884b4a2f770a01003dab29e3f95205dc37b51d1748e26c77b49e681463cd6"
+      }
+    },
+    "scoped_audit": {
+      "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph-hash-audit.json",
+      "bytes": 10540,
+      "sha256": "sha256:414d93b61867194b8f524f7b8a6d6925d97aa4e4f1364456445e223a6b9f3aec"
+    },
+    "historical_handoff": {
+      "path": "release/formal-handoffs/GL-W03-A01/confirmed-graph-handoff.json",
+      "bytes": 23067,
+      "sha256": "sha256:de9c46c6c1d5086ff33abcff732ec775fce3526865c8c0b515374e7a675437f2"
+    },
+    "upstream_canonical_handoff": {
+      "path": "release/formal-handoffs/GL-W02-A01/local-canonical-domain-handoff.json",
+      "bytes": 31379,
+      "sha256": "sha256:9900e437d2af6766d03ee0d0f8d9389f446a36764325092989b4e3a2d5238bd0"
+    }
+  },
+  "compiler_import_environment_and_object_identity": {
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "fresh_environment": {
+      "passed": true,
+      "entries": 46428,
+      "file_bytes": 4868452327,
+      "manifest_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+      "project_configuration": {
+        "lean-toolchain": {
+          "bytes": 25,
+          "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+        },
+        "lake-manifest.json": {
+          "bytes": 3530,
+          "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+        },
+        "lakefile.toml": {
+          "bytes": 407,
+          "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+        }
+      }
+    },
+    "reproduced_audited_import_inventory": {
+      "bytes": 856012,
+      "modules": 1771,
+      "owned": 40,
+      "sha256": "sha256:3c0562926eee5bf2879307df06014caeebe623ffdcd6271fd88dac7751257d1a"
+    },
+    "upstream_canonical_owner": {
+      "kind": "owned",
+      "object": {
+        "bytes": 227672,
+        "path": ".lake/build/lib/lean/GeoLean/Wire/CanonicalSource.olean",
+        "sha256": "sha256:10012382c49ddb1755f414f1d5aa460baff761de05e7993ea2c5b54f6ff7a617"
+      },
+      "source": {
+        "bytes": 5639,
+        "path": "lean/GeoLean/Wire/CanonicalSource.lean",
+        "sha256": "sha256:50e3ffd8bfd2faf78a8b08d8547b2a922fd38ca9d4aeb1ecc9486701433a2540"
+      }
+    },
+    "upstream_owning_object_matches_published_identity": true
+  },
+  "named_axiom_audit": {
+    "GeoLean.Proof.ConfirmedGraphHashScope.confirmation_iff": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.Proof.ConfirmedGraphHashScope.recheck_agreeing_hash": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.Proof.ConfirmedGraphHashScope.refuse_unmatched_request": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.Wire.Canonical.CheckedSource.selected_preimage_meaning_iff": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.Wire.Canonical.DigestDomain.of_preimage_eq": {
+      "printed": true,
+      "axioms": [],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphHashScopeFixture.agreeing_hash_functions_preserve_view": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphHashScopeFixture.changed_unselected_digest_refuses_confirmation": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.changed_object_bytes_refused": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.cyclic_wire_refused": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.duplicate_object_refused": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.independent_siblings_have_one_schedule": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.missing_reference_refused": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.resolved_cycle_refused_before_hashing": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.retained_graph": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.retained_reverse_graph": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.stale_unselected_object_refused": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.unreachable_object_refused": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphFixture.wrong_reference_kind_refused": {
+      "printed": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.ConfirmedGraphHandoff.canonical_source_packet": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    }
+  },
+  "actual_replay_outcome": {
+    "fresh_cases": {
+      "positive": {
+        "root": "positive-input",
+        "fixture": "tests/lean/accept/ConfirmedGraphHashScope.lean",
+        "exit_code": 0,
+        "arguments": [
+          "--packages=.lake/package-overrides.json",
+          "--no-cache",
+          "--no-ansi",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "--root=/tmp/geolean-w03-delivery.vPggJO/positive-input",
+          "-o",
+          "/tmp/geolean-w03-delivery.vPggJO/replays/positive.olean",
+          "/tmp/geolean-w03-delivery.vPggJO/positive-input/tests/lean/accept/ConfirmedGraphHashScope.lean"
+        ],
+        "fixture_pin": {
+          "bytes": 1889,
+          "path": "tests/lean/accept/ConfirmedGraphHashScope.lean",
+          "revision": "03036396a0ec958377772ba7e3e0bef31bb49c50",
+          "sha256": "sha256:c5c7c36243153f398c39bee19723d8b982b71f0a9753ae09fa140fe7ab0478d2"
+        },
+        "object_sha256": "sha256:ea03bfb729cc735ae56dafdd5f03d271989b24e3aeb3f5f717fa4d07771bd345",
+        "diagnostics_sha256": "sha256:5cc20d793cd4d9a528f3f2e3676f1752971d3ca70313e251de2037fefb4b1eed",
+        "named_axiom_audit": {
+          "GeoLean.ConfirmedGraphHashScopeFixture.agreeing_hash_functions_preserve_view": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        }
+      },
+      "negative": {
+        "root": "project",
+        "fixture": "tests/lean/accept/ConfirmedGraphHashScope.lean",
+        "exit_code": 0,
+        "arguments": [
+          "--packages=.lake/package-overrides.json",
+          "--no-cache",
+          "--no-ansi",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "--root=/tmp/geolean-w03-delivery.vPggJO/project",
+          "-o",
+          "/tmp/geolean-w03-delivery.vPggJO/replays/negative.olean",
+          "/tmp/geolean-w03-delivery.vPggJO/project/tests/lean/accept/ConfirmedGraphHashScope.lean"
+        ],
+        "fixture_pin": {
+          "bytes": 2665,
+          "path": "tests/lean/accept/ConfirmedGraphHashScope.lean",
+          "revision": "2464c638b270a0f83d8266f2d15576fc2af4471b",
+          "sha256": "sha256:eae798e768a72aa18ab95859f2e9d439fe8bc4c1e3ae5458fdca896345dc6252"
+        },
+        "object_sha256": "sha256:148cb4af082daf7ba802d63df900cd2c2590630ef46343e4e8dac68e3d660137",
+        "diagnostics_sha256": "sha256:54ccf5629e423daabf061ba3ffde2cb42e16d260d2390ca1fd72b6af478d4b7b",
+        "named_axiom_audit": {
+          "GeoLean.ConfirmedGraphHashScopeFixture.agreeing_hash_functions_preserve_view": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphHashScopeFixture.changed_unselected_digest_refuses_confirmation": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        }
+      },
+      "retained": {
+        "root": "project",
+        "fixture": "tests/lean/accept/ConfirmedGraph.lean",
+        "exit_code": 0,
+        "arguments": [
+          "--packages=.lake/package-overrides.json",
+          "--no-cache",
+          "--no-ansi",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "--root=/tmp/geolean-w03-delivery.vPggJO/project",
+          "-o",
+          "/tmp/geolean-w03-delivery.vPggJO/replays/retained.olean",
+          "/tmp/geolean-w03-delivery.vPggJO/project/tests/lean/accept/ConfirmedGraph.lean"
+        ],
+        "fixture_pin": {
+          "bytes": 6426,
+          "path": "tests/lean/accept/ConfirmedGraph.lean",
+          "sha256": "sha256:45b160297e43d8aa47900e606de71da10a61a369c190b4dde44b8121a770ef71"
+        },
+        "object_sha256": "sha256:40a8ce8979cd866d111f72b48e00a178b94ad0c7f28da882f6856c4df3dcf66d",
+        "diagnostics_sha256": "sha256:4e77ef8270710cfc0ab88f6bb56636d53b9b25927d396870996cf483c2ab3f38",
+        "named_axiom_audit": {
+          "GeoLean.ConfirmedGraphFixture.changed_object_bytes_refused": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.cyclic_wire_refused": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.duplicate_object_refused": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.independent_siblings_have_one_schedule": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.missing_reference_refused": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.resolved_cycle_refused_before_hashing": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.retained_graph": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.retained_reverse_graph": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.stale_unselected_object_refused": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.unreachable_object_refused": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.ConfirmedGraphFixture.wrong_reference_kind_refused": {
+            "printed": true,
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        }
+      },
+      "bridge": {
+        "root": "project",
+        "fixture": "release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean",
+        "exit_code": 0,
+        "arguments": [
+          "--packages=.lake/package-overrides.json",
+          "--no-cache",
+          "--no-ansi",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "--root=/tmp/geolean-w03-delivery.vPggJO/project",
+          "-o",
+          "/tmp/geolean-w03-delivery.vPggJO/replays/bridge.olean",
+          "/tmp/geolean-w03-delivery.vPggJO/project/release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean"
+        ],
+        "fixture_pin": {
+          "bytes": 1014,
+          "path": "release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean",
+          "sha256": "sha256:516570548ff2e98d03bd1b34a3411d7de95766e6447b2f520d16a0c8023c93c0"
+        },
+        "object_sha256": "sha256:4f6aca5bd99c24aadccd962fee9cd7975d17220495aabc3ae9360dd67355ef4b",
+        "diagnostics_sha256": "sha256:64a21468701ca2cd898ba8907b5e6fc24286f0c26d73ee4dffb1bd7d1ee4cbab",
+        "named_axiom_audit": {
+          "GeoLean.ConfirmedGraphHandoff.canonical_source_packet": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        }
+      }
+    },
+    "original_positive_replay": {
+      "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph-hash-replay-positive.json",
+      "bytes": 12339,
+      "sha256": "sha256:bfc33db0a80ae891878e5d02827f98a23f433da60aba0bffca49dc5eda202025"
+    },
+    "original_negative_replay": {
+      "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph-hash-replay-negative.json",
+      "bytes": 3801,
+      "sha256": "sha256:5b4e96063a917c59aeecac23d5e46d3d4a533e6a63cd95db934bde197fee1ac6"
+    },
+    "selected_view_agreement": true,
+    "submitted_objects": 2,
+    "selected_view_hash_requests": 1,
+    "changed_unselected_digest_refusal": "hashMismatch"
+  },
+  "fixture_and_command": {
+    "build": "lake --packages=.lake/package-overrides.json --no-cache --rehash --no-ansi build +GeoLean.Proof.ConfirmedGraphHashScope +GeoLean.Wire.CanonicalSource",
+    "replay": "python3 -B RETAINED/run_graph_fixtures.py REPLAY_ROOT PINNED_TOOLCHAIN_BIN",
+    "fresh_archive": {
+      "path": "release/formal-handoffs/GL-W03-A01/current-confirmed-graph-native-delivery.tar.gz",
+      "bytes": 441703,
+      "sha256": "sha256:336dac05ef84f94c7e9c99ecb8d76528198ac199bc67e3cd9a79ecefc2c4fab0",
+      "members": [
+        "environment.json",
+        "positive-input/tests/fixtures/graph_confirmation/full-inventory.json",
+        "positive-input/tests/fixtures/graph_confirmation/space-object.json",
+        "positive-input/tests/fixtures/graph_confirmation/vector-object.json",
+        "positive-input/tests/lean/accept/ConfirmedGraphHashScope.lean",
+        "project/.lake/build/lib/lean/GeoLean/Proof/ConfirmedGraphHashScope.olean",
+        "project/.lake/build/lib/lean/GeoLean/Wire/CanonicalSource.olean",
+        "project/.lake/package-overrides.json",
+        "project/lean/GeoLean/Proof/ConfirmedGraphHashScope.lean",
+        "project/lean/GeoLean/Wire/CanonicalSource.lean",
+        "project/release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean",
+        "project/tests/fixtures/graph_confirmation/changed-object-bytes.json",
+        "project/tests/fixtures/graph_confirmation/changed-space-object.json",
+        "project/tests/fixtures/graph_confirmation/changed-vector-object.json",
+        "project/tests/fixtures/graph_confirmation/cyclic-wire-hash.json",
+        "project/tests/fixtures/graph_confirmation/duplicate-object.json",
+        "project/tests/fixtures/graph_confirmation/full-inventory.json",
+        "project/tests/fixtures/graph_confirmation/missing-reference.json",
+        "project/tests/fixtures/graph_confirmation/original.json",
+        "project/tests/fixtures/graph_confirmation/reordered.json",
+        "project/tests/fixtures/graph_confirmation/space-object.json",
+        "project/tests/fixtures/graph_confirmation/stale-unselected-object.json",
+        "project/tests/fixtures/graph_confirmation/unreachable-object.json",
+        "project/tests/fixtures/graph_confirmation/vector-object.json",
+        "project/tests/fixtures/graph_confirmation/wrong-reference-kind.json",
+        "project/tests/lean/accept/ConfirmedGraph.lean",
+        "project/tests/lean/accept/ConfirmedGraphHashScope.lean",
+        "replays/bridge.log",
+        "replays/bridge.olean",
+        "replays/build.log",
+        "replays/contents.json",
+        "replays/import-inventory.json",
+        "replays/negative.log",
+        "replays/negative.olean",
+        "replays/positive.log",
+        "replays/positive.olean",
+        "replays/retained.log",
+        "replays/retained.olean",
+        "replays/runs.json",
+        "run_graph_fixtures.py"
+      ],
+      "member_index_sha256": "sha256:d10e1eee2477850811ddcffce3f4d4510d6fb11cb58e78ac68eb61968ac9e06a"
+    },
+    "historical_replay_archive": {
+      "path": "release/formal-handoffs/GL-W03-A01/whole-inventory-native-replay.tar.gz",
+      "bytes": 393403,
+      "sha256": "sha256:755a17d934d8b29cff5e93c103a466342fac930f7e2c7a8a43cfb7ef02d0a679"
+    }
+  },
+  "known_limits": [
+    "The selected fixtures establish exact scoped formal graph confirmation.",
+    "The consumer approves its installation, supplies original deployed graph bytes, and reruns its selected checks.",
+    "The proof retains exact canonical preimages and the host hash result as its premise."
+  ]
+}
