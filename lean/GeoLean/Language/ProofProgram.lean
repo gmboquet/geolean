@@ -43,6 +43,22 @@ theorem selected_root_denotation {hash packet requestBytes limits bits formulaFu
   rw [checked.root.exact_claim]
   exact checked.sound
 
+/-- An alternative digest provider can justify the same original selected
+claim when it agrees on every full preimage retained by the replay. -/
+theorem selected_root_rebound {hash replacement : List UInt8 → String}
+    {packet requestBytes limits bits formulaFuel graphFuel inputs}
+    (checked : Replay.Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs)
+    (agree : ∀ entry ∈ checked.requests, replacement entry.preimage = hash entry.preimage) :
+    replacement packet = checked.request.source ∧
+    (∀ entry ∈ checked.view.raw.entries,
+      replacement (Canonical.hashPreimage (Canonical.candidate entry.envelope)) = entry.reference) ∧
+    (Logic.holds Program.atomMeaning (Program.assumption checked.view.selected.declarations)
+      checked.request.assumptions () →
+      Logic.meaning Program.atomMeaning checked.root.node.claim ()) := by
+  let rebound := checked.rebindHash agree
+  obtain ⟨_, _, _, _, _, _, _, _, sound⟩ := selected_root_denotation rebound
+  exact ⟨rebound.bound_identities.1, rebound.bound_identities.2, sound⟩
+
 /-- A closed solver-and-mean root keeps the original selector, proof bytes,
 digest preimages and checked inventory. Its two denotations keep the premises
 internal to the selected scientific atoms. -/
@@ -86,6 +102,7 @@ theorem closed_solver_mean_root {hash packet requestBytes limits bits formulaFue
     denotation⟩
 
 #print axioms selected_root_denotation
+#print axioms selected_root_rebound
 #print axioms closed_solver_mean_root
 
 end GeoLean.Language.ProofProgram
