@@ -1,0 +1,72 @@
+{
+  "changed_claim": {
+    "bytes": 300,
+    "path": "tests/fixtures/original_weak_fem/foreign-diffusion-request.json",
+    "sha256": "sha256:595435adb2c3299ccf2ca188ad14bc2d434669ea7d2549ef21005db789149e0d"
+  },
+  "changed_field": {
+    "byte_changes": 1,
+    "byte_length": 300,
+    "changed": "3/1",
+    "original": "2/1",
+    "path": "model.diffusion"
+  },
+  "depends_on": [
+    "GL-W42-A01-SCOPE"
+  ],
+  "expected": "GeoLean.FEM.Source.Wire.ReplayRefusal.differentProblem",
+  "fixed_original_packet": {
+    "bytes": 791,
+    "path": "tests/fixtures/original_weak_fem/packet.json",
+    "sha256": "sha256:12838bb1f3a5f17b16c4f73264763961f4644a6ddf24c449f35677240a9df7b2"
+  },
+  "fixture": {
+    "bytes": 530,
+    "path": "tests/lean/accept/OriginalWeakTriangleForeignDiffusion.lean",
+    "sha256": "sha256:8a7efbec6f01f8dc731da0af294c12cdf25bfbf16d6c23d8939d05e2e97dfd78"
+  },
+  "format": "geolean-original-weak-triangle-foreign-diffusion-fixture/1",
+  "local_verification": {
+    "command": "Compile the positive OriginalWeakTriangleFixture.lean first. Prepend its object directory to LEAN_PATH and run lake env lean -j 1 --root=tests/lean/accept -o OriginalWeakTriangleForeignDiffusion.olean tests/lean/accept/OriginalWeakTriangleForeignDiffusion.lean.",
+    "compiled_fixture": {
+      "bytes": 58968,
+      "sha256": "sha256:4f315e074862f798ea775179150bd44212f1293cd21023fcfadde030e76639ca"
+    },
+    "environment": {
+      "compiler": {
+        "bytes": 49968,
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "lake_lock": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "manifest": {
+        "bytes": 9399755,
+        "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      }
+    },
+    "network": "disabled",
+    "observed": "The independent changed claim is decodable at the same type and byte limits. The unchanged valid original packet succeeds separately and the mismatching diffusion request gets differentProblem, rather than a parser, numerical or radius classification."
+  },
+  "next": {
+    "status": "open_exact_installed_originals_resources_and_upstream_proofs",
+    "task": "GL-W42-A01-HANDOFF"
+  },
+  "original_claim": {
+    "bytes": 300,
+    "path": "tests/fixtures/original_weak_fem/request.json",
+    "sha256": "sha256:7e9ebed871d361b88110965fcbcce732a32bb74ad62463c93579e28e5608f173"
+  },
+  "positive_fixture": {
+    "bytes": 3387,
+    "path": "release/formal-handoffs/GL-W42-A01/local-exact-weak-triangle-positive-fixture.json",
+    "revision": "a64738d664f301e8e86fe893e77eecc805e52e25",
+    "sha256": "sha256:2b33613fe004e78f3eb7812845e088e3bbd8a81e77599bed260b57329338e29b"
+  },
+  "remaining": [
+    "The local result is the exact independently declared positive-diffusion unit triangle with zero boundary candidate and the selected finite flux witness. Other boundary conditions, meshes, materials and installed scientific scopes require corresponding verified originals.",
+    "The selected installed request, resource evidence and compatible candidate-bound W41-A01 and W38-A01 handoffs remain outstanding."
+  ],
+  "task": "GL-W42-A01-FIXTURE-NEGATIVE"
+}
