@@ -1,0 +1,159 @@
+{
+  "depends_on": [
+    "GL-W43-A02-SCOPE"
+  ],
+  "derivation": [
+    "Start from reference [2, 1] and observed [3, 1]. The initial discrepancy is [1, 0].",
+    "Use the same signed coefficients on previous reference and peer reference to derive [5/2, 3/2] and [21/4, 1/4]. Against the actually consumed peer values, the solver increments are [0, 0] and [1/4, 0]. The immediate absolute interface increments are [1/2, 0] and [0, 0].",
+    "Propagate each channel separately through the absolute coefficient rows. The second stage inherits [1/4, 1/4] in the interface channel. Its total is [2, 5/4]. Independent exact Python Fraction reconstruction matched all rows and caps."
+  ],
+  "expected": {
+    "checkpoint_trace": [
+      {
+        "candidate": [
+          "3/1",
+          "1/1"
+        ],
+        "channels": {
+          "initial": [
+            "1/1",
+            "0/1"
+          ],
+          "interface": [
+            "0/1",
+            "0/1"
+          ],
+          "solver": [
+            "0/1",
+            "0/1"
+          ]
+        },
+        "reference": [
+          "2/1",
+          "1/1"
+        ]
+      },
+      {
+        "candidate": [
+          "4/1",
+          "2/1"
+        ],
+        "channels": {
+          "initial": [
+            "1/1",
+            "1/2"
+          ],
+          "interface": [
+            "1/2",
+            "0/1"
+          ],
+          "solver": [
+            "0/1",
+            "0/1"
+          ]
+        },
+        "reference": [
+          "5/2",
+          "3/2"
+        ]
+      },
+      {
+        "candidate": [
+          "29/4",
+          "0/1"
+        ],
+        "channels": {
+          "initial": [
+            "3/2",
+            "1/1"
+          ],
+          "interface": [
+            "1/4",
+            "1/4"
+          ],
+          "solver": [
+            "1/4",
+            "0/1"
+          ]
+        },
+        "reference": [
+          "21/4",
+          "1/4"
+        ]
+      }
+    ],
+    "directional_cap": [
+      "2/1",
+      "5/4"
+    ],
+    "result": "accepted",
+    "total_radius_by_checkpoint": [
+      [
+        "1/1",
+        "0/1"
+      ],
+      [
+        "3/2",
+        "1/2"
+      ],
+      [
+        "2/1",
+        "5/4"
+      ]
+    ],
+    "workload": {
+      "bytes": 1005,
+      "observations": 3,
+      "series_terms": 0,
+      "stages": 2,
+      "updates": 2
+    }
+  },
+  "format": "geolean-coupled-exchange-original-positive-fixture/1",
+  "independent_declaration_and_typed_fixture": {
+    "bytes": 1624,
+    "path": "tests/lean/accept/CoupledExchangeOriginalFixture.lean",
+    "sha256": "sha256:31fdc4c04cc7412b4fff96e3b1160b0280ca108746f5f0b860eac05f0437188d"
+  },
+  "kind": "finite_development_fixture",
+  "local_verification": {
+    "candidate_scope": "no_installed_assurance",
+    "command": "lake env lean -j 1 --root=tests/lean/accept -o CoupledExchangeOriginalFixture.olean tests/lean/accept/CoupledExchangeOriginalFixture.lean",
+    "compiled_fixture": {
+      "bytes": 187248,
+      "sha256": "sha256:ed4425a4b605f46a368375b63f9e6f30bd84a4fe5d71b484c312987245d9304c"
+    },
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+    },
+    "observed": "The typed GeoLean entry accepted the original 1,005 bytes and the Lean executable guard matched the complete trace and exact workload."
+  },
+  "next": {
+    "one_field_control": "Change only the first observed stage model digest. Keep its length, selected declaration, stage clock, and all reported values fixed. Require exchange.originalMismatch.",
+    "task": "GL-W43-A02-FIXTURE-NEGATIVE"
+  },
+  "original_packet": {
+    "bytes": 1005,
+    "path": "tests/fixtures/registered_dynamics/exchange.json",
+    "revision": "5d09ea3b45f4b98d567200799c8ee8594a100498",
+    "sha256": "sha256:b26f57a21304b0362cab92c250008f7c7b415906f675c2c5c76e99279caca85a"
+  },
+  "owned_packet_format": "geolean-affine-coupled-exchange-originals/1",
+  "remaining": [
+    "Independently approved installed candidate, actual affine model and forcing, calibrated or declared state-unit transformations, and original consumed/produced exchange values are still missing.",
+    "Correspondence with an independently admitted continuous PDE, ODE or DAE, well-posedness and scientifically meaningful long-horizon growth remain open.",
+    "Publishing GL-W43-A02-HANDOFF still requires installed same-candidate source and verified GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+  ],
+  "scope": {
+    "bytes": 9778,
+    "path": "release/formal-handoffs/GL-W43-A02/local-coupled-exchange-scope.json",
+    "revision": "e02fe1ffcaf79efb834292dde09dce789f4e50ee",
+    "sha256": "sha256:0eeeacd2f7514d1c9429b79f6f4810af455303f0f4e2747b0a908b0f28efcea0"
+  },
+  "task": "GL-W43-A02-FIXTURE-POSITIVE"
+}
