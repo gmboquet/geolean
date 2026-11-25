@@ -4,7 +4,8 @@ import Mathlib.Tactic.Eval
 namespace GeoLean.FixedSPDResidualFixture
 
 open GeoLean.General.LinearSystem GeoLean.General.SolverReplay
-open GeoLean.MatrixBounds (gershgorinLower)
+open GeoLean.MatrixBounds
+  (gershgorinLower gershgorinLower_eq_some_iff rationalOff rationalRowMargin)
 
 open scoped BigOperators
 
@@ -29,8 +30,14 @@ private def nonDominantMatrix := operator [1, 2, 2, 1]
 private def packet (matrix : CSR) (residualUpper : ℚ) : Packet :=
   ⟨approximation matrix, .dominance 2, residualUpper⟩
 
-theorem exact_margin : gershgorinLower (approximation sourceMatrix).A = some 2 := by
+theorem original_row_bounds_and_attainment :
+    let A := (approximation sourceMatrix).A
+    (∀ i, (2 : ℚ) + ∑ j, |rationalOff A i j| ≤ A i i) ∧
+      ∃ i, (2 : ℚ) = rationalRowMargin A i := by
   decide +kernel
+
+theorem exact_margin : gershgorinLower (approximation sourceMatrix).A = some 2 :=
+  gershgorinLower_eq_some_iff.mpr original_row_bounds_and_attainment
 
 theorem residual_squared :
     (∑ i, residual (approximation sourceMatrix) i ^ 2) = 5/32 := by
@@ -136,6 +143,7 @@ theorem foreign_operator_refused :
 theorem understated_original_residual_refused :
     check understatedPacket originalRequest = .error .numerical := by decide +kernel
 
+#print axioms original_row_bounds_and_attainment
 #print axioms exact_margin
 #print axioms residual_squared
 #print axioms asymmetric_margin_and_residual
