@@ -1,0 +1,121 @@
+{
+  "depends_on": [
+    "GL-W44-A03-SCOPE"
+  ],
+  "exact_existing_source_change": {
+    "audited_entry": {
+      "bytes": 26029,
+      "entry": "original_roles_and_tickets",
+      "path": "release/formal-handoffs/GL-W44-A03/local-adaptive-risk-use.json",
+      "revision": "5fe86ef93e2999dc1ab9997f5ab5670f62d48de8",
+      "sha256": "sha256:fee7b4d12674ed3da3398bc01d558f2bcd48028c018fb75261359e75d71018b7"
+    },
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44AdaptiveRiskUse.olean PROJECT/lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
+    "compiled_object_sha256": "sha256:371b21895750065d7f9187e20ea527dd5a22d868904f9e30b11d44bcf650857a",
+    "introduced_source": {
+      "bytes": 4063,
+      "path": "lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
+      "revision": "098f59124067e4a42b5e79f5e221eb66409a2a73",
+      "sha256": "sha256:6c9ed51509826d46f69040796131fc18938d6e0502756277fe61d833dc5986f2"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.protected_use_disjoint": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "statement": "Every registered attempt has a distinct original identity and a nonempty list of distinct protected input originals disjoint from development. Its event matches exactly one preregistered risk ticket with the same mode and scientific warrant. A fixed-size or importance attempt retains its exact predeclared input count."
+  },
+  "format": "geolean-w44-a03-protected-role-and-ticket-implementation/1",
+  "fresh_scoped_recheck": {
+    "command": "lake env lean -j 1 --tstack=65536 --root=PROBE -o PROBE/SelectedRiskTicketAudit.olean PROBE/SelectedRiskTicketAudit.lean",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "diagnostics": {
+      "bytes": 843,
+      "sha256": "sha256:b738613094d2ebfd19db0eef02ab25304a4ae97a4905029976e22f1c0ce372f3",
+      "text": "GeoLean.Statistics.AdaptiveRiskUse.Declaration.protected_use_disjoint\n  {selected : GeoLean.Statistics.AdaptiveRiskUse.Declaration} (valid : selected.Valid)\n  {use : GeoLean.Statistics.AdaptiveRiskUse.Use} (enrolled : use \u2208 selected.uses) :\n  use.inputs.Disjoint selected.roles.development\nGeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket {selected : GeoLean.Statistics.AdaptiveRiskUse.Declaration}\n  (valid : selected.Valid) {use : GeoLean.Statistics.AdaptiveRiskUse.Use} (enrolled : use \u2208 selected.uses) :\n  \u2203! ticket, ticket \u2208 selected.tickets \u2227 use.Matches ticket\n'GeoLean.Statistics.AdaptiveRiskUse.Declaration.protected_use_disjoint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.protected_use_disjoint": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "observed_exit": 0,
+    "probe_object": {
+      "bytes": 37544,
+      "sha256": "sha256:490d91e3fd52d0dd5a4c6252418d3ab3dacb3d9e8e8b5917f37b15d0c78369f1"
+    },
+    "probe_source": "import GeoLean.Statistics.AdaptiveRiskUse\nset_option pp.explicit false\n#check GeoLean.Statistics.AdaptiveRiskUse.Declaration.protected_use_disjoint\n#check GeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket\n#print axioms GeoLean.Statistics.AdaptiveRiskUse.Declaration.protected_use_disjoint\n#print axioms GeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket\n",
+    "resolved_module": "GeoLean.Statistics.AdaptiveRiskUse",
+    "resolved_object": {
+      "bytes": 675304,
+      "sha256": "sha256:b0feae36dbf588ece5677e91864121b49942841622289c42484e01f1f752aff1"
+    },
+    "retained_offline_candidate_build": {
+      "bytes": 91545,
+      "path": "release/formal-handoffs/GL-W13/common-event-risk-handoff.json",
+      "revision": "ba7b8e78256e1d50031dadfed5c8446aa4e661ed",
+      "sha256": "sha256:7f83d82bd0298b1552efa0e2aa48916237ecb8bc3d5adfd79fd468f9dc7af1cd"
+    },
+    "source": {
+      "bytes": 6710,
+      "path": "lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
+      "revision": "d699f517200325fab98301ecbe4cf89bcaba05ff",
+      "sha256": "sha256:0d8abbc86b804c05dc3d5a65a2e70672f4fa29c5c74c51f00c31d1ef29e134bd"
+    }
+  },
+  "retained_next_phases": {
+    "adaptive_issuance_and_warrants": {
+      "bytes": 26029,
+      "path": "release/formal-handoffs/GL-W44-A03/local-adaptive-risk-use.json",
+      "revision": "5fe86ef93e2999dc1ab9997f5ab5670f62d48de8",
+      "sha256": "sha256:fee7b4d12674ed3da3398bc01d558f2bcd48028c018fb75261359e75d71018b7"
+    },
+    "missing": "Compatible GL-W38-A01-HANDOFF and independently selected actual law, protected inputs, attempts, original event and acquisition evidence for the installed candidate.",
+    "open_task": "GL-W44-A03-HANDOFF",
+    "standalone_adaptive_risk_audit": {
+      "bytes": 17990,
+      "path": "release/formal-handoffs/GL-W44-A03/local-adaptive-risk-audit.json",
+      "revision": "a152121b01f9de3d737f0b76e3fc2c2cbf08b6a5",
+      "sha256": "sha256:0d90d4e18ce842336d5a81582fac17970493776f3bdb968f3e3316767305bd97"
+    }
+  },
+  "scope": {
+    "bytes": 7166,
+    "path": "release/formal-handoffs/GL-W44-A03/local-adaptive-risk-scope.json",
+    "revision": "430ee077f7bf5883a1f4b83e64cfcbd66ed39519",
+    "sha256": "sha256:1a9293e0c466eb11d778f7a16e5d1eea45fdf18f4b5977240a13fe7ab0f060ba"
+  },
+  "status": "completed_existing_source_change_and_native_recheck",
+  "task": "GL-W44-A03-CHANGE-01"
+}
