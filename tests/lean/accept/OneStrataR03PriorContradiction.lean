@@ -49,13 +49,27 @@ def disjointRequest := fixture
 def disjointReport := fixture (include_str "../../fixtures/onestrata-r03-published-positions/disjoint-prior-report.json")
   "sha256:d8cfa8f5361513d150bd10783d5bfdab8daabacfe0d85d2002a4d3f4099fe83a"
 
-/-- The replay measures SHA-256 outside Lean. The synthetic hash function
-admits only these exact fixture byte strings and their measured digests. -/
+def canonicalFixture := fixture (include_str "../../fixtures/onestrata-r03-report-digest/canonical-preimages.json")
+  "sha256:37ecbf69ed541a6e099f93df5b5607f05a302218dcc0998fef6d34d47cc17a09"
+
+def escapedEnvelope := fixture (include_str "../../fixtures/onestrata-r03-report-digest/escaped-envelope.json")
+  "sha256:a5b3b98facb4166306c3565a44097769cc41bced08da5a1414733587c130520e"
+
+def digestPreimages : List Fixture :=
+  match GeoLean.Wire.parseBytes canonicalFixture.1 ⟨131072, 2, 64, 8192⟩ with
+  | .ok (.object rows) => rows.filterMap fun (pin, value) =>
+      match value with | .string text => some (fixture text pin) | _ => none
+  | _ => []
+
+#guard digestPreimages.length == 14
+
+/-- The synthetic hasher uses independently measured originals and canonical bodies. -/
 def hashKnown (raw : List UInt8) : String :=
-  (([sectionRequest, originalSection, service, ablationRequest, prior, contradiction,
+  let originals := [sectionRequest, originalSection, service, ablationRequest, prior, contradiction,
     changedBound, splitVariants, mixedPriors, invalidIndependent,
-    disjointPrior, disjointRequest, disjointReport].find?
-      fun item => item.1 == raw).map Prod.snd).getD ""
+    disjointPrior, disjointRequest, disjointReport, escapedEnvelope]
+  let matchesRaw := fun (item : Fixture) => item.1 == raw
+  (((originals.find? matchesRaw).orElse fun _ => digestPreimages.find? matchesRaw).map Prod.snd).getD ""
 
 def producer := GeoLean.Proof.OneStrataUseSource.bind hashKnown sectionRequest.2
   sectionRequest.1 originalSection.1 service.1 ⟨4194304, 32, 100000, 4096⟩
@@ -131,7 +145,21 @@ def displayedDisjoint := do
 #guard displayedDisjoint == some ([4, 3, 2, 1], [1, 2, 3, 4],
   some (1200000, 1300000), (1200000, 1001000), 4, 4)
 
+/-- Check the same canonical bytes as the independent fixture, including
+the nested same-named field and every printable ASCII character. -/
+def escapedDigest := do
+  let .ok report := GeoLean.Wire.parseBytes escapedEnvelope.1 ablationLimits | none
+  let checked ← ReportDigest.check hashKnown report
+  let .object fields := checked.body | none
+  let .object nested ← fields.lookup "nested" | none
+  let .string value ← nested.lookup "result_sha256" | none
+  return (checked.claim, value, fields.lookup "result_sha256" |>.isNone)
+
+#guard escapedDigest ==
+  some ("sha256:d8ed639fe24bba6672c128110240e3ff8edd8fc131bd92a1ce65a5c3fdee1f4c", "preserved", true)
+
 #print axioms Checked.infeasible
 #print axioms PriorReport.Checked.verified
+#print axioms ReportDigest.Checked.canonical_preimage
 
 end GeoLean.OneStrataR03PriorContradictionFixture

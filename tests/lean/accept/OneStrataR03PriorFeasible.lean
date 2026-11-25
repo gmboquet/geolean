@@ -43,13 +43,26 @@ def changedSummary := fixture (include_str "../../fixtures/onestrata-r03-pooled-
   "sha256:2bb5fc7e9ffd9956accf5c62292d094c87682b000ef15cd3de64f4c30e8eda3a"
 def splitCoincident := fixture (include_str "../../fixtures/onestrata-r03-pooled-blocks/split-coincident.json")
   "sha256:6712d9040a8a6c0722c22d559e3bbdd86817ace697c957dd853e9f9ed1fb535b"
+def staleDigest := fixture (include_str "../../fixtures/onestrata-r03-report-digest/stale-inner-digest.json")
+  "sha256:b4b0fa774e45f809ff312b67baa2a9130844e15f19c205fd4b9c5ceb401af070"
+def canonicalFixture := fixture (include_str "../../fixtures/onestrata-r03-report-digest/canonical-preimages.json")
+  "sha256:37ecbf69ed541a6e099f93df5b5607f05a302218dcc0998fef6d34d47cc17a09"
 
-/-- The synthetic hasher admits only the SHA-256-measured fixture bytes. -/
+def digestPreimages : List Fixture :=
+  match GeoLean.Wire.parseBytes canonicalFixture.1 ⟨131072, 2, 64, 8192⟩ with
+  | .ok (.object rows) => rows.filterMap fun (pin, value) =>
+      match value with | .string text => some (fixture text pin) | _ => none
+  | _ => []
+
+#guard digestPreimages.length == 14
+
+/-- The synthetic hasher uses independently measured originals and canonical bodies. -/
 def hashKnown (raw : List UInt8) : String :=
-  (([sectionRequest, originalSection, service, ablationRequest, prior, feasible,
+  let originals := [sectionRequest, originalSection, service, ablationRequest, prior, feasible,
     changedRequest, changedWeight, splitDepth, changedDisplay,
-    pooledSection, pooledSectionRequest, pooledAblationRequest, pooled, changedSummary, splitCoincident].find?
-      fun item => item.1 == raw).map Prod.snd).getD ""
+    pooledSection, pooledSectionRequest, pooledAblationRequest, pooled, changedSummary, splitCoincident, staleDigest]
+  let matchesRaw := fun (item : Fixture) => item.1 == raw
+  (((originals.find? matchesRaw).orElse fun _ => digestPreimages.find? matchesRaw).map Prod.snd).getD ""
 
 def producer := GeoLean.Proof.OneStrataUseSource.bind hashKnown sectionRequest.2
   sectionRequest.1 originalSection.1 service.1 ⟨4194304, 32, 100000, 4096⟩
@@ -167,10 +180,18 @@ def pooledCertificateOnly (report : Fixture) := do
 #guard pooledCertificateOnly splitCoincident == some true
 #guard (pooledReport splitCoincident).isNone
 
+-- The whole original report has its own measured pin. The same canonical
+-- body and optimum are retained, with only the internal digest misstated.
+#guard (replay ablationRequest staleDigest .independentMonotone).isSome
+#guard (replay ablationRequest staleDigest .priorConstrained).isSome
+#guard (replay ablationRequest staleDigest .priorOnly).isSome
+#guard (unifiedFeasible staleDigest).isNone
+
 #print axioms Checked.optimal
 #print axioms Checked.pooled_blocks
 #print axioms DepthGroup.loss_difference
 #print axioms PriorReport.Checked.original_report
 #print axioms PriorReport.Checked.original_positions
+#print axioms PriorReport.Checked.internal_result_digest
 
 end GeoLean.OneStrataR03PriorFeasibleFixture

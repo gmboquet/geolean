@@ -1,5 +1,6 @@
 import GeoLean.OneStrata.R03.PriorFeasible
 import GeoLean.OneStrata.R03.PublishedPositions
+import GeoLean.OneStrata.R03.ReportDigest
 
 /-! A single OneStrata R03 numerical ablation decision. The three projections
 refer to one verifier-selected, original ablation report and its exact sources. -/
@@ -23,6 +24,7 @@ structure Checked {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits) (original : Originals) where
   inputs : CheckedInputs producer original
   envelope : CheckedEnvelope inputs
+  internalDigest : ReportDigest.Checked hash envelope.value
   positions : PublishedPositions.Checked envelope
   independent : PriorFeasible.Checked producer original .independentMonotone
   priors : PriorOutcome producer original
@@ -34,6 +36,7 @@ def check {hash selected request sectionRaw service limits}
     (original : Originals) : Option (Checked producer original) := do
   let inputs ← bindInputs producer original
   let envelope ← inputs.readEnvelope
+  let internalDigest ← ReportDigest.check hash envelope.value
   let positions ← PublishedPositions.check envelope
   let independent ← PriorFeasible.checkEnvelope producer envelope .independentMonotone
   let priors ← match PriorContradiction.checkEnvelope producer envelope with
@@ -42,7 +45,7 @@ def check {hash selected request sectionRaw service limits}
       let constrained ← PriorFeasible.checkEnvelope producer envelope .priorConstrained
       let priorOnly ← PriorFeasible.checkEnvelope producer envelope .priorOnly
       pure (PriorOutcome.feasible constrained priorOnly)
-  return ⟨inputs, envelope, positions, independent, priors⟩
+  return ⟨inputs, envelope, internalDigest, positions, independent, priors⟩
 
 def ProjectionVerified (rows : List Row) : Prop :=
   Feasible rows (rows.map Row.fitted) ∧
@@ -62,6 +65,19 @@ theorem Checked.original_report {hash selected request sectionRaw service limits
     Pinned hash original.report original.reportPin ∧ Grammar.ByteDocument original.report checked.envelope.value :=
   ⟨checked.inputs.reportPin,
     (Grammar.decoder_sound _ _ _ checked.envelope.parsed).1⟩
+
+/-- Bind the internal digest to the body of the same independently measured
+report used by the original arithmetic and display checks. -/
+theorem Checked.internal_result_digest {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
+    (checked : Checked producer original) :
+    Pinned hash original.report original.reportPin ∧
+      ReportDigest.body? checked.envelope.value = some (checked.internalDigest.claim, checked.internalDigest.body) ∧
+      Canonical.canonicalEncode checked.internalDigest.body PriorContradiction.ablationLimits =
+        .ok checked.internalDigest.canonicalBody ∧
+      Pinned hash checked.internalDigest.canonicalBody checked.internalDigest.claim :=
+  ⟨checked.inputs.reportPin, checked.internalDigest.bodyRead,
+    checked.internalDigest.canonical_preimage.1, checked.internalDigest.digest⟩
 
 /-- Every displayed position and exact value agrees with the corresponding
 original section, chart, weights and prior, independent of object member order. -/
@@ -87,6 +103,7 @@ theorem Checked.verified {hash selected request sectionRaw service limits}
   | infeasible contradiction => exact contradiction.infeasible
 
 #print axioms Checked.original_report
+#print axioms Checked.internal_result_digest
 #print axioms Checked.original_positions
 #print axioms Checked.verified
 
