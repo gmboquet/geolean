@@ -28,6 +28,26 @@ theorem same_limits_preserve_both_original_domains :
     (equal.trans (preimage .sciCertCoreV02))
   cases wrong
 
+private def reopen (limits : Limits) := (checkSource canonical limits).map (·.canonical)
+
+theorem original_byte_bound_agrees_at_boundary :
+    canonicalEncodeFast original {originalLimits with bytes := 15} = .error (.decoding .byteLimit) ∧
+    reopen {originalLimits with bytes := 15} = .error .byteLimit ∧
+    canonicalEncodeFast original {originalLimits with bytes := 16} = .ok canonical ∧
+    reopen {originalLimits with bytes := 16} = .ok canonical :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+theorem original_node_bound_agrees_at_boundary :
+    canonicalEncodeFast original {originalLimits with nodes := 2} = .error (.decoding .nodeLimit) ∧
+    reopen {originalLimits with nodes := 2} = .error .nodeLimit ∧
+    canonicalEncodeFast original {originalLimits with nodes := 4} = .error (.decoding .nodeLimit) ∧
+    reopen {originalLimits with nodes := 4} = .error .nodeLimit ∧
+    canonicalEncodeFast original {originalLimits with nodes := 5} = .ok canonical ∧
+    reopen {originalLimits with nodes := 5} = .ok canonical :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
 #print axioms same_limits_preserve_both_original_domains
+#print axioms original_byte_bound_agrees_at_boundary
+#print axioms original_node_bound_agrees_at_boundary
 
 end GeoLean.ProofProgramObjectIngressFixture
