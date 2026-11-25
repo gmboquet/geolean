@@ -1,8 +1,9 @@
-import GeoLean.OneStrata.R03.PriorContradiction
+import GeoLean.OneStrata.R03.PriorReport
 
 namespace GeoLean.OneStrataR03PriorContradictionFixture
 
-open GeoLean.OneStrata.R03.PriorContradiction
+open GeoLean.OneStrata.R03
+open PriorContradiction
 
 abbrev Fixture := List UInt8 × String
 
@@ -32,11 +33,18 @@ def changedBound := fixture (include_str "../../fixtures/onestrata-r03-prior-con
 def splitVariants := fixture (include_str "../../fixtures/onestrata-r03-prior-contradiction/split-variants.json")
   "sha256:0bc49f39f560c1f5a870c761a3760d23a6358e194a96ae192877591fb06d28b6"
 
+def mixedPriors := fixture (include_str "../../fixtures/onestrata-r03-prior-report/mixed-prior-status.json")
+  "sha256:679bf1c2994a88d6ef651d331453cfe5d579f311d963c1cd2f223b458665c95c"
+
+def invalidIndependent := fixture (include_str "../../fixtures/onestrata-r03-prior-report/invalid-independent.json")
+  "sha256:f33a3b6ae3af35e4d3d102babce37b13874b46d7ab32b952843219e83ca802b2"
+
 /-- The replay measures SHA-256 outside Lean. The synthetic hash function
 admits only these exact fixture byte strings and their measured digests. -/
 def hashKnown (raw : List UInt8) : String :=
   (([sectionRequest, originalSection, service, ablationRequest, prior, contradiction,
-    changedBound, splitVariants].find? fun item => item.1 == raw).map Prod.snd).getD ""
+    changedBound, splitVariants, mixedPriors, invalidIndependent].find?
+      fun item => item.1 == raw).map Prod.snd).getD ""
 
 def producer := GeoLean.Proof.OneStrataUseSource.bind hashKnown sectionRequest.2
   sectionRequest.1 originalSection.1 service.1 ⟨4194304, 32, 100000, 4096⟩
@@ -44,9 +52,12 @@ def producer := GeoLean.Proof.OneStrataUseSource.bind hashKnown sectionRequest.2
 def projection (point : Point) : Nat × ℚ × ℚ × ℚ :=
   (point.position, point.depth, point.band.lower, point.band.upper)
 
+def originals (report : Fixture) : Originals :=
+  ⟨ablationRequest.1, prior.1, report.1, ablationRequest.2, report.2⟩
+
 def replay (report : Fixture) := do
   let selected ← producer
-  let checked ← check selected ⟨ablationRequest.1, prior.1, report.1, ablationRequest.2, report.2⟩
+  let checked ← check selected (originals report)
   return (projection checked.first, projection checked.second)
 
 def decodedWitness (report : Fixture) := do
@@ -67,6 +78,33 @@ def decodedWitness (report : Fixture) := do
 #guard (decodedWitness splitVariants).isNone
 #guard (replay splitVariants).isNone
 
+def unifiedContradiction (report : Fixture) := do
+  let selected ← producer
+  let accepted ← PriorReport.check selected (originals report)
+  let .infeasible conflict := accepted.priors | none
+  return (accepted.independent.rows.map PriorProjection.Row.fitted,
+    projection conflict.first, projection conflict.second)
+
+def independentOnly (report : Fixture) := do
+  let selected ← producer
+  let accepted ← PriorFeasible.check selected (originals report) .independentMonotone
+  return accepted.rows.map PriorProjection.Row.fitted
+
+#guard unifiedContradiction contradiction ==
+  some ([401000, 601000, 701000, 901000], (4, 197 / 400, 800000, 1001000), (2, 599 / 400, 1000, 500000))
+#guard (unifiedContradiction changedBound).isNone
+#guard (unifiedContradiction splitVariants).isNone
+
+-- A valid independent projection cannot admit a mixed prior status.
+#guard independentOnly mixedPriors == some [401000, 601000, 701000, 901000]
+#guard (unifiedContradiction mixedPriors).isNone
+
+-- A valid paired contradiction cannot admit an invalid independent fit.
+#guard (replay invalidIndependent).isSome
+#guard (unifiedContradiction invalidIndependent).isNone
+#guard (unifiedContradiction (contradiction.1, invalidIndependent.2)).isNone
+
 #print axioms Checked.infeasible
+#print axioms PriorReport.Checked.verified
 
 end GeoLean.OneStrataR03PriorContradictionFixture

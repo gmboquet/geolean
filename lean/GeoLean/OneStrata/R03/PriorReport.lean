@@ -1,0 +1,77 @@
+import GeoLean.OneStrata.R03.PriorFeasible
+
+/-! A single OneStrata R03 numerical ablation decision. The three projections
+refer to one verifier-selected, original ablation report and its exact sources. -/
+namespace GeoLean.OneStrata.R03.PriorReport
+
+open GeoLean.Wire
+open GeoLean.Proof.ControlledStudyOriginals (Pinned)
+open GeoLean.Proof.OneStrataUseSource (CheckedSection)
+open PriorContradiction (Originals CheckedInputs CheckedEnvelope bindInputs)
+open PriorFeasible (Variant)
+open PriorProjection (Feasible Row costChange squaredChange)
+
+inductive PriorOutcome {hash selected request sectionRaw service limits}
+    (producer : CheckedSection hash selected request sectionRaw service limits)
+    (original : Originals) where
+  | feasible (constrained : PriorFeasible.Checked producer original .priorConstrained)
+      (priorOnly : PriorFeasible.Checked producer original .priorOnly)
+  | infeasible (contradiction : PriorContradiction.Checked producer original)
+
+structure Checked {hash selected request sectionRaw service limits}
+    (producer : CheckedSection hash selected request sectionRaw service limits) (original : Originals) where
+  inputs : CheckedInputs producer original
+  envelope : CheckedEnvelope inputs
+  independent : PriorFeasible.Checked producer original .independentMonotone
+  priors : PriorOutcome producer original
+
+/-- The independent projection must be feasible. The two prior variants
+must both have checked optima or supply the same checked original contradiction. -/
+def check {hash selected request sectionRaw service limits}
+    (producer : CheckedSection hash selected request sectionRaw service limits)
+    (original : Originals) : Option (Checked producer original) := do
+  let inputs ← bindInputs producer original
+  let envelope ← inputs.readEnvelope
+  let independent ← PriorFeasible.checkEnvelope producer envelope .independentMonotone
+  let priors ← match PriorContradiction.checkEnvelope producer envelope with
+    | some contradiction => some (PriorOutcome.infeasible contradiction)
+    | none => do
+      let constrained ← PriorFeasible.checkEnvelope producer envelope .priorConstrained
+      let priorOnly ← PriorFeasible.checkEnvelope producer envelope .priorOnly
+      pure (PriorOutcome.feasible constrained priorOnly)
+  return ⟨inputs, envelope, independent, priors⟩
+
+def ProjectionVerified (rows : List Row) : Prop :=
+  Feasible rows (rows.map Row.fitted) ∧
+    ∀ ages, Feasible rows ages → 0 ≤ squaredChange rows ages ∧ squaredChange rows ages ≤ costChange rows ages
+
+def PriorOutcome.Verified {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits}
+    {original : Originals} : PriorOutcome producer original → Prop
+  | .feasible constrained priorOnly => ProjectionVerified constrained.rows ∧ ProjectionVerified priorOnly.rows
+  | .infeasible contradiction =>
+    ∀ age, ¬ (PriorContradiction.BoundsHold contradiction.points age ∧
+      PriorContradiction.Ordered contradiction.points age)
+
+theorem Checked.original_report {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
+    (checked : Checked producer original) :
+    Pinned hash original.report original.reportPin ∧ Grammar.ByteDocument original.report checked.envelope.value :=
+  ⟨checked.inputs.reportPin,
+    (Grammar.decoder_sound _ _ _ checked.envelope.parsed).1⟩
+
+/-- The selected original yields one independently feasible optimum and the
+registered paired outcome for both prior objectives. -/
+theorem Checked.verified {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
+    (checked : Checked producer original) :
+    ProjectionVerified checked.independent.rows ∧ checked.priors.Verified := by
+  refine ⟨checked.independent.optimal.2, ?_⟩
+  cases checked.priors with
+  | feasible constrained priorOnly => exact ⟨constrained.optimal.2, priorOnly.optimal.2⟩
+  | infeasible contradiction => exact contradiction.infeasible
+
+#print axioms Checked.original_report
+#print axioms Checked.verified
+
+end GeoLean.OneStrata.R03.PriorReport

@@ -1,4 +1,4 @@
-import GeoLean.OneStrata.R03.PriorFeasible
+import GeoLean.OneStrata.R03.PriorReport
 
 namespace GeoLean.OneStrataR03PriorFeasibleFixture
 
@@ -85,7 +85,18 @@ def rowsBeforeOptimality (request report : Fixture) := do
 #guard (rowsBeforeOptimality ablationRequest splitDepth).isNone
 #guard (replay ablationRequest splitDepth .priorConstrained).isNone
 
+def unifiedFeasible := do
+  let selected ← producer
+  let accepted ← PriorReport.check selected (originals ablationRequest feasible)
+  let .feasible constrained priorOnly := accepted.priors | none
+  return (accepted.independent.rows.map Row.fitted, constrained.rows.map Row.fitted,
+    priorOnly.rows.map Row.fitted)
+
+#guard unifiedFeasible == some ([401000, 641000, 901000], [401000, 650000, 901000],
+  [250500, 696000, 925500])
+
 #print axioms Checked.optimal
 #print axioms DepthGroup.loss_difference
+#print axioms PriorReport.Checked.original_report
 
 end GeoLean.OneStrataR03PriorFeasibleFixture

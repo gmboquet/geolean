@@ -96,9 +96,10 @@ private def contradiction? (value : Value) : Option Witness := do
     ← witness.lookup "required_minimum_bp_years" >>= Fields.rational? 8192,
     ← witness.lookup "available_maximum_bp_years" >>= Fields.rational? 8192⟩
 
+abbrev EnvelopeFields := List (String × Value) × List (String × Value)
+
 def ablationFields? (requestPin priorPin sectionRequestPin : String) (producer : Request)
-    (chart : Chart) (domain : Interval) (value : Value) :
-    Option (List (String × Value) × List (String × Value)) := do
+    (chart : Chart) (domain : Interval) (value : Value) : Option EnvelopeFields := do
   let fields ← Fields.object? ["format", "status", "case_id", "regime_cell", "task_id",
     "request_sha256", "prior_sha256", "section", "time_axis", "depth_axis", "depth_datum", "solver",
     "model_domain_bp_years", "ordered_positions", "positions", "ablation", "prior_only_target",
@@ -134,14 +135,15 @@ def ablationFields? (requestPin priorPin sectionRequestPin : String) (producer :
     ["independent_monotone", "prior_constrained", "prior_only"]
   return (fields, ablation)
 
-/-- Read the two infeasible variants from the complete ablation witness. The
-other fields and variants cannot discharge their separate proof obligations. -/
-def report? (requestPin priorPin sectionRequestPin : String) (producer : Request) (chart : Chart) (domain : Interval)
-    (value : Value) : Option Witness := do
-  let (_, ablation) ← ablationFields? requestPin priorPin sectionRequestPin producer chart domain value
+def witness? : EnvelopeFields → Option Witness := fun (_, ablation) => do
   let constrained ← ablation.lookup "prior_constrained" >>= contradiction?
   guard ((ablation.lookup "prior_only" >>= contradiction?) = some constrained)
   return constrained
+
+/-- Read the matching witnesses from the two reported infeasible variants. -/
+def report? (requestPin priorPin sectionRequestPin : String) (producer : Request) (chart : Chart) (domain : Interval)
+    (value : Value) : Option Witness :=
+  ablationFields? requestPin priorPin sectionRequestPin producer chart domain value >>= witness?
 
 structure Point where
   position : Nat
@@ -187,6 +189,40 @@ structure CheckedInputs {hash selected request sectionRaw service limits}
   priorRead : Fields.decodeBytes (prior? producer.observed.profile ablation.chart) original.prior priorLimits = some windows
   sectionSelection : ablation.sectionRequest = selected
 
+def CheckedInputs.envelope? {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
+    (inputs : CheckedInputs producer original) : Value → Option EnvelopeFields :=
+  ablationFields? original.requestPin inputs.ablation.prior selected producer.target inputs.ablation.chart
+    (calendarDomain inputs.ablation.chart producer.producer.domain)
+
+structure CheckedEnvelope {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
+    (inputs : CheckedInputs producer original) where
+  value : Value
+  fields : EnvelopeFields
+  parsed : parseBytes original.report ablationLimits = .ok value
+  bound : inputs.envelope? value = some fields
+
+def CheckedInputs.readEnvelope {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
+    (inputs : CheckedInputs producer original) : Option (CheckedEnvelope inputs) :=
+  match parsed : parseBytes original.report ablationLimits with
+  | .error _ => none
+  | .ok value => do
+    let ⟨fields, bound⟩ ← (inputs.envelope? value).attach
+    return ⟨value, fields, parsed, bound⟩
+
+/-- Project a typed check from the one parsed envelope, retaining its original
+byte decoding claim without re-parsing the report. -/
+def CheckedEnvelope.select {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
+    {inputs : CheckedInputs producer original} (envelope : CheckedEnvelope inputs)
+    (project : EnvelopeFields → Option α) :
+    Option { result : α // Fields.decodeBytes (fun value => inputs.envelope? value >>= project)
+      original.report ablationLimits = some result } := do
+  let ⟨result, read⟩ ← (project envelope.fields).attach
+  return ⟨result, by simp [Fields.decodeBytes, envelope.parsed, envelope.bound, read]⟩
+
 structure Checked {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits) (original : Originals)
     extends CheckedInputs producer original where
@@ -228,16 +264,13 @@ def bindInputs {hash selected request sectionRaw service limits}
   guard (windows.all fun item => ids.contains item.1)
   return ⟨ablation, windows, requestPinned, priorPinned, reportPinned, requestRead, priorRead, sectionSelection⟩
 
-def check {hash selected request sectionRaw service limits}
+def checkEnvelope {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits)
-    (original : Originals) : Option (Checked producer original) := do
-  let inputs ← bindInputs producer original
+    {original : Originals} {inputs : CheckedInputs producer original}
+    (envelope : CheckedEnvelope inputs) : Option (Checked producer original) := do
   let ablation := inputs.ablation
   let windows := inputs.windows
-  let domain := calendarDomain ablation.chart producer.producer.domain
-  let ⟨witness, reportRead⟩ ←
-    (Fields.decodeBytes (report? original.requestPin ablation.prior selected producer.target ablation.chart domain)
-      original.report ablationLimits).attach
+  let ⟨witness, reportRead⟩ ← envelope.select witness?
   let points := positionWindows ablation.chart producer.producer.domain windows producer.observed.positions
   let ⟨first, firstFound⟩ ← (points.find? fun point => point.position == witness.lowerPosition).attach
   let ⟨second, secondFound⟩ ← (points.find? fun point => point.position == witness.upperPosition).attach
@@ -245,6 +278,13 @@ def check {hash selected request sectionRaw service limits}
       second.band.upper = witness.available ∧ witness.available < witness.required then
     return ⟨inputs, witness, reportRead, first, second, firstFound, secondFound, conflict⟩
   else none
+
+def check {hash selected request sectionRaw service limits}
+    (producer : CheckedSection hash selected request sectionRaw service limits)
+    (original : Originals) : Option (Checked producer original) := do
+  let inputs ← bindInputs producer original
+  let envelope ← inputs.readEnvelope
+  checkEnvelope producer envelope
 
 /-- An original contradictory lower bound at a no-deeper point precludes any
 whole age vector satisfying both clipped prior bounds and depth order. -/

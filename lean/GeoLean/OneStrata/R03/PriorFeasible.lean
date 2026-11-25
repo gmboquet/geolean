@@ -9,7 +9,7 @@ namespace GeoLean.OneStrata.R03.PriorFeasible
 open GeoLean.Wire
 open GeoLean.Proof.OneStrataUseSource (CheckedSection Interval Position Request)
 open GeoLean.Proof.OneStrataRegisteredChart (Chart literalAt)
-open PriorContradiction (AblationRequest Originals CheckedInputs ablationFields? ablationLimits
+open PriorContradiction (AblationRequest Originals CheckedInputs CheckedEnvelope EnvelopeFields ablationFields? ablationLimits
   bindInputs calendarDomain effective roster?)
 open PriorProjection (Group Row Feasible costChange squaredChange)
 
@@ -141,11 +141,7 @@ structure Published where
   loss : ℚ
   certificate : List CertificateRow
 
-/-- The projection certificate is checked against original points below. The
-producer's pooled-block display and other variants have separate obligations. -/
-def report? (variant : Variant) (requestPin priorPin sectionRequestPin : String) (producer : Request)
-    (chart : Chart) (domain : Interval) (value : Value) : Option Published := do
-  let (envelope, ablation) ← ablationFields? requestPin priorPin sectionRequestPin producer chart domain value
+def published? (variant : Variant) : EnvelopeFields → Option Published := fun (envelope, ablation) => do
   let order ← envelope.lookup "ordered_positions" >>= Fields.array? position?
   let fields ← ablation.lookup variant.wireName >>= Fields.object? ["status", "contradiction",
     "ages_bp_years", "blocks", "weighted_squared_loss_bp_years2", "optimality_certificate"]
@@ -155,6 +151,12 @@ def report? (variant : Variant) (requestPin priorPin sectionRequestPin : String)
   return ⟨order, ← fields.lookup "ages_bp_years" >>= roster? (Fields.rational? 8192),
     ← fields.lookup "weighted_squared_loss_bp_years2" >>= Fields.rational? 8192,
     ← fields.lookup "optimality_certificate" >>= Fields.array? row?⟩
+
+/-- The projection certificate is checked against original points below. The
+producer's pooled-block display and other variants have separate obligations. -/
+def report? (variant : Variant) (requestPin priorPin sectionRequestPin : String) (producer : Request)
+    (chart : Chart) (domain : Interval) (value : Value) : Option Published :=
+  ablationFields? requestPin priorPin sectionRequestPin producer chart domain value >>= published? variant
 
 private def attachRow (ages : List (Nat × ℚ)) (group : DepthGroup) (certificate : CertificateRow) :
     Option Row := do
@@ -190,19 +192,24 @@ structure Checked {hash selected request sectionRaw service limits}
   projectionRead : projection? groups published = some rows
   accepts : PriorProjection.accepts (groups.map DepthGroup.moments) rows = true
 
-def check {hash selected request sectionRaw service limits}
+def checkEnvelope {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits)
-    (original : Originals) (variant : Variant) : Option (Checked producer original variant) := do
-  let inputs ← bindInputs producer original
+    {original : Originals} {inputs : CheckedInputs producer original}
+    (envelope : CheckedEnvelope inputs) (variant : Variant) : Option (Checked producer original variant) := do
+  let ⟨published, reportRead⟩ ← envelope.select (published? variant)
   let ⟨groups, groupsRead⟩ ←
     (groups? variant inputs.ablation producer.producer.domain inputs.windows producer.observed.positions).attach
-  let ⟨published, reportRead⟩ ← (Fields.decodeBytes
-    (report? variant original.requestPin inputs.ablation.prior selected producer.target inputs.ablation.chart
-      (calendarDomain inputs.ablation.chart producer.producer.domain)) original.report ablationLimits).attach
   let ⟨rows, projectionRead⟩ ← (projection? groups published).attach
   if accepts : PriorProjection.accepts (groups.map DepthGroup.moments) rows = true then
     return ⟨inputs, groups, published, rows, groupsRead, reportRead, projectionRead, accepts⟩
   else none
+
+def check {hash selected request sectionRaw service limits}
+    (producer : CheckedSection hash selected request sectionRaw service limits)
+    (original : Originals) (variant : Variant) : Option (Checked producer original variant) := do
+  let inputs ← bindInputs producer original
+  let envelope ← inputs.readEnvelope
+  checkEnvelope producer envelope variant
 
 /-- Every grouped feasible competitor has at least its weighted square
 distance in extra objective value on the moments reconstructed from the originals. -/
