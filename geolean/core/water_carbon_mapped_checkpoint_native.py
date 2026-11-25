@@ -24,6 +24,13 @@ DECLARATION = "WaterCarbonMappedCheckpointInput.checkedMappedCheckpoints"
 METHODS = (*STOCK_METHODS, *(f"{MODULE}.{name}" for name in (
     "Checked.original_projection", "Checked.exact_comparison", "CheckedInput.conserves_mapped_prefix",
 )))
+DECLARATIONS = (TIME_INDEXED_DECLARATION, DONOR_DECLARATION, RECEIVER_DECLARATION, STOCK_DECLARATION, DECLARATION)
+HELPER_NAMES = (
+    "water_carbon_mapped_checkpoint_native", "water_carbon_stock_checkpoint_native",
+    "water_carbon_receiver_native", "water_carbon_donor_native", "water_carbon_nominal_inputs",
+    "water_carbon_slab_native", "water_carbon_support_native", "water_carbon_shared_support",
+    "water_carbon_signed_feedback", "water_carbon_signed_inputs", "spacetime_overlay",
+)
 NOMINAL_FILE = "retained-nominal-water-volumes.json"
 _CODE = "WATER_CARBON_MAPPED_CHECKPOINTS"
 _MARKER = "GEOLEAN_WATER_CARBON_MAPPED_CHECKPOINTS="
@@ -57,7 +64,10 @@ class SelectedNominalStatement:
 def select_mapped_checkpoint_inputs(inputs, *, budget):
     """Keep the native nominal report with its selected stock originals."""
     nominal = select_nominal_replay_inputs(inputs, budget=budget)
-    scope = inputs.publication["scope"]
+    return mapped_checkpoint_inputs(nominal, inputs.publication["scope"], budget=budget)
+
+
+def mapped_checkpoint_inputs(nominal, scope, *, budget):
     stock = stock_checkpoint_inputs(nominal, scope["input_roots"]["receiver"], budget=budget)
     raw = nominal.native_projection
     pin = raw_digest(raw)
@@ -158,7 +168,7 @@ def _replay(selected, installation, stage, budget, statement=None):
     staged = replay_files(selected)
     methods = METHODS
     module = MODULE
-    declarations = (TIME_INDEXED_DECLARATION, DONOR_DECLARATION, RECEIVER_DECLARATION, STOCK_DECLARATION, DECLARATION)
+    declarations = DECLARATIONS
     if statement is None:
         source = render(selected, budget)
     else:
@@ -181,12 +191,7 @@ def _replay(selected, installation, stage, budget, statement=None):
     directory = Path(__file__).parent
     receipt = check_owned_source(
         installation, (module,), methods, declarations, source, stage / "Proof.lean", budget,
-        helpers=tuple(directory / f"{name}.py" for name in (
-            "water_carbon_mapped_checkpoint_native", "water_carbon_stock_checkpoint_native",
-            "water_carbon_receiver_native", "water_carbon_donor_native", "water_carbon_nominal_inputs",
-            "water_carbon_slab_native", "water_carbon_support_native", "water_carbon_shared_support",
-            "water_carbon_signed_feedback", "water_carbon_signed_inputs", "spacetime_overlay",
-        )),
+        helpers=tuple(directory / f"{name}.py" for name in HELPER_NAMES),
     )
     outcomes = _outcomes(receipt, _MARKER)
     require(outcomes in (["CONSERVED"], ["ADVERSE"]), _CODE)
