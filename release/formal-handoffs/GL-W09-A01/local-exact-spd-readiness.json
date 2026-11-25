@@ -1,0 +1,54 @@
+{
+  "candidate_revision": "7a3d547624aa6898133c8f4f143a76565e0400aa",
+  "change_and_fixtures": [
+    {
+      "path": "release/formal-handoffs/GL-W09-A01/local-exact-margin-reconstruction.json",
+      "sha256": "sha256:8455a3bf12c1b736858e06c4675611a2b5fef8fce14a1551df697201f095ccb2"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W09-A01/local-fixed-original-positive-fixture.json",
+      "sha256": "sha256:bd177bd44992b11a1b0e8fc5d48da3810320523ca0505e321618b664e01bdfc5"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W09-A01/local-understated-residual-negative-fixture.json",
+      "sha256": "sha256:89f9eda15d8d7d073ba2e335e5d37237d78963261079f9faa8555677f0789723"
+    }
+  ],
+  "commands": [
+    "lake --packages=.lake/package-overrides.json --no-cache --rehash --no-ansi build +GeoLean.MatrixBounds +GeoLean.General.SolverReplay",
+    "lake --packages=.lake/package-overrides.json --no-cache --no-ansi env lean -j 1 --tstack=65536 -o FixedSPDResidual.olean tests/lean/accept/FixedSPDResidual.lean"
+  ],
+  "disposition": "READY_FOR_SCOPED_STANDALONE_REPLAY",
+  "expected": {
+    "negative": "Changing only residual upper from 1/2 to 3/8 yields the numerical refusal. The other existing formal controls remain in the candidate.",
+    "positive": "The fixed rational SPD request is admitted with exact margin 2, residual square 5/32, and certified radius 1/4."
+  },
+  "format": "geolean-proof-replay-readiness/1",
+  "numbered_continuations": [],
+  "remaining_premises": [
+    "The installed consumer needs the independently selected candidate, exact assembly and right-hand-side originals, and its measured replay environment.",
+    "Continuous model, physical data and discretization errors require separate domain evidence."
+  ],
+  "required_environment": {
+    "bundle_manifest_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:e3a2642eb77e1c6d616ff472f3617f0a04967d659f7288391022211d4b5435f4",
+    "project_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+  },
+  "selected_sources": [
+    {
+      "path": "lean/GeoLean/MatrixBounds.lean",
+      "sha256": "sha256:5d6b1c97f7c30882466c2287c35309ac358e22bc8bc27e0d477cdac02de98a90"
+    },
+    {
+      "path": "tests/lean/accept/FixedSPDResidual.lean",
+      "sha256": "sha256:339342e24639e6cac0c1add46a28b8c70048817635db45b757da4d8cc5f1616f"
+    }
+  ],
+  "task": "GL-W09-A01-READY",
+  "upstream_audit": {
+    "path": "release/formal-handoffs/GL-W08-A01/local-audit.json",
+    "sha256": "sha256:902d9829b11094153d90885426850e27db406d6766e09c64ccfd3c2b40198ea5"
+  }
+}
