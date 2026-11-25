@@ -1,0 +1,117 @@
+{
+  "depends_on": [],
+  "format": "geolean-scientific-proof-scope/1",
+  "handoff": {
+    "required_upstream": [
+      "GL-W04-A01-HANDOFF"
+    ],
+    "status": "open",
+    "task": "GL-W38-A02-HANDOFF"
+  },
+  "input_contract": {
+    "declaration": "scicert-scientific-types/0.1",
+    "local_wire_examples": {
+      "set-target-request.json": {
+        "bytes": 286,
+        "path": "tests/fixtures/variational_target/set-target-request.json",
+        "revision": "db4f118d61c70d2f0144569a2e0a1bfcb708824e",
+        "sha256": "sha256:14863425f04183cf2d374e560fa46f1ab1f66b2045ae1afa01f33115db244613"
+      },
+      "set-target.json": {
+        "bytes": 218,
+        "path": "tests/fixtures/variational_target/set-target.json",
+        "revision": "db4f118d61c70d2f0144569a2e0a1bfcb708824e",
+        "sha256": "sha256:6e5ec1cebf4c990164e437c93160e86aa47457bf7a039e37880d2ea619d90ac9"
+      },
+      "world-request.json": {
+        "bytes": 283,
+        "path": "tests/fixtures/variational_target/world-request.json",
+        "revision": "db4f118d61c70d2f0144569a2e0a1bfcb708824e",
+        "sha256": "sha256:d4a20214d98f579c81c792d445011b679b319c6f83b8d1532375b1f0ed4a70e0"
+      },
+      "world.json": {
+        "bytes": 190,
+        "path": "tests/fixtures/variational_target/world.json",
+        "revision": "db4f118d61c70d2f0144569a2e0a1bfcb708824e",
+        "sha256": "sha256:67b4ab6cf5f5c7e98d17cdb5d29aaa6214e4e22338ddd4c9b2751ee2ec267beb"
+      }
+    },
+    "request": "scicert-source-request/0.1",
+    "root_kind": "scientific-declaration",
+    "selection": "Separately select the original target and world requests, the model and typed output map, and the independently checked realization for the original world.",
+    "typed_subjects": [
+      "OriginalTargetCertificate",
+      "VariationalTargetWitness",
+      "OriginalWorldCertificate.RealizesVariational"
+    ]
+  },
+  "local_fixture_meaning": {
+    "actual_members": [
+      "0",
+      "1"
+    ],
+    "inhabited_realization": true,
+    "mode": "set-valued"
+  },
+  "missing_domain_inputs": [
+    "Select the installed original target and world, request roles, model and QoI map.",
+    "Supply independent physically applicable nonemptiness, assumption meanings, and realization for that same approved world."
+  ],
+  "named_proposition": {
+    "audited_candidate_revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compiled_object": {
+      "bytes": 350904,
+      "name": "VariationalTargetSource.olean",
+      "path": ".lake/build/lib/lean/GeoLean/Scientific/VariationalTargetSource.olean",
+      "sha256": "sha256:703265764b024fd5ab4575469a471af0e4cc74b585667e350842c3e4d189de75"
+    },
+    "declaration": "GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesOriginalTarget",
+    "statement": "GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesOriginalTarget : \u2200\n  {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace \u211d V]\n  {worldBytes worldRequestBytes : List UInt8} {worldLimits : GeoLean.Wire.Limits} {worldDigest : String}\n  {worldDeclaration : GeoLean.General.ScientificTypeSource.WorldDeclaration}\n  {worldRequest : GeoLean.General.ScientificTypeSource.ChartRequest} {worldSource : GeoLean.General.SourceIndex}\n  {worldTarget : String} {assumptionMeaning : String \u2192 Prop}\n  {originalWorld :\n    GeoLean.General.ScientificTypeSource.OriginalWorldCertificate worldBytes worldRequestBytes worldLimits worldDigest\n      worldDeclaration worldRequest}\n  {model : GeoLean.General.VariationalModel V} {world : GeoLean.General.World}\n  {realization : GeoLean.General.VariationalRealization model world}\n  {independentlyChecked :\n    GeoLean.General.SourceIndex \u2192 String \u2192 GeoLean.General.VariationalRealization model world \u2192 Prop},\n  originalWorld.RealizesVariational worldSource worldTarget assumptionMeaning realization independentlyChecked \u2192\n    \u2200 {bytes requestBytes : List UInt8} {limits : GeoLean.Wire.Limits} {sourceDigest : String}\n      {declaration : GeoLean.General.ScientificTypeSource.TargetDeclaration}\n      {request : GeoLean.General.ScientificTypeSource.ChartRequest} {source : GeoLean.General.SourceIndex}\n      {requestedTarget : String} {resolveModel : String \u2192 Option GeoLean.General.SourceIndex} {unit : GeoLean.Dimension}\n      {output : V \u2192L[\u211d] \u211d}\n      (originalTarget :\n        GeoLean.General.ScientificTypeSource.OriginalTargetCertificate bytes requestBytes limits sourceDigest\n          declaration request)\n      {witness : GeoLean.General.ScientificTypeSource.VariationalTargetWitness model output}\n      {target : GeoLean.General.ResolvedVariationalTarget model},\n      originalTarget.resolveVariational source requestedTarget resolveModel unit witness = some target \u2192\n        target.source = source \u2227\n          target.mode = witness.mode \u2227\n            independentlyChecked worldSource worldDeclaration.nonemptyWitness realization \u2227\n              \u2203 member, output (realization.state member) \u2208 model.outputTarget output"
+  },
+  "remaining_premises": [
+    "Installed candidate original target and world declarations, separately selected requests, typed model and QoI map.",
+    "Independent physically applicable nonemptiness and assumption evidence for the same world source and realization.",
+    "Verifier-owned source and denotation digest measurements, model-name resolution, and installed candidate replay."
+  ],
+  "requirement": "W38-A02",
+  "retained_original_records": {
+    "development_scope": {
+      "bytes": 15841,
+      "path": "release/formal-handoffs/GL-W38-A02/local-variational-target.json",
+      "revision": "0de7d18447385baf743359dc3c4c4a387d90725c",
+      "sha256": "sha256:7349b9c79bf476757847bf77b8d20c19d44373e121f1c70634dfc6b8dd99662c"
+    },
+    "local_positive_fixture": {
+      "bytes": 8893,
+      "path": "release/formal-handoffs/GL-W38-A02/local-fixture-positive.json",
+      "revision": "0556a2b75a5d5785672bb871506e79e628132571",
+      "sha256": "sha256:505bee156b5f0593dfa433a367b13b8e098cef4fb3aded66b89741a74198afbb"
+    },
+    "open_consumer_candidate": {
+      "bytes": 38285,
+      "path": "release/formal-handoffs/GL-W38-A02/local-consumer-candidate.json",
+      "revision": "2880cf62f0349a7ff5cdde58925111bcf6360b1d",
+      "sha256": "sha256:46a3e3e9124ef0ed34414ddbb48f3e7ce8350f145f6a618f13aa180bb3dc9b1a"
+    },
+    "original_target_world_audit": {
+      "bytes": 17965,
+      "path": "release/formal-handoffs/GL-W38-A02/local-original-target-and-world.json",
+      "revision": "b567ab1bcd518e7fbb81868e947af00a697a4492",
+      "sha256": "sha256:5970e59a2c143b9403dacff0c654c7d487b1a2bf57301e0e4d3b45e7a9424636"
+    }
+  },
+  "selected_obligation": "For an original resolved target and a separately independently checked world for the same model, the selected world supplies a real member whose output belongs to the model-defined target image. The admitted target carries its original mode with a witness about that image. Two distinct realized outputs require the explicit set-valued mode.",
+  "source": {
+    "bytes": 9938,
+    "path": "lean/GeoLean/Scientific/VariationalTargetSource.lean",
+    "revision": "db4f118d61c70d2f0144569a2e0a1bfcb708824e",
+    "sha256": "sha256:d78c5fe59f8772c77465f4018a7bf359bad149ed5d3ee5b5ba617f6c6acb6572"
+  },
+  "status": "scope_selected",
+  "task": "GL-W38-A02-SCOPE"
+}
