@@ -1,0 +1,11 @@
+{
+  "format":"scicert-fem-energy-certificate/0.1",
+  "model":{"dimension":2,"coordinate_system":"normalized-cartesian/v1","points":[["0/1","0/1"],["1/1","0/1"],["0/1","1/1"]],"cells":[[0,1,2]],"loads":["3/1"],"diffusion":"2/1"},
+  "candidate":{"nodal_values":["0/1","0/1","0/1"]},
+  "witness":{
+    "geometry":{"separations":[[{"normal":["0/1","0/1"],"level":"0/1"}]],"mates":[0,1,2],"permutations":[[0,1],[0,1],[0,1]],
+      "boundary_separations":[[{"normal":["0/1","0/1"],"level":"0/1"}],[{"normal":["0/1","0/1"],"level":"0/1"}],[{"normal":["0/1","0/1"],"level":"0/1"}]],"slab":{"lower":"0/1","upper":"1/1"}},
+    "gradients":[["0/1","0/1"]],"conormals":[["1/1","1/1"],["-1/1","0/1"],["0/1","-1/1"]],
+    "flux_constants":[["0/1","0/1"]],"flux_drifts":["-3/2"],"energy_radius":"1/2"
+  }
+}

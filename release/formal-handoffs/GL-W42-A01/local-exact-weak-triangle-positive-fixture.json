@@ -1,0 +1,71 @@
+{
+  "depends_on": [
+    "GL-W42-A01-SCOPE"
+  ],
+  "expected": {
+    "accepted": true,
+    "diffusion_scaled_squared_residual": "3/16",
+    "equilibrated_flux_drift": "-3/2",
+    "requested_radius": "1/2",
+    "squared_residual": "3/8",
+    "triangle_area": "1/2",
+    "unit_triangle_coordinate_second_moment": "1/12",
+    "weak_solution_input_supplied": false
+  },
+  "fixture": {
+    "bytes": 774,
+    "path": "tests/lean/accept/OriginalWeakTriangleFixture.lean",
+    "sha256": "sha256:9d10bd623959f1e96021ed616c97d0d233b2f5a46943ea266dddab24b0587331"
+  },
+  "format": "geolean-original-weak-triangle-positive-fixture/1",
+  "independent_check": "On the selected original positive-diffusion unit triangle, the affine flux is (\u22123/2)(x,y). Its divergence cancels load 3; the candidate gradient is exactly zero. The integral of either squared coordinate is 1/3 \u2212 1/4 = 1/12. This gives exact squared residual 3/8, scaled squared residual 3/16 and requested radius 1/2 without evaluating an exact solution.",
+  "independent_claim": {
+    "bytes": 300,
+    "path": "tests/fixtures/original_weak_fem/request.json",
+    "sha256": "sha256:7e9ebed871d361b88110965fcbcce732a32bb74ad62463c93579e28e5608f173"
+  },
+  "kind": "finite_development_fixture",
+  "local_verification": {
+    "command": "lake env lean -j 1 --root=tests/lean/accept -o OriginalWeakTriangleFixture.olean tests/lean/accept/OriginalWeakTriangleFixture.lean",
+    "compiled_fixture": {
+      "bytes": 80872,
+      "sha256": "sha256:4a3ce9e04dd94884698fdfaacb4f18da4f4338b5942781c4763e4491af0af417"
+    },
+    "environment": {
+      "compiler": {
+        "bytes": 49968,
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "lake_lock": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "manifest": {
+        "bytes": 9399755,
+        "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      }
+    },
+    "network": "disabled",
+    "observed": "Both exact original input files replayed and the executable guard matched the full rational tuple."
+  },
+  "next": {
+    "one_field_control": "Change only the separate claim diffusion from 2 to 3. Preserve all raw original packet bytes and all other claim fields and require differentProblem.",
+    "task": "GL-W42-A01-FIXTURE-NEGATIVE"
+  },
+  "packet": {
+    "bytes": 791,
+    "path": "tests/fixtures/original_weak_fem/packet.json",
+    "sha256": "sha256:12838bb1f3a5f17b16c4f73264763961f4644a6ddf24c449f35677240a9df7b2"
+  },
+  "preceding_original_weak_value_proof": {
+    "bytes": 6000,
+    "path": "release/formal-handoffs/GL-W42-A01/local-original-weak-assessment.json",
+    "revision": "f5c3a986468f67e0e1ad0e14f14798fd024934ec",
+    "sha256": "sha256:8c6fac63d184df3428c99bde1ff40b2a6cf5f90baf98d542f2330bc74ca1c402"
+  },
+  "remaining": [
+    "The local result is the exact independently declared positive-diffusion unit triangle with zero boundary candidate and the selected finite flux witness. Other boundary conditions, meshes, materials and installed scientific scopes require corresponding verified originals.",
+    "The selected installed request, resource evidence and compatible candidate-bound W41-A01 and W38-A01 handoffs remain outstanding."
+  ],
+  "task": "GL-W42-A01-FIXTURE-POSITIVE"
+}
