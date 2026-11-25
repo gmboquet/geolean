@@ -39,11 +39,22 @@ def mixedPriors := fixture (include_str "../../fixtures/onestrata-r03-prior-repo
 def invalidIndependent := fixture (include_str "../../fixtures/onestrata-r03-prior-report/invalid-independent.json")
   "sha256:f33a3b6ae3af35e4d3d102babce37b13874b46d7ab32b952843219e83ca802b2"
 
+def disjointPrior := fixture (include_str "../../fixtures/onestrata-r03-published-positions/disjoint-prior.json")
+  "sha256:627da8be42da8966e5873796e60d1c4c97ea9d8e31b427b371eaf1bceb618f22"
+
+def disjointRequest := fixture
+  (include_str "../../fixtures/onestrata-r03-published-positions/disjoint-prior-request.json")
+  "sha256:24424af4b40da7c12af8e9b00c85bc074d3e2625048aee55140ea7b8245ded16"
+
+def disjointReport := fixture (include_str "../../fixtures/onestrata-r03-published-positions/disjoint-prior-report.json")
+  "sha256:d8cfa8f5361513d150bd10783d5bfdab8daabacfe0d85d2002a4d3f4099fe83a"
+
 /-- The replay measures SHA-256 outside Lean. The synthetic hash function
 admits only these exact fixture byte strings and their measured digests. -/
 def hashKnown (raw : List UInt8) : String :=
   (([sectionRequest, originalSection, service, ablationRequest, prior, contradiction,
-    changedBound, splitVariants, mixedPriors, invalidIndependent].find?
+    changedBound, splitVariants, mixedPriors, invalidIndependent,
+    disjointPrior, disjointRequest, disjointReport].find?
       fun item => item.1 == raw).map Prod.snd).getD ""
 
 def producer := GeoLean.Proof.OneStrataUseSource.bind hashKnown sectionRequest.2
@@ -103,6 +114,22 @@ def independentOnly (report : Fixture) := do
 #guard (replay invalidIndependent).isSome
 #guard (unifiedContradiction invalidIndependent).isNone
 #guard (unifiedContradiction (contradiction.1, invalidIndependent.2)).isNone
+
+def displayedDisjoint := do
+  let selected ← producer
+  let accepted ← PriorReport.check selected ⟨disjointRequest.1, disjointPrior.1, disjointReport.1,
+    disjointRequest.2, disjointReport.2⟩
+  let row ← accepted.positions.published.lookup 4
+  let .infeasible conflict := accepted.priors | none
+  return (accepted.positions.published.map Prod.fst, accepted.positions.reconstructed.map Prod.fst,
+    row.adoptedWindow.map (fun (band : GeoLean.Proof.OneStrataUseSource.Interval) => (band.lower, band.upper)),
+    (row.effectiveBounds.lower, row.effectiveBounds.upper),
+    conflict.first.position, conflict.second.position)
+
+-- A window wholly above the model domain displays its empty intersection and
+-- both prior variants cite the same position. JSON object order is irrelevant.
+#guard displayedDisjoint == some ([4, 3, 2, 1], [1, 2, 3, 4],
+  some (1200000, 1300000), (1200000, 1001000), 4, 4)
 
 #print axioms Checked.infeasible
 #print axioms PriorReport.Checked.verified

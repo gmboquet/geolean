@@ -1,0 +1,478 @@
+{
+  "candidate_base": "fce338a5eff2172c96d70b970bc9e352d209aaa5",
+  "depends_on": [
+    "GL-PILOT-ONESTRATA-R03-CHANGE-04"
+  ],
+  "environment": {
+    "configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "import_counts": {
+      "measured-binary-tcb": 4968,
+      "owned": 96
+    },
+    "imports": {
+      "bytes": 3715864,
+      "sha256": "sha256:adb4a91c19581a8782caf8ffd4f6898fedc6b1e1baa2c2894555c1d0bb7ac15c"
+    },
+    "lake": {
+      "bytes": 51296,
+      "sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618"
+    },
+    "lean": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "lean_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "network": "denied",
+    "proof_objects": {
+      "GeoLean.OneStrata.R03.PriorContradiction": {
+        "bytes": 1343048,
+        "path": ".lake/build/lib/lean/GeoLean/OneStrata/R03/PriorContradiction.olean",
+        "sha256": "sha256:9c72a85dcb24ab0c7bbbe5bc39f9648e0c4114d032b93d04210a3e4ec2c11022"
+      },
+      "GeoLean.OneStrata.R03.PriorFeasible": {
+        "bytes": 888912,
+        "path": ".lake/build/lib/lean/GeoLean/OneStrata/R03/PriorFeasible.olean",
+        "sha256": "sha256:5e4e66b61a8dc9e4a52e2e717dd399e2ed8049dce3dc56aa794eb8b5d33c0a8f"
+      },
+      "GeoLean.OneStrata.R03.PriorReport": {
+        "bytes": 348080,
+        "path": ".lake/build/lib/lean/GeoLean/OneStrata/R03/PriorReport.olean",
+        "sha256": "sha256:7da518a2566649e74f1a7d7f2704300e937aee3e71b50ccefba230fc52c620d9"
+      },
+      "GeoLean.OneStrata.R03.PublishedPositions": {
+        "bytes": 429208,
+        "path": ".lake/build/lib/lean/GeoLean/OneStrata/R03/PublishedPositions.olean",
+        "sha256": "sha256:2e59b97ab637683b9e54b36bbbf573abb70a03884a7c977f1999f11e1f2f9cb5"
+      }
+    },
+    "transport": "pinned local proof environment"
+  },
+  "format": "geolean-onestrata-r03-original-published-positions/1",
+  "kernel_results": {
+    "GeoLean.OneStrata.R03.PriorContradiction.Checked.infeasible": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "GeoLean.OneStrata.R03.PriorContradiction",
+      "passed": true,
+      "printed": true,
+      "statement": "@GeoLean.OneStrata.R03.PriorContradiction.Checked.infeasible : \u2200 {hash : GeoLean.Proof.ControlledStudyOriginals.Hasher}\n  {selected : String} {request sectionRaw service : List UInt8} {limits : GeoLean.Wire.Limits}\n  {producer : GeoLean.Proof.OneStrataUseSource.CheckedSection hash selected request sectionRaw service limits}\n  {original : GeoLean.OneStrata.R03.PriorContradiction.Originals}\n  (checked : GeoLean.OneStrata.R03.PriorContradiction.Checked producer original) (age : \u2115 \u2192 \u211a),\n  \u00ac(GeoLean.OneStrata.R03.PriorContradiction.BoundsHold checked.points age \u2227\n      GeoLean.OneStrata.R03.PriorContradiction.Ordered checked.points age)"
+    },
+    "GeoLean.OneStrata.R03.PriorFeasible.Checked.optimal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "GeoLean.OneStrata.R03.PriorFeasible",
+      "passed": true,
+      "printed": true,
+      "statement": "@GeoLean.OneStrata.R03.PriorFeasible.Checked.optimal : \u2200 {hash : GeoLean.Proof.ControlledStudyOriginals.Hasher}\n  {selected : String} {request sectionRaw service : List UInt8} {limits : GeoLean.Wire.Limits}\n  {producer : GeoLean.Proof.OneStrataUseSource.CheckedSection hash selected request sectionRaw service limits}\n  {original : GeoLean.OneStrata.R03.PriorContradiction.Originals}\n  {variant : GeoLean.OneStrata.R03.PriorFeasible.Variant}\n  (checked : GeoLean.OneStrata.R03.PriorFeasible.Checked producer original variant),\n  List.map GeoLean.OneStrata.R03.PriorProjection.Row.group checked.rows =\n      List.map GeoLean.OneStrata.R03.PriorFeasible.DepthGroup.moments checked.groups \u2227\n    GeoLean.OneStrata.R03.PriorProjection.Feasible checked.rows\n        (List.map GeoLean.OneStrata.R03.PriorProjection.Row.fitted checked.rows) \u2227\n      \u2200 (ages : List \u211a),\n        GeoLean.OneStrata.R03.PriorProjection.Feasible checked.rows ages \u2192\n          0 \u2264 GeoLean.OneStrata.R03.PriorProjection.squaredChange checked.rows ages \u2227\n            GeoLean.OneStrata.R03.PriorProjection.squaredChange checked.rows ages \u2264\n              GeoLean.OneStrata.R03.PriorProjection.costChange checked.rows ages"
+    },
+    "GeoLean.OneStrata.R03.PriorFeasible.DepthGroup.loss_difference": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "GeoLean.OneStrata.R03.PriorFeasible",
+      "passed": true,
+      "printed": true,
+      "statement": "GeoLean.OneStrata.R03.PriorFeasible.DepthGroup.loss_difference : \u2200\n  (group : GeoLean.OneStrata.R03.PriorFeasible.DepthGroup) (age reference : \u211a),\n  group.loss age - group.loss reference = group.moments.quadratic age - group.moments.quadratic reference"
+    },
+    "GeoLean.OneStrata.R03.PriorReport.Checked.original_positions": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "GeoLean.OneStrata.R03.PriorReport",
+      "passed": true,
+      "printed": true,
+      "statement": "@GeoLean.OneStrata.R03.PriorReport.Checked.original_positions : \u2200 {hash : GeoLean.Proof.ControlledStudyOriginals.Hasher}\n  {selected : String} {request sectionRaw service : List UInt8} {limits : GeoLean.Wire.Limits}\n  {producer : GeoLean.Proof.OneStrataUseSource.CheckedSection hash selected request sectionRaw service limits}\n  {original : GeoLean.OneStrata.R03.PriorContradiction.Originals}\n  (checked : GeoLean.OneStrata.R03.PriorReport.Checked producer original),\n  GeoLean.OneStrata.R03.PublishedPositions.published? checked.envelope.fields = some checked.positions.published \u2227\n    GeoLean.OneStrata.R03.PublishedPositions.originalRows? checked.inputs.ablation producer.producer.domain\n          checked.inputs.windows producer.observed.positions =\n        some checked.positions.reconstructed \u2227\n      List.Perm checked.positions.published checked.positions.reconstructed"
+    },
+    "GeoLean.OneStrata.R03.PriorReport.Checked.original_report": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "GeoLean.OneStrata.R03.PriorReport",
+      "passed": true,
+      "printed": true,
+      "statement": "@GeoLean.OneStrata.R03.PriorReport.Checked.original_report : \u2200 {hash : GeoLean.Proof.ControlledStudyOriginals.Hasher}\n  {selected : String} {request sectionRaw service : List UInt8} {limits : GeoLean.Wire.Limits}\n  {producer : GeoLean.Proof.OneStrataUseSource.CheckedSection hash selected request sectionRaw service limits}\n  {original : GeoLean.OneStrata.R03.PriorContradiction.Originals}\n  (checked : GeoLean.OneStrata.R03.PriorReport.Checked producer original),\n  GeoLean.Proof.ControlledStudyOriginals.Pinned hash original.report original.reportPin \u2227\n    GeoLean.Wire.Grammar.ByteDocument original.report checked.envelope.value"
+    },
+    "GeoLean.OneStrata.R03.PriorReport.Checked.verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "GeoLean.OneStrata.R03.PriorReport",
+      "passed": true,
+      "printed": true,
+      "statement": "@GeoLean.OneStrata.R03.PriorReport.Checked.verified : \u2200 {hash : GeoLean.Proof.ControlledStudyOriginals.Hasher}\n  {selected : String} {request sectionRaw service : List UInt8} {limits : GeoLean.Wire.Limits}\n  {producer : GeoLean.Proof.OneStrataUseSource.CheckedSection hash selected request sectionRaw service limits}\n  {original : GeoLean.OneStrata.R03.PriorContradiction.Originals}\n  (checked : GeoLean.OneStrata.R03.PriorReport.Checked producer original),\n  GeoLean.OneStrata.R03.PriorReport.ProjectionVerified checked.independent.rows \u2227 checked.priors.Verified"
+    }
+  },
+  "methods": [
+    {
+      "bytes": 5429,
+      "path": "lean/GeoLean/OneStrata/R03/PriorReport.lean",
+      "sha256": "sha256:3bd74ca7b6fec77d6be63d2ca0e5aa0ac9eeca5b7eae07ab187a99b2b092784c"
+    },
+    {
+      "bytes": 4201,
+      "path": "lean/GeoLean/OneStrata/R03/PublishedPositions.lean",
+      "sha256": "sha256:a001de7ef60586cbf74344d2197053addd71e50bf1476d865ee9e48aa7360007"
+    }
+  ],
+  "native_evidence": {
+    "bytes": 1926459,
+    "members": {
+      "OneStrataR03PositionAudit.lean": {
+        "bytes": 2068,
+        "sha256": "sha256:0a3c0694a71d2c3df259db3d822e1c8f8ce57cda51f91cab1dd1d4799f251e82"
+      },
+      "OneStrataR03PriorContradiction.log": {
+        "bytes": 233,
+        "sha256": "sha256:e4f339b0d6b4a2a8e636dbc1f1d39cada4b8d9fff87e5a6e71eb3f2ec950d731"
+      },
+      "OneStrataR03PriorContradiction.olean": {
+        "bytes": 301896,
+        "sha256": "sha256:d3e545fd61bb64984199b27991db03a1055b2f13ab480b06c9d235c6faad194b"
+      },
+      "OneStrataR03PriorFeasible.log": {
+        "bytes": 482,
+        "sha256": "sha256:ee6f03213cf5733b07b86dd5746200ec4c9c9b1441e07cf2b73cb96d7d4c7a29"
+      },
+      "OneStrataR03PriorFeasible.olean": {
+        "bytes": 332752,
+        "sha256": "sha256:7b8a4bc47b49013c1b7a1989e7a2e143857b82ffa27d6e51255bceb95a513482"
+      },
+      "build.log": {
+        "bytes": 134584,
+        "sha256": "sha256:70c878a9225f552193f4bae0ba0d0b61b15002b625f460621e22a2acf88325c3"
+      },
+      "checked-imports.json": {
+        "bytes": 3715864,
+        "sha256": "sha256:adb4a91c19581a8782caf8ffd4f6898fedc6b1e1baa2c2894555c1d0bb7ac15c"
+      },
+      "fixture-measurement.log": {
+        "bytes": 3182,
+        "sha256": "sha256:534ec488490c60b6862e820811b3bd3c17d26b10f1dd7655b4e2dbf2d9cbcf8a"
+      },
+      "imports.log": {
+        "bytes": 1093154,
+        "sha256": "sha256:65ba69761c6942dd37d91593bdd4bd00d9417c4748789df2742392dfb798f200"
+      },
+      "objects/PriorContradiction.olean": {
+        "bytes": 1343048,
+        "sha256": "sha256:9c72a85dcb24ab0c7bbbe5bc39f9648e0c4114d032b93d04210a3e4ec2c11022"
+      },
+      "objects/PriorFeasible.olean": {
+        "bytes": 888912,
+        "sha256": "sha256:5e4e66b61a8dc9e4a52e2e717dd399e2ed8049dce3dc56aa794eb8b5d33c0a8f"
+      },
+      "objects/PriorReport.olean": {
+        "bytes": 348080,
+        "sha256": "sha256:7da518a2566649e74f1a7d7f2704300e937aee3e71b50ccefba230fc52c620d9"
+      },
+      "objects/PublishedPositions.olean": {
+        "bytes": 429208,
+        "sha256": "sha256:2e59b97ab637683b9e54b36bbbf573abb70a03884a7c977f1999f11e1f2f9cb5"
+      }
+    },
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R03/r03-original-published-positions-native-evidence.tar.gz",
+    "sha256": "sha256:53d1cdd0519757705e4318ce7b9f9a48173a2988a3a16f9a32636136de70c41d"
+  },
+  "open_handoff": {
+    "missing_compatible_originals": [
+      "PROOF-REQUEST-PILOT-ONESTRATA-R03",
+      "PILOT-ONESTRATA-R03-WITNESS",
+      "GL-W38-PIL01-HANDOFF",
+      "GL-W48-PIL01-HANDOFF",
+      "GL-W51-PIL01-HANDOFF"
+    ],
+    "next_local_subgoal": "Check the feasible report's pooled-block display as a contiguous nonempty partition of the reconstructed ordered depth groups. Preserve coincident-depth groups, equal fitted ages within each block, original aggregate weight and weighted target, and exact intersection of active bounds.",
+    "scope_remaining": "This check covers the original-backed position dictionary and the previously verified numerical outcomes. The producer's pooled-block display and internal report self-digest remain open alongside genuine publication prerequisites, separate chronology/anchor, proxy and alternative-history results, and installed field qualification.",
+    "tasks": [
+      "GL-PILOT-ONESTRATA-R03-BIND-REQUEST",
+      "GL-PILOT-ONESTRATA-R03-HANDOFF"
+    ]
+  },
+  "previous_check": {
+    "bytes": 19799,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R03/local-r03-original-prior-report.json",
+    "sha256": "sha256:4233f9b376e99495fec6da49fc94917a5d889cd7478c98b469af2ddbad0060d6"
+  },
+  "replay": {
+    "accepted": {
+      "disjoint-prior-report.json": {
+        "adopted_bp_years": [
+          1200000,
+          1300000
+        ],
+        "both_conflict_positions": [
+          4,
+          4
+        ],
+        "effective_bp_years": [
+          1200000,
+          1001000
+        ],
+        "position": 4,
+        "published_keys": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reconstructed_keys": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "feasible.json": {
+        "2": {
+          "adopted_bp_years": [
+            600000,
+            780000
+          ],
+          "depth_m": "599/400",
+          "effective_bp_years": [
+            600000,
+            780000
+          ],
+          "producer_adjusted_bp_years": 701000,
+          "producer_interval_bp_years": [
+            681000,
+            721000
+          ],
+          "raw_bp_years": 701000,
+          "weight": 2
+        },
+        "3": {
+          "adopted_bp_years": [
+            650000,
+            750000
+          ],
+          "depth_m": "599/400",
+          "effective_bp_years": [
+            650000,
+            750000
+          ],
+          "producer_adjusted_bp_years": 601000,
+          "producer_interval_bp_years": [
+            581000,
+            621000
+          ],
+          "raw_bp_years": 601000,
+          "weight": 3
+        }
+      }
+    },
+    "audit_command": "lake env lean -j 1 --tstack=65536 .lake/OneStrataR03PositionAudit.lean",
+    "build": "lake --no-ansi build +GeoLean.OneStrata.R03.PriorReport",
+    "drivers": [
+      {
+        "bytes": 7283,
+        "path": "tests/lean/accept/OneStrataR03PriorFeasible.lean",
+        "sha256": "sha256:adb39bca6ab9e25066a66dbb54f30bdc37f12cf041aebd30da708583445054c3"
+      },
+      {
+        "bytes": 6949,
+        "path": "tests/lean/accept/OneStrataR03PriorContradiction.lean",
+        "sha256": "sha256:6adddab48652dc4ccfa7a66610378410e8bc2f352a3c80275eeb690857d9bde1"
+      }
+    ],
+    "fixture_originals": {
+      "onestrata-r03-prior-contradiction": [
+        {
+          "bytes": 830,
+          "path": "tests/fixtures/onestrata-r03-prior-contradiction/ablation-request.json",
+          "sha256": "sha256:66877060a19fd9208edf118646a0c3e1188fe2a00aec8735f32fc99c20e7fdbc"
+        },
+        {
+          "bytes": 5034,
+          "path": "tests/fixtures/onestrata-r03-prior-contradiction/changed-bound.json",
+          "sha256": "sha256:1898ba672696454d13137c2970a53b7633d64e66d46f1a745a8669c9d0bc73d3"
+        },
+        {
+          "bytes": 5034,
+          "path": "tests/fixtures/onestrata-r03-prior-contradiction/contradiction.json",
+          "sha256": "sha256:ba7a41d340fdb03ca2ec05433eebb747d357890b77a9c615d561132a4caa78b2"
+        },
+        {
+          "bytes": 285,
+          "path": "tests/fixtures/onestrata-r03-prior-contradiction/prior.json",
+          "sha256": "sha256:29111c3d53f8a8cd9ddedf76e33c918b335674e2450d62b580cce24e31e51093"
+        },
+        {
+          "bytes": 331,
+          "path": "tests/fixtures/onestrata-r03-prior-contradiction/section-request.json",
+          "sha256": "sha256:b68187957b830f6d1839f4e8f6782d13a68bc0dee41b91a209672300a64c6b6c"
+        },
+        {
+          "bytes": 1611,
+          "path": "tests/fixtures/onestrata-r03-prior-contradiction/section.json",
+          "sha256": "sha256:8a667ae64822ed6ab315cb7b3aceec6c2ecf83382dba0dbad22d39f37304ad10"
+        },
+        {
+          "bytes": 1103,
+          "path": "tests/fixtures/onestrata-r03-prior-contradiction/service.json",
+          "sha256": "sha256:7ae3213617de71516e6038fd730f60ec055cb742c8066a175ff87e9d5e7fee76"
+        },
+        {
+          "bytes": 5034,
+          "path": "tests/fixtures/onestrata-r03-prior-contradiction/split-variants.json",
+          "sha256": "sha256:0bc49f39f560c1f5a870c761a3760d23a6358e194a96ae192877591fb06d28b6"
+        }
+      ],
+      "onestrata-r03-prior-feasible": [
+        {
+          "bytes": 830,
+          "path": "tests/fixtures/onestrata-r03-prior-feasible/ablation-request.json",
+          "sha256": "sha256:b2599c7ff77c86d03ceb1ffb1bfd0664c0ec1c859f7e1c5fb05099e84ec2ff20"
+        },
+        {
+          "bytes": 830,
+          "path": "tests/fixtures/onestrata-r03-prior-feasible/changed-ablation-request.json",
+          "sha256": "sha256:99121c0adabfa3db1be35fbc122934ddffe5611ab1e3dccd88265e6cf6bc7e44"
+        },
+        {
+          "bytes": 6713,
+          "path": "tests/fixtures/onestrata-r03-prior-feasible/changed-weight.json",
+          "sha256": "sha256:00d293251141d2f7f6ba91e37221ad00ebd714a80c25c1a0e6c3c34431728b4d"
+        },
+        {
+          "bytes": 6713,
+          "path": "tests/fixtures/onestrata-r03-prior-feasible/feasible.json",
+          "sha256": "sha256:bec9f786936ec56db6150641862943ecf48e8be92eba849b34fdebb251b06643"
+        },
+        {
+          "bytes": 341,
+          "path": "tests/fixtures/onestrata-r03-prior-feasible/prior.json",
+          "sha256": "sha256:56e80a75c6a85338df657c8ec17a44b51dc461aa68f1083d3ad58fad9ee05a29"
+        },
+        {
+          "bytes": 331,
+          "path": "tests/fixtures/onestrata-r03-prior-feasible/section-request.json",
+          "sha256": "sha256:8a86d32b8b9fd91726ab461332e3a42457cc0b4b285e9b0acfcd5c1da2a76faf"
+        },
+        {
+          "bytes": 1612,
+          "path": "tests/fixtures/onestrata-r03-prior-feasible/section.json",
+          "sha256": "sha256:890fd76ed789756f36fdfd7c38c95fc38ed181395e6d6ab5f2d7cac34ef4b370"
+        },
+        {
+          "bytes": 6713,
+          "path": "tests/fixtures/onestrata-r03-prior-feasible/split-depth.json",
+          "sha256": "sha256:31f29d9fc927e0652d72e314efa28461c424435d2623b13bd3b24caa5f71695c"
+        }
+      ],
+      "onestrata-r03-prior-report": [
+        {
+          "bytes": 5034,
+          "path": "tests/fixtures/onestrata-r03-prior-report/invalid-independent.json",
+          "sha256": "sha256:f33a3b6ae3af35e4d3d102babce37b13874b46d7ab32b952843219e83ca802b2"
+        },
+        {
+          "bytes": 6011,
+          "path": "tests/fixtures/onestrata-r03-prior-report/mixed-prior-status.json",
+          "sha256": "sha256:679bf1c2994a88d6ef651d331453cfe5d579f311d963c1cd2f223b458665c95c"
+        }
+      ],
+      "onestrata-r03-published-positions": [
+        {
+          "bytes": 6713,
+          "path": "tests/fixtures/onestrata-r03-published-positions/changed-adjusted-display.json",
+          "sha256": "sha256:c55a70b4b9ea62ee9e23dbcc01326a95f48b239b119f380cf46219c7151d1526"
+        },
+        {
+          "bytes": 5040,
+          "path": "tests/fixtures/onestrata-r03-published-positions/disjoint-prior-report.json",
+          "sha256": "sha256:d8cfa8f5361513d150bd10783d5bfdab8daabacfe0d85d2002a4d3f4099fe83a"
+        },
+        {
+          "bytes": 830,
+          "path": "tests/fixtures/onestrata-r03-published-positions/disjoint-prior-request.json",
+          "sha256": "sha256:24424af4b40da7c12af8e9b00c85bc074d3e2625048aee55140ea7b8245ded16"
+        },
+        {
+          "bytes": 286,
+          "path": "tests/fixtures/onestrata-r03-published-positions/disjoint-prior.json",
+          "sha256": "sha256:627da8be42da8966e5873796e60d1c4c97ea9d8e31b427b371eaf1bceb618f22"
+        }
+      ]
+    },
+    "fixture_type": "synthetic",
+    "fixtures_commands": [
+      "lake env lean -j 1 --tstack=65536 -o OneStrataR03PriorFeasible.olean tests/lean/accept/OneStrataR03PriorFeasible.lean",
+      "lake env lean -j 1 --tstack=65536 -o OneStrataR03PriorContradiction.olean tests/lean/accept/OneStrataR03PriorContradiction.lean"
+    ],
+    "previous_regressions": [
+      "all three feasible fit replays",
+      "weighted competitor gap",
+      "changed-weight refusal",
+      "split-depth refusal",
+      "original paired contradiction",
+      "mixed statuses refusal",
+      "invalid independent fit refusal",
+      "stale report digest refusal"
+    ],
+    "rejected": [
+      {
+        "fixture": "changed-adjusted-display.json",
+        "result": "The report changes only the published producer-adjusted age at position 2 from 701000 to 701001. All three standalone optimum checks still pass. The unified pinned report rejects on original position correspondence."
+      }
+    ]
+  },
+  "scope": "Require the exact selected report's complete position dictionary to match reconstructed original section positions, independent of JSON member order. Recover each registered depth, weight, raw and adjusted age, producer interval, optional adopted prior and effective interval endpoints. Retain reversed effective endpoints when the adopted prior window and model domain are disjoint.",
+  "status": "scoped_native_evidence_ready_installed_handoff_open",
+  "task": "GL-PILOT-ONESTRATA-R03-CHANGE-05",
+  "wire_source_review": {
+    "execution": "none",
+    "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "sources": {
+      "scicert/evidence/onestrata.py": {
+        "bytes": 6403,
+        "sha256": "sha256:168817386b0eef3f8881526a5d7d9c3804f9a2d271dcff2e165bcd4436706ce8"
+      },
+      "scicert/evidence/onestrata_chronology.py": {
+        "bytes": 8610,
+        "sha256": "sha256:cf2902afd7fe4c122d7e69a51499ed9ac0f0a8aff7a4f1247821ca0092444b3c"
+      },
+      "scicert/evidence/onestrata_r03_ablations.py": {
+        "bytes": 19983,
+        "sha256": "sha256:31eb63d77dc8abf48c80b9f17b44cf32f3128f77b51f04f623badc041c652b55"
+      },
+      "scicert/evidence/onestrata_r03_geolean.py": {
+        "bytes": 17180,
+        "sha256": "sha256:cb304fac14a89c07b7053db04f4252515bea6f8f4500bd8672da94470e8b3eb8"
+      },
+      "scicert/evidence/onestrata_r03_preflight.py": {
+        "bytes": 18987,
+        "sha256": "sha256:e5621c57a0879ce543fde84d1763030062651e41264d5afd3efaf9af6db9280b"
+      }
+    }
+  }
+}

@@ -28,11 +28,15 @@ def changedWeight := fixture (include_str "../../fixtures/onestrata-r03-prior-fe
   "sha256:00d293251141d2f7f6ba91e37221ad00ebd714a80c25c1a0e6c3c34431728b4d"
 def splitDepth := fixture (include_str "../../fixtures/onestrata-r03-prior-feasible/split-depth.json")
   "sha256:31f29d9fc927e0652d72e314efa28461c424435d2623b13bd3b24caa5f71695c"
+def changedDisplay := fixture
+  (include_str "../../fixtures/onestrata-r03-published-positions/changed-adjusted-display.json")
+  "sha256:c55a70b4b9ea62ee9e23dbcc01326a95f48b239b119f380cf46219c7151d1526"
 
 /-- The synthetic hasher admits only the SHA-256-measured fixture bytes. -/
 def hashKnown (raw : List UInt8) : String :=
   (([sectionRequest, originalSection, service, ablationRequest, prior, feasible,
-    changedRequest, changedWeight, splitDepth].find? fun item => item.1 == raw).map Prod.snd).getD ""
+    changedRequest, changedWeight, splitDepth, changedDisplay].find?
+      fun item => item.1 == raw).map Prod.snd).getD ""
 
 def producer := GeoLean.Proof.OneStrataUseSource.bind hashKnown sectionRequest.2
   sectionRequest.1 originalSection.1 service.1 ⟨4194304, 32, 100000, 4096⟩
@@ -85,18 +89,43 @@ def rowsBeforeOptimality (request report : Fixture) := do
 #guard (rowsBeforeOptimality ablationRequest splitDepth).isNone
 #guard (replay ablationRequest splitDepth .priorConstrained).isNone
 
-def unifiedFeasible := do
+def unifiedFeasible (report : Fixture) := do
   let selected ← producer
-  let accepted ← PriorReport.check selected (originals ablationRequest feasible)
+  let accepted ← PriorReport.check selected (originals ablationRequest report)
   let .feasible constrained priorOnly := accepted.priors | none
   return (accepted.independent.rows.map Row.fitted, constrained.rows.map Row.fitted,
     priorOnly.rows.map Row.fitted)
 
-#guard unifiedFeasible == some ([401000, 641000, 901000], [401000, 650000, 901000],
+#guard unifiedFeasible feasible == some ([401000, 641000, 901000], [401000, 650000, 901000],
   [250500, 696000, 925500])
+
+def displaySummary (row : PublishedPositions.Display) :=
+  (row.depth, row.weight, row.raw, row.adjusted,
+    (row.producerInterval.lower, row.producerInterval.upper),
+    row.adoptedWindow.map (fun band => (band.lower, band.upper)),
+    (row.effectiveBounds.lower, row.effectiveBounds.upper))
+
+def displayedCoincident := do
+  let selected ← producer
+  let accepted ← PriorReport.check selected (originals ablationRequest feasible)
+  let first ← accepted.positions.published.lookup 2
+  let second ← accepted.positions.published.lookup 3
+  return (displaySummary first, displaySummary second)
+
+#guard displayedCoincident == some
+  ((599 / 400, 2, 701000, 701000, (681000, 721000), some (600000, 780000), (600000, 780000)),
+   (599 / 400, 3, 601000, 601000, (581000, 621000), some (650000, 750000), (650000, 750000)))
+
+-- All fitted ages and certificates are unchanged. The isolated arithmetic
+-- checks still pass, but the whole report refuses a changed producer age.
+#guard (replay ablationRequest changedDisplay .independentMonotone).isSome
+#guard (replay ablationRequest changedDisplay .priorConstrained).isSome
+#guard (replay ablationRequest changedDisplay .priorOnly).isSome
+#guard (unifiedFeasible changedDisplay).isNone
 
 #print axioms Checked.optimal
 #print axioms DepthGroup.loss_difference
 #print axioms PriorReport.Checked.original_report
+#print axioms PriorReport.Checked.original_positions
 
 end GeoLean.OneStrataR03PriorFeasibleFixture

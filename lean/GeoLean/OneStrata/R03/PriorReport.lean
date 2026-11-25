@@ -1,4 +1,5 @@
 import GeoLean.OneStrata.R03.PriorFeasible
+import GeoLean.OneStrata.R03.PublishedPositions
 
 /-! A single OneStrata R03 numerical ablation decision. The three projections
 refer to one verifier-selected, original ablation report and its exact sources. -/
@@ -22,6 +23,7 @@ structure Checked {hash selected request sectionRaw service limits}
     (producer : CheckedSection hash selected request sectionRaw service limits) (original : Originals) where
   inputs : CheckedInputs producer original
   envelope : CheckedEnvelope inputs
+  positions : PublishedPositions.Checked envelope
   independent : PriorFeasible.Checked producer original .independentMonotone
   priors : PriorOutcome producer original
 
@@ -32,6 +34,7 @@ def check {hash selected request sectionRaw service limits}
     (original : Originals) : Option (Checked producer original) := do
   let inputs ← bindInputs producer original
   let envelope ← inputs.readEnvelope
+  let positions ← PublishedPositions.check envelope
   let independent ← PriorFeasible.checkEnvelope producer envelope .independentMonotone
   let priors ← match PriorContradiction.checkEnvelope producer envelope with
     | some contradiction => some (PriorOutcome.infeasible contradiction)
@@ -39,7 +42,7 @@ def check {hash selected request sectionRaw service limits}
       let constrained ← PriorFeasible.checkEnvelope producer envelope .priorConstrained
       let priorOnly ← PriorFeasible.checkEnvelope producer envelope .priorOnly
       pure (PriorOutcome.feasible constrained priorOnly)
-  return ⟨inputs, envelope, independent, priors⟩
+  return ⟨inputs, envelope, positions, independent, priors⟩
 
 def ProjectionVerified (rows : List Row) : Prop :=
   Feasible rows (rows.map Row.fitted) ∧
@@ -60,6 +63,18 @@ theorem Checked.original_report {hash selected request sectionRaw service limits
   ⟨checked.inputs.reportPin,
     (Grammar.decoder_sound _ _ _ checked.envelope.parsed).1⟩
 
+/-- Every displayed position and exact value agrees with the corresponding
+original section, chart, weights and prior, independent of object member order. -/
+theorem Checked.original_positions {hash selected request sectionRaw service limits}
+    {producer : CheckedSection hash selected request sectionRaw service limits} {original : Originals}
+    (checked : Checked producer original) :
+    PublishedPositions.published? checked.envelope.fields = some checked.positions.published ∧
+      PublishedPositions.originalRows? checked.inputs.ablation producer.producer.domain checked.inputs.windows
+        producer.observed.positions = some checked.positions.reconstructed ∧
+      checked.positions.published.Perm checked.positions.reconstructed := by
+  refine ⟨?_, checked.positions.originalRowsRead, checked.positions.sameRows⟩
+  simpa [Fields.decodeBytes, checked.envelope.parsed, checked.envelope.bound] using checked.positions.reportRead
+
 /-- The selected original yields one independently feasible optimum and the
 registered paired outcome for both prior objectives. -/
 theorem Checked.verified {hash selected request sectionRaw service limits}
@@ -72,6 +87,7 @@ theorem Checked.verified {hash selected request sectionRaw service limits}
   | infeasible contradiction => exact contradiction.infeasible
 
 #print axioms Checked.original_report
+#print axioms Checked.original_positions
 #print axioms Checked.verified
 
 end GeoLean.OneStrata.R03.PriorReport
