@@ -1,4 +1,4 @@
-import GeoLean.Flooding.R03.ChangedInputFixture
+import R03ChangedFinalDepthPair
 
 namespace GeoLean.R03ChangedFinalDepthFixture
 

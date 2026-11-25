@@ -61,7 +61,7 @@ lean:
       subprocess.run([*git, "checkout", "--quiet", "--detach", "FETCH_HEAD"], check=True)
       PY
     - lake exe cache get
-    - python3 tools/check_lean.py
+    - python3 tools/check_lean.py --jobs 4
 
 python:
   stage: verify
