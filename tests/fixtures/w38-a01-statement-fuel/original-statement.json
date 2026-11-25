@@ -1,0 +1,1 @@
+{"context":[{"information":["Public"],"type":{"tag":"nat"}}],"proposition":{"binder":{"information":["Observed:gate"],"type":{"tag":"bool"}},"body":{"items":[{"tag":"true"},{"conclusion":{"tag":"true"},"premise":{"tag":"false"},"tag":"implies"}],"tag":"and"},"tag":"forall"}}

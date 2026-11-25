@@ -9,8 +9,7 @@ set_option maxHeartbeats 20000000
 
 private def bytes (text : String) : List UInt8 := text.toUTF8.data.toList
 
-private def original :=
-  r#"{"context":[{"information":["Public"],"type":{"tag":"nat"}}],"proposition":{"binder":{"information":["Observed:gate"],"type":{"tag":"bool"}},"body":{"items":[{"tag":"true"},{"conclusion":{"tag":"true"},"premise":{"tag":"false"},"tag":"implies"}],"tag":"and"},"tag":"forall"}}"#
+private def original := include_str "../../fixtures/w38-a01-statement-fuel/original-statement.json"
 
 private def statement : StatementData := ⟨[⟨.nat, [.publicData]⟩],
   .universal ⟨.bool, [.observed "gate"]⟩ (.conjunction [.truth, .implication .falsity .truth])⟩
@@ -96,6 +95,34 @@ theorem referenced_statement_refuses_short_fuel :
 theorem referenced_statement_refuses_changed_digest :
     (elaborateStatement 4 [graphEntry] changedReference).isNone = true := by decide +kernel
 
+private def positiveSelection := include_str "../../fixtures/w38-a01-statement-fuel/positive-selection.json"
+
+private def readSelection? (value : Value) : Option Nat := do
+  let fields ← Fields.object? ["format", "schema_version", "source_sha256", "graph_sha256",
+    "syntax_fuel", "byte_limit", "depth_limit", "node_limit"] value
+  Fields.literal? "geolean-statement-fuel-replay/1" (← fields.lookup "format")
+  Fields.literal? "0.2" (← fields.lookup "schema_version")
+  Fields.literal? "sha256:339a33ffd8f8cefb107cc7a873867dde48775a304fd64cc0a03c99e679fdd115"
+    (← fields.lookup "source_sha256")
+  Fields.literal? graphReference.raw.digest (← fields.lookup "graph_sha256")
+  guard ((fields.lookup "byte_limit" >>= Fields.natural? 512) = some limits.bytes ∧
+    (fields.lookup "depth_limit" >>= Fields.natural? 16) = some limits.depth ∧
+    (fields.lookup "node_limit" >>= Fields.natural? 64) = some limits.nodes)
+  fields.lookup "syntax_fuel" >>= Fields.natural? 64
+
+private def replaySelection (selection : String) : Option StatementData := do
+  let fuel ← Fields.decodeBytes readSelection? (bytes selection) limits
+  Fields.decodeBytes (decodeStatement fuel) (bytes original) limits
+
+#guard Fields.decodeBytes readSelection? (bytes positiveSelection) limits == some 4
+#guard (replaySelection positiveSelection).any (fun decoded =>
+  Canonical.valueEq (statementValue decoded) (statementValue statement))
+
+theorem selected_original_statement :
+    Fields.decodeBytes (decodeStatement 4) (bytes original) limits = some statement := by
+  simpa only [nested_statement_height, show 3 < 4 by decide, if_true] using
+    decodeStatementBytes_replay_fuel_exact exact_fuel_accepts_original 4
+
 #print axioms nested_statement_height
 #print axioms exact_fuel_accepts_original
 #print axioms insufficient_fuel_refused
@@ -108,5 +135,6 @@ theorem referenced_statement_refuses_changed_digest :
 #print axioms referenced_statement_accepts_exact_fuel
 #print axioms referenced_statement_refuses_short_fuel
 #print axioms referenced_statement_refuses_changed_digest
+#print axioms selected_original_statement
 
 end GeoLean.StatementSyntaxFuelFixture
