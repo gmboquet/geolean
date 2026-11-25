@@ -1,0 +1,362 @@
+{
+  "controls": [
+    {
+      "archive_member": "delivered/wrong-publication-role.json",
+      "changed": "forced_multirate_result.json",
+      "expected_and_observed": "refused",
+      "field": "publication_roles.history.path",
+      "original": "forced_multirate_history.json"
+    },
+    {
+      "archive_member": "delivered/wrong-receipt-binding.json",
+      "changed": [
+        "readouts"
+      ],
+      "expected_and_observed": "refused",
+      "field": "receipt_roles.forced_history_native.binds",
+      "original": [
+        "history"
+      ]
+    },
+    {
+      "archive_member": "delivered/wrong-upstream-handoff.json",
+      "changed": "GL-W43-A01-HANDOFF",
+      "expected_and_observed": "refused",
+      "field": "upstream_receipts.1.handoff",
+      "original": "GL-W43-A02-HANDOFF"
+    }
+  ],
+  "depends_on": [
+    "GL-E2E-COUPLED-DYNAMICS-CHANGE-03"
+  ],
+  "format": "geolean-e2e-coupled-request-roles/1",
+  "native_archive": {
+    "bytes": 1273399,
+    "members": {
+      "delivered/wrong-publication-role.json": {
+        "bytes": 7240,
+        "sha256": "sha256:c093680bdf7de78cef2a037752a0b08f2f257a1cdefd7d41523f9b0defe109e1"
+      },
+      "delivered/wrong-receipt-binding.json": {
+        "bytes": 7242,
+        "sha256": "sha256:43968017a0d18b393b073c40b20d790d904bba8e656f14c7317f8e20d153c0fb"
+      },
+      "delivered/wrong-upstream-handoff.json": {
+        "bytes": 7241,
+        "sha256": "sha256:63d47a6af2d79c11da5428e340a11f9a556f98fcc4968aed091672c2fb49d551"
+      },
+      "lean/GeoLean/Dynamics/RegisteredFEMRoles.lean": {
+        "bytes": 5861,
+        "sha256": "sha256:c0da2ca74a29485ef6a5ba1f092e359b80086b7028e3253dac457f51052d74ea"
+      },
+      "proofs/RegisteredFEMRoles.olean": {
+        "bytes": 297464,
+        "sha256": "sha256:a6e12e6f19206c8afd9c6536158af88b0f2dbc658d692051224958357f2a5fee"
+      },
+      "proofs/RegisteredRoleDocuments.lean": {
+        "bytes": 137674,
+        "sha256": "sha256:f66b477e64f13255a84bd24c84cb4fa1bb19f67ab9329592f273685bb82f556e"
+      },
+      "proofs/RegisteredRoleDocuments.olean": {
+        "bytes": 5193936,
+        "sha256": "sha256:c3246285c1c3c87bdcf65b5ddb5a1616da51474d98302ca254510df6288e7bd4"
+      },
+      "proofs/RegisteredRolesRuntime.lean": {
+        "bytes": 999,
+        "sha256": "sha256:ebed16c2ff4e80bd5447f985206aba71ceed9f630f283a547df224b95dadef06"
+      },
+      "proofs/RegisteredRolesVerified.lean": {
+        "bytes": 3386,
+        "sha256": "sha256:afa72c22c6ed6956cd83e320a19b3cf6f2b914bdfe7f207081ee366fd33a10b4"
+      },
+      "proofs/RegisteredRolesVerified.olean": {
+        "bytes": 88568,
+        "sha256": "sha256:c7a642884e7fb8ba62334fe90ec7bcb4de47cc89e36453f3b77d35acc95a67f3"
+      },
+      "proofs/role-documents.log": {
+        "bytes": 341,
+        "sha256": "sha256:8e2568a6d7586294733236a0615d67272f5c3beafed6882975b209eec3095fa3"
+      },
+      "proofs/role-imports-added.json": {
+        "bytes": 625,
+        "sha256": "sha256:f4907de7bd3d8c2a284e20775fc1d91461b3d1350184cf99422499678b058620"
+      },
+      "proofs/role-runtime.log": {
+        "bytes": 268,
+        "sha256": "sha256:174ea0297f00ca9937b69e13b9ea12eb4a8ecc95a7312b5879e1577abae23731"
+      },
+      "proofs/roles-audit.log": {
+        "bytes": 893,
+        "sha256": "sha256:4713d6cbe8c44d7f985f4d8fee8960c54db06dbfa680cbb700e0629160e2a1f5"
+      },
+      "proofs/roles-build.log": {
+        "bytes": 24243,
+        "sha256": "sha256:e6e50495903be7e077334845cdeb5fa4d85ebba3eeeaed79a2d8767f9746edaf"
+      }
+    },
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/request-role-native-evidence.tar.gz",
+    "sha256": "sha256:a76f9d6a30825d2ab82a0f3f70629495afb11732044e107fbcd5adc955369732"
+  },
+  "original_request": {
+    "bytes": 7241,
+    "path": "release/parallel-runs/PP04/2026-11-23-task-register/PROOF-REQUEST-E2E-COUPLED-DYNAMICS.json",
+    "revision": "aaebf53f9f76a923e9386a98d02a02c8b34c200c",
+    "sha256": "sha256:f30cc481f61bee04b071882176604892e42daae521559fb911e50e4b4df2cdad"
+  },
+  "predecessor_revision": "c2dc9baf211b2fa259eb612cc37c8796d28c8d6a",
+  "reproduction": {
+    "build": "lake build +GeoLean.Dynamics.RegisteredFEMRoles +GeoLean.Wire.DocumentAssembly",
+    "document_axioms": {
+      "RegisteredRoleDocuments.preparedValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredRoleDocuments.wrongPublicationValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredRoleDocuments.wrongReceiptValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredRoleDocuments.wrongUpstreamValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+    },
+    "expected": "The original request passes the role check, all three changed declarations fail, and the four grammar-witness byte lists exactly match their original input files. The prepared witness bytes match the previous exact solution proof input.",
+    "fixture": "Extract the retained request, exact solution and role archives over the same pinned GeoLean project. Rebuild proofs/RegisteredRoleDocuments.lean first with the same Lean flags used for this named fixture. Then run lake env sh -c 'LEAN_PATH=\"$PWD/proofs:$LEAN_PATH\" lean -j 1 --tstack=65536 -M 8192 --root=proofs -o proofs/RegisteredRolesVerified.olean proofs/RegisteredRolesVerified.lean'.",
+    "formal_composition_premise": "The equality between the prepared grammar-witness bytes and the previous selected request is a premise of the composed Lean theorem. The offline executable fixture checked this premise, while the source-backed role checks and rejection theorems passed their own kernel audit.",
+    "named_axioms": {
+      "GeoLean.Dynamics.RegisteredFEMRoles.check_document": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegisteredFEMRoles.check_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegisteredFEMRoles.check_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredRolesVerified.changed_publication_is_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredRolesVerified.changed_receipt_is_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredRolesVerified.changed_upstream_is_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredRolesVerified.prepared_wire_matches": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredRolesVerified.selected_solution_and_roles": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "network": "disabled",
+    "resolved_imports": {
+      "added_object_parts": [
+        {
+          "file": "project/.lake/build/lib/lean/GeoLean/Dynamics/RegisteredFEMRoles.olean",
+          "module": "GeoLean.Dynamics.RegisteredFEMRoles",
+          "sha256": "sha256:a6e12e6f19206c8afd9c6536158af88b0f2dbc658d692051224958357f2a5fee"
+        },
+        {
+          "file": "proofs/RegisteredSelectedSolution.olean",
+          "module": "RegisteredSelectedSolution",
+          "sha256": "sha256:bcdb59f598aeb0539c42b3dd96e31409e70f0d8869c14646ea64d30f096a4ba1"
+        },
+        {
+          "file": "proofs/RegisteredRoleDocuments.olean",
+          "module": "RegisteredRoleDocuments",
+          "sha256": "sha256:c3246285c1c3c87bdcf65b5ddb5a1616da51474d98302ca254510df6288e7bd4"
+        }
+      ],
+      "modules": 5060,
+      "predecessor_object_parts": 10253,
+      "total_object_parts": 10256
+    },
+    "runtime_fixture": "lake env sh -c 'LEAN_PATH=\"$PWD/proofs:$LEAN_PATH\" lean -j 1 --root=proofs proofs/RegisteredRolesRuntime.lean'."
+  },
+  "request_archive": {
+    "bytes": 4895649,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/independent-request-native-evidence.tar.gz",
+    "sha256": "sha256:b524e4243d51bd0cf0309e187b9d9f66d878c05872475ac39a579de65c6f2975"
+  },
+  "role_roster": {
+    "publication_roles": {
+      "affine_source": {
+        "format": "scicert-e2e-affine-source/0.1",
+        "path": "inputs/affine-source.json",
+        "source": "registered affine-source row"
+      },
+      "execution_protocol": {
+        "format": "scicert-e2e-geoscience-protocol/0.1",
+        "path": "protocol.json",
+        "source": "W52-E2E01-HANDOFF"
+      },
+      "history": {
+        "format": "scicert-forced-multirate-history/0.1",
+        "path": "forced_multirate_history.json",
+        "source": "PP04 coupled dynamics producer"
+      },
+      "numerical": {
+        "format": "scicert-e2e-two-cell-numerics-result/0.1",
+        "path": "numerical_result.json",
+        "source": "PP03 E2E-SOLVER-FEM-PUBLISH-INPUTS"
+      },
+      "readouts": {
+        "format": "exact output table, forcing and trajectory error report",
+        "path": "forced_multirate_result.json",
+        "source": "PP04 coupled dynamics producer"
+      },
+      "registration": {
+        "format": "scicert-e2e-upstream-fem-forcing/2",
+        "path": "inputs/upstream-fem-forcing.json",
+        "source": "registered upstream-fem-forcing row"
+      }
+    },
+    "receipt_roles": {
+      "forced_history_native": {
+        "binds": [
+          "history"
+        ],
+        "format": "scicert-e2e-native-forced-history/1",
+        "source": "PP04 E2E-COUPLED-DYNAMICS-RUN"
+      },
+      "independent_formal_intake": {
+        "binding": "Exact request, actual published original roles and same candidate",
+        "source": "GEOLEAN-IN-E2E-COUPLED-DYNAMICS"
+      },
+      "native_composition": {
+        "binds": [
+          "registration",
+          "affine_source",
+          "numerical",
+          "history"
+        ],
+        "format": "scicert-e2e-native-fem-forcing-transfer/2",
+        "source": "PP04 E2E-COUPLED-DYNAMICS-RUN"
+      },
+      "upstream_fem_native": {
+        "binds": [
+          "numerical",
+          "registration"
+        ],
+        "format": "scicert-e2e-native-two-cell-fem-report/1",
+        "source": "PP03 E2E-SOLVER-FEM-RUN"
+      }
+    },
+    "upstream_receipts": [
+      {
+        "handoff": "GL-E2E-SOLVER-FEM-HANDOFF",
+        "scicert_task": "E2E-SOLVER-FEM-RUN",
+        "scope": "Same original numerical report and continuum QoI enclosure"
+      },
+      {
+        "handoff": "GL-W43-A02-HANDOFF",
+        "scicert_task": "GEOLEAN-IN-W43-A02",
+        "scope": "Admitted exchange recurrence and exact stage binding"
+      }
+    ]
+  },
+  "scope": "Check the exact version-one producer request declaration: publication paths, producers and formats, native receipt binding rosters, independent intake, both upstream scopes, and required statement and task names. Use the same request as the audited exact initial-value solution.",
+  "solution_archive": {
+    "bytes": 676581,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/exact-solution-native-evidence.tar.gz",
+    "sha256": "sha256:379a4366eac7536bbd82b15c234ccc658d50283a1e605fea2e7dae6f35f47ff9"
+  },
+  "solution_receipt": {
+    "bytes": 9480,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-request-exact-solution.json",
+    "sha256": "sha256:2ef5199fe76c2d8de934fdc2485ec30054d3b2a87ef9a65384481ad01fe3aea5"
+  },
+  "source_overlay": {
+    "bytes": 5861,
+    "path": "lean/GeoLean/Dynamics/RegisteredFEMRoles.lean",
+    "sha256": "sha256:c0da2ca74a29485ef6a5ba1f092e359b80086b7028e3253dac457f51052d74ea"
+  },
+  "status": "verified_scoped_prepared_request_roles",
+  "task": "GL-E2E-COUPLED-DYNAMICS-CHANGE-04",
+  "unclosed": {
+    "installed_publication": "not_delivered",
+    "next_step": "After delivery of the actual artifacts, measure the installed original inventory and verify that its same-candidate producer receipts and both upstream proof roots substantiate this prepared role declaration before replay.",
+    "required_formal_handoffs": [
+      "GL-E2E-SOLVER-FEM-HANDOFF",
+      "GL-W43-A02-HANDOFF"
+    ],
+    "task": "GL-E2E-COUPLED-DYNAMICS-BIND-REQUEST"
+  }
+}
