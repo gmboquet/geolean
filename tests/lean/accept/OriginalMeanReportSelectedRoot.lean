@@ -41,6 +41,14 @@ private def result := replay fixtureHash packet request limits 96 32 256 [] []
       checked.root.node.claim = expected.claim)
   | _, _ => false
 
+private def changedCenter := bytes (include_str "../../fixtures/original_mean_report/changed-center.json")
+
+#guard match observation, Fields.decodeBytes (MeanReportSource.claim? 96) changedCenter limits with
+  | some original, some changed =>
+    decide (changed = {original.val with center := 3/4}) &&
+      (MeanReportSource.replayObservedArithmetic 96 changedCenter limits).isNone
+  | _, _ => false
+
 theorem selected_mean_report_sound
     (checked : Checked fixtureHash packet request limits 96 32 256 [])
     {observed : MeanReport.Claim}
