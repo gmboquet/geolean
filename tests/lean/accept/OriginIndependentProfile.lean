@@ -64,6 +64,18 @@ theorem missing_host_authentication_refused :
     (ProfileAdmission.check (fun _ => false) verifier application approval).isNone = true := by
   decide +kernel
 
+theorem neither_origin_admits_each_independent_control (origin : ProfileOrigin) :
+    let selected := {application with origin}
+    (ProfileAdmission.check hostAuthenticates verifier
+      {selected with contract := {contract with semantics := ⟨"substituted-semantics", 47⟩}}
+      approval).isNone = true ∧
+    (ProfileAdmission.check hostAuthenticates {verifier with bytes := 30} selected
+      approval).isNone = true ∧
+    (ProfileAdmission.check hostAuthenticates verifier {selected with producer := reviewer}
+      approval).isNone = true ∧
+    (ProfileAdmission.check (fun _ => false) verifier selected approval).isNone = true := by
+  cases origin <;> decide +kernel
+
 private def denotesBound (statement : Nat × Nat) : Prop := statement.1 ≤ statement.2
 
 private def exactConsumer : ProofConsumerBinding (Nat × Nat) where
@@ -131,6 +143,7 @@ theorem proof_consumer_profile_version_mismatch_refused :
 #print axioms changed_verifier_refused
 #print axioms authenticated_self_review_refused
 #print axioms missing_host_authentication_refused
+#print axioms neither_origin_admits_each_independent_control
 #print axioms exact_admitted_consumer_retains_requested_bound
 #print axioms original_request_mismatch_refused
 #print axioms logical_foundation_mismatch_refused
