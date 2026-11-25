@@ -1,4 +1,4 @@
-import GeoLean.Language.Types
+import GeoLean.Scientific.QuantityComparison
 
 namespace GeoLean.TypedQuantityContextFixture
 open GeoLean.Language.TypedIR
@@ -44,6 +44,29 @@ theorem exact_sourced_comparison_admitted :
      | _ => none) = some true := by
   decide +kernel
 
+theorem sourced_comparison_uses_exact_reference_readings :
+    originalSource.checkPure = some (.boolean, .boolean (applyComparison .lt 4 5)) := by
+  have accepted : originalSource.checkPure = some (.boolean, .boolean true) := by
+    have projected := exact_sourced_comparison_admitted
+    split at projected <;> simp_all
+  have leftDenoted :
+      denote (reading sharedTime 2 2) = some (.quantity (timeUnit 2).type 4) := by
+    have valid : (timeUnit 2).Valid := by decide +kernel
+    simp only [reading, denote, if_pos valid]
+    norm_num [timeUnit]
+  have rightDenoted :
+      denote (reading sharedTime 1 5) = some (.quantity (timeUnit 1).type 5) := by
+    have valid : (timeUnit 1).Valid := by decide +kernel
+    simp only [reading, denote, if_pos valid]
+    norm_num [timeUnit]
+  have exactReading := (SourcedExpr.checked_quantity_comparison_readings
+    (sourced := originalSource) (operator := .lt) (left := reading sharedTime 2 2) (right := reading sharedTime 1 5)
+    (leftUnit := timeUnit 2) (rightUnit := timeUnit 1)
+    (leftFrame := frame) (rightFrame := frame) (leftCoordinate := coordinate)
+    (rightCoordinate := coordinate) (leftTime := sharedTime) (rightTime := sharedTime)
+    rfl rfl rfl leftDenoted rightDenoted accepted).2.1
+  rw [accepted, exactReading]
+
 theorem reversed_original_span_refused :
     ({originalSource with span := ⟨"original-source", 19, 5⟩}.checkPure).isNone = true := by
   decide +kernel
@@ -85,6 +108,7 @@ theorem sourced_interval_foreign_clock_refused :
   decide +kernel
 
 #print axioms exact_sourced_comparison_admitted
+#print axioms sourced_comparison_uses_exact_reference_readings
 #print axioms reversed_original_span_refused
 #print axioms same_original_time_compares_exact_readings
 #print axioms distinct_original_clocks_refused

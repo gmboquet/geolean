@@ -25,6 +25,7 @@ import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics
 import GeoLean.Language
+import GeoLean.Scientific.QuantityComparison
 import GeoLean.Analysis
 import GeoLean.BoundedMean
 import GeoLean.MatrixBounds
