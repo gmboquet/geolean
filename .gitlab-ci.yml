@@ -19,9 +19,28 @@ lean:
   before_script:
     - apt-get update
     - apt-get install -y --no-install-recommends zstd
-    - curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh --output /tmp/geolean-elan-init.sh
-    - sh /tmp/geolean-elan-init.sh -y --default-toolchain none --no-modify-path
-    - export PATH="$HOME/.elan/bin:$PATH"
+    - |
+      # The runner can reach GitHub directly. Read the release tag from the Lake pin.
+      toolchain=$(cat lean-toolchain)
+      case "$toolchain" in
+        leanprover/lean4:v*) version=${toolchain#leanprover/lean4:v} ;;
+        *) echo "Expected a versioned leanprover/lean4 release in lean-toolchain" >&2; exit 1 ;;
+      esac
+      case "$(uname -m)" in
+        x86_64) platform=linux ;;
+        aarch64) platform=linux_aarch64 ;;
+        *) echo "Unsupported Lean runner architecture: $(uname -m)" >&2; exit 1 ;;
+      esac
+      toolchain_dir=$(mktemp -d)
+      curl --fail --silent --show-error --location --connect-timeout 20 \
+        --speed-limit 1024 --speed-time 60 --retry 3 --retry-all-errors \
+        "https://github.com/leanprover/lean4/releases/download/v${version}/lean-${version}-${platform}.tar.zst" \
+        --output "$toolchain_dir/lean.tar.zst"
+      tar --zstd --extract --file "$toolchain_dir/lean.tar.zst" \
+        --directory "$toolchain_dir" --strip-components=1
+      rm "$toolchain_dir/lean.tar.zst"
+      export PATH="$toolchain_dir/bin:$PATH"
+      lean --version
   script:
     - lake exe cache get
     - python3 tools/check_lean.py
