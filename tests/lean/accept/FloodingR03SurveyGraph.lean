@@ -1,4 +1,4 @@
-import GeoLean.Proof.FloodingR03SurveyGraphFixture
+import FloodingR03SurveyGraphFixture
 
 namespace GeoLean.FloodingR03SurveyGraphProofFixture
 
