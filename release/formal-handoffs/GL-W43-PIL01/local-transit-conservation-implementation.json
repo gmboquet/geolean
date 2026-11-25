@@ -1,0 +1,166 @@
+{
+  "format": "geolean-two-reservoir-transit-conservation-implementation/1",
+  "task": "GL-W43-PIL01-CHANGE-01",
+  "status": "completed_existing_source_change_and_native_recheck",
+  "depends_on": [
+    "GL-W43-PIL01-SCOPE"
+  ],
+  "scope": {
+    "revision": "bce2bdcfbbcf13d24351d0a520c322e471009ea5",
+    "path": "release/formal-handoffs/GL-W43-PIL01/local-proof-scope.json",
+    "bytes": 4874,
+    "sha256": "sha256:3c40054461df4b7a0e2384214197b3f9d83b0a17b6b793107dd6c0bd46cb0707"
+  },
+  "exact_existing_source_change": {
+    "revision": "3ad9c2feccbec976eecc4a22d18f4115b670574e",
+    "parent": "aae7ad1deb6fa19c63d0ffecfc3bd5ba2bf2ea6a",
+    "ledger_entry": {
+      "entry": "exact_dispatch_and_delivery_conservation",
+      "path": "release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit.json",
+      "bytes": 17265,
+      "sha256": "sha256:f85dbce5119fc617e4131aafee0375a13dd62c23b81a93286faf0ed6cdc629ec"
+    },
+    "source": {
+      "path": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+      "bytes": 3351,
+      "sha256": "sha256:99ac3376e3dddae21c06cc35fc67a1f3c2767aa55b596dc836df24c831370ffb"
+    },
+    "statement": "Both directions preserve the exact mass of settled stocks plus outstanding original cargo. A dispatch moves its actual amount out of its source stock into transit. A receipt moves that exact outstanding pulse into its designated destination.",
+    "command": "LEAN -j 1 --tstack=65536 -M 8192 -o W43TransitMass.olean GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "reproduced_historical_object": {
+      "bytes": 446800,
+      "sha256": "sha256:97825065d51d43409015b68275bf56423db493c4f4449ca2316e8912f7a5d8c2"
+    },
+    "observed_diagnostics": {
+      "bytes": 490,
+      "sha256": "sha256:ec97414372189c8e24cfe50304e20d96bee724d9bcc19a60878143beb356b88b"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.deliver_conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.launch_conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Stocks.credit_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Stocks.debit_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "fresh_current_method_recheck": {
+    "candidate": "62cbbda478323f949954ca35c4a78f85eb6b7d45",
+    "source": {
+      "bytes": 19197,
+      "path": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+      "revision": "105a217efd34b7d82144991934b00ec8cfa44309",
+      "sha256": "sha256:59828a0d314adecf3b7c26256c800d41e246459aa077c31bc3024291b85201e4"
+    },
+    "selected_module_object_sha256": "sha256:708177f4693c743dfec9b58b5d4623e4db972ff92060f8a219a7af710318350e",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "command": "LEAN -j 1 --tstack=65536 -M 8192 -o AuditTransitMass.olean AuditTransitMass.lean",
+    "probe_source": "import GeoLean.Dynamics.TwoReservoirTransit\n\n#check GeoLean.Dynamics.TwoReservoirTransit.Inventory.deliver_conserves\n#print axioms GeoLean.Dynamics.TwoReservoirTransit.Inventory.deliver_conserves\n#check GeoLean.Dynamics.TwoReservoirTransit.Inventory.launch_conserves\n#print axioms GeoLean.Dynamics.TwoReservoirTransit.Inventory.launch_conserves\n#check GeoLean.Dynamics.TwoReservoirTransit.Stocks.credit_exact\n#print axioms GeoLean.Dynamics.TwoReservoirTransit.Stocks.credit_exact\n#check GeoLean.Dynamics.TwoReservoirTransit.Stocks.debit_exact\n#print axioms GeoLean.Dynamics.TwoReservoirTransit.Stocks.debit_exact\n#check GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody\n#print axioms GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody\n",
+    "probe_object": {
+      "bytes": 37552,
+      "sha256": "sha256:3c62a428c28c2cd4ddf2ed846d727edbde48d1c3e01f7e009a030e5922127343"
+    },
+    "diagnostics": {
+      "bytes": 2429,
+      "sha256": "sha256:065c7e9a938c3e047b70579e0357a68c7a0e9ab87450a31c5b2805caf36a3909"
+    },
+    "current_conservation_and_custody": "GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody\n  {selected submitted : GeoLean.Dynamics.TwoReservoirTransit.Selection} {maximumEvents : ℕ}\n  {reported : GeoLean.Dynamics.TwoReservoirTransit.ClosingReport}\n  (ledger : GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger selected submitted maximumEvents reported) :\n  reported.time = selected.finish ∧\n    reported.total = selected.initial.total ∧\n      reported.stocks.Nonnegative ∧\n        (List.map GeoLean.Dynamics.TwoReservoirTransit.Pulse.original reported.outstanding).Nodup ∧\n          reported.dispatched.Nodup ∧\n            ∀ pulse ∈ reported.outstanding,\n              selected.finish < pulse.arrival ∧ pulse.original ∈ reported.dispatched ∧ 0 ≤ pulse.amount",
+    "named_axiom_audit": {
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.deliver_conserves": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.launch_conserves": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Stocks.credit_exact": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Stocks.debit_exact": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      }
+    }
+  },
+  "next_exact_subgoal": {
+    "task": "GL-W43-PIL01-CHANGE-02",
+    "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "existing_scope": "A pulse matches its precise route and positive lag, and both stocks and unsettled cargo stay nonnegative. Each selected event obeys the actual monotone clock, pending deadlines and exact receipt or available dispatch requirement.",
+    "subsequent_handoff": {
+      "required_upstream": [
+        "GL-W41-A01-HANDOFF",
+        "GL-W42-A03-HANDOFF"
+      ],
+      "status": "open",
+      "task": "GL-W43-PIL01-HANDOFF"
+    },
+    "remaining_premises": [
+      "Adopted physical reservoirs, units, original operator evidence, independent clock and actual transport observations.",
+      "Continuum movement, physical lag uncertainty and exchange with broader multiscale pilot networks, reactions and long-horizon claims.",
+      "Candidate-specific installed GeoLean and GL-W41-A01 and GL-W42-A03 formal handoffs."
+    ]
+  }
+}
