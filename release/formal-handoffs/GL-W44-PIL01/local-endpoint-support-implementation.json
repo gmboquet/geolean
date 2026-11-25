@@ -1,0 +1,152 @@
+{
+  "depends_on": [
+    "GL-W44-PIL01-SCOPE"
+  ],
+  "exact_existing_source_change": {
+    "audited_entry": {
+      "bytes": 41551,
+      "entry": "required_pilot_endpoints_and_support",
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-risk.json",
+      "revision": "42ab5050399a3b94bf145966c937a81abebf72a9",
+      "sha256": "sha256:c4d73d2c03f51da8e194a91c0c73bbce945bc67175ff319604c87787d9790dac"
+    },
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PilotEndpointRoster.olean PROJECT/lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+    "compiled_object_sha256": "sha256:19617f770692cdc61cbc45c539f2cad9de1f236f460ff5b29047687bb1920456",
+    "introduced_source": {
+      "bytes": 5151,
+      "path": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+      "revision": "1bee0210e09ebe575d521b261e98b7bc15be98df",
+      "sha256": "sha256:d1ad7adb6691d0f0e72b233a06a0fe16a3813dff1cf2560d1c87e4ed0d7eabb8"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "statement": "Every selected domain, regime and lead has its mandatory separate endpoint registrations, including no-event controls, conditional spread, species, toxins, pathway/timing and reservoir charge/dry-hole distinctions. Each protected input resolves to one registered whole physical block and receives one incidence in its endpoint, with the exact event/control applicability."
+  },
+  "format": "geolean-w44-pil01-endpoint-support-implementation/1",
+  "fresh_scoped_recheck": {
+    "command": "lake env lean -j 1 --tstack=65536 --root=PROBE -o PROBE/SelectedPilotEndpointRosterAudit.olean PROBE/SelectedPilotEndpointRosterAudit.lean",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "diagnostics": {
+      "bytes": 1850,
+      "sha256": "sha256:a4bdd977041e9de41a508715327ea38f87a13248ff35d261296f39b6c9dc5c20",
+      "text": "GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration\n  {cohort : GeoLean.Statistics.PilotEndpointRisk.Cohort} (valid : cohort.Valid)\n  {regime : GeoLean.Statistics.PilotEndpointRisk.Regime} (registered : regime \u2208 cohort.regimes)\n  {endpoint : GeoLean.Statistics.PilotEndpointRisk.Endpoint} (required : endpoint \u2208 regime.domain.required) :\n  \u2203! entry, entry \u2208 cohort.registrations \u2227 entry.regime = regime \u2227 entry.endpoint = endpoint\nGeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once\n  {cohort : GeoLean.Statistics.PilotEndpointRisk.Cohort} (valid : cohort.Valid)\n  {entry : GeoLean.Statistics.PilotEndpointRisk.Registration} (registered : entry \u2208 cohort.registrations)\n  {original : GeoLean.General.SourceIndex} (supported : original \u2208 entry.support) :\n  List.count original entry.support = 1 \u2227\n    \u2203 block \u2208 cohort.heldOut,\n      block.block.original = original \u2227\n        block.regime = entry.regime \u2227 entry.endpoint.eligibleControl block.control = true\nGeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence {criterion : GeoLean.Statistics.PilotEndpointRisk.Criterion}\n  {observed : GeoLean.Statistics.PilotEndpointRisk.Observation}\n  (passed :\n    GeoLean.Statistics.PilotEndpointRisk.assess criterion observed =\n      GeoLean.Statistics.PilotEndpointRisk.Decision.pass) :\n  observed.SameScope criterion \u2227\n    observed.Qualifies criterion \u2227 \u2203 band, observed.estimate = some band \u2227 band.Ordered \u2227 criterion.Favorable band\n'GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration' depends on axioms: [propext, Quot.sound]\n'GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "named_axiom_audit": {
+      "GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "observed_exit": 0,
+    "probe_object": {
+      "bytes": 37552,
+      "sha256": "sha256:035e812dc4a7e928812fc1b509d2a95e95e85b90a3d0575a58a5a9166752a1c2"
+    },
+    "probe_source": "import GeoLean.Statistics.PilotEndpointRisk\nset_option pp.explicit false\n#check GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration\n#check GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once\n#check GeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence\n#print axioms GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration\n#print axioms GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once\n#print axioms GeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence\n",
+    "resolved_module": "GeoLean.Statistics.PilotEndpointRisk",
+    "resolved_object": {
+      "bytes": 1663688,
+      "sha256": "sha256:eb82dd6a8c9a749715cb7cb9ef7cffec0361c82fddc7274c7454e2b50a198710"
+    },
+    "retained_offline_candidate_build": {
+      "bytes": 91545,
+      "path": "release/formal-handoffs/GL-W13/common-event-risk-handoff.json",
+      "revision": "ba7b8e78256e1d50031dadfed5c8446aa4e661ed",
+      "sha256": "sha256:7f83d82bd0298b1552efa0e2aa48916237ecb8bc3d5adfd79fd468f9dc7af1cd"
+    },
+    "source": {
+      "bytes": 11758,
+      "path": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+      "revision": "d699f517200325fab98301ecbe4cf89bcaba05ff",
+      "sha256": "sha256:da5a2990c3e8bc6412861d8fecf7d4d5951f612b4e91d533b39291a120227737"
+    }
+  },
+  "original_checked_obligations": {
+    "distinct_control_roles": {
+      "checked_statement": "GeoLean.PilotEndpointRiskFixture.spread_and_no_event_use_different_controls : GeoLean.Statistics.PilotEndpointRisk.Endpoint.fireConditionalSpread.eligibleControl\n      GeoLean.Statistics.PilotEndpointRisk.Control.noEvent =\n    false \u2227\n  GeoLean.Statistics.PilotEndpointRisk.Endpoint.fireNoEvent.eligibleControl\n      GeoLean.Statistics.PilotEndpointRisk.Control.event =\n    false",
+      "declaration": "GeoLean.PilotEndpointRiskFixture.spread_and_no_event_use_different_controls"
+    },
+    "one_registration_per_endpoint": {
+      "checked_statement": "@GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration : \u2200\n  {cohort : GeoLean.Statistics.PilotEndpointRisk.Cohort},\n  cohort.Valid \u2192\n    \u2200 {regime : GeoLean.Statistics.PilotEndpointRisk.Regime},\n      regime \u2208 cohort.regimes \u2192\n        \u2200 {endpoint : GeoLean.Statistics.PilotEndpointRisk.Endpoint},\n          endpoint \u2208 regime.domain.required \u2192\n            \u2203! entry, entry \u2208 cohort.registrations \u2227 entry.regime = regime \u2227 entry.endpoint = endpoint",
+      "declaration": "GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration"
+    },
+    "whole_block_support": {
+      "checked_statement": "@GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once : \u2200\n  {cohort : GeoLean.Statistics.PilotEndpointRisk.Cohort},\n  cohort.Valid \u2192\n    \u2200 {entry : GeoLean.Statistics.PilotEndpointRisk.Registration},\n      entry \u2208 cohort.registrations \u2192\n        \u2200 {original : GeoLean.General.SourceIndex},\n          original \u2208 entry.support \u2192\n            List.count original entry.support = 1 \u2227\n              \u2203 block \u2208 cohort.heldOut,\n                block.block.original = original \u2227\n                  block.regime = entry.regime \u2227 entry.endpoint.eligibleControl block.control = true",
+      "declaration": "GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once"
+    }
+  },
+  "retained_next_phases": {
+    "frozen_criteria_and_noncompensating_portfolio": {
+      "bytes": 41551,
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-risk.json",
+      "revision": "42ab5050399a3b94bf145966c937a81abebf72a9",
+      "sha256": "sha256:c4d73d2c03f51da8e194a91c0c73bbce945bc67175ff319604c87787d9790dac"
+    },
+    "missing": [
+      "Exact independently approved installed candidate, original pilot, regime and lead, and preregistered per-endpoint metric, comparator, criterion, direction and thresholds.",
+      "Complete eligible whole-event and whole-site originals, event and no-event controls, footprint/time/forcing provenance and independent disjoint support/custody across development and held-out cohorts.",
+      "Measured producer and independent field original observations, calibrated instruments and uncertainty, adopted physical dependence and power premises, and qualified repeated-sampling study and same-law family evidence where claimed.",
+      "The exact original installed endpoint requests, separate endpoint results and final noncompensating report, plus matching independently selected W11 and W13 handoffs and the still-open W38-A01 handoff."
+    ],
+    "open_task": "GL-W44-PIL01-HANDOFF",
+    "standalone_pilot_endpoint_audit": {
+      "bytes": 17746,
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-audit.json",
+      "revision": "d76789723b5a013e261dfc64ed24c57e93284d7c",
+      "sha256": "sha256:3ef33bae1ece661e495f39b1550d6624d0fbf61f9f50370c389094c999e3eda4"
+    },
+    "unqualified_consumer_candidate": {
+      "bytes": 36408,
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-consumer-candidate.json",
+      "revision": "e19093b4412c9ee485759e4c64446a64082b9b00",
+      "sha256": "sha256:78a29cdeeba3b61c59eb63736ed0e2b2d9fc521155623fee92a0494d26a4106a"
+    }
+  },
+  "scope": {
+    "bytes": 5101,
+    "path": "release/formal-handoffs/GL-W44-PIL01/local-proof-scope.json",
+    "revision": "c2fd21b4a19d53791c983154ff5f2d12850f910c",
+    "sha256": "sha256:82887f9cb65de9fe07c12667946c2341e7a0fb5ac40f5e8f084d66789ed96ef1"
+  },
+  "status": "completed_existing_source_change_and_native_recheck",
+  "task": "GL-W44-PIL01-CHANGE-01"
+}
