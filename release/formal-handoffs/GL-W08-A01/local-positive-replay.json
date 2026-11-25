@@ -1,0 +1,602 @@
+{
+  "format": "geolean-exact-arrays-positive-replay/1",
+  "task": "GL-W08-A01-REPLAY-POSITIVE",
+  "depends_on": [
+    "GL-W08-A01-READY",
+    "GL-W08-A01-FIXTURE-POSITIVE",
+    "GL-W02-A01-AUDIT"
+  ],
+  "status": "observed_scoped_standalone_replay",
+  "candidate_revision": "484bf162551aa1d0994183cae1cc761eb4eea4eb",
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W08-A01/local-readiness.json",
+    "bytes": 7039,
+    "sha256": "sha256:bed2e40fca3536b718e4814796d711b2aec3312804fde0825ade46d5e5ad5992"
+  },
+  "fixture_selection": {
+    "path": "release/formal-handoffs/GL-W08-A01/local-positive-fixture.json",
+    "bytes": 4026,
+    "sha256": "sha256:cdc754b5beb406d315881483dd5ff114aec25d5ce2ff37ae6e00407779bc04d6"
+  },
+  "observed_expected_outcomes": {
+    "decision": "ACCEPT",
+    "operator": {
+      "columns": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "kind": "csr/v1",
+      "n": 2,
+      "rows": [
+        0,
+        2,
+        4
+      ],
+      "values": [
+        "4/1",
+        "1/1",
+        "1/1",
+        "3/1"
+      ]
+    },
+    "word_arrays": {
+      "binary32": [
+        "0x40800000",
+        "0x3f800000",
+        "0x3f800000",
+        "0x40400000"
+      ],
+      "binary64": [
+        "0x4010000000000000",
+        "0x3ff0000000000000",
+        "0x3ff0000000000000",
+        "0x4008000000000000"
+      ]
+    },
+    "equivalent_array_values": [
+      "4/1",
+      "1/1",
+      "1/1",
+      "3/1"
+    ],
+    "coordinate_radius": "1/1",
+    "independent_rational_solution": [
+      "2/11",
+      "3/11"
+    ],
+    "independent_qoi": "21/11",
+    "derivation": "Extract sign, exponent and fraction directly from each fixed IEEE word and evaluate the normal finite formula in exact rationals. Solve the two-by-two original matrix by its determinant, check its row dominance and the squared residual of the candidate, then evaluate the registered affine quantity."
+  },
+  "originals": {
+    "request": {
+      "path": "tests/fixtures/solver_replay/dominance-request.json",
+      "bytes": 268,
+      "sha256": "sha256:258ad888a1253215de373f08d2a269bd71dd1e509d581d8913a7d7050b74da31"
+    },
+    "packet": {
+      "path": "tests/fixtures/solver_replay/dominance-packet.json",
+      "bytes": 1308,
+      "sha256": "sha256:65ef93f035405144da26cd60a05d6153f372cd1027bb831b30467aff77d7d7e9"
+    }
+  },
+  "fixtures": {
+    "SignedIEEE": {
+      "source": {
+        "path": "tests/lean/accept/SignedIEEE.lean",
+        "bytes": 2801,
+        "sha256": "sha256:1ec88c3db0c8925dac8460d8b4f0269841ee947313e1e8c74782c4b5b9c37633"
+      },
+      "exit_code": 0,
+      "arguments": [
+        "--packages=.lake/package-overrides.json",
+        "--no-cache",
+        "--no-ansi",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "/tmp/geolean-w08-replay.TFjUgA/positive/SignedIEEE.olean",
+        "tests/lean/accept/SignedIEEE.lean"
+      ],
+      "named_audits": {
+        "GeoLean.SignedIEEEFixture.signed_words_exact": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SignedIEEEFixture.directed_third_enclosure": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SignedIEEEFixture.negative_underflow_enclosure": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SignedIEEEFixture.wrong_zero_sign_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SignedIEEEFixture.binary64_infinity_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SignedIEEEFixture.binary64_nan_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SignedIEEEFixture.binary64_excess_width_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SignedIEEEFixture.binary64_upward_overflow_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SignedIEEEFixture.binary32_nonfinite_and_excess_width_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "object_sha256": "sha256:afe1f03ddd9b64da3cf201d700dd42c3e02b542748a619fa968b218e8c9bbf9c",
+      "diagnostic_sha256": "sha256:49c7dea8932bc7ba94ac5e9c2f67ead48d41ee8d72a4f080f1c56547d1be8109"
+    },
+    "ExactCSRSource": {
+      "source": {
+        "path": "tests/lean/accept/ExactCSRSource.lean",
+        "bytes": 5153,
+        "sha256": "sha256:d78db4ff3d888c6a7d1c431fcb030d24ca1b6f657981a8c8f4881fe31d3adfff"
+      },
+      "exit_code": 0,
+      "arguments": [
+        "--packages=.lake/package-overrides.json",
+        "--no-cache",
+        "--no-ansi",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "/tmp/geolean-w08-replay.TFjUgA/positive/ExactCSRSource.olean",
+        "tests/lean/accept/ExactCSRSource.lean"
+      ],
+      "named_audits": {
+        "GeoLean.ExactCSRSourceFixture.original_request_denotation": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.ExactCSRSourceFixture.original_request_operator_exact": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.ExactCSRSourceFixture.duplicate_column_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.ExactCSRSourceFixture.column_outside_dimension_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.ExactCSRSourceFixture.incomplete_operator_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.ExactCSRSourceFixture.foreign_operator_refused": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "object_sha256": "sha256:f4d935c4db3506a1fc543965fb9de1e82ded1e523d3876904d943d1839902332",
+      "diagnostic_sha256": "sha256:763daf3f2ee129e86e6d0442a4004800bfd8a675b1db78ad35966955b2529df2"
+    },
+    "ExactArraysOriginalPositive": {
+      "source": {
+        "path": "tests/lean/accept/ExactArraysOriginalPositive.lean",
+        "bytes": 2141,
+        "sha256": "sha256:1b24cc5520470df47ea6f51c360c5310ae20587bfb32e878105b0a80820c4b57"
+      },
+      "exit_code": 0,
+      "arguments": [
+        "--packages=.lake/package-overrides.json",
+        "--no-cache",
+        "--no-ansi",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "/tmp/geolean-w08-replay.TFjUgA/positive/ExactArraysOriginalPositive.olean",
+        "tests/lean/accept/ExactArraysOriginalPositive.lean"
+      ],
+      "named_audits": {
+        "GeoLean.ExactArraysOriginalPositiveFixture.supported_word_widths_match_original_entries": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.ExactArraysOriginalPositiveFixture.exact_csr_from_request": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.ExactArraysOriginalPositiveFixture.original_solve_has_claim_denotation": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "object_sha256": "sha256:15f2e4c091cb1335d3b672e5b4b1d19cac97840df9d247a7b1ccc003845a8be7",
+      "diagnostic_sha256": "sha256:8b6a48d60ab019e6d917f1e08d766498ca6176a9c2fc12a470694bcb5f1ab44f"
+    }
+  },
+  "build": {
+    "command": "lake --packages=.lake/package-overrides.json --no-cache --rehash --no-ansi build +GeoLean.Wire.IEEE +GeoLean.General.SolverSource +GeoLean.General.SolverReplay",
+    "modules": {
+      "GeoLean.Wire.IEEE": {
+        "source": {
+          "path": "lean/GeoLean/Wire/IEEE.lean",
+          "bytes": 7829,
+          "sha256": "sha256:92c9530553c9ccb2cbf233b1ae33ae33b724382133ac7e936993de7c163abac6"
+        },
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Wire/IEEE.olean",
+          "bytes": 478152,
+          "sha256": "sha256:941167d4c2978b5d74fbcb44512d8c534adf13c492489cf2c74a6c69732cb561"
+        },
+        "named_audits": {
+          "GeoLean.Wire.IEEE.decode_exact": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.Wire.IEEE.decode_sign_magnitude": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.Wire.IEEE.checkEnclosure_exact": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        },
+        "setup_import_module_count": 618
+      },
+      "GeoLean.General.SolverSource": {
+        "source": {
+          "path": "lean/GeoLean/General/SolverSource.lean",
+          "bytes": 12181,
+          "sha256": "sha256:f264670d725349cd138997d48bcd198a2800852393ec5d881625eea68c3b6db2"
+        },
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverSource.olean",
+          "bytes": 897360,
+          "sha256": "sha256:4d4805089cb1340f5abbd28099816a1625f9eba473c296df45922e67c7628047"
+        },
+        "named_audits": {
+          "GeoLean.General.SolverSource.OriginalCertificate.source_meaning": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverSource.meaning_sound": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverSource.OriginalCertificate.sound": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverSource.decodeCSR_exact": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverSource.decodeCSR_row_unique": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverSource.decodeClaim_operator_source": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverSource.decodeClaim_operator_bytes": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        },
+        "setup_import_module_count": 3248
+      },
+      "GeoLean.General.SolverReplay": {
+        "source": {
+          "path": "lean/GeoLean/General/SolverReplay.lean",
+          "bytes": 11720,
+          "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+        },
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverReplay.olean",
+          "bytes": 660504,
+          "sha256": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c"
+        },
+        "named_audits": {
+          "GeoLean.General.SolverReplay.transformedPeak_is_least": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverReplay.computed_eta_preserves_validity": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverReplay.radius_within_request": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverReplay.computed_radius_valid": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverReplay.Consequences.ieee_outward_residual_upper": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverReplay.replay_sound": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.General.SolverReplay.replay_of_valid_witness": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        },
+        "setup_import_module_count": 3252
+      }
+    },
+    "import_closure_sha256": "sha256:bf765825f365a3bc2f462f0c1e28a22925104dd35b826c0c432c4071a4da9f68",
+    "import_artifact_counts": [
+      {
+        "origin": "dependency",
+        "matches_verified_export": true,
+        "entries": 3236
+      },
+      {
+        "origin": "owned",
+        "matches_verified_export": null,
+        "entries": 16
+      }
+    ],
+    "diagnostic_sha256": "sha256:a3d792c80acc35a421657596d897a02b7f9441ed256549e6771855cc837add38"
+  },
+  "verification": {
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "package_overrides_sha256": "sha256:e3a2642eb77e1c6d616ff472f3617f0a04967d659f7288391022211d4b5435f4",
+    "lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "environment": {
+      "passed": true,
+      "entries": 46428,
+      "file_bytes": 4868452327,
+      "manifest_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+      "project_configuration": {
+        "lean-toolchain": {
+          "bytes": 25,
+          "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+        },
+        "lake-manifest.json": {
+          "bytes": 3530,
+          "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+        },
+        "lakefile.toml": {
+          "bytes": 407,
+          "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+        }
+      }
+    },
+    "archive": {
+      "path": "release/formal-handoffs/GL-W08-A01/positive-exact-arrays-replay-evidence.tar.gz",
+      "bytes": 942301,
+      "sha256": "sha256:69fc06bf5d2f8f8738cf7b6989f3c23d9edab341d2c5cc555f6fe7927f1c47c1",
+      "members": [
+        "build.log",
+        "environment.json",
+        "import-inventory.json",
+        "positive/ExactArraysOriginalPositive.log",
+        "positive/ExactArraysOriginalPositive.olean",
+        "positive/ExactCSRSource.log",
+        "positive/ExactCSRSource.olean",
+        "positive/SignedIEEE.log",
+        "positive/SignedIEEE.olean",
+        "positive/runs.json",
+        "project/.lake/build/lib/lean/GeoLean/General/SolverReplay.olean",
+        "project/.lake/build/lib/lean/GeoLean/General/SolverSource.olean",
+        "project/.lake/build/lib/lean/GeoLean/Wire/IEEE.olean",
+        "project/.lake/package-overrides.json",
+        "project/lean/GeoLean/General/SolverReplay.lean",
+        "project/lean/GeoLean/General/SolverSource.lean",
+        "project/lean/GeoLean/Wire/IEEE.lean",
+        "project/tests/fixtures/solver_replay/dominance-packet.json",
+        "project/tests/fixtures/solver_replay/dominance-request.json",
+        "project/tests/lean/accept/ExactArraysOriginalPositive.lean",
+        "project/tests/lean/accept/ExactCSRSource.lean",
+        "project/tests/lean/accept/SignedIEEE.lean",
+        "run_fixtures.py"
+      ]
+    }
+  },
+  "next": "GL-W08-A01-REPLAY-NEGATIVE",
+  "scope": "Local Darwin arm64 original fixture replay. Genuine selected SciCert inputs, installation correspondence and independent cross-platform approval remain open.",
+  "upstream_audit": {
+    "path": "release/formal-handoffs/GL-W02-A01/local-canonical-domain-audit.json",
+    "sha256": "sha256:1caa9519889b3218c6b368422eee59fbd40ffccd6b42a597a647fec6075695d4",
+    "bytes": 4687
+  }
+}
