@@ -42,6 +42,36 @@ theorem decode_exact {format : Format} {bits : Nat} {value : FiniteValue} :
     rw [if_pos width, ← sign]
     exact Option.map_eq_some_iff.mpr ⟨value.magnitude, magnitude, by cases value; rfl⟩
 
+/-- An accepted word is exactly its sign contribution plus a width-bounded
+magnitude word. The stored sign is independent of whether the magnitude is zero. -/
+theorem decode_sign_magnitude {format : Format} {bits : Nat} {value : FiniteValue} :
+    decode format bits = some value ↔
+      ∃ magnitudeBits : Nat, magnitudeBits < format.signBit ∧
+        bits = (if value.negative then format.signBit else 0) + magnitudeBits ∧
+        decodeFinite format magnitudeBits = some value.magnitude := by
+  constructor
+  · intro accepted
+    obtain ⟨width, sign, magnitude⟩ := decode_exact.mp accepted
+    cases negative : value.negative
+    · have low : bits < format.signBit := by
+        by_contra! high
+        simp [negative, high] at sign
+      exact ⟨bits, low, by simp [negative], by simpa [negative] using magnitude⟩
+    · have high : format.signBit ≤ bits := by
+        by_contra! low
+        simp [negative, Nat.not_le.mpr low] at sign
+      refine ⟨bits - format.signBit, by omega, ?_, by simpa [negative] using magnitude⟩
+      simp only [negative, if_true]
+      omega
+  · rintro ⟨magnitudeBits, within, rfl, magnitude⟩
+    apply decode_exact.mpr
+    cases negative : value.negative
+    · exact ⟨by simp [negative]; omega, by simp [negative, Nat.not_le.mpr within],
+        by simpa [negative] using magnitude⟩
+    · have high : format.signBit ≤ format.signBit + magnitudeBits := by omega
+      have strip : format.signBit + magnitudeBits - format.signBit = magnitudeBits := by omega
+      exact ⟨by simp [negative]; omega, by simp [negative, high], by simpa [negative, strip] using magnitude⟩
+
 theorem decode_sign {format : Format} {bits : Nat} {value : FiniteValue}
     (accepted : decode format bits = some value) :
     value.negative = decide (format.signBit ≤ bits) := by
@@ -133,6 +163,7 @@ theorem checkEnclosure_sound {value : ℚ} {bounds : Enclosure}
   exact ⟨checked.lower, checked.upper, checked.lowerDecoded, checked.upperDecoded, checked.containment⟩
 
 #print axioms decode_exact
+#print axioms decode_sign_magnitude
 #print axioms checkEnclosure_exact
 
 end GeoLean.Wire.IEEE

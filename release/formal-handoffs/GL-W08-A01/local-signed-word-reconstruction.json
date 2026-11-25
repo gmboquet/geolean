@@ -1,0 +1,235 @@
+{
+  "format": "geolean-w08-local-signed-word-reconstruction/1",
+  "task": "GL-W08-A01-CHANGE-01",
+  "status": "verified_exact_finite_word_reconstruction",
+  "depends_on": [
+    "GL-W08-A01-SCOPE"
+  ],
+  "base_revision": "395dd178709167c63cfc900339b54576a65e7ec2",
+  "scope_record": {
+    "path": "release/formal-handoffs/GL-W08-A01/local-exact-arrays-scope.json",
+    "bytes": 5488,
+    "sha256": "sha256:389983ebcedb36dbbf2441695932b7a879704c69014100d90f0d4fa1d734b23c"
+  },
+  "historical_decoding_audit": {
+    "path": "release/formal-handoffs/GL-W08-A01/local-exact-arrays.json",
+    "bytes": 27449,
+    "sha256": "sha256:3fba2777fa23bbc0bcbbf0f0f156331a1c6811076da4c698a7a57178add7d68b"
+  },
+  "statement": "For each decoded finite word, its original natural number is exactly the sign contribution plus an unsigned part strictly less than the format sign bit. Decoding that part gives the exact rational magnitude. The converse reconstructs the same finite sign and magnitude. Zero magnitude retains either original sign.",
+  "declaration": "GeoLean.Wire.IEEE.decode_sign_magnitude",
+  "source_and_original_fixture": {
+    "lean/GeoLean/Wire/IEEE.lean": {
+      "path": "lean/GeoLean/Wire/IEEE.lean",
+      "bytes": 7829,
+      "sha256": "sha256:92c9530553c9ccb2cbf233b1ae33ae33b724382133ac7e936993de7c163abac6"
+    },
+    "lean/GeoLean/General/IEEEResidual.lean": {
+      "path": "lean/GeoLean/General/IEEEResidual.lean",
+      "bytes": 5356,
+      "sha256": "sha256:6e7b32f3bd6164ae5d3d22c9343f5795dcaeda1ed31ae27ee5aee182c39a69f6"
+    },
+    "lean/GeoLean/Wire/Fields.lean": {
+      "path": "lean/GeoLean/Wire/Fields.lean",
+      "bytes": 3511,
+      "sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+    },
+    "tests/lean/accept/SignedIEEE.lean": {
+      "path": "tests/lean/accept/SignedIEEE.lean",
+      "bytes": 2801,
+      "sha256": "sha256:1ec88c3db0c8925dac8460d8b4f0269841ee947313e1e8c74782c4b5b9c37633"
+    }
+  },
+  "verification": {
+    "replay": "python3 -B RETAINED/recheck.py RETAINED FROZEN_OWNED_IMPORT_CACHE BUNDLE GEOLEAN_ROOT",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "package_bundle_manifest_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+    "source_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "selected_imports": {
+      "GeoLean.General.IEEEResidual": "sha256:6c1e33b18923268a921f25930f518445733270e70a97ead169ffd2a39a4efb3b",
+      "GeoLean.Wire.Fields": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9"
+    },
+    "cases": {
+      "module": {
+        "named_audits": {
+          "GeoLean.Wire.IEEE.decode_exact": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.Wire.IEEE.decode_sign_magnitude": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.Wire.IEEE.checkEnclosure_exact": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        },
+        "diagnostic_sha256": "sha256:0cb9d27e06bb9ba327bda6dcc8ff6a91760a92e4cb1d49964cdafa7cbe62aeff",
+        "object_sha256": "sha256:941167d4c2978b5d74fbcb44512d8c534adf13c492489cf2c74a6c69732cb561"
+      },
+      "signed-ieee": {
+        "named_audits": {
+          "GeoLean.SignedIEEEFixture.signed_words_exact": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.SignedIEEEFixture.directed_third_enclosure": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.SignedIEEEFixture.negative_underflow_enclosure": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.SignedIEEEFixture.wrong_zero_sign_refused": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.SignedIEEEFixture.binary64_infinity_refused": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.SignedIEEEFixture.binary64_nan_refused": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.SignedIEEEFixture.binary64_excess_width_refused": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.SignedIEEEFixture.binary64_upward_overflow_refused": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.SignedIEEEFixture.binary32_nonfinite_and_excess_width_refused": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        },
+        "diagnostic_sha256": "sha256:49c7dea8932bc7ba94ac5e9c2f67ead48d41ee8d72a4f080f1c56547d1be8109",
+        "object_sha256": "sha256:afe1f03ddd9b64da3cf201d700dd42c3e02b542748a619fa968b218e8c9bbf9c"
+      },
+      "signed-magnitude": {
+        "named_audits": {
+          "GeoLean.IEEESignMagnitudeFixture.signed_zero_roundtrip": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          },
+          "GeoLean.IEEESignMagnitudeFixture.negative_subnormal_roundtrip": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        },
+        "diagnostic_sha256": "sha256:b001e40f576da0b0a0727b130e173b9e748cad4fcf34f79fc37ddcde3b5ef38b",
+        "object_sha256": "sha256:c5345e138428d73eec895250c41789a895eb543182ed547e3ba2b26b2db643b2"
+      }
+    },
+    "expected_fixture_values": {
+      "binary32_signed_zeros": [
+        "0x00000000",
+        "0x80000000"
+      ],
+      "binary64_signed_zeros": [
+        "0x0000000000000000",
+        "0x8000000000000000"
+      ],
+      "binary32_negative_subnormal_magnitude": "1/2^149",
+      "binary64_negative_subnormal_magnitude": "1/2^1074"
+    },
+    "archive": {
+      "path": "release/formal-handoffs/GL-W08-A01/signed-word-reconstruction-native-evidence.tar.gz",
+      "bytes": 345227,
+      "sha256": "sha256:c709423331ab7aa9f035e609013af6e9207ed02b59c99d09fad9f14e38906461",
+      "members": [
+        "SignMagnitudeFixture.lean",
+        "SignMagnitudeFixture.olean",
+        "SignedIEEE.olean",
+        "module.log",
+        "objects/GeoLean/General/IEEEResidual.olean",
+        "objects/GeoLean/Wire/IEEE.olean",
+        "originals/lean/GeoLean/General/IEEEResidual.lean",
+        "originals/lean/GeoLean/Wire/Fields.lean",
+        "originals/lean/GeoLean/Wire/IEEE.lean",
+        "originals/tests/lean/accept/SignedIEEE.lean",
+        "recheck.py",
+        "residual.log",
+        "signed-ieee.log",
+        "signed-magnitude.log"
+      ]
+    },
+    "plan_check": "python3 -B tools/work_plan.py check"
+  },
+  "next_task": "GL-W08-A01-FIXTURE-POSITIVE",
+  "remaining_scope": "The next base task prepares the fixed valid IEEE and exact CSR originals. The host still selects and verifies scientific candidate arrays and installation provenance."
+}
