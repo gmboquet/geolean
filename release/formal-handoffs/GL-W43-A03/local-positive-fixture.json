@@ -1,0 +1,136 @@
+{
+  "format": "geolean-registered-dynamics-positive-fixture/1",
+  "task": "GL-W43-A03-FIXTURE-POSITIVE",
+  "depends_on": [
+    "GL-W43-A03-SCOPE"
+  ],
+  "scope": {
+    "path": "release/formal-handoffs/GL-W43-A03/local-proof-scope.json",
+    "bytes": 7294,
+    "sha256": "sha256:f28fc404ac755b1d3708d2839eac853d07e4e1457e31f552c8f80ae6f93e1960"
+  },
+  "input_contract": "geolean-registered-dynamics-replay/1",
+  "fixture": {
+    "revision": "5d09ea3b45f4b98d567200799c8ee8594a100498",
+    "path": "tests/lean/accept/RegisteredDynamicsReplay.lean",
+    "bytes": 4155,
+    "sha256": "sha256:b27555ffb86aade8717edd0199beda0824580c1902cdd224a16bf33abbe36ddd"
+  },
+  "original_inputs": {
+    "affine-ode": {
+      "path": "tests/fixtures/registered_dynamics/affine-ode.json",
+      "bytes": 2369,
+      "sha256": "sha256:a1011b981bfa12329c472edfb2e46165088f18ebb6d239febab0a84b951a989e"
+    },
+    "exchange": {
+      "path": "tests/fixtures/registered_dynamics/exchange.json",
+      "bytes": 1005,
+      "sha256": "sha256:b26f57a21304b0362cab92c250008f7c7b415906f675c2c5c76e99279caca85a"
+    },
+    "request": {
+      "path": "tests/fixtures/vector_quadratic_trajectory/request.json",
+      "bytes": 557,
+      "sha256": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38"
+    },
+    "solver": {
+      "path": "tests/fixtures/vector_quadratic_trajectory/solver.json",
+      "bytes": 1321,
+      "sha256": "sha256:9ce2daf76bf64f06ff5abc2388d59f061d17571f77a055cfc16094cd01f5400f"
+    }
+  },
+  "selected_limits": {
+    "wire_bytes": 4096,
+    "workload": {
+      "bytes": 4096,
+      "stages": 2,
+      "updates": 4,
+      "observations": 3,
+      "series_terms": 130
+    }
+  },
+  "independent_derivation": "Read all four original byte lengths. Recompute both quadratic midpoint updates, the constant forced affine ODE outputs, and both exchange stages with separate initial, solver and interface discrepancy channels. Derive each workload from actual stage lengths, microsteps, checkpoints and series degrees.",
+  "expected_results": {
+    "quadratic": {
+      "admitted": true,
+      "workload": {
+        "bytes": 1878,
+        "stages": 2,
+        "updates": 4,
+        "observations": 1,
+        "series_terms": 130
+      },
+      "decoded_output": {
+        "first_endpoint": "37256201209505809913601/67108864000000000000000",
+        "selected_radius": "1/3"
+      }
+    },
+    "forced_ode": {
+      "admitted": true,
+      "workload": {
+        "bytes": 2369,
+        "stages": 1,
+        "updates": 3,
+        "observations": 2,
+        "series_terms": 3
+      },
+      "decoded_output": {
+        "slow": "1/1",
+        "fast": "2/1",
+        "lipschitz": "0/1",
+        "maximum_radius": "0/1"
+      }
+    },
+    "affine_exchange": {
+      "admitted": true,
+      "workload": {
+        "bytes": 1005,
+        "stages": 2,
+        "updates": 2,
+        "observations": 3,
+        "series_terms": 0
+      },
+      "decoded_output": {
+        "first_candidate": "29/4",
+        "first_reference": "21/4",
+        "first_interface_channel": "1/4"
+      }
+    }
+  },
+  "verification": {
+    "compiled_object": {
+      "bytes": 233536,
+      "sha256": "sha256:4e951a25f3b178643a60383b46912089374ed9acd5cfe631c4386f4ac96e9739"
+    },
+    "diagnostics": {
+      "bytes": 304,
+      "sha256": "sha256:8a56e9739c966a758e6eb86cd174f01e76271459afe0c6f0a7b2b69af4e944b1"
+    },
+    "named_axiom_audits": {
+      "GeoLean.RegisteredDynamicsReplayFixture.compiled_ode_result_retains_its_continuous_enclosure": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.RegisteredDynamicsReplayFixture.executed_profiles_have_exact_budget_evidence": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      }
+    },
+    "executable_checks": 6,
+    "retained_runtime_replay": {
+      "path": "release/formal-handoffs/GL-W43-A03/local-registered-dynamics-replay-positive.json",
+      "bytes": 35190,
+      "sha256": "sha256:63ac10c9b4cd5deda0eacfc57e4b1133f8894bd02e1e62e24308f9b1180ce385"
+    }
+  },
+  "scope_boundary": "These selected mathematical fixtures certify static workload and native branch semantics. Real unit and source authority, scientific model applicability, measured installed runtime and memory, and candidate-specific proof handoffs remain open."
+}
