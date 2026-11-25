@@ -247,6 +247,12 @@ theorem original_world_reaches_selected_set_target :
           zeroModel.outputTarget (ContinuousLinearMap.id ℝ ℝ) :=
   checkedWorld.reachesOriginalTarget originalSet original_set_target_retains_both_actual_values.1
 
+theorem distinct_original_world_outputs_require_set_valued_declaration :
+    selectedSetTarget.mode = .setValued ∧ setDeclaration.mode = "set-valued" ∧
+      fixtureReview observedSource "observed-state" observedRealization :=
+  checkedWorld.distinctOutputs_force_setValued originalSet
+    original_set_target_retains_both_actual_values.1 (0 : ℝ) (1 : ℝ) zero_ne_one
+
 theorem default_math_world_cannot_qualify :
     ¬ originalWorld.RealizesVariational observedSource observedRequest.target assumptionMeaning
       zeroRealization (fun _ _ _ => True) :=
@@ -421,6 +427,7 @@ theorem original_transport_refuses_foreign_state_map :
 #print axioms original_target_refuses_changed_output_unit
 #print axioms original_target_refuses_foreign_witness_and_request
 #print axioms original_world_reaches_selected_set_target
+#print axioms distinct_original_world_outputs_require_set_valued_declaration
 #print axioms default_math_world_cannot_qualify
 #print axioms world_without_independent_check_cannot_qualify
 #print axioms original_model_transport_selects_all_witnesses

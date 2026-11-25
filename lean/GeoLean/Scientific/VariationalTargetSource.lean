@@ -145,10 +145,38 @@ theorem OriginalWorldCertificate.RealizesVariational.reachesOriginalTarget
   obtain ⟨_, checkedWitness, member, belongs⟩ := checkedWorld.reachesTarget target
   exact ⟨exactSource, exactMode, checkedWitness, member, by simpa only [exactOutput, exactImage] using belongs⟩
 
+/-- Distinct outputs of the original independently checked world force the
+set-valued mode in both the resolved target and its original declaration. -/
+theorem OriginalWorldCertificate.RealizesVariational.distinctOutputs_force_setValued
+    {worldBytes worldRequestBytes worldLimits worldDigest worldDeclaration worldRequest worldSource worldTarget
+      assumptionMeaning}
+    {originalWorld : OriginalWorldCertificate worldBytes worldRequestBytes worldLimits worldDigest
+      worldDeclaration worldRequest}
+    {model : VariationalModel V} {world : World} {realization : VariationalRealization model world}
+    {independentlyChecked : SourceIndex → String → VariationalRealization model world → Prop}
+    (checkedWorld : originalWorld.RealizesVariational worldSource worldTarget assumptionMeaning
+      realization independentlyChecked)
+    {bytes requestBytes limits sourceDigest declaration request source requestedTarget resolveModel unit output}
+    (originalTarget : OriginalTargetCertificate bytes requestBytes limits sourceDigest declaration request)
+    {witness : VariationalTargetWitness model output} {target : ResolvedVariationalTarget model}
+    (accepted : originalTarget.resolveVariational source requestedTarget resolveModel unit witness = some target)
+    (first second : world.Carrier) (distinct : output (realization.state first) ≠ output (realization.state second)) :
+    target.mode = .setValued ∧ declaration.mode = "set-valued" ∧
+      independentlyChecked worldSource worldDeclaration.nonemptyWitness realization := by
+  obtain ⟨matching, _, exactMode, _, exactImage⟩ := originalTarget.resolveVariational_exact accepted
+  have member (state : world.Carrier) : output (realization.state state) ∈ target.values := by
+    rw [exactImage]
+    exact ⟨realization.state state, realization.solves state, rfl⟩
+  have setValued := target.nonunique_requires_setValued (member first) (member second) distinct
+  obtain ⟨_, _, _, _, _, _, originalMode, _, _⟩ := matching
+  rw [← exactMode, setValued] at originalMode
+  exact ⟨setValued, originalMode, checkedWorld.witness_checked⟩
+
 #print axioms OriginalTargetCertificate.resolveVariational_exact
 #print axioms OriginalTargetCertificate.resolveVariational_accepts
 #print axioms OriginalWorldCertificate.RealizesVariational.assumptions_nonempty
 #print axioms OriginalWorldCertificate.RealizesVariational.reachesTarget
 #print axioms OriginalWorldCertificate.RealizesVariational.reachesOriginalTarget
+#print axioms OriginalWorldCertificate.RealizesVariational.distinctOutputs_force_setValued
 
 end GeoLean.General.ScientificTypeSource
