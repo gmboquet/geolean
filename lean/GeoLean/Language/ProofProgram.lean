@@ -1,4 +1,5 @@
 import GeoLean.Proof.Replay
+import GeoLean.Wire.CanonicalSource
 
 namespace GeoLean.Language.ProofProgram
 
@@ -59,6 +60,29 @@ theorem selected_root_rebound {hash replacement : List UInt8 → String}
   obtain ⟨_, _, _, _, _, _, _, _, sound⟩ := selected_root_denotation rebound
   exact ⟨rebound.bound_identities.1, rebound.bound_identities.2, sound⟩
 
+/-- An accepted proof-program object and the byte ingress of its canonical
+encoding have the same normalized value, limits and domain-specific preimages. -/
+theorem object_ingress_preserves_preimages {value : Value} {limits : Limits} {bytes : List UInt8}
+    (keys : Canonical.WellKeyed value)
+    (encoded : Canonical.canonicalEncodeFast value limits = .ok bytes) :
+    ∃ reopened : Canonical.CheckedSource bytes limits,
+      Canonical.checkSource bytes limits = .ok reopened ∧
+      reopened.value = Canonical.normalize value ∧ reopened.canonical = bytes ∧
+      (∀ domain, reopened.preimage domain = domain.preimage bytes) ∧
+      (∀ left right, reopened.preimage left = right.preimage bytes ↔ left = right) := by
+  obtain ⟨reopened, accepted, valueExact, bytesExact⟩ :=
+    Canonical.checkSource_of_canonicalEncodeFast keys encoded
+  have preimage (domain : Canonical.DigestDomain) :
+      reopened.preimage domain = domain.preimage bytes :=
+    congrArg domain.preimage bytesExact
+  refine ⟨reopened, accepted, valueExact, bytesExact, preimage, ?_⟩
+  intro left right
+  rw [preimage left]
+  constructor
+  · exact Canonical.DigestDomain.of_preimage_eq
+  · rintro rfl
+    rfl
+
 /-- A closed solver-and-mean root keeps the original selector, proof bytes,
 digest preimages and checked inventory. Its two denotations keep the premises
 internal to the selected scientific atoms. -/
@@ -103,6 +127,7 @@ theorem closed_solver_mean_root {hash packet requestBytes limits bits formulaFue
 
 #print axioms selected_root_denotation
 #print axioms selected_root_rebound
+#print axioms object_ingress_preserves_preimages
 #print axioms closed_solver_mean_root
 
 end GeoLean.Language.ProofProgram
