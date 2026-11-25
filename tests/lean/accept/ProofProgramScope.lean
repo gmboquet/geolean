@@ -142,6 +142,16 @@ private def changedPacketProvider (preimage : List UInt8) : String :=
     "sha256:0000000000000000000000000000000000000000000000000000000000000000"
   else hash preimage
 
+theorem changed_digest_provider_changes_only_original_packet :
+    changedPacketProvider (Canonical.candidate valid) =
+      "sha256:0000000000000000000000000000000000000000000000000000000000000000" ∧
+    (∀ preimage, preimage ≠ Canonical.candidate valid →
+      changedPacketProvider preimage = hash preimage) := by
+  constructor
+  · simp [changedPacketProvider]
+  · intro preimage different
+    simp [changedPacketProvider, different]
+
 theorem changed_digest_for_original_packet_is_refused :
     (replay changedPacketProvider (Canonical.candidate valid)
       (Canonical.candidate (closedRequest validPin)) {} 4096 32 256 [] []).isNone = true := by
@@ -155,6 +165,7 @@ theorem changed_digest_for_original_packet_is_refused :
 #print axioms stale_digest_preimage_refused
 #print axioms rebind_preserves_original_graph_request_and_proof
 #print axioms rebound_confirms_original_identities_and_denotation
+#print axioms changed_digest_provider_changes_only_original_packet
 #print axioms changed_digest_for_original_packet_is_refused
 
 end GeoLean.ProofProgramScopeFixture
