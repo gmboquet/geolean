@@ -749,6 +749,26 @@ theorem ProfileAdmission.bindProofConsumer_accepts {Statement : Type} [Decidable
   unfold bindProofConsumer
   split <;> simp_all
 
+/-- A successful binding identifies every original consumer field and
+provides the proof of the exact independently selected target. -/
+theorem ProfileAdmission.bindProofConsumer_exact {Statement : Type} [DecidableEq Statement]
+    {authenticated : ProfileApproval → Prop} {verifier application approval}
+    (admitted : ProfileAdmission authenticated verifier application approval)
+    (denote : Statement → Prop) (expected supplied : ProofConsumerBinding Statement)
+    (proof : denote supplied.target)
+    {checked : CheckedProofConsumer denote application.contract expected}
+    (accepted : admitted.bindProofConsumer denote expected supplied proof = some checked) :
+    supplied.consumer = application.contract ∧
+      supplied.request = expected.request ∧
+      supplied.logicalFoundation = expected.logicalFoundation ∧
+      supplied.answerSlot = expected.answerSlot ∧
+      supplied.target = expected.target ∧ denote expected.target := by
+  have present : (admitted.bindProofConsumer denote expected supplied proof).isSome = true := by
+    simp [accepted]
+  obtain ⟨consumer, same⟩ := (admitted.bindProofConsumer_accepts denote expected supplied proof).mp present
+  subst supplied
+  exact ⟨consumer, rfl, rfl, rfl, rfl, checked.checked⟩
+
 inductive PilotMethodFamily where
   | freeSurfaceConservation | hydrology | biogeochemistry | multiphaseFlow
   | reactiveTransport | mechanicsFractureExcavation | basinEvolution | geophysical
@@ -1126,6 +1146,7 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms ProfileAdmission.check_accepts
 #print axioms ProfileAdmission.check_preserves_origin
 #print axioms ProfileAdmission.bindProofConsumer_accepts
+#print axioms ProfileAdmission.bindProofConsumer_exact
 #print axioms ProfileAdmission.admitPilotMethod_accepts
 #print axioms Identification.point_valid_iff
 #print axioms Identification.nonunique_requires_set_or_unresolved
