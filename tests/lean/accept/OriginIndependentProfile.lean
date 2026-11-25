@@ -33,6 +33,18 @@ theorem same_review_admits_both_profile_origins :
         approval).isSome = true := by
   decide +kernel
 
+theorem same_checked_review_is_returned_for_both_origins :
+    ∃ checked, ProfileAdmission.check hostAuthenticates verifier application approval = some checked ∧
+      ProfileAdmission.check hostAuthenticates verifier {application with origin := .independent}
+        approval = some (checked.rebindOrigin .independent) := by
+  have present := same_review_admits_both_profile_origins.1
+  cases accepted : ProfileAdmission.check hostAuthenticates verifier application approval with
+  | none => simp [accepted] at present
+  | some checked =>
+    refine ⟨checked, rfl, ?_⟩
+    unfold ProfileAdmission.check
+    rw [dif_pos (checked.rebindOrigin .independent).admitted]
+
 theorem changed_original_profile_semantics_refused :
     (ProfileAdmission.check hostAuthenticates verifier
       {application with contract := {contract with semantics := ⟨"substituted-semantics", 47⟩}}
@@ -114,6 +126,7 @@ theorem proof_consumer_profile_version_mismatch_refused :
   decide +kernel
 
 #print axioms same_review_admits_both_profile_origins
+#print axioms same_checked_review_is_returned_for_both_origins
 #print axioms changed_original_profile_semantics_refused
 #print axioms changed_verifier_refused
 #print axioms authenticated_self_review_refused
