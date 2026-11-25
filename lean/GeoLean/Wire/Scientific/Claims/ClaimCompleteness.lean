@@ -202,6 +202,32 @@ theorem decodeStatementBytes_exact {fuel bytes limits statement} :
     have decoded := decodeStatement_exact.mpr ⟨rfl, valid, enough⟩
     simpa [Fields.decodeBytes, source] using decoded
 
+/-- Replaying the same admitted bytes with the same byte limits preserves
+the selected statement exactly above its syntax height and refuses below it. -/
+theorem decodeStatementBytes_replay_fuel_exact {fuel bytes limits statement}
+    (admitted : Fields.decodeBytes (decodeStatement fuel) bytes limits = some statement)
+    (replayFuel : Nat) :
+    Fields.decodeBytes (decodeStatement replayFuel) bytes limits =
+      if statement.proposition.height < replayFuel then some statement else none := by
+  obtain ⟨document, admissible, valid, originalFuel⟩ := decodeStatementBytes_exact.mp admitted
+  split
+  · exact decodeStatementBytes_exact.mpr ⟨document, admissible, valid, by assumption⟩
+  · rename_i tooShort
+    cases replay : Fields.decodeBytes (decodeStatement replayFuel) bytes limits with
+    | none => rfl
+    | some other =>
+      obtain ⟨otherDocument, otherAdmissible, otherValid, otherFuel⟩ := decodeStatementBytes_exact.mp replay
+      let common := max fuel replayFuel
+      have firstAtCommon : Fields.decodeBytes (decodeStatement common) bytes limits = some statement :=
+        decodeStatementBytes_exact.mpr ⟨document, admissible, valid,
+          lt_of_lt_of_le originalFuel (le_max_left fuel replayFuel)⟩
+      have secondAtCommon : Fields.decodeBytes (decodeStatement common) bytes limits = some other :=
+        decodeStatementBytes_exact.mpr ⟨otherDocument, otherAdmissible, otherValid,
+          lt_of_lt_of_le otherFuel (le_max_right fuel replayFuel)⟩
+      have same := Option.some.inj (firstAtCommon.symm.trans secondAtCommon)
+      subst other
+      exact (tooShort otherFuel).elim
+
 /-- A predicate with the original registered name and exact valid argument
     signature round-trips at any positive proposition fuel. -/
 theorem decodePredicate_iff {fuel name inputArgs symbol args} :
@@ -237,6 +263,7 @@ theorem decodePredicate_unknown {fuel name inputArgs} (unknown : ∀ symbol : Sy
 #print axioms decodeProposition_exact
 #print axioms decodeStatement_exact
 #print axioms decodeStatementBytes_exact
+#print axioms decodeStatementBytes_replay_fuel_exact
 #print axioms decodePredicate_iff
 #print axioms decodePredicate_unknown
 end GeoLean.Scientific.Claims
