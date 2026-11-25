@@ -1,0 +1,109 @@
+{
+  "changed_field": {
+    "changed": "0/1",
+    "original": "1/8",
+    "path": "checked_allowances.boundary"
+  },
+  "depends_on": [
+    "GL-W41-A03-SCOPE"
+  ],
+  "expected": "There is no checked complete budget with the submitted allowances. The unchanged signed boundary difference is \u22121/8, so its absolute difference cannot fit the substituted zero allowance even when the absolute reported error fits the altered total.",
+  "fixture": {
+    "bytes": 1266,
+    "path": "release/formal-handoffs/GL-W41-A03/fixtures/SolverBudgetZeroBoundary.lean",
+    "sha256": "sha256:c9e62dda9304df66e50286075ab969070cbbd5073b36dcba93b28033296006d8"
+  },
+  "format": "geolean-solver-seven-channel-zero-boundary-fixture/1",
+  "independent_check": "Only the boundary allowance changed. The altered total 3/4 still exceeds the report difference 5/8, while the missing 1/8 channel proof makes the submitted complete budget impossible.",
+  "local_verification": {
+    "command": "Use the original positive archive object on LEAN_PATH and run lake env lean -j 1 --root=release/formal-handoffs/GL-W41-A03/fixtures -o SolverBudgetZeroBoundary.olean release/formal-handoffs/GL-W41-A03/fixtures/SolverBudgetZeroBoundary.lean.",
+    "environment": {
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "fixture_object": {
+      "bytes": 71304,
+      "sha256": "sha256:741bde7c007a1632736367305bb327bf46684f76e31743cbd7f5c73aa8248a74"
+    },
+    "named_axioms": {
+      "SolverBudgetZeroBoundary.changed_zero_boundary_cannot_be_certified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "SolverBudgetZeroBoundary.unchanged_allowance_for_other_channels": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "network": "disabled",
+    "observed": "Lean verified that the other six allowances are unchanged and that the submitted complete budget cannot exist."
+  },
+  "next": {
+    "status": "open_installed_decomposition_resource_and_upstream_proofs",
+    "task": "GL-W41-A03-HANDOFF"
+  },
+  "positive_fixture": {
+    "bytes": 4525,
+    "path": "release/formal-handoffs/GL-W41-A03/local-seven-channel-positive-fixture.json",
+    "revision": "c4c57dd6381250f8a9c3ac1d049e74f4a9f29bea",
+    "sha256": "sha256:7e9b6df293de32e0f0d36f98f779e39dea7815f9a5d9cbe97636a7c0b0273d8f"
+  },
+  "remaining": [
+    "Exact installed original problem, target and independently selected scientific decomposition with physical witnesses.",
+    "Measured sparse solver resource bounds under selected independent runtime and fixture.",
+    "Independent installed candidate selection of the compatible W09, W10 and W12 proof deliveries.",
+    "The one-coordinate fixture proves a conditional arithmetic and decomposition result. The original installed producer and scientific target decomposition with domain-backed contributions require independently selected inputs and proofs.",
+    "Large sparse resource limits require original measured runs and independent environment and candidate bindings."
+  ],
+  "submitted_allowances": {
+    "algebraic": "1/2",
+    "boundary": "0/1",
+    "data": "1/4",
+    "geometry": "0/1",
+    "quadrature": "0/1",
+    "reconstruction": "0/1",
+    "roundoff": "0/1"
+  },
+  "task": "GL-W41-A03-FIXTURE-NEGATIVE",
+  "unchanged_typed_input": {
+    "independent_scientific_values": {
+      "reference": "13/8",
+      "reported": "1/1"
+    },
+    "original_linear_system": {
+      "candidate": [
+        "1/1"
+      ],
+      "operator": [
+        [
+          "4/1"
+        ]
+      ],
+      "residual_upper": "2/1",
+      "rhs": [
+        "6/1"
+      ],
+      "stability_lower": "4/1"
+    },
+    "signed_channels": {
+      "algebraic": "1/2",
+      "boundary": "-1/8",
+      "data": "1/4",
+      "geometry": "0/1",
+      "quadrature": "0/1",
+      "reconstruction": "0/1",
+      "roundoff": "0/1"
+    }
+  }
+}
