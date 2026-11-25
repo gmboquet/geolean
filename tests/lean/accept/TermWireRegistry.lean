@@ -1,8 +1,10 @@
 import GeoLean.Wire.Scientific.TermWire
+import GeoLean.Wire.Fields
 
 namespace GeoLean.TermWireRegistryFixture
 
 open GeoLean.Scientific
+open GeoLean.Wire
 
 set_option maxRecDepth 50000
 set_option maxHeartbeats 20000000
@@ -44,6 +46,37 @@ theorem larger_fuel_preserves_checked_conditional {result : TypedWire branchCont
     (accepted : decodeTerm 2 branchContext branch = some result) :
     decodeTerm 32 branchContext branch = some result :=
   decodeTerm_increase_fuel accepted (by decide)
+
+private structure SelectedFixture where
+  context : Context
+  term : Json
+  initialFuel : Nat
+  replayFuel : Nat
+
+private def fixtureValue? (value : Json) : Option SelectedFixture := do
+  let fields ← Fields.object? ["format", "schema_version", "initial_fuel", "replay_fuel", "context", "term"] value
+  Fields.literal? "geolean-registered-term-fixture/1" (← fields.lookup "format")
+  Fields.literal? "0.2" (← fields.lookup "schema_version")
+  return ⟨← fields.lookup "context" >>= Fields.array? decodeBinder, ← fields.lookup "term",
+    ← fields.lookup "initial_fuel" >>= Fields.natural? 32,
+    ← fields.lookup "replay_fuel" >>= Fields.natural? 32⟩
+
+private def fixture? (original : String) : Option SelectedFixture :=
+  Fields.decodeBytes fixtureValue? original.toUTF8.data.toList ⟨1024, 16, 128, 256⟩
+
+private def checkedTypeAndEffects (selected : SelectedFixture) (fuel : Nat) : Option (Ty × List Source) :=
+  (decodeTerm fuel selected.context selected.term).map (fun result => (result.type, result.term.effects))
+
+private def selectedPositive :=
+  include_str "../../fixtures/w04-a01-registered-term/positive.json"
+
+#guard (fixture? selectedPositive).any (fun selected =>
+  selected.initialFuel == 2 && selected.replayFuel == 32 &&
+  Canonical.valueEq (.array (selected.context.map binderValue)) (.array (branchContext.map binderValue)) &&
+  Canonical.valueEq selected.term branch &&
+  decide (checkedTypeAndEffects selected selected.initialFuel =
+      some (.quantity length, [.observed "selection", .calibration "scale", .latent "value"]) ∧
+    checkedTypeAndEffects selected selected.replayFuel = checkedTypeAndEffects selected selected.initialFuel))
 
 #print axioms arithmetic_types
 #print axioms dimension_arithmetic_types
