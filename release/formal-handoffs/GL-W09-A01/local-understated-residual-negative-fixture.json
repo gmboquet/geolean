@@ -1,0 +1,41 @@
+{
+  "fixture": {
+    "path": "tests/lean/accept/FixedSPDResidual.lean",
+    "sha256": "sha256:339342e24639e6cac0c1add46a28b8c70048817635db45b757da4d8cc5f1616f"
+  },
+  "fixture_check": {
+    "command": "lake --packages=.lake/package-overrides.json --no-cache --no-ansi env lean -j 1 --tstack=65536 tests/lean/accept/FixedSPDResidual.lean",
+    "exit": 0,
+    "fixture_object_sha256": "sha256:6ee2ad2fff8f010ffedf1d270cc88a47f4ba887f512cb8cedbbe6211141c5d4b",
+    "named_declaration_axioms": {
+      "GeoLean.FixedSPDResidualFixture.understated_original_residual_refused": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.FixedSPDResidualFixture.understated_residual_premise_fails": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "format": "geolean-original-fixture/1",
+  "independent_exact_reference": {
+    "changed_squared_upper": "9/64",
+    "expected_wire_result": "error numerical",
+    "residual_squared_norm": "5/32"
+  },
+  "one_field_change": {
+    "after": "3/8",
+    "before": "1/2",
+    "json_pointer": "/residual/upper"
+  },
+  "originals": {
+    "tests/fixtures/solver_replay/fixed-spd-packet.json": "sha256:d2b725c4ca9ff81fd97ac200717e520039cc91a29abcb50c37d830db82800182",
+    "tests/fixtures/solver_replay/fixed-spd-request.json": "sha256:39f5b2424ee937a681a0b26e39eaa363235f1d885f74431ed611a3366cb38e89",
+    "tests/fixtures/solver_replay/fixed-spd-understated-residual-packet.json": "sha256:a62b105f8c2c9facf2ef24c47a052b35b2d94d990993098064c63534f6dead42"
+  },
+  "requirement": "W09-A01",
+  "task": "GL-W09-A01-FIXTURE-NEGATIVE"
+}
