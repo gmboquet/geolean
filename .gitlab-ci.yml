@@ -34,6 +34,7 @@ lean:
       toolchain_dir=$(mktemp -d)
       curl --fail --silent --show-error --location --connect-timeout 20 \
         --speed-limit 1024 --speed-time 60 --retry 3 --retry-all-errors \
+        --write-out 'Downloaded Lean archive (%{size_download} bytes in %{time_total}s)\n' \
         "https://github.com/leanprover/lean4/releases/download/v${version}/lean-${version}-${platform}.tar.zst" \
         --output "$toolchain_dir/lean.tar.zst"
       tar --zstd --extract --file "$toolchain_dir/lean.tar.zst" \
@@ -42,6 +43,23 @@ lean:
       export PATH="$toolchain_dir/bin:$PATH"
       lean --version
   script:
+    - |
+      # Lake can reuse a checkout at the locked commit without fetching Mathlib's history.
+      python3 - <<'PY'
+      import json
+      from pathlib import Path
+      import subprocess
+
+      manifest = json.loads(Path("lake-manifest.json").read_text())
+      mathlib = next(package for package in manifest["packages"] if package["name"] == "mathlib")
+      checkout = Path(manifest["packagesDir"]) / mathlib["name"]
+      checkout.mkdir(parents=True, exist_ok=True)
+      git = ["git", "-C", str(checkout)]
+      subprocess.run([*git, "init", "--quiet"], check=True)
+      subprocess.run([*git, "config", "remote.origin.url", mathlib["url"]], check=True)
+      subprocess.run([*git, "fetch", "--depth=1", "--no-tags", "origin", mathlib["rev"]], check=True)
+      subprocess.run([*git, "checkout", "--quiet", "--detach", "FETCH_HEAD"], check=True)
+      PY
     - lake exe cache get
     - python3 tools/check_lean.py
 
