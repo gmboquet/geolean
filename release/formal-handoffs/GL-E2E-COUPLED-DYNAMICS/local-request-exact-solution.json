@@ -1,0 +1,211 @@
+{
+  "depends_on": [
+    "GL-E2E-COUPLED-DYNAMICS-CHANGE-02"
+  ],
+  "fem_bounds": {
+    "lower": "-47/24",
+    "upper": "49/24"
+  },
+  "format": "geolean-e2e-coupled-exact-solution/1",
+  "installed_handoff_status": "open_candidate_correspondence",
+  "native_archive": {
+    "bytes": 676581,
+    "members": {
+      "lean/GeoLean/Dynamics/AffineForcedFlow.lean": {
+        "bytes": 4596,
+        "sha256": "sha256:cdaf860239d20a38f2a4a10835755e0d65434985ece95bef6366652c1cecf7a9"
+      },
+      "lean/GeoLean/Dynamics/RegisteredFEMSolution.lean": {
+        "bytes": 3973,
+        "sha256": "sha256:a1b33c7c892b6798ab041712ae356f3f8fbb9adb4de5f83a6cb40f07177e6b9b"
+      },
+      "proofs/AffineForcedFlow.olean": {
+        "bytes": 243200,
+        "sha256": "sha256:adf1c278c7ac1c3b70ac1c8ae35af79fcc2c2995fcda022d3026386b2bbba4f9"
+      },
+      "proofs/RegisteredFEMSolution.olean": {
+        "bytes": 154896,
+        "sha256": "sha256:1caccfcf88dbbbd4ae3c5d3a2e7db6ab251ae2d5d465ba7edef011af0d495129"
+      },
+      "proofs/RegisteredSelectedSolution.lean": {
+        "bytes": 1478,
+        "sha256": "sha256:33cf9ae3a12df5e67514397b705c86f18c5140742c0a8cc1031e1e0525b6bc1d"
+      },
+      "proofs/RegisteredSelectedSolution.olean": {
+        "bytes": 48776,
+        "sha256": "sha256:bcdb59f598aeb0539c42b3dd96e31409e70f0d8869c14646ea64d30f096a4ba1"
+      },
+      "proofs/solution-audit.log": {
+        "bytes": 376,
+        "sha256": "sha256:36ae6d34ace2646d3b1df6b76ba63fa7229be241d27c0ac1592dfc61f4ea03c1"
+      },
+      "proofs/solution-build.log": {
+        "bytes": 119523,
+        "sha256": "sha256:5f85c6f9c15d9ab7be01e65d4ba1d2e9f72980e66ccac664bfebee474483fb1d"
+      },
+      "proofs/solution-imports.json": {
+        "bytes": 2087491,
+        "sha256": "sha256:e8ef7a79bf4c5f6a1e74a9798cdf7c007c6aed669981cdf5d8c5070b8e003c99"
+      }
+    },
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/exact-solution-native-evidence.tar.gz",
+    "sha256": "sha256:379a4366eac7536bbd82b15c234ccc658d50283a1e605fea2e7dae6f35f47ff9"
+  },
+  "next_local_obligation": "Verify the exact publication and receipt role contract in the prepared proof request before installed intake, including changed-role and wrong-upstream controls.",
+  "open_binding_task": "GL-E2E-COUPLED-DYNAMICS-BIND-REQUEST",
+  "remaining": [
+    "Bind the actual installed identities and original artifact and receipt role inventory from E2E-COUPLED-DYNAMICS-PUBLISH-INPUTS and retain the independently approved replay on that candidate.",
+    "Match GL-E2E-SOLVER-FEM-HANDOFF and GL-W43-A02-HANDOFF to the same installed original numerical report, continuum interval, model and stage correspondence.",
+    "Actual physical applicability and downstream inference remain separate from the controlled affine existence and enclosure theorem."
+  ],
+  "reproduction": {
+    "build": "lake build +GeoLean.Dynamics.RegisteredFEMSolution",
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+    },
+    "expected": "The exact request-bound initial-value trajectory exists and is enclosed. All three named declarations pass the axiom audit.",
+    "fixture": "Extract the predecessor request archive and this archive with their proofs directories overlaid. Under the pinned Lake environment use LEAN_PATH=\"$PWD/proofs:$LEAN_PATH\" lean -j 1 --tstack=65536 -M 24576 --root=proofs -o proofs/RegisteredSelectedSolution.olean proofs/RegisteredSelectedSolution.lean.",
+    "named_axioms": {
+      "GeoLean.Dynamics.RegisteredFEMSolution.exists_exact_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegisteredFEMSolution.request_bound_exact_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSelectedSolution.selected_initial_value_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "network": "disabled",
+    "resolved_imports": {
+      "bytes": 2087491,
+      "modules": 5057,
+      "object_parts": 10253,
+      "sha256": "sha256:e8ef7a79bf4c5f6a1e74a9798cdf7c007c6aed669981cdf5d8c5070b8e003c99"
+    }
+  },
+  "request_archive": {
+    "bytes": 4895649,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/independent-request-native-evidence.tar.gz",
+    "sha256": "sha256:b524e4243d51bd0cf0309e187b9d9f66d878c05872475ac39a579de65c6f2975"
+  },
+  "request_binding": {
+    "bytes": 13515,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-independent-coupled-request.json",
+    "sha256": "sha256:baba3f1b182edff26d2a09dce5b8a65d7f47e5800d4e26395dfcd47cbf9d8b2a"
+  },
+  "request_originals": {
+    "affine_model": {
+      "bytes": 993,
+      "path": "examples/e2e_geoscience/data/affine_source.json",
+      "revision": "4718d4944c11652c6040da02318a0d8b66e7a9d9",
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    "forcing_registration": {
+      "bytes": 473,
+      "path": "examples/e2e_geoscience/data/upstream_fem_sampling.json",
+      "revision": "4718d4944c11652c6040da02318a0d8b66e7a9d9",
+      "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+    },
+    "proof_request": {
+      "bytes": 7241,
+      "path": "release/parallel-runs/PP04/2026-11-23-task-register/PROOF-REQUEST-E2E-COUPLED-DYNAMICS.json",
+      "revision": "aaebf53f9f76a923e9386a98d02a02c8b34c200c",
+      "sha256": "sha256:f30cc481f61bee04b071882176604892e42daae521559fb911e50e4b4df2cdad"
+    },
+    "selected_execution_protocol": {
+      "bytes": 17204,
+      "path": "release/parallel-runs/PP10/pilot-integration/2026-11-22-inverse-publication/registered-execution-protocol.json",
+      "revision": "4718d4944c11652c6040da02318a0d8b66e7a9d9",
+      "sha256": "sha256:f13a6450e22212d2de091f1b59e50fd2f62bd17f624fd41743d35a749c39b0ee"
+    },
+    "source_registration": {
+      "bytes": 17203,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/registered-source-protocol.json",
+      "revision": "4718d4944c11652c6040da02318a0d8b66e7a9d9",
+      "sha256": "sha256:5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531"
+    }
+  },
+  "retained_sources_from_predecessor": {
+    "lean/GeoLean/Analysis.lean": "91b08ff95a2a8317c99c4c28b7dd0d77519fc2f8"
+  },
+  "same_local_trajectory_originals": {
+    "affine.json": {
+      "archive_member": "affine.json",
+      "bytes": 993,
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    "history.json": {
+      "archive_member": "history.json",
+      "bytes": 152521,
+      "sha256": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74"
+    },
+    "numerical.json": {
+      "archive_member": "numerical.json",
+      "bytes": 4834,
+      "sha256": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80"
+    },
+    "publication.json": {
+      "archive_member": "publication.json",
+      "bytes": 506119,
+      "sha256": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf"
+    },
+    "registration.json": {
+      "archive_member": "registration.json",
+      "bytes": 473,
+      "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+    },
+    "request.json": {
+      "archive_member": "request.json",
+      "bytes": 1031,
+      "sha256": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2"
+    }
+  },
+  "scope": [
+    "Use the exact initial coordinates shared by the source and execution protocols and the checked affine history.",
+    "Construct one global real affine solution using the original registered transformation of the exact continuum FEM output, then prove that the same solution follows the checked differential equation in every stage and lies inside the retained endpoint and readout bounds.",
+    "This proves mathematical existence for the controlled model. Physical applicability and original installed lineage remain separate premises."
+  ],
+  "selected_case": {
+    "macro_steps": 32,
+    "micro_steps_per_macro": 4,
+    "readouts": [
+      "0/1",
+      "1/8",
+      "3/8",
+      "3/4"
+    ],
+    "tolerance": "1/10"
+  },
+  "source_candidate_revision": "fce338a5eff2172c96d70b970bc9e352d209aaa5",
+  "source_overlay": {
+    "bytes": 3973,
+    "path": "lean/GeoLean/Dynamics/RegisteredFEMSolution.lean",
+    "sha256": "sha256:a1b33c7c892b6798ab041712ae356f3f8fbb9adb4de5f83a6cb40f07177e6b9b"
+  },
+  "status": "verified_scoped_original_request_exact_initial_value_solution",
+  "task": "GL-E2E-COUPLED-DYNAMICS-CHANGE-03"
+}
