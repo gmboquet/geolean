@@ -5,16 +5,19 @@
   "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
   "archive": {
-    "path": "archive/upstream-proof-sources.tar.gz",
     "entries": 3183,
     "sha256": "352d5e4d6f4ad9774a5e9327fc23eff66e4d7b53e8f9fe629c6cc309915d4a9f"
+  },
+  "replay_archive": {
+    "path": "tests/fixtures/upstream_replay/retained-inputs.tar.gz",
+    "entries": 11,
+    "sha256": "d5fe95f11b17aeb72214d53a28bec548a6d352c3452037ac89b627bf42becc8e"
   },
   "active_lean_sources": {
     "lean/GeoLean.lean": {
       "source": "scicert/proofs/SciCert.lean",
       "upstream_sha256": "9f1e034a27ead5fe83f970dce63d8355c86354c04478f0969e002767bace63ae",
-      "standalone_sha256": "d351f7695933129087beeaaa00a524dc53b42533cf3478f9efaed72a38e9b378",
-      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind the selected formal root to the full requested statement bytes. Load the repaired selected mixed-square FEM and affine forcing transfer with the standalone library. Expose and audit original-source composition of the registered FEM forcing and trajectory. Load the original controlled-study observation and chronology replay. Expose the original-byte continuous posterior and global dual proof applications. Expose the guarded original-byte UQ request profiles. Expose the original two-world identification warrant. Expose the source-bound registered study identification replay. Expose the registered fixed-count joint confirmation proof and report checker. Expose measurable joint risk and the retained statistical procedure decoder. Expose the controlled-study selected-root binding and composition theorem. Expose standalone replay of original solver packets and requests. Expose the original composed proof-program replay. Expose source-bound assumption receipt replay. Expose the deterministic hash-confirmed graph replay. Expose single-pass original canonical source evidence. Expose resource limits for compositional document proofs. Expose original-byte split-conformal risk and observed-region replay. Expose original-byte all-parameter complete-execution risk and observed outcomes. Expose original adaptive risk, protected roles and complete attempt accounting. Expose original candidate-selected five-channel risk and calibrated stopping scope. Expose original checkpoint campaign journal and conditional shared-history risk replay. Expose original shared-world proxy inference, censoring and selection evidence. Expose original pilot endpoint decisions and conditional noncompensating joint risk. Expose exact original-byte complete statistical programs, traces and summaries. Expose selected original inference targets, diagnostic scope and method-specific result proofs. Expose original discovery search, anticipated and observed evidence, and independent entity scope. Expose original matched evaluation, fresh confirmation, unwithdrawn credit and authorized reversible checkpoint decisions. Expose independent frontier reference proofs and the original ideal-qubit and shot-accounting modules. Expose original forward execution with one joint law and shared event accounting. Expose the standalone original-byte partitioned fixed-moment global dual profile. Expose its guarded original request theorem. Expose the compiled original joint chronology mode and numerical approximation proof. Publish its guarded original-byte companion replay. Export the original competing-history family and ordered physical warrant proofs. Export the registered pilot uncertainty evidence route. Export original shared systematic consistency. Export original conditional discrepancy transfer. Export original calibration-prediction composition. Export the checked quantitative covariance decoder. Export original phased replay of registered validation allowances. Export original Flooding R03 co-datum observation replay. Export original surveyed horizon and contact replay. Export the original dated-control custody and role checker. Export original dated-control reading verification and exact calibration mode binding. Export per-mode material-age projection from verified dated originals. Export registered deposition mechanisms for verified material alternatives. Export original archived horizon comparisons for dated deposition alternatives. Export registered in-situ and bounded reworked systematic ranges at archive coordinates. Export exact selected systematic-group intersections for verified dated controls. Export the complete original dated-control calibration roster for systematic groups. Export bounded enumeration of the complete dated systematic-group branch roster. Export witnessed assessment of all original branches at a fixed archive coordinate. Export the exact independent dated-control branch projection and conditional decision. Export the original-byte dated-group replay with scoped refusal and independent evidence checks. Export exact chronology invariance under authorized time-axis reexpression. Export exact terminal-call and likelihood coarsening for calibrated joint assemblages. Export the normalization of original calibrated joint fossil response laws. Export the original latent fossil likelihood and posterior normalization proof. Export original joint-assemblage packet and ordered evidence binding. Export original fossil acquisition and sampling support binding. Export the selected original fossil observation role register and exact acquisition join. Export complete original observation lineage and verified withheld source separation. Export the original specimen ancestry warrant and withheld root separation. Export the original fossil reference plan and calibration register binding. Export typed original fossil reference, taphonomy and classification streams. Export complete source-bound original fossil reference acquisition custody. Export verified alignment and physical admission of exact original reference trials. Export exact original fossil reference path support and adverse trials. Export the original finite fossil calibration event roster and exact masses. Export exact original fossil calibration opportunity, hit and exclusion counts. Export the exact binomial upper-tail calculation and risk comparison. Export exact original fossil calibration dyadic brackets. Export exact certified dyadic calibration bisection. Export exact two-sided fossil calibration limits with their dyadic certificates. Export original fossil calibration event rosters and family risk allocation. Export exact real mixture support restrictions from original fossil calibration events. Export exact calibration constraints linked to the enrolled fossil assay and joined original trials. Export the complete original fossil calibration batch at the registered precision and risk. Export exact shared real mixture support from the complete original fossil calibration batch. Export typed assessments for exact original fossil calibration and its distinct adverse outcomes. Export checked original joint fossil likelihood with recomputed calibration and exact declared support. Export affine likelihood and conditioning projections across the recomputed fossil calibration band. Export exact positive-conditioning scope over the original calibrated fossil mixture. Export sharp original fossil posterior bounds with positive-conditioning endpoint witnesses. Export both sharp calibrated original fossil posterior bands and the registered-fraction enclosure proof. Export exact original conditional two-history preferences with uniform and endpoint-witness proofs. Export the owned staged replay of one original calibrated fossil study. Export strict source selection manifests for original calibrated fossil studies. Export manifest-first original fossil study replay with its exact selected-role result. Export the exact JSON report for manifest-selected fossil studies."
+      "standalone_sha256": "d351f7695933129087beeaaa00a524dc53b42533cf3478f9efaed72a38e9b378"
     },
     "lean/GeoLean/Analysis.lean": {
       "source": "scicert/proofs/SciCert/Analysis.lean",
@@ -64,8 +67,7 @@
     "lean/GeoLean/Dynamics/AffineForcedFlow.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/AffineForcedFlow.lean",
       "upstream_sha256": "885c18ed1aba020ca89773c84aefa3d5a36d9c99cad0035844abb8f85a034a53",
-      "standalone_sha256": "cdaf860239d20a38f2a4a10835755e0d65434985ece95bef6366652c1cecf7a9",
-      "adaptation": "Align the projected derivative with the unfolded augmented affine solution on Lean 4.24."
+      "standalone_sha256": "cdaf860239d20a38f2a4a10835755e0d65434985ece95bef6366652c1cecf7a9"
     },
     "lean/GeoLean/Dynamics/AffineMultirateSource.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/AffineMultirateSource.lean",
@@ -80,8 +82,7 @@
     "lean/GeoLean/Dynamics/E2EForwardPublication.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/E2EForwardPublication.lean",
       "upstream_sha256": "fde55f78c6aa3b1f3a0007218afeb10d7b5386a8dd2b139ca95538a72870f889",
-      "standalone_sha256": "998e183904247372186979577609c5b9d35c59f63ef10f20118b948665bc04f2",
-      "adaptation": "Verify original forward publication bytes, prove the shared continuum terminal enclosures and drive integral, and construct the registered diffusion and reservoir solutions."
+      "standalone_sha256": "998e183904247372186979577609c5b9d35c59f63ef10f20118b948665bc04f2"
     },
     "lean/GeoLean/Dynamics/FEMForcingTransfer.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/FEMForcingTransfer.lean",
@@ -101,14 +102,12 @@
     "lean/GeoLean/Dynamics/ForcedMultirateContinuous.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateContinuous.lean",
       "upstream_sha256": "4d9beb265575cf54f145fc09cbbe3bad45d0f7ac52fd475ee6b512c9fb8b0033",
-      "standalone_sha256": "85f7bfeed7b59d1549c19c92954cccd4f9b5a328ca006e7edb7393f853a53c94",
-      "adaptation": "Elaborate the linear derivative, rational endpoint and trace lookup lemmas under the standalone Lean lock. Certify coverage and continuity over all actual microsegments, factor the affine readout deviation, and prove enclosure soundness before the usefulness decision."
+      "standalone_sha256": "85f7bfeed7b59d1549c19c92954cccd4f9b5a328ca006e7edb7393f853a53c94"
     },
     "lean/GeoLean/Dynamics/ForcedMultirateHistory.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateHistory.lean",
       "upstream_sha256": "38fd25a16caed174325950b15af5a112e44d5dc1d1348f0ac0d45198d68b4cd3",
-      "standalone_sha256": "095f0ac4fc333059dca2ceb4ab1d59e8c135f3cf23e9e7e1b671c1590ac938dc",
-      "adaptation": "Decode uniform and unequal schedules with explicit option-producing branches under the pinned compiler. Retain a source-matched enclosure on an out-of-tolerance trajectory and preserve the strict replay through its usefulness filter. Expose the checked trace and result from one recurrence for exact stage-publication comparisons."
+      "standalone_sha256": "095f0ac4fc333059dca2ceb4ab1d59e8c135f3cf23e9e7e1b671c1590ac938dc"
     },
     "lean/GeoLean/Dynamics/ForcedMultirateSource.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateSource.lean",
@@ -123,8 +122,7 @@
     "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedSharedAgeSupport.lean",
       "upstream_sha256": "8c4d4ecacff5781598585c5eb4dede51306f08e85d571f51bd6a9698eb20bce1",
-      "standalone_sha256": "b061f7fb4596d3c80da8eb9c75cc4320ce91197174bb09e0a133f8ba7aeb3a73",
-      "adaptation": "Restore Lean 4.24 elaboration and prove coverage of the registered dyadic partition and the computed all-cell outer fit projection. Check partition labels before sorting the acquisition rows so the kernel can decide the archived age-axis projection. Expose the exact partition and check inner witnesses on verified enclosures, including singleton cells. Prove that fitted readout bounds on a cell apply to a real solution at every continuum quantity in that cell. Verify age order on the same enclosure path, including singleton cells. Retain every checked outward age set and share the age-difference publication's sign and cell-key rules. Proves exact inverse and order for the separately registered age-to-model clock already used by acquisition time. Derives exact original model clock scale and positivity within the existing shared age alignment reader. Links each registered product age axis to the exact positive original alignment field. Lifts the registered group acquisition conversion into exact real model and calendar coordinates. Proves exact real closed temporal support under the registered model clock map. Proves actual uncertainty measure pushforward and recovery under the exact registered model clock. Instantiates the actual registered model-clock measure round trip on the exact original finite chronology law."
+      "standalone_sha256": "b061f7fb4596d3c80da8eb9c75cc4320ce91197174bb09e0a133f8ba7aeb3a73"
     },
     "lean/GeoLean/Dynamics/ProducerWitness.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ProducerWitness.lean",
@@ -138,43 +136,35 @@
     },
     "lean/GeoLean/Dynamics/RegisteredFEMPublication.lean": {
       "source": "GeoLean original",
-      "adaptation": "Check the original stage and output publications with the registered FEM forcing and the same verified trace, retaining the declared usefulness outcome.",
       "standalone_sha256": "aae5e58b015d21d40deed51b7b5ddd332bb55dee39651fad63af36defb0375bb"
     },
     "lean/GeoLean/Dynamics/RegisteredFEMReplay.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "7a093671e8461ee1325392ac803a3f52676c23e7586685f6b0e892f57390c28b",
-      "adaptation": "Bind the registered FEM forcing and continuous trajectory to all five original byte documents."
+      "standalone_sha256": "7a093671e8461ee1325392ac803a3f52676c23e7586685f6b0e892f57390c28b"
     },
     "lean/GeoLean/Dynamics/SharedAgeDifferencePublication.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "1897de7f3c788a2e3c3300b943e47c6ce0a082714ba43ba9c5853bbb4db1952d",
-      "adaptation": "Verify signed BP-age difference bands and coherent witnesses against the original fitted trajectories and exact continuum grid. Reuse a verified fit from the same publication."
+      "standalone_sha256": "1897de7f3c788a2e3c3300b943e47c6ce0a082714ba43ba9c5853bbb4db1952d"
     },
     "lean/GeoLean/Dynamics/SharedAgeFitPublication.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "1ebc9bcb8a40d9331c1446c6fc198628f231a08c71b8a067d90979bfcb4ba679",
-      "adaptation": "Check the published fitted-history roster, witnesses, exact cell masks and union against source-bound continuum and trajectory evidence. Retain the source-checked outward age sets and ordinal cell grid for dependent inverse publications."
+      "standalone_sha256": "1ebc9bcb8a40d9331c1446c6fc198628f231a08c71b8a067d90979bfcb4ba679"
     },
     "lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "18911f8690b8a222b78de2c7ca771e04b804fd9fc37b2be16481255219b69dc6",
-      "adaptation": "Resolve original shared-age input documents and reconstruct the verified context, FEM evidence, histories and fossil terms for one inverse replay."
+      "standalone_sha256": "18911f8690b8a222b78de2c7ca771e04b804fd9fc37b2be16481255219b69dc6"
     },
     "lean/GeoLean/Dynamics/SharedAgeInversePublication.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "3b4b69c7509739bca0e15c797811ac4f0349fa5281172f0714a71a50de08bfa3",
-      "adaptation": "Check the four fitted sections of one original inverse report with a shared fit replay, posterior cells and original-input proof."
+      "standalone_sha256": "3b4b69c7509739bca0e15c797811ac4f0349fa5281172f0714a71a50de08bfa3"
     },
     "lean/GeoLean/Dynamics/SharedAgeOrderingPublication.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "e3442f0824fb8232fa9ee573b2e9f09c8b1fa649a7fc2180a4b99d16c845a413",
-      "adaptation": "Bind published ordering and lag probabilities and the lag-conditioned history updates to the same fitted posterior evidence and verified trajectories in each registered cell. Reuse the checked posterior cells from the same publication."
+      "standalone_sha256": "e3442f0824fb8232fa9ee573b2e9f09c8b1fa649a7fc2180a4b99d16c845a413"
     },
     "lean/GeoLean/Dynamics/SharedAgePosteriorPublication.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "2005f137eb2acc2e3468df9908191298b54f053f87a182515cc8f159f8eb0691",
-      "adaptation": "Check the published shared-age posterior over the registered continuum cells using the fitted readouts and original count products for both histories at the same continuum quantity. Retain the exact checked fit, cell and prior evidence for subsequent inference on the same law."
+      "standalone_sha256": "2005f137eb2acc2e3468df9908191298b54f053f87a182515cc8f159f8eb0691"
     },
     "lean/GeoLean/Dynamics/ValidatedEvolution.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ValidatedEvolution.lean",
@@ -274,14 +264,12 @@
     "lean/GeoLean/FEM/E2ETwoCellBalance.lean": {
       "source": "scicert/proofs/SciCert/FEM/E2ETwoCellBalance.lean",
       "upstream_sha256": "c35e0a7b4692ffb65581090d5a7e4ba04bdc7e99b68e185fe18e88cb8736b284",
-      "standalone_sha256": "5306f03f0dcfaa4021f208998ade0a4eb986c2021337467c43dbc8a5c11fd603",
-      "adaptation": "Resolve the pinned matrix-notation import and finite-index rewrites in the unit-square area and trace proofs."
+      "standalone_sha256": "5306f03f0dcfaa4021f208998ade0a4eb986c2021337467c43dbc8a5c11fd603"
     },
     "lean/GeoLean/FEM/E2ETwoCellReplay.lean": {
       "source": "scicert/proofs/SciCert/FEM/E2ETwoCellReplay.lean",
       "upstream_sha256": "3fe3e8b35aeffd1c4aaa744acbe744a316deddc114617bc414357d571d4fc88d",
-      "standalone_sha256": "bc712958001b05a3cbcf0ceb61ec72cdf7e006329898f02b92276eac29dfe05f",
-      "adaptation": "Use an explicit rational candidate list and elaborate the unique reduced-coordinate witness. Prove the report decoder from independently checked source fields."
+      "standalone_sha256": "bc712958001b05a3cbcf0ceb61ec72cdf7e006329898f02b92276eac29dfe05f"
     },
     "lean/GeoLean/FEM/FacetGreen.lean": {
       "source": "scicert/proofs/SciCert/FEM/FacetGreen.lean",
@@ -351,25 +339,21 @@
     "lean/GeoLean/FEM/MixedSquareP1.lean": {
       "source": "scicert/proofs/SciCert/FEM/MixedSquareP1.lean",
       "upstream_sha256": "0828df50c463984c9122b944dba96ba86dcdf16b59d846495eabe54ad60a425c",
-      "standalone_sha256": "eedfe83623c79f096dbfb89a47bd1ae59705aa12d2633ea85287d3be13e044f6",
-      "adaptation": "Resolve the two coordinate projections, dominated-convergence limits and the square measure under the pinned libraries."
+      "standalone_sha256": "eedfe83623c79f096dbfb89a47bd1ae59705aa12d2633ea85287d3be13e044f6"
     },
     "lean/GeoLean/FEM/MixedSquareProblem.lean": {
       "source": "scicert/proofs/SciCert/FEM/MixedSquareProblem.lean",
       "upstream_sha256": "c5570aeadd2c275f9dd3e5c8fd97f18a19812ac17ac7bbed884691bf3d5df902",
-      "standalone_sha256": "4a7c27a1d9499f9f6017d94474e18330fd4aa199f573f0c3c4c169ad75d74c55",
-      "adaptation": "Resolve the restricted-measure instance and chart composition, preserving the Poincaré and equilibrium statements."
+      "standalone_sha256": "4a7c27a1d9499f9f6017d94474e18330fd4aa199f573f0c3c4c169ad75d74c55"
     },
     "lean/GeoLean/FEM/MixedSquareQoI.lean": {
       "source": "scicert/proofs/SciCert/FEM/MixedSquareQoI.lean",
       "upstream_sha256": "f89d962fea5a58d4b045d7b3e30439eb7a9c6e7ea6565669e02878171c9a460d",
-      "standalone_sha256": "401d32eedcdee635962454681e0019e6f532c3f3bc72015b060b40db06d97471",
-      "adaptation": "Disambiguate the mixed-square measure in the cell moments and output pairing proof."
+      "standalone_sha256": "401d32eedcdee635962454681e0019e6f532c3f3bc72015b060b40db06d97471"
     },
     "lean/GeoLean/FEM/MixedSquareReplay.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "bbc1d62773a89d0f8bbc5d00aaca29cd6ad710fb3119fa3bba54cd06b4bc07a4",
-      "adaptation": "Reconstruct and verify the selected-continuum FEM claim from the original numerical report and separate request. Exposes the exact resolved physical context of the same original mixed FEM solve and quantity under the actual restricted mesh measure. Binds the exact resolved mixed FEM context and actual enclosures to the same two original documents."
+      "standalone_sha256": "bbc1d62773a89d0f8bbc5d00aaca29cd6ad710fb3119fa3bba54cd06b4bc07a4"
     },
     "lean/GeoLean/FEM/Mollifier.lean": {
       "source": "scicert/proofs/SciCert/FEM/Mollifier.lean",
@@ -439,8 +423,7 @@
     "lean/GeoLean/FEM/RefinementConvergence.lean": {
       "source": "scicert/proofs/SciCert/FEM/RefinementConvergence.lean",
       "upstream_sha256": "bd8150c826c5456cf41497d9988b5192eab717ed9a9e8852f55de8611c85877c",
-      "standalone_sha256": "3fc94e5a9ae01101c0050a70e70c124b965793658e23b3cb51d3ea4d33f3a013",
-      "adaptation": "Proves finite refinement QoI telescoping and separate finest-state and coarse solver radius composition."
+      "standalone_sha256": "3fc94e5a9ae01101c0050a70e70c124b965793658e23b3cb51d3ea4d33f3a013"
     },
     "lean/GeoLean/FEM/Regularization.lean": {
       "source": "scicert/proofs/SciCert/FEM/Regularization.lean",
@@ -485,8 +468,7 @@
     "lean/GeoLean/FEM/SmoothHinge.lean": {
       "source": "scicert/proofs/SciCert/FEM/SmoothHinge.lean",
       "upstream_sha256": "136bf9398231cba4a8a2509fed1d94f1a7c2044d534882ea698b382a8a1c2707",
-      "standalone_sha256": "69062335ec6a2595bf2909f5b7f168576f67286226de9a2c32ea0ce9bad57e74",
-      "adaptation": "Make Lebesgue integrals and the pointwise slope distance explicit for the smooth basis approximation."
+      "standalone_sha256": "69062335ec6a2595bf2909f5b7f168576f67286226de9a2c32ea0ce9bad57e74"
     },
     "lean/GeoLean/FEM/SourceFamily.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceFamily.lean",
@@ -506,8 +488,7 @@
     "lean/GeoLean/FEM/SourceIntegral.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceIntegral.lean",
       "upstream_sha256": "6df905e20d8bd3c6c1c8c8e2518778c516f998d6790f1fa7d11eee7d4948a6b1",
-      "standalone_sha256": "a557a31bbfcfbb022612f00129f6b9d817e8aeda868df6d076645af5dd85d169",
-      "adaptation": "Prove model-defined integral target invariance under changes to actual numerical claim fields."
+      "standalone_sha256": "a557a31bbfcfbb022612f00129f6b9d817e8aeda868df6d076645af5dd85d169"
     },
     "lean/GeoLean/FEM/SourceIntegralWire.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceIntegralWire.lean",
@@ -522,8 +503,7 @@
     "lean/GeoLean/FEM/SourceWire.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceWire.lean",
       "upstream_sha256": "410ccb7413dde58e6fc8a070d6b6f989524f3d6507ec9061cea104428bfce3db",
-      "standalone_sha256": "ae9e84a9bee4c3139ff819a6676ca490dc63e3414c79a56b48fd7a5d0902e350",
-      "adaptation": "Adds an executable original-byte replay of the chosen discrete finite witnesses, independent problem identity and exact requested error radius. Exposes the computed rational majorant using the exact independent original model diffusion and requested radius. Recovers unique real weak-solution existence and the original error claim from the checked rational FEM geometry and diffusion witnesses. Exposes staged exact original FEM replay over separate checked packet and claim decodes. Derives the exact supported ambient dimension from any admitted original independent FEM claim. Recovers every original real cell vertex and exact load roster for the same arbitrary admitted weak problem and real reliability certificate."
+      "standalone_sha256": "ae9e84a9bee4c3139ff819a6676ca490dc63e3414c79a56b48fd7a5d0902e350"
     },
     "lean/GeoLean/FEM/SourceWitness.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceWitness.lean",
@@ -983,14 +963,12 @@
     "lean/GeoLean/General/AssemblageLikelihoodSource.lean": {
       "source": "scicert/proofs/SciCert/General/AssemblageLikelihoodSource.lean",
       "upstream_sha256": "64589973b87f1b70011d4b24776421d9f35e5986e2909bdbd85c996e048adac1",
-      "standalone_sha256": "adec04aef85a87e2543c3f99e4a977ff6595608420e4072e7f38c439b6a4708f",
-      "adaptation": "Require unique identities by physical masks and terminal calls and support in an original endmember."
+      "standalone_sha256": "adec04aef85a87e2543c3f99e4a977ff6595608420e4072e7f38c439b6a4708f"
     },
     "lean/GeoLean/General/AuthorityEffects.lean": {
       "source": "scicert/proofs/SciCert/General/AuthorityEffects.lean",
       "upstream_sha256": "cbf987c6cd545f4a816f411f10934adc5bbb94411e87a797fdbf1ef262fbe0cc",
-      "standalone_sha256": "e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb",
-      "adaptation": "Check exact pilot forecast availability roles, common original clock, and chronological order. Retain all original pilot forecast chronology fields and derive exact input-before-target order. Retains the original ordered forecast roster and proves every original input was available before the target. Models one exact origin-independent profile review under a fixed verifier and independent host approval. Adds one executable exact-profile and independent-review check for both producer origins. Binds the admitted proof consumer to the exact original request, logical foundation and answer slot for its typed theorem. Pilot method admission consumes applicability and method proofs under exact selected versioned regime, domain, closure and assumption identities and current host authority."
+      "standalone_sha256": "e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb"
     },
     "lean/GeoLean/General/E2EDiffusionMean.lean": {
       "source": "scicert/proofs/SciCert/General/E2EDiffusionMean.lean",
@@ -1015,8 +993,7 @@
     "lean/GeoLean/General/PhysicalChart.lean": {
       "source": "scicert/proofs/SciCert/General/PhysicalChart.lean",
       "upstream_sha256": "f64c40c6cf75f91a2607c35f0b423f3cc4675284a636f00d3d72be0343fc584a",
-      "standalone_sha256": "cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5",
-      "adaptation": "Define exact real affine coordinates and prove rational source agreement and continuity. Define physical-chart measure pushforward and prove the source preimage and null-set equations. Prove actual chart integration and integrability preservation through the selected measure pushforward. Expose the canonical finite coordinate matrix and exact determinant for actual Lebesgue measure transport. Prove actual two-axis Lebesgue transport by the chart's original nonzero determinant and translation invariance. Prove the exact original determinant scaling for integrals of real Lebesgue-integrable fields. Prove the original chart's real inverse-transpose covector law. Prove the real affine derivative and the chain rule for composition with the original chart. Interpret real covectors in the continuous dual and recover actual pulled-back Fréchet derivatives. Prove actual real bilinear diffusion density under the original affine matrix and determinant. Transport actual real diffusion weak-form integrals under explicit matched-field and integrability premises. Embed the exact three-axis chart into a real finite-coordinate map and audit the original determinant. Share the exact finite-axis affine measure proof and expose the original three-axis Lebesgue scaling. Prove three-axis real Lebesgue integral scaling and share the Bochner pullback with the existing two-axis chart. Share actual real derivative and covector transport across two and three axial coordinates. Prove original three-axis real diffusion density by sharing the finite-coordinate bilinear proof. Share exact normalized Bochner weak-form transport between the original two- and three-axis charts. Prove continuous exact real inverse maps for both original affine charts. Transport actual Lebesgue measure restricted to the original domain under both exact real chart homeomorphisms. Share scaled Bochner integral transport and expose exact real integrals over each original chart region. Prove actual bounded-region weak-form transport for both original chart arities."
+      "standalone_sha256": "cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
     },
     "lean/GeoLean/General/PhysicalChartSource.lean": {
       "source": "scicert/proofs/SciCert/General/PhysicalChartSource.lean",
@@ -1031,38 +1008,32 @@
     "lean/GeoLean/General/ScientificTypes.lean": {
       "source": "scicert/proofs/SciCert/General/ScientificTypes.lean",
       "upstream_sha256": "23e0f55114bf6530d0a18f581f022b8743b8e37c692fe726f81b7980a225926b",
-      "standalone_sha256": "c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9",
-      "adaptation": "Prove that distinct realized variational output values require declared set-valued mode. Prove nonempty variational output and solution sets for every resolved target and refusal of an empty solution set. Require explicit solving-state semantics for a world to realize a variational target value. Prove mode preservation under output maps injective on the selected target set. Construct resolved variational targets from exact checked transport with source, mode and output-set guarantees. Connect the typed tensor contraction to exact finite matrix-vector application. Prove exact output source, row indices and canonical dimension of typed contractions. Add the total typed contraction checker and exact frame, domain and extent admission laws. Add the total selected-frame rectangular domain checker and original bounds evidence. Bind admitted rectangular membership to the exact original coordinate bounds. Add a total boundary type checker and prove exact domain and Dirichlet-unit admission. Recover the original boundary and ordered condition declarations from successful typing. Make the existing weight and regularity rules executable and prove exact function norm admission. Bind successful function norm admission to the original source and exact H1 requirement. Add total finite-space typing against exact original extent, frame and domain identities. Prove exact original scientific-space fields and shared indices. Check the original function-space domain and vector-frame indices without changing the existing constructor. Check original Fourier/Darcy constitutive declarations using their existing dimensions and exact material contraction guards. Prove original constitutive declaration and checked flux type correspondence. Admit exact steady-conservation declarations under the existing space, source and residual guards. Prove exact accepted steady conservation fields, source/residual signatures and regularity. Admit a physical model only from matching declared domains, process membership and typed boundary. Prove exact original physical-model inputs and dependent boundary retention. Interpret the checked rectangular domain in the real coordinate carrier and prove exact original membership. Prove actual frame-indexed rectangle closedness and measurability from its exact coordinate bounds. Prove exact original real rectangles compact and retain their original lower corner. Prove Lebesgue volume of the original checked real rectangle from its exact widths. Bind restricted chart transport to each exact original frame-indexed rectangle and declared domain. Specialize real bounded weak-form transport to both exact original typed chart rectangles. Check the original named probability-law declaration and both exact typed carriers. Check exact original random variable law and output type fields. Check original typed QoI functional and computed exact output dimensions. Admit original model transport maps only when all selected original indices preserve the stated correspondence. Check standalone original finite vector typing and preserve its exact rational carrier. Proves both actual inverse round trips for difference vectors using the admitted finite matrices. Checks original tensor extents and preserves its exact independent row and column indices. Adds the actual source-indexed time-varying rigid geometry and proves its same-time isometry. Guards supported real frame maps by exact original clock and frame references."
+      "standalone_sha256": "c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
     },
     "lean/GeoLean/General/SolverCertificates.lean": {
       "source": "scicert/proofs/SciCert/General/SolverCertificates.lean",
       "upstream_sha256": "73d7cf6387abb312930d8c35703d2929e256de99b9d9e170e11190b04c1573f0",
-      "standalone_sha256": "1fc89a4a1ead3cddddec2466c40fe50675aaaf208908c02aacac0ffc34376a04",
-      "adaptation": "Indexes checked error evidence by the actual signed difference, with proof-required bounded and zero constructors and separate unresolved status. Checks completeness across all seven fixed solver error channels and derives a total radius from the exact difference decomposition. Uses the proven original-operator coordinate enclosure as the algebraic channel witness, with separate evidence still required for the other channels."
+      "standalone_sha256": "1fc89a4a1ead3cddddec2466c40fe50675aaaf208908c02aacac0ffc34376a04"
     },
     "lean/GeoLean/General/SolverIEEESource.lean": {
       "source": "scicert/proofs/SciCert/General/SolverIEEESource.lean",
       "upstream_sha256": "0807963bf40418659b428214429501e12bc32ace2557253f96a23cef22d8b34e",
-      "standalone_sha256": "70b89bcee53f9af50004b922ac555619542218ebbe39092626b6180f833072c4",
-      "adaptation": "Uses the signed finite IEEE exact-checker for the original solver arithmetic path, including kernel-certified rational endpoint containment. Derives the original squared Euclidean residual bound using the exact checked outward upper rational."
+      "standalone_sha256": "70b89bcee53f9af50004b922ac555619542218ebbe39092626b6180f833072c4"
     },
     "lean/GeoLean/General/SolverSource.lean": {
       "source": "scicert/proofs/SciCert/General/SolverSource.lean",
       "upstream_sha256": "f1d82b27fc270e53274b728b0e57fb7c38f112a9932ed87fc40e3aca62c870fc",
-      "standalone_sha256": "f264670d725349cd138997d48bcd198a2800852393ec5d881625eea68c3b6db2",
-      "adaptation": "Prove exact sparse field and invariant reconstruction. Prove unique CSR row columns and exact original request operator binding."
+      "standalone_sha256": "f264670d725349cd138997d48bcd198a2800852393ec5d881625eea68c3b6db2"
     },
     "lean/GeoLean/General/SourceCorrespondence.lean": {
       "source": "scicert/proofs/SciCert/General/SourceCorrespondence.lean",
       "upstream_sha256": "eb2c21360098a841db1f95d67189a17f0934624b7ef720be9fedd335b797b109",
-      "standalone_sha256": "11824c7d80d3c87cadf90fa738de945e7add621e3531fa51a04956341cccaf45",
-      "adaptation": "Connect checked tensor declaration typing to actual values and the exact original coordinate sum. Connect accepted finite scientific spaces to their exact typed vector carriers. Connect finite Euclidean function norms to exact squared magnitudes and accepted weights. Interpret accepted weighted L²-squared norms by the actual Bochner integral over a selected measure. Bind checked H1 energy weights to actual integrable quadratic diffusion densities on selected two-axis measures. Construct actual signed Fourier and Darcy values in the exact declared flux carrier. Compute actual steady conservation residual values in their accepted typed carrier. Bind the actual mesh H(div) and weak-divergence proof to the original checked physical domain. Prove actual L² spatial residual and zero equivalence from matched weak divergence. Compose an admitted physical model, actual mesh weak divergence, and its original spatial residual consumer. Connect admitted H1 function space, original mesh region, actual P1 value and weak gradient. Bind the exact actual H1 P1 value norm to the original finite-element L² norm. Construct actual finite probability laws on checked original rationals and preserve exact mass values. Push actual finite sample mass through the checked original random-variable map. Binds original vector type wire and exact existing canonical dimensions to the indexed finite carrier. Adds the owned vector byte entry and proves original document and recorded length correspondence. Connects the versioned named vector declaration and bounded source axes to the exact indexed finite vector semantics. Connects the versioned original tensor to checked matrix semantics and shares the exact bounded axes proof with vectors. Proves complete preservation of the existing checked legacy receipt and all its downstream typed predicates."
+      "standalone_sha256": "11824c7d80d3c87cadf90fa738de945e7add621e3531fa51a04956341cccaf45"
     },
     "lean/GeoLean/General/TemporalTargetSource.lean": {
       "source": "scicert/proofs/SciCert/General/TemporalTargetSource.lean",
       "upstream_sha256": "1bc4c7d4abdb322f932cdc21dc283e6b7e0bd6c983c8cea3c507e4a62fcc9ac3",
-      "standalone_sha256": "77bd57b03c7ea257663fbd476a406e48ecb596eb8fc3905db2108910b1d7b5cc",
-      "adaptation": "Interpret the original temporal-axis conversion as inverse affine maps on real coordinates. Interpret actual real closed time support and prove its exact original image for either orientation. Bind actual real temporal supports and preserved target/observation type to accepted original conversion bytes. Prove selected actual uncertainty measures invariant under exact temporal coordinate conversion. Link actual canonical uncertainty-law preservation to exact axes of the accepted original temporal packet. Evaluate a selected actual uniform canonical-time average without changing observation or loss identity. Derive positive finite actual mean support directly from the exact accepted averaged-state bytes."
+      "standalone_sha256": "77bd57b03c7ea257663fbd476a406e48ecb596eb8fc3905db2108910b1d7b5cc"
     },
     "lean/GeoLean/Geometry/FacetConormal.lean": {
       "source": "scicert/proofs/SciCert/Geometry/FacetConormal.lean",
@@ -1091,13 +1062,11 @@
     },
     "lean/GeoLean/Historical/IdentificationWarrant.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "6b89f8e3bc60e318deb33f096efe3cb2af30cfa528de93dcb82a00441200a9b1",
-      "adaptation": "Prove support and nonemptiness for the original two-world target set and require a matching observational point warrant."
+      "standalone_sha256": "6b89f8e3bc60e318deb33f096efe3cb2af30cfa528de93dcb82a00441200a9b1"
     },
     "lean/GeoLean/Historical/SharedStudyIdentification.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "4e6b64e6823d9de6fcba4285c5dedcfcc9390ed6144c181bab7c84c4841775e2",
-      "adaptation": "Compose the original forward and inverse study replays and warrant confirmed support and point decisions at their shared physical output."
+      "standalone_sha256": "4e6b64e6823d9de6fcba4285c5dedcfcc9390ed6144c181bab7c84c4841775e2"
     },
     "lean/GeoLean/Language.lean": {
       "source": "scicert/proofs/SciCert/Language.lean",
@@ -1127,8 +1096,7 @@
     "lean/GeoLean/Language/Types.lean": {
       "source": "scicert/proofs/SciCert/Language/Types.lean",
       "upstream_sha256": "de3f3a2ec2f89bc819a7abdbee3f57f1544c74d4f1c4912d94044ee54f7850a3",
-      "standalone_sha256": "1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b",
-      "adaptation": "Prove exact measure, coordinate, frame and time context identity in the existing typed quantity comparison. Connect pure checked quantity execution to exact reference indices and refuse an independently changed time. Bind original sourced quantity comparisons to their exact span and checked temporal context. Prove exact original quantity endpoint context and checked interval result. Carries exact quantity interval contexts and denotation through the original sourced entry."
+      "standalone_sha256": "1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b"
     },
     "lean/GeoLean/Language/V1/ArrayMeaning.lean": {
       "source": "scicert/proofs/SciCert/Language/V1/ArrayMeaning.lean",
@@ -1273,8 +1241,7 @@
     "lean/GeoLean/Language/V1/QubitClaims.lean": {
       "source": "scicert/proofs/SciCert/Language/V1/QubitClaims.lean",
       "upstream_sha256": "dc827418099cb51d078fb0ee6fc59a6850e99790cf847e4da8d798276a3f7cdd",
-      "standalone_sha256": "0fd684ce67a12ea975021601cb735221feb771afbae8f2a1b7585b737b2be69e",
-      "adaptation": "Prove the original ordered ideal instrument evaluator, norm preservation and scoped Born probabilities."
+      "standalone_sha256": "0fd684ce67a12ea975021601cb735221feb771afbae8f2a1b7585b737b2be69e"
     },
     "lean/GeoLean/Language/V1/RuntimeProofs.lean": {
       "source": "scicert/proofs/SciCert/Language/V1/RuntimeProofs.lean",
@@ -1349,14 +1316,12 @@
     "lean/GeoLean/Proof/Source.lean": {
       "source": "scicert/proofs/SciCert/Proof/Source.lean",
       "upstream_sha256": "f93b1654eb5e04804fd955dd84d8d1a96edd6505878f77bdbcd22af528bc0692",
-      "standalone_sha256": "4fe427a6f5fcdb3dc67571f9c2d62e5aff2d611819fddad83852787fe454a533",
-      "adaptation": "Retain each source envelope for its canonical hash and share the exact root selection with packet-wide replay. Exposes exact selected original mean report semantics with both original byte documents and original assumptions. Retains exact original separate proof request fields and their typed formula in the owned parser. Stages original proof request field admission and typed formula decoding without changing the accepted request format. Connects staged original request fields and typed formulas to normal original byte replay in both directions. Proves staged original raw packet and selected root reconstruction through the same normal byte entry."
+      "standalone_sha256": "4fe427a6f5fcdb3dc67571f9c2d62e5aff2d611819fddad83852787fe454a533"
     },
     "lean/GeoLean/RecordedRun.lean": {
       "source": "scicert/proofs/SciCert/RecordedRun.lean",
       "upstream_sha256": "67d1db97efdcd8f3ceccc3246930f78bcb5be789a961a1bbd92f7ab4ecef3ee9",
-      "standalone_sha256": "cc8096fb7d43ae2d22b08ebe6dcdbaa241a6b18050383f5fbe6314d3ed7f9449",
-      "adaptation": "Expose the typed fixed-count campaign lineage checker."
+      "standalone_sha256": "cc8096fb7d43ae2d22b08ebe6dcdbaa241a6b18050383f5fbe6314d3ed7f9449"
     },
     "lean/GeoLean/Research.lean": {
       "source": "scicert/proofs/SciCert.lean",
@@ -1386,8 +1351,7 @@
     "lean/GeoLean/Scientific/DimensionSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/DimensionSource.lean",
       "upstream_sha256": "7922fbcbde15455d7c06cc8f8da242842cc1b7740f58d5bfcb2c432c7a4db906",
-      "standalone_sha256": "786b160b0be51f813477494280cd4ea5a89c6eb20a83a483233e644551a9c350",
-      "adaptation": "Prove total exact rational dimension admission and source-axis correspondence. Bind rational dimension decoding to its exact original bytes and grammar limits. Share the checked rational-text field equivalence with original affine-unit decoding."
+      "standalone_sha256": "786b160b0be51f813477494280cd4ea5a89c6eb20a83a483233e644551a9c350"
     },
     "lean/GeoLean/Scientific/Dimensions.lean": {
       "source": "scicert/proofs/SciCert/Scientific/Dimensions.lean",
@@ -1407,8 +1371,7 @@
     "lean/GeoLean/Scientific/MeasureSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/MeasureSource.lean",
       "upstream_sha256": "818093a10cd1a3bbb5f2c758a59c035f435cc6a25a570f665335e8bac744bf5c",
-      "standalone_sha256": "0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18",
-      "adaptation": "Prove exact original affine-unit field admission, including rational scale and offset and checked unit validity. Prove invertible reference conversion for decoded units and no affine offset in decoded differences. Prove exact source axes and component bounds for legacy integer measure dimensions. Specify exact source admission for difference and point types, including the original point origin. Use exact original type fields throughout the affine-unit specification. Bind valid affine point and difference denotations to exact admitted original bytes. Reuse the shared ordered-list exact admission theorem. Connect original legacy measure dimensions to the canonical rational exponent root and prove source uniqueness. Bind the actual affine datum decoder and real reference conversion to the exact original unit and reading. Prove original measurement operands and exact absent-right semantics for the affine calculation. Bind canonical affine calculation operations to exact original tags and preserve the operand source relation. Compose original byte admission and exact affine input fields with the actual checked mathematical calculation root."
+      "standalone_sha256": "0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18"
     },
     "lean/GeoLean/Scientific/Measures.lean": {
       "source": "scicert/proofs/SciCert/Scientific/Measures.lean",
@@ -1438,14 +1401,12 @@
     "lean/GeoLean/Scientific/TypedFEM.lean": {
       "source": "scicert/proofs/SciCert/Scientific/TypedFEM.lean",
       "upstream_sha256": "5d734a78997f685af2ad2ce4eed2b415361e4103e5deadbdadd4ae70c71c54b7",
-      "standalone_sha256": "a3c4442575ceb11e3600454fee9a940e4974725190c9b82bf48e1c7c7f838031",
-      "adaptation": "Lift actual FEM target invariance through the typed report while preserving declaration and compatibility."
+      "standalone_sha256": "a3c4442575ceb11e3600454fee9a940e4974725190c9b82bf48e1c7c7f838031"
     },
     "lean/GeoLean/Scientific/TypedFEMSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/TypedFEMSource.lean",
       "upstream_sha256": "a842b7f4490fa7eaa8f80caa22afde98bc39ea4efeeb0ff6ecfc50ede759fc24",
-      "standalone_sha256": "16e553e0d595302fcae3cab052931fcbc0f3de5df6130ac31271ef1996a4f5e3",
-      "adaptation": "Tie each FEM quantity type to its exact original tag and rational SI dimension. Bind accepted FEM reference frames and all four signature dimensions to their original fields."
+      "standalone_sha256": "16e553e0d595302fcae3cab052931fcbc0f3de5df6130ac31271ef1996a4f5e3"
     },
     "lean/GeoLean/Scientific/UnitFEMMean.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitFEMMean.lean",
@@ -1455,8 +1416,7 @@
     "lean/GeoLean/Scientific/UnitFEMMeanSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitFEMMeanSource.lean",
       "upstream_sha256": "624bba896d819501d710a37a17b700af85f35a2bf42f9e046abcded4de49af65",
-      "standalone_sha256": "b23151a13bc3dfb0f19c29c24093664c99a8288ed5884f17a4b2f2b1fb52607d",
-      "adaptation": "Prove original unit axes and base-claim correspondence for both scale branches of unit-aware FEM means."
+      "standalone_sha256": "b23151a13bc3dfb0f19c29c24093664c99a8288ed5884f17a4b2f2b1fb52607d"
     },
     "lean/GeoLean/Scientific/UnitScale.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScale.lean",
@@ -1466,8 +1426,7 @@
     "lean/GeoLean/Scientific/UnitScaleSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScaleSource.lean",
       "upstream_sha256": "723a6d5d15635002768366db752d70306b108404616bbe4153d4505a14678798",
-      "standalone_sha256": "c1337c217511189be4584316b9710838dccd31bdb8d52a308a49a4d9da07485d",
-      "adaptation": "Prove exact original claim shape and rational denotation for the unit-scale enclosure. Bind a unit-scale witness to its exact bounded degree and original ordered powers. Connect both original unit-scale documents and their checked mathematical premises to the real scale bound."
+      "standalone_sha256": "c1337c217511189be4584316b9710838dccd31bdb8d52a308a49a4d9da07485d"
     },
     "lean/GeoLean/Scientific/UnitScales.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScales.lean",
@@ -1477,8 +1436,7 @@
     "lean/GeoLean/Scientific/VariationalTransport.lean": {
       "source": "scicert/proofs/SciCert/Scientific/VariationalTransport.lean",
       "upstream_sha256": "140be1eaf06cc8ddc4bb0e3055dc1eba614f0f0270f6f2fcd2a4f564c6ec30e2",
-      "standalone_sha256": "a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9",
-      "adaptation": "Lift actual variational solution transport to exact output images under a checked scalar map."
+      "standalone_sha256": "a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
     },
     "lean/GeoLean/Semantics.lean": {
       "source": "scicert/proofs/SciCert/Semantics.lean",
@@ -1493,8 +1451,7 @@
     "lean/GeoLean/Statistics/AdaptiveCompositionSource.lean": {
       "source": "scicert/proofs/SciCert/Statistics/AdaptiveCompositionSource.lean",
       "upstream_sha256": "a639d2333e10dce7258c852254a3045192748695061e1b4a4ab80d2d3b461c53",
-      "standalone_sha256": "2393178735306693c9225a2b61501f365be2eb846519c5bb428869b5fa65259d",
-      "adaptation": "Check the exact retained theorem name with its pinned source digest."
+      "standalone_sha256": "2393178735306693c9225a2b61501f365be2eb846519c5bb428869b5fa65259d"
     },
     "lean/GeoLean/Statistics/AffineFeasibility.lean": {
       "source": "scicert/proofs/SciCert/Statistics/AffineFeasibility.lean",
@@ -1534,20 +1491,17 @@
     "lean/GeoLean/Statistics/BoundedIIDSource.lean": {
       "source": "scicert/proofs/SciCert/Statistics/BoundedIIDSource.lean",
       "upstream_sha256": "4c83717046541dc5775d69d9516e171d2d8e6a8f125c1df377c795940f82269c",
-      "standalone_sha256": "551313c847956c47c820a6867609433e6235e550a30b73b3d5f31fffc78ebc66",
-      "adaptation": "Add standalone typed original request and packet replay using the existing exact source decoder and numerical coverage certificate."
+      "standalone_sha256": "551313c847956c47c820a6867609433e6235e550a30b73b3d5f31fffc78ebc66"
     },
     "lean/GeoLean/Statistics/ChronologyAffineCells.lean": {
       "source": "scicert/proofs/SciCert/Statistics/ChronologyAffineCells.lean",
       "upstream_sha256": "5eb95d11187a610387cb1695e71c3ad991cbe98c799dfd8bf8372cff4f74658a",
-      "standalone_sha256": "4a823a875b4943485d426f3366a328bb65c40cf0531a1a305fdad410971020d9",
-      "adaptation": "Prove actual bounded affine chronology ordering and repair the original finite date and rectangle proof simplification. Prove strict original affine chronology gaps throughout the selected support."
+      "standalone_sha256": "4a823a875b4943485d426f3366a328bb65c40cf0531a1a305fdad410971020d9"
     },
     "lean/GeoLean/Statistics/ChronologyOriginals.lean": {
       "source": "scicert/proofs/SciCert/Statistics/ChronologyOriginals.lean",
       "upstream_sha256": "4fcb71a4cb6d7dd01c2a9291819fbc990bebd3641f60b0d13deefa23966969ce",
-      "standalone_sha256": "3627dd99cd602749e0428bfe207e836aa49a73a68a38f67257f0cfb1f52f0187",
-      "adaptation": "Bind real age-depth order to exact original segment acceptance and repair inherited reserved identifiers and roster branch syntax. Distinguish exact original continuous and hiatus contacts across their full real age-depth support. Bind every admitted original profile segment and adjacent contact to actual support-wide chronology. Retains exact original archive selection and proves the selected real chronology. Proves the real interpolated age envelope from the existing strict depth guard and source-supported age order. Retains the existing side-aware depth segment selection and proves exact membership, depth and returned affine coefficients. Identifies the returned affine coefficients with actual endpoint interpolation over the real parameter support. Links the raw selected profile by section name to the exact original history and archive bytes. Exposes original archive sampling through the shared archive and location decoders. Connects original archive and location byte admission to the selected source and real interpolation bounds. Expose the checked original location, contact side and full calibration support alongside the existing sampled age coefficients. Retain the selected original segment depth and incoming contact kind in the augmented age sampler."
+      "standalone_sha256": "3627dd99cd602749e0428bfe207e836aa49a73a68a38f67257f0cfb1f52f0187"
     },
     "lean/GeoLean/Statistics/CombinationRank.lean": {
       "source": "scicert/proofs/SciCert/Statistics/CombinationRank.lean",
@@ -1587,8 +1541,7 @@
     "lean/GeoLean/Statistics/CoupledJointCoverage.lean": {
       "source": "scicert/proofs/SciCert/Statistics/CoupledJointCoverage.lean",
       "upstream_sha256": "f10afd86d517dae4a0d117b2091a992a9c154f2f3d3bbedb601caeeeabff1953",
-      "standalone_sha256": "f2ec98dfd3a9f1c23e3059e545e241c49cddebf0ec45c6db94a48e9dce622b19",
-      "adaptation": "Tie the history-count expectation to complete uniform seventeen-byte rows."
+      "standalone_sha256": "f2ec98dfd3a9f1c23e3059e545e241c49cddebf0ec45c6db94a48e9dce622b19"
     },
     "lean/GeoLean/Statistics/DecisionFrameBounds.lean": {
       "source": "scicert/proofs/SciCert/Statistics/DecisionFrameBounds.lean",
@@ -1613,14 +1566,12 @@
     "lean/GeoLean/Statistics/E2EAffineLikelihood.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EAffineLikelihood.lean",
       "upstream_sha256": "7dc085633acb2ada62f895b6a55981c583f40682942d251522a9f98bb84d2b80",
-      "standalone_sha256": "9cb83aacccf6e1fa35aa2bfc221860597d76d9cdbec88feff955329be32c2eb5",
-      "adaptation": "Bind the affine likelihood integrability proof to Lebesgue measure and audit the exact integral formula."
+      "standalone_sha256": "9cb83aacccf6e1fa35aa2bfc221860597d76d9cdbec88feff955329be32c2eb5"
     },
     "lean/GeoLean/Statistics/E2EChronologyObservations.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EChronologyObservations.lean",
       "upstream_sha256": "4aef5d7081a274f7139873798b1301e1880112c258355edd96da3e9628db72a5",
-      "standalone_sha256": "00a66b3a07c5fcc759d7b4f112aad9b1c180e158d54126d49c431fc12683bb68",
-      "adaptation": "Put the entire affine date in the finite sum to remove the implicit free index and prove the intended mean and calendar conversion. Use kernel-reducible CSV decimals and prove positive semidefiniteness of the shared-date covariance on the whole roster. Retain accepted shared-study chronology target representations and preserve the prior replay projection. Bind controlled-study chronology admission to original row and common validated canonical support. Prove actual real support equality across all four original study chronology representations. Retain the original ordered study chronology row evidence and prove exact historical projection. Prove the admitted shared-study chronology roster preserves exact source ordering and per-date real support. Anchor the ordered detailed study chronology result in exact original scientific-context bytes. Bind an actual finite uniform age law and its support to the original accepted study group. Verify the actual original shared age law under both accepted calendar representations. Formalize the actual shared finite age draw and both exact original marginals."
+      "standalone_sha256": "00a66b3a07c5fcc759d7b4f112aad9b1c180e158d54126d49c431fc12683bb68"
     },
     "lean/GeoLean/Statistics/E2EContinuousIdentification.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EContinuousIdentification.lean",
@@ -1630,33 +1581,27 @@
     "lean/GeoLean/Statistics/E2EFossilCounts.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EFossilCounts.lean",
       "upstream_sha256": "232ff2764be218cfb3d38b47a2bdd49dd554f98f0c791766d5914cc25e9d7ef8",
-      "standalone_sha256": "4d7058460d0b1df0e8b30bb77a1c282c40345274e8c750c9522aa7f31879224f",
-      "adaptation": "Reuse the wire decimal fold for exact count and censoring fields, preserving digit-only CSV semantics including leading zeroes. Prove that filtering preserves the original latent sum for any complete observation key."
+      "standalone_sha256": "4d7058460d0b1df0e8b30bb77a1c282c40345274e8c750c9522aa7f31879224f"
     },
     "lean/GeoLean/Statistics/E2EFossilPosterior.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EFossilPosterior.lean",
       "upstream_sha256": "c7b2f02b93f53aa38294a1b36b39ec235fc261b99b88c86564bfc0ba25e7860f",
-      "standalone_sha256": "26e62b214cc34595f274d89d319de3e0cb47625d72b1956abd12a90ab88e1f43",
-      "adaptation": "Bind the fitted count product to the original observation proof and audited conditional count bands. Check fitted-key completeness and absence of confirmation contributions."
+      "standalone_sha256": "26e62b214cc34595f274d89d319de3e0cb47625d72b1956abd12a90ab88e1f43"
     },
     "lean/GeoLean/Statistics/E2EJointFittedModes.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "d763acc9fc56f4b124c300b374ef2ded50f51bb0d07d3a657ac72ee3036fe41e",
-      "adaptation": "Compose original fitted count factors with per-component continuous readout masses and error bounds. Preserve each mode and the common prior-weighted normalizer in the interval audit."
+      "standalone_sha256": "d763acc9fc56f4b124c300b374ef2ded50f51bb0d07d3a657ac72ee3036fe41e"
     },
     "lean/GeoLean/Statistics/E2EObservationReplay.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "b1837abfcefa9682594ecc9bbe5555a9fa4e7aa14024467bc3c9af3b3ae8cb13",
-      "adaptation": "Bind strict protocol and temporal context documents, measured original CSVs, shared dates and censored conditional likelihoods. Verify the original affine JSON and readout CSV attachment sizes and measured digests. Reconstruct and check the observation and latent count rosters."
+      "standalone_sha256": "b1837abfcefa9682594ecc9bbe5555a9fa4e7aa14024467bc3c9af3b3ae8cb13"
     },
     "lean/GeoLean/Statistics/E2ERegisteredPosterior.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "3356742d2ad5df19b32437fba6fd6db96cdfeb3179b4ff570afe3f28fafee951",
-      "adaptation": "Combine a source-bound registered continuous trajectory with original fitted count products to certify the positive normalizer and both layers of posterior probabilities."
+      "standalone_sha256": "3356742d2ad5df19b32437fba6fd6db96cdfeb3179b4ff570afe3f28fafee951"
     },
     "lean/GeoLean/Statistics/E2ETrajectoryReadout.lean": {
       "source": "GeoLean original",
-      "adaptation": "Restrict each readout error calculation to the actual mode intersections and connect the resulting continuous integral bounds to the registered continuum FEM output. Use the exact checked publication trace, certify nonnegativity on each continuous mode from the pointwise error, and integrate the resulting bounds.",
       "standalone_sha256": "d31c4c5b6894629e2642fc61021e637156f2332da6e3cdf32253ad7dfded8871"
     },
     "lean/GeoLean/Statistics/FEMMean.lean": {
@@ -1682,8 +1627,7 @@
     "lean/GeoLean/Statistics/FiniteFittedLikelihood.lean": {
       "source": "scicert/proofs/SciCert/Statistics/FiniteFittedLikelihood.lean",
       "upstream_sha256": "db3c82a9714f78762a3adc984e64ce1466536f111e902d137881e6f9a662c87c",
-      "standalone_sha256": "4572b1e763e1a195f85e6082ff60870379a375fd468e568b196a761b9d4ecc0e",
-      "adaptation": "Declare real-valued uniform masses noncomputable and prove the lower endpoint is nonnegative in rational arithmetic."
+      "standalone_sha256": "4572b1e763e1a195f85e6082ff60870379a375fd468e568b196a761b9d4ecc0e"
     },
     "lean/GeoLean/Statistics/FiniteSamplingConfidence.lean": {
       "source": "scicert/proofs/SciCert/Statistics/FiniteSamplingConfidence.lean",
@@ -1733,8 +1677,7 @@
     "lean/GeoLean/Statistics/MeanReportSource.lean": {
       "source": "scicert/proofs/SciCert/Statistics/MeanReportSource.lean",
       "upstream_sha256": "b0f02ee9a80c9d667e164ff37aaf6dd1c77b2ecc10c3afe506904b62cf7cc3cb",
-      "standalone_sha256": "e2904c58182333700e9adf520753403eea86e1c9ccd363e9053cf33be26ec7f1",
-      "adaptation": "Proves original realized report fields and bounded ordered roster in its existing claim decoder. Adds original-byte checked observed report arithmetic and exact recorded-center evidence."
+      "standalone_sha256": "e2904c58182333700e9adf520753403eea86e1c9ccd363e9053cf33be26ec7f1"
     },
     "lean/GeoLean/Statistics/NumericalEvents.lean": {
       "source": "scicert/proofs/SciCert/Statistics/NumericalEvents.lean",
@@ -1749,8 +1692,7 @@
     "lean/GeoLean/Statistics/PoissonCountBounds.lean": {
       "source": "scicert/proofs/SciCert/Statistics/PoissonCountBounds.lean",
       "upstream_sha256": "ae449bc58dedfa77d36c3c8b652d0156c455a0ca61f6ade6ddf872bfdc58d4b0",
-      "standalone_sha256": "b3992ad359bec9b53e90ccd081882876f2bf275ccc4c83f650d21763cc64359e",
-      "adaptation": "Rename locals that collide with the pinned Lean reserved token, preserving the exact Poisson count and censoring bounds."
+      "standalone_sha256": "b3992ad359bec9b53e90ccd081882876f2bf275ccc4c83f650d21763cc64359e"
     },
     "lean/GeoLean/Statistics/ProcedureCoverage.lean": {
       "source": "scicert/proofs/SciCert/Statistics/ProcedureCoverage.lean",
@@ -1800,8 +1742,7 @@
     "lean/GeoLean/Statistics/StatisticalProcedureSource.lean": {
       "source": "scicert/proofs/SciCert/Statistics/StatisticalProcedureSource.lean",
       "upstream_sha256": "1801aa06424cdd02154d989478b1e692411e7031b932912e6477b1e31db1487d",
-      "standalone_sha256": "983d09ab250201cf721cbbac54b99a664572b58a3982123404201f5bb14aa518",
-      "adaptation": "Use the shared exact theorem-name decoder for the statistical wrapper."
+      "standalone_sha256": "983d09ab250201cf721cbbac54b99a664572b58a3982123404201f5bb14aa518"
     },
     "lean/GeoLean/Statistics/StratifiedDraw.lean": {
       "source": "scicert/proofs/SciCert/Statistics/StratifiedDraw.lean",
@@ -1871,20 +1812,17 @@
     "lean/GeoLean/UQ/AffineEventIntegral.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineEventIntegral.lean",
       "upstream_sha256": "08aaa50e0f4ba3698a364c08f806d2944561363a5b3d3db696a0b356c687ab62",
-      "standalone_sha256": "94fca257b41b2c0e48c84de8a85486a73e44e5a6bb794d32354507dfd72a2ed8",
-      "adaptation": "Make strict-event membership, both zero-mass branches, and complementary event subsets explicit."
+      "standalone_sha256": "94fca257b41b2c0e48c84de8a85486a73e44e5a6bb794d32354507dfd72a2ed8"
     },
     "lean/GeoLean/UQ/AffineLikelihoodIntegral.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineLikelihoodIntegral.lean",
       "upstream_sha256": "538914391950d98bca40c8a8d0610aa995fa3951d38e95b720fba62957267eb6",
-      "standalone_sha256": "d918e0db68ce75ee57b81d54c61e7649a013fdbd13d240e03b1f0b6f148d0f65",
-      "adaptation": "Elaborate the empty density, checked weighted components, and expansion-to-envelope identities."
+      "standalone_sha256": "d918e0db68ce75ee57b81d54c61e7649a013fdbd13d240e03b1f0b6f148d0f65"
     },
     "lean/GeoLean/UQ/AffinePolygonMoments.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffinePolygonMoments.lean",
       "upstream_sha256": "31dc1bc1bbf7e4c16e084b68398288591badecc1f522f76f67d12d0af2662969",
-      "standalone_sha256": "72dad5827072157bc1b957bf0d470edcde8b355fdfcdb92880b7d0e02cd0d429",
-      "adaptation": "Reduce all three finite vertex coordinates in the determinant proof."
+      "standalone_sha256": "72dad5827072157bc1b957bf0d470edcde8b355fdfcdb92880b7d0e02cd0d429"
     },
     "lean/GeoLean/UQ/AffineReadingEnvelopeIntegral.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineReadingEnvelopeIntegral.lean",
@@ -1894,20 +1832,17 @@
     "lean/GeoLean/UQ/AffineRegionBounds.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineRegionBounds.lean",
       "upstream_sha256": "7d7b224204584338ecb23e6581781975804dcf26ded2aabae7b4c5f05d4ffa23",
-      "standalone_sha256": "916895677e4b339036ab424ef585e8cbbb3925006ca7e419bd0fb2d1d0aeb4bb",
-      "adaptation": "Use the pinned Boolean conjunction theorem for joint lower and upper certificates."
+      "standalone_sha256": "916895677e4b339036ab424ef585e8cbbb3925006ca7e419bd0fb2d1d0aeb4bb"
     },
     "lean/GeoLean/UQ/AffineTriangleFan.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineTriangleFan.lean",
       "upstream_sha256": "f4640171efa6fa154c0dfb7e0362582785edcdd6011b4303feca378161c70c2a",
-      "standalone_sha256": "6a3d083ffbd54040ceb489730eddc7c6949c836a462233e32229a7680422b66a",
-      "adaptation": "Escape the reserved identifier, preserve finite half-plane and degenerate triangle cases, and disambiguate the polygon integral."
+      "standalone_sha256": "6a3d083ffbd54040ceb489730eddc7c6949c836a462233e32229a7680422b66a"
     },
     "lean/GeoLean/UQ/AffineTriangularDensity.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineTriangularDensity.lean",
       "upstream_sha256": "83d0616e0b8361304aaf2f658f1e47288e9e1ef4acd49cd8586c67e1faebb1ac",
-      "standalone_sha256": "04b1a3d517f70b97b6f83da52536075fbd57cd6e5b42d60b9d101c39e03ebf44",
-      "adaptation": "Reduce empty half-plane constraints and make the real casts in the constant triangular envelope explicit."
+      "standalone_sha256": "04b1a3d517f70b97b6f83da52536075fbd57cd6e5b42d60b9d101c39e03ebf44"
     },
     "lean/GeoLean/UQ/AffineTriangularPredictionIntegral.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineTriangularPredictionIntegral.lean",
@@ -1927,8 +1862,7 @@
     "lean/GeoLean/UQ/CalibratedHistoryOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedHistoryOriginals.lean",
       "upstream_sha256": "3981534ed9b1a36c4da980128bf80dc7593f182c3b9ff5c1716b04564c931248",
-      "standalone_sha256": "058383c5aed2129e1f3a8a9b65a2b4680f934a99878879cb3a2be9b576aa479f",
-      "adaptation": "Pin finite axis indices in the original box-prior proof."
+      "standalone_sha256": "058383c5aed2129e1f3a8a9b65a2b4680f934a99878879cb3a2be9b576aa479f"
     },
     "lean/GeoLean/UQ/CalibratedJointPredictionMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedJointPredictionMeasure.lean",
@@ -1953,38 +1887,32 @@
     "lean/GeoLean/UQ/CalibratedOrderMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedOrderMeasure.lean",
       "upstream_sha256": "a4d4c8a07d8d1e4996ca15f8ff5e10ff867bd0116b5f48c16292aa8e83d2c56b",
-      "standalone_sha256": "54b6920bd3631950fbfc061f08da5d1be43a5a2fd7b7c06524157828d70d912a",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Check the four analytic order parts over the original likelihood integral."
+      "standalone_sha256": "54b6920bd3631950fbfc061f08da5d1be43a5a2fd7b7c06524157828d70d912a"
     },
     "lean/GeoLean/UQ/CalibratedPolygonPosterior.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPolygonPosterior.lean",
       "upstream_sha256": "c34b47d343333e6ad649c1d089da2efa3da75df8cc347bfdca4ddf054010b7a2",
-      "standalone_sha256": "ea02b40e811bdfc990fc95a5718d9c66595a5a5ebd1e1e2b73c638034e7a2b6b",
-      "adaptation": "Compile the almost-everywhere calibration partition, integrability and exact guard proofs with the pinned Lean toolchain."
+      "standalone_sha256": "ea02b40e811bdfc990fc95a5718d9c66595a5a5ebd1e1e2b73c638034e7a2b6b"
     },
     "lean/GeoLean/UQ/CalibratedPosteriorBounds.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorBounds.lean",
       "upstream_sha256": "a660b6efd80af1f0370eb5af4dad2b12e0b1354d36351b2d18553e93e8732147",
-      "standalone_sha256": "7f2a00fc38b84f7e4eb1b7db7013882443751cfda3d96f3dac57b2236ece9679",
-      "adaptation": "Align the accumulation proofs with the executable prior lookup and scenario fields under the pinned Lean toolchain."
+      "standalone_sha256": "7f2a00fc38b84f7e4eb1b7db7013882443751cfda3d96f3dac57b2236ece9679"
     },
     "lean/GeoLean/UQ/CalibratedPosteriorMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorMeasure.lean",
       "upstream_sha256": "44fb38e06220d089f0496a3af0546350b02f00c9d76e60a107e63c9ba8824996",
-      "standalone_sha256": "62736937d449f888eb2a5e25b982df84c055d007388456343164ddd79c5baa4b",
-      "adaptation": "Pin the calibrated finite sum, original likelihood and shared Lebesgue integral explicitly."
+      "standalone_sha256": "62736937d449f888eb2a5e25b982df84c055d007388456343164ddd79c5baa4b"
     },
     "lean/GeoLean/UQ/CalibratedPosteriorMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorMixture.lean",
       "upstream_sha256": "9de185b0fd39021e960f8fa7b4e2f289aa2ae5aaa3611f261f346b2e864d4971",
-      "standalone_sha256": "db375671310fb57192c381ea2f522517b83e614b3730005504ddb4465ea92a6f",
-      "adaptation": "Use explicit tuple projections in the executable scenario and avoid a reserved Lean identifier."
+      "standalone_sha256": "db375671310fb57192c381ea2f522517b83e614b3730005504ddb4465ea92a6f"
     },
     "lean/GeoLean/UQ/CalibratedPosteriorSensors.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorSensors.lean",
       "upstream_sha256": "edf027dc06d69c0ba8030519be214b80879a041f029f1902658e1c5c1eb9c8ad",
-      "standalone_sha256": "64390d4c7e00bc6af13a410eb15298bacecd18e6687ca4838aa8954acf7f655f",
-      "adaptation": "Normalize Fin 2 indices in the original affine sensor equality."
+      "standalone_sha256": "64390d4c7e00bc6af13a410eb15298bacecd18e6687ca4838aa8954acf7f655f"
     },
     "lean/GeoLean/UQ/CalibratedPosteriorStudy.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorStudy.lean",
@@ -1994,8 +1922,7 @@
     "lean/GeoLean/UQ/CalibratedPosteriorStudyBounds.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorStudyBounds.lean",
       "upstream_sha256": "c04c1a0486c533daab332ec1486c9e85cc8f966dae18a3a26952bde9395291d9",
-      "standalone_sha256": "d513c7fc7c9f797cba614dec902870470dfd8092725fb3c661acc1eea638c37c",
-      "adaptation": "Use the exact named prior lookup and conditional target equality under the pinned Lean syntax."
+      "standalone_sha256": "d513c7fc7c9f797cba614dec902870470dfd8092725fb3c661acc1eea638c37c"
     },
     "lean/GeoLean/UQ/CalibratedPredictiveMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPredictiveMeasure.lean",
@@ -2005,8 +1932,7 @@
     "lean/GeoLean/UQ/CalibratedProjection.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedProjection.lean",
       "upstream_sha256": "848ed69bc35d28e9d02753b33d7c6ce6e56fe645e9f1106164777c1221a94f23",
-      "standalone_sha256": "ba91ce4b33601f93967bdc9516bc4f6f5e7b0eb91f7726867a46b01222990220",
-      "adaptation": "Preserve the exact affine halfspaces and checked branch disjunction under the pinned Lean syntax."
+      "standalone_sha256": "ba91ce4b33601f93967bdc9516bc4f6f5e7b0eb91f7726867a46b01222990220"
     },
     "lean/GeoLean/UQ/CalibratedReadingEnvelope.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedReadingEnvelope.lean",
@@ -2176,8 +2102,7 @@
     "lean/GeoLean/UQ/CoupledChronologyComponentMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyComponentMeasure.lean",
       "upstream_sha256": "559120c3e51ec89cdd33642be0cae88a0f50414e124e9e9d05785fc762d38e82",
-      "standalone_sha256": "55f5705e4a4c774be415b7d34a27db8caee0fd68c0fc30462fcde38db4c0bd4d",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Keep finite mode keys and their exact measurable sections through the joint posterior."
+      "standalone_sha256": "55f5705e4a4c774be415b7d34a27db8caee0fd68c0fc30462fcde38db4c0bd4d"
     },
     "lean/GeoLean/UQ/CoupledChronologyComponentOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyComponentOriginals.lean",
@@ -2192,8 +2117,7 @@
     "lean/GeoLean/UQ/CoupledChronologyMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyMixture.lean",
       "upstream_sha256": "eeb30c837a1d7acd18326bd94555071502dea15da253f9bbddb84c9b05de4121",
-      "standalone_sha256": "849323ece80f4af8145ab5a3b2410adc8d3004193ed40c3f92ad8339ece90f6c",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Select the exact named prior and normalize the guarded world masses."
+      "standalone_sha256": "849323ece80f4af8145ab5a3b2410adc8d3004193ed40c3f92ad8339ece90f6c"
     },
     "lean/GeoLean/UQ/CoupledChronologyOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyOriginals.lean",
@@ -2203,8 +2127,7 @@
     "lean/GeoLean/UQ/CoupledChronologyPosteriorLaw.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyPosteriorLaw.lean",
       "upstream_sha256": "6338555687921efa8acb7caf77d23d9df6ab8c1a343a9baa4c3bef64fb41269a",
-      "standalone_sha256": "6209ef54029c89867913a8bff9a5b01af667316668e37e8a4d18526eb52d6673",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Keep original world identity, exact normalizer guards and continuous posterior scope in the labelled law."
+      "standalone_sha256": "6209ef54029c89867913a8bff9a5b01af667316668e37e8a4d18526eb52d6673"
     },
     "lean/GeoLean/UQ/CoupledChronologyPredictiveMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyPredictiveMeasure.lean",
@@ -2224,14 +2147,12 @@
     "lean/GeoLean/UQ/CoupledChronologyPrior.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyPrior.lean",
       "upstream_sha256": "879f94ce747f52449c2e4a02095ab149a9e8d04d2efd0257fc49e63da7de8c35",
-      "standalone_sha256": "8c2f7d91167c300f0daca807183e9a38d1dc530792d642f20812fe8b7e7c2392",
-      "adaptation": "Connect exact window mass integrals with their conditional prior and two order branches."
+      "standalone_sha256": "8c2f7d91167c300f0daca807183e9a38d1dc530792d642f20812fe8b7e7c2392"
     },
     "lean/GeoLean/UQ/CoupledDissipation.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledDissipation.lean",
       "upstream_sha256": "72154b0271381abe8d0c5d84fedd85178424f74a49eca1b51d2d6e19c0267ec5",
-      "standalone_sha256": "004e828e23138e37f92da9f19cbc3a73cfe8c2d5ef9edc998bcb189715addfd8",
-      "adaptation": "Make the signed absolute values and real closure at zero explicit."
+      "standalone_sha256": "004e828e23138e37f92da9f19cbc3a73cfe8c2d5ef9edc998bcb189715addfd8"
     },
     "lean/GeoLean/UQ/CoupledFirstHit.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledFirstHit.lean",
@@ -2241,8 +2162,7 @@
     "lean/GeoLean/UQ/CoupledFlowCalculus.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledFlowCalculus.lean",
       "upstream_sha256": "961c8af989621787e6c5b83e7cb60bd7ca5d4aacfca9ebbf01933afb34c8a51f",
-      "standalone_sha256": "4869ca0e67ecc263874d3bfd216cc985f00c90fb160f17c255fdbde6dcc74b23",
-      "adaptation": "Normalized absolute-value spacing and used targeted integral simplification for Lean 4.24."
+      "standalone_sha256": "4869ca0e67ecc263874d3bfd216cc985f00c90fb160f17c255fdbde6dcc74b23"
     },
     "lean/GeoLean/UQ/CoupledGuardedDecision.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledGuardedDecision.lean",
@@ -2312,8 +2232,7 @@
     "lean/GeoLean/UQ/CoupledHistoryBilinear.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryBilinear.lean",
       "upstream_sha256": "25a40aad8a0eb018ec55a02e6c4e13911f4f0cbedf389eca95da2ff9d857efd2",
-      "standalone_sha256": "4e1b4f4be52e0b607f0f380fc138e5fd17337dd5d23e9b3b9973b84001c147af",
-      "adaptation": "Resolve the exact case-dependent real casts in the coupled product forcing."
+      "standalone_sha256": "4e1b4f4be52e0b607f0f380fc138e5fd17337dd5d23e9b3b9973b84001c147af"
     },
     "lean/GeoLean/UQ/CoupledHistoryConflict.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryConflict.lean",
@@ -2323,8 +2242,7 @@
     "lean/GeoLean/UQ/CoupledHistoryEquation.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryEquation.lean",
       "upstream_sha256": "8b0a3b363a2c1e3dcbc08b43b87e6b8eafd771bd4e6d1fb5072e2f38dead2115",
-      "standalone_sha256": "3878a85e76c412c19ecf1c7d3106b3c749a0ecd558f999072e10707b7850a970",
-      "adaptation": "Preserve the full-horizon integral under the pinned theorem binder syntax."
+      "standalone_sha256": "3878a85e76c412c19ecf1c7d3106b3c749a0ecd558f999072e10707b7850a970"
     },
     "lean/GeoLean/UQ/CoupledHistoryErrors.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryErrors.lean",
@@ -2334,14 +2252,12 @@
     "lean/GeoLean/UQ/CoupledHistoryExistence.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryExistence.lean",
       "upstream_sha256": "5a878ef32bb3bf12cf098dd12b91cfa910efcd263adcfe7cbfc6fc00d00147c5",
-      "standalone_sha256": "28e670ed9acd354f6266a56805ad779563ae49c444cd9876a6ffba44e35629d6",
-      "adaptation": "Normalize the exact trajectory integral before applying its initial condition."
+      "standalone_sha256": "28e670ed9acd354f6266a56805ad779563ae49c444cd9876a6ffba44e35629d6"
     },
     "lean/GeoLean/UQ/CoupledHistoryFlow.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryFlow.lean",
       "upstream_sha256": "ca493df7c56b84c8aa98adbf6b319b51280d39d73c5820e1df98449b7f2bb6fa",
-      "standalone_sha256": "a22b540c4567b941a8e37c51b87ca64cedb9a0354da5e64976f648320d146e6b",
-      "adaptation": "Normalize the interpolant at each mesh boundary before rewriting exact flow."
+      "standalone_sha256": "a22b540c4567b941a8e37c51b87ca64cedb9a0354da5e64976f648320d146e6b"
     },
     "lean/GeoLean/UQ/CoupledHistoryForcingTrend.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryForcingTrend.lean",
@@ -2361,8 +2277,7 @@
     "lean/GeoLean/UQ/CoupledHistoryOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryOriginals.lean",
       "upstream_sha256": "c85afb97904632dd5c18904bdd7b7f90444e7d48d3d7b063e29864b96aeb5ee5",
-      "standalone_sha256": "d52ed7b2c9006ecba71fc67a5c3ca9dd96fd2471f4456c8f5efb35ec2a77e838",
-      "adaptation": "Reopen the exact physical state and interaction originals with typed finite indices and format-specific decoding."
+      "standalone_sha256": "d52ed7b2c9006ecba71fc67a5c3ca9dd96fd2471f4456c8f5efb35ec2a77e838"
     },
     "lean/GeoLean/UQ/CoupledHistoryPriorAttainment.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryPriorAttainment.lean",
@@ -2372,8 +2287,7 @@
     "lean/GeoLean/UQ/CoupledHistoryProbe.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryProbe.lean",
       "upstream_sha256": "e0288161f6ce30a3dd65d1437e01cbd63254b02e0eeade8d50200c6a694ca67c",
-      "standalone_sha256": "14b6d5cc7199fd46f885d34206cb8e429e02554a43cedd0eb3a634bd525bee95",
-      "adaptation": "Rewrite to the registered clip and original nominal affine response."
+      "standalone_sha256": "14b6d5cc7199fd46f885d34206cb8e429e02554a43cedd0eb3a634bd525bee95"
     },
     "lean/GeoLean/UQ/CoupledHistoryProductMean.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryProductMean.lean",
@@ -2388,8 +2302,7 @@
     "lean/GeoLean/UQ/CoupledHistorySignals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistorySignals.lean",
       "upstream_sha256": "453ee428c4bd530955c299bc4a9ab31c9ec74683b48ecf4d5e1ed2d2c56107d7",
-      "standalone_sha256": "080e89ed7ce9cf701d0f28630501cfa7de47a49e00933b3619065e32a6b0673c",
-      "adaptation": "Compose the same measured trajectory, elapsed age and physical output continuously."
+      "standalone_sha256": "080e89ed7ce9cf701d0f28630501cfa7de47a49e00933b3619065e32a6b0673c"
     },
     "lean/GeoLean/UQ/CoupledHistorySolutions.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistorySolutions.lean",
@@ -2439,8 +2352,7 @@
     "lean/GeoLean/UQ/CoupledLagWindowMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledLagWindowMeasure.lean",
       "upstream_sha256": "60a02a44e4b8a878fb0ae23f5a80d57ba9add2898c1a50acc52316e2fffaf6a8",
-      "standalone_sha256": "e1154c457ced3e33ab923f464f0d7f09cc4ced81e6faba37937924ea17154575",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Use typed original clock preimages, window guards and measured set intersections."
+      "standalone_sha256": "e1154c457ced3e33ab923f464f0d7f09cc4ced81e6faba37937924ea17154575"
     },
     "lean/GeoLean/UQ/CoupledLagWindowPosterior.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledLagWindowPosterior.lean",
@@ -2515,8 +2427,7 @@
     "lean/GeoLean/UQ/CoupledPosteriorCanonical.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorCanonical.lean",
       "upstream_sha256": "572a89cc235ef4ba09bfaec6d1ff12077e91dad3e5748d518fdd96237d6fa5a7",
-      "standalone_sha256": "1e370b9b92ae52057ada3c0d85a08c727ee05301534b46b5ca65dc1abd58486f",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Preserve uniquely selected calibrated instruments by their exact registered names."
+      "standalone_sha256": "1e370b9b92ae52057ada3c0d85a08c727ee05301534b46b5ca65dc1abd58486f"
     },
     "lean/GeoLean/UQ/CoupledPosteriorDomain.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorDomain.lean",
@@ -2531,14 +2442,12 @@
     "lean/GeoLean/UQ/CoupledPosteriorOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorOriginals.lean",
       "upstream_sha256": "c1042a59026957954afe84ec97e579237aa4e826965cd745f27e4a3a748a929a",
-      "standalone_sha256": "0be47545470ff1cbdbf207771bdf48fcb64a80c0b2e3c9a6193a5e5adf06fc52",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Keep exact clock-domain indices and calibrated source witnesses in the registered order predicates. Prove admissible chart dimension directly from the original guard."
+      "standalone_sha256": "0be47545470ff1cbdbf207771bdf48fcb64a80c0b2e3c9a6193a5e5adf06fc52"
     },
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalMixture.lean",
       "upstream_sha256": "f9095a1b3a27bb290b4111cf05e57d4c9f5f2799ec018f5e4ea07aff71b61c07",
-      "standalone_sha256": "992d01df8515df1cfaca269d5b7c035f6cb4d1198748292c2fa056a535a8909a",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Use the original chart-dimension result in the mixture proof."
+      "standalone_sha256": "992d01df8515df1cfaca269d5b7c035f6cb4d1198748292c2fa056a535a8909a"
     },
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalMoments.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalMoments.lean",
@@ -2548,8 +2457,7 @@
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalOrder.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalOrder.lean",
       "upstream_sha256": "01ecf7960dd71e114907dbadf5c75cc9f48ca817fdb88f87cbd5ee3ece8babb2",
-      "standalone_sha256": "12209e07adc88121c975bd531e0aac935967be5c223e108957d6941b15a1b94a",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Use the same original chart-dimension result in the clock-order proof."
+      "standalone_sha256": "12209e07adc88121c975bd531e0aac935967be5c223e108957d6941b15a1b94a"
     },
     "lean/GeoLean/UQ/CoupledPosteriorPredictive.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPredictive.lean",
@@ -2659,8 +2567,7 @@
     "lean/GeoLean/UQ/DissipativeWindowMean.lean": {
       "source": "scicert/proofs/SciCert/UQ/DissipativeWindowMean.lean",
       "upstream_sha256": "fb57f2cfdedf085cae901177cc5b698dee1f6b29214191fc3a75f8e11d6620ab",
-      "standalone_sha256": "ec3250cb11f4fea6f7379b0ff6ee8769341fafbf87a9dc2da0a90c0346ccd7f9",
-      "adaptation": "Uses the shared audited DissipativeDecay.exponential_average theorem without repeating its proof."
+      "standalone_sha256": "ec3250cb11f4fea6f7379b0ff6ee8769341fafbf87a9dc2da0a90c0346ccd7f9"
     },
     "lean/GeoLean/UQ/DissipativeWindowOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/DissipativeWindowOriginals.lean",
@@ -2689,8 +2596,7 @@
     },
     "lean/GeoLean/UQ/ForwardExecution.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "65a25b98d6405d29cc983b388cd583477b389c06c30dfc072ca75885dc37c6dc",
-      "adaptation": "Transport the observed forward trace through all six error channels and bound the joint failure event using the original certificate and request. Share the certified interval and registered output bound with the dependent forward execution proof. Reuse the six successive absolute increment bound for the competing-history expectation."
+      "standalone_sha256": "65a25b98d6405d29cc983b388cd583477b389c06c30dfc072ca75885dc37c6dc"
     },
     "lean/GeoLean/UQ/ForwardSource.lean": {
       "source": "scicert/proofs/SciCert/UQ/ForwardSource.lean",
@@ -2699,8 +2605,7 @@
     },
     "lean/GeoLean/UQ/GuardedSource.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "3126b37097c919dd844f710da2eb3b78bb37ec90f127003fad320571adcf04ee",
-      "adaptation": "Tie each guarded original UQ request to its selected mathematical claim and exact model and evidence scope."
+      "standalone_sha256": "3126b37097c919dd844f710da2eb3b78bb37ec90f127003fad320571adcf04ee"
     },
     "lean/GeoLean/UQ/HistoricalUQ.lean": {
       "source": "scicert/proofs/SciCert/UQ/HistoricalUQ.lean",
@@ -2740,8 +2645,7 @@
     "lean/GeoLean/UQ/PosteriorSource.lean": {
       "source": "scicert/proofs/SciCert/UQ/PosteriorSource.lean",
       "upstream_sha256": "713a62ebff0d05f4dde31e4cc1dc6e687e4ce1603c08f1a4f7e2e8d3c32faace",
-      "standalone_sha256": "f2c95a3107501741113497697a25889242e9435233167de2508d338d58fab8ff",
-      "adaptation": "Replay original requests and artifacts and prove normalized posterior expectation bounds with explicit integrability and moment evidence."
+      "standalone_sha256": "f2c95a3107501741113497697a25889242e9435233167de2508d338d58fab8ff"
     },
     "lean/GeoLean/UQ/ProspectiveProxyGraph.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProspectiveProxyGraph.lean",
@@ -2756,14 +2660,12 @@
     "lean/GeoLean/UQ/ProxyCalibration.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyCalibration.lean",
       "upstream_sha256": "ed918e10bffda9dc0efa98ea8c3944e42d6195aa9c11654a90ece55d75d346ab",
-      "standalone_sha256": "4e374aa263ec024e860a370af10a9072d45eab79d5299600eff4415ef5c6b066",
-      "adaptation": "Handle the constant segment and nonzero-slope cases with explicit hypotheses under the pinned compiler."
+      "standalone_sha256": "4e374aa263ec024e860a370af10a9072d45eab79d5299600eff4415ef5c6b066"
     },
     "lean/GeoLean/UQ/ProxyCalibrationComposition.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyCalibrationComposition.lean",
       "upstream_sha256": "64f2d775cac196158d11f1414f9c8d8a9e509bd506ba1c21a8764eed5635f214",
-      "standalone_sha256": "162c79211e61610e20580f62da2b8c424c7c9a3efeb831ab634dd4e1996d35ec",
-      "adaptation": "Use the pinned Boolean conjunction theorem and retain separate membership facts for the two segments."
+      "standalone_sha256": "162c79211e61610e20580f62da2b8c424c7c9a3efeb831ab634dd4e1996d35ec"
     },
     "lean/GeoLean/UQ/ProxyCalibrationOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyCalibrationOriginals.lean",
@@ -2773,8 +2675,7 @@
     "lean/GeoLean/UQ/ProxyCurveTransport.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyCurveTransport.lean",
       "upstream_sha256": "5a8ef947d2267274e2fdacf4656ca951a4d9ef1d5caea7e553d91da53d7bc617",
-      "standalone_sha256": "763f131a1e8dba188a3e5565f7b70dd29ba9f5aeeb0356193cc03ab6ad6a6280",
-      "adaptation": "Resolve the original segment membership and endpoint evaluation explicitly."
+      "standalone_sha256": "763f131a1e8dba188a3e5565f7b70dd29ba9f5aeeb0356193cc03ab6ad6a6280"
     },
     "lean/GeoLean/UQ/ProxyDiscrimination.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyDiscrimination.lean",
@@ -2789,8 +2690,7 @@
     "lean/GeoLean/UQ/RobustSource.lean": {
       "source": "scicert/proofs/SciCert/UQ/RobustSource.lean",
       "upstream_sha256": "dd862c77de94d180efbff1c2b0297c5c56a0a71938802cd2071b78ac533a1bff",
-      "standalone_sha256": "8e903159879dee3d79eecb04a0d5952cbef2ee0bc51533c861cb5f553bda9750",
-      "adaptation": "Replay original law and dual artifacts, prove the exact global bound, and construct an attaining law for the feasible value."
+      "standalone_sha256": "8e903159879dee3d79eecb04a0d5952cbef2ee0bc51533c861cb5f553bda9750"
     },
     "lean/GeoLean/UQ/SharedTriangularReadingLaw.lean": {
       "source": "scicert/proofs/SciCert/UQ/SharedTriangularReadingLaw.lean",
@@ -2975,8 +2875,7 @@
     "lean/GeoLean/Validation/AdoptedValidationSource.lean": {
       "source": "scicert/proofs/SciCert/Validation/AdoptedValidationSource.lean",
       "upstream_sha256": "73df124a08b74f8a21e475098a87fad18cfa358a597c1b25c746a4bc9f3452d4",
-      "standalone_sha256": "855f4d6489cd4c1dcddefb21e5953a1d286f56fcc1c89c4d31574a8f16aa1e1d",
-      "adaptation": "Eta-expand the existing CSV column lookup for Lean elaboration. The bounded CSV and scalar decision semantics are unchanged."
+      "standalone_sha256": "855f4d6489cd4c1dcddefb21e5953a1d286f56fcc1c89c4d31574a8f16aa1e1d"
     },
     "lean/GeoLean/Validation/PromiceHeldOut.lean": {
       "source": "scicert/proofs/SciCert/Validation/PromiceHeldOut.lean",
@@ -2986,8 +2885,7 @@
     "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
       "source": "scicert/proofs/SciCert/Validation/QuantitativeValidationSource.lean",
       "upstream_sha256": "cc3ea8f9b45b2d52ca8fed6241677221c6bb4570745fe91b34cb98d19161bc03",
-      "standalone_sha256": "8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1",
-      "adaptation": "Verify exact covariance factors and singular null directions. Disambiguate the existing real coercions in the positivity and null-space proofs. Wire the original bounded covariance decoder through exact checked factorization and the stored null-direction witness. Carry both covariance proofs through the normal measurement and complete packet decoder."
+      "standalone_sha256": "8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1"
     },
     "lean/GeoLean/Wire/CanonicalCompleteness.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompleteness.lean",
@@ -2997,14 +2895,12 @@
     "lean/GeoLean/Wire/CanonicalEncoding.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalEncoding.lean",
       "upstream_sha256": "66fb7296f74638990dfc604dec2fe472fffa487063a1b6e4c9fec47b8431dc54",
-      "standalone_sha256": "67bab50314a6b46ee6a6ccb39a4bbd1c0ae55e841c630bb9092ab21c4e451817",
-      "adaptation": "Renamed owned modules and added a separate GeoLean digest preimage domain."
+      "standalone_sha256": "67bab50314a6b46ee6a6ccb39a4bbd1c0ae55e841c630bb9092ab21c4e451817"
     },
     "lean/GeoLean/Wire/CanonicalRuntime.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalRuntime.lean",
       "upstream_sha256": "40d2c4de66d6f8f1f3429922ee6819af4fac22c0d79b15126e8d638152a3137a",
-      "standalone_sha256": "c237b397807fd32ed97a5c58e7bca810c6e82cc13f945088ce85a96d7b3e0588",
-      "adaptation": "Expose the proven fast canonical candidate for checked source and graph bytes."
+      "standalone_sha256": "c237b397807fd32ed97a5c58e7bca810c6e82cc13f945088ce85a96d7b3e0588"
     },
     "lean/GeoLean/Wire/CanonicalSort.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalSort.lean",
@@ -3034,14 +2930,12 @@
     "lean/GeoLean/Wire/DocumentAssembly.lean": {
       "source": "scicert/proofs/SciCert/Wire/DocumentAssembly.lean",
       "upstream_sha256": "efdebcfda09b69c780f13b3c7774b23c607bc81195c5db3339f8715d95dc7c5c",
-      "standalone_sha256": "e82c44cb74f0591f2461fc10b57af13b74483c7a91465d1058cc32961e0497da",
-      "adaptation": "Add compositional whitespace and reconstruct the original ASCII bytes directly from the grammar derivation."
+      "standalone_sha256": "e82c44cb74f0591f2461fc10b57af13b74483c7a91465d1058cc32961e0497da"
     },
     "lean/GeoLean/Wire/Fields.lean": {
       "source": "scicert/proofs/SciCert/Wire/Fields.lean",
       "upstream_sha256": "77e04e6c87d329c3aaaf8d40e444e9125e52c8e07318ba6e0c71dadac2daca6e",
-      "standalone_sha256": "92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
-      "adaptation": "Prove exact natural and ordered-list admission for shared source decoders."
+      "standalone_sha256": "92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
     },
     "lean/GeoLean/Wire/FormalGrammar.lean": {
       "source": "scicert/proofs/SciCert/Wire/FormalGrammar.lean",
@@ -3091,14 +2985,12 @@
     "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean": {
       "source": "research/semantic-bridge/reference-graph/EnvelopeCodec.lean",
       "upstream_sha256": "53ecf43cd015263c33795c961e5876b36cedfe026261c03302ae38dd72ba15f6",
-      "standalone_sha256": "81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542",
-      "adaptation": "Prove exact extracted source and validity for checked decoding."
+      "standalone_sha256": "81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542"
     },
     "lean/GeoLean/Wire/Graph/EnvelopeTypes.lean": {
       "source": "research/semantic-bridge/reference-graph/EnvelopeTypes.lean",
       "upstream_sha256": "3d157e8707c6346c3f8174dd7cf9fa9d00fee9aa7fe22e08fcf2384d3615d335",
-      "standalone_sha256": "b2933e0e39fad5524eb48f0b231241e80434cf30b4c23bef0992fe862afec9de",
-      "adaptation": "Prove and audit invariance under object storage permutation."
+      "standalone_sha256": "b2933e0e39fad5524eb48f0b231241e80434cf30b4c23bef0992fe862afec9de"
     },
     "lean/GeoLean/Wire/Graph/FinitePaths.lean": {
       "source": "research/semantic-bridge/reference-graph/FinitePaths.lean",
@@ -3113,20 +3005,17 @@
     "lean/GeoLean/Wire/Graph/GeneratedView.lean": {
       "source": "research/semantic-bridge/reference-graph/GeneratedView.lean",
       "upstream_sha256": "35080fc6b7470f07f5aee99def60bab2ba28302ab3848797f2c58377be0aa3bb",
-      "standalone_sha256": "6666f7c8cadfc185c2b2f2037fa10f17f6e32e2c615394e25a7196e814dbfdb9",
-      "adaptation": "Reuse the decoded packet checker and retain source inventory validation before witness generation."
+      "standalone_sha256": "6666f7c8cadfc185c2b2f2037fa10f17f6e32e2c615394e25a7196e814dbfdb9"
     },
     "lean/GeoLean/Wire/Graph/GraphView.lean": {
       "source": "research/semantic-bridge/reference-graph/GraphView.lean",
       "upstream_sha256": "9a0b0d6a79b8662f98bab8a287dd8a4d6d1bc01f106c5b30e64137a0682ab550",
-      "standalone_sha256": "01b1f7c5be9c08fde7a205146c82c235e9575d72589519d8ef156139c4801316",
-      "adaptation": "Share decoded packet checking while delaying witness construction until after inventory validation."
+      "standalone_sha256": "01b1f7c5be9c08fde7a205146c82c235e9575d72589519d8ef156139c4801316"
     },
     "lean/GeoLean/Wire/Graph/Inventory.lean": {
       "source": "research/semantic-bridge/reference-graph/Inventory.lean",
       "upstream_sha256": "ced2a3ba43a10b3640aa56eb9f1e78f5663ef241b9f546dd74b3f250d5046fef",
-      "standalone_sha256": "2907eeed916f41648363f449c66d1e65fc88c5c47139daf026a0e15a247fac82",
-      "adaptation": "Prove and audit invariance under object storage permutation."
+      "standalone_sha256": "2907eeed916f41648363f449c66d1e65fc88c5c47139daf026a0e15a247fac82"
     },
     "lean/GeoLean/Wire/Graph/PresentationEncoding.lean": {
       "source": "research/semantic-bridge/reference-graph/PresentationEncoding.lean",
@@ -3136,8 +3025,7 @@
     "lean/GeoLean/Wire/Graph/ReferenceBinding.lean": {
       "source": "research/semantic-bridge/reference-graph/ReferenceBinding.lean",
       "upstream_sha256": "439e40eacce4093dea6ce48298d5460001e1dff127379a3a1390de6b008de873",
-      "standalone_sha256": "c60b263857378e72ded1cfb0ef9d0ccb08a41e3a1de8e8b594278aa928382f8e",
-      "adaptation": "Prove and audit invariance under object storage permutation. Share the verified canonical byte construction with the standalone source checker."
+      "standalone_sha256": "c60b263857378e72ded1cfb0ef9d0ccb08a41e3a1de8e8b594278aa928382f8e"
     },
     "lean/GeoLean/Wire/Graph/ReferenceNodes.lean": {
       "source": "research/semantic-bridge/reference-graph/ReferenceNodes.lean",
@@ -3147,8 +3035,7 @@
     "lean/GeoLean/Wire/Graph/RootGraph.lean": {
       "source": "research/semantic-bridge/reference-graph/RootGraph.lean",
       "upstream_sha256": "c62fd58750346acbcf2698a9569106a9bdb792a36c399b558ad5a8a025be1576",
-      "standalone_sha256": "92870aa523006fb729813236d1af9951ddb72bd3b605e9962aa2fd3af898915e",
-      "adaptation": "Prove and audit invariance under object storage permutation."
+      "standalone_sha256": "92870aa523006fb729813236d1af9951ddb72bd3b605e9962aa2fd3af898915e"
     },
     "lean/GeoLean/Wire/Graph/TypedPaths.lean": {
       "source": "research/semantic-bridge/reference-graph/TypedPaths.lean",
@@ -3203,14 +3090,12 @@
     "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimCompleteness.lean",
       "upstream_sha256": "29c793219dbee175fe23ec09154bf6880e749f6ed52fa35e2a03e1d5e70d25bf",
-      "standalone_sha256": "997a5b7d422d16f673ec5bfaef83359d37338452696fa2410493306824fda7b2",
-      "adaptation": "Use the same list encoding and validation in structural kernel reduction. Prove exact predicate signature admission and rejection of unknown names. Prove exact source proposition decoder fuel adequacy. Prove exact statement and context admission with syntax fuel. Bind exact original statement bytes to grammar and both resource bounds. Share the child syntax height bound with logical elaboration. Share the strict maximum bound with logical elaboration."
+      "standalone_sha256": "997a5b7d422d16f673ec5bfaef83359d37338452696fa2410493306824fda7b2"
     },
     "lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimContexts.lean",
       "upstream_sha256": "e0eae0572a16fa6a5e384ec0ba321b6a0558d3fa1ae4f54358c8879698c7ece1",
-      "standalone_sha256": "177eecf363ba1cd3a220b028227387e5c8d1f973c21b3d3a167ccf14d52f384d",
-      "adaptation": "Prove original coverage origin reference identity."
+      "standalone_sha256": "177eecf363ba1cd3a220b028227387e5c8d1f973c21b3d3a167ccf14d52f384d"
     },
     "lean/GeoLean/Wire/Scientific/Claims/ClaimObjects.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimObjects.lean",
@@ -3220,14 +3105,12 @@
     "lean/GeoLean/Wire/Scientific/Claims/ClaimSyntax.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimSyntax.lean",
       "upstream_sha256": "1434e48ca2166e43d8c032d6e3fa7bc6720cbf1afd2cd46bc1e2c73d99bfd330",
-      "standalone_sha256": "e2f17cc89755a9047342ed80fdd13d567c89d49d493a6bd76d957339018c766a",
-      "adaptation": "Make proposition rendering and validation structurally reducible."
+      "standalone_sha256": "e2f17cc89755a9047342ed80fdd13d567c89d49d493a6bd76d957339018c766a"
     },
     "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimTerms.lean",
       "upstream_sha256": "9e64916812040eb82c5684c78608bfed27d99552171f2766702178f2a75193d6",
-      "standalone_sha256": "1187e19a9383c3ed87e867eb5506f0ae4922bb83ecc5c2386acc8c21531e6d6e",
-      "adaptation": "Prove guarded term source and exact type admission. Audit original object and coordinate arguments. Bind aligned candidates to the original vector argument. Prove ordered object traversal source identity. Characterize original graph statement selection, validity, and decoder fuel exactly."
+      "standalone_sha256": "1187e19a9383c3ed87e867eb5506f0ae4922bb83ecc5c2386acc8c21531e6d6e"
     },
     "lean/GeoLean/Wire/Scientific/Claims/ContextCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/ContextCoherence.lean",
@@ -3237,8 +3120,7 @@
     "lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.lean": {
       "source": "research/semantic-bridge/scientific-claims/CoreAtoms.lean",
       "upstream_sha256": "2bde3da5e8430c6ff12989180e11d9f56573ad06c91293272a5845104d6cb858",
-      "standalone_sha256": "b2d87775cb1842ca2dc48d760a922bcc9c0faddad797df79dbb0d4f04b8bf2da",
-      "adaptation": "Prove exact source and type admission for the guarded exponential atom. Prove the exact source index for all core branches. Prove exact syntax fuel and guard conditions for both original exp_lower arguments."
+      "standalone_sha256": "b2d87775cb1842ca2dc48d760a922bcc9c0faddad797df79dbb0d4f04b8bf2da"
     },
     "lean/GeoLean/Wire/Scientific/Claims/CoreCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/CoreCoherence.lean",
@@ -3248,20 +3130,17 @@
     "lean/GeoLean/Wire/Scientific/Claims/CoreMeaning.lean": {
       "source": "research/semantic-bridge/scientific-claims/CoreMeaning.lean",
       "upstream_sha256": "816a720a2f70817a2780a63491897ffdc0a4ccbeb257ce05fc3b7be0f34abae3",
-      "standalone_sha256": "6029899e56c022d4e8d249bb3fbbda0ed0c4896a499cf75b29ee18b46427888d",
-      "adaptation": "Match the accepted exponential atom's real denotation to its two original source terms."
+      "standalone_sha256": "6029899e56c022d4e8d249bb3fbbda0ed0c4896a499cf75b29ee18b46427888d"
     },
     "lean/GeoLean/Wire/Scientific/Claims/PropositionCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionCoherence.lean",
       "upstream_sha256": "5d57f0b59063651cfeac953d29fbb4275672a273e8a761986a409f8854e411a5",
-      "standalone_sha256": "ef658d045f00b1e0096210c58167e838edc9d08e7e884465107c0279e5b50518",
-      "adaptation": "Connect the selected typed statement to its original source-indexed denotation using all-branch coherence."
+      "standalone_sha256": "ef658d045f00b1e0096210c58167e838edc9d08e7e884465107c0279e5b50518"
     },
     "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionElaboration.lean",
       "upstream_sha256": "87c0d61d7740b0b4c44c1c46305aba46fcfe023ba78494ce5de05bc5819f7eb2",
-      "standalone_sha256": "acfa16c3540a16cbf8cbb1e524a278812fa41b44b95b6eb2ad30bfa3659f50ee",
-      "adaptation": "Prove exact proposition indices for every elaboration branch. Prove ordered child elaboration acceptance exactly from each source child. Prove validity and sufficient syntax fuel imply elaboration for the logical fragment. Prove the converse and exact fuel equivalence for logical elaboration. Bind exact graph statement selection to logical context and fuel. Recover the selected source and syntax admission for all accepted statement constructors."
+      "standalone_sha256": "acfa16c3540a16cbf8cbb1e524a278812fa41b44b95b6eb2ad30bfa3659f50ee"
     },
     "lean/GeoLean/Wire/Scientific/Claims/PropositionForms.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionForms.lean",
@@ -3286,8 +3165,7 @@
     "lean/GeoLean/Wire/Scientific/Claims/TermUniqueness.lean": {
       "source": "research/semantic-bridge/scientific-claims/TermUniqueness.lean",
       "upstream_sha256": "0f8706752e2a48330c07cf574fd9692675f179ae68e2df8ec90940a1027fd284",
-      "standalone_sha256": "310cae0388ae72a8c186d7c8a47e32ceae64a8a917bae80ff3d6ceadc7d4a1c6",
-      "adaptation": "Tie admission of a known original typed term to its syntax height and guard discharge."
+      "standalone_sha256": "310cae0388ae72a8c186d7c8a47e32ceae64a8a917bae80ff3d6ceadc7d4a1c6"
     },
     "lean/GeoLean/Wire/Scientific/Elaboration.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificElaboration.lean",
@@ -3332,8 +3210,7 @@
     "lean/GeoLean/Wire/Scientific/Methods/EnclosureMeanRules.lean": {
       "source": "research/semantic-bridge/scientific-methods/EnclosureMeanRules.lean",
       "upstream_sha256": "c90664f2368df548cbf0084a3b358da657c4577acf3b98a386ee699ad2842648",
-      "standalone_sha256": "cbe6c3be50df333fa3ad7328d4a3e25a9b9e468fb6fc600cfa42fa28ca4a8505",
-      "adaptation": "Bind bounded-mean tails to the decoded procedure parameters."
+      "standalone_sha256": "cbe6c3be50df333fa3ad7328d4a3e25a9b9e468fb6fc600cfa42fa28ca4a8505"
     },
     "lean/GeoLean/Wire/Scientific/Methods/EventImplicationRule.lean": {
       "source": "research/semantic-bridge/scientific-methods/EventImplicationRule.lean",
@@ -3343,8 +3220,7 @@
     "lean/GeoLean/Wire/Scientific/Methods/EventUnionRule.lean": {
       "source": "research/semantic-bridge/scientific-methods/EventUnionRule.lean",
       "upstream_sha256": "14893a49b5a78144745550bc035abb8a1360b80886c946e2a424b22c04dc9a3b",
-      "standalone_sha256": "542d50bebb560817daf82f10974ea6d80b0a4b453aa3e1746235bcb9aa0b4e45",
-      "adaptation": "Check that risk selection preserves source membership and unique events."
+      "standalone_sha256": "542d50bebb560817daf82f10974ea6d80b0a4b453aa3e1746235bcb9aa0b4e45"
     },
     "lean/GeoLean/Wire/Scientific/Methods/ExactLinearSolution.lean": {
       "source": "research/semantic-bridge/scientific-methods/ExactLinearSolution.lean",
@@ -3354,8 +3230,7 @@
     "lean/GeoLean/Wire/Scientific/Methods/MethodConstruction.lean": {
       "source": "research/semantic-bridge/scientific-methods/MethodConstruction.lean",
       "upstream_sha256": "5ac16993aafca2935302a83891b95f96abf1ac6e12ceb3be071a4ab9c88339e3",
-      "standalone_sha256": "1adfd8f04ca4cbc64d08767857e9eec28e37fb7cc25b82a97f7b1a0fad2e5e26",
-      "adaptation": "Share the verifier-owned graph recursion between primitive and method dispatch."
+      "standalone_sha256": "1adfd8f04ca4cbc64d08767857e9eec28e37fb7cc25b82a97f7b1a0fad2e5e26"
     },
     "lean/GeoLean/Wire/Scientific/Methods/NumericalDescriptions.lean": {
       "source": "research/semantic-bridge/scientific-methods/NumericalDescriptions.lean",
@@ -3430,8 +3305,7 @@
     "lean/GeoLean/Wire/Scientific/Predicates/Concentration.lean": {
       "source": "research/semantic-bridge/scientific-predicates/ScientificConcentration.lean",
       "upstream_sha256": "d871b383007d410689e5ce61500571d02450c5f0c5dae9208bb28aa7b413f692",
-      "standalone_sha256": "bcf908825bc11b01ccd23e530bc7e74bde8202125d492d3ae51f156ce6546c9d",
-      "adaptation": "Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters."
+      "standalone_sha256": "bcf908825bc11b01ccd23e530bc7e74bde8202125d492d3ae51f156ce6546c9d"
     },
     "lean/GeoLean/Wire/Scientific/Predicates/MatrixMeaning.lean": {
       "source": "research/semantic-bridge/scientific-predicates/ScientificMatrixMeaning.lean",
@@ -3471,20 +3345,17 @@
     "lean/GeoLean/Wire/Scientific/Roots/CertificateViews.lean": {
       "source": "research/semantic-bridge/scientific-roots/CertificateViews.lean",
       "upstream_sha256": "3b1ad28c6f34f23a6e3b4f877cf2224b1c0c1b4cadf7ab28e40953e4d75a3ab8",
-      "standalone_sha256": "bb6c27de5c8f5d02a9200ed065eef08da6ca70f373e6977c61a14f03c5ecdbd6",
-      "adaptation": "Check that risk selection preserves source membership and unique events."
+      "standalone_sha256": "bb6c27de5c8f5d02a9200ed065eef08da6ca70f373e6977c61a14f03c5ecdbd6"
     },
     "lean/GeoLean/Wire/Scientific/Roots/PrimitiveRules.lean": {
       "source": "research/semantic-bridge/scientific-roots/PrimitiveRules.lean",
       "upstream_sha256": "a51845da18509c9f3a0d8fdf9613b66c44a94bdc07f958c3a42fd20f4abbb44a",
-      "standalone_sha256": "3fa7467b36599fffc91f39e67bc5797284da25126ad1f6d731da13f300ce8d41",
-      "adaptation": "Verify rejection of a stability witness for a foreign matrix. Share the exact Taylor witness check and its source-bound theorem."
+      "standalone_sha256": "3fa7467b36599fffc91f39e67bc5797284da25126ad1f6d731da13f300ce8d41"
     },
     "lean/GeoLean/Wire/Scientific/Roots/ProofConstruction.lean": {
       "source": "research/semantic-bridge/scientific-roots/ProofConstruction.lean",
       "upstream_sha256": "ea3cf525fc94a868942e7173afa70cfb7647c7bc83510299a9c9817880d5cd0a",
-      "standalone_sha256": "aa2cf504d8e9e4bbf661b2e0f863a7daf611453610a0b098470812fb731f7e4b",
-      "adaptation": "Share the verifier-owned graph recursion between primitive and method dispatch. Build premise proofs once in a checked dependency order for source-proved replay."
+      "standalone_sha256": "aa2cf504d8e9e4bbf661b2e0f863a7daf611453610a0b098470812fb731f7e4b"
     },
     "lean/GeoLean/Wire/Scientific/Roots/RootComposition.lean": {
       "source": "research/semantic-bridge/scientific-roots/RootComposition.lean",
@@ -3504,8 +3375,7 @@
     "lean/GeoLean/Wire/Scientific/Roots/SelectedRoot.lean": {
       "source": "research/semantic-bridge/scientific-roots/SelectedRoot.lean",
       "upstream_sha256": "a7797d506ba0eb7a255ac0b5b6c6cdd8a9777a084afaf8ec87e89d37b8abb693",
-      "standalone_sha256": "3a4b8b06915ab380e2e1da619a68d96f33aca7584ce80de1ad2acfc96f88d825",
-      "adaptation": "Accept a proven original-byte decoder equality and recheck typed root selection."
+      "standalone_sha256": "3a4b8b06915ab380e2e1da619a68d96f33aca7584ce80de1ad2acfc96f88d825"
     },
     "lean/GeoLean/Wire/Scientific/Scalars.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificScalars.lean",
@@ -3520,14 +3390,12 @@
     "lean/GeoLean/Wire/Scientific/TermWire.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificTermWire.lean",
       "upstream_sha256": "9302ca5e16788f5c001358ae924f198810b4b150d2208779020b40be04cfabd3",
-      "standalone_sha256": "dd7f5c9a520e3df637a85bc2c216c4de2cbcb9dd02774a0ee314ba3206fca331",
-      "adaptation": "Prove exact wire typing acceptance and decoding fuel adequacy. Prove that unregistered call symbols fail closed. Prove executable information-flow preservation."
+      "standalone_sha256": "dd7f5c9a520e3df637a85bc2c216c4de2cbcb9dd02774a0ee314ba3206fca331"
     },
     "lean/GeoLean/Wire/Scientific/Terms.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificTerms.lean",
       "upstream_sha256": "8991ddb275d99c6e286a58e9ee082e45a966b408b1178cc0b519f1e1370190e2",
-      "standalone_sha256": "f550d3478f07f3820cf94376ad752c677bfe84f128595f4244a60adab3dccf04",
-      "adaptation": "Prove executable information-flow preservation."
+      "standalone_sha256": "f550d3478f07f3820cf94376ad752c677bfe84f128595f4244a60adab3dccf04"
     },
     "lean/GeoLean/Wire/Scientific/TypeWire.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificTypeWire.lean",
@@ -3557,8 +3425,7 @@
     "lean/GeoLeanExamples.lean": {
       "source": "scicert/proofs/Examples.lean",
       "upstream_sha256": "259f9a478dda0078a26ad1bd8ae1b742ba2802ff714da525fb18a34b4144091e",
-      "standalone_sha256": "82c91c4cebf97faa10a601012bb36f67c816a5ccb78f275a54b5bc1842bfaf8b",
-      "adaptation": "Expose the selected-root graph proof and fixture modules in Lake targets. Compile scientific typing and information flow fixtures under Lake. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus."
+      "standalone_sha256": "82c91c4cebf97faa10a601012bb36f67c816a5ccb78f275a54b5bc1842bfaf8b"
     },
     "lean/GeoLeanExamples/Bernoulli.lean": {
       "source": "scicert/proofs/Examples/Bernoulli.lean",
@@ -3578,8 +3445,7 @@
     "lean/GeoLeanExamples/Statistical.lean": {
       "source": "scicert/proofs/Examples/Statistical.lean",
       "upstream_sha256": "5598aa5265c381830a888f8b9e622a8e2b65e901fedb6239d1fa5e1afc3ead12",
-      "standalone_sha256": "187f8662b38f7d635cc0b2a13990118803c1d060f8a92b8639bc587b0dfb4e7e",
-      "adaptation": "Build the standalone continuous bounded-IID and power-law rare-event reference modules with the statistical examples. Also build the continuous predictable-variance stopping reference. Build the continuous shared-score split-conformal reference with the statistical examples. Build the complete-execution shifted continuous reference. Share typed statistical program reference traces with the streaming result fixtures."
+      "standalone_sha256": "187f8662b38f7d635cc0b2a13990118803c1d060f8a92b8639bc587b0dfb4e7e"
     },
     "lean/GeoLeanExamples/Wire/Graph/GenerationTests.lean": {
       "source": "research/semantic-bridge/reference-graph/GenerationTests.lean",
@@ -3734,8 +3600,7 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "8e7a7d433aef6bf8108f6c92d1d341b4db45097c526ad71751319b28236aa8ac",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters. Check that risk selection preserves source membership and unique events. Bind the selected formal root to the full requested statement bytes. Audit original-byte selected FEM continuum enclosures and transfer to unequal-step dynamics. Expose and audit original-source composition of the registered FEM forcing and trajectory. Audit shared-date covariance and the conditional original-input observation theorem. Audit the original-byte forward coverage, continuous posterior, global dual, and guarded UQ profile and scope theorems. Audit the two-world observation compatibility and identified target warrants. Audit the matched study inputs, registered confirmation support and point warrant. Audit the registered fixed-count joint confirmation results. Audit the fixed-count campaign lineage and replay theorems. Audit the dependence-safe joint coverage and the retained adaptive certificate. Audit the controlled-study root binding, required edges and composition. Audit original solver replay and its computed algebraic radius. Audit the composed proof-program source, hash binding and root soundness. Audit the original-input and conclusion theorems for active assumption receipts. Audit original graph soundness, completeness, and object-order independence. Audit original canonical source meaning, ingress agreement and digest preimages. Audit compositional document limits and the structural proposition refactor."
+      "standalone_sha256": "8e7a7d433aef6bf8108f6c92d1d341b4db45097c526ad71751319b28236aa8ac"
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",
@@ -3745,8 +3610,7 @@
     "tests/lean/accept/CanonicalEncodingTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalEncodingTests.lean",
       "upstream_sha256": "20557a285b29253eb79085ba9b2724fd89b69336c0b9cad9f0a751184e106083",
-      "standalone_sha256": "6e6b578d590e136a923de0ddea1f054065a59b297a4fa2bc6ec629fec31f1c79",
-      "adaptation": "Renamed owned modules and checked both exact digest preimage domains."
+      "standalone_sha256": "6e6b578d590e136a923de0ddea1f054065a59b297a4fa2bc6ec629fec31f1c79"
     },
     "tests/lean/accept/LogicalSemantics.lean": {
       "source": "lean/tests/accept/LogicalSemantics.lean",
@@ -3755,8 +3619,7 @@
     },
     "tests/lean/accept/RegisteredFEMInputs.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "52723b3ab07a29d64d9b4b85d491360331525923f7ffc746cae90f69ad4bc167",
-      "adaptation": "Replay the exact frozen SciCert forcing and sampling registrations and reject a zero-gain mutation."
+      "standalone_sha256": "52723b3ab07a29d64d9b4b85d491360331525923f7ffc746cae90f69ad4bc167"
     },
     "tests/lean/accept/ScientificComposition.lean": {
       "source": "lean/tests/accept/ScientificComposition.lean",

@@ -13,7 +13,7 @@ private def selected : Selection :=
      "sha256:651a65cce81a0384d81ceaf00cfb05c61f5e50d3704a64565e7996528bd05a3c"]⟩, .localDecisionVerified, .setValued⟩
 
 private def original : List UInt8 :=
-  (include_str "../../../release/formal-handoffs/GL-W46-LANG01/fixtures/adopted-censored.json").toUTF8.data.toList
+  (include_str "../../fixtures/scientific_layer_receipt/adopted-censored.json").toUTF8.data.toList
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 8000000 in

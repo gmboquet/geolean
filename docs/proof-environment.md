@@ -38,7 +38,8 @@ python3 tools/replay_bounded_iteration.py --bundle "$BUNDLE" \
 The resulting directory contains each exact source, its retained reference,
 the GeoLean proof input and compiled object, and a report. The report records
 the fresh kernel checks and the rejection of changed source and an incorrect
-execution result. This procedure covers the fixed original-source fixtures.
+execution result. The [retained replay inputs](../tests/fixtures/upstream_replay/README.md)
+contain the fixture sources and identify the historical archive.
 
 Replay the retained typed mathematical method corpus using the pinned Lake
 project.
@@ -101,7 +102,6 @@ executable verifier. The same run confirms all seven original graph
 selections with independently measured object hashes and refuses a wrong
 hash. `confirmedReceiptSource` connects that confirmation to the checked
 receipt for the same selected root.
-[W07 formal handoff](../release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json)
 
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 
@@ -231,7 +231,6 @@ of zero and a uniform-law objective of `-1/12`. The kernel refuses a zero
 normalizer lower bound, a stale likelihood digest, and an endpoint-only
 dual with a negative residual at the interior vertex.
 Candidate applications supply their own likelihood and moment evidence.
-
 
 `GeoLean.UQ.PartitionedDualSource.replay` checks a bounded request, an
 ordered piecewise quadratic model, the fixed affine moment class, a
@@ -602,7 +601,7 @@ and warrants the model-conditional target `4`. A fixed change makes both
 worlds compatible and warrants the enclosure `[3, 4]`. The same change
 with the stale point publication is refused. The fixture also checks the
 empty-world decision, reuse of a fitting source and an unsupported causal
-claim. This verifies the two-world method for `GL-W47-A02`. The controlled
+claim. This verifies the two-world method for the retained inputs. The controlled
 study needs its own registered forward and inverse publications.
 
 ## Registered study identification
@@ -682,8 +681,6 @@ and the frozen experiment has 256 rows per campaign. The retained report records
 20 successes and the diagnostic interval `[1785775523/2147483648, 1]`.
 Independent tape custody, the acquisition law and the source-bound
 enclosures of the shared-FEM candidate remain separate obligations.
-[Retained replay record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-joint-confirmation.json)
-· [Original study evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-campaign-evidence.json)
 
 ## Shared-history word law
 
@@ -700,7 +697,6 @@ the full word sequence. A failed slot contributes its full support band.
 The fixture checks this arithmetic on 256 synthetic slots. A candidate
 claim also requires the selected witnessed outcomes, posterior and
 scientific reference bounds.
-[Shared-history method and fixture audit](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-shared-history-word-law.json)
 
 ## Retained fixed-count campaign lineage
 
@@ -742,10 +738,6 @@ removes the corresponding completed reward. The replay establishes
 declared-scope record consistency. Independent recorder and chronology
 approval, acquisition and RNG provenance, and the current shared-FEM
 candidate's ledger remain open.
-[Replay record](../release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json)
-· [Archived attestation replay](../release/formal-handoffs/GL-W49-E2E01/local-archived-attestations.json)
-· [Protected feedback boundary](../release/formal-handoffs/GL-W49-E2E01/local-protected-feedback-boundary.json)
-· [Witnessed campaign chronology](../release/formal-handoffs/GL-W49-E2E01/local-witnessed-chronology.json)
 
 ## Witnessed confirmation words
 
@@ -764,7 +756,6 @@ to the word, order, unavailable slot, unopened head and reward identity.
 The host verifies the signed transcript, ledger chain and SHA-256
 identities. Statistical independence and calibration of the word source
 remain scientific premises.
-[Confirmation word replay evidence](../release/formal-handoffs/GL-W49-E2E01/local-confirmation-words.json)
 
 To replay a selected witnessed publication, supply its four original file
 digests, the authorized word-source approval file and digest, and the
@@ -788,7 +779,6 @@ file. It recomputes each exact outcome digest from the original fields and
 matches it to the signed terminal reward before calling Lean. The receipt
 records original and projection digests, the witness position and the
 replayed confirmation and unavailable counts.
-[Signed fixture intake evidence](../release/formal-handoffs/GL-W49-E2E01/local-witnessed-original-intake.json)
 
 For combined coverage replay, add the independently selected execution
 protocol and the digest of `risk_allocation_and_native_coverage.json` in
@@ -808,7 +798,6 @@ checks the total reported bound of at least `19/20` under the declared
 product law and scientific enclosure premises. The signed local fixture
 contains 256 confirmation slots. Candidate-specific identification,
 acquisition and joint-risk evidence remain prerequisites for the handoff.
-[Combined replay evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-witnessed-statistics.json)
 
 ## Shared-study coverage binding
 
@@ -829,7 +818,6 @@ The local fixture verifies the original-source matching rules. The coverage
 theorem uses those matched posterior and physical reference rows under the
 declared product law. A released candidate requires the current original
 publications and upstream handoffs.
-[Shared-study binding audit](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-shared-study-coverage.json)
 
 To replay the original shared study and witnessed coverage together, run
 the following command from the GeoLean root. Select the inventory, request,
@@ -861,7 +849,6 @@ input identities, measured environment and named axiom audits. The retained
 development inputs exercise stale identification and kernel refusal of an
 incomplete study. Candidate acceptance requires the selected SciCert coverage
 publication and its upstream handoffs.
-[Owned coverage replay](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-owned-shared-study-coverage.json)
 
 ## Joint risk under adaptation
 
@@ -889,7 +876,6 @@ unit-interval procedure and proves its original `7/16` lower bound.
 The controls reject a substituted law and theorem name. Applying the
 theorem to an actual study requires the candidate's procedure, law and
 event evidence, including evidence for each marginal bound.
-[Joint-risk proof and replay record](../release/formal-handoffs/GL-W44-A04/local-joint-risk.json)
 
 ## Controlled study proof graph
 
@@ -917,7 +903,6 @@ the original `native_graph.json` at SciCert commit
 nodes cover individual targets and carry empty dependency lists. The archived
 graph fails the eight-branch binding. The proof fixture and archive replay
 leave the current candidate's branch proofs and scientific composition open.
-[Graph binding and archive record](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
 
 For exact file binding, replay through `GeoLean.Proof.ControlledStudyOriginals`
 with the verifier's independently selected graph and root request digests,
@@ -938,7 +923,6 @@ The fixture exercises a fixed preimage table, including an unselected object
 change that keeps the selected graph traversable. The candidate handoff
 requires a verifier-owned digest provider, fresh proof files for every
 branch and the candidate's scientific rule and premises.
-[Original-file replay evidence](../release/formal-handoffs/GL-W48-E2E01/local-original-proof-files.json)
 
 The first scientific composition rule is
 `GeoLean.Proof.ControlledStudyCoverage.registered_pair_coverage`. It recovers
@@ -953,8 +937,6 @@ forward terminal enclosures at the registered terminal time.
 "$LAKE" build +GeoLean.Proof.ControlledStudyCoverage
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/SharedStudyCoverage.lean
 ```
-
-[Paired fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-paired-fitted-coverage.json)
 
 `GeoLean.Proof.ControlledStudyTerminal.checkPair` replays both fitted
 trajectories under the registered FEM forcing and compares their terminal
@@ -973,9 +955,6 @@ coherent physical bounds and the original root request.
 "$LAKE" build +GeoLean.Proof.ControlledStudyTerminal
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ControlledStudyTerminal.lean
 ```
-
-[Terminal coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-original-terminal-coverage.json)
-· [Affine terminal refinement](../release/formal-handoffs/GL-W48-E2E01/local-affine-terminal-refinement.json)
 
 The coupled forward alternative uses
 `GeoLean.Dynamics.E2ECoupledForwardTerminals.projectOriginal`. It reads the
@@ -999,7 +978,6 @@ For the retained development command, stage the six files from the
 registered FEM archive plus `execution-protocol.json` from the retained
 forward selection and `alignment.json` from the shared-age fixture. Verify
 the exact digest roster in the replay record before running the command.
-[Coupled projection and original pins](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-projection.json)
 
 ### Witnessed coverage for the coupled projection
 
@@ -1022,7 +1000,6 @@ The fixture decodes a local procedure and changes one forcing or terminal
 field at a time. Candidate replay still requires the selected forward
 publication, coupled statistical producer, and original fitted posterior
 and composed root handoffs.
-[Coupled coverage development record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-forward-coverage.json)
 
 ### Coverage of the original fitted trajectories
 
@@ -1040,7 +1017,6 @@ or paired with a changed horizon. The execution and posterior selection
 comparisons use local controls. Completing the selected graph requires the
 released originals for both fitted histories, the compatible coupled
 statistical procedure and the other candidate branch proofs.
-[Coupled fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-coupled-fitted-coverage.json)
 
 ### Published coupled forward rows
 
@@ -1067,8 +1043,6 @@ law and the authorized graph originals.
   "$ORIGINALS" "$ALIGNMENT_PIN" "$REGISTRATION_PIN" "$AFFINE_PIN" "$RETAINED_FORWARD"
 ```
 
-[Coupled forward report evidence](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-publication.json)
-
 ### Coupled publication preflight before outcome access
 
 `CoupledStudyCoverage.preparePublished` takes the execution and procedure
@@ -1086,7 +1060,6 @@ bytes and the independently selected study files and Lean installation.
 Retain its proof receipt, then return `True` to permit the statistics
 and outcome reads. A failed proof stops the read. The local controls use
 a signed development study and leave the authorized candidate route open.
-[Preflight verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-publication-preflight.json)
 
 The owned entry point is
 `geolean.core.shared_study_coverage_native.replay_coupled`. Pass the
@@ -1101,7 +1074,6 @@ and can be checked on its own. On acceptance the destination contains
 `Preflight.lean`, `Preflight.olean`, `Proof.lean`, `Proof.olean`, a
 joint `report.json`, and `handoff.json`. Candidate use requires the authorized coupled study
 selection and its original publications.
-[Owned coupled verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-owned-coupled-coverage.json)
 
 For independent verification, call the same entry point with
 `handoff_directory` and the externally selected SHA-256 of its
@@ -1113,7 +1085,6 @@ environment and coupled recipe independently. The verifier regenerates
 the proof sources and measures the retained producer files after the new
 kernel checks. Each host retains its own objects. The independent receipt
 records the producer manifest digest as `verified_handoff_sha256`.
-[Independent handoff verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-coverage-handoff.json)
 
 ### Request-bound coupled coverage root
 
@@ -1144,7 +1115,6 @@ The local fixture uses a small request interpreter and a preimage table
 to exercise the request and original-role checks. The selected candidate
 handoff requires the authorized `E2E-COMPOSE` originals and candidate
 proofs.
-[Coupled root evidence](../release/formal-handoffs/GL-W48-E2E01/local-coupled-root.json)
 
 ## Original canonical JSON bytes
 
@@ -1169,7 +1139,6 @@ The formal handoff pins the GeoLean revision, compiler, fixture object,
 named axiom audit and retained SciCert input digests.
 The installed SciCert CLI and API and the cross-platform release replay use
 the candidate and environment inputs from the SciCert plan.
-[W02 formal handoff](../release/formal-handoffs/GL-W02-A01/canonical-source-handoff.json)
 
 ## Original typed object graphs
 
@@ -1183,7 +1152,7 @@ envelope bytes with the historical `scicert-core/0.2` domain.
 ```sh
 "$LAKE" build +GeoLean.Wire.Graph.ConfirmedRoot
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ConfirmedGraph.lean
-"$LAKE" env lean -j 1 --tstack=65536 release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/support/CanonicalGraphCompatibility.lean
 ```
 
 The fixture reconstructs the eight pinned W03 packets byte for byte and
@@ -1195,7 +1164,6 @@ the graph envelope and the selected root's dependencies. The packet's
 scientific claim and any detached attachment bytes have their own checks.
 The cyclic wire case is refused by GeoLean's root witness check. The
 retained SciCert transcript reports a hash mismatch for the same packet.
-[W03 formal handoff](../release/formal-handoffs/GL-W03-A01/confirmed-graph-handoff.json)
 
 ### Exact statement requests
 
@@ -1220,7 +1188,6 @@ exact statement and proof. The host measures each original object
 preimage and rejects a mismatched digest. The retained attachment references
 are carried in the graph. Attachment-byte custody and installed SciCert
 validation require their own evidence.
-[W06 formal handoff](../release/formal-handoffs/GL-W06/exact-method-handoff.json)
 
 ### Original variational targets and worlds
 
@@ -1240,7 +1207,6 @@ and denotation digests, model lookup, typed output map and independent
 world approval. The fixture uses a mathematical zero-form model and a
 local approval predicate. Physical interpretation of a selected model
 and world requires independently approved originals.
-[Original target and world replay](../release/formal-handoffs/GL-W38-A02/local-original-target-and-world.json)
 
 ### Original model transport
 
@@ -1259,7 +1225,6 @@ and an injective scalar conversion on the original target set. The local
 fixture uses an identity state map and doubles the output. Its approvals
 are fixture inputs. Physical calibration and applicability still require
 independently approved originals for the selected installed pair.
-[Original transport replay](../release/formal-handoffs/GL-W38-A03/local-original-model-transport.json)
 
 ### Original affine chart rectangles
 
@@ -1277,7 +1242,6 @@ region and field pair, with actual operator and covector correspondence
 and image integrability. Both original fixtures exercise these proofs
 with locally matched fields. Installed physical applicability requires
 independently approved originals.
-[Original physical chart replay](../release/formal-handoffs/GL-W38-A05/local-original-chart-rectangles.json)
 
 ### Original temporal averages
 
@@ -1295,7 +1259,6 @@ is `9` and the uniform mean is `7`. Conversion from BP to years CE
 preserves the same approval and actual difference. The verifier resolves
 the original point identity and supplies independent approval and loss
 evidence for an installed case.
-[Original temporal average replay](../release/formal-handoffs/GL-W38-SCI01/local-original-temporal-average.json)
 
 ## Original composed proof programs
 
@@ -1349,7 +1312,6 @@ transformed residual bound of `9/10`. The IEEE control adds exact binary64
 encoding of the dominance residual bound and rejects an altered upper
 encoding. Physical error channels, large sparse capacity, and current
 candidate qualification remain separate obligations.
-[Solver replay record](../release/formal-handoffs/GL-W41-A01/local-solver-replay.json)
 
 For the fixed W09 SPD system, run the standalone original-byte fixture
 with the same pinned toolchain.
@@ -1369,13 +1331,10 @@ The audited asymmetric and non-dominant variants have squared residuals of
 `53/256` and `13/64` respectively. Both satisfy the unchanged Euclidean
 upper bound of `1/2`. The audit records the original and changed packet
 and request digests, the upstream CSR proof and the compiled declarations.
-[Scoped W09 audit](../release/formal-handoffs/GL-W09-A01/local-scoped-audit.json)
-· [W09 formal handoff](../release/formal-handoffs/GL-W09-A01/spd-residual-handoff.json)
 
 The W08 handoff replays the signed IEEE and exact CSR fixtures and checks
 that the CSR is read from the same original value admitted by W02. Its
 record includes the signed words, exact rational values and input digests.
-[W08 formal handoff](../release/formal-handoffs/GL-W08-A01/exact-arrays-handoff.json)
 
 The development command resolves the archived inverse inputs and checks
 the forward publication on the exact same execution protocol. It refuses
@@ -1401,7 +1360,6 @@ Both the pointwise and report paths refuse support that excludes either
 output. A narrowed fallback is refused even when its aggregate is
 recomputed. The sealed flag is checked as part of the recorded arithmetic.
 Run provenance and installed SciCert qualification have separate gates.
-[W10 formal handoff](../release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json)
 
 ### Fixed-count product Bernoulli coverage
 
@@ -1421,7 +1379,6 @@ coverage rule refuses the changed obligation. The kernel fixture proves
 the corresponding guarantees for every conforming trace under the
 specified product law. Field sampling and installed SciCert validation
 require separate evidence.
-[W11 formal handoff](../release/formal-handoffs/GL-W11-A01/bounded-mean-handoff.json)
 
 ### Exact Taylor witnesses
 
@@ -1436,7 +1393,6 @@ of `10000`, support `[0, 1/2]` and radius `407/50000`, and checks the
 failure budget `1/100`. The checker also confirms the degree-three
 partial sum `79/48` at `1/2` and refuses negative arguments, inflated
 lower bounds, insufficient degree and degree outside the profile.
-[W12 formal handoff](../release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json)
 
 ### Event risk and realized intervals
 
@@ -1452,7 +1408,6 @@ and refuses inconsistent risk metadata. The kernel fixture proves that the
 checked interval `[3/4, 5/4]` misses the mean `1/4` on a draw of probability
 `1/4`. The handoff pins the exact original packet, compiled objects,
 reproduced upstream records and five expected Lean type errors.
-[W13 formal handoff](../release/formal-handoffs/GL-W13/event-risk-handoff.json)
 
 ## Registered affine posterior
 

@@ -29,17 +29,17 @@ private def selected : Selection where
   protectedConfirmation := "sha256:6e5c296bce8cbcdd3153562c8feb46d923fe57c509d903f4525acd083452b15a"
 
 private def originals : Documents where
-  request := ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-E2E01/fixtures/request.json"),
+  request := ⟨raw (include_str "../../fixtures/frozen_e2e_producer/request.json"),
     "sha256:4fde9a377816f5899ac11a2faa9a556bd26d91516346d11f1de0779bc4986ed9"⟩
-  base := ⟨⟨raw (include_str "../../../release/formal-handoffs/GL-W51-E2E01/fixtures/base-source.json"),
+  base := ⟨⟨raw (include_str "../../fixtures/frozen_e2e_producer/base-source.json"),
     "sha256:55fbb62d6e6984104f059f630c638113c395c65f46d7c358e851bfc26d3e2f94"⟩,
-    ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-E2E01/fixtures/base-seed_stream.json"),
+    ⟨raw (include_str "../../fixtures/frozen_e2e_producer/base-seed_stream.json"),
     "sha256:61f5255766782ad70fea775cd0c8b407b20abd11485affa55423d90eef659ea1"⟩,
-    ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-E2E01/fixtures/base-samples.json"),
+    ⟨raw (include_str "../../fixtures/frozen_e2e_producer/base-samples.json"),
     "sha256:529a43271ea0dc39b54d1ebd013a0d2ed9c5d0d123e2207681bc27d6bba8f732"⟩,
-    ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-E2E01/fixtures/base-producer_output.json"),
+    ⟨raw (include_str "../../fixtures/frozen_e2e_producer/base-producer_output.json"),
     "sha256:d5bb8ef551855dffe2a6f1d7da890ca8fce36d01cffb58f898ac638ba063fe8d"⟩,
-    ⟨raw (include_str "../../../release/formal-handoffs/GL-W51-E2E01/fixtures/base-reference_output.json"),
+    ⟨raw (include_str "../../fixtures/frozen_e2e_producer/base-reference_output.json"),
     "sha256:5ea337c872656a9f4ac55af71b7f074599e3fe519695ca661ec5c20a7dc5fa4c"⟩⟩
 
 private inductive Outcome where

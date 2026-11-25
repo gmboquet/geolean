@@ -1,7 +1,6 @@
 """Exercise the signed publication reader with the closed feedback proof's file roles."""
 
 from pathlib import Path
-from tarfile import open as open_archive
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
@@ -19,19 +18,14 @@ from test_water_carbon_signed_inputs import Packet, tagged
 from tools.replay_water_carbon_feedback import replay_candidate
 
 
-_FIXTURE = (Path(__file__).resolve().parents[1] / "release/formal-handoffs/GL-L-WATER-CARBON" /
-            "feedback-closed-file-claim-native-evidence.tar.gz")
+_FIXTURE = Path(__file__).resolve().parent / "fixtures/water_carbon_signed_feedback"
 _CONTROLS = {"water": "receiving-water-volume", "carbon": "dissolved-carbon-stock"}
 _CASES = {"baseline": "baseline", **_CONTROLS}
 
 
 def _proof_fixture():
-    with open_archive(_FIXTURE) as archive:
-        def read(member):
-            with archive.extractfile("positive/" + member) as stream:
-                return stream.read()
-
-        return {role: read(f"originals/{role}.json") for role in ROLES}, read("claim.json")
+    originals = {role: (_FIXTURE / "originals" / f"{role}.json").read_bytes() for role in ROLES}
+    return originals, (_FIXTURE / "claim.json").read_bytes()
 
 
 def _add_workload(packet, originals, pins, variant):

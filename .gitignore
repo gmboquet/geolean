@@ -7,3 +7,21 @@ __pycache__/
 build/
 dist/
 .DS_Store
+
+# Local planning, review notes, and generated handoff evidence.
+/AGENTS.md
+/docs/work-plan.md
+/docs/work-plan/
+/docs/internal/
+/docs/notes/
+/internal/
+/notes/
+/scratch/
+/provenance/scicert-plan/
+/provenance/scicert-formal-task-handoffs.json
+/release/formal-handoffs/
+/archive/
+/tools/work_plan.py
+/tests/test_work_plan_dependencies.py
+/tests/fixtures/bounded_mean/fixed-coverage-*-v1.json
+/tests/fixtures/e2e_shared_age/identification/selection.json

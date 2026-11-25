@@ -1,6 +1,12 @@
 # GeoLean
 
+<img src="docs/assets/logos/geolean-logo.png" alt="GeoLean logo" width="440">
+
 GeoLean is a Lean 4 library for formal verification of scientific computations and claims. It provides definitions and theorems for numerical error, finite element methods, coupled dynamics, probability, uncertainty, and the correspondence between computational source and mathematical claims. The corresponding assumptions appear in the Lean statements.
+
+The [GeoLean tutorial](docs/guide.md) starts with a Lean conservation proof
+and follows a geoscience study through numerical verification, uncertainty,
+observation-based validation, and replay.
 
 ## Build and check
 
@@ -12,15 +18,53 @@ lake build
 python3 tools/check_lean.py
 ```
 
-The cache command fetches precompiled Mathlib dependencies and the upstream ProofWidgets release. Lake can also build the dependencies from source. The check command requires Python 3.11 or later. It builds the library and examples, checks valid proofs, confirms rejection of deliberately invalid proof attempts, and audits the named declarations in [AxiomAudit.lean](tests/lean/AxiomAudit.lean). Run the Python runtime tests with `python3 -m pytest`.
+The cache command fetches precompiled Mathlib dependencies and the upstream ProofWidgets release. Lake can also build the dependencies from source. The check command requires Python 3.11 or later. It builds the library and examples, checks valid proofs, confirms rejection of deliberately invalid proof attempts, and audits the named declarations in [AxiomAudit.lean](tests/lean/AxiomAudit.lean).
+
+Install `pytest` and `cryptography` to run the Python runtime tests with
+`python3 -m pytest -q tests`.
+
+## CI and source delivery
+
+The [GitLab pipeline](.gitlab-ci.yml) runs the Lean proof and axiom checks
+and the Python runtime suite on branch pushes and merge requests. It uses the
+Lean version in [lean-toolchain](lean-toolchain).
+
+A version tag such as `v0.1.0` runs both checks before publishing a source
+archive to the project's GitLab Package Registry under `geolean`. The
+archive is built from the exact tagged Git tree. The publishing job also
+retains the archive and its SHA-256 checksum as job artifacts. The pipeline
+uses a Linux container runner and the project's Package Registry.
+
+## Lean reference
+
+The [docbuild project](docbuild/lakefile.toml) inherits the root Lean 4.24.0
+toolchain, shares the root dependency directory, and pins `doc-gen4` in its
+own Lake manifest. Building `doc-gen4` requires a C compiler on macOS and
+Linux. From the repository root, generate the reference for `GeoLean` and
+its transitive imports.
+
+```sh
+lake exe cache get
+DOCGEN_SRC=file lake -d docbuild build GeoLean:docs
+python3 -m http.server --bind 127.0.0.1 --directory docbuild/.lake/build/doc 8000
+```
+
+Open [the local reference](http://127.0.0.1:8000/) to browse and search the
+generated pages. `DOCGEN_SRC=file` generates local source URLs and works in a
+checkout without a GitHub `origin`. The documentation target follows the
+[standalone import list](lean/GeoLean.lean).
+
+After changing the root dependency lock, refresh the documentation manifest
+with `MATHLIB_NO_CACHE_ON_UPDATE=1 lake -d docbuild update geolean`. When
+upgrading Lean, also update the `doc-gen4` pin and refresh both dependencies
+with `MATHLIB_NO_CACHE_ON_UPDATE=1 lake -d docbuild update geolean doc-gen4`.
 
 ## Source
 
 - [Lean library](lean/GeoLean.lean) and [examples](lean/GeoLeanExamples.lean)
 - [Proof fixtures](tests/lean) and [additional theorem examples](tests/fixtures)
 - [Proof environment and replay](docs/proof-environment.md)
-- [GeoLean work plan](docs/work-plan.md)
-- [Source provenance](archive/README.md)
+- [Source provenance](provenance/source.json)
 
 `import GeoLean` loads the standalone core. The `lean/GeoLean/` tree also includes the upstream research modules. Import those individually as needed. [The research import list](lean/GeoLean/Research.lean) preserves the full upstream selection, which contains work-in-progress proofs with known elaboration errors.
 

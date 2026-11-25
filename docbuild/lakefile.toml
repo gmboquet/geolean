@@ -1,0 +1,13 @@
+name = "geolean-docs"
+reservoir = false
+packagesDir = "../.lake/packages"
+
+[[require]]
+name = "geolean"
+path = ".."
+
+[[require]]
+name = "doc-gen4"
+scope = "leanprover"
+git = "https://github.com/leanprover/doc-gen4"
+rev = "v4.24.0"

@@ -51,10 +51,12 @@ def replay(bundle, expected, destination, seconds):
         raise ValueError("Replay destination already exists")
     bundle = bundle.resolve()
     data = bundle / "data"
-    source_record = json.loads((ROOT / "provenance/source.json").read_bytes())
-    archive_path = ROOT / source_record["archive"]["path"]
+    provenance = ROOT / "provenance/source.json"
+    provenance_raw = provenance.read_bytes()
+    source_record = json.loads(provenance_raw)
+    archive_path = ROOT / source_record["replay_archive"]["path"]
     archive_sha = file_hash(archive_path)
-    if archive_sha != "sha256:" + source_record["archive"]["sha256"]:
+    if archive_sha != "sha256:" + source_record["replay_archive"]["sha256"]:
         raise ValueError("Retained fixture archive digest mismatch")
     checker_sha = build_identity()
     runner_path = Path(__file__).resolve()
@@ -112,14 +114,16 @@ def replay(bundle, expected, destination, seconds):
                 controls[name] = {"diagnostic": error.diagnostic(), "proof_source_sha256": raw_digest(changed.encode())}
             else:
                 raise RuntimeError(f"Negative control {name} was accepted")
-        if (build_identity() != checker_sha or file_hash(archive_path) != archive_sha
+        if (build_identity() != checker_sha or provenance.read_bytes() != provenance_raw
+                or file_hash(archive_path) != archive_sha
                 or file_hash(runner_path) != runner_sha):
             raise ValueError("Replay source changed during fixture replay")
         report = {
             "format": "geolean-bounded-iteration-fixture-replay/1",
             "scope": "Three retained bounded-iteration fixtures replayed through GeoLean's owned proof runtime",
             "upstream_commit": source_record["upstream_commit"],
-            "upstream_archive_sha256": archive_sha,
+            "upstream_archive_sha256": "sha256:" + source_record["archive"]["sha256"],
+            "replay_archive_sha256": archive_sha,
             "runner_sha256": runner_sha,
             "checker_build": checker_sha,
             "proof_environment": installation.proof_environment.receipt(),
