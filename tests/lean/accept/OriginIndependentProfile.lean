@@ -104,6 +104,22 @@ theorem exact_admitted_consumer_retains_requested_bound :
   | none => simp [result] at present
   | some checked => exact ⟨checked, rfl, checked.checked⟩
 
+theorem original_consumer_replay_retains_every_selected_field :
+    ∃ checked, bindCheckedConsumer exactConsumer exactConsumer originalBoundProof = some checked ∧
+      exactConsumer.consumer = contract ∧
+      exactConsumer.request = ⟨"independent-original-request", 73⟩ ∧
+      exactConsumer.logicalFoundation = ⟨"original-logical-foundation", 79⟩ ∧
+      exactConsumer.answerSlot = ⟨"original-answer-slot", 83⟩ ∧
+      exactConsumer.target = (3, 5) ∧ (3 : Nat) ≤ 5 := by
+  obtain ⟨checked, returned, _⟩ := exact_admitted_consumer_retains_requested_bound
+  have bound : (ProfileAdmission.check hostAuthenticates verifier application approval).bind
+      (fun admitted => admitted.bindProofConsumer denotesBound exactConsumer exactConsumer
+        originalBoundProof) = some checked := returned
+  obtain ⟨admitted, _, accepted⟩ := Option.bind_eq_some_iff.mp bound
+  obtain ⟨sameContract, _, _, _, _, sound⟩ :=
+    admitted.bindProofConsumer_exact denotesBound exactConsumer exactConsumer originalBoundProof accepted
+  exact ⟨checked, returned, sameContract, rfl, rfl, rfl, rfl, sound⟩
+
 theorem original_request_mismatch_refused :
     (bindCheckedConsumer exactConsumer
       {exactConsumer with request := ⟨"independent-original-request", 74⟩}
@@ -145,6 +161,7 @@ theorem proof_consumer_profile_version_mismatch_refused :
 #print axioms missing_host_authentication_refused
 #print axioms neither_origin_admits_each_independent_control
 #print axioms exact_admitted_consumer_retains_requested_bound
+#print axioms original_consumer_replay_retains_every_selected_field
 #print axioms original_request_mismatch_refused
 #print axioms logical_foundation_mismatch_refused
 #print axioms answer_slot_mismatch_refused
