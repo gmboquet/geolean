@@ -81,11 +81,56 @@ theorem missingFinalNewline : stationFromBytes? (bytes frame) = none := by
 theorem unregisteredQuote : stationFromBytes? (bytes "time,t_u\n2020-01-01,\"-8.0\"\n") = none := by
   decide +kernel
 
+private def scopePins : W52PromicePins where
+  manifestDigest := "synthetic-manifest"
+  protocolDigest := "synthetic-protocol"
+  ensembleDigest := "synthetic-ensemble"
+  inventoryDigest := "synthetic-inventory"
+  candidateDigest := "synthetic-candidate"
+  retainedReplayDigest := "synthetic-replay"
+
+private def originalSource (caseId regime manifestDigest : String) :=
+  bytes (r#"{"format":"scicert-w52-pilot-demonstration-source/0.1",
+    "protocol_version":"w52-w46-original-byte-real-demonstration/v2",
+    "inventory_sha256":"synthetic-inventory","candidate_sha256":"synthetic-candidate",
+    "retained_replay_sha256":"synthetic-replay","case_id":""# ++ caseId ++
+    r#"","regime_cell":""# ++ regime ++ r#"","source_manifest_sha256":""# ++ manifestDigest ++ "\"}")
+
+private def criterion := bytes (r#"{"format":"scicert-promice-observation-control-request/1",
+  "manifest":{"sha256":"synthetic-manifest","bytes":"# ++ toString manifest.length ++
+  r#"},"protocol_sha256":"synthetic-protocol","ensemble_sha256":"synthetic-ensemble",
+  "allowances":{"interpretation":"negative-control-zero-extra/v1","unit":"delta_degrees_C",
+    "measurement_uncertainty":"0/1","structural_discrepancy":"0/1","tolerance":"0/1"}}"#)
+
+private def replayScoped (source : List UInt8) :=
+  replayW52Promice? scopePins source criterion execution candidate manifest (bytes (frame ++ "\n")) report {}
+
+theorem registeredScopeRetainsDisagreements :
+    replayScoped (originalSource "FLOODING" "pluvial_fluvial_and_groundwater" "synthetic-manifest") =
+      some [("winter", 2), ("summer", 8)] := by
+  decide +kernel
+
+theorem anotherFloodingRegimeRefused :
+    replayScoped (originalSource "FLOODING" "urban_coastal_and_compound_boundaries" "synthetic-manifest") = none := by
+  decide +kernel
+
+theorem anotherCaseRefused :
+    replayScoped (originalSource "CARBON" "land_soil_vegetation_and_disturbance" "synthetic-manifest") = none := by
+  decide +kernel
+
+theorem registeredScopeRejectsForeignManifest :
+    replayScoped (originalSource "FLOODING" "pluvial_fluvial_and_groundwater" "foreign-manifest") = none := by
+  decide +kernel
+
 #print axioms originalStation
 #print axioms originalDisagreements
 #print axioms changedObservation
 #print axioms duplicateObservation
 #print axioms missingFinalNewline
 #print axioms unregisteredQuote
+#print axioms registeredScopeRetainsDisagreements
+#print axioms anotherFloodingRegimeRefused
+#print axioms anotherCaseRefused
+#print axioms registeredScopeRejectsForeignManifest
 
 end GeoLean.PromiceStationOriginalsFixture
