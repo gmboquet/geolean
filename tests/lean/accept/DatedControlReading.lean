@@ -253,6 +253,31 @@ private def absent : Bool :=
   | some (.ok none) => true
   | _ => false
 
+private abbrev CorrectionRow := ModeReading × List SourceIndex × Corrections × (ℚ × ℚ)
+
+private def originalCorrectionRows (raw : Option Document) : Option (Option (List CorrectionRow)) := do
+  let checked ← replayWith control control (raw.map Document.measured) raw fun readout =>
+    readout.materialModes.map (List.map fun mode =>
+      (mode.reading, mode.registered.sources, mode.registered.terms, mode.materialBand))
+  checked.toOption
+
+private def correctionRowMatches (row : CorrectionRow) (reading : ModeReading) (terms : Corrections)
+    (band : ℚ × ℚ) : Bool :=
+  decide (row.1 = reading) &&
+  decide (row.2.1 = [reading.curve, lab.measured, reservoir.measured, systematic.measured]) &&
+  decide (row.2.2.1 = terms) && decide (row.2.2.2 = band)
+
+#guard (match originalCorrectionRows (some (body [])) with
+  | some (some [alternateRow, primaryRow]) =>
+      correctionRowMatches alternateRow ⟨"alternate", alternateCurve.measured, ⟨3, 3⟩⟩
+        ⟨(5, 6), (50, 60), (-7, -6)⟩ (2940, 2952) &&
+      correctionRowMatches primaryRow ⟨"primary", primaryCurve.measured, ⟨1, 2⟩⟩
+        ⟨(-2, 1), (10, 20), (-3, 4)⟩ (975, 1995)
+  | _ => false)
+#guard (match originalCorrectionRows none with
+  | some none => true
+  | _ => false)
+
 private def materialWitnessRanges (alternateAge primaryAge : ℚ) :
     Option (Option (List (String × (ℚ × ℚ)))) :=
   let raw := body []
@@ -760,6 +785,7 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms MaterialMode.material_ordered
 #print axioms MaterialMode.material_sound
 #print axioms MaterialMode.biasRange_iff
+#print axioms VerifiedDate.projectMode_reading
 #print axioms VerifiedDate.materialModes_readings
 #print axioms DateReadout.depositionModes_material
 #print axioms DepositionMode.deposition_sound
