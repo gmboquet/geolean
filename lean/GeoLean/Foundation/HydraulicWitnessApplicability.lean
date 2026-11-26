@@ -288,8 +288,80 @@ theorem Checked.observed_read_is_prospective {selected originals limits} (checke
   ⟨lt_of_lt_of_le checked.prospective.1 checked.prospective.2.1,
     checked.prospective.2.2.1, checked.prospective.2.2.2⟩
 
+structure R03PreparedRequest where
+  baselineProtocol : String
+  registered : Nat
+  model : String
+  mesh : String
+  equations : String
+  targetMap : String
+  scope : Scope
+
+/-- Read the prospective R03 request carrying an exact baseline protocol pin.
+The host authenticates the request, contracts, charter and formal obligations. -/
+def decodeR03PreparedRequest (value : Value) : Option R03PreparedRequest := do
+  let fields ← object? ["format", "task_id", "phase", "status", "case_id", "regime_cell", "owner",
+    "registered_at", "baseline_protocol_sha256", "formal_contract_sha256", "pilot_contract_sha256",
+    "charter_sha256", "registered_model", "formal_obligations"] value
+  literal? "scicert-formal-proof-request/1" (← field? fields "format")
+  literal? "PROOF-REQUEST-PILOT-FLOODING-R03" (← field? fields "task_id")
+  literal? "prepare" (← field? fields "phase")
+  literal? "PREPARED_SOURCE_SCOPE" (← field? fields "status")
+  literal? "FLOODING" (← field? fields "case_id")
+  literal? "wet_dry_shocks_structures_and_sediment" (← field? fields "regime_cell")
+  literal? "PP02 with method owners" (← field? fields "owner")
+  for key in ["formal_contract_sha256", "pilot_contract_sha256", "charter_sha256"] do
+    let _ ← digestField? fields key
+  let model ← field? fields "registered_model" >>= object?
+    ["model_sha256", "mesh_sha256", "equations_sha256", "target_map_sha256", "scope"]
+  return ⟨← digestField? fields "baseline_protocol_sha256", ← second? fields "registered_at",
+    ← digestField? model "model_sha256", ← digestField? model "mesh_sha256",
+    ← digestField? model "equations_sha256", ← digestField? model "target_map_sha256",
+    ← field? model "scope" >>= decodeScope⟩
+
+structure R03PreparedBaseline (selectedRequest : String) (request baseline : Original) (limits : Limits) where
+  requestValue : Decoded decodeR03PreparedRequest request limits
+  protocol : Decoded decodeProtocol baseline limits
+  request_exact : request.measuredDigest = selectedRequest
+  baseline_exact : requestValue.val.baselineProtocol = baseline.measuredDigest
+  context_exact : requestValue.val.registered = protocol.val.registered ∧
+    requestValue.val.model = protocol.val.inputs.model ∧ requestValue.val.mesh = protocol.val.inputs.mesh ∧
+    requestValue.val.scope = protocol.val.context.scope
+
+/-- Bind the prepared request to the measured original protocol before the
+run and witness checks. Original digests come from the independent selector. -/
+def bindR03PreparedBaseline? (selectedRequest : String) (request baseline : Original) (limits : Limits) :
+    Option (R03PreparedBaseline selectedRequest request baseline limits) := do
+  let req ← (readOriginal decodeR03PreparedRequest request limits .endpointRejected).toOption
+  let protocol ← (readOriginal decodeProtocol baseline limits .protocolRejected).toOption
+  if exactPins : request.measuredDigest = selectedRequest ∧ req.val.baselineProtocol = baseline.measuredDigest ∧
+      req.val.registered = protocol.val.registered ∧ req.val.model = protocol.val.inputs.model ∧
+      req.val.mesh = protocol.val.inputs.mesh ∧ req.val.scope = protocol.val.context.scope then
+    some ⟨req, protocol, exactPins.1, exactPins.2.1, exactPins.2.2⟩
+  else none
+
+/-- The later checked run uses the same original protocol, model and
+support as the prospective request. -/
+theorem R03PreparedBaseline.applies_to_checked_run {selectedRequest request selected originals limits}
+    (binding : R03PreparedBaseline selectedRequest request originals.protocol limits)
+    (checked : Checked selected originals limits) :
+    binding.requestValue.val.baselineProtocol = selected.protocol ∧
+      binding.requestValue.val.registered = checked.protocol.val.registered ∧
+      binding.requestValue.val.model = checked.endpoint.val.model ∧
+      binding.requestValue.val.mesh = checked.endpoint.val.mesh ∧
+      binding.requestValue.val.scope = checked.witness.val.scope := by
+  have same := Option.some.inj (binding.protocol.property.symm.trans checked.protocol.property)
+  have context := binding.context_exact
+  rw [same] at context
+  exact ⟨binding.baseline_exact.trans checked.exact_originals.1, context.1,
+    context.2.1.trans checked.request_exact.1.symm,
+    context.2.2.1.trans checked.request_exact.2.1.symm,
+    context.2.2.2.trans ((congrArg Context.scope checked.request_exact.2.2.1).symm.trans
+      checked.witness_exact.2.2.symm)⟩
+
 #print axioms Decoded.original_bytes
 #print axioms Checked.applies_to_endpoint
 #print axioms Checked.observed_read_is_prospective
+#print axioms R03PreparedBaseline.applies_to_checked_run
 
 end GeoLean.Foundation.HydraulicWitnessApplicability
