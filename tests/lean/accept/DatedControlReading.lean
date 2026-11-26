@@ -4,6 +4,7 @@ import Lean.Data.Json
 namespace GeoLean.DatedControlReadingFixture
 
 open GeoLean.General (SourceIndex)
+open GeoLean.General.TemporalTargetSource (Axis)
 open GeoLean.Statistics.ChronologyOriginals (RegisteredSample)
 open GeoLean.Validation.DatedControls
 open GeoLean.Validation.SharedBiasOriginals (Document)
@@ -81,18 +82,62 @@ private def modeBasis (name : String) (curve : Document)
   Json.mkObj [("id", .str name), ("curve", reference curve.measured), ("laboratory", correction lab laboratory),
     ("reservoir", correction reservoir reservoirBias), ("systematic", correction systematic systematicBias)]
 
-private def basisFor (tag name : String) (specimen : SourceIndex) (timeAxis : Json := axis "reverse") :=
+private def basisModes :=
+  #[modeBasis "primary" primaryCurve ("-2/1", "1/1") ("10/1", "20/1") ("-3/1", "4/1"),
+    modeBasis "alternate" alternateCurve ("5/1", "6/1") ("50/1", "60/1") ("-7/1", "-6/1")]
+
+private def basisFor (tag name : String) (specimen : SourceIndex) (timeAxis : Json := axis "reverse")
+    (modes : Array Json := basisModes) (issuedAt : ℕ := 7) :=
   original tag (Json.mkObj [
   ("format", .str "geolean-dated-control-calibration-basis/1"), ("scope", scopeJson),
   ("control", .str name), ("specimen", reference specimen), ("location", reference locationDocument.measured),
-  ("systematic_group", reference (pin "13")), ("axis", timeAxis), ("issued_at", toJson (7 : ℕ)),
-  ("modes", .arr #[modeBasis "primary" primaryCurve ("-2/1", "1/1") ("10/1", "20/1") ("-3/1", "4/1"),
-    modeBasis "alternate" alternateCurve ("5/1", "6/1") ("50/1", "60/1") ("-7/1", "-6/1")])])
+  ("systematic_group", reference (pin "13")), ("axis", timeAxis), ("issued_at", toJson issuedAt),
+  ("modes", .arr modes)])
 
 private def basisDocument := basisFor "11" "anchor" (pin "21")
 
 private def control : Control :=
   ⟨"anchor", pin "21", locationDocument.measured, basisDocument.measured, pin "12", pin "13", .independent⟩
+
+private def basisEvidence :=
+  [primaryCurve, lab, reservoir, systematic, alternateCurve, lab, reservoir, systematic]
+
+private abbrev BasisResult := Axis × List (String × List SourceIndex × Corrections)
+
+private def calibrationReplay (raw : Document) (evidence : List Document := basisEvidence)
+    (epochRaw : Document := epochDocument) : Except CalibrationFailure BasisResult := do
+  let epoch ← checkEpoch scope epochRaw {bytes := 65536}
+  let checked ← checkBasis scope {control with calibration := raw.measured} 10 epoch raw evidence
+  return (checked.decoded.val.timeAxis,
+    checked.decoded.val.modes.map fun mode => (mode.name, mode.sources, mode.terms))
+
+private def exactCalibration (raw : Document) (selectedAxis : Axis) : Bool :=
+  match calibrationReplay raw with
+  | .ok result => decide (result = (selectedAxis,
+      [("primary", [primaryCurve.measured, lab.measured, reservoir.measured, systematic.measured],
+          ⟨(-2, 1), (10, 20), (-3, 4)⟩),
+        ("alternate", [alternateCurve.measured, lab.measured, reservoir.measured, systematic.measured],
+          ⟨(5, 6), (50, 60), (-7, -6)⟩)]))
+  | .error _ => false
+
+private def calibrationRefusal : Except CalibrationFailure BasisResult → Option CalibrationFailure
+  | .ok _ => none
+  | .error reason => some reason
+
+#guard exactCalibration basisDocument ⟨"BP1950-kyr/v1", .kiloyear, .reverse, 1950, epochDocument.measured.digest⟩
+#guard exactCalibration (basisFor "16" control.name control.specimen calendarAxis)
+  ⟨"CE-year/v1", .year, .forward, 0, epochDocument.measured.digest⟩
+#guard calibrationRefusal (calibrationReplay basisDocument
+  [primaryCurve, reservoir, lab, systematic, alternateCurve, lab, reservoir, systematic]) == some .evidenceMismatch
+#guard calibrationRefusal (calibrationReplay basisDocument
+  [primaryCurve, lab, reservoir, systematic, primaryCurve, lab, reservoir, systematic]) == some .evidenceMismatch
+#guard calibrationRefusal (calibrationReplay (basisFor "16" control.name control.specimen (calendarAxis "1/1"))) ==
+  some .unsupportedAxis
+#guard calibrationRefusal (calibrationReplay
+  (basisFor "16" control.name control.specimen (issuedAt := 11))) == some .lateBasis
+#guard calibrationRefusal (calibrationReplay
+  (basisFor "16" control.name control.specimen (modes := #[basisModes[0]!, basisModes[0]!]))) ==
+  some .invalidAlternatives
 
 private def roleText : DateRole → String
   | .fitting => "fitting"
@@ -667,6 +712,7 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
   some (.replayRejected (.control "anchor" (.calibration .unsupportedAxis))))
 
 #print axioms CheckedStudy.independent_separation
+#print axioms CheckedBasis.evidence_matches
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
 #print axioms MaterialMode.material_ordered
