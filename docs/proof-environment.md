@@ -1113,8 +1113,16 @@ rules.
 
 The local fixture uses a small request interpreter and a preimage table
 to exercise the request and original-role checks. The selected candidate
-handoff requires the authorized `E2E-COMPOSE` originals and candidate
-proofs.
+handoff requires an independently approved root request, the original
+graph, the eight branch request, source, object and receipt sets, and the
+ordered scientific originals.
+
+SciCert needs to publish that selection before the GeoLean handoff. The installed
+`E2E-COMPOSE` replay consumes the returned proof through
+`GEOLEAN-IN-W48-E2E01`. The current contract names the installed consumer
+and leaves the original request and publication prerequisites unspecified.
+The existing GeoLean binder accepts the selected request and checks it
+against the original inputs. [Root request binder](../lean/GeoLean/Proof/ControlledStudyCoupledRoot.lean)
 
 ## Original canonical JSON bytes
 
