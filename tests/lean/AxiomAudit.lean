@@ -583,6 +583,7 @@ import GeoLean.OneStrata.R01.ProtectedProxyLossSource
 #print axioms GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals
 #print axioms GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained
 #print axioms GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope
+#print axioms GeoLean.Validation.RegisteredAllowanceOriginals.FamilyPermit.original_warrants_separate
 
 #print axioms GeoLean.Validation.CoDatumFloodObservation.CheckedCalibration.originals
 #print axioms GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound

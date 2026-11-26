@@ -1,8 +1,9 @@
-import GeoLean.Validation.RegisteredAllowanceReplay
+import GeoLean.Validation.RegisteredAllowanceCustody
 
 namespace GeoLean.RegisteredAllowanceFixture
 
 open GeoLean.Wire (Limits)
+open GeoLean.General (SourceIndex)
 open GeoLean.Validation
 open RegisteredAllowanceCriteria (Scope Decision)
 open RegisteredAllowanceOriginals
@@ -386,5 +387,44 @@ private def staleReleaseRefusal : Option OutcomeFailure := do
 #print axioms Lineage.separate_evaluation
 #print axioms Scored.decision_from_originals
 #print axioms Scored.rejection_retained
+
+
+private def originalFamily : Document := ⟨raw r#"{"adoption":{"bytes":1521,"sha256":"sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"},"evaluation":{"bytes":1066,"sha256":"sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"},"families":[{"group":{"bytes":116,"sha256":"sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"},"observation":{"bytes":1097,"sha256":"sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"},"siblings":[]}],"format":"geolean-registered-validation-acquisition-families/1","release":{"bytes":1097,"sha256":"sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"}}"#,
+  ⟨"sha256:ad48c640ffa4ced32a8311db92773361c732c5b7c4a7c74376bc05d777541b75", 639⟩⟩
+
+private def directWarrantReuse : Document := ⟨raw r#"{"adoption":{"bytes":1521,"sha256":"sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"},"evaluation":{"bytes":1066,"sha256":"sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"},"families":[{"group":{"bytes":116,"sha256":"sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"},"observation":{"bytes":125,"sha256":"sha256:4fb5a0d4fcbb59d58bdf27e11a5f063409c10de6e639c5c3bc0d9c1c90147f45"},"siblings":[]}],"format":"geolean-registered-validation-acquisition-families/1","release":{"bytes":1097,"sha256":"sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"}}"#,
+  ⟨"sha256:8d4de2f2cf9dc7ffcec9f485d6e100d0e49ac97e39b312cbda22aeec0bee4727", 638⟩⟩
+
+private def siblingWarrantReuse : Document := ⟨raw r#"{"adoption":{"bytes":1521,"sha256":"sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"},"evaluation":{"bytes":1066,"sha256":"sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"},"families":[{"group":{"bytes":116,"sha256":"sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"},"observation":{"bytes":1097,"sha256":"sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"},"siblings":[{"bytes":125,"sha256":"sha256:4fb5a0d4fcbb59d58bdf27e11a5f063409c10de6e639c5c3bc0d9c1c90147f45"}]}],"format":"geolean-registered-validation-acquisition-families/1","release":{"bytes":1097,"sha256":"sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"}}"#,
+  ⟨"sha256:5ef4123edc03e74a027c51ea201cf1af21664f448c359bc3903e1c7c967f9327", 735⟩⟩
+
+private def omittedFamily : Document := ⟨raw r#"{"adoption":{"bytes":1521,"sha256":"sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"},"evaluation":{"bytes":1066,"sha256":"sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"},"families":[],"format":"geolean-registered-validation-acquisition-families/1","release":{"bytes":1097,"sha256":"sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"}}"#,
+  ⟨"sha256:4247d660c462e3ffd9e6ca327e332cf45b56c3a90617d6fdc6ed7e059c9a6ae4", 407⟩⟩
+
+private def foreignFamilyRelease : Document := ⟨raw r#"{"adoption":{"bytes":1521,"sha256":"sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"},"evaluation":{"bytes":1066,"sha256":"sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"},"families":[{"group":{"bytes":116,"sha256":"sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"},"observation":{"bytes":1097,"sha256":"sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"},"siblings":[]}],"format":"geolean-registered-validation-acquisition-families/1","release":{"bytes":1097,"sha256":"sha256:31b52a28bfa483637c7177d9a7f90aeef1b65c13db13cb5bdf10c1af9591c15e"}}"#,
+  ⟨"sha256:555a7a723e10886506689635419d52ceda9a4bbf8806aecaa4e4ac7ae1db108e", 639⟩⟩
+
+private def originalFamilyResult : Option (Decision × Option AdoptedValidationSource.Band) := do
+  let chosen := selection originalApproval originalForecast rejectedRelease 12 16
+  let prior ← (prepare originalRaw limits).toOption
+  let lineage ← (beginLineage prior).toOption
+  let permit ← (admitFamilyOutcome lineage chosen originalFamily.measured originalFamily).toOption
+  let checked ← (scoreFamilyOutcome permit originalForecast rejectedRelease).toOption
+  return (checked.decision, checked.excess)
+
+private def familyRefusal (inventory : Document) (selectedOriginal : SourceIndex := inventory.measured) : Option FamilyFailure := do
+  let chosen := selection originalApproval originalForecast rejectedRelease 12 16
+  let prior ← (prepare originalRaw limits).toOption
+  let lineage ← (beginLineage prior).toOption
+  refusal (admitFamilyOutcome lineage chosen selectedOriginal inventory)
+
+#guard originalFamilyResult == some (.rejected, some (2, 3))
+#guard familyRefusal directWarrantReuse == some .retainedWarrant
+#guard familyRefusal siblingWarrantReuse == some .retainedWarrant
+#guard familyRefusal omittedFamily == some .groupMismatch
+#guard familyRefusal foreignFamilyRelease == some .selectionMismatch
+#guard familyRefusal siblingWarrantReuse originalFamily.measured == some .inventoryMismatch
+
+#print axioms FamilyPermit.original_warrants_separate
 
 end GeoLean.RegisteredAllowanceFixture
