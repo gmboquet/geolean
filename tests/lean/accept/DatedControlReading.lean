@@ -596,8 +596,12 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
   some (.replayRejected (.control "anchor" (.reading .releasedBodyAbsent))))
 #guard decide (combinationReplay 4 (parameter := 3) =
   some (.replayRejected (.contacts (.outsideArchive "hiatus"))))
+#guard decide (combinationReplay 4 (parameter := 0) (showContacts := true) =
+  some (.contactGaps [("hiatus", 10), ("continuity", 0)]))
 #guard decide (combinationReplay 4 (parameter := 1) (showContacts := true) =
   some (.contactGaps [("hiatus", 15), ("continuity", 0)]))
+#guard decide (combinationReplay 4 (parameter := 2) (showContacts := true) =
+  some (.contactGaps [("hiatus", 20), ("continuity", 0)]))
 #guard decide (combinationReplay 4 (changed := .missingContact) =
   some (.replayRejected (.contacts .rosterMismatch)))
 #guard decide (combinationReplay 4 (changed := .reorderedContacts) =
@@ -657,6 +661,7 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms CheckedGroup.independentDecision_adverse
 #print axioms ReplayedDatedGroup.independent_sources_disjoint
 #print axioms ReplayedDatedGroup.original_branch_roster
+#print axioms Contact.gap_sound
 #print axioms CheckedContactAt.gap_exact
 #print axioms CheckedContactAt.hiatus_at
 #print axioms CheckedContactAt.continuous_at
