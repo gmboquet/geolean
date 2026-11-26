@@ -1,5 +1,5 @@
 import GeoLean.Validation.DatedControlMechanismSource
-import GeoLean.Validation.DatedControlProjection
+import GeoLean.Validation.DatedControlSharedMaterialGap
 
 /-! Apply the prospectively selected mechanism to each verified material age.
 Mixed provenance keeps the compatible original sources and an unresolved
@@ -48,6 +48,44 @@ theorem DepositionMode.deposition_sound {basis mechanism} (mode : DepositionMode
   mechanism.mechanism.project_sound _
     (mode.material.material_sound within labBound reservoirBound systematicBound calendar) physical
 
+/-- Project the signed deposition-age gap against an in-situ reference.
+An unbounded reworking lead supplies only an upper bound on the gap. -/
+def DepositionMode.gapToInSituConstraint {basis mechanism referenceBasis referenceWarrant}
+    (mode : DepositionMode basis mechanism)
+    (reference : DepositionMode referenceBasis (.inSitu referenceWarrant)) : AgeConstraint :=
+  mechanism.mechanism.project (mode.material.materialGapBand reference.material)
+
+/-- Both material readings must admit the same signed systematic value.
+The registered mechanism determines which relative deposition bounds survive. -/
+theorem DepositionMode.gapToInSitu_sound {basis mechanism referenceBasis referenceWarrant}
+    (mode : DepositionMode basis mechanism)
+    (reference : DepositionMode referenceBasis (.inSitu referenceWarrant))
+    {material deposition referenceMaterial referenceDeposition systematic : ℝ}
+    (observed : material + systematic ∈ realBand mode.material.materialWithSystematicBand)
+    (referenceObserved :
+      referenceMaterial + systematic ∈ realBand reference.material.materialWithSystematicBand)
+    (physical : mechanism.mechanism.Relates material deposition)
+    (referencePhysical :
+      (MechanismBasis.inSitu referenceWarrant).mechanism.Relates referenceMaterial referenceDeposition) :
+    (mode.gapToInSituConstraint reference).Contains (deposition - referenceDeposition) := by
+  have referenceEqual : referenceMaterial = referenceDeposition := referencePhysical
+  rw [← referenceEqual]
+  unfold DepositionMode.gapToInSituConstraint
+  refine mechanism.mechanism.project_sound _
+    (mode.material.materialGap_sound reference.material observed referenceObserved) ?_
+  cases mechanism with
+  | inSitu warrant =>
+    exact congrArg (fun age : ℝ => age - referenceMaterial) physical
+  | reworked warrant lead =>
+    cases lead with
+    | none => exact sub_le_sub_right physical referenceMaterial
+    | some band =>
+      change (material - referenceMaterial) - (deposition - referenceMaterial) ∈ realBand band
+      rw [show (material - referenceMaterial) - (deposition - referenceMaterial) =
+        material - deposition by ring]
+      exact physical
+  | mixed warrant sources => trivial
+
 theorem DepositionMode.mixed_sources_exact {basis warrant sources}
     (mode : DepositionMode basis (.mixed warrant sources)) {compatible : List SourceComponent}
     (selected : mode.compatibleSources = some compatible) :
@@ -60,6 +98,7 @@ theorem DepositionMode.mixed_sources_exact {basis warrant sources}
 
 #print axioms DateReadout.depositionModes_material
 #print axioms DepositionMode.deposition_sound
+#print axioms DepositionMode.gapToInSitu_sound
 #print axioms DepositionMode.mixed_sources_exact
 
 end GeoLean.Validation.DatedControls

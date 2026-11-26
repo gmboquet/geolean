@@ -227,7 +227,9 @@ private def mechanismOriginal (kind : String) (extra : List (String × Json))
 
 private abbrev ModeResult := String × AgeConstraint × Option (List SourceIndex)
 
-private def mechanismReplay (mechanism : Document) (evidence : List Document) (present : Bool := true) :
+private def mechanismReplay (mechanism : Document) (evidence : List Document) (present : Bool := true)
+    (constraintFor : ∀ {basis selectedMechanism}, DepositionMode basis selectedMechanism → AgeConstraint :=
+      DepositionMode.constraint) :
     Option (Except MechanismFailure (Option (List ModeResult))) := do
   let selectedControl := {control with mechanism := mechanism.measured}
   let raw := if present then some (body [] selectedControl) else none
@@ -235,7 +237,7 @@ private def mechanismReplay (mechanism : Document) (evidence : List Document) (p
     fun {selected _ _ _ _} readout => do
       let checked ← checkMechanism selected.scope selectedControl selected.adoptedAt mechanism evidence {bytes := 65536}
       return (readout.depositionModes checked).map (List.map fun mode =>
-        (mode.material.reading.name, mode.constraint, mode.compatibleSources.map (List.map SourceComponent.origin)))
+        (mode.material.reading.name, constraintFor mode, mode.compatibleSources.map (List.map SourceComponent.origin)))
   result.toOption
 
 private def mechanismMatches (actual : Option (Except MechanismFailure (Option (List ModeResult))))
@@ -256,6 +258,25 @@ private def mechanismMatches (actual : Option (Except MechanismFailure (Option (
   (.ok (some [("alternate", .atMost 2952, none), ("primary", .atMost 1995, none)]))
 #guard mechanismMatches
   (mechanismReplay (mechanismOriginal "mixed" [("components", .arr mixedComponents)]) [warrant, younger, older, excluded])
+  (.ok (some [("alternate", .unresolved, some [older.measured]), ("primary", .unresolved, some [younger.measured])]))
+
+-- Use each decoded material band as its own in-situ reference to check the projection arithmetic.
+private def gapConstraint {basis mechanism} (mode : DepositionMode basis mechanism) : AgeConstraint :=
+  mode.gapToInSituConstraint (referenceWarrant := warrant.measured) ⟨mode.material⟩
+
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "in-situ" []) [warrant] (constraintFor := gapConstraint))
+  (.ok (some [("alternate", .bounded (-11, 11), none), ("primary", .bounded (-1013, 1013), none)]))
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "reworked" [("lead_years", interval "10/1" "25/1")]) [warrant]
+    (constraintFor := gapConstraint))
+  (.ok (some [("alternate", .bounded (-36, 1), none), ("primary", .bounded (-1038, 1003), none)]))
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "reworked" [("lead_years", .null)]) [warrant] (constraintFor := gapConstraint))
+  (.ok (some [("alternate", .atMost 11, none), ("primary", .atMost 1013, none)]))
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "mixed" [("components", .arr mixedComponents)]) [warrant, younger, older, excluded]
+    (constraintFor := gapConstraint))
   (.ok (some [("alternate", .unresolved, some [older.measured]), ("primary", .unresolved, some [younger.measured])]))
 #guard mechanismMatches
   (mechanismReplay (mechanismOriginal "in-situ" []) [warrant] false)
@@ -570,6 +591,7 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms VerifiedDate.materialModes_readings
 #print axioms DateReadout.depositionModes_material
 #print axioms DepositionMode.deposition_sound
+#print axioms DepositionMode.gapToInSitu_sound
 #print axioms DepositionMode.mixed_sources_exact
 #print axioms AgeConstraint.parameterSupport_exact
 #print axioms AgeConstraint.compareHorizon_exact
