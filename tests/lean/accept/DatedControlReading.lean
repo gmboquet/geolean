@@ -186,6 +186,25 @@ private def absent : Bool :=
   | some (.ok none) => true
   | _ => false
 
+private def materialWitnessRanges (alternateAge primaryAge : ℚ) :
+    Option (Option (List (String × (ℚ × ℚ)))) :=
+  let raw := body []
+  let replayed := replayWith control control (some raw.measured) (some raw) fun readout =>
+    readout.materialModes.map (List.map fun mode =>
+      let name := mode.reading.name
+      let age := if name == "alternate" then alternateAge else primaryAge
+      (name, mode.calibration.biasRange age))
+  replayed.bind Except.toOption
+
+#guard decide (materialWitnessRanges 2946 1990 =
+  some (some [("alternate", (-7, -6)), ("primary", (-3, 2))]))
+#guard decide (materialWitnessRanges 2940 975 =
+  some (some [("alternate", (-6, -6)), ("primary", (4, 4))]))
+#guard decide (materialWitnessRanges 2952 1995 =
+  some (some [("alternate", (-7, -7)), ("primary", (-3, -3))]))
+#guard decide (materialWitnessRanges 2953 1996 =
+  some (some [("alternate", (-7, -8)), ("primary", (-3, -4))]))
+
 #guard modesRetained
 #guard absent
 #guard refusal (replay none none {control with mechanism := pin "14"}) == some .unregisteredControl
@@ -622,6 +641,7 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms VerifiedDate.registered_mode
 #print axioms MaterialMode.material_ordered
 #print axioms MaterialMode.material_sound
+#print axioms MaterialMode.biasRange_iff
 #print axioms VerifiedDate.materialModes_readings
 #print axioms DateReadout.depositionModes_material
 #print axioms DepositionMode.deposition_sound

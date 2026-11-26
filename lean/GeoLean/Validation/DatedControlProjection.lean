@@ -38,6 +38,18 @@ theorem MaterialMode.material_sound {basis : CalibrationBasis} (mode : MaterialM
     material ∈ realBand mode.materialBand :=
   mode.calibration.material_sound mode.ordered_interval within labBound reservoirBound systematicBound physical
 
+/-- At a fixed material age, every admitted systematic correction has a
+coordinate and separately supported laboratory and reservoir witnesses. -/
+theorem MaterialMode.biasRange_iff {basis : CalibrationBasis} (mode : MaterialMode basis)
+    (material : ℚ) (bias : ℝ) :
+    bias ∈ realBand (mode.calibration.biasRange material) ↔
+      bias ∈ realBand mode.registered.systematic.band ∧
+        ∃ coordinate ∈ mode.reading.calibrated.realSupport,
+          ∃ laboratory ∈ realBand mode.registered.laboratory.band,
+            ∃ reservoir ∈ realBand mode.registered.reservoir.band,
+              apparentAge basis.timeAxis coordinate = (material : ℝ) + laboratory + reservoir + bias :=
+  mode.calibration.biasRange_iff material bias mode.ordered_interval mode.valid_corrections
+
 def VerifiedDate.projectMode {selected control basis reference raw limits}
     (checked : VerifiedDate selected control basis reference raw limits) (reading : ModeReading)
     (enrolled : reading ∈ checked.decoded.val.modes) : MaterialMode basis :=
@@ -80,6 +92,7 @@ def DateReadout.materialModes {selected control basis limits reference raw} :
 
 #print axioms MaterialMode.material_ordered
 #print axioms MaterialMode.material_sound
+#print axioms MaterialMode.biasRange_iff
 #print axioms VerifiedDate.materialModes_readings
 
 end GeoLean.Validation.DatedControls
