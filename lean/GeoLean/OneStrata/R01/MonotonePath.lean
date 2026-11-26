@@ -158,4 +158,76 @@ theorem normalizeCut_eq_marginal (forwardMass : Weights bins) (remaining : List 
   rw [massAt_eq_product, total_eq_cut]
   rfl
 
+/-- Replay the forward recurrence with a normalized horizon and prefix at each step. -/
+noncomputable def normalizedForwardMass (first : Weights bins)
+    (remaining : List (Weights bins)) : Weights bins :=
+  remaining.foldl (fun previous horizon =>
+    normalizeWeights (forwardStep previous (normalizeWeights horizon))) (normalizeWeights first)
+
+theorem normalizedForwardMass_eq (first : Weights bins) (remaining : List (Weights bins))
+    (prefix_mass : ∀ earlier later : List (Weights bins), remaining = earlier ++ later →
+      (∑ bin, (earlier.foldl forwardStep first) bin) ≠ 0)
+    (horizon_mass : ∀ horizon ∈ remaining, (∑ bin, horizon bin) ≠ 0) :
+    normalizedForwardMass first remaining = normalizeWeights (remaining.foldl forwardStep first) := by
+  induction remaining generalizing first with
+  | nil => rfl
+  | cons horizon rest ih =>
+      have first_mass : (∑ bin, first bin) ≠ 0 := prefix_mass [] (horizon :: rest) rfl
+      change rest.foldl (fun previous next =>
+          normalizeWeights (forwardStep previous (normalizeWeights next)))
+          (normalizeWeights (forwardStep (normalizeWeights first) (normalizeWeights horizon))) =
+        normalizeWeights (rest.foldl forwardStep (forwardStep first horizon))
+      rw [normalizeForwardStep_eq first horizon first_mass (horizon_mass horizon (by simp))]
+      change normalizedForwardMass (forwardStep first horizon) rest = _
+      apply ih
+      · intro earlier later split
+        exact prefix_mass (horizon :: earlier) later (congrArg (horizon :: ·) split)
+      · intro next member
+        exact horizon_mass next (by simp [member])
+
+/-- The backward recurrence with normalized horizons and tails. The empty
+tail may be normalized because its weight is constant across bins. -/
+noncomputable def normalizedBackwardTail : List (Weights bins) → Weights bins
+  | [] => normalizeWeights (fun _ => 1)
+  | horizon :: rest =>
+    normalizeWeights (backwardStep (normalizeWeights horizon) (normalizedBackwardTail rest))
+
+theorem normalizedBackwardTail_eq (remaining : List (Weights bins))
+    (suffix_mass : ∀ earlier later : List (Weights bins), remaining = earlier ++ later →
+      (∑ bin, backwardTail later bin) ≠ 0)
+    (horizon_mass : ∀ horizon ∈ remaining, (∑ bin, horizon bin) ≠ 0) :
+    normalizedBackwardTail remaining = normalizeWeights (backwardTail remaining) := by
+  induction remaining with
+  | nil => rfl
+  | cons horizon rest ih =>
+      have rest_eq : normalizedBackwardTail rest = normalizeWeights (backwardTail rest) := by
+        apply ih
+        · intro earlier later split
+          exact suffix_mass (horizon :: earlier) later (congrArg (horizon :: ·) split)
+        · intro next member
+          exact horizon_mass next (by simp [member])
+      change normalizeWeights (backwardStep (normalizeWeights horizon) (normalizedBackwardTail rest)) =
+        normalizeWeights (backwardStep horizon (backwardTail rest))
+      rw [rest_eq, normalizeBackwardStep_eq]
+      · exact horizon_mass horizon (by simp)
+      · exact suffix_mass [horizon] rest rfl
+
+/-- The full, per-step normalized algorithm computes the original path marginal
+at the last horizon of the selected forward prefix. -/
+theorem normalizedPathMarginal_eq (first : Weights bins) (toCut afterCut : List (Weights bins))
+    (prefix_mass : ∀ earlier later : List (Weights bins), toCut = earlier ++ later →
+      (∑ bin, (earlier.foldl forwardStep first) bin) ≠ 0)
+    (suffix_mass : ∀ earlier later : List (Weights bins), afterCut = earlier ++ later →
+      (∑ bin, backwardTail later bin) ≠ 0)
+    (horizon_mass : ∀ horizon ∈ toCut ++ afterCut, (∑ bin, horizon bin) ≠ 0) :
+    normalizeWeights (fun bin =>
+      normalizedForwardMass first toCut bin * normalizedBackwardTail afterCut bin) =
+      fun bin => massAt (toCut.foldl forwardStep first) afterCut bin /
+        totalPathWeight (toCut.foldl forwardStep first) afterCut := by
+  rw [normalizedForwardMass_eq first toCut prefix_mass (fun horizon member =>
+        horizon_mass horizon (List.mem_append_left _ member)),
+      normalizedBackwardTail_eq afterCut suffix_mass (fun horizon member =>
+        horizon_mass horizon (List.mem_append_right _ member))]
+  exact normalizeCut_eq_marginal _ _ (prefix_mass toCut [] (by simp)) (suffix_mass [] afterCut rfl)
+
 end GeoLean.OneStrata.R01.MonotonePath
