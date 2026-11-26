@@ -4,6 +4,7 @@
 import argparse
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -51,9 +52,40 @@ def fields(value, expected, detail):
     return value
 
 
-def measured(path, pin, maximum):
+def _file_identity(path):
+    try:
+        details = path.stat()
+    except FileNotFoundError:
+        return None
+    return details.st_dev, details.st_ino
+
+
+def _protected_originals(directory, pins, statistics_pin):
+    """Remember result paths and inodes, including statistics without a selected digest."""
+    paths = [(directory / FILES["outcomes"], pins["outcomes"]),
+             (directory / STATISTICS_FILE, statistics_pin)]
+    return [(path, pin, _file_identity(path)) for path, pin in paths]
+
+
+def _require_early_original(path, pin, protected, stream=None):
+    if stream is None:
+        identity = _file_identity(path)
+    else:
+        details = os.fstat(stream.fileno())
+        identity = details.st_dev, details.st_ino
+    for result_path, result_pin, original_identity in protected:
+        require((result_pin is None or pin != result_pin) and path.resolve() != result_path.resolve()
+                and (identity is None or identity not in (original_identity, _file_identity(result_path))),
+                f"Early campaign input {path.name} aliases a protected result")
+
+
+def measured(path, pin, maximum, *, protected=()):
     require(type(pin) is str and DIGEST.fullmatch(pin), f"Missing independently selected digest for {path.name}")
+    if protected:
+        _require_early_original(path, pin, protected)
     with path.open("rb") as stream:
+        if protected:
+            _require_early_original(path, pin, protected, stream)
         raw = stream.read(maximum + 1)
     require(len(raw) <= maximum and raw_digest(raw) == pin, f"Original {path.name} differs from the selected bytes")
     return raw
@@ -182,9 +214,18 @@ def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_
     require(before_release is None or (selected and callable(before_release) and before_outcomes is None),
             "Select at most one preflight for the statistical originals")
     pins = dict(pins)
-    approval = decode(measured(approval_path, approval_pin, 65_536))
-    originals = {role: measured(directory / FILES[role], pins[role], 64 * 1024 * 1024)
-                 for role in ("report", "procedure", "ledger")}
+    protected = _protected_originals(directory, pins, statistics_pin)
+    early_roles = ("report", "procedure", "ledger")
+    early = [(directory / FILES[role], pins[role]) for role in early_roles]
+    for path, pin in [(approval_path, approval_pin), *early]:
+        _require_early_original(path, pin, protected)
+    if selected:
+        provided_execution_pin = raw_digest(execution)
+        require(all(provided_execution_pin != pin for _, pin, _ in protected),
+                "Early campaign execution aliases a protected result")
+    approval = decode(measured(approval_path, approval_pin, 65_536, protected=protected))
+    originals = {role: measured(directory / FILES[role], pins[role], 64 * 1024 * 1024, protected=protected)
+                 for role in early_roles}
     report, procedure = (decode(originals[role]) for role in ("report", "procedure"))
     require(report["ledger_path"] == FILES["ledger"] and report["ledger_sha256"] == pins["ledger"],
             "Report does not select the original ledger")
@@ -236,7 +277,10 @@ def replay(directory, pins, approval_path, approval_pin, local_trust_pin, lake, 
             raise RuntimeError(proc.stdout + proc.stderr)
         return proc.stdout.strip()
 
-    execution = measured(execution_path, execution_pin, 4 * 1024 * 1024) if selected else None
+    execution = None
+    if selected:
+        protected = _protected_originals(directory, pins, statistics_pin)
+        execution = measured(execution_path, execution_pin, 4 * 1024 * 1024, protected=protected)
     documents, witness_pins, result = prepare_originals(directory, pins, approval_path, approval_pin, local_trust_pin,
                                                         execution=execution, statistics_pin=statistics_pin,
                                                         before_outcomes=before_outcomes)
