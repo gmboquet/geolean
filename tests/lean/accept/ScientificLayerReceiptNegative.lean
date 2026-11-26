@@ -21,6 +21,19 @@ theorem rejects_replay_promoted_to_qualification :
     replay selected original {bytes := 16384, depth := 24, nodes := 4096} = none := by
   decide +kernel
 
+private def withUnselectedRequest : List UInt8 :=
+  let approved := (include_str "../../fixtures/scientific_layer_receipt/adopted-censored.json").toUTF8.data.toList
+  let extra := ",\"unselected_assessment\":\"sha256:1111111111111111111111111111111111111111111111111111111111111111\"".toUTF8.data.toList
+  approved.take 3122 ++ extra ++ approved.drop 3122
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 8000000 in
+theorem rejects_unselected_verification_request :
+    replay selected withUnselectedRequest {bytes := 16384, depth := 24, nodes := 4096} = none := by
+  decide +kernel
+
+#print axioms rejects_unselected_verification_request
+
 #print axioms rejects_replay_promoted_to_qualification
 
 end GeoLean.ScientificLayerReceiptNegativeFixture

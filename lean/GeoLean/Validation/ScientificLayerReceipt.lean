@@ -94,7 +94,7 @@ private def decode (bindingName : String) (raw : Value) : Option Receipt := do
   let source ← field? root "source" >>= fields?
   let sourcePin ← digestField? source "sha256"
   let request ← field? root "request" >>= fields?
-  let requests ← field? request "verification_requests_sha256" >>= fields?
+  let requests ← field? request "verification_requests_sha256" >>= object? [bindingName]
   let requestPin ← digestField? requests bindingName
   let attachments ← field? request "attachments" >>= array? digest?
   guard (attachments.Nodup ∧ attachments ≠ [])
