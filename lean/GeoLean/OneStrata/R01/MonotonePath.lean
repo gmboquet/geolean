@@ -313,4 +313,83 @@ theorem normalizedPathMarginal_eq (first : Weights bins) (toCut afterCut : List 
         horizon_mass horizon (List.mem_append_right _ member))]
   exact normalizeCut_eq_marginal _ _ (prefix_mass toCut [] (by simp)) (suffix_mass [] afterCut rfl)
 
+/-- Pointwise bounds on nonnegative weights propagate through each exact
+forward update, including its ordered suffix sum. -/
+theorem forwardStep_le_of_pointwise (previous horizon previousUpper horizonUpper : Weights bins)
+    (previous_nonnegative : ∀ bin, 0 ≤ previous bin) (horizon_nonnegative : ∀ bin, 0 ≤ horizon bin)
+    (previous_le : ∀ bin, previous bin ≤ previousUpper bin)
+    (horizon_le : ∀ bin, horizon bin ≤ horizonUpper bin) (bin : Fin bins) :
+    forwardStep previous horizon bin ≤ forwardStep previousUpper horizonUpper bin := by
+  unfold forwardStep atLeast
+  exact mul_le_mul (horizon_le bin) (Finset.sum_le_sum fun other _ => previous_le other)
+    (Finset.sum_nonneg fun other _ => previous_nonnegative other)
+    ((horizon_nonnegative bin).trans (horizon_le bin))
+
+/-- Pointwise bounds on nonnegative weights propagate through each exact
+backward update, including its ordered prefix sum. -/
+theorem backwardStep_le_of_pointwise (horizon tail horizonUpper tailUpper : Weights bins)
+    (horizon_nonnegative : ∀ bin, 0 ≤ horizon bin) (tail_nonnegative : ∀ bin, 0 ≤ tail bin)
+    (horizon_le : ∀ bin, horizon bin ≤ horizonUpper bin) (tail_le : ∀ bin, tail bin ≤ tailUpper bin)
+    (bin : Fin bins) :
+    backwardStep horizon tail bin ≤ backwardStep horizonUpper tailUpper bin := by
+  unfold backwardStep atMost
+  exact Finset.sum_le_sum fun other _ =>
+    mul_le_mul (horizon_le other) (tail_le other) (tail_nonnegative other)
+      ((horizon_nonnegative other).trans (horizon_le other))
+
+/-- Normalize only when the lower envelope certifies strictly positive mass. -/
+theorem normalizeWeights_from_bounds (weights lower upper : Weights bins)
+    (lower_nonnegative : ∀ bin, 0 ≤ lower bin)
+    (bounds : ∀ bin, lower bin ≤ weights bin ∧ weights bin ≤ upper bin)
+    (positive_lower : 0 < ∑ other, lower other) (bin : Fin bins) :
+    lower bin / (∑ other, upper other) ≤ normalizeWeights weights bin ∧
+      normalizeWeights weights bin ≤ upper bin / (∑ other, lower other) := by
+  have total_lower : (∑ other, lower other) ≤ ∑ other, weights other :=
+    Finset.sum_le_sum fun other _ => (bounds other).1
+  have total_upper : (∑ other, weights other) ≤ ∑ other, upper other :=
+    Finset.sum_le_sum fun other _ => (bounds other).2
+  have positive_total := positive_lower.trans_le total_lower
+  have weight_nonnegative := (lower_nonnegative bin).trans (bounds bin).1
+  constructor
+  · calc
+      lower bin / (∑ other, upper other) ≤ weights bin / (∑ other, upper other) :=
+        div_le_div_of_nonneg_right (bounds bin).1 (positive_total.trans_le total_upper).le
+      _ ≤ normalizeWeights weights bin :=
+        div_le_div_of_nonneg_left weight_nonnegative positive_total total_upper
+  · calc
+      normalizeWeights weights bin ≤ weights bin / (∑ other, lower other) :=
+        div_le_div_of_nonneg_left weight_nonnegative positive_lower total_lower
+      _ ≤ upper bin / (∑ other, lower other) :=
+        div_le_div_of_nonneg_right (bounds bin).2 positive_lower.le
+
+/-- Directed enclosures at a cut give a certified enclosure of the exact
+monotone-path marginal once their lower product has positive total mass. -/
+theorem pathMarginal_from_cut_bounds (forwardMass : Weights bins) (remaining : List (Weights bins))
+    (forwardLower forwardUpper tailLower tailUpper : Weights bins)
+    (forward_nonnegative : ∀ bin, 0 ≤ forwardLower bin)
+    (tail_nonnegative : ∀ bin, 0 ≤ tailLower bin)
+    (forward_bounds : ∀ bin, forwardLower bin ≤ forwardMass bin ∧ forwardMass bin ≤ forwardUpper bin)
+    (tail_bounds : ∀ bin, tailLower bin ≤ backwardTail remaining bin ∧
+      backwardTail remaining bin ≤ tailUpper bin)
+    (positive_lower : 0 < ∑ other, forwardLower other * tailLower other) (bin : Fin bins) :
+    forwardLower bin * tailLower bin / (∑ other, forwardUpper other * tailUpper other) ≤
+        massAt forwardMass remaining bin / totalPathWeight forwardMass remaining ∧
+      massAt forwardMass remaining bin / totalPathWeight forwardMass remaining ≤
+        forwardUpper bin * tailUpper bin / (∑ other, forwardLower other * tailLower other) := by
+  have product_bounds (other : Fin bins) :
+      forwardLower other * tailLower other ≤ forwardMass other * backwardTail remaining other ∧
+        forwardMass other * backwardTail remaining other ≤ forwardUpper other * tailUpper other := by
+    have forward_nn := (forward_nonnegative other).trans (forward_bounds other).1
+    have tail_nn := (tail_nonnegative other).trans (tail_bounds other).1
+    exact ⟨mul_le_mul (forward_bounds other).1 (tail_bounds other).1 (tail_nonnegative other) forward_nn,
+      mul_le_mul (forward_bounds other).2 (tail_bounds other).2 tail_nn
+        (forward_nn.trans (forward_bounds other).2)⟩
+  have bounded := normalizeWeights_from_bounds
+    (fun other => forwardMass other * backwardTail remaining other)
+    (fun other => forwardLower other * tailLower other) (fun other => forwardUpper other * tailUpper other)
+    (fun other => mul_nonneg (forward_nonnegative other) (tail_nonnegative other))
+    product_bounds positive_lower bin
+  rw [normalizeWeights, ← total_eq_cut, ← massAt_eq_product] at bounded
+  exact bounded
+
 end GeoLean.OneStrata.R01.MonotonePath
