@@ -1,4 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Real.Basic
 
@@ -64,6 +65,88 @@ theorem total_eq_cut (forwardMass : Weights bins) (remaining : List (Weights bin
       change totalPathWeight (forwardStep forwardMass horizon) tail = _
       rw [ih]
       exact cut_move forwardMass horizon (backwardTail tail)
+
+/-- Each later horizon must admit a positively weighted bin no older than
+the bin at the previous horizon. -/
+def SupportsPath (previous : Fin bins) : List (Weights bins) → Prop
+  | [] => True
+  | horizon :: remaining =>
+    ∃ next, next ≤ previous ∧ 0 < horizon next ∧ SupportsPath next remaining
+
+private theorem backwardTail_nonneg (remaining : List (Weights bins))
+    (nonnegative : ∀ horizon ∈ remaining, ∀ bin, 0 ≤ horizon bin) (previous : Fin bins) :
+    0 ≤ backwardTail remaining previous := by
+  induction remaining generalizing previous with
+  | nil => simp [backwardTail]
+  | cons horizon rest ih =>
+      have rest_nonnegative : ∀ weights ∈ rest, ∀ bin, 0 ≤ weights bin :=
+        fun weights member => nonnegative weights (List.mem_cons_of_mem _ member)
+      simpa only [backwardTail, backwardStep, atMost] using
+        (Finset.sum_nonneg fun next _ => mul_nonneg
+          (nonnegative horizon (List.mem_cons_self ..) next) (ih rest_nonnegative next) :
+          0 ≤ ∑ next ∈ Finset.univ.filter (· ≤ previous), horizon next * backwardTail rest next)
+
+private theorem positive_product_iff {a b : ℝ} (ha : 0 ≤ a) :
+    0 < a * b ↔ 0 < a ∧ 0 < b := by
+  constructor
+  · intro positive
+    rcases mul_pos_iff.mp positive with both_positive | ⟨negative, _⟩
+    · exact both_positive
+    · exact ((not_lt_of_ge ha) negative).elim
+  · exact fun ⟨left, right⟩ => mul_pos left right
+
+theorem backwardTail_pos_iff (remaining : List (Weights bins))
+    (nonnegative : ∀ horizon ∈ remaining, ∀ bin, 0 ≤ horizon bin) (previous : Fin bins) :
+    0 < backwardTail remaining previous ↔ SupportsPath previous remaining := by
+  induction remaining generalizing previous with
+  | nil => simp [backwardTail, SupportsPath]
+  | cons horizon rest ih =>
+      have rest_nonnegative : ∀ weights ∈ rest, ∀ bin, 0 ≤ weights bin :=
+        fun weights member => nonnegative weights (List.mem_cons_of_mem _ member)
+      have product_nonnegative (bin : Fin bins) : 0 ≤ horizon bin * backwardTail rest bin :=
+        mul_nonneg (nonnegative horizon (List.mem_cons_self ..) bin)
+          (backwardTail_nonneg rest rest_nonnegative bin)
+      simp only [backwardTail, backwardStep, atMost, SupportsPath]
+      rw [Finset.sum_pos_iff_of_nonneg (fun bin _ => product_nonnegative bin)]
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨next, order, positive⟩
+        obtain ⟨at_horizon, at_tail⟩ :=
+          (positive_product_iff (nonnegative horizon (List.mem_cons_self ..) next)).mp positive
+        exact ⟨next, order, at_horizon, (ih rest_nonnegative next).mp at_tail⟩
+      · rintro ⟨next, order, at_horizon, at_tail⟩
+        exact ⟨next, order, mul_pos at_horizon ((ih rest_nonnegative next).mpr at_tail)⟩
+
+/-- Positive path mass is equivalent to a monotone path with positive weight
+at every horizon. -/
+theorem totalPathWeight_pos_iff (first : Weights bins) (remaining : List (Weights bins))
+    (first_nonnegative : ∀ bin, 0 ≤ first bin)
+    (later_nonnegative : ∀ horizon ∈ remaining, ∀ bin, 0 ≤ horizon bin) :
+    0 < totalPathWeight first remaining ↔ ∃ bin, 0 < first bin ∧ SupportsPath bin remaining := by
+  rw [total_eq_cut, Finset.sum_pos_iff_of_nonneg (fun bin _ =>
+    mul_nonneg (first_nonnegative bin) (backwardTail_nonneg remaining later_nonnegative bin))]
+  simp only [Finset.mem_univ, true_and]
+  apply exists_congr
+  intro bin
+  rw [positive_product_iff (first_nonnegative bin),
+    backwardTail_pos_iff remaining later_nonnegative bin]
+
+/-- An empty or contradictory monotone support has zero mass and cannot
+be interpreted as a posterior probability distribution. -/
+theorem totalPathWeight_eq_zero_iff (first : Weights bins) (remaining : List (Weights bins))
+    (first_nonnegative : ∀ bin, 0 ≤ first bin)
+    (later_nonnegative : ∀ horizon ∈ remaining, ∀ bin, 0 ≤ horizon bin) :
+    totalPathWeight first remaining = 0 ↔ ¬ ∃ bin, 0 < first bin ∧ SupportsPath bin remaining := by
+  rw [← totalPathWeight_pos_iff first remaining first_nonnegative later_nonnegative]
+  have nonnegative : 0 ≤ totalPathWeight first remaining := by
+    rw [total_eq_cut]
+    exact Finset.sum_nonneg fun bin _ =>
+      mul_nonneg (first_nonnegative bin) (backwardTail_nonneg remaining later_nonnegative bin)
+  constructor
+  · intro zero
+    rw [zero]
+    exact lt_irrefl 0
+  · exact fun not_pos => le_antisymm (le_of_not_gt not_pos) nonnegative
 
 noncomputable def massAt (forwardMass : Weights bins) (remaining : List (Weights bins))
     (selected : Fin bins) : ℝ :=
