@@ -189,6 +189,27 @@ private def releaseFor (study : Document) (readings : List (Control × Option So
 private def releaseDocument (control : Control) (expected : Option SourceIndex) :=
   releaseFor (studyDocument control) [(control, expected)]
 
+private def permitReads (present : Bool) : Option (Bool × Bool) := do
+  let other := {control with name := "other-anchor", specimen := pin "28"}
+  let originalStudy := studyFor [control, other]
+  let selected : StudySelection := ⟨originalStudy.measured, scope, 10⟩
+  let study ← (preflightStudy selected originalStudy {bytes := 65536}).toOption
+  let raw := body [("study", reference originalStudy.measured)]
+  let expected := if present then some raw.measured else none
+  let manifest := releaseFor originalStudy [(other, some (pin "29")), (control, expected)]
+  let released ← (admitRelease study ⟨manifest.measured, 20, 21, []⟩ manifest).toOption
+  let permit ← (selectDate released control).toOption
+  let load (selectedBody : SourceIndex) : StateM (List SourceIndex) (Option Document) := do
+    modify (· ++ [selectedBody])
+    return if selectedBody = raw.measured then some raw else none
+  let (supplied, reads) := (permit.loadBody load).run []
+  let epoch ← (checkEpoch scope epochDocument {bytes := 65536}).toOption
+  let basis ← (checkBasis scope control 10 epoch basisDocument basisEvidence).toOption
+  return ((checkDate permit basis supplied).isOk, decide (reads = expected.toList))
+
+#guard permitReads true == some (true, true)
+#guard permitReads false == some (true, true)
+
 private abbrev ReplayResult := Option (Except DateReadingFailure (Option (List (ModeReading × (ℚ × ℚ)))))
 
 private def replayWith {α : Type} (registered chosen : Control) (expected : Option SourceIndex) (raw : Option Document)

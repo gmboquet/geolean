@@ -49,6 +49,17 @@ def selectDate {selected studyBytes limits} {study : CheckedStudy selected study
     return ⟨entry, registered.down, List.mem_of_find?_eq_some found,
       of_decide_eq_true same⟩
 
+/-- Request only the original named by the selected release entry.
+The caller supplies the body loader and verifies its result with `checkDate`. -/
+def DatePermit.loadBody {m : Type → Type} [Monad m] {selected studyBytes limits}
+    {study : CheckedStudy selected studyBytes limits} {publication manifest}
+    {release : CheckedRelease study publication manifest} {control}
+    (permit : DatePermit release control) (load : SourceIndex → m (Option Document)) :
+    m (Option Document) :=
+  match permit.entry.reading with
+  | none => pure none
+  | some reference => load reference.original
+
 theorem DatePermit.independent_time {selected studyBytes limits}
     {study : CheckedStudy selected studyBytes limits} {publication manifest}
     {release : CheckedRelease study publication manifest} {control} (permit : DatePermit release control)
