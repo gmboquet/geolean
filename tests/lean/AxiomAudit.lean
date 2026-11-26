@@ -564,6 +564,7 @@ import GeoLean.Proof.ConfirmedGraphHashScope
 #print axioms GeoLean.Validation.QuantitativeValidationSource.decodeCovariance_sound
 #print axioms GeoLean.Validation.QuantitativeValidationSource.originalCovariance_checked
 #print axioms GeoLean.Validation.QuantitativeValidationSource.originalPacket_checkedCovariances
+#print axioms GeoLean.Validation.MeasurementCovarianceBinding.CheckedOriginal.covarianceContext
 
 #print axioms GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound
 #print axioms GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound
