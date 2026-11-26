@@ -122,6 +122,7 @@ import GeoLean.Validation.SharedBiasSource
 import GeoLean.Validation.DiscrepancyTransferSource
 import GeoLean.Validation.CalibrationPredictionSource
 import GeoLean.Validation.QuantitativeValidationSource
+import GeoLean.Validation.MeasurementCovarianceBinding
 import GeoLean.Validation.RegisteredAllowanceReplay
 import GeoLean.Validation.CoDatumFloodReplay
 import GeoLean.Validation.DatedControlHorizonSource
