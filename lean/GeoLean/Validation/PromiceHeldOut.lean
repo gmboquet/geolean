@@ -209,12 +209,64 @@ theorem replayFromOriginals_inputs {execution candidate manifest station report 
     originalValue_sound readExecution, originalValue_sound readCandidate, originalValue_sound readManifest,
     originalValue_sound readReport, readStation, replayed⟩
 
+/-- Identities independently measured by the selector from the manifest bytes
+    and the candidate's canonical protocol and ensemble projections. -/
+structure AdoptedCriterionPins where
+  manifestDigest : String
+  protocolDigest : String
+  ensembleDigest : String
+
+/-- Check the separately selected zero-additional-allowance criterion. The
+    caller authenticates the criterion and measures the candidate projections. -/
+def adoptedZeroCriterion? (pins : AdoptedCriterionPins) (manifestLength : Nat)
+    (criterion : Value) : Option Unit := do
+  let request ← Fields.object?
+    ["format", "manifest", "protocol_sha256", "ensemble_sha256", "allowances"] criterion
+  Fields.literal? "scicert-promice-observation-control-request/1" (← Fields.field? request "format")
+  Fields.literal? pins.protocolDigest (← Fields.field? request "protocol_sha256")
+  Fields.literal? pins.ensembleDigest (← Fields.field? request "ensemble_sha256")
+  let manifest ← Fields.field? request "manifest" >>= Fields.object? ["sha256", "bytes"]
+  Fields.literal? pins.manifestDigest (← Fields.field? manifest "sha256")
+  let length ← Fields.field? manifest "bytes" >>= Fields.natural? manifestLength
+  guard (length = manifestLength)
+  let allowances ← Fields.field? request "allowances" >>= Fields.object?
+    ["interpretation", "unit", "measurement_uncertainty", "structural_discrepancy", "tolerance"]
+  Fields.literal? "negative-control-zero-extra/v1" (← Fields.field? allowances "interpretation")
+  Fields.literal? "delta_degrees_C" (← Fields.field? allowances "unit")
+  for key in ["measurement_uncertainty", "structural_discrepancy", "tolerance"] do
+    Fields.literal? "0/1" (← Fields.field? allowances key)
+
+/-- Read the original adopted criterion before the adverse replay. All digests
+    are supplied from the same verifier-selected candidate and release scope. -/
+def replayWithAdoptedCriterion? (pins : AdoptedCriterionPins)
+    (criterion execution candidate manifest station report : List UInt8) (limits : Limits) :
+    Option (List (String × ℚ)) := do
+  let original ← originalValue? criterion limits
+  adoptedZeroCriterion? pins manifest.length original
+  replayFromOriginals? execution candidate manifest station report limits
+
+/-- A successful replay checks the exact original adoption bytes for the
+    manifest and candidate projections before using the zero-allowance rule. -/
+theorem replayWithAdoptedCriterion_inputs {pins criterion execution candidate manifest station report limits rows}
+    (accepted : replayWithAdoptedCriterion? pins criterion execution candidate manifest station report limits =
+      some rows) :
+    ∃ original, Grammar.ByteDocument criterion original ∧ Grammar.Admissible limits criterion original ∧
+      adoptedZeroCriterion? pins manifest.length original = some () ∧
+      replayFromOriginals? execution candidate manifest station report limits = some rows := by
+  unfold replayWithAdoptedCriterion? at accepted
+  obtain ⟨original, decoded, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨checked, selection, replayed⟩ := Option.bind_eq_some_iff.mp accepted
+  cases checked
+  obtain ⟨document, admissible⟩ := originalValue_sound decoded
+  exact ⟨original, document, admissible, selection, replayed⟩
+
 theorem eachDiscrepancyPositive {rows : List (String × ℚ)}
     (checked : rows.all (fun row => decide (0 < row.2)) = true) :
     ∀ row ∈ rows, 0 < row.2 := by
   intro row present
   exact of_decide_eq_true (List.all_eq_true.mp checked row present)
 
+#print axioms replayWithAdoptedCriterion_inputs
 #print axioms replayFromOriginals_inputs
 #print axioms eachDiscrepancyPositive
 
