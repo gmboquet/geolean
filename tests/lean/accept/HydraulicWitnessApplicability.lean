@@ -46,6 +46,55 @@ theorem accepts_exact_registered_witness :
     received = .applicable "synthetic-meter-grid" "synthetic-vertical-datum" 102 103 := by
   decide +kernel
 
+private def preparedRequestPin :=
+  "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+
+private def preparedRequest (baseline : Option String) (registered : Nat) (datum : String) : Original :=
+  let baselineField := baseline.elim "" (fun pin => "\"baseline_protocol_sha256\":\"" ++ pin ++ "\",")
+  ⟨raw (r#"{"format":"scicert-formal-proof-request/1","task_id":"PROOF-REQUEST-PILOT-FLOODING-R03",
+    "phase":"prepare","status":"PREPARED_SOURCE_SCOPE","case_id":"FLOODING",
+    "regime_cell":"wet_dry_shocks_structures_and_sediment","owner":"PP02 with method owners",
+    "registered_at":"# ++ toString registered ++ "," ++ baselineField ++ r#"
+    "formal_contract_sha256":"sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "pilot_contract_sha256":"sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "charter_sha256":"sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "registered_model":{
+      "model_sha256":"sha256:cf867f3f37f28235d9427417b6db66b494c29277c8018cfae0a64489458aafc4",
+      "mesh_sha256":"sha256:7cd298f9863bf2503d7a429790f87ce80cefffd9c557b7c91d2c8610fd73fa9f",
+      "equations_sha256":"sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "target_map_sha256":"sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "scope":{"frame":"synthetic-meter-grid","time_epoch":"synthetic-event-relative",
+        "window_s":["0/1","10/1"],"vertical_datum":""# ++ datum ++ r#""}},
+    "formal_obligations":{
+      "endpoint":{"status":"OPEN","original_roles":["model_sha256","equations_sha256","target_map_sha256","mesh_sha256"]},
+      "field_comparison":{"status":"OPEN","original_roles":["target_map_sha256","mesh_sha256"]},
+      "survey_projection":{"status":"OPEN","original_roles":["target_map_sha256","mesh_sha256"]},
+      "numerical_reference":{"status":"OPEN","original_roles":["model_sha256","equations_sha256","target_map_sha256","mesh_sha256"]},
+      "temporal_comparison":{"status":"OPEN","original_roles":["target_map_sha256","mesh_sha256"]},
+      "changed_input":{"status":"OPEN","original_roles":["model_sha256","equations_sha256","target_map_sha256","mesh_sha256"]}}
+  }"#), preparedRequestPin⟩
+
+private def preparedBound (baseline : Option String) (registered : Nat) (datum : String) : Bool :=
+  (bindR03PreparedBaseline? preparedRequestPin (preparedRequest baseline registered datum) originals.protocol
+    {bytes := 16384, depth := 16, nodes := 4096, stringChars := 512}).isSome
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 8000000 in
+theorem prepared_request_binds_exact_baseline :
+    preparedBound (some selected.protocol) 100 "synthetic-vertical-datum" = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 8000000 in
+theorem prepared_request_refuses_unbound_baseline_or_context :
+    preparedBound none 100 "synthetic-vertical-datum" = false ∧
+    preparedBound (some selected.endpoint) 100 "synthetic-vertical-datum" = false ∧
+    preparedBound (some selected.protocol) 101 "synthetic-vertical-datum" = false ∧
+    preparedBound (some selected.protocol) 100 "foreign-datum" = false := by
+  decide +kernel
+
 #print axioms accepts_exact_registered_witness
+#print axioms prepared_request_binds_exact_baseline
+#print axioms prepared_request_refuses_unbound_baseline_or_context
 
 end GeoLean.HydraulicWitnessApplicabilityFixture
