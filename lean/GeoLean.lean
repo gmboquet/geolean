@@ -124,6 +124,7 @@ import GeoLean.Validation.CalibrationPredictionSource
 import GeoLean.Validation.QuantitativeValidationSource
 import GeoLean.Validation.MeasurementCovarianceBinding
 import GeoLean.Validation.RegisteredAllowanceReplay
+import GeoLean.Validation.RegisteredAllowanceCustody
 import GeoLean.Validation.CoDatumFloodReplay
 import GeoLean.Validation.DatedControlHorizonSource
 import GeoLean.Validation.DatedControlAxisInvariance
