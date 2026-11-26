@@ -36,6 +36,24 @@ private def splitChars (separator : Char) : List Char → List Char → List (Li
     if c = separator then splitChars separator tail [] (cell.reverse :: done)
     else splitChars separator tail (c :: cell) done
 
+private def stationRecord? (line : List Char) : Option (String × String) := do
+  let key := line.takeWhile (fun c => c != ',')
+  guard (!key.isEmpty)
+  let ',' :: values := line.drop key.length | none
+  return (String.mk key, String.mk values)
+
+/-- Read the complete original station CSV in the registered unquoted ASCII
+    profile. Each returned value string retains every byte after the first comma. -/
+def stationFromBytes? (bytes : List UInt8) : Option (String × List (String × String)) := do
+  guard (bytes.length ≤ 256000 ∧ bytes.getLast? = some 10)
+  guard (bytes.all (fun byte => byte == 10 || (32 ≤ byte && byte ≤ 126 && byte != 34)))
+  let lines := (splitChars '\n' (bytes.map (fun byte => Char.ofNat byte.toNat)) [] []).dropLast
+  guard (1 < lines.length ∧ lines.length ≤ 1024)
+  guard (lines.all (fun line => !line.isEmpty && line.length ≤ 4096))
+  let header :: records := lines | none
+  let parsed ← records.mapM stationRecord?
+  return (String.mk header, parsed)
+
 private def decimal? (cell : List Char) : Option ℚ := do
   let (negative, digits) := match cell with
     | '-' :: digits => (true, digits)
@@ -150,12 +168,54 @@ def replay? (execution candidate manifest report : Value) (header : String) (rec
   guard (checked.map Prod.fst = dates)
   return checked.map Prod.snd
 
+private def originalValue? := Fields.decodeBytes (some : Value → Option Value)
+
+private theorem originalValue_sound {bytes limits value}
+    (accepted : originalValue? bytes limits = some value) :
+    Grammar.ByteDocument bytes value ∧ Grammar.Admissible limits bytes value := by
+  obtain ⟨decoded, grammar, admitted, equal⟩ := Fields.decodeBytes_sound accepted
+  cases equal
+  exact ⟨grammar, admitted⟩
+
+/-- Decode all five original payloads before running the registered adverse
+    calculation. The caller authenticates their identities and release scope. -/
+def replayFromOriginals? (execution candidate manifest station report : List UInt8) (limits : Limits) :
+    Option (List (String × ℚ)) := do
+  let executionValue ← originalValue? execution limits
+  let candidateValue ← originalValue? candidate limits
+  let manifestValue ← originalValue? manifest limits
+  let reportValue ← originalValue? report limits
+  let (header, records) ← stationFromBytes? station
+  replay? executionValue candidateValue manifestValue reportValue header records
+
+/-- A successful original replay uses grammatical, bounded JSON documents and
+    the station roster decoded from the supplied CSV bytes. -/
+theorem replayFromOriginals_inputs {execution candidate manifest station report limits rows}
+    (accepted : replayFromOriginals? execution candidate manifest station report limits = some rows) :
+    ∃ executionValue candidateValue manifestValue reportValue header records,
+      (Grammar.ByteDocument execution executionValue ∧ Grammar.Admissible limits execution executionValue) ∧
+      (Grammar.ByteDocument candidate candidateValue ∧ Grammar.Admissible limits candidate candidateValue) ∧
+      (Grammar.ByteDocument manifest manifestValue ∧ Grammar.Admissible limits manifest manifestValue) ∧
+      (Grammar.ByteDocument report reportValue ∧ Grammar.Admissible limits report reportValue) ∧
+      stationFromBytes? station = some (header, records) ∧
+      replay? executionValue candidateValue manifestValue reportValue header records = some rows := by
+  unfold replayFromOriginals? at accepted
+  obtain ⟨executionValue, readExecution, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨candidateValue, readCandidate, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨manifestValue, readManifest, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨reportValue, readReport, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨⟨header, records⟩, readStation, replayed⟩ := Option.bind_eq_some_iff.mp accepted
+  exact ⟨executionValue, candidateValue, manifestValue, reportValue, header, records,
+    originalValue_sound readExecution, originalValue_sound readCandidate, originalValue_sound readManifest,
+    originalValue_sound readReport, readStation, replayed⟩
+
 theorem eachDiscrepancyPositive {rows : List (String × ℚ)}
     (checked : rows.all (fun row => decide (0 < row.2)) = true) :
     ∀ row ∈ rows, 0 < row.2 := by
   intro row present
   exact of_decide_eq_true (List.all_eq_true.mp checked row present)
 
+#print axioms replayFromOriginals_inputs
 #print axioms eachDiscrepancyPositive
 
 end GeoLean.Validation.PromiceHeldOut
