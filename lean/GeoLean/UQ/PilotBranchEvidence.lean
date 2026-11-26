@@ -119,6 +119,25 @@ def Execution.output {member : Member approved.risk}
   ⟨member.forward.source.packet, member.selected.roles, run.law, run.input, run.trace,
     member.forward.source.numeric_valid, run.application⟩
 
+/-- Retain every registered output in the simultaneous enclosure, including
+    outputs whose separate usefulness criteria do not pass. -/
+theorem Certificate.simultaneous_minimum_coverage_of_useful {members : Fin n → Member approved.risk}
+    (checked : Certificate approved members)
+    (run : ∀ index, Execution interpretation (members index)) :
+    (∀ i, interpretation.law.map (run i).input = (run i).law) ∧
+      ∀ i, (members i).row.decisions.Useful →
+        ((members i).row.criterion.minimumCoverage : ℝ) ≤
+          interpretation.law.real (PilotJointForward.jointlyEnclosed fun index => (run index).output) := by
+  have exact : PilotJointForward.ExactUses (fun index => (run index).output) :=
+    ⟨checked.exact_uses, checked.no_duplicate_event_digest⟩
+  obtain ⟨marginals, joint⟩ := PilotJointForward.dependent_pilot_coverage
+    (fun index => (run index).output) exact approved.risk.checked.valid
+  refine ⟨marginals, fun i passing => ?_⟩
+  have registered := ((members i).forward.precision passing).2
+  rw [approved.risk.checked.exact_report] at registered
+  exact (show ((members i).row.criterion.minimumCoverage : ℝ) ≤
+    1 - (approved.risk.selected.total : ℝ) by exact_mod_cast registered).trans joint
+
 theorem Certificate.simultaneous_minimum_coverage {members : Fin n → Member approved.risk}
     (checked : Certificate approved members)
     (run : ∀ index, Execution interpretation (members index))
@@ -126,16 +145,10 @@ theorem Certificate.simultaneous_minimum_coverage {members : Fin n → Member ap
     (∀ i, interpretation.law.map (run i).input = (run i).law) ∧
       ∀ i, ((members i).row.criterion.minimumCoverage : ℝ) ≤
         interpretation.law.real (PilotJointForward.jointlyEnclosed fun index => (run index).output) := by
-  have exact : PilotJointForward.ExactUses (fun index => (run index).output) :=
-    ⟨checked.exact_uses, checked.no_duplicate_event_digest⟩
-  obtain ⟨marginals, joint⟩ := PilotJointForward.dependent_pilot_coverage
-    (fun index => (run index).output) exact approved.risk.checked.valid
-  refine ⟨marginals, fun i => ?_⟩
-  have registered := ((members i).forward.precision (passing i)).2
-  rw [approved.risk.checked.exact_report] at registered
-  exact (show ((members i).row.criterion.minimumCoverage : ℝ) ≤
-    1 - (approved.risk.selected.total : ℝ) by exact_mod_cast registered).trans joint
+  obtain ⟨marginals, coverage⟩ := checked.simultaneous_minimum_coverage_of_useful run
+  exact ⟨marginals, fun i => coverage i (passing i)⟩
 
+#print axioms Certificate.simultaneous_minimum_coverage_of_useful
 #print axioms Certificate.simultaneous_minimum_coverage
 
 end GeoLean.UQ.PilotBranchEvidence

@@ -527,6 +527,7 @@ import GeoLean.OneStrata.R01.ProtectedProxyLossSource
 #print axioms GeoLean.UQ.PilotInversePrecision.Certificate.conditional_precision
 #print axioms GeoLean.UQ.PilotForwardEvidence.Certificate.original_forward
 #print axioms GeoLean.UQ.PilotBranchEvidence.Certificate.simultaneous_minimum_coverage
+#print axioms GeoLean.UQ.PilotBranchEvidence.Certificate.simultaneous_minimum_coverage_of_useful
 #print axioms GeoLean.UQ.PilotUtilitySource.Certificate.original_documents
 #print axioms GeoLean.UQ.PilotUtilityEvidence.Certificate.every_published_inverse
 #print axioms GeoLean.UQ.PilotUtilityEvidence.Certificate.every_registered_selection
