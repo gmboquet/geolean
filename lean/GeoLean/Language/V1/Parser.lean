@@ -1118,7 +1118,8 @@ def parseModuleName : Nat → List String → Span → List Token → PResult ((
           ⟨start.start, component.fst.location.finish, start.line, start.column⟩), component.snd)
   termination_by structural fuel _ _ _ => fuel
 
-def parseTokens (limits : Limits) (tokens : List Token) : Option Module := do
+/-- Return the header with an empty declaration list and leave the remaining tokens. -/
+def parseHeader (tokens : List Token) : Option (Module × List Token) := do
   let language ← take "language" tokens
   let languageVersion ← takeString language.snd
   let languageEnd ← take ";" languageVersion.snd
@@ -1128,12 +1129,17 @@ def parseTokens (limits : Limits) (tokens : List Token) : Option Module := do
   let versionKeyword ← take "version" name.snd
   let version ← takeString versionKeyword.snd
   let versionEnd ← take ";" version.snd
-  let declarations ← parseDeclarations limits (tokens.length + 1) [] versionEnd.snd
+  let header : Module := ⟨stringValue languageVersion.fst, languageVersion.fst.location,
+    name.fst.fst, name.fst.snd, stringValue version.fst, version.fst.location, []⟩
+  some (header, versionEnd.snd)
+
+def parseTokens (limits : Limits) (tokens : List Token) : Option Module := do
+  let (header, remaining) ← parseHeader tokens
+  let declarations ← parseDeclarations limits (tokens.length + 1) [] remaining
   match declarations.snd with
   | eof :: rest =>
       if eof.kind != .eof || !rest.isEmpty then none
-      else some ⟨stringValue languageVersion.fst, languageVersion.fst.location,
-        name.fst.fst, name.fst.snd, stringValue version.fst, version.fst.location, declarations.fst⟩
+      else some { header with declarations := declarations.fst }
   | [] => none
 
 /-- Candidate recognizer. `ParserSoundness.parseBytes` adds the independent relation. -/

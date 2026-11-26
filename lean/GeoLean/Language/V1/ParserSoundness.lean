@@ -410,32 +410,37 @@ def grammarQualifiedName (bytes : List UInt8) : Nat → List String → Span →
           let dot ← consume bytes token.snd (.symbol ".")
           grammarQualifiedName bytes fuel rest span start dot.snd
 
+/-- Check the original tokens, gaps and located values of both source headers. -/
+def grammarHeader (bytes : List UInt8) (tokens : List Token) (module : Module) : Option Cursor := do
+  let language ← consume bytes ⟨0, tokens⟩ (.word "language")
+  let languageValue ← consume bytes language.snd (.text module.language)
+  ensure (languageValue.fst.location == module.languageSpan)
+  let languageEnd ← consume bytes languageValue.snd (.symbol ";")
+  let moduleKeyword ← consume bytes languageEnd.snd (.word "module")
+  let components := qualifiedComponents module.name
+  let first ← components.head?
+  let firstToken ← consume bytes moduleKeyword.snd (.word first)
+  ensure (!keyword first)
+  let afterName ←
+    match components with
+    | [_] => do
+        ensure (rootSpan module.nameSpan firstToken.fst.location.start firstToken.fst.location.finish)
+        pure firstToken.snd
+    | _ :: rest =>
+        grammarQualifiedName bytes (bytes.length + 1) components module.nameSpan
+          firstToken.fst.location.start moduleKeyword.snd
+    | [] => none
+  let versionKeyword ← consume bytes afterName (.word "version")
+  let versionValue ← consume bytes versionKeyword.snd (.text module.version)
+  ensure (versionValue.fst.location == module.versionSpan)
+  let versionEnd ← consume bytes versionValue.snd (.symbol ";")
+  pure versionEnd.snd
+
 /-- Whole original source, including the final trivia gap and EOF position. -/
 def grammarDocument (bytes : List UInt8) (tokens : List Token) (module : Module) : Bool :=
   let result := do
-    let language ← consume bytes ⟨0, tokens⟩ (.word "language")
-    let languageValue ← consume bytes language.snd (.text module.language)
-    ensure (languageValue.fst.location == module.languageSpan)
-    let languageEnd ← consume bytes languageValue.snd (.symbol ";")
-    let moduleKeyword ← consume bytes languageEnd.snd (.word "module")
-    let components := qualifiedComponents module.name
-    let first ← components.head?
-    let firstToken ← consume bytes moduleKeyword.snd (.word first)
-    ensure (!keyword first)
-    let afterName ←
-      match components with
-      | [_] => do
-          ensure (rootSpan module.nameSpan firstToken.fst.location.start firstToken.fst.location.finish)
-          pure firstToken.snd
-      | _ :: rest =>
-          grammarQualifiedName bytes (bytes.length + 1) components module.nameSpan
-            firstToken.fst.location.start moduleKeyword.snd
-      | [] => none
-    let versionKeyword ← consume bytes afterName (.word "version")
-    let versionValue ← consume bytes versionKeyword.snd (.text module.version)
-    ensure (versionValue.fst.location == module.versionSpan)
-    let versionEnd ← consume bytes versionValue.snd (.symbol ";")
-    let afterDeclarations ← grammarDeclarations bytes (bytes.length + 1) module.declarations versionEnd.snd
+    let afterHeader ← grammarHeader bytes tokens module
+    let afterDeclarations ← grammarDeclarations bytes (bytes.length + 1) module.declarations afterHeader
     let eof ← consume bytes afterDeclarations .eof
     ensure (eof.fst.location.start == bytes.length && eof.snd.tokens.isEmpty)
     pure ()
