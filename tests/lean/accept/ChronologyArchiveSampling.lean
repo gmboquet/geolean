@@ -1,6 +1,7 @@
 import GeoLean.Validation.DatedControlHorizonSource
 
 namespace GeoLean.ChronologyArchiveSamplingFixture
+open GeoLean.General (SourceIndex)
 open GeoLean.Statistics.ChronologyOriginals
 open GeoLean.Validation.DatedControls
 open GeoLean.Validation.SharedBiasOriginals (Document)
@@ -63,11 +64,11 @@ private def interiorShallower :=
 private def interiorDeeper :=
   original "bb595eb0c9852a9a2542b93f6a86511327e5927ab5f40632c7ac2447aadc8eed" (location "1/1" "deeper")
 
-private def contactGap (model upper lower : Document) (kind : ContactKind) :
-    Except HorizonFailure (ℚ × ℚ) :=
-  let pin := model.measured
-  let scope : StudyScope := ⟨pin, pin, pin, "history-original", pin⟩
-  let target : RegisteredContact := ⟨"contact", upper.measured, lower.measured, kind⟩
+private def contactGap (model upper lower : Document) (kind : ContactKind)
+    (archivePin : SourceIndex := model.measured) (upperPin : SourceIndex := upper.measured)
+    (lowerPin : SourceIndex := lower.measured) : Except HorizonFailure (ℚ × ℚ) :=
+  let scope : StudyScope := ⟨archivePin, archivePin, archivePin, "history-original", archivePin⟩
+  let target : RegisteredContact := ⟨"contact", upperPin, lowerPin, kind⟩
   (checkContact scope target model upper lower).map
     (fun checked => (Contact.mk checked.first.projected checked.second.projected).gap)
 
@@ -79,9 +80,17 @@ private def contactFailure : Except HorizonFailure (ℚ × ℚ) → Option Horiz
 #guard (contactGap continuousArchive shallower deeper .continuous).toOption == some (0, 0)
 #guard contactFailure (contactGap hiatusArchive shallower deeper .continuous) == some .gapMismatch
 #guard contactFailure (contactGap hiatusArchive interiorShallower interiorDeeper .continuous) == some .contactMismatch
+#guard contactFailure (contactGap continuousArchive shallower deeper .hiatus
+  (archivePin := hiatusArchive.measured)) == some .originalMismatch
+#guard contactFailure (contactGap hiatusArchive interiorShallower deeper .hiatus
+  (upperPin := shallower.measured)) == some .originalMismatch
+#guard contactFailure (contactGap hiatusArchive shallower interiorDeeper .hiatus
+  (lowerPin := deeper.measured)) == some .originalMismatch
 
 #print axioms original_interior_sample_has_exact_affine_age
 #print axioms original_hiatus_requires_explicit_side
 #print axioms original_hiatus_sides_retain_distinct_ages
+#print axioms CheckedHorizon.coefficients_exact
+#print axioms CheckedContact.hiatus_order
 
 end GeoLean.ChronologyArchiveSamplingFixture
