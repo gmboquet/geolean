@@ -291,10 +291,11 @@ private def disjointComponents : Array Json :=
   #[component younger "100/1" "200/1", component older "3000/1" "3100/1", component excluded "2000/1" "2200/1"]
 
 private def mechanismOriginal (kind : String) (extra : List (String × Json))
-    (specimen : SourceIndex := control.specimen) (name : String := control.name) (tag : String := "75") : Document :=
+    (specimen : SourceIndex := control.specimen) (name : String := control.name) (tag : String := "75")
+    (location : SourceIndex := control.location) (issuedAt : ℕ := 8) : Document :=
   original tag (Json.mkObj [("format", .str "geolean-dated-control-mechanism/1"), ("scope", scopeJson),
-    ("control", .str name), ("specimen", reference specimen), ("location", reference control.location),
-    ("issued_at", toJson (8 : ℕ)), ("age_basis", .str "calendar-year-BP1950"),
+    ("control", .str name), ("specimen", reference specimen), ("location", reference location),
+    ("issued_at", toJson issuedAt), ("age_basis", .str "calendar-year-BP1950"),
     ("mechanism", Json.mkObj ([("kind", .str kind), ("warrant", reference warrant.measured)] ++ extra))])
 
 private abbrev ModeResult := String × AgeConstraint × Option (List SourceIndex)
@@ -366,6 +367,25 @@ private def gapConstraint {basis mechanism} (mode : DepositionMode basis mechani
 #guard mechanismMatches
   (mechanismReplay (mechanismOriginal "in-situ" [] (pin "76")) [warrant])
   (.error .roleMismatch)
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "in-situ" [] (name := "other-control")) [warrant])
+  (.error .roleMismatch)
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "in-situ" [] (location := pin "76")) [warrant])
+  (.error .roleMismatch)
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "in-situ" [] (issuedAt := 11)) [warrant])
+  (.error .lateMechanism)
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "reworked" [("lead_years", interval "-1/1" "2/1")]) [warrant])
+  (.error .physicalBoundsRejected)
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "mixed" [("components", .arr #[mixedComponents[0]!, mixedComponents[0]!,
+    mixedComponents[1]!])]) [warrant, younger, younger, older])
+  (.error .physicalBoundsRejected)
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "mixed" [("components", .arr mixedComponents)]) [warrant, younger, excluded])
+  (.error .evidenceMismatch)
 
 private abbrev HorizonResult := Option (List (String × HorizonDecision))
 
@@ -713,6 +733,7 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 
 #print axioms CheckedStudy.independent_separation
 #print axioms CheckedBasis.evidence_matches
+#print axioms CheckedMechanism.original_components
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
 #print axioms MaterialMode.material_ordered
