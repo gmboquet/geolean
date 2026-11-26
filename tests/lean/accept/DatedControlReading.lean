@@ -109,14 +109,15 @@ private def contactKindText : ContactKind → String
   | .continuous => "continuous"
   | .hiatus => "hiatus"
 
-private def studyFor (controls : List Control) (contacts : List RegisteredContact := []) := original "20" (Json.mkObj [
+private def studyFor (controls : List Control) (contacts : List RegisteredContact := [])
+    (priorSpecimens : List SourceIndex := []) := original "20" (Json.mkObj [
   ("format", .str "geolean-source-bound-dated-controls/1"), ("scope", scopeJson), ("adopted_at", toJson (10 : ℕ)),
   ("controls", .arr (controls.map (fun control => Json.mkObj ([("id", .str control.name),
     ("systematic_group", reference control.systematicGroup)] ++ controlFields control))).toArray),
   ("contacts", .arr (contacts.map (fun contact => Json.mkObj [("id", .str contact.name),
     ("shallower", reference contact.shallower), ("deeper", reference contact.deeper),
     ("kind", .str (contactKindText contact.kind))])).toArray),
-  ("prior_specimens", .arr #[]), ("prior_readings", .arr #[])])
+  ("prior_specimens", .arr (priorSpecimens.map reference).toArray), ("prior_readings", .arr #[])])
 
 private def studyDocument (control : Control) := studyFor [control]
 
@@ -506,6 +507,34 @@ private def registeredSample (location : Document) : Option RegisteredSample :=
 private def registerContact (originals : ContactOriginals) (kind : ContactKind) : RegisteredContact :=
   ⟨originals.name, originals.shallower.measured, originals.deeper.measured, kind⟩
 
+private def studyContactRoster :=
+  [registerContact hiatusInput .hiatus, registerContact continuousInput .continuous]
+
+private def studyControlRoster : List Control :=
+  [control, {control with name := "fit", specimen := pin "91", role := .fitting},
+    {control with name := "calibration", specimen := pin "92", role := .calibration},
+    {control with name := "tuned", specimen := pin "93", role := .tuned}]
+
+private def checkedStudy (raw : Document) :=
+  preflightStudy ⟨raw.measured, scope, 10⟩ raw {bytes := 65536}
+
+#guard (match checkedStudy (studyFor studyControlRoster studyContactRoster [pin "94"]) with
+  | .ok checked => decide (checked.decoded.val.controls = studyControlRoster ∧
+      checked.decoded.val.contacts = studyContactRoster ∧
+      checked.decoded.val.independentSpecimens = [control.specimen] ∧
+      checked.decoded.val.exposedSpecimens = [pin "91", pin "92", pin "93", pin "94"])
+  | .error _ => false)
+
+private def rejectsStudyPartition (raw : Document) : Bool :=
+  match checkedStudy raw with
+  | .error .partitionRejected => true
+  | _ => false
+
+#guard [DateRole.fitting, .calibration, .tuned].all fun role =>
+  rejectsStudyPartition (studyFor [control, {control with name := "exposed", role := role}] studyContactRoster)
+#guard rejectsStudyPartition (studyFor studyControlRoster studyContactRoster [control.specimen])
+#guard rejectsStudyPartition (studyFor studyControlRoster (studyContactRoster ++ studyContactRoster))
+
 private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (reverse : Bool := false)
     (omitSecond : Bool := false) (summarize : Bool := false) (parameter : ℚ := 0)
     (firstRole : DateRole := .independent) (secondRole : DateRole := .independent) (independentOnly : Bool := false)
@@ -637,6 +666,7 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #guard decide (combinationReplay 4 (calendar := true) (changed := .unregisteredEpoch) =
   some (.replayRejected (.control "anchor" (.calibration .unsupportedAxis))))
 
+#print axioms CheckedStudy.independent_separation
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
 #print axioms MaterialMode.material_ordered
