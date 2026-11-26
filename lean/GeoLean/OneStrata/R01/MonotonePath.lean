@@ -337,6 +337,42 @@ theorem backwardStep_le_of_pointwise (horizon tail horizonUpper tailUpper : Weig
     mul_le_mul (horizon_le other) (tail_le other) (tail_nonnegative other)
       ((horizon_nonnegative other).trans (horizon_le other))
 
+/-- Every forward prefix preserves ordered nonnegative bounds. The lists
+pair horizons in the same order and have the same length. -/
+theorem forwardFold_le_of_pointwise {first firstUpper : Weights bins}
+    {horizons horizonsUpper : List (Weights bins)}
+    (horizon_le : List.Forall₂ (fun lower upper => ∀ bin, 0 ≤ lower bin ∧ lower bin ≤ upper bin)
+      horizons horizonsUpper)
+    (first_le : ∀ bin, 0 ≤ first bin ∧ first bin ≤ firstUpper bin) (bin : Fin bins) :
+    0 ≤ (horizons.foldl forwardStep first) bin ∧
+      (horizons.foldl forwardStep first) bin ≤ (horizonsUpper.foldl forwardStep firstUpper) bin := by
+  induction horizon_le generalizing first firstUpper with
+  | nil => exact first_le bin
+  | @cons horizon horizonUpper rest restUpper ordered _ ih =>
+      apply ih
+      intro next
+      constructor
+      · unfold forwardStep atLeast
+        exact mul_nonneg (ordered next).1 (Finset.sum_nonneg fun other _ => (first_le other).1)
+      · exact forwardStep_le_of_pointwise first horizon firstUpper horizonUpper
+          (fun other => (first_le other).1) (fun other => (ordered other).1)
+          (fun other => (first_le other).2) (fun other => (ordered other).2) next
+
+/-- Every backward suffix preserves the corresponding ordered bounds. -/
+theorem backwardTail_le_of_pointwise {horizons horizonsUpper : List (Weights bins)}
+    (horizon_le : List.Forall₂ (fun lower upper => ∀ bin, 0 ≤ lower bin ∧ lower bin ≤ upper bin)
+      horizons horizonsUpper) (bin : Fin bins) :
+    0 ≤ backwardTail horizons bin ∧ backwardTail horizons bin ≤ backwardTail horizonsUpper bin := by
+  induction horizon_le generalizing bin with
+  | nil => simp [backwardTail]
+  | @cons horizon horizonUpper rest restUpper ordered _ ih =>
+      constructor
+      · unfold backwardTail backwardStep atMost
+        exact Finset.sum_nonneg fun other _ => mul_nonneg (ordered other).1 (ih other).1
+      · exact backwardStep_le_of_pointwise horizon (backwardTail rest)
+          horizonUpper (backwardTail restUpper) (fun other => (ordered other).1) (fun other => (ih other).1)
+          (fun other => (ordered other).2) (fun other => (ih other).2) bin
+
 /-- Normalize only when the lower envelope certifies strictly positive mass. -/
 theorem normalizeWeights_from_bounds (weights lower upper : Weights bins)
     (lower_nonnegative : ∀ bin, 0 ≤ lower bin)
@@ -391,5 +427,38 @@ theorem pathMarginal_from_cut_bounds (forwardMass : Weights bins) (remaining : L
     product_bounds positive_lower bin
   rw [normalizeWeights, ← total_eq_cut, ← massAt_eq_product] at bounded
   exact bounded
+
+/-- Ordered horizon envelopes suffice to enclose the selected marginal.
+The positive lower partition is an explicit obligation on the supplied bounds. -/
+theorem pathMarginal_from_horizon_bounds (first firstLower firstUpper : Weights bins)
+    (toCut toCutLower toCutUpper afterCut afterCutLower afterCutUpper : List (Weights bins))
+    (first_bounds : ∀ bin, 0 ≤ firstLower bin ∧ firstLower bin ≤ first bin ∧ first bin ≤ firstUpper bin)
+    (prefix_lower : List.Forall₂ (fun lower exact => ∀ bin, 0 ≤ lower bin ∧ lower bin ≤ exact bin)
+      toCutLower toCut)
+    (prefix_upper : List.Forall₂ (fun exact upper => ∀ bin, 0 ≤ exact bin ∧ exact bin ≤ upper bin)
+      toCut toCutUpper)
+    (suffix_lower : List.Forall₂ (fun lower exact => ∀ bin, 0 ≤ lower bin ∧ lower bin ≤ exact bin)
+      afterCutLower afterCut)
+    (suffix_upper : List.Forall₂ (fun exact upper => ∀ bin, 0 ≤ exact bin ∧ exact bin ≤ upper bin)
+      afterCut afterCutUpper)
+    (positive_lower : 0 < ∑ k, (toCutLower.foldl forwardStep firstLower) k * backwardTail afterCutLower k)
+    (bin : Fin bins) :
+    let lower := fun k => (toCutLower.foldl forwardStep firstLower) k * backwardTail afterCutLower k
+    let upper := fun k => (toCutUpper.foldl forwardStep firstUpper) k * backwardTail afterCutUpper k
+    let forwardMass := toCut.foldl forwardStep first
+    let marginal := massAt forwardMass afterCut bin / totalPathWeight forwardMass afterCut
+    lower bin / (∑ k, upper k) ≤ marginal ∧ marginal ≤ upper bin / (∑ k, lower k) := by
+  have forward_lower := forwardFold_le_of_pointwise prefix_lower
+    (fun k => ⟨(first_bounds k).1, (first_bounds k).2.1⟩)
+  have forward_upper := forwardFold_le_of_pointwise prefix_upper
+    (fun k => ⟨(first_bounds k).1.trans (first_bounds k).2.1, (first_bounds k).2.2⟩)
+  have backward_lower := backwardTail_le_of_pointwise suffix_lower
+  have backward_upper := backwardTail_le_of_pointwise suffix_upper
+  exact pathMarginal_from_cut_bounds (toCut.foldl forwardStep first) afterCut
+    (toCutLower.foldl forwardStep firstLower) (toCutUpper.foldl forwardStep firstUpper)
+    (backwardTail afterCutLower) (backwardTail afterCutUpper)
+    (fun k => (forward_lower k).1) (fun k => (backward_lower k).1)
+    (fun k => ⟨(forward_lower k).2, (forward_upper k).2⟩)
+    (fun k => ⟨(backward_lower k).2, (backward_upper k).2⟩) positive_lower bin
 
 end GeoLean.OneStrata.R01.MonotonePath
