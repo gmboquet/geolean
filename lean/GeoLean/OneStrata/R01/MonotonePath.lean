@@ -398,6 +398,28 @@ theorem normalizeWeights_from_bounds (weights lower upper : Weights bins)
       _ ≤ upper bin / (∑ other, lower other) :=
         div_le_div_of_nonneg_right (bounds bin).2 positive_lower.le
 
+/-- Propagate the weight envelopes to the mean on a nonnegative Ma grid.
+The sum uses the exact normalized weights, including any zero-mass bins. -/
+theorem normalizedMean_from_weight_bounds (age weights lower upper : Weights bins)
+    (age_nonnegative : ∀ bin, 0 ≤ age bin) (lower_nonnegative : ∀ bin, 0 ≤ lower bin)
+    (bounds : ∀ bin, lower bin ≤ weights bin ∧ weights bin ≤ upper bin)
+    (positive_lower : 0 < ∑ bin, lower bin) :
+    (∑ bin, age bin * lower bin) / (∑ bin, upper bin) ≤
+        (∑ bin, age bin * normalizeWeights weights bin) ∧
+      (∑ bin, age bin * normalizeWeights weights bin) ≤
+        (∑ bin, age bin * upper bin) / (∑ bin, lower bin) := by
+  have normalized := normalizeWeights_from_bounds weights lower upper lower_nonnegative bounds positive_lower
+  constructor
+  · calc
+      _ = ∑ bin, age bin * (lower bin / (∑ other, upper other)) := by
+        simp only [div_eq_mul_inv, Finset.sum_mul, mul_assoc]
+      _ ≤ _ := Finset.sum_le_sum fun bin _ =>
+        mul_le_mul_of_nonneg_left (normalized bin).1 (age_nonnegative bin)
+  · calc
+      _ ≤ ∑ bin, age bin * (upper bin / (∑ other, lower other)) :=
+        Finset.sum_le_sum fun bin _ => mul_le_mul_of_nonneg_left (normalized bin).2 (age_nonnegative bin)
+      _ = _ := by simp only [div_eq_mul_inv, Finset.sum_mul, mul_assoc]
+
 /-- Directed enclosures at a cut give a certified enclosure of the exact
 monotone-path marginal once their lower product has positive total mass. -/
 theorem pathMarginal_from_cut_bounds (forwardMass : Weights bins) (remaining : List (Weights bins))
