@@ -218,6 +218,12 @@ private def component (source : Document) (lo hi : String) : Json :=
 private def mixedComponents : Array Json :=
   #[component younger "980/1" "990/1", component older "2951/1" "2960/1", component excluded "2000/1" "2200/1"]
 
+private def touchingComponents : Array Json :=
+  #[component older "2952/1" "2960/1", component younger "975/1" "2940/1", component excluded "2000/1" "2200/1"]
+
+private def disjointComponents : Array Json :=
+  #[component younger "100/1" "200/1", component older "3000/1" "3100/1", component excluded "2000/1" "2200/1"]
+
 private def mechanismOriginal (kind : String) (extra : List (String × Json))
     (specimen : SourceIndex := control.specimen) (name : String := control.name) (tag : String := "75") : Document :=
   original tag (Json.mkObj [("format", .str "geolean-dated-control-mechanism/1"), ("scope", scopeJson),
@@ -259,6 +265,13 @@ private def mechanismMatches (actual : Option (Except MechanismFailure (Option (
 #guard mechanismMatches
   (mechanismReplay (mechanismOriginal "mixed" [("components", .arr mixedComponents)]) [warrant, younger, older, excluded])
   (.ok (some [("alternate", .unresolved, some [older.measured]), ("primary", .unresolved, some [younger.measured])]))
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "mixed" [("components", .arr touchingComponents)]) [warrant, older, younger, excluded])
+  (.ok (some [("alternate", .unresolved, some [older.measured, younger.measured]),
+    ("primary", .unresolved, some [younger.measured])]))
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "mixed" [("components", .arr disjointComponents)]) [warrant, younger, older, excluded])
+  (.ok (some [("alternate", .unresolved, some []), ("primary", .unresolved, some [])]))
 
 -- Use each decoded material band as its own in-situ reference to check the projection arithmetic.
 private def gapConstraint {basis mechanism} (mode : DepositionMode basis mechanism) : AgeConstraint :=
@@ -593,6 +606,7 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms DepositionMode.deposition_sound
 #print axioms DepositionMode.gapToInSitu_sound
 #print axioms DepositionMode.mixed_sources_exact
+#print axioms DepositionMode.mixed_sources_adverse
 #print axioms AgeConstraint.parameterSupport_exact
 #print axioms AgeConstraint.compareHorizon_exact
 #print axioms mem_sumBand

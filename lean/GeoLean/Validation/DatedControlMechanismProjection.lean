@@ -96,9 +96,18 @@ theorem DepositionMode.mixed_sources_exact {basis warrant sources}
   subst compatible
   exact ⟨rfl, fun _ => compatibleComponents_exact⟩
 
+/-- An empty intersection rules out every enrolled source for a material
+age in the checked band. The statement keeps the physical source premise explicit. -/
+theorem DepositionMode.mixed_sources_adverse {basis warrant sources}
+    (mode : DepositionMode basis (.mixed warrant sources)) (empty : mode.compatibleSources = some [])
+    {material : ℝ} (observed : material ∈ realBand mode.material.materialBand) :
+    ¬ ∃ source ∈ sources, material ∈ realBand source.materialAge :=
+  empty_components_adverse (Option.some.inj empty) observed
+
 #print axioms DateReadout.depositionModes_material
 #print axioms DepositionMode.deposition_sound
 #print axioms DepositionMode.gapToInSitu_sound
 #print axioms DepositionMode.mixed_sources_exact
+#print axioms DepositionMode.mixed_sources_adverse
 
 end GeoLean.Validation.DatedControls
