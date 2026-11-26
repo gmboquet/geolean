@@ -260,6 +260,66 @@ theorem replayWithAdoptedCriterion_inputs {pins criterion execution candidate ma
   obtain ⟨document, admissible⟩ := originalValue_sound decoded
   exact ⟨original, document, admissible, selection, replayed⟩
 
+/-- The host measures these roots for the selected W52 demonstration. The
+criterion pins also select the original manifest, protocol and ensemble. -/
+structure W52PromicePins extends AdoptedCriterionPins where
+  inventoryDigest : String
+  candidateDigest : String
+  retainedReplayDigest : String
+
+/-- This original observation wire supplies one registered temperature control. -/
+def W52PromiceScope (pins : W52PromicePins) (source : Value) : Prop :=
+  textField? source "format" = some "scicert-w52-pilot-demonstration-source/0.1" ∧
+  textField? source "protocol_version" = some "w52-w46-original-byte-real-demonstration/v2" ∧
+  textField? source "case_id" = some "FLOODING" ∧
+  textField? source "regime_cell" = some "pluvial_fluvial_and_groundwater" ∧
+  textField? source "inventory_sha256" = some pins.inventoryDigest ∧
+  textField? source "candidate_sha256" = some pins.candidateDigest ∧
+  textField? source "source_manifest_sha256" = some pins.manifestDigest ∧
+  textField? source "retained_replay_sha256" = some pins.retainedReplayDigest
+
+instance (pins : W52PromicePins) (source : Value) : Decidable (W52PromiceScope pins source) := by
+  unfold W52PromiceScope
+  infer_instance
+
+/-- Check the source coordinate and roots before replaying any original
+observations. Authentication and the remaining source fields are host obligations. -/
+def w52PromiceSource? (pins : W52PromicePins) (source : List UInt8) (limits : Limits) : Option Value := do
+  let decoded ← originalValue? source limits
+  if W52PromiceScope pins decoded then some decoded else none
+
+theorem w52PromiceSource_inputs {pins source limits decoded}
+    (accepted : w52PromiceSource? pins source limits = some decoded) :
+    Grammar.ByteDocument source decoded ∧ Grammar.Admissible limits source decoded ∧
+      W52PromiceScope pins decoded := by
+  unfold w52PromiceSource? at accepted
+  obtain ⟨value, read, selected⟩ := Option.bind_eq_some_iff.mp accepted
+  split at selected
+  · rename_i selection
+    cases selected
+    obtain ⟨document, admissible⟩ := originalValue_sound read
+    exact ⟨document, admissible, selection⟩
+  · cases selected
+
+/-- Replay the adopted adverse control at its original W52 coordinate. -/
+def replayW52Promice? (pins : W52PromicePins)
+    (source criterion execution candidate manifest station report : List UInt8) (limits : Limits) :
+    Option (List (String × ℚ)) := do
+  let _ ← w52PromiceSource? pins source limits
+  replayWithAdoptedCriterion? pins.toAdoptedCriterionPins criterion execution candidate manifest station report limits
+
+theorem replayW52Promice_inputs {pins source criterion execution candidate manifest station report limits rows}
+    (accepted : replayW52Promice? pins source criterion execution candidate manifest station report limits =
+      some rows) :
+    ∃ decoded, Grammar.ByteDocument source decoded ∧ Grammar.Admissible limits source decoded ∧
+      W52PromiceScope pins decoded ∧
+      replayWithAdoptedCriterion? pins.toAdoptedCriterionPins
+        criterion execution candidate manifest station report limits = some rows := by
+  unfold replayW52Promice? at accepted
+  obtain ⟨decoded, selected, replayed⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨document, admissible, selection⟩ := w52PromiceSource_inputs selected
+  exact ⟨decoded, document, admissible, selection, replayed⟩
+
 theorem eachDiscrepancyPositive {rows : List (String × ℚ)}
     (checked : rows.all (fun row => decide (0 < row.2)) = true) :
     ∀ row ∈ rows, 0 < row.2 := by
@@ -267,6 +327,8 @@ theorem eachDiscrepancyPositive {rows : List (String × ℚ)}
   exact of_decide_eq_true (List.all_eq_true.mp checked row present)
 
 #print axioms replayWithAdoptedCriterion_inputs
+#print axioms w52PromiceSource_inputs
+#print axioms replayW52Promice_inputs
 #print axioms replayFromOriginals_inputs
 #print axioms eachDiscrepancyPositive
 
