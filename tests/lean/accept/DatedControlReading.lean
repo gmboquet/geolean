@@ -4,6 +4,7 @@ import Lean.Data.Json
 namespace GeoLean.DatedControlReadingFixture
 
 open GeoLean.General (SourceIndex)
+open GeoLean.Statistics.ChronologyOriginals (RegisteredSample)
 open GeoLean.Validation.DatedControls
 open GeoLean.Validation.SharedBiasOriginals (Document)
 open Lean (Json toJson)
@@ -467,6 +468,22 @@ private def continuousInput : ContactOriginals :=
   ⟨"continuity", contactLocation "82" "continuity-upper" "4/1" "shallower",
     contactLocation "83" "continuity-lower" "4/1" "deeper"⟩
 
+private def registeredSample (location : Document) : Option RegisteredSample :=
+  (checkHorizon scope location.measured archiveDocument location).toOption.map CheckedHorizon.projected
+
+#guard decide (registeredSample locationDocument =
+  some ⟨⟨"anchor", "section", 1, "unique", "event"⟩, (0, 2), "top", "shared-age", (0, 2), (2940, 10)⟩)
+#guard decide (registeredSample hiatusInput.shallower =
+  some ⟨⟨"hiatus-upper", "section", 2, "shallower", "event"⟩, (0, 2), "top", "shared-age", (0, 2), (2950, 10)⟩)
+#guard decide (registeredSample hiatusInput.deeper =
+  some ⟨⟨"hiatus-lower", "section", 2, "deeper", "event"⟩, (2, 4), "hiatus", "shared-age", (0, 2), (2960, 15)⟩)
+#guard (match checkHorizon scope hiatusInput.shallower.measured archiveDocument hiatusInput.deeper with
+  | .error .originalMismatch => true
+  | _ => false)
+#guard (match registeredSample (contactLocation "84" "unsided-hiatus" "2/1" "unique") with
+  | none => true
+  | some _ => false)
+
 private def registerContact (originals : ContactOriginals) (kind : ContactKind) : RegisteredContact :=
   ⟨originals.name, originals.shallower.measured, originals.deeper.measured, kind⟩
 
@@ -607,6 +624,8 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms DepositionMode.gapToInSitu_sound
 #print axioms DepositionMode.mixed_sources_exact
 #print axioms DepositionMode.mixed_sources_adverse
+#print axioms GeoLean.Statistics.ChronologyOriginals.sampleRegisteredArchive_projects
+#print axioms CheckedHorizon.coefficients_exact
 #print axioms AgeConstraint.parameterSupport_exact
 #print axioms AgeConstraint.compareHorizon_exact
 #print axioms mem_sumBand
