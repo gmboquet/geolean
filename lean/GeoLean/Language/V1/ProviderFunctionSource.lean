@@ -95,6 +95,67 @@ structure PositionedLogicProvider where
   conjunction : PositionedProviderRecord
   functions : List PositionedProviderFunction
 
+inductive ProviderType where
+  | rational
+  | enumeration (name : String)
+  | record (name : String)
+  deriving BEq, DecidableEq, Repr
+
+structure ProviderReturnTyping where
+  functionName : String
+  arguments : List ProviderType
+  result : ProviderType
+  deriving BEq, DecidableEq, Repr
+
+private def records (provider : PositionedLogicProvider) : List PositionedProviderRecord :=
+  [provider.comparison, provider.conjunction]
+
+private def annotationType (provider : PositionedLogicProvider) (name : String) : Option ProviderType :=
+  if name == "Rational" then some .rational
+  else if name == provider.relation.name then some (.enumeration name)
+  else (records provider).find? (fun record => record.name == name) |>.map (fun record => .record record.name)
+
+private def typedParameter (provider : PositionedLogicProvider) (parameter : NamedParameter) :
+    Option (String × ProviderType) := do
+  return (parameter.name, ← annotationType provider parameter.annotation.name)
+
+private def argumentType (relation : PositionedProviderEnum) (locals : List (String × ProviderType)) :
+    Expr → Option ProviderType
+  | .name _ name => locals.lookup name
+  | .field _ (.name _ owner) member => do
+    ensure (owner == relation.name && (locals.lookup owner).isNone)
+    ensure (relation.cases.any (fun declared => declared.name == member))
+    return .enumeration relation.name
+  | _ => none
+
+private def deriveProviderReturn (provider : PositionedLogicProvider) (fn : PositionedProviderFunction) :
+    Option ProviderReturnTyping := do
+  let locals ← fn.parameters.mapM (typedParameter provider)
+  let .call _ (.name _ constructor) locations labels arguments := fn.body.statement.value | none
+  ensure ((locals.lookup constructor).isNone && locations.length == arguments.length)
+  ensure (labels == arguments.map (fun _ => none))
+  let schema ← (records provider).find? (fun record => record.name == constructor)
+  let fields ← schema.fields.mapM (typedParameter provider)
+  let inferred ← arguments.mapM (argumentType provider.relation locals)
+  ensure (inferred == fields.map Prod.snd)
+  let result ← annotationType provider fn.result.name
+  ensure (result == .record schema.name)
+  return ⟨fn.name, inferred, result⟩
+
+/-- Derive the bounded provider judgments for positional record constructor
+returns, local parameter references and nullary enum selectors. The caller
+provides the provider declarations that define the nominal types. -/
+def deriveProviderReturns (provider : PositionedLogicProvider) : Option (List ProviderReturnTyping) :=
+  provider.functions.mapM (deriveProviderReturn provider)
+
+/-- Check the exact provider source and bind each derived judgment to its
+original function, result annotation and positioned return expression. -/
+def deriveOriginalProviderReturns (limits : Limits) (bytes : List UInt8)
+    (provider : PositionedLogicProvider) : Option (List ProviderReturnTyping) := do
+  let _ ← grammarOriginalProviderFunctions limits bytes provider.relation provider.comparison
+    provider.conjunction provider.functions
+  deriveProviderReturns provider
+
 private def declaredSymbol (owner : ModuleNode) (name kind : String) (span : Span) : Symbol :=
   ⟨owner.name, owner.version, owner.sourceSha256, name, name, kind,
     span.start, span.finish, span.line, span.column⟩

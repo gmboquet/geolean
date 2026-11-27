@@ -57,6 +57,8 @@ LINKED_PROVIDER_RESULT = "geolean-w39-linked-provider-preparation/1"
 LINKED_PROVIDER_MARKER = "linked-provider-preparation.json"
 LINKED_TREE_RESULT = "geolean-w39-linked-tree-preparation/1"
 LINKED_TREE_MARKER = "linked-tree-preparation.json"
+PROVIDER_TYPES_RESULT = "geolean-w39-provider-types-preparation/1"
+PROVIDER_TYPES_MARKER = "provider-types-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -330,6 +332,7 @@ _SYMBOL_LOCK_CODE = _CODE + "_SYMBOL_LOCK"
 _LINKED_CLAIM_CODE = _CODE + "_LINKED_CLAIM"
 _LINKED_PROVIDER_CODE = _CODE + "_LINKED_PROVIDER"
 _LINKED_TREE_CODE = _CODE + "_LINKED_TREE"
+_PROVIDER_TYPES_CODE = _CODE + "_PROVIDER_TYPES"
 _RETAINED_OWNER_CODE = _CODE + "_RETAINED_OWNER"
 
 
@@ -1287,6 +1290,51 @@ def _provider_projection_term(projection, size):
     return f'⟨{enum}, {comparison}, {conjunction}, [{", ".join(functions)}]⟩'
 
 
+_PROVIDER_RETURN_TYPES = (
+    ("equal", ("Relation", "Rational", "Rational"), "Comparison"),
+    ("less", ("Relation", "Rational", "Rational"), "Comparison"),
+    ("and", ("Comparison", "Comparison"), "Conjunction"),
+)
+
+
+def _render_provider_types(provider, projection):
+    def nominal_type(name):
+        if name == "Rational":
+            return ".rational"
+        if name == "Relation":
+            return f".enumeration {json.dumps(name)}"
+        return f".record {json.dumps(name)}"
+
+    terms = []
+    for name, args, result in _PROVIDER_RETURN_TYPES:
+        arguments = ", ".join(map(nominal_type, args))
+        terms.append(f'⟨{json.dumps(name)}, [{arguments}], {nominal_type(result)}⟩')
+    expectations = ",\n  ".join(terms)
+    return f'''import GeoLean.Language.V1.ProviderFunctionSource
+
+namespace GeoLean.W39PublishedProviderTypes
+
+open GeoLean.Language.V1.Parser (defaultLimits)
+open GeoLean.Language.V1.ProviderFunctionSource
+
+private def providerBytes : List UInt8 := [{", ".join(map(str, provider))}]
+
+private def provider : PositionedLogicProvider :=
+  {_provider_projection_term(projection, len(provider))}
+
+private def expectedReturns : List ProviderReturnTyping := [
+  {expectations}]
+
+theorem original_provider_return_types :
+    deriveOriginalProviderReturns defaultLimits providerBytes provider = some expectedReturns := by
+  decide +kernel
+
+#print axioms original_provider_return_types
+
+end GeoLean.W39PublishedProviderTypes
+'''.encode("utf-8")
+
+
 def _render_linked_provider(files, rows, symbols, source, linked):
     def node(row, selected):
         return _module_node_term(row, [_symbol_term(symbol, _LINKED_PROVIDER_CODE) for symbol in selected])
@@ -1375,12 +1423,13 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
                         conjunction_let=False, evidence_inputs=False, claim=False, study=False,
                         provider_enum=False, provider_records=False, provider_functions=False, provider_links=False,
-                        symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False):
+                        symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False,
+                        provider_types=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
                  evidence_inputs, claim, study, provider_enum, provider_records, provider_functions,
-                 provider_links, symbol_lock, linked_claim, linked_provider, linked_tree)) <= 1,
+                 provider_links, symbol_lock, linked_claim, linked_provider, linked_tree, provider_types)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1410,6 +1459,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     require(not linked_claim or linked_ast is not None, _LINKED_CLAIM_CODE)
     require(not linked_provider or linked_ast is not None, _LINKED_PROVIDER_CODE)
     require(not linked_tree or linked_ast is not None, _LINKED_TREE_CODE)
+    require(not provider_types or provider_ast is not None, _PROVIDER_TYPES_CODE)
     prepare_symbol_lock = symbol_lock or linked_claim or linked_tree
     prepare_study = study or prepare_symbol_lock
     prepare_claim = claim or prepare_study or provider_links
@@ -1419,7 +1469,20 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     prepare_call = call_let or prepare_equality
     prepare_typed_let = first_typed_let or prepare_call
     prepare_second_function = second_function or prepare_typed_let
-    if linked_provider:
+    if provider_types:
+        provider_source = files["logic_source"]
+        provider_projection = _project_provider_declarations(provider_ast["declarations"], len(provider_source))
+        source = _render_provider_types(provider_source, provider_projection)
+        scoped = {
+            "format": PROVIDER_TYPES_RESULT, "status": "PREPARED_PROVIDER_TYPES_PROOF",
+            "source_provider_projection": provider_projection,
+            "expected_provider_return_types": [
+                {"function": name, "arguments": list(arguments), "result": result}
+                for name, arguments, result in _PROVIDER_RETURN_TYPES
+            ],
+            "declarations": ["GeoLean.W39PublishedProviderTypes.original_provider_return_types"],
+        }
+    elif linked_provider:
         symbols = _selected_symbol_lock(lock, *rows)
         declarations = linked_ast["declarations"]
         require(len(declarations) == len(lock["symbols"]), _LINKED_PROVIDER_CODE)
@@ -1736,6 +1799,7 @@ def main(argv=None):
     proof.add_argument("--linked-claim", action="store_true", help="prepare the original claim rewrite against linked v2 bytes")
     proof.add_argument("--linked-provider", action="store_true", help="prepare the first six linked v2 provider declarations")
     proof.add_argument("--linked-tree", action="store_true", help="prepare bounded correspondence for the complete v2 linked tree")
+    proof.add_argument("--provider-types", action="store_true", help="prepare original provider return typing")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1755,6 +1819,7 @@ def main(argv=None):
             provider_records=args.provider_records, provider_functions=args.provider_functions,
             provider_links=args.provider_links, symbol_lock=args.symbol_lock, linked_claim=args.linked_claim,
             linked_provider=args.linked_provider, linked_tree=args.linked_tree,
+            provider_types=args.provider_types,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1765,7 +1830,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.linked_tree:
+            if args.provider_types:
+                source_name, marker_name = "ProviderTypesInput.lean", PROVIDER_TYPES_MARKER
+            elif args.linked_tree:
                 source_name, marker_name = "LinkedTreeInput.lean", LINKED_TREE_MARKER
             elif args.linked_provider:
                 source_name, marker_name = "LinkedProviderInput.lean", LINKED_PROVIDER_MARKER

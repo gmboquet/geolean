@@ -97,7 +97,8 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
-            provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False):
+            provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False,
+            linked_provider=False, linked_tree=False, provider_types=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -110,6 +111,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         claim=claim, study=study, provider_enum=provider_enum, provider_records=provider_records,
         provider_functions=provider_functions, provider_links=provider_links, symbol_lock=symbol_lock,
         linked_claim=linked_claim, linked_provider=linked_provider, linked_tree=linked_tree,
+        provider_types=provider_types,
     )
 
 
@@ -1349,3 +1351,29 @@ def test_linked_tree_preparation_refuses_changed_owner_bytes(publication, change
     _select_fixture_lock(marker, files, lock)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_RETAINED_OWNER"):
         prepare(marker, files, linked_tree=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-provider-typing"])
+def test_provider_types_preparation_binds_three_original_return_judgments(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    result, lean, originals = prepare(marker, files, provider_types=True)
+
+    assert result["format"] == ingress.PROVIDER_TYPES_RESULT
+    assert result["expected_provider_return_types"] == [
+        {"function": "equal", "arguments": ["Relation", "Rational", "Rational"], "result": "Comparison"},
+        {"function": "less", "arguments": ["Relation", "Rational", "Rational"], "result": "Comparison"},
+        {"function": "and", "arguments": ["Comparison", "Comparison"], "result": "Conjunction"},
+    ]
+    projection = result["source_provider_projection"]
+    assert [row["name"] for row in projection["functions"]] == ["equal", "less", "and"]
+    assert originals[raw_digest(files["provider_positioned_ast"])] == files["provider_positioned_ast"]
+    assert b"deriveOriginalProviderReturns defaultLimits providerBytes provider = some expectedReturns" in lean
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["v1-provider-input"])
+def test_provider_types_preparation_requires_a_selected_provider_projection(publication):
+    marker, files = publication
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_PROVIDER_TYPES"):
+        prepare(marker, files, provider_types=True)
