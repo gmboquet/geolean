@@ -4,9 +4,13 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 
-from replay_e2e_forward import read_candidate
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from tools.replay_e2e_forward import read_candidate
 from geolean.core import shared_study_native
 from geolean.core.budget import Budget, Limits
 from geolean.core.errors import VerificationError, require

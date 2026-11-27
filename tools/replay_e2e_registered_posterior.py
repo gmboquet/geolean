@@ -7,13 +7,17 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tarfile
 from tempfile import TemporaryDirectory
 from time import monotonic
 
-from replay_e2e_affine_modes import AUDITS as OBSERVATION_AUDITS
-from replay_e2e_affine_modes import NAMESPACE as OBSERVATION_NAMESPACE
-from replay_e2e_affine_modes import ROOT, source_and_inputs
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from tools.replay_e2e_affine_modes import AUDITS as OBSERVATION_AUDITS
+from tools.replay_e2e_affine_modes import NAMESPACE as OBSERVATION_NAMESPACE
+from tools.replay_e2e_affine_modes import ROOT, source_and_inputs
 from geolean.core.budget import Budget
 from geolean.core.codec import raw_digest
 from geolean.core.lean_audit import audit

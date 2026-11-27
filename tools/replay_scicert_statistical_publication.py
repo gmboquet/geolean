@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Replay the coupled-coverage proof from the selected SciCert original publication."""
+
+import argparse
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+
+from geolean.core import shared_study_coverage_native
+from geolean.core.budget import Budget, Limits
+from geolean.core.codec import canonical, decode, raw_digest
+from geolean.core.errors import VerificationError, require
+from geolean.core.lean_bridge import LeanInstallation
+from tools import replay_e2e_forward, replay_e2e_identification, replay_witnessed_campaign
+from tools.replay_fixed_campaign import verify_signature
+
+
+FORMAT = "scicert-e2e-statistical-coverage-original-publication/1"
+RELEASE_FORMAT = "scicert-w49-e2e-campaign-release/1"
+REQUEST_TASK = "PROOF-REQUEST-E2E-STATISTICAL-COVERAGE"
+_CODE = "SCICERT_STATISTICAL_PUBLICATION"
+_MAX_ORIGINAL = 64 * 1024 * 1024
+_MAX_METADATA = 1024 * 1024
+_DOCUMENTS = ("projection", "request", "transcript", "outcomes", "execution", "procedure", "statistics")
+_LINKS = {
+    "forward_inventory": "forward_inventory_sha256", "inverse_inventory": "inverse_inventory_sha256",
+    "inverse_request": "inverse_request_sha256", "identification": "identification_sha256",
+}
+_EARLY = ("approval", "local_trust", "review_envelope", "review_payload", "review_signature", "selection",
+          "preflight", "campaign_release", "law", "proof_request", "execution", "procedure")
+_PROTECTED = ("ledger", "report", "outcomes", "statistics")
+_REVIEW = "scicert-w49-witnessed-acquisition-law-review/1"
+_MEASURE = "product-uniform-u64-on-ordered-confirmation-slots/v1"
+_REVIEW_ROLES = {"ledger": "ledger", "ledger_report": "report", "law": "law", "procedure": "procedure",
+                 "outcomes": "outcomes", "statistical_publication": "statistics"}
+_SHA256 = re.compile(r"sha256:[0-9a-f]{64}")
+
+
+def _pin(value):
+    return type(value) is str and _SHA256.fullmatch(value) is not None
+
+
+def _document(value, code):
+    require(type(value) is dict, code)
+    return value
+
+
+@dataclass(frozen=True)
+class StatisticalPublication:
+    root: Path
+    sha256: str
+    marker: dict
+
+    def path(self, role):
+        hexdigest = self.marker["roles"][role]["sha256"][7:]
+        path = self.root / hexdigest[:2] / hexdigest[2:]
+        require(not path.is_symlink() and path.resolve().is_relative_to(self.root), _CODE + "_PATH", role)
+        return path
+
+    def read(self, role, *, protected=()):
+        ref = self.marker["roles"][role]
+        raw = replay_witnessed_campaign.measured(self.path(role), ref["sha256"], ref["bytes"], protected=protected)
+        require(len(raw) == ref["bytes"], _CODE + "_LENGTH", role)
+        return raw
+
+
+def read_publication(path, expected_sha256, expected_request):
+    """Select only the manifest, leaving all requested originals unopened."""
+    code = _CODE + "_SELECTION"
+    path = Path(path)
+    require(_pin(expected_sha256) and _pin(expected_request) and path.is_file() and not path.is_symlink(), code)
+    raw = replay_witnessed_campaign.measured(path, expected_sha256, _MAX_METADATA)
+    marker = _document(decode(raw), code)
+    require(raw == canonical(marker) and marker.get("format") == FORMAT
+            and marker.get("status") == "ORIGINALS_PREPARED_FOR_FORMAL_REPLAY"
+            and marker.get("kernel_checked") is False and marker.get("coverage_established") is False, code)
+    candidate = _document(marker.get("candidate"), code)
+    require(set(candidate) == {"source_digest", "build_digest", "registry_digest"} and all(map(_pin, candidate.values()))
+            and type(marker.get("source_commit")) is str and re.fullmatch(r"[0-9a-f]{40}", marker["source_commit"])
+            and all(_pin(marker.get(key)) for key in ("protocol_identity", "preflight_sha256", "release_sha256")), code)
+    roles = _document(marker.get("roles"), code)
+    require({*_EARLY, *_PROTECTED, *_DOCUMENTS, *_LINKS} <= roles.keys() and len(roles) <= 64, code)
+    for role, ref in roles.items():
+        require(type(ref) is dict and set(ref) == {"sha256", "bytes"} and _pin(ref["sha256"])
+                and type(ref["bytes"]) is int and 0 < ref["bytes"] <= _MAX_ORIGINAL, code, role)
+    require(sum(ref["bytes"] for ref in roles.values()) <= 512 * 1024 * 1024, code)
+    require(marker.get("selection") == {pin: roles[role]["sha256"] for role, pin in _LINKS.items()}
+            and marker.get("statistical_documents_sha256") == {role: roles[role]["sha256"] for role in _DOCUMENTS}
+            and roles["proof_request"]["sha256"] == expected_request
+            and roles["preflight"]["sha256"] == marker["preflight_sha256"]
+            and roles["campaign_release"]["sha256"] == marker["release_sha256"], code)
+    root = path.parent.resolve(strict=True) / "store/attachment"
+    require(root.is_dir() and root.resolve(strict=True) == root, _CODE + "_STORE")
+    return StatisticalPublication(root, expected_sha256, marker)
+
+
+def _authenticate_release(publication, early):
+    marker, roles = publication.marker, publication.marker["roles"]
+    code = _CODE + "_RELEASE"
+    request = _document(decode(early["proof_request"]), code)
+    require(request.get("format") == "scicert-formal-proof-request/1" and request.get("task_id") == REQUEST_TASK
+            and request.get("requested_handoff") == "GL-E2E-STATISTICAL-COVERAGE-HANDOFF"
+            and request.get("proof_roots") == {"preflight": "CoupledPublicationPreflightInput.checked",
+                                             "publication": "CoupledWitnessedCoverageInput.certified"}, code)
+    release = _document(decode(early["campaign_release"]), code)
+    require(release.get("format") == RELEASE_FORMAT and release.get("status") == "AUTHENTICATED_ORIGINALS_RELEASED"
+            and all(release.get(key) == marker[key] for key in ("candidate", "source_commit", "protocol_identity", "preflight_sha256")), code)
+    release_roles = _document(release.get("roles"), code)
+    shared_roles = {*_DOCUMENTS, *_PROTECTED, *_EARLY} - {"campaign_release", "proof_request"}
+    require(all(release_roles.get(role) == roles[role] for role in shared_roles), code)
+    campaign = _document(marker.get("campaign"), code)
+    selected = {"campaign": campaign, "statistics_sha256": roles["statistics"]["sha256"]}
+    require(release.get("campaign_release") == selected and campaign.get("approval_sha256") == roles["approval"]["sha256"]
+            and campaign.get("original_sha256") == {role: roles[role]["sha256"] for role in replay_witnessed_campaign.FILES}
+            and _pin(campaign.get("local_trust_sha256")), code)
+    preflight = _document(decode(early["preflight"]), code)
+    procedure = _document(decode(early["procedure"]), code)
+    law = _document(procedure.get("law"), code)
+    preflight_roles = _document(preflight.get("roles"), code)
+    require(preflight.get("format") == "scicert-e2e-statistical-coverage-preflight/1"
+            and preflight.get("outcomes_accessed") is False and preflight.get("candidate") == marker["candidate"]
+            and preflight.get("protocol_identity") == marker["protocol_identity"]
+            and procedure.get("protocol_sha256") == marker["protocol_identity"]
+            and _pin(law.get("identity")) and law["identity"] == preflight.get("law_identity") == release.get("law_identity")
+            and law["identity"] == raw_digest(canonical({key: value for key, value in law.items() if key != "identity"}))
+            and canonical(law) == early["law"]
+            and all(preflight_roles.get(role) == roles[role] for role in ("execution", "procedure", *_LINKS)), code)
+
+    code = _CODE + "_REVIEW"
+    approval = _document(decode(early["approval"]), code)
+    local = _document(decode(early["local_trust"]), code)
+    issuers = _document(local.get("issuers"), code)
+    plan, _, unavailable = replay_witnessed_campaign.word_plan(approval, issuers)
+    as_of, expires, now = local.get("as_of"), local.get("expires_at"), approval["now"]
+    require(type(as_of) is int and type(expires) is int and 0 <= as_of <= now <= expires
+            and now - as_of <= approval["max_age"], code)
+    chosen = _document(decode(early["selection"]), code)
+    envelope = _document(decode(early["review_envelope"]), code)
+    external = approval["trust_snapshot"]["issuers"]
+    signer = chosen.get("reviewer")
+    require(type(signer) is str and signer in external and signer not in issuers and signer != plan["issuer"], code)
+    reviewer = external[signer]
+    key = reviewer["public_key"]
+    require(key != external[plan["issuer"]]["public_key"] and all(row["public_key"] != key for row in issuers.values()), code)
+    for restriction in ("withdrawn", "advisories"):
+        additional = local.get(restriction, [])
+        require(type(additional) is list and all(type(item) is str for item in additional), code)
+        unavailable.update(additional)
+    statement = canonical({"format": _REVIEW, "declared_law_correspondence": _MEASURE,
+                           "originals": {role: roles[source]["sha256"] for role, source in _REVIEW_ROLES.items()}})
+    subject = raw_digest(statement)
+    require(chosen.get("review_subject") == subject and early["review_payload"] == statement
+            and unavailable.isdisjoint({subject, signer, key, raw_digest(bytes.fromhex(key)), "issuer:" + signer,
+                                       "issuer-key:" + key, *(ref["sha256"] for ref in roles.values())}), code)
+    verify_signature((canonical(envelope), statement, early["review_signature"]), subject=subject, purpose="review",
+                     signer=signer, issuer=reviewer, latest=approval["now"], label="acquisition-law review")
+    witness = _document(campaign.get("witness"), code)
+    require(type(witness.get("issued_at")) is int and witness["issued_at"] <= envelope["issued_at"]
+            and approval["now"] - envelope["issued_at"] <= approval["max_age"], code)
+    return selected
+
+
+def prepare_campaign(publication, execution, authorize):
+    """Authorize the exact release and mathematical preflight before opening result bytes."""
+    roles = publication.marker["roles"]
+    protected = []
+    for role in _PROTECTED:
+        path = publication.path(role)
+        protected.append((path, roles[role]["sha256"], replay_witnessed_campaign._file_identity(path)))
+    early = {role: publication.read(role, protected=protected) for role in _EARLY}
+    selected = _authenticate_release(publication, early)
+    require(execution == early["execution"] and callable(authorize), _CODE + "_EXECUTION")
+
+    def check_preflight(execution_raw, procedure, observed):
+        require(observed == selected and procedure == early["procedure"], _CODE + "_CAMPAIGN")
+        return authorize(execution_raw, procedure, observed)
+
+    pins = {role: roles[role]["sha256"] for role in replay_witnessed_campaign.FILES}
+    documents, witness, campaign = replay_witnessed_campaign.prepare_originals(
+        None, pins, publication.path("approval"), roles["approval"]["sha256"], selected["campaign"]["local_trust_sha256"],
+        execution=execution, statistics_pin=selected["statistics_sha256"], before_release=check_preflight,
+        original_paths={role: publication.path(role) for role in (*replay_witnessed_campaign.FILES, "statistics")},
+    )
+    require(set(documents) == set(_DOCUMENTS) and campaign == selected["campaign"], _CODE + "_CAMPAIGN")
+    for role, raw in documents.items():
+        require({"bytes": len(raw), "sha256": raw_digest(raw)} == roles[role]
+                and (role not in ("request", "transcript", "projection") or publication.read(role) == raw),
+                _CODE + "_ORIGINAL", role)
+    return documents, witness, campaign
+
+
+def replay_publication(args):
+    publication = read_publication(args.statistical_publication, args.statistical_publication_sha256,
+                                   args.statistical_request_sha256)
+    chosen = publication.marker["selection"]
+    require(all(chosen[pin] == getattr(args, pin) for pin in _LINKS.values()), _CODE + "_BRANCH_SELECTION")
+    budget = Budget(Limits(seconds=args.seconds, nodes=250_000))
+    forward, forward_inventory = replay_e2e_forward.read_candidate(
+        args.forward_inventory, args.forward_inventory_sha256, args.forward_request, args.forward_request_sha256,
+        args.forward_source_map, budget=budget,
+    )
+    require(forward_inventory["source_commit"] == publication.marker["source_commit"], _CODE + "_CANDIDATE")
+    bundle = args.bundle.resolve()
+    installation = LeanInstallation(
+        bundle / "data/toolchain/bin/lean", bundle / "data/project/.lake/packages",
+        environment_root=bundle / "data", environment_manifest=bundle / "manifest.json",
+        expected_environment=args.expected, timeout=args.seconds, measure_compiler=True,
+    )
+    destination = args.destination.absolute()
+    require(not destination.exists() and not destination.is_symlink(), _CODE + "_OUTPUT_EXISTS")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".geolean-statistical-", dir=destination.parent) as directory:
+        output = Path(directory) / "replay"
+        receipt = shared_study_coverage_native.replay_coupled(
+            args.inverse_inventory, args.inverse_inventory_sha256, args.inverse_request_sha256,
+            forward, forward_inventory["custody"], lambda execution, authorize: prepare_campaign(publication, execution, authorize),
+            installation, output, budget=budget, proof_request=args.inverse_request,
+            expected_identification=args.identification_sha256, forward_inventory=args.forward_inventory,
+            expected_forward_inventory=args.forward_inventory_sha256,
+        )
+        (output / "scicert-statistical-lineage.json").write_bytes(canonical({
+            "format": "geolean-scicert-statistical-lineage/1", "publication_sha256": publication.sha256,
+            "proof_request_sha256": args.statistical_request_sha256, "candidate": publication.marker["candidate"],
+            "source_commit": publication.marker["source_commit"], "selection": chosen,
+        }))
+        require(not destination.exists() and not destination.is_symlink(), _CODE + "_OUTPUT_EXISTS")
+        output.rename(destination)
+    return receipt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    replay_e2e_identification.add_selection_arguments(parser)
+    parser.add_argument("--statistical-publication", type=Path, required=True)
+    parser.add_argument("--statistical-publication-sha256", required=True)
+    parser.add_argument("--statistical-request-sha256", required=True)
+    args = parser.parse_args()
+    if args.seconds <= 0:
+        parser.error("--seconds must be positive")
+    try:
+        receipt = replay_publication(args)
+    except (VerificationError, OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f"{error}\n")
+    print(json.dumps({"theorem": receipt["theorem"], "destination": str(args.destination)}))
+
+
+if __name__ == "__main__":
+    main()

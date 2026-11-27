@@ -1086,6 +1086,19 @@ the proof sources and measures the retained producer files after the new
 kernel checks. Each host retains its own objects. The independent receipt
 records the producer manifest digest as `verified_handoff_sha256`.
 
+For a current SciCert statistical publication, use
+`python3 -B -m tools.replay_scicert_statistical_publication` with the same
+forward and inverse inventory, request, source-map, environment and destination
+arguments. Supply `--statistical-publication` with the independently selected
+`statistical-coverage-originals.json`, along with
+`--statistical-publication-sha256` and `--statistical-request-sha256`.
+Keep its digest-addressed `store` alongside the marker. The reader authenticates
+the exact W49 detached review and sealed campaign. It matches the recomputed
+campaign and runs the coupled kernel preflight before opening the original
+statistics and outcomes. The destination retains both proof source and object
+pairs, the ordinary `handoff.json` and `report.json`, and a
+`scicert-statistical-lineage.json` file with the selected SciCert roots.
+
 ### Request-bound coupled coverage root
 
 `GeoLean.Proof.ControlledStudyCoupledRoot.bindRequest` accepts the verifier's

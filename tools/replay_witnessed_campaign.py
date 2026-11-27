@@ -60,11 +60,14 @@ def _file_identity(path):
     return details.st_dev, details.st_ino
 
 
-def _protected_originals(directory, pins, statistics_pin):
+def _protected_originals(paths, pins, statistics_pin):
     """Remember result paths and inodes, including statistics without a selected digest."""
-    paths = [(directory / FILES["outcomes"], pins["outcomes"]),
-             (directory / STATISTICS_FILE, statistics_pin)]
-    return [(path, pin, _file_identity(path)) for path, pin in paths]
+    results = [(paths["outcomes"], pins["outcomes"]), (paths["statistics"], statistics_pin)]
+    return [(path, pin, _file_identity(path)) for path, pin in results]
+
+
+def _campaign_paths(directory):
+    return {role: directory / name for role, name in {**FILES, "statistics": STATISTICS_FILE}.items()}
 
 
 def _require_early_original(path, pin, protected, stream=None):
@@ -205,7 +208,8 @@ def bind_outcomes(outcomes, procedure, campaign):
 
 
 def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_pin,
-                      *, execution=None, statistics_pin=None, before_outcomes=None, before_release=None):
+                      *, execution=None, statistics_pin=None, before_outcomes=None, before_release=None,
+                      original_paths=None):
     """Authenticate the campaign and run any selected scientific preflight before opening results."""
     selected = execution is not None
     require(selected == (statistics_pin is not None), "Select the execution and statistical originals together")
@@ -214,9 +218,15 @@ def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_
     require(before_release is None or (selected and callable(before_release) and before_outcomes is None),
             "Select at most one preflight for the statistical originals")
     pins = dict(pins)
-    protected = _protected_originals(directory, pins, statistics_pin)
+    if original_paths is None:
+        paths = _campaign_paths(directory)
+    else:
+        require(type(original_paths) is dict and set(original_paths) == {*FILES, "statistics"},
+                "Unexpected original campaign paths")
+        paths = {role: Path(path) for role, path in original_paths.items()}
+    protected = _protected_originals(paths, pins, statistics_pin)
     early_roles = ("report", "procedure", "ledger")
-    early = [(directory / FILES[role], pins[role]) for role in early_roles]
+    early = [(paths[role], pins[role]) for role in early_roles]
     for path, pin in [(approval_path, approval_pin), *early]:
         _require_early_original(path, pin, protected)
     if selected:
@@ -224,7 +234,7 @@ def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_
         require(all(provided_execution_pin != pin for _, pin, _ in protected),
                 "Early campaign execution aliases a protected result")
     approval = decode(measured(approval_path, approval_pin, 65_536, protected=protected))
-    originals = {role: measured(directory / FILES[role], pins[role], 64 * 1024 * 1024, protected=protected)
+    originals = {role: measured(paths[role], pins[role], 64 * 1024 * 1024, protected=protected)
                  for role in early_roles}
     report, procedure = (decode(originals[role]) for role in ("report", "procedure"))
     require(report["ledger_path"] == FILES["ledger"] and report["ledger_sha256"] == pins["ledger"],
@@ -253,8 +263,8 @@ def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_
             require(before_release(execution, originals["procedure"], selection) is True,
                     "The selected publication preflight refused the authenticated campaign")
         documents = {"execution": execution, "procedure": originals["procedure"],
-                     "statistics": measured(directory / STATISTICS_FILE, statistics_pin, 4 * 1024 * 1024)}
-    outcomes = measured(directory / FILES["outcomes"], pins["outcomes"], 4 * 1024 * 1024)
+                     "statistics": measured(paths["statistics"], statistics_pin, 4 * 1024 * 1024)}
+    outcomes = measured(paths["outcomes"], pins["outcomes"], 4 * 1024 * 1024)
     bind_outcomes(decode(outcomes), procedure, campaign)
     documents.update(projection=packet, request=canonical(request), transcript=canonical(transcript), outcomes=outcomes)
     plan = request["word_origin_plan"]
@@ -279,7 +289,7 @@ def replay(directory, pins, approval_path, approval_pin, local_trust_pin, lake, 
 
     execution = None
     if selected:
-        protected = _protected_originals(directory, pins, statistics_pin)
+        protected = _protected_originals(_campaign_paths(directory), pins, statistics_pin)
         execution = measured(execution_path, execution_pin, 4 * 1024 * 1024, protected=protected)
     documents, witness_pins, result = prepare_originals(directory, pins, approval_path, approval_pin, local_trust_pin,
                                                         execution=execution, statistics_pin=statistics_pin,

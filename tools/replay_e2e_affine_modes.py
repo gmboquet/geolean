@@ -6,11 +6,15 @@ from fractions import Fraction
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
-from replay_e2e_observations import FIXTURES, ROOT, fixture
-from replay_e2e_retained_history import HISTORY_DIGEST
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from tools.replay_e2e_observations import FIXTURES, ROOT, fixture
+from tools.replay_e2e_retained_history import HISTORY_DIGEST
 from geolean.core.budget import Budget
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.lean_audit import audit
