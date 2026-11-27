@@ -15,6 +15,17 @@ structure PositionedFunctionBody where
   declaration : Span
   statement : ReturnStatement
 
+/-- Parse the original precedence tree and check its tokens independently.
+Compare with the exported positioned projection after erasing group nodes. -/
+def grammarPositionedExpression (limits : Limits) (bytes : List UInt8) (depth : Nat)
+    (expected : Expr) (start : Cursor) : Option (Expr × Cursor) := do
+  let fuel := parserFuel start.tokens
+  let (expression, parseRemainder) ← parseExpression limits fuel depth start.tokens
+  let finish ← grammarExpr bytes fuel expression start
+  ensure (decide (finish.tokens = parseRemainder))
+  ensure (decide (eraseGroups expression = expected))
+  pure (expression, finish)
+
 /-- Check a positioned return and the body's closing delimiter. The caller
 supplies the admitted expression form and its already checked header. -/
 def grammarFunctionReturn (limits : Limits) (bytes : List UInt8) (headerLocation : Span)
@@ -22,12 +33,9 @@ def grammarFunctionReturn (limits : Limits) (bytes : List UInt8) (headerLocation
     (bodyStart : Cursor) : Option Cursor := do
   let (returnToken, expressionStart) ← consume bytes bodyStart (.word "return")
   ensure (1 < limits.maxDepth)
-  let fuel := parserFuel expressionStart.tokens
-  let (expression, parseRemainder) ← parseExpression limits fuel 1 expressionStart.tokens
+  let (expression, expressionEnd) ←
+    grammarPositionedExpression limits bytes 1 expected.statement.value expressionStart
   ensure (acceptExpression expression)
-  let expressionEnd ← grammarExpr bytes fuel expression expressionStart
-  ensure (decide (expressionEnd.tokens = parseRemainder))
-  ensure (decide (eraseGroups expression = expected.statement.value))
   let (semicolon, afterSemicolon) ← consume bytes expressionEnd (.symbol ";")
   let (closing, afterBody) ← consume bytes afterSemicolon (.symbol "}")
   ensure (expected.statement.location == ⟨returnToken.location.start, semicolon.location.finish,

@@ -27,7 +27,7 @@ structure PositionedFunctionHeader where
   result : NamedAnnotation
   deriving DecidableEq
 
-private def grammarRecordAnnotation (bytes : List UInt8) (record : PositionedRecord)
+def grammarRecordAnnotation (bytes : List UInt8) (record : PositionedRecord)
     (annotation : NamedAnnotation) (cursor : Cursor) : Option Cursor := do
   ensure (annotation.name == record.name)
   let (token, next) ← consume bytes cursor (.word annotation.name)

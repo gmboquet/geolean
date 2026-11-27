@@ -26,6 +26,8 @@ BODY_RESULT = "geolean-w39-original-function-body-preparation/1"
 BODY_MARKER = "function-body-preparation.json"
 SECOND_RESULT = "geolean-w39-original-second-function-preparation/1"
 SECOND_MARKER = "second-function-preparation.json"
+TYPED_LET_RESULT = "geolean-w39-original-first-typed-let-preparation/1"
+TYPED_LET_MARKER = "first-typed-let-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -250,6 +252,7 @@ _RECORD_CODE = _CODE + "_POSITIONED_RECORD"
 _FUNCTION_CODE = _CODE + "_POSITIONED_FUNCTION_HEADER"
 _BODY_CODE = _CODE + "_POSITIONED_FUNCTION_BODY"
 _SECOND_CODE = _CODE + "_POSITIONED_SECOND_FUNCTION"
+_TYPED_LET_CODE = _CODE + "_POSITIONED_FIRST_TYPED_LET"
 
 
 def _source_span(value, source_bytes, code):
@@ -473,12 +476,13 @@ end GeoLean.W39PublishedFunctionBody
 '''.encode("utf-8")
 
 
-def _render_second_function(original, record, first_header, first_term, second_header, second_term):
-    return f'''import GeoLean.Language.V1.SecondFunctionSource
+def _render_function_pair(original, record, first_header, first_term, second_header, second_term, *,
+                          method, namespace):
+    return f'''import GeoLean.Language.V1.{method}
 
-namespace GeoLean.W39PublishedSecondFunction
+namespace {namespace}
 
-open GeoLean.Language.V1.Parser GeoLean.Language.V1.SecondFunctionSource
+open GeoLean.Language.V1.Parser GeoLean.Language.V1.{method}
 open GeoLean.Language.V1.RecordSource (PositionedRecord)
 open GeoLean.Language.V1.FunctionHeaderSource (PositionedFunctionHeader)
 open GeoLean.Language.V1.FunctionBodySource (PositionedFunctionBody)
@@ -503,20 +507,61 @@ private def secondHeader : PositionedFunctionHeader :=
 private def secondBody : PositionedFunctionBody :=
   {second_term}
 
-theorem original_second_function :
+'''
+
+
+def _render_second_function(original, record, first_header, first_term, second_header, second_term):
+    prefix = _render_function_pair(original, record, first_header, first_term, second_header, second_term,
+                                   method="SecondFunctionSource", namespace="GeoLean.W39PublishedSecondFunction")
+    return (prefix + '''theorem original_second_function :
     checkOriginalSecondFunction defaultLimits original record firstHeader firstBody secondHeader secondBody = true := by
   decide +kernel
 
 #print axioms original_second_function
 
 end GeoLean.W39PublishedSecondFunction
-'''.encode("utf-8")
+''').encode("utf-8")
+
+
+def _expected_typed_let(declaration, source_bytes, previous_end):
+    code = _TYPED_LET_CODE
+    node = _fields(declaration, ("kind", "fields", "span"), code)
+    fields = _fields(node["fields"], ("name", "type", "value"), code)
+    require(node["kind"] == "let", code)
+    span = _source_span(node["span"], source_bytes, code)
+    require(previous_end <= span["start"], code)
+    annotation = _plain_annotation(fields["type"], source_bytes, code)
+    value = fields["value"]
+    require(type(value) is dict and value.get("kind") == "record_value", code)
+    name_term = _name_term(fields["name"], code)
+    annotation_term = f'⟨{_span_term(annotation["span"])}, {_name_term(annotation["name"], code)}⟩'
+    value_term = _expression_term(value, source_bytes)
+    term = f'⟨{_span_term(span)}, {name_term}, {annotation_term}, {value_term}⟩'
+    return {"name": fields["name"], "span": span, "type": annotation, "value": value}, term
+
+
+def _render_first_typed_let(original, record, first_header, first_term, second_header, second_term, binding):
+    prefix = _render_function_pair(original, record, first_header, first_term, second_header, second_term,
+                                   method="TypedLetSource", namespace="GeoLean.W39PublishedFirstTypedLet")
+    return (prefix + f'''private def binding : PositionedTypedLet :=
+  {binding}
+
+theorem original_first_typed_let :
+    checkOriginalFirstTypedLet defaultLimits original record firstHeader firstBody secondHeader secondBody binding = true := by
+  decide +kernel
+
+#print axioms original_first_typed_let
+
+end GeoLean.W39PublishedFirstTypedLet
+''').encode("utf-8")
 
 
 def prepare_publication(raw, *, expected_publication, expected_request, original,
-                        first_record=False, first_function_header=False, first_function_body=False, second_function=False):
+                        first_record=False, first_function_header=False, first_function_body=False,
+                        second_function=False, first_typed_let=False):
     """Select one original publication and prepare a scoped syntax proof."""
-    require(sum((first_record, first_function_header, first_function_body, second_function)) <= 1, _CODE + "_PROOF_SELECTION")
+    require(sum((first_record, first_function_header, first_function_body, second_function, first_typed_let)) <= 1,
+            _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
             and expected_publication != expected_request, code)
@@ -539,7 +584,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    if first_function_header or first_function_body or second_function:
+    if first_function_header or first_function_body or second_function or first_typed_let:
         owner_source = files["original_source"]
         source_size = len(owner_source)
         require(len(declarations) >= 2, _FUNCTION_CODE)
@@ -553,16 +598,26 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
         else:
             body, term = _expected_function_body(declarations[1], source_size)
             scoped["expected_following_function_body"] = body
-            if second_function:
+            if second_function or first_typed_let:
                 require(len(declarations) >= 3, _SECOND_CODE)
                 second = declarations[2]
                 second_header = _expected_function_header(second, source_size, body["declaration_span"]["end"],
                                                           _SECOND_CODE)
                 second_body, second_term = _expected_function_body(second, source_size, "binary", _SECOND_CODE)
-                source = _render_second_function(owner_source, record, header, term, second_header, second_term)
-                scoped.update(format=SECOND_RESULT, status="PREPARED_SECOND_FUNCTION_PROOF",
-                              expected_second_function_header=second_header, expected_second_function_body=second_body,
-                              declarations=["GeoLean.W39PublishedSecondFunction.original_second_function"])
+                scoped.update(expected_second_function_header=second_header, expected_second_function_body=second_body)
+                if first_typed_let:
+                    require(len(declarations) >= 4, _TYPED_LET_CODE)
+                    binding, binding_term = _expected_typed_let(declarations[3], source_size,
+                                                               second_body["declaration_span"]["end"])
+                    source = _render_first_typed_let(owner_source, record, header, term, second_header, second_term,
+                                                     binding_term)
+                    scoped.update(format=TYPED_LET_RESULT, status="PREPARED_FIRST_TYPED_LET_PROOF",
+                                  expected_first_typed_let=binding,
+                                  declarations=["GeoLean.W39PublishedFirstTypedLet.original_first_typed_let"])
+                else:
+                    source = _render_second_function(owner_source, record, header, term, second_header, second_term)
+                    scoped.update(format=SECOND_RESULT, status="PREPARED_SECOND_FUNCTION_PROOF",
+                                  declarations=["GeoLean.W39PublishedSecondFunction.original_second_function"])
             else:
                 source = _render_function_body(owner_source, record, header, term)
                 scoped.update(format=BODY_RESULT, status="PREPARED_FUNCTION_BODY_PROOF",
@@ -610,6 +665,7 @@ def main(argv=None):
     proof.add_argument("--first-function-header", action="store_true", help="prepare the following function header proof")
     proof.add_argument("--first-function-body", action="store_true", help="prepare the following function return-record proof")
     proof.add_argument("--second-function", action="store_true", help="prepare the original second function proof")
+    proof.add_argument("--first-typed-let", action="store_true", help="prepare the original first typed binding proof")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -623,7 +679,7 @@ def main(argv=None):
             _read_file(publication, _LIMITS.bytes), expected_publication=args.publication_sha256,
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
             first_function_header=args.first_function_header, first_function_body=args.first_function_body,
-            second_function=args.second_function,
+            second_function=args.second_function, first_typed_let=args.first_typed_let,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -634,7 +690,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.second_function:
+            if args.first_typed_let:
+                source_name, marker_name = "FirstTypedLetInput.lean", TYPED_LET_MARKER
+            elif args.second_function:
                 source_name, marker_name = "SecondFunctionInput.lean", SECOND_MARKER
             elif args.first_function_body:
                 source_name, marker_name = "FunctionBodyInput.lean", BODY_MARKER

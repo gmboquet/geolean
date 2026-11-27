@@ -93,7 +93,7 @@ def publication():
 
 
 def prepare(marker, files, *, override=None, request=None, first_record=False,
-            first_function_header=False, first_function_body=False, second_function=False):
+            first_function_header=False, first_function_body=False, second_function=False, first_typed_let=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -101,7 +101,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         raw, expected_publication=raw_digest(raw), expected_request=request or raw_digest(files["proof_request"]),
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
         first_function_header=first_function_header, first_function_body=first_function_body,
-        second_function=second_function,
+        second_function=second_function, first_typed_let=first_typed_let,
     )
 
 
@@ -386,3 +386,56 @@ def test_second_function_requires_both_selected_declarations(publication):
     with_function_body(files)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_SECOND_FUNCTION"):
         prepare(marker, files, second_function=True)
+
+
+def first_typed_let_projection():
+    source = _SOURCE.read_bytes()
+    spelling = b"let original: Separation = {time: 1, space: 2};"
+    start = source.index(spelling)
+
+    def node(kind, fragment, **fields):
+        offset = start + spelling.index(fragment)
+        return {"kind": kind, "fields": fields, "span": {
+            "start": offset, "end": offset + len(fragment), "line": source.count(b"\n", 0, offset) + 1,
+            "column": offset - source.rfind(b"\n", 0, offset),
+        }}
+
+    annotation = node("type", b"Separation", name="Separation", args=[])
+    time = node("property", b"time: 1", name="time", value=node("number", b"1", text="1"))
+    space = node("property", b"space: 2", name="space", value=node("number", b"2", text="2"))
+    value = node("record_value", b"{time: 1, space: 2}", members=[time, space])
+    return node("let", spelling, name="original", type=annotation, value=value)
+
+
+def with_first_typed_let(files):
+    with_second_function(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"].append(first_typed_let_projection())
+    files["positioned_ast"] = canonical(ast)
+
+
+def test_prepares_original_first_typed_let_with_ordered_values(publication):
+    marker, files = publication
+    with_first_typed_let(files)
+    result, lean, originals = prepare(marker, files, first_typed_let=True)
+    assert result["format"] == ingress.TYPED_LET_RESULT
+    binding = result["expected_first_typed_let"]
+    original = first_typed_let_projection()
+    assert binding["name"] == "original"
+    assert binding["type"]["name"] == result["preceding_record"]["name"] == "Separation"
+    assert binding["span"] == original["span"]
+    assert binding["value"] == original["fields"]["value"]
+    assert b"checkOriginalFirstTypedLet defaultLimits original record firstHeader firstBody secondHeader secondBody binding" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_first_typed_let_rejects_an_absent_local_annotation(publication):
+    marker, files = publication
+    with_first_typed_let(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"][4]["fields"]["type"] = None
+    files["positioned_ast"] = canonical(ast)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_FIRST_TYPED_LET"):
+        prepare(marker, files, first_typed_let=True)
