@@ -151,3 +151,23 @@ def test_selected_root_refuses_omitted_graph_attachment_even_with_rebound_invent
     manifest["selection_sha256"] = index["sha256"]
     with pytest.raises(VerificationError, match="SCICERT_CONTROLLED_ROOT_INVENTORY"):
         prepare(manifest, retained)
+
+
+def test_selected_root_passes_exact_graph_file_to_typed_binding(tmp_path):
+    manifest, originals, _ = publication()
+    archive = ContentStore(tmp_path / "store")
+    for contents in originals.values():
+        archive.put_attachment(contents)
+    raw = canonical(manifest)
+    marker = tmp_path / "controlled-study-root-originals.json"
+    marker.write_bytes(raw)
+    output = tmp_path / "validated"
+    assert ingress.main([
+        "--publication", str(marker), "--publication-sha256", raw_digest(raw),
+        "--request-sha256", manifest["request"]["sha256"], "--selection-sha256", manifest["selection_sha256"],
+        "--trust-sha256", manifest["trust_original_sha256"], "--output", str(output),
+    ]) == 0
+    assert (output / "root-graph.json").read_bytes() == originals[manifest["graph"]["sha256"]]
+    proof = (output / ingress.PROOF).read_bytes()
+    assert b'include_str "root-graph.json"' in proof
+    assert b'bindPreparedRequest hash selected' in proof

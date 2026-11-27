@@ -1,0 +1,287 @@
+{
+  "format": "geolean-scoped-formal-continuation/1",
+  "task": "GL-W48-E2E01-CHANGE-10",
+  "base_revision": "22775fb8e3d2c019c89e0a9de9c85383c2c65dfe",
+  "predecessor": {
+    "revision": "22775fb8e3d2c019c89e0a9de9c85383c2c65dfe",
+    "path": "provenance/formal-handoffs/GL-W48-E2E01-CHANGE-09.json",
+    "bytes": 10325,
+    "sha256": "sha256:e05ecfff7775745780e36a7f78fec0d7cc4a2d6ecbab357a47fcc659c9092396"
+  },
+  "status": "SCOPED_TYPED_ROOT_BINDING_CHECKED",
+  "sources": [
+    {
+      "path": "lean/GeoLean/Proof/ControlledStudyRootIntake.lean",
+      "bytes": 4170,
+      "sha256": "sha256:4092fe14fec945d301af4024b4ecacddb4ac238ddd818511e6e914f45a5082a1"
+    },
+    {
+      "path": "tests/lean/accept/ControlledStudyRootIntake.lean",
+      "bytes": 1771,
+      "sha256": "sha256:f93cb0cc5b9a2108234277fe89d3e9a44b41b74de79c1e10dca8f34ea074af47"
+    },
+    {
+      "path": "tools/prepare_scicert_controlled_root_publication.py",
+      "bytes": 15980,
+      "sha256": "sha256:0fc38a319cec7246f91a8c5272a5f158be98f042d8d4cc74429dc535a1428d10"
+    },
+    {
+      "path": "tests/test_scicert_controlled_root_publication.py",
+      "bytes": 9243,
+      "sha256": "sha256:34ce2dbb3b9514c1f0801b3ea35efbd3daaf3411245e5a5c93b3c279213e2f75"
+    },
+    {
+      "path": "lean/GeoLean.lean",
+      "bytes": 5986,
+      "sha256": "sha256:5cbd6272b77d1ec86554f4090ccef13ae1f172c0f047806d5909d65c07510034"
+    }
+  ],
+  "binding_contract": {
+    "publication_format": "scicert-w48-controlled-study-root-originals/1",
+    "producer": {
+      "revision": "3471ad6d426aaafeba91626dcb220b9f44a49bb4",
+      "path": "scicert/evidence/e2e_root_publication_cli.py",
+      "bytes": 5551,
+      "sha256": "sha256:bc3016f6b783b81aa694051e159062efd77dc8248c3f389f82ec81db3eece5a1"
+    },
+    "proof_request_specification": {
+      "revision": "e52f4cc284b04620733be8d35b7ba6d884d77265",
+      "path": "release/parallel-runs/PP02/2026-11-25-task-register/W48-controlled-root-proof-request.json",
+      "bytes": 17632,
+      "sha256": "sha256:df43aacc2f316422858af3c49ae9051d65a710a25e7a55100b27556eba92ea01"
+    },
+    "wire": {
+      "revision": "22775fb8e3d2c019c89e0a9de9c85383c2c65dfe",
+      "path": "lean/GeoLean/Proof/ControlledStudyRootWire.lean",
+      "bytes": 8799,
+      "sha256": "sha256:d767bde3859e42112baddb3ac240ddaab7d76d5e9e60c986bc151d08d5db7526"
+    },
+    "root_binder": {
+      "revision": "22775fb8e3d2c019c89e0a9de9c85383c2c65dfe",
+      "path": "lean/GeoLean/Proof/ControlledStudyCoupledRoot.lean",
+      "bytes": 13205,
+      "sha256": "sha256:32cd8e17c6f85fc514f5bcccc93d8973e7b09125b169f44c63d9940f1a2ed8c7"
+    },
+    "staged_graph": "root-graph.json",
+    "staged_request": "root-request.json",
+    "generated_entrypoint": "GeoLean.SelectedW48RootRequest.bind",
+    "inventory_statement": "GeoLean.Proof.ControlledStudyRootIntake.Bound.inventory_checked"
+  },
+  "exact_scope": [
+    "Stage the exact measured graph as a named file alongside the exact independently pinned request.",
+    "Use the original staged graph to derive digest paths from all declared roots. Recheck derived paths, graph hashes and the selected typed root links through the existing root binder.",
+    "Constructor admission still requires the independently selected scope, branch goals and pins, externally measured hashing, original branch files, handoff projections and scientific inputs.",
+    "A successful result has an original packet decode and certifies inventory conditions and declared-root reachability for every object. This scoped result stops before branch theorem and scientific replay."
+  ],
+  "observed_focused_checks": {
+    "compiler": {
+      "path": "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_version": "Lean 4.24.0 arm64-apple-darwin23.6.0",
+    "lean_path": [
+      "/private/tmp/geolean-w48-change10.aN1qkm/out",
+      "/private/tmp/geolean-w48-decoder.moMMQn/out",
+      "/Users/grantboquet/git/geolean/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/BibtexQuery/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/Cli/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/MD4Lean/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/Qq/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/UnicodeBasic/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/aesop/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/batteries/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/doc-gen4/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/importGraph/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/mathlib/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/plausible/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+    ],
+    "imported_wire_object": {
+      "path": "/private/tmp/geolean-w48-decoder.moMMQn/out/GeoLean/Proof/ControlledStudyRootWire.olean",
+      "bytes": 672904,
+      "sha256": "sha256:7eb89da7a8a894bace6596c881312a3e0836eb8003c2f607c358a73746e6d781"
+    },
+    "method": {
+      "command": [
+        "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "/private/tmp/geolean-w48-change10.aN1qkm/lean",
+        "-o",
+        "/private/tmp/geolean-w48-change10.aN1qkm/out/GeoLean/Proof/ControlledStudyRootIntake.olean",
+        "/private/tmp/geolean-w48-change10.aN1qkm/lean/GeoLean/Proof/ControlledStudyRootIntake.lean"
+      ],
+      "exit_code": 0,
+      "object": {
+        "path": "/private/tmp/geolean-w48-change10.aN1qkm/out/GeoLean/Proof/ControlledStudyRootIntake.olean",
+        "bytes": 366392,
+        "sha256": "sha256:39ab2c1226e8df4e6a19b0e6b585f2d794e50bbb4655b4e3a9633a508d901098"
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w48-change10.aN1qkm/method.log",
+        "bytes": 127,
+        "sha256": "sha256:fef625244a187889755d8756c4b14ea288be2518be81dea1ece670edd066d27b"
+      },
+      "observed": "Kernel compiled the inventory implication from the original staged graph binding.",
+      "named_axiom_audit": {
+        "GeoLean.Proof.ControlledStudyRootIntake.Bound.inventory_checked": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "inventory_control": {
+      "command": [
+        "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "/private/tmp/geolean-w48-change10.aN1qkm/tests/lean/accept",
+        "-o",
+        "/private/tmp/geolean-w48-change10.aN1qkm/out/ControlledStudyRootIntakeFixture.olean",
+        "/private/tmp/geolean-w48-change10.aN1qkm/tests/lean/accept/ControlledStudyRootIntake.lean"
+      ],
+      "exit_code": 0,
+      "object": {
+        "path": "/private/tmp/geolean-w48-change10.aN1qkm/out/ControlledStudyRootIntakeFixture.olean",
+        "bytes": 88072,
+        "sha256": "sha256:24ec2efb1ab9fce2bfd81f80d0f51120b74fb17668599ec210a1f81e248e7079"
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w48-change10.aN1qkm/fixture.log",
+        "bytes": 71,
+        "sha256": "sha256:ee504a40d58d4f8ff025b4534f00bfa2d48429316fd53b78a7ba688e763ece24"
+      },
+      "observed": "The independent-root union and shorter path were checked. Unused and duplicate objects were refused."
+    },
+    "staging_control": {
+      "command": [
+        "/private/tmp/geolean-source-check.O2LXPc/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_scicert_controlled_root_publication.py",
+        "-k",
+        "passes_exact_graph_file"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/private/tmp/geolean-w48-change10.aN1qkm/host.log",
+        "bytes": 112,
+        "sha256": "sha256:5e6547973b54cd42b0bdac5e773089456e1ad3e25c2731729dd71cd6e01b5876"
+      },
+      "passed": 1,
+      "observed": "The new graph path retains the exact content-addressed archive bytes."
+    },
+    "typed_binding_control": {
+      "fixture": "Local publication using the tracked GeoLean fixture generator and synthetic branch files.",
+      "prepare_command": [
+        "/private/tmp/geolean-source-check.O2LXPc/bin/python",
+        "/private/tmp/geolean-w48-change10.aN1qkm/prepare-control.py"
+      ],
+      "prepare_source": {
+        "path": "/private/tmp/geolean-w48-change10.aN1qkm/prepare-control.py",
+        "bytes": 6975,
+        "sha256": "sha256:df0609a8665b69624d3eaba386a5b4a1b17219314a2a15785a0c4223b0ab7217"
+      },
+      "prepare_log": {
+        "path": "/private/tmp/geolean-w48-change10.aN1qkm/control-prepare.log",
+        "bytes": 72,
+        "sha256": "sha256:9cc4857114232ccd07533955fa47729fbe6361b23cdae553d684a4767e8546bb"
+      },
+      "inputs": [
+        {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/fixture-publication/controlled-study-root-originals.json",
+          "bytes": 7631,
+          "sha256": "sha256:70c7dfa5b1c22117f477bb13e075717236f2649b51d6316f27c90a26fcb4a28c"
+        },
+        {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/fixture-prepared/root-request.json",
+          "bytes": 11091,
+          "sha256": "sha256:5117dda047d827c69687353bbcde52ec406f82ae3ff2746c996b7fe8b5ac90c3"
+        },
+        {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/fixture-prepared/root-graph.json",
+          "bytes": 4756,
+          "sha256": "sha256:6d1ea0217d5189971e772ba73dad0a91158366d5851e186b9e5b16641b95bd96"
+        },
+        {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/fixture-prepared/controlled-root-preparation.json",
+          "bytes": 12276,
+          "sha256": "sha256:a04788973c713d9b34c441686f35b231dd25751ef71532432083692d797a1732"
+        },
+        {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/fixture-prepared/SelectedRootRequest.lean",
+          "bytes": 2260,
+          "sha256": "sha256:e24b10776098b3bd3a10d5bd04242541d53119b7dc76c98465f006c05d5e28b7"
+        },
+        {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/fixture-prepared/SelectedRootBindingFixture.lean",
+          "bytes": 39305,
+          "sha256": "sha256:d6cfea32d78610e8e1dca9c179ad762a9c596649aa126eee7e71c73e8c900995"
+        }
+      ],
+      "generated_entrypoint": {
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w48-change10.aN1qkm/fixture-prepared",
+          "-o",
+          "/private/tmp/geolean-w48-change10.aN1qkm/out/SelectedRootRequest.olean",
+          "/private/tmp/geolean-w48-change10.aN1qkm/fixture-prepared/SelectedRootRequest.lean"
+        ],
+        "exit_code": 0,
+        "object": {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/out/SelectedRootRequest.olean",
+          "bytes": 90168,
+          "sha256": "sha256:45d2ef090d99b3ef32a0117ec4d969ab4a8915b53949a3cd2ca10157577ab040"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/selected.log",
+          "bytes": 179,
+          "sha256": "sha256:78e913145adefba9c9dfa9ac7b5e401bc8bdb0fb6ca5fe1ef6c72fbab452b450"
+        },
+        "observed": "Generated entry point compiled and used the staged original scope."
+      },
+      "application": {
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w48-change10.aN1qkm/fixture-prepared",
+          "-o",
+          "/private/tmp/geolean-w48-change10.aN1qkm/out/SelectedRootBindingFixture.olean",
+          "/private/tmp/geolean-w48-change10.aN1qkm/fixture-prepared/SelectedRootBindingFixture.lean"
+        ],
+        "exit_code": 0,
+        "object": {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/out/SelectedRootBindingFixture.olean",
+          "bytes": 5095416,
+          "sha256": "sha256:d415738ebedbc4a92a31383efd10fe0a319282499780964e250920289adc2631"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w48-change10.aN1qkm/binding.log",
+          "bytes": 99,
+          "sha256": "sha256:92c8fae28a951a680b24c40d969840a38a7ed90709328156e4452876a61b896a"
+        },
+        "observed": "The staged graph and request bound all eight branch roles. A foreign same-scope branch proof object and a foreign statistical transcript were refused."
+      }
+    }
+  },
+  "remaining": [
+    "Obtain the exact common installed candidate publication from SciCert W48-E2E01-PUBLISH-INPUTS and all eight independently approved selected branch handoffs. The registered proof-request specification is available and the exact candidate publication remains pending.",
+    "Use the independently selected current trust, environment and admitted branch receipts to supply the complete typed branch/composition proofs and replay the exact scientific originals. The candidate result and signed return remain open under GL-W48-E2E01-BIND-REQUEST and GL-W48-E2E01-HANDOFF."
+  ]
+}
