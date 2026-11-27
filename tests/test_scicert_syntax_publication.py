@@ -99,7 +99,8 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
             provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False,
             linked_provider=False, linked_tree=False, provider_types=False, owner_function_types=False,
-            owner_binding_types=False, claim_role_types=False, statement_types=False):
+            owner_binding_types=False, claim_role_types=False, statement_types=False,
+            study_types=False, protocol_schema_source=None, expected_protocol_schema=None):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -114,7 +115,8 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         linked_claim=linked_claim, linked_provider=linked_provider, linked_tree=linked_tree,
         provider_types=provider_types, owner_function_types=owner_function_types,
         owner_binding_types=owner_binding_types, claim_role_types=claim_role_types,
-        statement_types=statement_types,
+        statement_types=statement_types, study_types=study_types,
+        protocol_schema_source=protocol_schema_source, expected_protocol_schema=expected_protocol_schema,
     )
 
 
@@ -1513,3 +1515,54 @@ def test_statement_types_preparation_refuses_missing_provider_projection(publica
     marker, files = publication
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_STATEMENT_TYPES"):
         prepare(marker, files, statement_types=True)
+
+
+_PROTOCOL_SOURCE = (
+    b"from __future__ import annotations\n\n"
+    b"class ValidationProtocol:\n"
+    b'    """Original declaration layout for a local schema test."""\n\n'
+    b"    intended_use: str\n"
+    b"    threshold_digest: str\n"
+)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-study-types"])
+def test_study_types_preparation_retains_exact_schema_and_excerpt(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    schema_pin = raw_digest(_PROTOCOL_SOURCE)
+    result, lean, originals = prepare(marker, files, study_types=True, protocol_schema_source=_PROTOCOL_SOURCE,
+                                      expected_protocol_schema=schema_pin)
+
+    assert result["format"] == ingress.STUDY_TYPES_RESULT
+    schema = result["protocol_schema"]
+    assert schema["source"] == ingress._index(_PROTOCOL_SOURCE)
+    assert schema["class"] == "ValidationProtocol" and schema["field"] == "intended_use"
+    assert schema["annotation"] == "str"
+    excerpt = _PROTOCOL_SOURCE[schema["start"]:schema["end"]]
+    assert excerpt.startswith(b"class ValidationProtocol:\n") and excerpt.endswith(b"    intended_use: str\n")
+    assert originals[schema_pin] == _PROTOCOL_SOURCE
+    assert originals[schema["excerpt"]["sha256"]] == excerpt
+    assert result["expected_study_property_types"] == {
+        "assurance": {"reference": "assurance_plan", "type": "AssurancePlan"},
+        "execute": {"execution_count": 0},
+        "claims": {"references": ["invariance"]},
+        "use": {"reference": "protocol", "field": "intended_use", "type": "String"},
+        "report": {"value": "relativity-invariant", "type": "String"},
+    }
+    assert b"deriveOriginalRelativityStudyTypes defaultLimits providerBytes original packet" in lean
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-study-types"])
+@pytest.mark.parametrize("select_changed", [False, True], ids=["changed-bytes", "wrong-annotation"])
+def test_study_types_preparation_refuses_an_unbound_or_nonstr_schema(publication, select_changed):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    wrong = _PROTOCOL_SOURCE.replace(b"intended_use: str", b"intended_use: int")
+    chosen = raw_digest(wrong if select_changed else _PROTOCOL_SOURCE)
+    code = "SCICERT_W39_SYNTAX_PROTOCOL_SCHEMA"
+    if not select_changed:
+        code += "_PIN"
+    with pytest.raises(VerificationError, match=code):
+        prepare(marker, files, study_types=True, protocol_schema_source=wrong, expected_protocol_schema=chosen)
