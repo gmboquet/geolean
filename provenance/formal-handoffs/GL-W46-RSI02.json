@@ -1,0 +1,1455 @@
+{
+  "format": "geolean-conditional-formal-handoff/1",
+  "task": "GL-W46-RSI02-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W46-RSI02",
+  "status": "published_scoped_linux",
+  "candidate": {
+    "kind": "standalone-formal-replay",
+    "source_revision": "dd72fd3368829df5f340859700522119fd379499",
+    "observed_lane": "w38-compatible",
+    "status_record_lineage": "00b4d7391716dc600fb097042dd75ad468eb2c64"
+  },
+  "depends_on": [
+    "GL-W46-RSI02-AUDIT",
+    "GL-W38-A01-HANDOFF"
+  ],
+  "formal_input_contract": "geolean-registered-validation-allowances/1",
+  "formal_target": "The selected original validation criterion binds each measurement and discrepancy radius, tolerance, decision threshold and physical support before held-out availability.",
+  "named_declarations": {
+    "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+      "statement": "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage.{u_1} {Ω : Type u_1} [MeasurableSpace Ω]\n  {criteria : GeoLean.Validation.RegisteredAllowanceCriteria.Criteria}\n  {declared : GeoLean.Statistics.DependentRiskSource.Declaration} (valid : criteria.JointRiskValid declared)\n  (law : GeoLean.Statistics.DependentRiskSource.Interpretation declared) (measurementError discrepancyError : Ω → ℝ)\n  (measurement : criteria.measurement.Holds law.event measurementError)\n  (discrepancy : criteria.discrepancy.Holds law.event discrepancyError) :\n  have success := (GeoLean.Statistics.DependentRiskSource.eventUnion law.event declared.uses)ᶜ;\n  1 - ↑declared.maximumRisk ≤ law.law.real success ∧\n    ∀ world ∈ success,\n      |measurementError world| ≤ ↑criteria.measurement.amount ∧ |discrepancyError world| ≤ ↑criteria.discrepancy.amount",
+      "statement_sha256": "sha256:ca84fbfff9e959f1b1f49e2fd7c20c5a05a8736a4e706a7435b464a7b1065bc0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.RegisteredAllowanceRisk"
+    },
+    "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+      "statement": "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound\n  (criteria : GeoLean.Validation.RegisteredAllowanceCriteria.Criteria) (prediction : ℚ)\n  (observation : GeoLean.Validation.RegisteredAllowanceCriteria.Observation) {actual : ℝ}\n  (member : actual ∈ Set.Icc ↑observation.lower ↑observation.upper)\n  (rejected :\n    criteria.decide prediction (some observation) = GeoLean.Validation.RegisteredAllowanceCriteria.Decision.rejected) :\n  ↑criteria.threshold < max (|actual - ↑prediction| - ↑criteria.allowance) 0",
+      "statement_sha256": "sha256:019458e8516d4c82a2430846c7cd9df2a04a64ec5e7053fd7dad6c24349b62b3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.RegisteredAllowanceCriteria"
+    },
+    "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+      "statement": "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound\n  (criteria : GeoLean.Validation.RegisteredAllowanceCriteria.Criteria) (prediction : ℚ)\n  (observation : GeoLean.Validation.RegisteredAllowanceCriteria.Observation) {actual : ℝ}\n  (member : actual ∈ Set.Icc ↑observation.lower ↑observation.upper)\n  (within :\n    criteria.decide prediction (some observation) = GeoLean.Validation.RegisteredAllowanceCriteria.Decision.within) :\n  max (|actual - ↑prediction| - ↑criteria.allowance) 0 ≤ ↑criteria.threshold",
+      "statement_sha256": "sha256:01f0acbde4960a9099efa4dba5d36774e00135a61400b3bd982a2cade516221e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.RegisteredAllowanceCriteria"
+    },
+    "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+      "statement": "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation\n  {current : GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  {past : List GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  (lineage : GeoLean.Validation.RegisteredAllowanceOriginals.Lineage current past) :\n  (List.map GeoLean.General.SourceIndex.digest (↑current.planned.decoded).heldOutGroups).Disjoint\n    (List.map GeoLean.General.SourceIndex.digest\n      (List.flatMap GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.exposure past))",
+      "statement_sha256": "sha256:ef55bfc51c6803a8a1f4d8ce3559e7b8937958adf1bded4d7b18d64bd7ee92da",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.RegisteredAllowanceRevision"
+    },
+    "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained": {
+      "statement": "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained\n  {first second : GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  {firstPast secondPast : List GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  {firstSelected secondSelected : GeoLean.Validation.RegisteredAllowanceOriginals.Selection}\n  {firstPermit : GeoLean.Validation.RegisteredAllowanceOriginals.Permit first firstPast firstSelected}\n  {secondPermit : GeoLean.Validation.RegisteredAllowanceOriginals.Permit second secondPast secondSelected}\n  {firstForecast secondForecast firstRelease secondRelease : GeoLean.Validation.SharedBiasOriginals.Document}\n  (old : GeoLean.Validation.RegisteredAllowanceOriginals.Scored firstPermit firstForecast firstRelease)\n  (again : GeoLean.Validation.RegisteredAllowanceOriginals.Scored secondPermit secondForecast secondRelease)\n  (adoption : first.original.contents = second.original.contents)\n  (prediction : firstForecast.contents = secondForecast.contents)\n  (release : firstRelease.contents = secondRelease.contents)\n  (rejected : old.decision = GeoLean.Validation.RegisteredAllowanceCriteria.Decision.rejected) :\n  again.decision ≠ GeoLean.Validation.RegisteredAllowanceCriteria.Decision.within",
+      "statement_sha256": "sha256:c790fb62ebfda9a577b86a4e8d33c43bd3b76fefb4472b030e25bb316c9e2301",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.RegisteredAllowanceOutcome"
+    }
+  },
+  "statement_digest_preimage": "UTF-8 bytes of the inline statement string without an added newline.",
+  "premises_and_limits": [
+    "Prospectively selected original criterion, original support and radii bound by the typed constructors. Rejection and acceptance implications quantify over an actual reading in the adopted observation interval.",
+    "Measurement and discrepancy bounds have separate premises and units. Conditional joint risk requires the selected law interpretation and the stated measurement and discrepancy relationships.",
+    "A revised criterion has its own identity and disjoint evaluation lineage. A retained rejection under the original criterion remains rejected.",
+    "The base proof and fixtures cover exact synthetic criterion, forecast and release documents. Independent actual evaluation, custody and warrant applicability require consumer evidence."
+  ],
+  "input_scope_records": {
+    "scope": {
+      "path": "release/formal-handoffs/GL-W46-RSI02/local-proof-scope.json",
+      "bytes": 12938,
+      "sha256": "sha256:dc510ab0f80a79b8801fdec10b959157f2f13b8f7b2519e92973b6a433cc0fb0",
+      "transport": "local-evidence-store"
+    },
+    "SCOPE": {
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/W46-RSI02-SCOPE.json",
+      "bytes": 2668,
+      "sha256": "sha256:485fe6fdc44edd9b66f19097ef4141d3818b65fb4faa4dd04652fb934c2e5422",
+      "revision": "721d496a29db327f0c465cf86679dae445584ad5"
+    },
+    "READY": {
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/W46-RSI02-READY.json",
+      "bytes": 2265,
+      "sha256": "sha256:2f5f54682a3b89d8e78738ca628673082a2436594892befeeb6c7bc68ad7224b",
+      "revision": "721d496a29db327f0c465cf86679dae445584ad5"
+    }
+  },
+  "formal_environment": {
+    "platform": "Linux aarch64",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "approved_handoff": {
+      "bytes": 17378,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/linux-environment-handoff.json",
+      "revision": "e3123d3a21695d845471cfe728f5b564afc36c39",
+      "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794",
+      "task": "GL-ENV-LINUX-HANDOFF",
+      "transport": "local-evidence-store"
+    }
+  },
+  "upstream_compatibility": {
+    "formal_handoff": {
+      "path": "release/formal-handoffs/GL-W38-A01/linux-statement-fuel-handoff.json",
+      "bytes": 58103,
+      "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e",
+      "task": "GL-W38-A01-HANDOFF",
+      "history_revision": "c6f682468c4ee9fb7f41268279ed53199147d2dd",
+      "transport": "local-evidence-store"
+    },
+    "upstream_environment": "Same approved compiler, compiler commit and environment manifest.",
+    "upstream_resolved_imports": {
+      "transport": {
+        "bytes": 4563194,
+        "path": "release/formal-handoffs/GL-W38-A01/w38-a01-linux-replay.tar.gz",
+        "sha256": "sha256:8455f88ba915472fc14a503ba1b0caaedc6fcfd64b8ac33ee7e3beb70f8e7515",
+        "transport": "local-evidence-store"
+      },
+      "member": {
+        "bytes": 3708490,
+        "path": "output/w38-a01-resolved-imports.json",
+        "sha256": "sha256:af16dc275d90a3bad9d9931cee882bb1595a0b3e6b3e0e05a6fdf64f1adb26fd"
+      }
+    },
+    "selected_resolved_imports": {
+      "bytes": 2640297,
+      "path": "output/w38-compatible/resolved-imports.json",
+      "sha256": "sha256:e8005c22396d2f558882d00635f42814510ae765bec62d1a1b4207d314e72b99"
+    },
+    "shared_modules": 4982,
+    "exact_shared_sources_and_objects": 4982,
+    "selected_modules": 5016,
+    "upstream_modules": 5047,
+    "shared_modules_sha256": "sha256:99a1b340c1772dc4e6d96ed34349ed81c94532c8752ac3bf967daef9db358374",
+    "differences": []
+  },
+  "observed_replay": {
+    "scope": "Retained observed Linux kernel replay. This publication rechecked original byte pins and named audit outputs.",
+    "status_record": {
+      "path": "release/formal-handoffs/GL-W46-RSI02/linux-synthetic-registered-allowance-status.json",
+      "bytes": 681969,
+      "sha256": "sha256:38ffcb6506fcb29a44cb883c63c2c1ae7627542c7cc15243e5c8cb88f38a7952",
+      "transport": "local-evidence-store"
+    },
+    "audit_record": {
+      "bytes": 23445,
+      "path": "release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances-audit.json",
+      "revision": "fd9905399a95dd04336d145cc6df54768b293eea",
+      "sha256": "sha256:41af33b8524254f99392667a0ad441d5983a0566d21c48acbd6c1ec68919cf0f",
+      "task": "GL-W46-RSI02-AUDIT",
+      "transport": "local-evidence-store"
+    },
+    "proof_and_originals_transport": {
+      "bytes": 9156659,
+      "path": "release/formal-handoffs/GL-W46-RSI02/linux-synthetic-registered-allowance-evidence.tar.gz",
+      "sha256": "sha256:96863e32b92091becc438afa86da054ae52439ae92b625a61f82aa762e8bff64",
+      "transport": "local-evidence-store"
+    },
+    "transport_requires_retained_local_archive": true,
+    "verified_archive_member_count": 382,
+    "exact_observed_receipt": {
+      "bytes": 541014,
+      "path": "output/receipt.json",
+      "sha256": "sha256:ea1b276766dc56cc7615bdc53d256493258f52274f69919e84beff9b5788f827"
+    },
+    "compiled_owners": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-rsi02.EcxFm8Ul/source/lean",
+          "-o",
+          "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/source/.lake/build/lib/lean/GeoLean/Validation/RegisteredAllowanceCriteria.olean",
+          "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/source/lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean"
+        ],
+        "diagnostics": {
+          "bytes": 266,
+          "path": "output/baseline/RegisteredAllowanceCriteria-build.log",
+          "sha256": "sha256:bd8f510a48531f47f733b3214ed2dbf1d36d47f340b44c31d8732ba385991def"
+        },
+        "object": {
+          "bytes": 518672,
+          "path": "output/baseline/RegisteredAllowanceCriteria-owner.olean",
+          "sha256": "sha256:cfea6238752a2ca41641ee6f2b6c2de7342f565baebbac7326615d8a2ce28670"
+        },
+        "source": {
+          "bytes": 4096,
+          "path": "source/lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+          "sha256": "sha256:c5938b6618ded4f49e21755e81b7c9af983b880ccf03a89726fd29003dc7c244"
+        },
+        "exit_code": 0,
+        "source_origin": {
+          "repository_path": "lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+          "source_revision": "dd72fd3368829df5f340859700522119fd379499",
+          "bundle_member": {
+            "bytes": 4096,
+            "path": "source/lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+            "sha256": "sha256:c5938b6618ded4f49e21755e81b7c9af983b880ccf03a89726fd29003dc7c244"
+          },
+          "bytes": 4096,
+          "sha256": "sha256:c5938b6618ded4f49e21755e81b7c9af983b880ccf03a89726fd29003dc7c244"
+        }
+      },
+      "GeoLean.Validation.RegisteredAllowanceReplay": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-rsi02.EcxFm8Ul/source/lean",
+          "-o",
+          "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/source/.lake/build/lib/lean/GeoLean/Validation/RegisteredAllowanceReplay.olean",
+          "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/source/lean/GeoLean/Validation/RegisteredAllowanceReplay.lean"
+        ],
+        "diagnostics": {
+          "bytes": 139,
+          "path": "output/baseline/RegisteredAllowanceReplay-build.log",
+          "sha256": "sha256:7c8318475a6abb3173aef264c031962563febecd0004e431d1915403e9d36c77"
+        },
+        "object": {
+          "bytes": 254040,
+          "path": "output/baseline/RegisteredAllowanceReplay-owner.olean",
+          "sha256": "sha256:7df87537134cef8353ab45bbc5ec4a8f1803d8f21e0111c0c664d983abb2bf6d"
+        },
+        "source": {
+          "bytes": 1679,
+          "path": "source/lean/GeoLean/Validation/RegisteredAllowanceReplay.lean",
+          "sha256": "sha256:eeb717ce5cfee8f6fdb6bbe928b57a4cf95b2a2b7788ec3747da3575328d9f59"
+        },
+        "exit_code": 0,
+        "source_origin": {
+          "repository_path": "lean/GeoLean/Validation/RegisteredAllowanceReplay.lean",
+          "source_revision": "dd72fd3368829df5f340859700522119fd379499",
+          "bundle_member": {
+            "bytes": 1679,
+            "path": "source/lean/GeoLean/Validation/RegisteredAllowanceReplay.lean",
+            "sha256": "sha256:eeb717ce5cfee8f6fdb6bbe928b57a4cf95b2a2b7788ec3747da3575328d9f59"
+          },
+          "bytes": 1679,
+          "sha256": "sha256:eeb717ce5cfee8f6fdb6bbe928b57a4cf95b2a2b7788ec3747da3575328d9f59"
+        }
+      },
+      "GeoLean.Analysis": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-rsi02.EcxFm8Ul/source/lean",
+          "-o",
+          "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/source/.lake/build/lib/lean/GeoLean/Analysis.olean",
+          "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/source/lean/GeoLean/Analysis.lean"
+        ],
+        "diagnostics": {
+          "bytes": 0,
+          "path": "output/w38-compatible/Analysis-build.log",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "object": {
+          "bytes": 237856,
+          "path": "output/w38-compatible/Analysis-owner.olean",
+          "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+        },
+        "source": {
+          "bytes": 6132,
+          "path": "bridge/Analysis.lean",
+          "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+        },
+        "exit_code": 0,
+        "source_origin": {
+          "repository_path": "lean/GeoLean/Analysis.lean",
+          "source_revision": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+          "bundle_member": {
+            "bytes": 6132,
+            "path": "bridge/Analysis.lean",
+            "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+          },
+          "bytes": 6132,
+          "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+        }
+      }
+    },
+    "named_audit": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible",
+        "-o",
+        "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/MeasuredAllowanceScope.olean",
+        "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/MeasuredAllowanceScope.lean"
+      ],
+      "diagnostics": {
+        "bytes": 1030273,
+        "path": "output/w38-compatible/measured-source.log",
+        "sha256": "sha256:cb8a8509d32e8c4c1b378ba9f8dee23bbff6504f748298b528658cdbd24d6008"
+      },
+      "object": {
+        "bytes": 195200,
+        "path": "output/w38-compatible/MeasuredAllowanceScope.olean",
+        "sha256": "sha256:d9693fa13dca8218a972ff0ea52b5ec07b768f9b17fd87d8666f81cd5ddaae8d"
+      },
+      "source": {
+        "bytes": 5933,
+        "path": "output/w38-compatible/MeasuredAllowanceScope.lean",
+        "sha256": "sha256:ee911622a67c4571c4cc008368850a4e76f70c5094f10da4d17fbc68968cf995"
+      },
+      "exit_code": 0
+    },
+    "fixtures": {
+      "negative": {
+        "named_controls_observed": 25,
+        "original": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "--root=/var/tmp/geolean-w46-rsi02.EcxFm8Ul/negative",
+            "-o",
+            "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/RegisteredAllowanceNegative.olean",
+            "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/negative/tests/lean/accept/RegisteredAllowanceReplay.lean"
+          ],
+          "diagnostics": {
+            "bytes": 964,
+            "path": "output/w38-compatible/negative.log",
+            "sha256": "sha256:82e491c51086490ed1341fd26fabb8a294b62ac552de89b8d9fa2b3dd8936506"
+          },
+          "object": {
+            "bytes": 567952,
+            "path": "output/w38-compatible/RegisteredAllowanceNegative.olean",
+            "sha256": "sha256:e7c3f3ddb7f9bd35a116d4aed76ff45256f79ec83f1eaa95a00c56430a2c1ced"
+          },
+          "source": {
+            "bytes": 21612,
+            "path": "negative/tests/lean/accept/RegisteredAllowanceReplay.lean",
+            "sha256": "sha256:50b648d2321faaf7c36d4bbabbb0cb96e76e0b11e9474b2f3feddb68c1544dca"
+          },
+          "exit_code": 0
+        },
+        "runtime": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "--root=/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/negative-runtime",
+            "-o",
+            "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/RegisteredAllowanceNegativeRuntime.olean",
+            "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/negative-runtime/tests/lean/accept/RegisteredAllowanceNegativeRuntime.lean"
+          ],
+          "diagnostics": {
+            "bytes": 1089,
+            "path": "output/w38-compatible/negative-runtime.log",
+            "sha256": "sha256:0232b9e4711a3132a27e823ea07dffed1edb47b3e1e6bfc3710f4f935b74ae03"
+          },
+          "object": {
+            "bytes": 568024,
+            "path": "output/w38-compatible/RegisteredAllowanceNegativeRuntime.olean",
+            "sha256": "sha256:a383dec11f823e5c886a219bc9756fd9562dbc05355dc231a14d8fbe28ebc128"
+          },
+          "source": {
+            "bytes": 24211,
+            "path": "output/w38-compatible/negative-runtime/tests/lean/accept/RegisteredAllowanceNegativeRuntime.lean",
+            "sha256": "sha256:12bf3ef0ecdd0113c17e45da9877aba18297d34f570979e74dec3bf83d168af0"
+          },
+          "exit_code": 0
+        }
+      },
+      "positive": {
+        "named_controls_observed": 5,
+        "original": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "--root=/var/tmp/geolean-w46-rsi02.EcxFm8Ul/positive",
+            "-o",
+            "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/RegisteredAllowancePositive.olean",
+            "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/positive/tests/lean/accept/RegisteredAllowanceReplay.lean"
+          ],
+          "diagnostics": {
+            "bytes": 964,
+            "path": "output/w38-compatible/positive.log",
+            "sha256": "sha256:82e491c51086490ed1341fd26fabb8a294b62ac552de89b8d9fa2b3dd8936506"
+          },
+          "object": {
+            "bytes": 340528,
+            "path": "output/w38-compatible/RegisteredAllowancePositive.olean",
+            "sha256": "sha256:e09c1344a4a5a8f504e3be345bc6260db82dce1253eb8692141451a30c34d62a"
+          },
+          "source": {
+            "bytes": 10502,
+            "path": "positive/tests/lean/accept/RegisteredAllowanceReplay.lean",
+            "sha256": "sha256:1145dae9c238b2d67af1b4b08832486d78149beefb8286ec504a27faa2a9cd40"
+          },
+          "exit_code": 0
+        },
+        "runtime": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "--root=/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/positive-runtime",
+            "-o",
+            "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/RegisteredAllowancePositiveRuntime.olean",
+            "/var/tmp/geolean-w46-rsi02.EcxFm8Ul/output/w38-compatible/positive-runtime/tests/lean/accept/RegisteredAllowancePositiveRuntime.lean"
+          ],
+          "diagnostics": {
+            "bytes": 989,
+            "path": "output/w38-compatible/positive-runtime.log",
+            "sha256": "sha256:e200ec531e2dbcb42626afaa1cd71fbc07cb21f57858503c0ee46626194a89e4"
+          },
+          "object": {
+            "bytes": 340600,
+            "path": "output/w38-compatible/RegisteredAllowancePositiveRuntime.olean",
+            "sha256": "sha256:9a43ee6f63e43f5f213e341bffabbcaa6f5c408be522a48874307bf387c8ec08"
+          },
+          "source": {
+            "bytes": 10846,
+            "path": "output/w38-compatible/positive-runtime/tests/lean/accept/RegisteredAllowancePositiveRuntime.lean",
+            "sha256": "sha256:c94ac00d4d1bec95b18a4e2ee697274684fdbd9b72355230040bbaddcb4fb2fe"
+          },
+          "exit_code": 0
+        }
+      }
+    },
+    "original_fixture_members": {
+      "negative/tests/fixtures/registered_allowance/context/candidate.json": {
+        "bytes": 111,
+        "path": "negative/tests/fixtures/registered_allowance/context/candidate.json",
+        "sha256": "sha256:c3c772541d807da02b306a6f3bcae1677a8aab62a88060fecb30ab8c31aea81b"
+      },
+      "negative/tests/fixtures/registered_allowance/context/clock.json": {
+        "bytes": 112,
+        "path": "negative/tests/fixtures/registered_allowance/context/clock.json",
+        "sha256": "sha256:0ce56fb297dbde6f62f617e828726acc7df686f7583c64b584d2d43cf56802b3"
+      },
+      "negative/tests/fixtures/registered_allowance/context/event.json": {
+        "bytes": 128,
+        "path": "negative/tests/fixtures/registered_allowance/context/event.json",
+        "sha256": "sha256:659b28967e40d2719238dbb31e11454967ad3645e9ef7ee1554840979694f1e4"
+      },
+      "negative/tests/fixtures/registered_allowance/context/fit-group.json": {
+        "bytes": 105,
+        "path": "negative/tests/fixtures/registered_allowance/context/fit-group.json",
+        "sha256": "sha256:1d0af56d7407e4be1f5e7e7fa7247d8a797849117faf66a66d1ac069ace1c55f"
+      },
+      "negative/tests/fixtures/registered_allowance/context/kilogram.json": {
+        "bytes": 85,
+        "path": "negative/tests/fixtures/registered_allowance/context/kilogram.json",
+        "sha256": "sha256:668a8dd12ec3d1f7db4e7327fc7dfc5ada2438a9f66a9bdafd86f225978f4cdd"
+      },
+      "negative/tests/fixtures/registered_allowance/context/law.json": {
+        "bytes": 139,
+        "path": "negative/tests/fixtures/registered_allowance/context/law.json",
+        "sha256": "sha256:dfdafad562ad42da5145509714a246871f1b6ee1108024b5f7979226d8f4446d"
+      },
+      "negative/tests/fixtures/registered_allowance/context/marginal.json": {
+        "bytes": 121,
+        "path": "negative/tests/fixtures/registered_allowance/context/marginal.json",
+        "sha256": "sha256:dc807ced4423dd1fb15d3809775a1cd6035b99cb12a93ce3824cf2d30def7b0d"
+      },
+      "negative/tests/fixtures/registered_allowance/context/original-group.json": {
+        "bytes": 116,
+        "path": "negative/tests/fixtures/registered_allowance/context/original-group.json",
+        "sha256": "sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"
+      },
+      "negative/tests/fixtures/registered_allowance/context/original-partition.json": {
+        "bytes": 110,
+        "path": "negative/tests/fixtures/registered_allowance/context/original-partition.json",
+        "sha256": "sha256:a16140cf03c16cb7cd8f90c983ea9acdced097de44a47b32b204aee507c1d3b2"
+      },
+      "negative/tests/fixtures/registered_allowance/context/protocol.json": {
+        "bytes": 114,
+        "path": "negative/tests/fixtures/registered_allowance/context/protocol.json",
+        "sha256": "sha256:adb1b6864beca8a009755765cb8dfe8765b401841a6799b1553d6ec7ee3c5f3a"
+      },
+      "negative/tests/fixtures/registered_allowance/context/quantity.json": {
+        "bytes": 103,
+        "path": "negative/tests/fixtures/registered_allowance/context/quantity.json",
+        "sha256": "sha256:aa59e6b80dfe6538379806ea4507a268b800f79a9e6afc27b7ca5d5022c02b48"
+      },
+      "negative/tests/fixtures/registered_allowance/context/reach.json": {
+        "bytes": 130,
+        "path": "negative/tests/fixtures/registered_allowance/context/reach.json",
+        "sha256": "sha256:ebb3877837633d184aee9242c131e4a3c39dc844927b284448618fabc14bafc5"
+      },
+      "negative/tests/fixtures/registered_allowance/context/revised-group.json": {
+        "bytes": 116,
+        "path": "negative/tests/fixtures/registered_allowance/context/revised-group.json",
+        "sha256": "sha256:2810d6d9a9000eca2fb76e0d78fd659a5646a74ea9defd36e2ecfb2e5deedef8"
+      },
+      "negative/tests/fixtures/registered_allowance/context/revised-partition.json": {
+        "bytes": 111,
+        "path": "negative/tests/fixtures/registered_allowance/context/revised-partition.json",
+        "sha256": "sha256:45645329f198c571f244742b92b38f4f3b095276cb6913f5d40cbe16778ad93f"
+      },
+      "negative/tests/fixtures/registered_allowance/context/sensor.json": {
+        "bytes": 121,
+        "path": "negative/tests/fixtures/registered_allowance/context/sensor.json",
+        "sha256": "sha256:9aae24f762a716be3dc698a507e76c0ebb1d36718a91ebcf5d84739e341f725a"
+      },
+      "negative/tests/fixtures/registered_allowance/context/threshold.json": {
+        "bytes": 112,
+        "path": "negative/tests/fixtures/registered_allowance/context/threshold.json",
+        "sha256": "sha256:297c8476658b470cf66466d8fef6bbdb30db7596f92512e5546670230750cf91"
+      },
+      "negative/tests/fixtures/registered_allowance/context/tolerance.json": {
+        "bytes": 109,
+        "path": "negative/tests/fixtures/registered_allowance/context/tolerance.json",
+        "sha256": "sha256:e8f73c9959b2dd8b5b2309a6ab5460a403e6fca098302980a7c148daceaab1a8"
+      },
+      "negative/tests/fixtures/registered_allowance/context/transfer.json": {
+        "bytes": 125,
+        "path": "negative/tests/fixtures/registered_allowance/context/transfer.json",
+        "sha256": "sha256:4fb5a0d4fcbb59d58bdf27e11a5f063409c10de6e639c5c3bc0d9c1c90147f45"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/duplicate-marginals.json": {
+        "bytes": 2836,
+        "path": "negative/tests/fixtures/registered_allowance/controls/duplicate-marginals.json",
+        "sha256": "sha256:45836ebc116db0acaaaad24689c25e344d1ea0e4aefa58ad89148a9503ece767"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/duplicate-plan-adoption.json": {
+        "bytes": 1521,
+        "path": "negative/tests/fixtures/registered_allowance/controls/duplicate-plan-adoption.json",
+        "sha256": "sha256:c4ffa0c8b412d9b63c31ec5c2f276e59057a53699d28d829e532553cb7c41aa7"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/duplicate-plan.json": {
+        "bytes": 1163,
+        "path": "negative/tests/fixtures/registered_allowance/controls/duplicate-plan.json",
+        "sha256": "sha256:72dea79673add71ac4db1febca5bf4289689cb95ed54867b3be17eb344056e8a"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/empty-plan-adoption.json": {
+        "bytes": 1520,
+        "path": "negative/tests/fixtures/registered_allowance/controls/empty-plan-adoption.json",
+        "sha256": "sha256:63b342eaea62c64738f79b5dc1cb1bb9f43d70c699a868b90b77e78a7b343099"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/empty-plan.json": {
+        "bytes": 970,
+        "path": "negative/tests/fixtures/registered_allowance/controls/empty-plan.json",
+        "sha256": "sha256:8e1741a42dc521b6ac051432dde312d00f11a1a0d579928d780650f8b9b52bfc"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/fit-group-release.json": {
+        "bytes": 1097,
+        "path": "negative/tests/fixtures/registered_allowance/controls/fit-group-release.json",
+        "sha256": "sha256:6efae6e5c818473f31f84c9fa0f616fd344ac4ac914b41d84d540e43fea4622b"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/foreign-predecessor.json": {
+        "bytes": 2608,
+        "path": "negative/tests/fixtures/registered_allowance/controls/foreign-predecessor.json",
+        "sha256": "sha256:782f362a7a340bb67e29fdbfd721fc87e3802dfb638826a8b0bff5d074574a9d"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/foreign-risk.json": {
+        "bytes": 2608,
+        "path": "negative/tests/fixtures/registered_allowance/controls/foreign-risk.json",
+        "sha256": "sha256:2867623ada4964e97f960b6c51611bae7bccf2b7f06a0edfc849867fff5c08ec"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/late-adoption.json": {
+        "bytes": 1521,
+        "path": "negative/tests/fixtures/registered_allowance/controls/late-adoption.json",
+        "sha256": "sha256:c1d93d1339e9a4845129d6c0dbca9beb65ba1bff397af0e6d648fabb1a34cf9c"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/late-basis-adoption.json": {
+        "bytes": 1521,
+        "path": "negative/tests/fixtures/registered_allowance/controls/late-basis-adoption.json",
+        "sha256": "sha256:154f407870746bcf6a754f5ab7e7bd79a8f913b2ea6cf387e9469b406af53dab"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/late-basis.json": {
+        "bytes": 1492,
+        "path": "negative/tests/fixtures/registered_allowance/controls/late-basis.json",
+        "sha256": "sha256:2d5ec7305a9639543164e2616d4c1e202c569ca9743401e356cdf177c25349ad"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/late-metadata-release.json": {
+        "bytes": 1097,
+        "path": "negative/tests/fixtures/registered_allowance/controls/late-metadata-release.json",
+        "sha256": "sha256:fdcf3e1f67cdf48874b3c003bac1d50dd023374648398cb82b7dd76d369f98a2"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/late-plan-adoption.json": {
+        "bytes": 1521,
+        "path": "negative/tests/fixtures/registered_allowance/controls/late-plan-adoption.json",
+        "sha256": "sha256:6eb3268eb8dc4a344d95031a3c52c924e086a1cb0d6c049b9a37cea6a2f793fd"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/late-plan.json": {
+        "bytes": 1067,
+        "path": "negative/tests/fixtures/registered_allowance/controls/late-plan.json",
+        "sha256": "sha256:b560c4175acc4f3581c0e9e4f0683cee6a1d940eccb8b1e41ef3a69607197019"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/negative-tolerance.json": {
+        "bytes": 1522,
+        "path": "negative/tests/fixtures/registered_allowance/controls/negative-tolerance.json",
+        "sha256": "sha256:bd92488504da57877cbc684389fb341f17bbb513f6e92ca1f5fe985a6594648e"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/other-law.json": {
+        "bytes": 124,
+        "path": "negative/tests/fixtures/registered_allowance/controls/other-law.json",
+        "sha256": "sha256:9f357a0b35cd7c8726f657eedb9334765b3e5f1aaee2ea09bdffb811a302bdc8"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/overlap-plan-adoption.json": {
+        "bytes": 1521,
+        "path": "negative/tests/fixtures/registered_allowance/controls/overlap-plan-adoption.json",
+        "sha256": "sha256:7f582ae8e658b3c642962ece595fc450e58c07bd1d44f44ad49d0f50703bd59a"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/overlap-plan.json": {
+        "bytes": 1066,
+        "path": "negative/tests/fixtures/registered_allowance/controls/overlap-plan.json",
+        "sha256": "sha256:b3b8b92334e15eddc528021c753f6027528a17ae7194f670c07d11d7293c0dc1"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/reused-revision-adoption.json": {
+        "bytes": 2608,
+        "path": "negative/tests/fixtures/registered_allowance/controls/reused-revision-adoption.json",
+        "sha256": "sha256:58ba5b8fcde719d7bad202e88a4d09418921cd8f0d12b88d8cc89fe4be6913c2"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/reused-revision-plan.json": {
+        "bytes": 1067,
+        "path": "negative/tests/fixtures/registered_allowance/controls/reused-revision-plan.json",
+        "sha256": "sha256:29f69a32f5e22bd7f2bd691f55ca4d3b5a41e13f76cc8ac103a0385fcde68e2a"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/reversed-release.json": {
+        "bytes": 1097,
+        "path": "negative/tests/fixtures/registered_allowance/controls/reversed-release.json",
+        "sha256": "sha256:23469ba497b04cd9db84b64cab350684a5ef02230ab7bf1eb0a52060089efad8"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/standard-deviation.json": {
+        "bytes": 1511,
+        "path": "negative/tests/fixtures/registered_allowance/controls/standard-deviation.json",
+        "sha256": "sha256:87e3460b218744db9e40242a95ea7c44fbbebfefda0a83d601555257b5e7132d"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/wrong-basis-adoption.json": {
+        "bytes": 1521,
+        "path": "negative/tests/fixtures/registered_allowance/controls/wrong-basis-adoption.json",
+        "sha256": "sha256:c4a69081f5c56bdbfbdafef881bbb5db05808e586bfeb7d8817df2903a7f829e"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/wrong-basis.json": {
+        "bytes": 1491,
+        "path": "negative/tests/fixtures/registered_allowance/controls/wrong-basis.json",
+        "sha256": "sha256:ead1705116c0518874646317991faa3fd37ab3ee333171c247591bb096be5e69"
+      },
+      "negative/tests/fixtures/registered_allowance/controls/wrong-unit-forecast.json": {
+        "bytes": 851,
+        "path": "negative/tests/fixtures/registered_allowance/controls/wrong-unit-forecast.json",
+        "sha256": "sha256:1b2d30bf83193ff4f251813528c8f3a2df80f01f1a2c5ae3e6a0bbe6b4db2cb5"
+      },
+      "negative/tests/fixtures/registered_allowance/original/adoption.json": {
+        "bytes": 1521,
+        "path": "negative/tests/fixtures/registered_allowance/original/adoption.json",
+        "sha256": "sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"
+      },
+      "negative/tests/fixtures/registered_allowance/original/basis.json": {
+        "bytes": 1491,
+        "path": "negative/tests/fixtures/registered_allowance/original/basis.json",
+        "sha256": "sha256:bea78ec9b3eaf9d50844e2de9acd5cff95af1a9d1bdf27775395b68c718012df"
+      },
+      "negative/tests/fixtures/registered_allowance/original/evaluation.json": {
+        "bytes": 1066,
+        "path": "negative/tests/fixtures/registered_allowance/original/evaluation.json",
+        "sha256": "sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"
+      },
+      "negative/tests/fixtures/registered_allowance/original/forecast.json": {
+        "bytes": 850,
+        "path": "negative/tests/fixtures/registered_allowance/original/forecast.json",
+        "sha256": "sha256:606cae0476a38e7fbb73609acd2b1ae1bdb3add4a95abd225d7cf8529386079d"
+      },
+      "negative/tests/fixtures/registered_allowance/original/release-missing.json": {
+        "bytes": 1072,
+        "path": "negative/tests/fixtures/registered_allowance/original/release-missing.json",
+        "sha256": "sha256:a8bd00e14e136a1679202aadab623e59816e461a6744e0388252dc36c39fb246"
+      },
+      "negative/tests/fixtures/registered_allowance/original/release-rejected.json": {
+        "bytes": 1097,
+        "path": "negative/tests/fixtures/registered_allowance/original/release-rejected.json",
+        "sha256": "sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"
+      },
+      "negative/tests/fixtures/registered_allowance/original/release-threshold-equality.json": {
+        "bytes": 1097,
+        "path": "negative/tests/fixtures/registered_allowance/original/release-threshold-equality.json",
+        "sha256": "sha256:805fed5ca5ea73c97afad21ab7b8ddd567fdf2675464cab27ddfc5be48fd5898"
+      },
+      "negative/tests/fixtures/registered_allowance/original/release-unresolved.json": {
+        "bytes": 1097,
+        "path": "negative/tests/fixtures/registered_allowance/original/release-unresolved.json",
+        "sha256": "sha256:49438e696a54c1cce7f6fd440ebcc35ce9d37f046a68a45fa29d45a75e9c6005"
+      },
+      "negative/tests/fixtures/registered_allowance/revised/adoption.json": {
+        "bytes": 2608,
+        "path": "negative/tests/fixtures/registered_allowance/revised/adoption.json",
+        "sha256": "sha256:09f885aa729d8071db05fc49c104ef6298a00dc0cea06764512f54c2ac06205d"
+      },
+      "negative/tests/fixtures/registered_allowance/revised/basis.json": {
+        "bytes": 1920,
+        "path": "negative/tests/fixtures/registered_allowance/revised/basis.json",
+        "sha256": "sha256:b184d08ea8ec928923bf1a84148ae57a5d77b25af7e79c07c9bee16508c9e224"
+      },
+      "negative/tests/fixtures/registered_allowance/revised/evaluation.json": {
+        "bytes": 1067,
+        "path": "negative/tests/fixtures/registered_allowance/revised/evaluation.json",
+        "sha256": "sha256:58f06d5fc7121d22b418f97717a3a14e76abdd5316c10c3cd5f946176ca35232"
+      },
+      "negative/tests/fixtures/registered_allowance/revised/forecast.json": {
+        "bytes": 850,
+        "path": "negative/tests/fixtures/registered_allowance/revised/forecast.json",
+        "sha256": "sha256:ad852b9b377e345b1055ac961a226970c6ac80bbf41a96ff585085dbbc78742c"
+      },
+      "negative/tests/fixtures/registered_allowance/revised/release.json": {
+        "bytes": 1097,
+        "path": "negative/tests/fixtures/registered_allowance/revised/release.json",
+        "sha256": "sha256:31b52a28bfa483637c7177d9a7f90aeef1b65c13db13cb5bdf10c1af9591c15e"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/candidate.json": {
+        "bytes": 111,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/candidate.json",
+        "sha256": "sha256:c3c772541d807da02b306a6f3bcae1677a8aab62a88060fecb30ab8c31aea81b"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/clock.json": {
+        "bytes": 112,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/clock.json",
+        "sha256": "sha256:0ce56fb297dbde6f62f617e828726acc7df686f7583c64b584d2d43cf56802b3"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/event.json": {
+        "bytes": 128,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/event.json",
+        "sha256": "sha256:659b28967e40d2719238dbb31e11454967ad3645e9ef7ee1554840979694f1e4"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/fit-group.json": {
+        "bytes": 105,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/fit-group.json",
+        "sha256": "sha256:1d0af56d7407e4be1f5e7e7fa7247d8a797849117faf66a66d1ac069ace1c55f"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/kilogram.json": {
+        "bytes": 85,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/kilogram.json",
+        "sha256": "sha256:668a8dd12ec3d1f7db4e7327fc7dfc5ada2438a9f66a9bdafd86f225978f4cdd"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/law.json": {
+        "bytes": 139,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/law.json",
+        "sha256": "sha256:dfdafad562ad42da5145509714a246871f1b6ee1108024b5f7979226d8f4446d"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/marginal.json": {
+        "bytes": 121,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/marginal.json",
+        "sha256": "sha256:dc807ced4423dd1fb15d3809775a1cd6035b99cb12a93ce3824cf2d30def7b0d"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/original-group.json": {
+        "bytes": 116,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/original-group.json",
+        "sha256": "sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/original-partition.json": {
+        "bytes": 110,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/original-partition.json",
+        "sha256": "sha256:a16140cf03c16cb7cd8f90c983ea9acdced097de44a47b32b204aee507c1d3b2"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/protocol.json": {
+        "bytes": 114,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/protocol.json",
+        "sha256": "sha256:adb1b6864beca8a009755765cb8dfe8765b401841a6799b1553d6ec7ee3c5f3a"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/quantity.json": {
+        "bytes": 103,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/quantity.json",
+        "sha256": "sha256:aa59e6b80dfe6538379806ea4507a268b800f79a9e6afc27b7ca5d5022c02b48"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/reach.json": {
+        "bytes": 130,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/reach.json",
+        "sha256": "sha256:ebb3877837633d184aee9242c131e4a3c39dc844927b284448618fabc14bafc5"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/revised-group.json": {
+        "bytes": 116,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/revised-group.json",
+        "sha256": "sha256:2810d6d9a9000eca2fb76e0d78fd659a5646a74ea9defd36e2ecfb2e5deedef8"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/revised-partition.json": {
+        "bytes": 111,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/revised-partition.json",
+        "sha256": "sha256:45645329f198c571f244742b92b38f4f3b095276cb6913f5d40cbe16778ad93f"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/sensor.json": {
+        "bytes": 121,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/sensor.json",
+        "sha256": "sha256:9aae24f762a716be3dc698a507e76c0ebb1d36718a91ebcf5d84739e341f725a"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/threshold.json": {
+        "bytes": 112,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/threshold.json",
+        "sha256": "sha256:297c8476658b470cf66466d8fef6bbdb30db7596f92512e5546670230750cf91"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/tolerance.json": {
+        "bytes": 109,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/tolerance.json",
+        "sha256": "sha256:e8f73c9959b2dd8b5b2309a6ab5460a403e6fca098302980a7c148daceaab1a8"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/transfer.json": {
+        "bytes": 125,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/context/transfer.json",
+        "sha256": "sha256:4fb5a0d4fcbb59d58bdf27e11a5f063409c10de6e639c5c3bc0d9c1c90147f45"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/duplicate-marginals.json": {
+        "bytes": 2836,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/duplicate-marginals.json",
+        "sha256": "sha256:45836ebc116db0acaaaad24689c25e344d1ea0e4aefa58ad89148a9503ece767"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/duplicate-plan-adoption.json": {
+        "bytes": 1521,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/duplicate-plan-adoption.json",
+        "sha256": "sha256:c4ffa0c8b412d9b63c31ec5c2f276e59057a53699d28d829e532553cb7c41aa7"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/duplicate-plan.json": {
+        "bytes": 1163,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/duplicate-plan.json",
+        "sha256": "sha256:72dea79673add71ac4db1febca5bf4289689cb95ed54867b3be17eb344056e8a"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/empty-plan-adoption.json": {
+        "bytes": 1520,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/empty-plan-adoption.json",
+        "sha256": "sha256:63b342eaea62c64738f79b5dc1cb1bb9f43d70c699a868b90b77e78a7b343099"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/empty-plan.json": {
+        "bytes": 970,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/empty-plan.json",
+        "sha256": "sha256:8e1741a42dc521b6ac051432dde312d00f11a1a0d579928d780650f8b9b52bfc"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/fit-group-release.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/fit-group-release.json",
+        "sha256": "sha256:6efae6e5c818473f31f84c9fa0f616fd344ac4ac914b41d84d540e43fea4622b"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/foreign-predecessor.json": {
+        "bytes": 2608,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/foreign-predecessor.json",
+        "sha256": "sha256:782f362a7a340bb67e29fdbfd721fc87e3802dfb638826a8b0bff5d074574a9d"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/foreign-risk.json": {
+        "bytes": 2608,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/foreign-risk.json",
+        "sha256": "sha256:2867623ada4964e97f960b6c51611bae7bccf2b7f06a0edfc849867fff5c08ec"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-adoption.json": {
+        "bytes": 1521,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-adoption.json",
+        "sha256": "sha256:c1d93d1339e9a4845129d6c0dbca9beb65ba1bff397af0e6d648fabb1a34cf9c"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-basis-adoption.json": {
+        "bytes": 1521,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-basis-adoption.json",
+        "sha256": "sha256:154f407870746bcf6a754f5ab7e7bd79a8f913b2ea6cf387e9469b406af53dab"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-basis.json": {
+        "bytes": 1492,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-basis.json",
+        "sha256": "sha256:2d5ec7305a9639543164e2616d4c1e202c569ca9743401e356cdf177c25349ad"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-metadata-release.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-metadata-release.json",
+        "sha256": "sha256:fdcf3e1f67cdf48874b3c003bac1d50dd023374648398cb82b7dd76d369f98a2"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-plan-adoption.json": {
+        "bytes": 1521,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-plan-adoption.json",
+        "sha256": "sha256:6eb3268eb8dc4a344d95031a3c52c924e086a1cb0d6c049b9a37cea6a2f793fd"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-plan.json": {
+        "bytes": 1067,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/late-plan.json",
+        "sha256": "sha256:b560c4175acc4f3581c0e9e4f0683cee6a1d940eccb8b1e41ef3a69607197019"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/negative-tolerance.json": {
+        "bytes": 1522,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/negative-tolerance.json",
+        "sha256": "sha256:bd92488504da57877cbc684389fb341f17bbb513f6e92ca1f5fe985a6594648e"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/other-law.json": {
+        "bytes": 124,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/other-law.json",
+        "sha256": "sha256:9f357a0b35cd7c8726f657eedb9334765b3e5f1aaee2ea09bdffb811a302bdc8"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/overlap-plan-adoption.json": {
+        "bytes": 1521,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/overlap-plan-adoption.json",
+        "sha256": "sha256:7f582ae8e658b3c642962ece595fc450e58c07bd1d44f44ad49d0f50703bd59a"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/overlap-plan.json": {
+        "bytes": 1066,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/overlap-plan.json",
+        "sha256": "sha256:b3b8b92334e15eddc528021c753f6027528a17ae7194f670c07d11d7293c0dc1"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/reused-revision-adoption.json": {
+        "bytes": 2608,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/reused-revision-adoption.json",
+        "sha256": "sha256:58ba5b8fcde719d7bad202e88a4d09418921cd8f0d12b88d8cc89fe4be6913c2"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/reused-revision-plan.json": {
+        "bytes": 1067,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/reused-revision-plan.json",
+        "sha256": "sha256:29f69a32f5e22bd7f2bd691f55ca4d3b5a41e13f76cc8ac103a0385fcde68e2a"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/reversed-release.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/reversed-release.json",
+        "sha256": "sha256:23469ba497b04cd9db84b64cab350684a5ef02230ab7bf1eb0a52060089efad8"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/standard-deviation.json": {
+        "bytes": 1511,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/standard-deviation.json",
+        "sha256": "sha256:87e3460b218744db9e40242a95ea7c44fbbebfefda0a83d601555257b5e7132d"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/wrong-basis-adoption.json": {
+        "bytes": 1521,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/wrong-basis-adoption.json",
+        "sha256": "sha256:c4a69081f5c56bdbfbdafef881bbb5db05808e586bfeb7d8817df2903a7f829e"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/wrong-basis.json": {
+        "bytes": 1491,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/wrong-basis.json",
+        "sha256": "sha256:ead1705116c0518874646317991faa3fd37ab3ee333171c247591bb096be5e69"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/wrong-unit-forecast.json": {
+        "bytes": 851,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/controls/wrong-unit-forecast.json",
+        "sha256": "sha256:1b2d30bf83193ff4f251813528c8f3a2df80f01f1a2c5ae3e6a0bbe6b4db2cb5"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/adoption.json": {
+        "bytes": 1521,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/adoption.json",
+        "sha256": "sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/basis.json": {
+        "bytes": 1491,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/basis.json",
+        "sha256": "sha256:bea78ec9b3eaf9d50844e2de9acd5cff95af1a9d1bdf27775395b68c718012df"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/evaluation.json": {
+        "bytes": 1066,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/evaluation.json",
+        "sha256": "sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/forecast.json": {
+        "bytes": 850,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/forecast.json",
+        "sha256": "sha256:606cae0476a38e7fbb73609acd2b1ae1bdb3add4a95abd225d7cf8529386079d"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/release-missing.json": {
+        "bytes": 1072,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/release-missing.json",
+        "sha256": "sha256:a8bd00e14e136a1679202aadab623e59816e461a6744e0388252dc36c39fb246"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/release-rejected.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/release-rejected.json",
+        "sha256": "sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/release-threshold-equality.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/release-threshold-equality.json",
+        "sha256": "sha256:805fed5ca5ea73c97afad21ab7b8ddd567fdf2675464cab27ddfc5be48fd5898"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/release-unresolved.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/original/release-unresolved.json",
+        "sha256": "sha256:49438e696a54c1cce7f6fd440ebcc35ce9d37f046a68a45fa29d45a75e9c6005"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/adoption.json": {
+        "bytes": 2608,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/adoption.json",
+        "sha256": "sha256:09f885aa729d8071db05fc49c104ef6298a00dc0cea06764512f54c2ac06205d"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/basis.json": {
+        "bytes": 1920,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/basis.json",
+        "sha256": "sha256:b184d08ea8ec928923bf1a84148ae57a5d77b25af7e79c07c9bee16508c9e224"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/evaluation.json": {
+        "bytes": 1067,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/evaluation.json",
+        "sha256": "sha256:58f06d5fc7121d22b418f97717a3a14e76abdd5316c10c3cd5f946176ca35232"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/forecast.json": {
+        "bytes": 850,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/forecast.json",
+        "sha256": "sha256:ad852b9b377e345b1055ac961a226970c6ac80bbf41a96ff585085dbbc78742c"
+      },
+      "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/release.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/negative-runtime/tests/fixtures/registered_allowance/revised/release.json",
+        "sha256": "sha256:31b52a28bfa483637c7177d9a7f90aeef1b65c13db13cb5bdf10c1af9591c15e"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/candidate.json": {
+        "bytes": 111,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/candidate.json",
+        "sha256": "sha256:c3c772541d807da02b306a6f3bcae1677a8aab62a88060fecb30ab8c31aea81b"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/clock.json": {
+        "bytes": 112,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/clock.json",
+        "sha256": "sha256:0ce56fb297dbde6f62f617e828726acc7df686f7583c64b584d2d43cf56802b3"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/event.json": {
+        "bytes": 128,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/event.json",
+        "sha256": "sha256:659b28967e40d2719238dbb31e11454967ad3645e9ef7ee1554840979694f1e4"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/fit-group.json": {
+        "bytes": 105,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/fit-group.json",
+        "sha256": "sha256:1d0af56d7407e4be1f5e7e7fa7247d8a797849117faf66a66d1ac069ace1c55f"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/kilogram.json": {
+        "bytes": 85,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/kilogram.json",
+        "sha256": "sha256:668a8dd12ec3d1f7db4e7327fc7dfc5ada2438a9f66a9bdafd86f225978f4cdd"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/law.json": {
+        "bytes": 139,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/law.json",
+        "sha256": "sha256:dfdafad562ad42da5145509714a246871f1b6ee1108024b5f7979226d8f4446d"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/marginal.json": {
+        "bytes": 121,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/marginal.json",
+        "sha256": "sha256:dc807ced4423dd1fb15d3809775a1cd6035b99cb12a93ce3824cf2d30def7b0d"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/original-group.json": {
+        "bytes": 116,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/original-group.json",
+        "sha256": "sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/original-partition.json": {
+        "bytes": 110,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/original-partition.json",
+        "sha256": "sha256:a16140cf03c16cb7cd8f90c983ea9acdced097de44a47b32b204aee507c1d3b2"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/protocol.json": {
+        "bytes": 114,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/protocol.json",
+        "sha256": "sha256:adb1b6864beca8a009755765cb8dfe8765b401841a6799b1553d6ec7ee3c5f3a"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/quantity.json": {
+        "bytes": 103,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/quantity.json",
+        "sha256": "sha256:aa59e6b80dfe6538379806ea4507a268b800f79a9e6afc27b7ca5d5022c02b48"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/reach.json": {
+        "bytes": 130,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/reach.json",
+        "sha256": "sha256:ebb3877837633d184aee9242c131e4a3c39dc844927b284448618fabc14bafc5"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/revised-group.json": {
+        "bytes": 116,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/revised-group.json",
+        "sha256": "sha256:2810d6d9a9000eca2fb76e0d78fd659a5646a74ea9defd36e2ecfb2e5deedef8"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/revised-partition.json": {
+        "bytes": 111,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/revised-partition.json",
+        "sha256": "sha256:45645329f198c571f244742b92b38f4f3b095276cb6913f5d40cbe16778ad93f"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/sensor.json": {
+        "bytes": 121,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/sensor.json",
+        "sha256": "sha256:9aae24f762a716be3dc698a507e76c0ebb1d36718a91ebcf5d84739e341f725a"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/threshold.json": {
+        "bytes": 112,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/threshold.json",
+        "sha256": "sha256:297c8476658b470cf66466d8fef6bbdb30db7596f92512e5546670230750cf91"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/tolerance.json": {
+        "bytes": 109,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/tolerance.json",
+        "sha256": "sha256:e8f73c9959b2dd8b5b2309a6ab5460a403e6fca098302980a7c148daceaab1a8"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/transfer.json": {
+        "bytes": 125,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/context/transfer.json",
+        "sha256": "sha256:4fb5a0d4fcbb59d58bdf27e11a5f063409c10de6e639c5c3bc0d9c1c90147f45"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/adoption.json": {
+        "bytes": 1521,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/adoption.json",
+        "sha256": "sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/basis.json": {
+        "bytes": 1491,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/basis.json",
+        "sha256": "sha256:bea78ec9b3eaf9d50844e2de9acd5cff95af1a9d1bdf27775395b68c718012df"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/evaluation.json": {
+        "bytes": 1066,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/evaluation.json",
+        "sha256": "sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/forecast.json": {
+        "bytes": 850,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/forecast.json",
+        "sha256": "sha256:606cae0476a38e7fbb73609acd2b1ae1bdb3add4a95abd225d7cf8529386079d"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/release-missing.json": {
+        "bytes": 1072,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/release-missing.json",
+        "sha256": "sha256:a8bd00e14e136a1679202aadab623e59816e461a6744e0388252dc36c39fb246"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/release-rejected.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/release-rejected.json",
+        "sha256": "sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/release-threshold-equality.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/release-threshold-equality.json",
+        "sha256": "sha256:805fed5ca5ea73c97afad21ab7b8ddd567fdf2675464cab27ddfc5be48fd5898"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/release-unresolved.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/original/release-unresolved.json",
+        "sha256": "sha256:49438e696a54c1cce7f6fd440ebcc35ce9d37f046a68a45fa29d45a75e9c6005"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/adoption.json": {
+        "bytes": 2608,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/adoption.json",
+        "sha256": "sha256:09f885aa729d8071db05fc49c104ef6298a00dc0cea06764512f54c2ac06205d"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/basis.json": {
+        "bytes": 1920,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/basis.json",
+        "sha256": "sha256:b184d08ea8ec928923bf1a84148ae57a5d77b25af7e79c07c9bee16508c9e224"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/evaluation.json": {
+        "bytes": 1067,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/evaluation.json",
+        "sha256": "sha256:58f06d5fc7121d22b418f97717a3a14e76abdd5316c10c3cd5f946176ca35232"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/forecast.json": {
+        "bytes": 850,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/forecast.json",
+        "sha256": "sha256:ad852b9b377e345b1055ac961a226970c6ac80bbf41a96ff585085dbbc78742c"
+      },
+      "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/release.json": {
+        "bytes": 1097,
+        "path": "output/w38-compatible/positive-runtime/tests/fixtures/registered_allowance/revised/release.json",
+        "sha256": "sha256:31b52a28bfa483637c7177d9a7f90aeef1b65c13db13cb5bdf10c1af9591c15e"
+      },
+      "positive/tests/fixtures/registered_allowance/context/candidate.json": {
+        "bytes": 111,
+        "path": "positive/tests/fixtures/registered_allowance/context/candidate.json",
+        "sha256": "sha256:c3c772541d807da02b306a6f3bcae1677a8aab62a88060fecb30ab8c31aea81b"
+      },
+      "positive/tests/fixtures/registered_allowance/context/clock.json": {
+        "bytes": 112,
+        "path": "positive/tests/fixtures/registered_allowance/context/clock.json",
+        "sha256": "sha256:0ce56fb297dbde6f62f617e828726acc7df686f7583c64b584d2d43cf56802b3"
+      },
+      "positive/tests/fixtures/registered_allowance/context/event.json": {
+        "bytes": 128,
+        "path": "positive/tests/fixtures/registered_allowance/context/event.json",
+        "sha256": "sha256:659b28967e40d2719238dbb31e11454967ad3645e9ef7ee1554840979694f1e4"
+      },
+      "positive/tests/fixtures/registered_allowance/context/fit-group.json": {
+        "bytes": 105,
+        "path": "positive/tests/fixtures/registered_allowance/context/fit-group.json",
+        "sha256": "sha256:1d0af56d7407e4be1f5e7e7fa7247d8a797849117faf66a66d1ac069ace1c55f"
+      },
+      "positive/tests/fixtures/registered_allowance/context/kilogram.json": {
+        "bytes": 85,
+        "path": "positive/tests/fixtures/registered_allowance/context/kilogram.json",
+        "sha256": "sha256:668a8dd12ec3d1f7db4e7327fc7dfc5ada2438a9f66a9bdafd86f225978f4cdd"
+      },
+      "positive/tests/fixtures/registered_allowance/context/law.json": {
+        "bytes": 139,
+        "path": "positive/tests/fixtures/registered_allowance/context/law.json",
+        "sha256": "sha256:dfdafad562ad42da5145509714a246871f1b6ee1108024b5f7979226d8f4446d"
+      },
+      "positive/tests/fixtures/registered_allowance/context/marginal.json": {
+        "bytes": 121,
+        "path": "positive/tests/fixtures/registered_allowance/context/marginal.json",
+        "sha256": "sha256:dc807ced4423dd1fb15d3809775a1cd6035b99cb12a93ce3824cf2d30def7b0d"
+      },
+      "positive/tests/fixtures/registered_allowance/context/original-group.json": {
+        "bytes": 116,
+        "path": "positive/tests/fixtures/registered_allowance/context/original-group.json",
+        "sha256": "sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"
+      },
+      "positive/tests/fixtures/registered_allowance/context/original-partition.json": {
+        "bytes": 110,
+        "path": "positive/tests/fixtures/registered_allowance/context/original-partition.json",
+        "sha256": "sha256:a16140cf03c16cb7cd8f90c983ea9acdced097de44a47b32b204aee507c1d3b2"
+      },
+      "positive/tests/fixtures/registered_allowance/context/protocol.json": {
+        "bytes": 114,
+        "path": "positive/tests/fixtures/registered_allowance/context/protocol.json",
+        "sha256": "sha256:adb1b6864beca8a009755765cb8dfe8765b401841a6799b1553d6ec7ee3c5f3a"
+      },
+      "positive/tests/fixtures/registered_allowance/context/quantity.json": {
+        "bytes": 103,
+        "path": "positive/tests/fixtures/registered_allowance/context/quantity.json",
+        "sha256": "sha256:aa59e6b80dfe6538379806ea4507a268b800f79a9e6afc27b7ca5d5022c02b48"
+      },
+      "positive/tests/fixtures/registered_allowance/context/reach.json": {
+        "bytes": 130,
+        "path": "positive/tests/fixtures/registered_allowance/context/reach.json",
+        "sha256": "sha256:ebb3877837633d184aee9242c131e4a3c39dc844927b284448618fabc14bafc5"
+      },
+      "positive/tests/fixtures/registered_allowance/context/revised-group.json": {
+        "bytes": 116,
+        "path": "positive/tests/fixtures/registered_allowance/context/revised-group.json",
+        "sha256": "sha256:2810d6d9a9000eca2fb76e0d78fd659a5646a74ea9defd36e2ecfb2e5deedef8"
+      },
+      "positive/tests/fixtures/registered_allowance/context/revised-partition.json": {
+        "bytes": 111,
+        "path": "positive/tests/fixtures/registered_allowance/context/revised-partition.json",
+        "sha256": "sha256:45645329f198c571f244742b92b38f4f3b095276cb6913f5d40cbe16778ad93f"
+      },
+      "positive/tests/fixtures/registered_allowance/context/sensor.json": {
+        "bytes": 121,
+        "path": "positive/tests/fixtures/registered_allowance/context/sensor.json",
+        "sha256": "sha256:9aae24f762a716be3dc698a507e76c0ebb1d36718a91ebcf5d84739e341f725a"
+      },
+      "positive/tests/fixtures/registered_allowance/context/threshold.json": {
+        "bytes": 112,
+        "path": "positive/tests/fixtures/registered_allowance/context/threshold.json",
+        "sha256": "sha256:297c8476658b470cf66466d8fef6bbdb30db7596f92512e5546670230750cf91"
+      },
+      "positive/tests/fixtures/registered_allowance/context/tolerance.json": {
+        "bytes": 109,
+        "path": "positive/tests/fixtures/registered_allowance/context/tolerance.json",
+        "sha256": "sha256:e8f73c9959b2dd8b5b2309a6ab5460a403e6fca098302980a7c148daceaab1a8"
+      },
+      "positive/tests/fixtures/registered_allowance/context/transfer.json": {
+        "bytes": 125,
+        "path": "positive/tests/fixtures/registered_allowance/context/transfer.json",
+        "sha256": "sha256:4fb5a0d4fcbb59d58bdf27e11a5f063409c10de6e639c5c3bc0d9c1c90147f45"
+      },
+      "positive/tests/fixtures/registered_allowance/original/adoption.json": {
+        "bytes": 1521,
+        "path": "positive/tests/fixtures/registered_allowance/original/adoption.json",
+        "sha256": "sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"
+      },
+      "positive/tests/fixtures/registered_allowance/original/basis.json": {
+        "bytes": 1491,
+        "path": "positive/tests/fixtures/registered_allowance/original/basis.json",
+        "sha256": "sha256:bea78ec9b3eaf9d50844e2de9acd5cff95af1a9d1bdf27775395b68c718012df"
+      },
+      "positive/tests/fixtures/registered_allowance/original/evaluation.json": {
+        "bytes": 1066,
+        "path": "positive/tests/fixtures/registered_allowance/original/evaluation.json",
+        "sha256": "sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"
+      },
+      "positive/tests/fixtures/registered_allowance/original/forecast.json": {
+        "bytes": 850,
+        "path": "positive/tests/fixtures/registered_allowance/original/forecast.json",
+        "sha256": "sha256:606cae0476a38e7fbb73609acd2b1ae1bdb3add4a95abd225d7cf8529386079d"
+      },
+      "positive/tests/fixtures/registered_allowance/original/release-missing.json": {
+        "bytes": 1072,
+        "path": "positive/tests/fixtures/registered_allowance/original/release-missing.json",
+        "sha256": "sha256:a8bd00e14e136a1679202aadab623e59816e461a6744e0388252dc36c39fb246"
+      },
+      "positive/tests/fixtures/registered_allowance/original/release-rejected.json": {
+        "bytes": 1097,
+        "path": "positive/tests/fixtures/registered_allowance/original/release-rejected.json",
+        "sha256": "sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"
+      },
+      "positive/tests/fixtures/registered_allowance/original/release-threshold-equality.json": {
+        "bytes": 1097,
+        "path": "positive/tests/fixtures/registered_allowance/original/release-threshold-equality.json",
+        "sha256": "sha256:805fed5ca5ea73c97afad21ab7b8ddd567fdf2675464cab27ddfc5be48fd5898"
+      },
+      "positive/tests/fixtures/registered_allowance/original/release-unresolved.json": {
+        "bytes": 1097,
+        "path": "positive/tests/fixtures/registered_allowance/original/release-unresolved.json",
+        "sha256": "sha256:49438e696a54c1cce7f6fd440ebcc35ce9d37f046a68a45fa29d45a75e9c6005"
+      },
+      "positive/tests/fixtures/registered_allowance/revised/adoption.json": {
+        "bytes": 2608,
+        "path": "positive/tests/fixtures/registered_allowance/revised/adoption.json",
+        "sha256": "sha256:09f885aa729d8071db05fc49c104ef6298a00dc0cea06764512f54c2ac06205d"
+      },
+      "positive/tests/fixtures/registered_allowance/revised/basis.json": {
+        "bytes": 1920,
+        "path": "positive/tests/fixtures/registered_allowance/revised/basis.json",
+        "sha256": "sha256:b184d08ea8ec928923bf1a84148ae57a5d77b25af7e79c07c9bee16508c9e224"
+      },
+      "positive/tests/fixtures/registered_allowance/revised/evaluation.json": {
+        "bytes": 1067,
+        "path": "positive/tests/fixtures/registered_allowance/revised/evaluation.json",
+        "sha256": "sha256:58f06d5fc7121d22b418f97717a3a14e76abdd5316c10c3cd5f946176ca35232"
+      },
+      "positive/tests/fixtures/registered_allowance/revised/forecast.json": {
+        "bytes": 850,
+        "path": "positive/tests/fixtures/registered_allowance/revised/forecast.json",
+        "sha256": "sha256:ad852b9b377e345b1055ac961a226970c6ac80bbf41a96ff585085dbbc78742c"
+      },
+      "positive/tests/fixtures/registered_allowance/revised/release.json": {
+        "bytes": 1097,
+        "path": "positive/tests/fixtures/registered_allowance/revised/release.json",
+        "sha256": "sha256:31b52a28bfa483637c7177d9a7f90aeef1b65c13db13cb5bdf10c1af9591c15e"
+      }
+    },
+    "observed_results": {
+      "five_decisions": {
+        "original/release-missing": {
+          "adopted_total_allowance": "2/1",
+          "decision": "unresolved",
+          "excess": null,
+          "threshold": "1/1"
+        },
+        "original/release-rejected": {
+          "adopted_total_allowance": "2/1",
+          "decision": "rejected",
+          "excess": [
+            "2/1",
+            "3/1"
+          ],
+          "threshold": "1/1"
+        },
+        "original/release-threshold-equality": {
+          "adopted_total_allowance": "2/1",
+          "decision": "within",
+          "excess": [
+            "0/1",
+            "1/1"
+          ],
+          "threshold": "1/1"
+        },
+        "original/release-unresolved": {
+          "adopted_total_allowance": "2/1",
+          "decision": "unresolved",
+          "excess": [
+            "0/1",
+            "2/1"
+          ],
+          "threshold": "1/1"
+        },
+        "revised/release": {
+          "adopted_total_allowance": "5/1",
+          "decision": "within",
+          "excess": [
+            "0/1",
+            "0/1"
+          ],
+          "threshold": "1/1"
+        }
+      },
+      "revised_joint_law": {
+        "conditional_failure_upper": "1/10",
+        "conditional_success_lower": "9/10",
+        "distinct_events_charged": 1,
+        "event_uses": 2,
+        "maximum_risk": "1/5"
+      },
+      "typed_refusals": {
+        "adoption_after_open": "(.adoption .chronologyRejected)",
+        "changed_approval_unit": "(.adoption .approvalMismatch)",
+        "duplicate_holdout_group": "(.evaluation .groupRejected)",
+        "duplicate_risk_marginals": "(.adoption .riskRejected)",
+        "empty_holdout_plan": "(.evaluation .groupRejected)",
+        "fitting_group_in_release": ".releaseMismatch",
+        "fitting_holdout_overlap": "(.evaluation .groupRejected)",
+        "forecast_release_alias": ".recordAlias",
+        "forecast_unit_mismatch": ".forecastMismatch",
+        "foreign_joint_law": "(.adoption .riskRejected)",
+        "late_basis": "(.evidence .lateEvidence)",
+        "late_evaluation_plan": "(.evaluation .latePlan)",
+        "negative_tolerance": "(.adoption .negativeCriterion)",
+        "original_release_under_revision": ".releaseMismatch",
+        "previously_exposed_revision_group": ".exposedGroup",
+        "release_time_metadata_mismatch": ".releaseMismatch",
+        "release_too_early": ".releasedTooEarly",
+        "reversed_observation_band": ".releaseRejected",
+        "selected_evaluation_mismatch": ".selectionMismatch",
+        "stale_frozen_adoption": "(.adoption .originalMismatch)",
+        "switched_warrant_backings": "(.evidence .backingMismatch)",
+        "unexpected_initial_predecessor": ".unexpectedPredecessor",
+        "unsupported_standard_deviation": "(.adoption .adoptionRejected)",
+        "wrong_criterion_basis": "(.evidence .wrongCriteria)",
+        "wrong_previous_adoption": ".predecessorMismatch"
+      }
+    }
+  },
+  "later_application_lane": {
+    "status_record": {
+      "path": "release/formal-handoffs/GL-W46-RSI02/linux-allowance-acquisition-family-status.json",
+      "bytes": 18548,
+      "sha256": "sha256:919e23b60ebafa4dfbeb78824d6d05b67080800f3962e4c62de6b0a515c65481",
+      "transport": "local-evidence-store"
+    },
+    "disposition": "Separate scoped evidence. The Analysis import changed from the selected upstream handoff; the later lane is outside this publication.",
+    "shared_import_differences": {
+      "GeoLean.Analysis": {
+        "observed": {
+          "object": {
+            "bytes": 221680,
+            "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+          },
+          "source": {
+            "bytes": 5512,
+            "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+          }
+        },
+        "previous": {
+          "object": {
+            "bytes": 237856,
+            "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+          },
+          "source": {
+            "bytes": 6132,
+            "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+          }
+        }
+      }
+    }
+  },
+  "consumer_selection": {
+    "state": "open",
+    "consumer_gate": "IMPLEMENTATION-READY",
+    "authority": "Exact scoped formal result for the original fixture and observed proof candidate. The installed SciCert request, current trust and external scientific applicability remain independently selected.",
+    "required_originals": [
+      "Original signed pre-outcome allowance adoption in the exact physical units, candidate and support.",
+      "Independently selected real measurement and structural witnesses, and any genuinely adopted probability law and risk.",
+      "Fresh independently adopted evaluation if a validation criterion is revised."
+    ],
+    "next": "Retrieve and verify the retained exact bundle under its approved environment. Select the same candidate-compatible W38 handoff and independently adopted request and input roles before installed replay and acceptance."
+  }
+}
