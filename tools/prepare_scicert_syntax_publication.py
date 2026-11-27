@@ -44,6 +44,8 @@ PROVIDER_ENUM_RESULT = "geolean-w39-original-provider-enum-preparation/1"
 PROVIDER_ENUM_MARKER = "provider-enum-preparation.json"
 PROVIDER_RECORDS_RESULT = "geolean-w39-original-provider-records-preparation/1"
 PROVIDER_RECORDS_MARKER = "provider-records-preparation.json"
+PROVIDER_FUNCTIONS_RESULT = "geolean-w39-original-provider-functions-preparation/1"
+PROVIDER_FUNCTIONS_MARKER = "provider-functions-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -277,6 +279,7 @@ _CLAIM_CODE = _CODE + "_POSITIONED_CLAIM"
 _STUDY_CODE = _CODE + "_POSITIONED_STUDY"
 _PROVIDER_ENUM_CODE = _CODE + "_POSITIONED_PROVIDER_ENUM"
 _PROVIDER_RECORDS_CODE = _CODE + "_POSITIONED_PROVIDER_RECORDS"
+_PROVIDER_FUNCTIONS_CODE = _CODE + "_POSITIONED_PROVIDER_FUNCTIONS"
 
 
 def _source_span(value, source_bytes, code):
@@ -868,25 +871,31 @@ def _expected_provider_records(source, previous_end):
     return records
 
 
+def _provider_annotation_term(annotation, code):
+    return f'⟨{_span_term(annotation["span"])}, {_name_term(annotation["name"], code)}⟩'
+
+
+def _provider_parameter_term(parameter, code):
+    name = _name_term(parameter["name"], code)
+    annotation = _provider_annotation_term(parameter["type"], code)
+    return f'⟨{_span_term(parameter["span"])}, {name}, {annotation}⟩'
+
+
 def _provider_record_term(record):
     code = _PROVIDER_RECORDS_CODE
     name = _name_term(record["name"], code)
-    fields = []
-    for field in record["fields"]:
-        annotation = field["type"]
-        field_name = _name_term(field["name"], code)
-        type_name = _name_term(annotation["name"], code)
-        type_term = f'⟨{_span_term(annotation["span"])}, {type_name}⟩'
-        fields.append(f'⟨{_span_term(field["span"])}, {field_name}, {type_term}⟩')
+    fields = [_provider_parameter_term(field, code) for field in record["fields"]]
     return f'⟨{_span_term(record["span"])}, {name}, [{", ".join(fields)}]⟩'
 
 
-def _render_provider_records(source, enum, comparison, conjunction):
-    return f'''import GeoLean.Language.V1.ProviderRecordSource
+def _render_provider_records_prefix(source, enum, comparison, conjunction, *, method, namespace):
+    record_type = ("PositionedProviderRecord" if method == "ProviderRecordSource"
+                   else "GeoLean.Language.V1.ProviderRecordSource.PositionedProviderRecord")
+    return f'''import GeoLean.Language.V1.{method}
 
-namespace GeoLean.W39PublishedProviderRecords
+namespace {namespace}
 
-open GeoLean.Language.V1.Parser GeoLean.Language.V1.ProviderRecordSource
+open GeoLean.Language.V1.Parser GeoLean.Language.V1.{method}
 open GeoLean.Language.V1.ProviderEnumSource (PositionedProviderEnum)
 
 set_option maxRecDepth 20000
@@ -897,31 +906,133 @@ private def providerBytes : List UInt8 := [{", ".join(map(str, source))}]
 private def relation : PositionedProviderEnum :=
   {_provider_enum_term(enum)}
 
-private def comparison : PositionedProviderRecord :=
+private def comparison : {record_type} :=
   {_provider_record_term(comparison)}
 
-private def conjunction : PositionedProviderRecord :=
+private def conjunction : {record_type} :=
   {_provider_record_term(conjunction)}
 
-theorem original_provider_records :
+'''
+
+
+def _render_provider_records(source, enum, comparison, conjunction):
+    prefix = _render_provider_records_prefix(
+        source, enum, comparison, conjunction, method="ProviderRecordSource",
+        namespace="GeoLean.W39PublishedProviderRecords",
+    )
+    return (prefix + '''theorem original_provider_records :
     checkOriginalProviderRecords defaultLimits providerBytes relation comparison conjunction = true := by
   decide +kernel
 
 #print axioms original_provider_records
 
 end GeoLean.W39PublishedProviderRecords
-'''.encode("utf-8")
+''').encode("utf-8")
+
+
+def _expected_provider_function(source, previous_end, name, input_type, output_type, selector):
+    parameters = [f"{parameter}: {input_type}".encode("ascii") for parameter in ("left", "right")]
+    header = f"fn {name}(".encode("ascii") + b", ".join(parameters) + f") -> {output_type}".encode("ascii")
+    constructor = output_type.encode("ascii")
+    arguments = [selector.encode("ascii"), b"left", b"right"] if selector else [b"left", b"right"]
+    expression = constructor + b"(" + b", ".join(arguments) + b")"
+    statement = b"return " + expression + b";"
+    document = header + b" {\n    " + statement + b"\n}"
+    start = source.find(document, previous_end)
+    require(start >= 0 and source.find(document, start + 1) == -1, _PROVIDER_FUNCTIONS_CODE)
+
+    def span(position, fragment):
+        return _provider_span(source, position, position + len(fragment))
+
+    def node(kind, position, fragment, **fields):
+        return {"kind": kind, "span": span(position, fragment), "fields": fields}
+
+    parameter_views = []
+    for label, parameter in zip(("left", "right"), parameters, strict=True):
+        position = start + header.index(parameter)
+        annotation_start = position + len(parameter) - len(input_type)
+        parameter_views.append({
+            "name": label, "span": span(position, parameter),
+            "type": {"name": input_type, "span": span(annotation_start, input_type)},
+        })
+
+    statement_start = start + document.index(statement)
+    expression_start = statement_start + len(b"return ")
+    entry_views = []
+    for argument in arguments:
+        position = expression_start + expression.index(argument, len(constructor) + 1)
+        if b"." in argument:
+            owner, member = argument.split(b".")
+            target = node("name", position, owner, name=owner.decode("ascii"))
+            value = node("field", position, argument, name=member.decode("ascii"), value=target)
+        else:
+            value = node("name", position, argument, name=argument.decode("ascii"))
+        entry_views.append(node("argument", position, argument, name=None, value=value))
+
+    callee = node("name", expression_start, constructor, name=output_type)
+    value = node("call", expression_start, expression, callee=callee, arguments=entry_views)
+    return {
+        "name": name, "span": span(start, header), "parameters": parameter_views,
+        "result": {"name": output_type, "span": span(start + len(header) - len(output_type), output_type)},
+        "body": {"declaration_span": span(start, document),
+                 "return_statement": node("return", statement_start, statement, value=value)},
+    }
+
+
+def _expected_provider_functions(source, previous_end):
+    signatures = (
+        ("equal", "Rational", "Comparison", "Relation.Equal"),
+        ("less", "Rational", "Comparison", "Relation.Less"),
+        ("and", "Comparison", "Conjunction", None),
+    )
+    functions = []
+    for signature in signatures:
+        declaration = _expected_provider_function(source, previous_end, *signature)
+        functions.append(declaration)
+        previous_end = declaration["body"]["declaration_span"]["end"]
+    return functions
+
+
+def _provider_function_term(function, source_bytes):
+    code = _PROVIDER_FUNCTIONS_CODE
+    name = _name_term(function["name"], code)
+    parameters = [_provider_parameter_term(parameter, code) for parameter in function["parameters"]]
+    result = _provider_annotation_term(function["result"], code)
+    body = function["body"]
+    statement = body["return_statement"]
+    value = _expression_term(statement["fields"]["value"], source_bytes, code)
+    body_term = f'⟨{_span_term(body["declaration_span"])}, ⟨{_span_term(statement["span"])}, {value}⟩⟩'
+    return f'⟨{_span_term(function["span"])}, {name}, [{", ".join(parameters)}], {result}, {body_term}⟩'
+
+
+def _render_provider_functions(source, enum, comparison, conjunction, functions):
+    prefix = _render_provider_records_prefix(
+        source, enum, comparison, conjunction, method="ProviderFunctionSource",
+        namespace="GeoLean.W39PublishedProviderFunctions",
+    )
+    terms = [_provider_function_term(function, len(source)) for function in functions]
+    return (prefix + f'''private def functions : List PositionedProviderFunction :=
+  [{", ".join(terms)}]
+
+theorem original_provider_functions :
+    checkOriginalProviderFunctions defaultLimits providerBytes relation comparison conjunction functions = true := by
+  decide +kernel
+
+#print axioms original_provider_functions
+
+end GeoLean.W39PublishedProviderFunctions
+''').encode("utf-8")
 
 
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
                         conjunction_let=False, evidence_inputs=False, claim=False, study=False,
-                        provider_enum=False, provider_records=False):
+                        provider_enum=False, provider_records=False, provider_functions=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
-                 evidence_inputs, claim, study, provider_enum, provider_records)) <= 1,
+                 evidence_inputs, claim, study, provider_enum, provider_records, provider_functions)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -952,16 +1063,23 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     prepare_call = call_let or prepare_equality
     prepare_typed_let = first_typed_let or prepare_call
     prepare_second_function = second_function or prepare_typed_let
-    if provider_enum or provider_records:
+    if provider_enum or provider_records or provider_functions:
         provider_source = files["logic_source"]
         enum = _expected_provider_enum(provider_source)
         scoped = {"provider_owner": 0, "expected_provider_enum": enum}
-        if provider_records:
+        if provider_records or provider_functions:
             records = _expected_provider_records(provider_source, enum["span"]["end"])
-            source = _render_provider_records(provider_source, enum, *records)
-            scoped.update(format=PROVIDER_RECORDS_RESULT, status="PREPARED_PROVIDER_RECORDS_PROOF",
-                          expected_provider_records=records,
-                          declarations=["GeoLean.W39PublishedProviderRecords.original_provider_records"])
+            scoped["expected_provider_records"] = records
+            if provider_functions:
+                functions = _expected_provider_functions(provider_source, records[-1]["span"]["end"])
+                source = _render_provider_functions(provider_source, enum, *records, functions)
+                scoped.update(format=PROVIDER_FUNCTIONS_RESULT, status="PREPARED_PROVIDER_FUNCTIONS_PROOF",
+                              expected_provider_functions=functions,
+                              declarations=["GeoLean.W39PublishedProviderFunctions.original_provider_functions"])
+            else:
+                source = _render_provider_records(provider_source, enum, *records)
+                scoped.update(format=PROVIDER_RECORDS_RESULT, status="PREPARED_PROVIDER_RECORDS_PROOF",
+                              declarations=["GeoLean.W39PublishedProviderRecords.original_provider_records"])
         else:
             source = _render_provider_enum(provider_source, enum)
             scoped.update(format=PROVIDER_ENUM_RESULT, status="PREPARED_PROVIDER_ENUM_PROOF",
@@ -1151,6 +1269,7 @@ def main(argv=None):
     proof.add_argument("--study", action="store_true", help="prepare the original relativity study through EOF")
     proof.add_argument("--provider-enum", action="store_true", help="prepare the original logic provider enum")
     proof.add_argument("--provider-records", action="store_true", help="prepare the original logic provider records")
+    proof.add_argument("--provider-functions", action="store_true", help="prepare the original provider functions through EOF")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1166,7 +1285,8 @@ def main(argv=None):
             first_function_header=args.first_function_header, first_function_body=args.first_function_body,
             second_function=args.second_function, first_typed_let=args.first_typed_let, call_let=args.call_let,
             equality_let=args.equality_let, conjunction_let=args.conjunction_let, evidence_inputs=args.evidence_inputs,
-            claim=args.claim, study=args.study, provider_enum=args.provider_enum, provider_records=args.provider_records,
+            claim=args.claim, study=args.study, provider_enum=args.provider_enum,
+            provider_records=args.provider_records, provider_functions=args.provider_functions,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1177,7 +1297,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.provider_records:
+            if args.provider_functions:
+                source_name, marker_name = "ProviderFunctionsInput.lean", PROVIDER_FUNCTIONS_MARKER
+            elif args.provider_records:
                 source_name, marker_name = "ProviderRecordsInput.lean", PROVIDER_RECORDS_MARKER
             elif args.provider_enum:
                 source_name, marker_name = "ProviderEnumInput.lean", PROVIDER_ENUM_MARKER
