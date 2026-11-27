@@ -55,6 +55,8 @@ LINKED_CLAIM_RESULT = "geolean-w39-linked-claim-preparation/1"
 LINKED_CLAIM_MARKER = "linked-claim-preparation.json"
 LINKED_PROVIDER_RESULT = "geolean-w39-linked-provider-preparation/1"
 LINKED_PROVIDER_MARKER = "linked-provider-preparation.json"
+LINKED_TREE_RESULT = "geolean-w39-linked-tree-preparation/1"
+LINKED_TREE_MARKER = "linked-tree-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -212,13 +214,15 @@ def _check_link_projections(files, rows, lock):
     return provider_ast, _check_positioned_module(linked, owner, maximum_span, linked_code)
 
 
-def _expected_import(files, owner, identity):
+def _expected_import(files, owner, identity, *, require_canonical=False):
     code = _CODE + "_POSITIONED_IMPORT"
     ast = _fields(decode(files["positioned_ast"], _LIMITS), (
         "language", "name", "version", "source_sha256", "declarations",
     ), code)
     require(ast["language"] == "1.0" and all(ast[key] == owner[key] for key in ("name", "version", "source_sha256"))
             and type(ast["declarations"]) is list and len(ast["declarations"]) >= 2, code)
+    if require_canonical:
+        require(files["positioned_ast"] == canonical(ast, _LIMITS), _LINKED_TREE_CODE)
     require(all(type(row) is dict and type(row.get("kind")) is str for row in ast["declarations"]), code)
     imports = [row for row in ast["declarations"] if row["kind"] == "import"]
     require(len(imports) == 1 and imports[0] == ast["declarations"][0], code)
@@ -325,6 +329,8 @@ _PROVIDER_LINKS_CODE = _CODE + "_PROVIDER_LINK_TABLE"
 _SYMBOL_LOCK_CODE = _CODE + "_SYMBOL_LOCK"
 _LINKED_CLAIM_CODE = _CODE + "_LINKED_CLAIM"
 _LINKED_PROVIDER_CODE = _CODE + "_LINKED_PROVIDER"
+_LINKED_TREE_CODE = _CODE + "_LINKED_TREE"
+_RETAINED_OWNER_CODE = _CODE + "_RETAINED_OWNER"
 
 
 def _source_span(value, source_bytes, code):
@@ -1316,17 +1322,65 @@ end GeoLean.W39PublishedLinkedProvider
 '''.encode("utf-8")
 
 
+def _retained_owner_declarations(original, linked_ast, provider_count, root_count):
+    linked = linked_ast["declarations"][provider_count:]
+    require(len(original) == len(linked) == root_count == 13, _LINKED_TREE_CODE)
+    retained = []
+    for index, (source, target) in enumerate(zip(original, linked, strict=True)):
+        if index == root_count - 2:
+            continue
+        name = source["fields"]["name"]
+        source_bytes = canonical(source, _LIMITS)
+        target_bytes = canonical(target, _LIMITS)
+        require(source_bytes == target_bytes, _RETAINED_OWNER_CODE, name)
+        retained.append((provider_count + index, name, source_bytes, target_bytes))
+    return retained
+
+
+def _render_linked_tree(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+                        provider, enum, records, functions, lock, rows, symbols, linked_claim,
+                        linked_provider, retained):
+    prefix = _render_symbol_lock_prefix(
+        prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+        provider, enum, records, functions, lock, rows, symbols,
+    )
+    provider_term = _provider_projection_term(linked_provider, len(provider))
+    originals = ",\n  ".join(json.dumps(source.decode("ascii")) for _, _, source, _ in retained)
+    linked = ",\n  ".join(json.dumps(target.decode("ascii")) for _, _, _, target in retained)
+    return (prefix + f'''private def linkedProvider : PositionedLogicProvider :=
+  {provider_term}
+
+private def selectedClaim : PositionedScientificBlock :=
+  {linked_claim}
+
+private def originalOwnerDeclarations : List String := [
+  {originals}]
+
+private def linkedOwnerDeclarations : List String := [
+  {linked}]
+
+theorem original_linked_tree :
+    checkOriginalW39LinkedTree defaultLimits providerBytes original packet provider linkedProvider earlier inputs
+      claim study selectedClaim originalOwnerDeclarations linkedOwnerDeclarations = true := by
+  decide +kernel
+
+#print axioms original_linked_tree
+
+end GeoLean.W39PublishedLinkedTree
+''').encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
                         conjunction_let=False, evidence_inputs=False, claim=False, study=False,
                         provider_enum=False, provider_records=False, provider_functions=False, provider_links=False,
-                        symbol_lock=False, linked_claim=False, linked_provider=False):
+                        symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
                  evidence_inputs, claim, study, provider_enum, provider_records, provider_functions,
-                 provider_links, symbol_lock, linked_claim, linked_provider)) <= 1,
+                 provider_links, symbol_lock, linked_claim, linked_provider, linked_tree)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1349,13 +1403,14 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     identity = _request_scope(marker, files)
     _selection_scope(marker, files)
     rows, lock = _module_material(marker, files, identity)
-    span, body_start, declarations = _expected_import(files, rows[1], identity)
+    span, body_start, declarations = _expected_import(files, rows[1], identity, require_canonical=linked_tree)
     provider_ast = linked_ast = None
     if marker["format"] == LINKED_PUBLICATION:
         provider_ast, linked_ast = _check_link_projections(files, rows, lock)
     require(not linked_claim or linked_ast is not None, _LINKED_CLAIM_CODE)
     require(not linked_provider or linked_ast is not None, _LINKED_PROVIDER_CODE)
-    prepare_symbol_lock = symbol_lock or linked_claim
+    require(not linked_tree or linked_ast is not None, _LINKED_TREE_CODE)
+    prepare_symbol_lock = symbol_lock or linked_claim or linked_tree
     prepare_study = study or prepare_symbol_lock
     prepare_claim = claim or prepare_study or provider_links
     prepare_inputs = evidence_inputs or prepare_claim
@@ -1483,14 +1538,22 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                             scoped["expected_study"] = study_block
                                             if prepare_symbol_lock:
                                                 provider = files["logic_source"]
-                                                enum = _expected_provider_enum(provider)
-                                                records = _expected_provider_records(provider, enum["span"]["end"])
-                                                functions = _expected_provider_functions(provider, records[-1]["span"]["end"])
                                                 symbols = _selected_symbol_lock(lock, *rows)
-                                                namespace = (
-                                                    "GeoLean.W39PublishedLinkedClaim" if linked_claim
-                                                    else "GeoLean.W39PublishedSymbolLock"
-                                                )
+                                                namespace = "GeoLean.W39PublishedSymbolLock"
+                                                if linked_tree:
+                                                    namespace = "GeoLean.W39PublishedLinkedTree"
+                                                    provider_projection = _project_provider_declarations(
+                                                        provider_ast["declarations"], len(provider),
+                                                    )
+                                                    enum = provider_projection["enum"]
+                                                    records = provider_projection["records"]
+                                                    functions = provider_projection["functions"]
+                                                else:
+                                                    enum = _expected_provider_enum(provider)
+                                                    records = _expected_provider_records(provider, enum["span"]["end"])
+                                                    functions = _expected_provider_functions(provider, records[-1]["span"]["end"])
+                                                    if linked_claim:
+                                                        namespace = "GeoLean.W39PublishedLinkedClaim"
                                                 prefix = _render_typed_let_prefix(
                                                     owner_source, record, header, term, second_header, second_term, binding_term,
                                                     method="ProviderFunctionSource", namespace=namespace,
@@ -1503,16 +1566,38 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                                 scoped.update(
                                                     expected_provider_symbols=symbols[0], expected_root_symbols=symbols[1],
                                                 )
-                                                if linked_claim:
+                                                if linked_claim or linked_tree:
                                                     linked_block, linked_term = _expected_linked_claim(
                                                         linked_ast, symbols[1], source_size, inputs[-1]["span"]["end"],
                                                     )
-                                                    source = _render_linked_claim(*render_inputs, linked_term)
-                                                    scoped.update(
-                                                        format=LINKED_CLAIM_RESULT, status="PREPARED_LINKED_CLAIM_PROOF",
-                                                        expected_linked_claim=linked_block,
-                                                        declarations=["GeoLean.W39PublishedLinkedClaim.original_linked_claim"],
-                                                    )
+                                                    scoped["expected_linked_claim"] = linked_block
+                                                    if linked_tree:
+                                                        provider_count = len(symbols[0])
+                                                        linked_provider_projection = _project_provider_declarations(
+                                                            linked_ast["declarations"][:provider_count], len(provider),
+                                                        )
+                                                        retained = _retained_owner_declarations(
+                                                            declarations, linked_ast, provider_count, len(symbols[1]),
+                                                        )
+                                                        source = _render_linked_tree(
+                                                            *render_inputs, linked_term, linked_provider_projection, retained,
+                                                        )
+                                                        scoped.update(
+                                                            format=LINKED_TREE_RESULT, status="PREPARED_LINKED_TREE_PROOF",
+                                                            source_provider_projection=provider_projection,
+                                                            expected_linked_provider=linked_provider_projection,
+                                                            retained_owner_declarations=[
+                                                                {"linked_index": index, "name": name, **_index(raw)}
+                                                                for index, name, raw, _ in retained
+                                                            ],
+                                                            declarations=["GeoLean.W39PublishedLinkedTree.original_linked_tree"],
+                                                        )
+                                                    else:
+                                                        source = _render_linked_claim(*render_inputs, linked_term)
+                                                        scoped.update(
+                                                            format=LINKED_CLAIM_RESULT, status="PREPARED_LINKED_CLAIM_PROOF",
+                                                            declarations=["GeoLean.W39PublishedLinkedClaim.original_linked_claim"],
+                                                        )
                                                 else:
                                                     source = _render_symbol_lock(*render_inputs)
                                                     scoped.update(
@@ -1650,6 +1735,7 @@ def main(argv=None):
     proof.add_argument("--symbol-lock", action="store_true", help="prepare the complete original symbol lock proof")
     proof.add_argument("--linked-claim", action="store_true", help="prepare the original claim rewrite against linked v2 bytes")
     proof.add_argument("--linked-provider", action="store_true", help="prepare the first six linked v2 provider declarations")
+    proof.add_argument("--linked-tree", action="store_true", help="prepare bounded correspondence for the complete v2 linked tree")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1668,7 +1754,7 @@ def main(argv=None):
             claim=args.claim, study=args.study, provider_enum=args.provider_enum,
             provider_records=args.provider_records, provider_functions=args.provider_functions,
             provider_links=args.provider_links, symbol_lock=args.symbol_lock, linked_claim=args.linked_claim,
-            linked_provider=args.linked_provider,
+            linked_provider=args.linked_provider, linked_tree=args.linked_tree,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1679,7 +1765,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.linked_provider:
+            if args.linked_tree:
+                source_name, marker_name = "LinkedTreeInput.lean", LINKED_TREE_MARKER
+            elif args.linked_provider:
                 source_name, marker_name = "LinkedProviderInput.lean", LINKED_PROVIDER_MARKER
             elif args.linked_claim:
                 source_name, marker_name = "LinkedClaimInput.lean", LINKED_CLAIM_MARKER

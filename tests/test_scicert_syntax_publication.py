@@ -97,7 +97,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
-            provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False, linked_provider=False):
+            provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -109,7 +109,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
         claim=claim, study=study, provider_enum=provider_enum, provider_records=provider_records,
         provider_functions=provider_functions, provider_links=provider_links, symbol_lock=symbol_lock,
-        linked_claim=linked_claim, linked_provider=linked_provider,
+        linked_claim=linked_claim, linked_provider=linked_provider, linked_tree=linked_tree,
     )
 
 
@@ -1304,3 +1304,48 @@ def test_linked_provider_preparation_requires_a_v2_projection(publication):
     with_local_complete_symbol_lock(marker, files)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_LINKED_PROVIDER"):
         prepare(marker, files, linked_provider=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-linked-tree"])
+def test_linked_tree_preparation_retains_twelve_exact_owner_declarations(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    result, lean, originals = prepare(marker, files, linked_tree=True)
+    assert result["format"] == ingress.LINKED_TREE_RESULT
+    assert result["publication_format"] == ingress.LINKED_PUBLICATION
+    owner = json.loads(files["positioned_ast"])["declarations"][1:]
+    linked = json.loads(files["linked_positioned_ast"])["declarations"]
+    retained = result["retained_owner_declarations"]
+    assert [row["linked_index"] for row in retained] == [*range(6, 17), 18]
+    for row in retained:
+        index = row["linked_index"]
+        raw = canonical(owner[index - 6])
+        assert raw == canonical(linked[index])
+        assert row == {"linked_index": index, "name": owner[index - 6]["fields"]["name"],
+                       "bytes": len(raw), "sha256": raw_digest(raw)}
+    assert result["expected_linked_claim"] == {**linked[17]["fields"], "span": linked[17]["span"]}
+    assert result["expected_linked_provider"]["enum"]["name"] == linked[0]["fields"]["name"]
+    assert originals[raw_digest(files["linked_positioned_ast"])] == files["linked_positioned_ast"]
+    assert b"checkOriginalW39LinkedTree defaultLimits providerBytes original packet" in lean
+    assert result["kernel_checked"] is result["full_module_lock_linking_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-linked-tree"])
+@pytest.mark.parametrize("change", ["span", "annotation", "expression"])
+def test_linked_tree_preparation_refuses_changed_owner_bytes(publication, change):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    linked = json.loads(files["linked_positioned_ast"])
+    typed_binding = linked["declarations"][9]
+    if change == "span":
+        typed_binding["span"]["column"] += 1
+    elif change == "annotation":
+        typed_binding["fields"]["type"]["fields"]["name"] = "Rational"
+    else:
+        typed_binding["fields"]["value"]["fields"]["members"][0]["fields"]["value"]["fields"]["text"] = "3"
+    files["linked_positioned_ast"] = canonical(linked)
+    lock = json.loads(files["module_lock"])
+    lock["linked_ast_sha256"] = raw_digest(files["linked_positioned_ast"])
+    _select_fixture_lock(marker, files, lock)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_RETAINED_OWNER"):
+        prepare(marker, files, linked_tree=True)

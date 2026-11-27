@@ -202,6 +202,17 @@ private def sameScientificProperty (pair : PositionedScientificProperty × Posit
   expected.name == supplied.name && expected.location == supplied.location &&
     decide (expected.value = supplied.value)
 
+private def compareLinkedClaim (nodes : List ModuleNode)
+    (claim linkedClaim : PositionedScientificBlock) : Bool :=
+  let checked := do
+    let [kind, subject, statement, assumptions, evidence] := claim.members | none
+    let linked ← linkedClaimStatement nodes statement.value
+    ensure (linkedClaim.name == claim.name && linkedClaim.location == claim.location)
+    let expected := [kind, subject, { statement with value := linked }, assumptions, evidence]
+    ensure (expected.length == linkedClaim.members.length)
+    ensure ((expected.zip linkedClaim.members).all sameScientificProperty)
+  checked.isSome
+
 /-- The projected claim preserves its declaration and property positions,
 every argument and all nested expression structure except the three selected
 qualified callee rewrites. The host admits the linked bytes under the lock
@@ -210,15 +221,8 @@ def checkOriginalW39LinkedClaim (limits : Limits) (providerBytes ownerBytes : Li
     (packet : Packet) (provider : PositionedLogicProvider)
     (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
     (claim study linkedClaim : PositionedScientificBlock) : Bool :=
-  let checked := do
-    ensure (checkOriginalW39SymbolLock limits providerBytes ownerBytes packet provider earlier inputs claim study)
-    let [kind, subject, statement, assumptions, evidence] := claim.members | none
-    let linked ← linkedClaimStatement packet.nodes statement.value
-    ensure (linkedClaim.name == claim.name && linkedClaim.location == claim.location)
-    let expected := [kind, subject, { statement with value := linked }, assumptions, evidence]
-    ensure (expected.length == linkedClaim.members.length)
-    ensure ((expected.zip linkedClaim.members).all sameScientificProperty)
-  checked.isSome
+  checkOriginalW39SymbolLock limits providerBytes ownerBytes packet provider earlier inputs claim study &&
+    compareLinkedClaim packet.nodes claim linkedClaim
 
 private def providerLinkedName (symbols : List Symbol) (name : String) : Option String :=
   (symbols.find? (fun row => row.originalName == name)).map Symbol.linkedName
@@ -279,13 +283,9 @@ private def sameProviderFunction (pair : PositionedProviderFunction × Positione
     expected.parameters == actual.parameters && expected.result == actual.result &&
     expected.body.declaration == actual.body.declaration && expected.body.statement == actual.body.statement
 
-/-- Check the positioned provider projection against its original bytes, then
-compare its selected linked projection with the six original declaration
-rewrites. The host pins both projection documents and the module lock. -/
-def checkOriginalW39LinkedProvider (limits : Limits) (providerBytes ownerBytes : List UInt8)
-    (nodes : List ModuleNode) (source linked : PositionedLogicProvider) : Bool :=
+private def compareLinkedProvider (nodes : List ModuleNode)
+    (source linked : PositionedLogicProvider) : Bool :=
   let checked := do
-    checkProviderSource limits providerBytes ownerBytes nodes source
     let provider ← nodes[0]?
     let symbols := provider.symbols
     let enumName ← providerLinkedName symbols source.relation.name
@@ -297,5 +297,26 @@ def checkOriginalW39LinkedProvider (limits : Limits) (providerBytes ownerBytes :
     ensure (functions.length == linked.functions.length)
     ensure ((functions.zip linked.functions).all sameProviderFunction)
   checked.isSome
+
+/-- Check the positioned provider projection against its original bytes, then
+compare its selected linked projection with the six original declaration
+rewrites. The host pins both projection documents and the module lock. -/
+def checkOriginalW39LinkedProvider (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (nodes : List ModuleNode) (source linked : PositionedLogicProvider) : Bool :=
+  (checkProviderSource limits providerBytes ownerBytes nodes source).isSome &&
+    compareLinkedProvider nodes source linked
+
+/-- Compose the six provider rewrites, the original claim rewrite and the
+exact canonical slices of the other twelve owner declarations. The host
+extracts those slices in original order from the selected v2 documents. -/
+def checkOriginalW39LinkedTree (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (packet : Packet) (provider linkedProvider : PositionedLogicProvider)
+    (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
+    (claim study linkedClaim : PositionedScientificBlock)
+    (originalOwner linkedOwner : List String) : Bool :=
+  originalOwner.length == 12 && originalOwner == linkedOwner &&
+    checkOriginalW39SymbolLock limits providerBytes ownerBytes packet provider earlier inputs claim study &&
+    compareLinkedProvider packet.nodes provider linkedProvider &&
+    compareLinkedClaim packet.nodes claim linkedClaim
 
 end GeoLean.Language.V1.ProviderFunctionSource
