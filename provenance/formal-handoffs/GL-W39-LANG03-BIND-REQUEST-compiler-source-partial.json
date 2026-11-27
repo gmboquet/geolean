@@ -1,0 +1,42 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-W39-LANG03-BIND-REQUEST",
+  "status": "OPEN_INSTALLED_INPUTS_AND_FORMAL_REPLAY",
+  "published_wire_source": {
+    "path": "scicert/evidence/w39_compiler_publication.py",
+    "bytes": 8826,
+    "sha256": "sha256:6e2090ce5674567c2c84ffa2ba66d29980e56e3fd1f945954de0262b96b89860",
+    "repository": "scicert",
+    "revision": "3f6810849dc922b384a5931a0fdf8e11486a18e7"
+  },
+  "selected_scicert_request": {
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG03.json",
+    "bytes": 9729,
+    "sha256": "sha256:52943d85a95d09f624035ef15ca5695b86230fdb47957817747fd106af7edb2a",
+    "repository": "scicert",
+    "revision": "3f6810849dc922b384a5931a0fdf8e11486a18e7"
+  },
+  "implementation_originals": [
+    {
+      "path": "tools/prepare_scicert_compiler_publication.py",
+      "bytes": 13877,
+      "sha256": "sha256:fb393e177361d5b7b8c760dbfb4f3c196e9f9009bf87b77f6381447fe242e45d"
+    },
+    {
+      "path": "tests/test_scicert_compiler_publication.py",
+      "bytes": 7049,
+      "sha256": "sha256:830b40b673abffc7d64c3df735e7ce7c3ca9d632a6143aaa161f1739ff592c87"
+    }
+  ],
+  "prepare_command": "python3 -m tools.prepare_scicert_compiler_publication --publication <w39-compiler-originals.json> --publication-sha256 <approved-publication> --request-sha256 <independently-selected-request>",
+  "scope": "Reopen each exact selected attachment, bind the compiler identities, original rational request, requested result, and all 54 positioned trace records. Retain the exact proposition and receipt roles for the owned replay.",
+  "observed_checks": {
+    "command": "python3 -B -m pytest -q tests/test_scicert_compiler_publication.py",
+    "outcome": "Four GeoLean host checks passed on synthetic wire inputs. The controls reject a repinned changed trace end, replaced request and replaced archived original. No SciCert execution or proof replay ran."
+  },
+  "remaining": [
+    "Receive W39-LANG03-PUBLISH-INPUTS from the approved installed SciCert candidate after its implementation gate.",
+    "Reconcile GL-W39-LANG03-AUDIT, GL-W06-HANDOFF and GL-W07-A01-HANDOFF against the same selected original inputs and limits.",
+    "Prove source and lowered execution equality for the exact original byte pair and typed lowering, run the named axiom audit in the approved proof environment, and retain the exact formal handoff."
+  ]
+}
