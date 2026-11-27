@@ -96,7 +96,7 @@ def publication(request):
 def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
-            evidence_inputs=False, claim=False, study=False, provider_enum=False):
+            evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -106,7 +106,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         first_function_header=first_function_header, first_function_body=first_function_body,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
         equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
-        claim=claim, study=study, provider_enum=provider_enum,
+        claim=claim, study=study, provider_enum=provider_enum, provider_records=provider_records,
     )
 
 
@@ -891,3 +891,37 @@ def test_provider_enum_requires_the_original_declaration(publication):
     marker, files = publication
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_PROVIDER_ENUM"):
         prepare(marker, files, provider_enum=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["original-logic-provider"])
+def test_prepares_original_provider_records_with_named_and_primitive_annotations(publication):
+    marker, files = publication
+    result, lean, originals = prepare(marker, files, provider_records=True)
+    assert result["format"] == ingress.PROVIDER_RECORDS_RESULT
+    comparison, conjunction = result["expected_provider_records"]
+    assert comparison["name"] == "Comparison" and conjunction["name"] == "Conjunction"
+    assert comparison["span"] == {"start": 156, "end": 230, "line": 6, "column": 1}
+    assert conjunction["span"] == {"start": 231, "end": 290, "line": 7, "column": 1}
+    assert [(field["name"], field["type"]["name"], field["type"]["span"]["start"])
+            for field in comparison["fields"]] == [
+        ("relation", "Relation", 186), ("left", "Rational", 202), ("right", "Rational", 219),
+    ]
+    assert [(field["name"], field["type"]["name"], field["type"]["span"]["start"])
+            for field in conjunction["fields"]] == [
+        ("left", "Comparison", 258), ("right", "Comparison", 277),
+    ]
+    assert b"checkOriginalProviderRecords defaultLimits providerBytes relation comparison conjunction" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    provider_pin = result["roles"]["logic_source"]["sha256"]
+    assert originals[provider_pin] == _PROVIDER.read_bytes()
+    assert result["kernel_checked"] is result["full_module_lock_linking_established"] is False
+
+
+@pytest.mark.parametrize(
+    "publication", [_PROVIDER.read_bytes().replace(b"right: Comparison;", b"right: Relation;", 1)],
+    indirect=True, ids=["changed-provider-annotation"],
+)
+def test_provider_records_refuse_an_altered_named_annotation(publication):
+    marker, files = publication
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_PROVIDER_RECORDS"):
+        prepare(marker, files, provider_records=True)
