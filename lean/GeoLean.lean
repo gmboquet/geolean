@@ -7,6 +7,7 @@ import GeoLean.Wire.Graph.PresentationEncoding
 import GeoLean.Proof.ControlledStudy
 import GeoLean.Proof.ControlledStudyOriginals
 import GeoLean.Proof.ControlledStudyCoupledRoot
+import GeoLean.Proof.ControlledStudyRootWire
 import GeoLean.Proof.ControlledStudyCoverage
 import GeoLean.Proof.CoupledStudyCoverage
 import GeoLean.Proof.ControlledStudyTerminal
