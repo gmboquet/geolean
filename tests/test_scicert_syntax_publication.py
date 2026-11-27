@@ -93,7 +93,8 @@ def publication():
 
 
 def prepare(marker, files, *, override=None, request=None, first_record=False,
-            first_function_header=False, first_function_body=False, second_function=False, first_typed_let=False):
+            first_function_header=False, first_function_body=False, second_function=False,
+            first_typed_let=False, call_let=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -101,7 +102,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         raw, expected_publication=raw_digest(raw), expected_request=request or raw_digest(files["proof_request"]),
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
         first_function_header=first_function_header, first_function_body=first_function_body,
-        second_function=second_function, first_typed_let=first_typed_let,
+        second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
     )
 
 
@@ -439,3 +440,56 @@ def test_first_typed_let_rejects_an_absent_local_annotation(publication):
     files["positioned_ast"] = canonical(ast)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_FIRST_TYPED_LET"):
         prepare(marker, files, first_typed_let=True)
+
+
+def call_let_projection():
+    source = _SOURCE.read_bytes()
+    spelling = b"let transformed = boost(original);"
+    start = source.index(spelling)
+
+    def node(kind, fragment, **fields):
+        offset = start + spelling.index(fragment)
+        return {"kind": kind, "fields": fields, "span": {
+            "start": offset, "end": offset + len(fragment), "line": source.count(b"\n", 0, offset) + 1,
+            "column": offset - source.rfind(b"\n", 0, offset),
+        }}
+
+    callee = node("name", b"boost", name="boost")
+    original = node("name", b"original", name="original")
+    argument = node("argument", b"original", name=None, value=original)
+    call = node("call", b"boost(original)", callee=callee, arguments=[argument])
+    return node("let", spelling, name="transformed", type=None, value=call)
+
+
+def with_call_let(files):
+    with_first_typed_let(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"].append(call_let_projection())
+    files["positioned_ast"] = canonical(ast)
+
+
+def test_prepares_original_call_let_with_positional_argument(publication):
+    marker, files = publication
+    with_call_let(files)
+    result, lean, originals = prepare(marker, files, call_let=True)
+    assert result["format"] == ingress.CALL_LET_RESULT
+    binding = result["expected_call_let"]
+    original = call_let_projection()
+    assert binding == {**original["fields"], "span": original["span"]}
+    arguments = binding["value"]["fields"]["arguments"]
+    assert arguments[0]["fields"]["name"] is binding["type"] is None
+    assert b"checkOriginalCallLet defaultLimits original record firstHeader firstBody secondHeader secondBody binding" in lean
+    assert b"[none] [(.name" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_call_let_rejects_a_supplied_annotation(publication):
+    marker, files = publication
+    with_call_let(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"][5]["fields"]["type"] = first_typed_let_projection()["fields"]["type"]
+    files["positioned_ast"] = canonical(ast)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_CALL_LET"):
+        prepare(marker, files, call_let=True)

@@ -28,6 +28,8 @@ SECOND_RESULT = "geolean-w39-original-second-function-preparation/1"
 SECOND_MARKER = "second-function-preparation.json"
 TYPED_LET_RESULT = "geolean-w39-original-first-typed-let-preparation/1"
 TYPED_LET_MARKER = "first-typed-let-preparation.json"
+CALL_LET_RESULT = "geolean-w39-original-call-let-preparation/1"
+CALL_LET_MARKER = "call-let-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -253,6 +255,7 @@ _FUNCTION_CODE = _CODE + "_POSITIONED_FUNCTION_HEADER"
 _BODY_CODE = _CODE + "_POSITIONED_FUNCTION_BODY"
 _SECOND_CODE = _CODE + "_POSITIONED_SECOND_FUNCTION"
 _TYPED_LET_CODE = _CODE + "_POSITIONED_FIRST_TYPED_LET"
+_CALL_LET_CODE = _CODE + "_POSITIONED_CALL_LET"
 
 
 def _source_span(value, source_bytes, code):
@@ -391,8 +394,7 @@ end GeoLean.W39PublishedFunctionHeader
 '''.encode("utf-8")
 
 
-def _expression_term(expression, source_bytes):
-    code = _BODY_CODE
+def _expression_term(expression, source_bytes, code=_BODY_CODE):
     node = _fields(expression, ("kind", "fields", "span"), code)
     kind = node["kind"]
     location = _span_term(_source_span(node["span"], source_bytes, code))
@@ -407,17 +409,32 @@ def _expression_term(expression, source_bytes):
             field = _fields(member["fields"], ("name", "value"), code)
             spans.append(_span_term(_source_span(member["span"], source_bytes, code)))
             names.append(_name_term(field["name"], code))
-            values.append(_expression_term(field["value"], source_bytes))
+            values.append(_expression_term(field["value"], source_bytes, code))
         return f'(.record {location} [{", ".join(spans)}] [{", ".join(names)}] [{", ".join(values)}])'
     if kind == "binary":
         binary = _fields(fields, ("op", "left", "right"), code)
         require(binary["op"] in ("+", "-", "*", "/", "^"), code)
-        left = _expression_term(binary["left"], source_bytes)
-        right = _expression_term(binary["right"], source_bytes)
+        left = _expression_term(binary["left"], source_bytes, code)
+        right = _expression_term(binary["right"], source_bytes, code)
         return f'(.binary {location} {json.dumps(binary["op"])} {left} {right})'
+    if kind == "call":
+        call = _fields(fields, ("callee", "arguments"), code)
+        arguments = call["arguments"]
+        require(type(arguments) is list, code)
+        callee = _expression_term(call["callee"], source_bytes, code)
+        spans, names, values = [], [], []
+        for argument in arguments:
+            _fields(argument, ("kind", "fields", "span"), code)
+            require(argument["kind"] == "argument", code)
+            entry = _fields(argument["fields"], ("name", "value"), code)
+            spans.append(_span_term(_source_span(argument["span"], source_bytes, code)))
+            name = entry["name"]
+            names.append("none" if name is None else f"(some {_name_term(name, code)})")
+            values.append(_expression_term(entry["value"], source_bytes, code))
+        return f'(.call {location} {callee} [{", ".join(spans)}] [{", ".join(names)}] [{", ".join(values)}])'
     if kind == "field":
         field = _fields(fields, ("name", "value"), code)
-        return (f'(.field {location} {_expression_term(field["value"], source_bytes)} '
+        return (f'(.field {location} {_expression_term(field["value"], source_bytes, code)} '
                 f'{_name_term(field["name"], code)})')
     if kind == "name":
         name = _fields(fields, ("name",), code)["name"]
@@ -439,7 +456,7 @@ def _expected_function_body(function, source_bytes, value_kind="record_value", c
     span = _source_span(statement["span"], source_bytes, code)
     value = _fields(statement["fields"], ("value",), code)["value"]
     require(type(value) is dict and value.get("kind") == value_kind, code)
-    term = f'⟨{_span_term(declaration)}, ⟨{_span_term(span)}, {_expression_term(value, source_bytes)}⟩⟩'
+    term = f'⟨{_span_term(declaration)}, ⟨{_span_term(span)}, {_expression_term(value, source_bytes, code)}⟩⟩'
     return {"declaration_span": declaration, "return_statement": statement}, term
 
 
@@ -535,18 +552,29 @@ def _expected_typed_let(declaration, source_bytes, previous_end):
     require(type(value) is dict and value.get("kind") == "record_value", code)
     name_term = _name_term(fields["name"], code)
     annotation_term = f'⟨{_span_term(annotation["span"])}, {_name_term(annotation["name"], code)}⟩'
-    value_term = _expression_term(value, source_bytes)
+    value_term = _expression_term(value, source_bytes, code)
     term = f'⟨{_span_term(span)}, {name_term}, {annotation_term}, {value_term}⟩'
     return {"name": fields["name"], "span": span, "type": annotation, "value": value}, term
 
 
-def _render_first_typed_let(original, record, first_header, first_term, second_header, second_term, binding):
+def _render_typed_let_prefix(original, record, first_header, first_term, second_header, second_term, binding, *,
+                             method, namespace):
     prefix = _render_function_pair(original, record, first_header, first_term, second_header, second_term,
-                                   method="TypedLetSource", namespace="GeoLean.W39PublishedFirstTypedLet")
-    return (prefix + f'''private def binding : PositionedTypedLet :=
+                                   method=method, namespace=namespace)
+    binding_type = ("PositionedTypedLet" if method == "TypedLetSource"
+                    else "GeoLean.Language.V1.TypedLetSource.PositionedTypedLet")
+    return prefix + f'''private def binding : {binding_type} :=
   {binding}
 
-theorem original_first_typed_let :
+'''
+
+
+def _render_first_typed_let(original, record, first_header, first_term, second_header, second_term, binding):
+    prefix = _render_typed_let_prefix(
+        original, record, first_header, first_term, second_header, second_term, binding,
+        method="TypedLetSource", namespace="GeoLean.W39PublishedFirstTypedLet",
+    )
+    return (prefix + '''theorem original_first_typed_let :
     checkOriginalFirstTypedLet defaultLimits original record firstHeader firstBody secondHeader secondBody binding = true := by
   decide +kernel
 
@@ -556,11 +584,40 @@ end GeoLean.W39PublishedFirstTypedLet
 ''').encode("utf-8")
 
 
+def _expected_call_let(declaration, source_bytes, previous_end):
+    code = _CALL_LET_CODE
+    node = _fields(declaration, ("kind", "fields", "span"), code)
+    fields = _fields(node["fields"], ("name", "type", "value"), code)
+    require(node["kind"] == "let" and fields["type"] is None, code)
+    span = _source_span(node["span"], source_bytes, code)
+    require(previous_end <= span["start"], code)
+    value = fields["value"]
+    require(type(value) is dict and value.get("kind") == "call", code)
+    name = _name_term(fields["name"], code)
+    term = f'⟨{_span_term(span)}, {name}, {_expression_term(value, source_bytes, code)}⟩'
+    return {"name": fields["name"], "span": span, "type": None, "value": value}, term
+
+
+def _render_call_let(prefix, binding):
+    return (prefix + f'''private def transformed : PositionedUntypedLet :=
+  {binding}
+
+theorem original_call_let :
+    checkOriginalCallLet defaultLimits original record firstHeader firstBody secondHeader secondBody binding
+      transformed = true := by
+  decide +kernel
+
+#print axioms original_call_let
+
+end GeoLean.W39PublishedCallLet
+''').encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
-                        second_function=False, first_typed_let=False):
+                        second_function=False, first_typed_let=False, call_let=False):
     """Select one original publication and prepare a scoped syntax proof."""
-    require(sum((first_record, first_function_header, first_function_body, second_function, first_typed_let)) <= 1,
+    require(sum((first_record, first_function_header, first_function_body, second_function, first_typed_let, call_let)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -584,7 +641,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    if first_function_header or first_function_body or second_function or first_typed_let:
+    if first_function_header or first_function_body or second_function or first_typed_let or call_let:
         owner_source = files["original_source"]
         source_size = len(owner_source)
         require(len(declarations) >= 2, _FUNCTION_CODE)
@@ -598,22 +655,34 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
         else:
             body, term = _expected_function_body(declarations[1], source_size)
             scoped["expected_following_function_body"] = body
-            if second_function or first_typed_let:
+            if second_function or first_typed_let or call_let:
                 require(len(declarations) >= 3, _SECOND_CODE)
                 second = declarations[2]
                 second_header = _expected_function_header(second, source_size, body["declaration_span"]["end"],
                                                           _SECOND_CODE)
                 second_body, second_term = _expected_function_body(second, source_size, "binary", _SECOND_CODE)
                 scoped.update(expected_second_function_header=second_header, expected_second_function_body=second_body)
-                if first_typed_let:
+                if first_typed_let or call_let:
                     require(len(declarations) >= 4, _TYPED_LET_CODE)
                     binding, binding_term = _expected_typed_let(declarations[3], source_size,
                                                                second_body["declaration_span"]["end"])
-                    source = _render_first_typed_let(owner_source, record, header, term, second_header, second_term,
-                                                     binding_term)
-                    scoped.update(format=TYPED_LET_RESULT, status="PREPARED_FIRST_TYPED_LET_PROOF",
-                                  expected_first_typed_let=binding,
-                                  declarations=["GeoLean.W39PublishedFirstTypedLet.original_first_typed_let"])
+                    scoped["expected_first_typed_let"] = binding
+                    if call_let:
+                        require(len(declarations) >= 5, _CALL_LET_CODE)
+                        call_binding, call_term = _expected_call_let(declarations[4], source_size, binding["span"]["end"])
+                        prefix = _render_typed_let_prefix(
+                            owner_source, record, header, term, second_header, second_term, binding_term,
+                            method="CallLetSource", namespace="GeoLean.W39PublishedCallLet",
+                        )
+                        source = _render_call_let(prefix, call_term)
+                        scoped.update(format=CALL_LET_RESULT, status="PREPARED_CALL_LET_PROOF",
+                                      expected_call_let=call_binding,
+                                      declarations=["GeoLean.W39PublishedCallLet.original_call_let"])
+                    else:
+                        source = _render_first_typed_let(owner_source, record, header, term, second_header, second_term,
+                                                         binding_term)
+                        scoped.update(format=TYPED_LET_RESULT, status="PREPARED_FIRST_TYPED_LET_PROOF",
+                                      declarations=["GeoLean.W39PublishedFirstTypedLet.original_first_typed_let"])
                 else:
                     source = _render_second_function(owner_source, record, header, term, second_header, second_term)
                     scoped.update(format=SECOND_RESULT, status="PREPARED_SECOND_FUNCTION_PROOF",
@@ -666,6 +735,7 @@ def main(argv=None):
     proof.add_argument("--first-function-body", action="store_true", help="prepare the following function return-record proof")
     proof.add_argument("--second-function", action="store_true", help="prepare the original second function proof")
     proof.add_argument("--first-typed-let", action="store_true", help="prepare the original first typed binding proof")
+    proof.add_argument("--call-let", action="store_true", help="prepare the original unannotated call binding proof")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -679,7 +749,7 @@ def main(argv=None):
             _read_file(publication, _LIMITS.bytes), expected_publication=args.publication_sha256,
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
             first_function_header=args.first_function_header, first_function_body=args.first_function_body,
-            second_function=args.second_function, first_typed_let=args.first_typed_let,
+            second_function=args.second_function, first_typed_let=args.first_typed_let, call_let=args.call_let,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -690,7 +760,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.first_typed_let:
+            if args.call_let:
+                source_name, marker_name = "CallLetInput.lean", CALL_LET_MARKER
+            elif args.first_typed_let:
                 source_name, marker_name = "FirstTypedLetInput.lean", TYPED_LET_MARKER
             elif args.second_function:
                 source_name, marker_name = "SecondFunctionInput.lean", SECOND_MARKER
