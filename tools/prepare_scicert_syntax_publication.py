@@ -65,6 +65,8 @@ OWNER_BINDING_TYPES_RESULT = "geolean-w39-owner-binding-types-preparation/1"
 OWNER_BINDING_TYPES_MARKER = "owner-binding-types-preparation.json"
 CLAIM_ROLE_TYPES_RESULT = "geolean-w39-claim-role-types-preparation/1"
 CLAIM_ROLE_TYPES_MARKER = "claim-role-types-preparation.json"
+STATEMENT_TYPES_RESULT = "geolean-w39-imported-statement-types-preparation/1"
+STATEMENT_TYPES_MARKER = "imported-statement-types-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -339,6 +341,7 @@ _LINKED_CLAIM_CODE = _CODE + "_LINKED_CLAIM"
 _LINKED_PROVIDER_CODE = _CODE + "_LINKED_PROVIDER"
 _LINKED_TREE_CODE = _CODE + "_LINKED_TREE"
 _PROVIDER_TYPES_CODE = _CODE + "_PROVIDER_TYPES"
+_STATEMENT_TYPES_CODE = _CODE + "_STATEMENT_TYPES"
 _RETAINED_OWNER_CODE = _CODE + "_RETAINED_OWNER"
 
 
@@ -1289,6 +1292,52 @@ end GeoLean.W39PublishedSymbolLock
 ''').encode("utf-8")
 
 
+def _expected_statement_types(symbols):
+    provider, owner = ({(row["kind"], row["original_name"]): row for row in group} for group in symbols)
+    required = {("function", "and"), ("function", "equal"), ("function", "less"),
+                ("record", "Comparison"), ("record", "Conjunction")}
+    require(required <= provider.keys() and ("record", "Separation") in owner, _STATEMENT_TYPES_CODE)
+    calls = []
+    for name, arguments, result in (
+        ("and", ["Comparison", "Comparison"], "Conjunction"),
+        ("equal", ["Rational", "Rational"], "Comparison"),
+        ("less", ["Rational", "Rational"], "Comparison"),
+    ):
+        calls.append({"function": provider["function", name], "arguments": arguments,
+                      "result": provider["record", result]})
+    return {"owner_record": owner["record", "Separation"], "calls": calls}
+
+
+def _render_statement_types(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+                            provider, enum, records, functions, lock, rows, symbols, expected):
+    prefix = _render_symbol_lock_prefix(
+        prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+        provider, enum, records, functions, lock, rows, symbols,
+    )
+    owner = _symbol_term(expected["owner_record"], _STATEMENT_TYPES_CODE)
+    calls = []
+    for row in expected["calls"]:
+        function = _symbol_term(row["function"], _STATEMENT_TYPES_CODE)
+        arguments = ", ".join(".rational" if name == "Rational" else f".record {json.dumps(name)}"
+                              for name in row["arguments"])
+        result = _symbol_term(row["result"], _STATEMENT_TYPES_CODE)
+        calls.append(f'⟨{function}, [{arguments}], {result}⟩')
+    expected_calls = ",\n    ".join(calls)
+    return (prefix + f'''private def expectedTypes : RelativityStatementTyping :=
+  ⟨{owner}, [
+    {expected_calls}]⟩
+
+theorem original_imported_statement_types :
+    deriveOriginalRelativityStatementTypes defaultLimits providerBytes original packet provider earlier inputs
+      claim study = some expectedTypes := by
+  decide +kernel
+
+#print axioms original_imported_statement_types
+
+end GeoLean.W39PublishedStatementTypes
+''').encode("utf-8")
+
+
 def _expected_linked_claim(linked_ast, root_symbols, owner_bytes, previous_end):
     code = _LINKED_CLAIM_CODE
     declarations = linked_ast["declarations"]
@@ -1514,13 +1563,13 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                         provider_enum=False, provider_records=False, provider_functions=False, provider_links=False,
                         symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False,
                         provider_types=False, owner_function_types=False, owner_binding_types=False,
-                        claim_role_types=False):
+                        claim_role_types=False, statement_types=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
                  evidence_inputs, claim, study, provider_enum, provider_records, provider_functions,
                  provider_links, symbol_lock, linked_claim, linked_provider, linked_tree, provider_types,
-                 owner_function_types, owner_binding_types, claim_role_types)) <= 1,
+                 owner_function_types, owner_binding_types, claim_role_types, statement_types)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1551,7 +1600,8 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     require(not linked_provider or linked_ast is not None, _LINKED_PROVIDER_CODE)
     require(not linked_tree or linked_ast is not None, _LINKED_TREE_CODE)
     require(not provider_types or provider_ast is not None, _PROVIDER_TYPES_CODE)
-    prepare_symbol_lock = symbol_lock or linked_claim or linked_tree
+    require(not statement_types or provider_ast is not None, _STATEMENT_TYPES_CODE)
+    prepare_symbol_lock = symbol_lock or linked_claim or linked_tree or statement_types
     prepare_study = study or prepare_symbol_lock
     prepare_claim = claim or prepare_study or provider_links or claim_role_types
     prepare_inputs = evidence_inputs or prepare_claim
@@ -1694,8 +1744,9 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                                 provider = files["logic_source"]
                                                 symbols = _selected_symbol_lock(lock, *rows)
                                                 namespace = "GeoLean.W39PublishedSymbolLock"
-                                                if linked_tree:
-                                                    namespace = "GeoLean.W39PublishedLinkedTree"
+                                                if linked_tree or statement_types:
+                                                    namespace = ("GeoLean.W39PublishedLinkedTree" if linked_tree
+                                                                 else "GeoLean.W39PublishedStatementTypes")
                                                     provider_projection = _project_provider_declarations(
                                                         provider_ast["declarations"], len(provider),
                                                     )
@@ -1720,7 +1771,17 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                                 scoped.update(
                                                     expected_provider_symbols=symbols[0], expected_root_symbols=symbols[1],
                                                 )
-                                                if linked_claim or linked_tree:
+                                                if statement_types:
+                                                    expected = _expected_statement_types(symbols)
+                                                    source = _render_statement_types(*render_inputs, expected)
+                                                    scoped.update(
+                                                        format=STATEMENT_TYPES_RESULT,
+                                                        status="PREPARED_IMPORTED_STATEMENT_TYPES_PROOF",
+                                                        expected_imported_statement_types=expected,
+                                                        source_provider_projection=provider_projection,
+                                                        declarations=["GeoLean.W39PublishedStatementTypes.original_imported_statement_types"],
+                                                    )
+                                                elif linked_claim or linked_tree:
                                                     linked_block, linked_term = _expected_linked_claim(
                                                         linked_ast, symbols[1], source_size, inputs[-1]["span"]["end"],
                                                     )
@@ -1938,6 +1999,7 @@ def main(argv=None):
     proof.add_argument("--owner-function-types", action="store_true", help="prepare original owner function return typing")
     proof.add_argument("--owner-binding-types", action="store_true", help="prepare original lexical owner binding typing")
     proof.add_argument("--claim-role-types", action="store_true", help="prepare original evidence and claim-role typing")
+    proof.add_argument("--statement-types", action="store_true", help="prepare original imported claim statement typing")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1959,6 +2021,7 @@ def main(argv=None):
             linked_provider=args.linked_provider, linked_tree=args.linked_tree,
             provider_types=args.provider_types, owner_function_types=args.owner_function_types,
             owner_binding_types=args.owner_binding_types, claim_role_types=args.claim_role_types,
+            statement_types=args.statement_types,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1969,7 +2032,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.claim_role_types:
+            if args.statement_types:
+                source_name, marker_name = "ImportedStatementTypesInput.lean", STATEMENT_TYPES_MARKER
+            elif args.claim_role_types:
                 source_name, marker_name = "ClaimRoleTypesInput.lean", CLAIM_ROLE_TYPES_MARKER
             elif args.owner_binding_types:
                 source_name, marker_name = "OwnerBindingTypesInput.lean", OWNER_BINDING_TYPES_MARKER

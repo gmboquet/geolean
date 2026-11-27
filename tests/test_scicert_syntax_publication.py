@@ -99,7 +99,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
             provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False,
             linked_provider=False, linked_tree=False, provider_types=False, owner_function_types=False,
-            owner_binding_types=False, claim_role_types=False):
+            owner_binding_types=False, claim_role_types=False, statement_types=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -114,6 +114,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         linked_claim=linked_claim, linked_provider=linked_provider, linked_tree=linked_tree,
         provider_types=provider_types, owner_function_types=owner_function_types,
         owner_binding_types=owner_binding_types, claim_role_types=claim_role_types,
+        statement_types=statement_types,
     )
 
 
@@ -1482,3 +1483,33 @@ def test_claim_role_types_preparation_refuses_an_omitted_input(publication):
     files["positioned_ast"] = canonical(positioned)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_EVIDENCE_INPUTS"):
         prepare(marker, files, claim_role_types=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-statement-types"])
+def test_statement_types_preparation_selects_exact_nominal_symbols(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    result, lean, originals = prepare(marker, files, statement_types=True)
+
+    assert result["format"] == ingress.STATEMENT_TYPES_RESULT
+    lock = json.loads(files["module_lock"])
+    by_name = {symbol["original_name"]: symbol for symbol in lock["symbols"]}
+    assert result["expected_imported_statement_types"] == {
+        "owner_record": by_name["Separation"],
+        "calls": [
+            {"function": by_name["and"], "arguments": ["Comparison", "Comparison"], "result": by_name["Conjunction"]},
+            {"function": by_name["equal"], "arguments": ["Rational", "Rational"], "result": by_name["Comparison"]},
+            {"function": by_name["less"], "arguments": ["Rational", "Rational"], "result": by_name["Comparison"]},
+        ],
+    }
+    roles = ("provider_positioned_ast", "positioned_ast", "module_lock")
+    assert all(originals[raw_digest(files[role])] == files[role] for role in roles)
+    assert b"deriveOriginalRelativityStatementTypes defaultLimits providerBytes original packet" in lean
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["v1-source-without-provider-tree"])
+def test_statement_types_preparation_refuses_missing_provider_projection(publication):
+    marker, files = publication
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_STATEMENT_TYPES"):
+        prepare(marker, files, statement_types=True)
