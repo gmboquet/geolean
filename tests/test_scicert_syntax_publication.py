@@ -97,7 +97,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
-            provider_functions=False, provider_links=False):
+            provider_functions=False, provider_links=False, symbol_lock=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -108,7 +108,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
         equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
         claim=claim, study=study, provider_enum=provider_enum, provider_records=provider_records,
-        provider_functions=provider_functions, provider_links=provider_links,
+        provider_functions=provider_functions, provider_links=provider_links, symbol_lock=symbol_lock,
     )
 
 
@@ -1106,3 +1106,51 @@ def test_syntax_publication_v2_refuses_unbound_projections(publication, change, 
             _select_fixture_lock(marker, files, lock)
     with pytest.raises(VerificationError, match=diagnostic):
         prepare(marker, files)
+
+
+def with_local_complete_symbol_lock(marker, files):
+    """Make a test-only lock projection from both measured source fixtures."""
+    with_local_projected_provider_links(marker, files)
+    with_study(files)
+    lock = json.loads(files["module_lock"])
+    owner = lock["root"]
+    for declaration in json.loads(files["positioned_ast"])["declarations"][1:]:
+        name = declaration["fields"]["name"]
+        lock["symbols"].append({
+            "module": owner["name"], "version": owner["version"], "source_sha256": owner["source_sha256"],
+            "original_name": name, "linked_name": name, "kind": declaration["kind"], "span": declaration["span"],
+        })
+    lock["linked_ast_sha256"] = raw_digest(b"complete symbol table fixture without a linked AST")
+    _select_fixture_lock(marker, files, lock)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-complete-lock"])
+def test_symbol_lock_reopens_all_selected_owner_and_provider_rows(publication):
+    marker, files = publication
+    with_local_complete_symbol_lock(marker, files)
+    result, lean, originals = prepare(marker, files, symbol_lock=True)
+    assert result["format"] == ingress.SYMBOL_LOCK_RESULT
+    expected = json.loads(files["module_lock"])["symbols"]
+    assert len(expected) == 19
+    assert result["expected_provider_symbols"] == expected[:6]
+    assert result["expected_root_symbols"] == expected[6:]
+    assert [row["original_name"] for row in result["expected_root_symbols"]] == [
+        "Separation", "boost", "interval_value", "original", "transformed", "invariant_preserved",
+        "spacelike_order_changes", "checked_evidence", "assumptions", "assurance_plan", "protocol",
+        "invariance", "relativity_check",
+    ]
+    assert all(row["linked_name"] == row["original_name"] for row in result["expected_root_symbols"])
+    assert b"checkOriginalW39SymbolLock defaultLimits providerBytes original packet" in lean
+    assert originals[raw_digest(files["module_lock"])] == files["module_lock"]
+    assert result["kernel_checked"] is result["full_module_lock_linking_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-complete-lock"])
+def test_symbol_lock_refuses_a_missing_owner_row(publication):
+    marker, files = publication
+    with_local_complete_symbol_lock(marker, files)
+    lock = json.loads(files["module_lock"])
+    lock["symbols"].pop()
+    _select_fixture_lock(marker, files, lock)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_SYMBOL_LOCK"):
+        prepare(marker, files, symbol_lock=True)

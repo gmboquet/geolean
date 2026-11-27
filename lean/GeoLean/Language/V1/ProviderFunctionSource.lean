@@ -1,6 +1,6 @@
 import GeoLean.Language.V1.ProviderRecordSource
 import GeoLean.Language.V1.FunctionBodySource
-import GeoLean.Language.V1.ClaimSource
+import GeoLean.Language.V1.StudySource
 
 /-! Check the original provider's three functions and final source boundary.
 Constructor spelling, argument order and annotation positions are syntax.
@@ -83,10 +83,11 @@ def checkOriginalProviderFunctions (limits : Limits) (bytes : List UInt8)
 /-! Match the provider projection to the original declarations before using
 the existing module resolver for the three source-qualified claim calls. -/
 
-open ModulesNative (ModuleNode Symbol baseLinkedName graphNodesValid resolveExport)
+open ModulesNative (ModuleNode Packet Symbol Valid baseLinkedName graphNodesValid resolveExport)
 open ImportSource (checkOriginalImports)
 open EvidenceInputSource (PositionedEvidenceInput PositionedRelativityPrefix)
 open ClaimSource (PositionedScientificBlock grammarOriginalClaim)
+open StudySource (grammarOriginalStudy)
 
 structure PositionedLogicProvider where
   relation : PositionedProviderEnum
@@ -94,20 +95,34 @@ structure PositionedLogicProvider where
   conjunction : PositionedProviderRecord
   functions : List PositionedProviderFunction
 
-private def originalSymbol (provider : ModuleNode) (name kind : String) (span : Span) : Symbol :=
-  let row : Symbol := ⟨provider.name, provider.version, provider.sourceSha256, name, "", kind,
+private def declaredSymbol (owner : ModuleNode) (name kind : String) (span : Span) : Symbol :=
+  ⟨owner.name, owner.version, owner.sourceSha256, name, name, kind,
     span.start, span.finish, span.line, span.column⟩
+
+private def originalProviderSymbol (provider : ModuleNode) (name kind : String) (span : Span) : Symbol :=
+  let row := declaredSymbol provider name kind span
   { row with linkedName := baseLinkedName row }
 
 private def originalProviderSymbols (provider : ModuleNode) (source : PositionedLogicProvider) : List Symbol :=
-  [originalSymbol provider source.relation.name "enum" source.relation.location,
-   originalSymbol provider source.comparison.name "record" source.comparison.location,
-   originalSymbol provider source.conjunction.name "record" source.conjunction.location] ++
-    source.functions.map (fun fn => originalSymbol provider fn.name "function" fn.body.declaration)
+  [originalProviderSymbol provider source.relation.name "enum" source.relation.location,
+   originalProviderSymbol provider source.comparison.name "record" source.comparison.location,
+   originalProviderSymbol provider source.conjunction.name "record" source.conjunction.location] ++
+    source.functions.map (fun fn => originalProviderSymbol provider fn.name "function" fn.body.declaration)
 
 private def qualifiedCall : Expr → Option (String × String)
   | .call _ (.field _ (.name _ qualifier) exported) _ _ _ => some (qualifier, exported)
   | _ => none
+
+private def checkProviderSource (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (nodes : List ModuleNode) (source : PositionedLogicProvider) : Option Unit := do
+  let [provider, owner] := nodes | none
+  ensure (provider.sourceBytes == providerBytes.length && owner.sourceBytes == ownerBytes.length)
+  ensure (graphNodesValid nodes)
+  let _ ← grammarOriginalProviderFunctions limits providerBytes source.relation source.comparison
+    source.conjunction source.functions
+  let .ok _ := checkOriginalImports limits providerBytes nodes 0 | none
+  let .ok _ := checkOriginalImports limits ownerBytes nodes 1 | none
+  ensure (provider.symbols == originalProviderSymbols provider source)
 
 /-- Bind the checked provider's complete symbol roster to the selected table,
 then resolve the three original claim calls through the checked owner import.
@@ -116,19 +131,49 @@ def resolveOriginalProviderClaim (limits : Limits) (providerBytes ownerBytes : L
     (nodes : List ModuleNode) (source : PositionedLogicProvider)
     (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
     (claim : PositionedScientificBlock) : Option (List String) := do
-  let [provider, owner] := nodes | none
-  ensure (provider.sourceBytes == providerBytes.length && owner.sourceBytes == ownerBytes.length)
-  ensure (graphNodesValid nodes)
-  let _ ← grammarOriginalProviderFunctions limits providerBytes source.relation source.comparison
-    source.conjunction source.functions
-  let .ok _ := checkOriginalImports limits providerBytes nodes 0 | none
-  let .ok _ := checkOriginalImports limits ownerBytes nodes 1 | none
+  checkProviderSource limits providerBytes ownerBytes nodes source
   let _ ← grammarOriginalClaim limits ownerBytes earlier inputs claim
-  ensure (provider.symbols == originalProviderSymbols provider source)
   let statement ← claim.members[2]?
   let .call _ _ [_, _] [none, none] [comparison, ordering] := statement.value | none
   let references ← [statement.value, comparison, ordering].mapM qualifiedCall
   ensure (references == [("logic", "and"), ("logic", "equal"), ("logic", "less")])
   references.mapM (fun pair => resolveExport nodes 1 pair.1 pair.2)
+
+private def originalOwnerSymbols (owner : ModuleNode) (earlier : PositionedRelativityPrefix)
+    (inputs : List PositionedEvidenceInput) (claim study : PositionedScientificBlock) : List Symbol :=
+  let declared := declaredSymbol owner
+  [declared earlier.record.name "record" earlier.record.location,
+   declared earlier.boostHeader.name "function" earlier.boostBody.declaration,
+   declared earlier.intervalHeader.name "function" earlier.intervalBody.declaration,
+   declared earlier.original.name "let" earlier.original.location,
+   declared earlier.transformed.name "let" earlier.transformed.location,
+   declared earlier.invariant.name "let" earlier.invariant.location,
+   declared earlier.ordering.name "let" earlier.ordering.location] ++
+    inputs.map (fun entry => declared entry.name "input" entry.location) ++
+  [declared claim.name "scientific" claim.location, declared study.name "scientific" study.location]
+
+private def sourceWord : Token → Option String
+  | ⟨.word name, _⟩ => some name
+  | _ => none
+
+/-- Compare the complete source-derived symbol roster against the selected
+lock. The native allocation check uses all original word tokens as the
+occupied set, so a generated provider name cannot collide with source words.
+The linked AST digest remains a host premise at this layer. -/
+def checkOriginalW39SymbolLock (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (packet : Packet) (provider : PositionedLogicProvider)
+    (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
+    (claim study : PositionedScientificBlock) : Bool :=
+  let checked := do
+    let [_, owner] := packet.nodes | none
+    checkProviderSource limits providerBytes ownerBytes packet.nodes provider
+    let _ ← grammarOriginalStudy limits ownerBytes earlier inputs claim study
+    ensure (owner.symbols == originalOwnerSymbols owner earlier inputs claim study)
+    let ownerTokens ← lex limits ownerBytes
+    let providerTokens ← lex limits providerBytes
+    let occupied := (ownerTokens ++ providerTokens).filterMap sourceWord
+    ensure (packet.namingOrder == [1, 0])
+    ensure (Valid { packet with initialOccupied := occupied })
+  checked.isSome
 
 end GeoLean.Language.V1.ProviderFunctionSource
