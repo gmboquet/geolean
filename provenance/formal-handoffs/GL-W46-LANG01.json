@@ -1,0 +1,583 @@
+{
+  "format": "geolean-conditional-formal-handoff/1",
+  "task": "GL-W46-LANG01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W46-LANG01",
+  "status": "published_scoped_linux",
+  "depends_on": [
+    "GL-W46-LANG01-AUDIT",
+    "GL-W38-A01-HANDOFF"
+  ],
+  "candidate": {
+    "kind": "standalone-formal-replay",
+    "observed_base_revision": "cbd6f92c6d82d9c4305d839e585442ea184e1d8d",
+    "method_source_revision": "04b25a761743a265d9d113bdbf116e00a8d1b1f7",
+    "source_overlay": {
+      "path": "w46-lang01-single-request.patch",
+      "bytes": 2218,
+      "sha256": "sha256:7271c08e7073d2b0d3279b284a397ee56079ffd4a96f45c8eb471f1b65389224"
+    },
+    "positive_and_adverse_use_same_method_objects": true
+  },
+  "formal_input_contract": {
+    "workflow": "scicert-language-public-workflow/1",
+    "workflow_profile": "owned-scientific-denotations/v1",
+    "scientific_admission": "scicert-language-scientific-admission/1",
+    "scientific_verification": "scicert-language-scientific-verification/1",
+    "binding": "scicert-language-scientific-binding/1",
+    "binding_profile": "interval_validation",
+    "adopted_request": "scicert-validation-allowance-request/1",
+    "result": "scicert-interval-quantitative-validation-witness/0.1",
+    "independent_inputs": "The host selects and authenticates the original publication, source bytes, request and measurement/allowance attachments. The verifier supplies the expected decision from separately checked calibration, held-out observation, censoring and discrepancy premises. The kernel reads the selected workflow JSON and checks the relevant declared identities against those independent selections."
+  },
+  "formal_target": "For one adopted interval_validation block in the existing source-language public workflow, a successful original-byte replay must retain the independently selected source, checker, context, named binding, allowance request, exact attachments and local discrepancy decision. The retained receipt distinguishes its scoped verification status, empirical decision and reported point, set-valued or unresolved identification. A successful local replay provides no native proof, independent acquisition, authenticated adoption or use qualification.",
+  "named_declarations": {
+    "GeoLean.Validation.ScientificLayerReceipt.replay_retains_checked_decision": {
+      "source_signature": "theorem replay_retains_checked_decision {selection original limits finding}\n    (accepted : replay selection original limits = some finding) :\n    finding.empiricalDecision = selection.checkedDecision ∧\n    finding.identification = selection.checkedIdentification ∧ finding.Consistent",
+      "source_signature_sha256": "sha256:6c71b059969a59e68ca1802cd67f2fbaaf978d29d1da0eb8fc076d4e40202dcb",
+      "provider_module": "GeoLean.Validation.ScientificLayerReceipt",
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "GeoLean.Validation.ScientificLayerReceipt.replay_sound": {
+      "source_signature": "theorem replay_sound {selection original limits finding}\n    (accepted : replay selection original limits = some finding) :\n    ∃ (value : Value) (receipt : Receipt),\n      Grammar.ByteDocument original value ∧ Grammar.Admissible limits original value ∧\n      decode selection.lineage.binding value = some receipt ∧\n      receipt.Admissible selection ∧ receipt.finding = finding",
+      "source_signature_sha256": "sha256:305d22dccf2d868ed1f569db5c1b2858b0a2af30ee9b07ee28000935af051224",
+      "provider_module": "GeoLean.Validation.ScientificLayerReceipt",
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "signature_digest_preimage": "UTF-8 bytes of the verbatim Lean declaration header up to the proof body.",
+  "scope_and_limits": [
+    "Exactly one independently selected interval_validation binding and its raw request digest. The original workflow source, checker, context, request and attachments must agree with the selected lineage.",
+    "The host supplies the independently checked empirical decision and identification. Qualified or promoted status asserted in the workflow original does not alter the scope of replay.",
+    "The formal result establishes bounded original-byte decoding and consistency of the selected finding. The original data, calibration, censoring, model discrepancy and acquisition independence require separately authorized evidence."
+  ],
+  "input_scope_records": {
+    "geolean_scope": {
+      "path": "release/formal-handoffs/GL-W46-LANG01/local-scientific-layer-scope.json",
+      "bytes": 3345,
+      "sha256": "sha256:695c9b75b5c4821dd40db306f943e113f5e1c645e21bc781735a195effde8bda",
+      "transport": "local-evidence-store"
+    },
+    "historical_scicert_consumer": {
+      "path": "scicert/evidence/language_observations.py",
+      "required_request_roster": "Exactly one independently selected binding and request digest.",
+      "revision": "ea03e65f817620c8b58fe5c3fee738cfdfd9bf2a",
+      "sha256": "sha256:a4317b65dab13eef38f987977f423cbe5300ff7dd36bbdc12dd01fed977971be"
+    },
+    "current_scicert_publisher_handoff": {
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/W46-LANG01-T01-FIXTURE-publication-partial.json",
+      "revision": "6cf2c77aea9bc37fd75e49d4f48a95bd5837b224",
+      "bytes": 4672,
+      "sha256": "sha256:4d679b387b94c1938630e5b76b380373fbd46fc762acdfb68ac187815212d101"
+    },
+    "current_scicert_publisher_source": {
+      "path": "scicert/evidence/language_observations_formal.py",
+      "revision": "6cf2c77aea9bc37fd75e49d4f48a95bd5837b224",
+      "bytes": 6752,
+      "sha256": "sha256:5f9cfd8c8ee59448861bdfec4d8fb7caa227e3a8253d484719b60635bd9222f9"
+    },
+    "current_publication_formats": {
+      "manifest": "scicert-interval-workflow-geolean-inputs/1",
+      "host_provenance_request": "scicert-selected-interval-workflow-provenance-request/2",
+      "formal_selector": "scicert-interval-workflow-geolean-selection/1"
+    }
+  },
+  "formal_environment": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "machine_sha256": "sha256:3552e6d9281ebc618b89d136f41cbc59372e4c397bebc18fd87ed546fbedf4bd",
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "platform": {
+      "machine": "aarch64",
+      "system": "Linux"
+    },
+    "observed_import_trust": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 9839811649,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 86498,
+      "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+      "platform": {
+        "machine": "aarch64",
+        "system": "Linux"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    }
+  },
+  "upstream_compatibility": {
+    "handoff": {
+      "path": "release/formal-handoffs/GL-W38-A01/linux-statement-fuel-handoff.json",
+      "bytes": 58103,
+      "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e",
+      "transport": "local-evidence-store"
+    },
+    "upstream_resolved_imports": {
+      "transport": {
+        "bytes": 4563194,
+        "path": "release/formal-handoffs/GL-W38-A01/w38-a01-linux-replay.tar.gz",
+        "sha256": "sha256:8455f88ba915472fc14a503ba1b0caaedc6fcfd64b8ac33ee7e3beb70f8e7515",
+        "transport": "local-evidence-store"
+      },
+      "member": {
+        "bytes": 3708490,
+        "path": "output/w38-a01-resolved-imports.json",
+        "sha256": "sha256:af16dc275d90a3bad9d9931cee882bb1595a0b3e6b3e0e05a6fdf64f1adb26fd"
+      }
+    },
+    "scope": "Each of the eight selected locally built W38 wire dependencies has identical source and object bytes. Both lanes used the same approved compiler and environment manifest for their external import trust.",
+    "shared_local_modules": {
+      "GeoLean.Wire.StrictJson": {
+        "source": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43",
+        "object": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+      },
+      "GeoLean.Wire.FormalGrammar": {
+        "source": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+        "object": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629"
+      },
+      "GeoLean.Wire.GrammarLemmas": {
+        "source": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36",
+        "object": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd"
+      },
+      "GeoLean.Wire.ParserSoundness": {
+        "source": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+        "object": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b"
+      },
+      "GeoLean.Wire.RecursiveSoundness": {
+        "source": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640",
+        "object": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd"
+      },
+      "GeoLean.Wire.ResourceSoundness": {
+        "source": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72",
+        "object": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda"
+      },
+      "GeoLean.Wire.RationalText": {
+        "source": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+        "object": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b"
+      },
+      "GeoLean.Wire.Fields": {
+        "source": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
+        "object": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9"
+      }
+    }
+  },
+  "observed_replay": {
+    "status_record": {
+      "path": "release/formal-handoffs/GL-W46-LANG01/linux-interval-request-roster-progress.json",
+      "bytes": 22629,
+      "sha256": "sha256:670ec7d3d625dee83fa3c1d2cc47fe4326d6bc25153be45fb83076c70fb49292",
+      "transport": "local-evidence-store"
+    },
+    "historical_audit_record": {
+      "path": "release/formal-handoffs/GL-W46-LANG01/local-scientific-layer-audit.json",
+      "bytes": 14798,
+      "sha256": "sha256:868bff991057b80271e5e855c71dc1cc87e98313b7afbe064cefea7a96478cd7",
+      "transport": "local-evidence-store"
+    },
+    "transport": {
+      "bytes": 3125572,
+      "path": "release/formal-handoffs/GL-W46-LANG01/linux-interval-request-roster-evidence.tar.gz",
+      "sha256": "sha256:7d1cb623666bc1f85360c9330c7c89f5df2e158abbd8398dc1888047b79d9282",
+      "transport": "local-evidence-store"
+    },
+    "transport_requires_retained_local_archive": true,
+    "verified_archive_member_count": 101,
+    "fixture_commands_and_objects": {
+      "ScientificLayerReceipt": {
+        "source": {
+          "path": "source/tests/lean/accept/CheckedScientificLayerReceipt.lean",
+          "bytes": 1249,
+          "sha256": "sha256:ea9dcd9db6291113dccc1bb008945fb47203494c268761190e7f07e5a2bfb714"
+        },
+        "object": {
+          "path": "artifacts/attachment/29/e69d69001ff8cd66b5e318e7936edb0f74432c14ecc3e0ac580049df1d82ae",
+          "bytes": 67728,
+          "sha256": "sha256:29e69d69001ff8cd66b5e318e7936edb0f74432c14ecc3e0ac580049df1d82ae"
+        },
+        "exit_status": 0,
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/var/tmp/geolean-w46-lang01-request.AK97LRaT/source/tests/lean/accept/CheckedScientificLayerReceipt.olean",
+          "/var/tmp/geolean-w46-lang01-request.AK97LRaT/source/tests/lean/accept/CheckedScientificLayerReceipt.lean"
+        ],
+        "execution_sha256": "sha256:12ba26873cb177b72a757e144ac59cf25c80e4655f6346d923a6e257ede2d59f",
+        "named_axioms": {
+          "GeoLean.ScientificLayerReceiptFixture.retains_censored_conditional_decision": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "named_diagnostics": "'GeoLean.ScientificLayerReceiptFixture.retains_censored_conditional_decision' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      },
+      "ScientificLayerReceiptNegative": {
+        "source": {
+          "path": "source/tests/lean/accept/CheckedScientificLayerReceiptNegative.lean",
+          "bytes": 1862,
+          "sha256": "sha256:df05db677129d236e2979369ff98fda7db409c9d6e15452812e89080ffa783aa"
+        },
+        "object": {
+          "path": "artifacts/attachment/d1/647efb7a02e771a4eaa166b02ff6001ac5df5c7bb118ba3b67c96ed882cba7",
+          "bytes": 87720,
+          "sha256": "sha256:d1647efb7a02e771a4eaa166b02ff6001ac5df5c7bb118ba3b67c96ed882cba7"
+        },
+        "exit_status": 0,
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/var/tmp/geolean-w46-lang01-request.AK97LRaT/source/tests/lean/accept/CheckedScientificLayerReceiptNegative.olean",
+          "/var/tmp/geolean-w46-lang01-request.AK97LRaT/source/tests/lean/accept/CheckedScientificLayerReceiptNegative.lean"
+        ],
+        "execution_sha256": "sha256:23926a4d6e314c4b7457579915f4752bbd0780fd36a9ab8b65802b1effacb394",
+        "named_axioms": {
+          "GeoLean.ScientificLayerReceiptNegativeFixture.rejects_replay_promoted_to_qualification": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.ScientificLayerReceiptNegativeFixture.rejects_unselected_verification_request": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "named_diagnostics": "'GeoLean.ScientificLayerReceiptNegativeFixture.rejects_unselected_verification_request' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.ScientificLayerReceiptNegativeFixture.rejects_replay_promoted_to_qualification' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    },
+    "receipt": {
+      "path": "receipt.json",
+      "bytes": 46117,
+      "sha256": "sha256:33705ad215763d279f1f3a272e579665de189f01a354c7234b000308e943889d"
+    },
+    "selection": {
+      "path": "materials/selection.json",
+      "bytes": 10518,
+      "sha256": "sha256:9329c51bf5f04cbadf728b0c797d7f837af1850f7a9614135ac4986037424c88"
+    },
+    "compiler_measurements": {
+      "path": "compiler-measurements.json",
+      "bytes": 31351,
+      "sha256": "sha256:50ed84e5e89bd324aa5bc24eedd471590e2910df34c9fa82cdbbcd8dd3079564"
+    },
+    "method_compilations": {
+      "GeoLean.Wire.StrictJson": {
+        "source": {
+          "path": "source/lean/GeoLean/Wire/StrictJson.lean",
+          "bytes": 8924,
+          "sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+        },
+        "object": {
+          "path": "artifacts/attachment/bc/a01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+          "bytes": 1163824,
+          "sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+        },
+        "execution_sha256": "sha256:08617d4221cd119addf10c06f76e2e48f1dd4aceb00b8ec4522539da16dbde7b",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Wire/.compile-5iqejv4m/StrictJson.olean",
+          "GeoLean/Wire/StrictJson.lean"
+        ]
+      },
+      "GeoLean.Wire.FormalGrammar": {
+        "source": {
+          "path": "source/lean/GeoLean/Wire/FormalGrammar.lean",
+          "bytes": 7394,
+          "sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+        },
+        "object": {
+          "path": "artifacts/attachment/76/19d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+          "bytes": 543728,
+          "sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629"
+        },
+        "execution_sha256": "sha256:49359296c4fb5221b0762886ba1b5b671839adf0b7ef27c52787b326df72b62c",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Wire/.compile-yfp0dbqg/FormalGrammar.olean",
+          "GeoLean/Wire/FormalGrammar.lean"
+        ]
+      },
+      "GeoLean.Wire.GrammarLemmas": {
+        "source": {
+          "path": "source/lean/GeoLean/Wire/GrammarLemmas.lean",
+          "bytes": 2866,
+          "sha256": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+        },
+        "object": {
+          "path": "artifacts/attachment/a4/9471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+          "bytes": 168024,
+          "sha256": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd"
+        },
+        "execution_sha256": "sha256:55bc26bed24e8c823971171c0707136d94e679e38cd7831a035000d7c368ed43",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Wire/.compile-sia3voze/GrammarLemmas.olean",
+          "GeoLean/Wire/GrammarLemmas.lean"
+        ]
+      },
+      "GeoLean.Wire.ParserSoundness": {
+        "source": {
+          "path": "source/lean/GeoLean/Wire/ParserSoundness.lean",
+          "bytes": 10667,
+          "sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+        },
+        "object": {
+          "path": "artifacts/attachment/00/42d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+          "bytes": 1254776,
+          "sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b"
+        },
+        "execution_sha256": "sha256:b3865780414b4346fba8f580ff34b00f0e84c8df126d4428a29040d84e08e601",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Wire/.compile-5rnsrauu/ParserSoundness.olean",
+          "GeoLean/Wire/ParserSoundness.lean"
+        ]
+      },
+      "GeoLean.Wire.RecursiveSoundness": {
+        "source": {
+          "path": "source/lean/GeoLean/Wire/RecursiveSoundness.lean",
+          "bytes": 20805,
+          "sha256": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+        },
+        "object": {
+          "path": "artifacts/attachment/43/486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+          "bytes": 897064,
+          "sha256": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd"
+        },
+        "execution_sha256": "sha256:48b96a7d132615416627a421ddbc48130d2dd52223f4af302b4880f5387b406a",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Wire/.compile-vabl1ep1/RecursiveSoundness.olean",
+          "GeoLean/Wire/RecursiveSoundness.lean"
+        ]
+      },
+      "GeoLean.Wire.ResourceSoundness": {
+        "source": {
+          "path": "source/lean/GeoLean/Wire/ResourceSoundness.lean",
+          "bytes": 15635,
+          "sha256": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+        },
+        "object": {
+          "path": "artifacts/attachment/47/83e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+          "bytes": 1201352,
+          "sha256": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda"
+        },
+        "execution_sha256": "sha256:6204bc51c92a3bd6f8020ea8642b66ce61353a3c82281fce58312392852a14f2",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Wire/.compile-a0lwqa_i/ResourceSoundness.olean",
+          "GeoLean/Wire/ResourceSoundness.lean"
+        ]
+      },
+      "GeoLean.Wire.RationalText": {
+        "source": {
+          "path": "source/lean/GeoLean/Wire/RationalText.lean",
+          "bytes": 10001,
+          "sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+        },
+        "object": {
+          "path": "artifacts/attachment/57/0601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+          "bytes": 470280,
+          "sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b"
+        },
+        "execution_sha256": "sha256:cbf5d5b023b6e5ab2557dbf791257bda38abbc58027bbbc24e558ff71d31eda4",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Wire/.compile-a9wdzsja/RationalText.olean",
+          "GeoLean/Wire/RationalText.lean"
+        ]
+      },
+      "GeoLean.Wire.Fields": {
+        "source": {
+          "path": "source/lean/GeoLean/Wire/Fields.lean",
+          "bytes": 3511,
+          "sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+        },
+        "object": {
+          "path": "artifacts/attachment/80/6729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+          "bytes": 263752,
+          "sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9"
+        },
+        "execution_sha256": "sha256:6f851830a499f48a6ba8adc4f4e2d7c37668b368efe1ca403825edf671770e0d",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Wire/.compile-eip_rb0k/Fields.olean",
+          "GeoLean/Wire/Fields.lean"
+        ]
+      },
+      "GeoLean.Validation.CovarianceFactorReplay": {
+        "source": {
+          "path": "source/lean/GeoLean/Validation/CovarianceFactorReplay.lean",
+          "bytes": 2282,
+          "sha256": "sha256:6a1c1983db89defe74c9e9c2af2c259488ca5e5367003000947ea6cc1f05898d"
+        },
+        "object": {
+          "path": "artifacts/attachment/6d/9f0c0c5611a0c6c52c1d554cd7b99f8c2edd5574eab02e8da311febe8b9b25",
+          "bytes": 405152,
+          "sha256": "sha256:6d9f0c0c5611a0c6c52c1d554cd7b99f8c2edd5574eab02e8da311febe8b9b25"
+        },
+        "execution_sha256": "sha256:05abdbac2353619ed705fd00c8b4d94838ffec046d6474bb85511bc496c708ef",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Validation/.compile-exbrwdo2/CovarianceFactorReplay.olean",
+          "GeoLean/Validation/CovarianceFactorReplay.lean"
+        ]
+      },
+      "GeoLean.Validation.QuantitativeValidationSource": {
+        "source": {
+          "path": "source/lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+          "bytes": 27513,
+          "sha256": "sha256:8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1"
+        },
+        "object": {
+          "path": "artifacts/attachment/2d/d5f3e0ec1289b69699bee03f2d54c79d6c08a05beab7be30d6f40346af1eff",
+          "bytes": 1908760,
+          "sha256": "sha256:2dd5f3e0ec1289b69699bee03f2d54c79d6c08a05beab7be30d6f40346af1eff"
+        },
+        "execution_sha256": "sha256:2b9349e0d76c853fe7fd0a391b960556d702377708d9e66e5e8d5d47cb89d766",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Validation/.compile-5szn8dz_/QuantitativeValidationSource.olean",
+          "GeoLean/Validation/QuantitativeValidationSource.lean"
+        ]
+      },
+      "GeoLean.Validation.ScientificLayerReceipt": {
+        "source": {
+          "path": "source/lean/GeoLean/Validation/ScientificLayerReceipt.lean",
+          "bytes": 9495,
+          "sha256": "sha256:cc11918e4414e19603c995655ced63949250bb477fa0de0ca04fffc3dd5cda6f"
+        },
+        "object": {
+          "path": "artifacts/attachment/e6/6f0e96e3e30ab75ff1ba5b65638d58541c037f3c79521524d9d87751753fa9",
+          "bytes": 743968,
+          "sha256": "sha256:e66f0e96e3e30ab75ff1ba5b65638d58541c037f3c79521524d9d87751753fa9"
+        },
+        "execution_sha256": "sha256:bd275556fd88d7b2d80b8eacae5d830457d7757f3353cbfa4c3128f6707505a9",
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "/tmp/geolean-owned-library-ddd3xl_1/GeoLean/Validation/.compile-tcts__05/ScientificLayerReceipt.olean",
+          "GeoLean/Validation/ScientificLayerReceipt.lean"
+        ]
+      }
+    },
+    "original_fixtures": {
+      "source/tests/fixtures/scientific_layer_receipt/forged-qualification.json": {
+        "path": "source/tests/fixtures/scientific_layer_receipt/forged-qualification.json",
+        "bytes": 3275,
+        "sha256": "sha256:feb2aeab9611209eb5f397b44f67cca84747359466b8e1e4707250afc692e2aa"
+      },
+      "source/tests/fixtures/scientific_layer_receipt/adopted-censored.json": {
+        "path": "source/tests/fixtures/scientific_layer_receipt/adopted-censored.json",
+        "bytes": 3276,
+        "sha256": "sha256:9c4cc6e0b48c0f2a8dcb9fb135a4aec72a68abe561e95fe5641a4cd205101701"
+      }
+    },
+    "derived_unselected_request_control": {
+      "added_field": "unselected_assessment",
+      "expected": "Reject the surplus request before examining workflow findings.",
+      "insert_offset": 3122,
+      "sha256": "sha256:c32e0f54c2611459703f696c627302f8512dfee9887bbed1a71fc99e04777ec7"
+    },
+    "observed_findings": {
+      "positive": {
+        "status": "OPEN",
+        "decision": "LOCAL_DECISION_VERIFIED",
+        "identification": "set-valued",
+        "phenomenon_coverage_open": true
+      },
+      "forged_qualification": "refused",
+      "unselected_request": "refused"
+    },
+    "owned_library_inventory": {
+      "path": "artifacts/attachment/b2/6341a652c004bc18776cc4f22a0bc2b170717906c2f0c318ad716024df0d0f",
+      "bytes": 20668,
+      "sha256": "sha256:b26341a652c004bc18776cc4f22a0bc2b170717906c2f0c318ad716024df0d0f"
+    }
+  },
+  "consumer_selection": {
+    "state": "open",
+    "consumer_gate": "IMPLEMENTATION-READY",
+    "scientific_qualification_established": false,
+    "installed_candidate_bound": false,
+    "required_originals": [
+      "Select independent prospective request, domain adoption, original measured source and release custody, intended-use warrants, and original signed frozen prediction and discrepancy reference for the actual application.",
+      "Supply the actual signed installed public workflow and original source, checker, model, ordered attachments and approved trust. Use the SciCert publisher to provide the current explicit selector and application lineage.",
+      "Bind the installed candidate to the selected W38 original-input application and perform fresh owned input replay under the exact approved environment. Other language domains, whole-language acceptance and field qualification remain separate."
+    ]
+  }
+}
