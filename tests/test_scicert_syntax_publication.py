@@ -95,7 +95,7 @@ def publication():
 def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
-            evidence_inputs=False, claim=False):
+            evidence_inputs=False, claim=False, study=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -104,7 +104,8 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
         first_function_header=first_function_header, first_function_body=first_function_body,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
-        equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs, claim=claim,
+        equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
+        claim=claim, study=study,
     )
 
 
@@ -783,3 +784,81 @@ def test_claim_requires_the_adjacent_original_block(publication):
     with_evidence_inputs(files)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_CLAIM"):
         prepare(marker, files, claim=True)
+
+
+def study_projection():
+    source = _SOURCE.read_bytes()
+    start = source.index(b"study relativity_check {")
+
+    def node(kind, position, fragment, **fields):
+        end = position + len(fragment)
+        assert source[position:end] == fragment
+        return {"kind": kind, "fields": fields, "span": {
+            "start": position, "end": end, "line": source.count(b"\n", 0, position) + 1,
+            "column": position - source.rfind(b"\n", 0, position),
+        }}
+
+    def name(position, spelling):
+        return node("name", position, spelling, name=spelling.decode())
+
+    def property_start(label):
+        return source.index(label + b" = ", start)
+
+    def value_start(label):
+        return property_start(label) + len(label) + len(b" = ")
+
+    def property_node(label, value):
+        position = property_start(label)
+        end = value["span"]["end"]
+        assert source[end:end + 1] == b";"
+        return node("property", position, source[position:end + 1], name=label.decode(), value=value)
+
+    claim_at = value_start(b"claims")
+    claim_items = node("array", claim_at, b"[invariance]", items=[name(claim_at + 1, b"invariance")])
+    use_at = value_start(b"use")
+    use = node("field", use_at, b"protocol.intended_use", name="intended_use", value=name(use_at, b"protocol"))
+    members = [
+        property_node(b"assurance", name(value_start(b"assurance"), b"assurance_plan")),
+        property_node(b"execute", node("array", value_start(b"execute"), b"[]", items=[])),
+        property_node(b"claims", claim_items),
+        property_node(b"use", use),
+        property_node(b"report", node("string", value_start(b"report"), b'"relativity-invariant"',
+                                      value="relativity-invariant")),
+    ]
+    end = source.index(b"}", members[-1]["span"]["end"]) + 1
+    return node("scientific", start, source[start:end], category="study", name="relativity_check", members=members)
+
+
+def with_study(files):
+    with_claim(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"].append(study_projection())
+    files["positioned_ast"] = canonical(ast)
+
+
+def test_prepares_original_study_with_final_property_roster_and_arrays(publication):
+    marker, files = publication
+    with_study(files)
+    result, lean, originals = prepare(marker, files, study=True)
+    assert result["format"] == ingress.STUDY_RESULT
+    selected = result["expected_study"]
+    original = study_projection()
+    assert selected == {**original["fields"], "span": original["span"]}
+    members = {item["fields"]["name"]: item["fields"]["value"] for item in selected["members"]}
+    assert list(members) == ["assurance", "execute", "claims", "use", "report"]
+    assert members["execute"]["fields"]["items"] == []
+    assert [item["fields"]["name"] for item in members["claims"]["fields"]["items"]] == ["invariance"]
+    assert b"checkOriginalStudy defaultLimits original earlier inputs claim study" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_study_requires_the_final_positioned_declaration(publication):
+    marker, files = publication
+    with_study(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"].append(study_projection())
+    files["positioned_ast"] = canonical(ast)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_STUDY"):
+        prepare(marker, files, study=True)
