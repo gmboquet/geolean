@@ -94,7 +94,7 @@ def publication():
 
 def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
-            first_typed_let=False, call_let=False):
+            first_typed_let=False, call_let=False, equality_let=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -103,6 +103,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
         first_function_header=first_function_header, first_function_body=first_function_body,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
+        equality_let=equality_let,
     )
 
 
@@ -493,3 +494,62 @@ def test_call_let_rejects_a_supplied_annotation(publication):
     files["positioned_ast"] = canonical(ast)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_CALL_LET"):
         prepare(marker, files, call_let=True)
+
+
+def equality_let_projection():
+    source = _SOURCE.read_bytes()
+    comparison = b"interval_value(original) == interval_value(transformed)"
+    spelling = b"let invariant_preserved = " + comparison + b";"
+    start = source.index(spelling)
+
+    def node(kind, fragment, search_start=0, **fields):
+        offset = start + spelling.index(fragment, search_start)
+        return {"kind": kind, "fields": fields, "span": {
+            "start": offset, "end": offset + len(fragment), "line": source.count(b"\n", 0, offset) + 1,
+            "column": offset - source.rfind(b"\n", 0, offset),
+        }}
+
+    def call(argument):
+        expression = b"interval_value(" + argument + b")"
+        cursor = spelling.index(expression)
+        callee = node("name", b"interval_value", cursor, name="interval_value")
+        value = node("name", argument, cursor, name=argument.decode())
+        entry = node("argument", argument, cursor, name=None, value=value)
+        return node("call", expression, cursor, callee=callee, arguments=[entry])
+
+    value = node("binary", comparison, op="==", left=call(b"original"), right=call(b"transformed"))
+    return node("let", spelling, name="invariant_preserved", type=None, value=value)
+
+
+def with_equality_let(files):
+    with_call_let(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"].append(equality_let_projection())
+    files["positioned_ast"] = canonical(ast)
+
+
+def test_prepares_original_equality_let_with_ordered_calls(publication):
+    marker, files = publication
+    with_equality_let(files)
+    result, lean, originals = prepare(marker, files, equality_let=True)
+    assert result["format"] == ingress.EQUALITY_LET_RESULT
+    binding = result["expected_equality_let"]
+    original = equality_let_projection()
+    assert binding == {**original["fields"], "span": original["span"]}
+    comparison = binding["value"]["fields"]
+    assert comparison["op"] == "=="
+    assert [
+        comparison[side]["fields"]["arguments"][0]["fields"]["value"]["fields"]["name"]
+        for side in ("left", "right")
+    ] == ["original", "transformed"]
+    assert b"checkOriginalEqualityLet defaultLimits original record firstHeader" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_equality_let_requires_original_adjacent_comparison(publication):
+    marker, files = publication
+    with_call_let(files)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_EQUALITY_LET"):
+        prepare(marker, files, equality_let=True)
