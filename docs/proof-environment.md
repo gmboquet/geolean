@@ -1107,6 +1107,43 @@ because their temporary compiled objects are outside the selected base
 environment's inventory. This export prepares proof material for the signed
 return. Independent origin and review attestations remain separate inputs.
 
+After successful candidate replay, prepare the exact origin packet:
+
+```sh
+python3 -B -m tools.prepare_scicert_statistical_return prepare-origin \
+  --publication "$publication" --publication-sha256 "$publication_pin" \
+  --request-sha256 "$request_pin" --replay "$replay" \
+  --manifest-sha256 "$manifest_pin" --imports-sha256 "$imports_pin" \
+  --geolean-revision "$observed_revision" \
+  --started-at "$observed_start_utc_seconds" --finished-at "$observed_finish_utc_seconds" \
+  --origin-issuer "$origin_issuer" --review-issuer "$review_issuer" \
+  --destination "$origin_packet"
+```
+
+Select the publication, request, manifest and import digests independently.
+Use the observed GeoLean revision and replay times. The packet contains the
+candidate-bound `return.json`, `origin-payload.json` and both statement
+originals. The origin issuer supplies the detached attestation envelope and
+Ed25519 signature using the SciCert attestation wire. Its subject is the
+printed handoff digest.
+
+The independent reviewer selects the origin issuer's enrolled public key and
+the exact returned envelope, then prepares the review body:
+
+```sh
+python3 -B -m tools.prepare_scicert_statistical_return prepare-review \
+  --handoff "$origin_packet/return.json" --handoff-sha256 "$handoff_pin" \
+  --origin-attestation "$origin_envelope" --origin-attestation-sha256 "$origin_pin" \
+  --origin-signature "$origin_signature" --origin-public-key "$origin_public_key_hex" \
+  --evaluation-time "$review_utc_seconds" --destination "$review_payload"
+```
+
+Keep the signed return, both detached envelopes and signatures, both statement
+originals, and the replay and publication originals for the independently
+selected SciCert approval. SciCert applies current trust and checks both
+attestations under the exact selected candidate. The preparation commands
+leave signing with the enrolled authorities.
+
 ### Request-bound coupled coverage root
 
 `GeoLean.Proof.ControlledStudyCoupledRoot.bindRequest` accepts the verifier's
