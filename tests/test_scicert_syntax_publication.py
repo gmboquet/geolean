@@ -98,7 +98,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
             provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False,
-            linked_provider=False, linked_tree=False, provider_types=False):
+            linked_provider=False, linked_tree=False, provider_types=False, owner_function_types=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -111,7 +111,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         claim=claim, study=study, provider_enum=provider_enum, provider_records=provider_records,
         provider_functions=provider_functions, provider_links=provider_links, symbol_lock=symbol_lock,
         linked_claim=linked_claim, linked_provider=linked_provider, linked_tree=linked_tree,
-        provider_types=provider_types,
+        provider_types=provider_types, owner_function_types=owner_function_types,
     )
 
 
@@ -1377,3 +1377,33 @@ def test_provider_types_preparation_requires_a_selected_provider_projection(publ
     marker, files = publication
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_PROVIDER_TYPES"):
         prepare(marker, files, provider_types=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-owner-types"])
+def test_owner_function_types_preparation_selects_original_record_and_returns(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    result, lean, originals = prepare(marker, files, owner_function_types=True)
+
+    assert result["format"] == ingress.OWNER_FUNCTION_TYPES_RESULT
+    assert result["expected_owner_function_types"] == [
+        {"function": "boost", "parameter": "Separation", "result": "Separation"},
+        {"function": "interval_value", "parameter": "Separation", "result": "Rational"},
+    ]
+    projected = json.loads(files["positioned_ast"])["declarations"]
+    assert result["expected_following_function_body"]["return_statement"] == projected[2]["fields"]["body"][0]
+    assert result["expected_second_function_body"]["return_statement"] == projected[3]["fields"]["body"][0]
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert b"deriveOriginalOwnerFunctionReturns defaultLimits original record firstHeader firstBody" in lean
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-owner-types"])
+def test_owner_function_types_preparation_refuses_replaced_positioned_return(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    original = files["positioned_ast"]
+    changed = original.replace(b'"text":"5"', b'"text":"6"', 1)
+    assert changed != original and len(changed) == len(original)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_ORIGINAL"):
+        prepare(marker, files, override={raw_digest(original): changed}, owner_function_types=True)

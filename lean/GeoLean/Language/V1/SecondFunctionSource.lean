@@ -10,7 +10,8 @@ namespace GeoLean.Language.V1.SecondFunctionSource
 open Parser
 open RecordSource (PositionedRecord)
 open FunctionHeaderSource (PositionedFunctionHeader grammarFunctionPrefix)
-open FunctionBodySource (PositionedFunctionBody grammarFollowingFunctionBody grammarFunctionReturn)
+open FunctionBodySource (PositionedFunctionBody OwnerFunctionTyping deriveOwnerFunctionReturn
+  grammarFollowingFunctionBody grammarFunctionReturn)
 
 def grammarOriginalSecondFunction (limits : Limits) (bytes : List UInt8)
     (record : PositionedRecord) (firstHeader : PositionedFunctionHeader)
@@ -32,5 +33,16 @@ def checkOriginalSecondFunction (limits : Limits) (bytes : List UInt8)
     (firstBody : PositionedFunctionBody) (secondHeader : PositionedFunctionHeader)
     (secondBody : PositionedFunctionBody) : Bool :=
   (grammarOriginalSecondFunction limits bytes record firstHeader firstBody secondHeader secondBody).isSome
+
+/-- Bind the exact source schema and both positioned owner returns to their
+derived parameter and result types. -/
+def deriveOriginalOwnerFunctionReturns (limits : Limits) (bytes : List UInt8)
+    (record : PositionedRecord) (firstHeader : PositionedFunctionHeader)
+    (firstBody : PositionedFunctionBody) (secondHeader : PositionedFunctionHeader)
+    (secondBody : PositionedFunctionBody) : Option (List OwnerFunctionTyping) := do
+  let _ ← grammarOriginalSecondFunction limits bytes record firstHeader firstBody secondHeader secondBody
+  let first ← deriveOwnerFunctionReturn limits record firstHeader firstBody
+  let second ← deriveOwnerFunctionReturn limits record secondHeader secondBody
+  return [first, second]
 
 end GeoLean.Language.V1.SecondFunctionSource

@@ -59,6 +59,8 @@ LINKED_TREE_RESULT = "geolean-w39-linked-tree-preparation/1"
 LINKED_TREE_MARKER = "linked-tree-preparation.json"
 PROVIDER_TYPES_RESULT = "geolean-w39-provider-types-preparation/1"
 PROVIDER_TYPES_MARKER = "provider-types-preparation.json"
+OWNER_FUNCTION_TYPES_RESULT = "geolean-w39-owner-function-types-preparation/1"
+OWNER_FUNCTION_TYPES_MARKER = "owner-function-types-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -624,6 +626,33 @@ def _render_second_function(original, record, first_header, first_term, second_h
 #print axioms original_second_function
 
 end GeoLean.W39PublishedSecondFunction
+''').encode("utf-8")
+
+
+_OWNER_FUNCTION_TYPES = (
+    ("boost", "Separation", "Separation"),
+    ("interval_value", "Separation", "Rational"),
+)
+
+
+def _render_owner_function_types(original, record, first_header, first_term, second_header, second_term):
+    prefix = _render_function_pair(original, record, first_header, first_term, second_header, second_term,
+                                   method="SecondFunctionSource", namespace="GeoLean.W39PublishedOwnerFunctionTypes")
+    terms = ["⟨" + ", ".join(map(json.dumps, row)) + "⟩" for row in _OWNER_FUNCTION_TYPES]
+    expected = ",\n  ".join(terms)
+    return (prefix + f'''open GeoLean.Language.V1.FunctionBodySource (OwnerFunctionTyping)
+
+private def expectedTypes : List OwnerFunctionTyping := [
+  {expected}]
+
+theorem original_owner_function_types :
+    deriveOriginalOwnerFunctionReturns defaultLimits original record firstHeader firstBody
+      secondHeader secondBody = some expectedTypes := by
+  decide +kernel
+
+#print axioms original_owner_function_types
+
+end GeoLean.W39PublishedOwnerFunctionTypes
 ''').encode("utf-8")
 
 
@@ -1424,12 +1453,13 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                         conjunction_let=False, evidence_inputs=False, claim=False, study=False,
                         provider_enum=False, provider_records=False, provider_functions=False, provider_links=False,
                         symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False,
-                        provider_types=False):
+                        provider_types=False, owner_function_types=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
                  evidence_inputs, claim, study, provider_enum, provider_records, provider_functions,
-                 provider_links, symbol_lock, linked_claim, linked_provider, linked_tree, provider_types)) <= 1,
+                 provider_links, symbol_lock, linked_claim, linked_provider, linked_tree, provider_types,
+                 owner_function_types)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1468,7 +1498,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     prepare_equality = equality_let or prepare_conjunction
     prepare_call = call_let or prepare_equality
     prepare_typed_let = first_typed_let or prepare_call
-    prepare_second_function = second_function or prepare_typed_let
+    prepare_second_function = second_function or prepare_typed_let or owner_function_types
     if provider_types:
         provider_source = files["logic_source"]
         provider_projection = _project_provider_declarations(provider_ast["declarations"], len(provider_source))
@@ -1731,6 +1761,16 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                                          binding_term)
                         scoped.update(format=TYPED_LET_RESULT, status="PREPARED_FIRST_TYPED_LET_PROOF",
                                       declarations=["GeoLean.W39PublishedFirstTypedLet.original_first_typed_let"])
+                elif owner_function_types:
+                    source = _render_owner_function_types(owner_source, record, header, term, second_header, second_term)
+                    scoped.update(
+                        format=OWNER_FUNCTION_TYPES_RESULT, status="PREPARED_OWNER_FUNCTION_TYPES_PROOF",
+                        expected_owner_function_types=[
+                            {"function": name, "parameter": parameter, "result": result}
+                            for name, parameter, result in _OWNER_FUNCTION_TYPES
+                        ],
+                        declarations=["GeoLean.W39PublishedOwnerFunctionTypes.original_owner_function_types"],
+                    )
                 else:
                     source = _render_second_function(owner_source, record, header, term, second_header, second_term)
                     scoped.update(format=SECOND_RESULT, status="PREPARED_SECOND_FUNCTION_PROOF",
@@ -1800,6 +1840,7 @@ def main(argv=None):
     proof.add_argument("--linked-provider", action="store_true", help="prepare the first six linked v2 provider declarations")
     proof.add_argument("--linked-tree", action="store_true", help="prepare bounded correspondence for the complete v2 linked tree")
     proof.add_argument("--provider-types", action="store_true", help="prepare original provider return typing")
+    proof.add_argument("--owner-function-types", action="store_true", help="prepare original owner function return typing")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1819,7 +1860,7 @@ def main(argv=None):
             provider_records=args.provider_records, provider_functions=args.provider_functions,
             provider_links=args.provider_links, symbol_lock=args.symbol_lock, linked_claim=args.linked_claim,
             linked_provider=args.linked_provider, linked_tree=args.linked_tree,
-            provider_types=args.provider_types,
+            provider_types=args.provider_types, owner_function_types=args.owner_function_types,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1830,7 +1871,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.provider_types:
+            if args.owner_function_types:
+                source_name, marker_name = "OwnerFunctionTypesInput.lean", OWNER_FUNCTION_TYPES_MARKER
+            elif args.provider_types:
                 source_name, marker_name = "ProviderTypesInput.lean", PROVIDER_TYPES_MARKER
             elif args.linked_tree:
                 source_name, marker_name = "LinkedTreeInput.lean", LINKED_TREE_MARKER
