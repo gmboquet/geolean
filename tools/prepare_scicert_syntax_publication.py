@@ -18,6 +18,8 @@ PUBLICATION = "scicert-w39-syntax-original-publication/1"
 SELECTION = "scicert-w39-syntax-publication-selection/1"
 RESULT = "geolean-w39-original-import-preparation/1"
 MARKER = "import-source-preparation.json"
+RECORD_RESULT = "geolean-w39-original-record-preparation/1"
+RECORD_MARKER = "record-source-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -169,7 +171,7 @@ def _expected_import(files, owner, identity):
     require(following.get("kind") == "record" and type(following.get("span")) is dict
             and type(following["span"].get("start")) is int
             and following["span"]["start"] == offsets["record Separation"], code)
-    return span, offsets["record Separation"]
+    return span, offsets["record Separation"], following
 
 
 def _literal(value):
@@ -238,8 +240,76 @@ end GeoLean.W39PublishedImports
 '''.encode("utf-8")
 
 
-def prepare_publication(raw, *, expected_publication, expected_request, original):
-    """Select the original publication and return scoped Lean input with its byte closure."""
+_RECORD_CODE = _CODE + "_POSITIONED_RECORD"
+
+
+def _record_span(value, source_bytes):
+    span = _fields(value, ("start", "end", "line", "column"), _RECORD_CODE)
+    require(all(type(item) is int for item in span.values())
+            and 0 <= span["start"] < span["end"] <= source_bytes
+            and span["line"] > 0 and span["column"] > 0, _RECORD_CODE)
+    return span
+
+
+def _expected_record(record, source_bytes, body_start):
+    fields = _fields(record.get("fields"), ("name", "generics", "members"), _RECORD_CODE)
+    require(record.get("kind") == "record" and fields["generics"] == []
+            and type(fields["members"]) is list, _RECORD_CODE)
+    span = _record_span(record.get("span"), source_bytes)
+    require(span["start"] == body_start, _RECORD_CODE)
+    members = []
+    for member in fields["members"]:
+        _fields(member, ("kind", "fields", "span"), _RECORD_CODE)
+        raw_field = _fields(member["fields"], ("name", "type"), _RECORD_CODE)
+        raw_type = _fields(raw_field["type"], ("kind", "fields", "span"), _RECORD_CODE)
+        annotation = _fields(raw_type["fields"], ("name", "args"), _RECORD_CODE)
+        require(member["kind"] == "parameter" and raw_type["kind"] == "type" and annotation["args"] == [],
+                _RECORD_CODE)
+        members.append({
+            "name": raw_field["name"], "span": _record_span(member["span"], source_bytes),
+            "type": {"name": annotation["name"], "span": _record_span(raw_type["span"], source_bytes)},
+        })
+    return {"name": fields["name"], "span": span, "members": members}
+
+
+def _render_record(original, record):
+    def name(value):
+        require(type(value) is str and _QUALIFIED.fullmatch(value) and "." not in value, _RECORD_CODE)
+        return json.dumps(value)
+
+    def span(view):
+        return "⟨" + ", ".join(str(view[key]) for key in ("start", "end", "line", "column")) + "⟩"
+
+    fields = []
+    for field in record["members"]:
+        annotation = field["type"]
+        fields.append(f'⟨{span(field["span"])}, {name(field["name"])}, '
+                      f'.primitive {span(annotation["span"])} {name(annotation["name"])}⟩')
+    return f'''import GeoLean.Language.V1.RecordSource
+
+namespace GeoLean.W39PublishedRecord
+
+open GeoLean.Language.V1.Parser GeoLean.Language.V1.RecordSource
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 24000000
+
+private def original : List UInt8 := [{", ".join(map(str, original))}]
+
+private def expected : PositionedRecord :=
+  ⟨{span(record["span"])}, {name(record["name"])}, [{", ".join(fields)}]⟩
+
+theorem original_first_record : checkOriginalFirstRecord defaultLimits original expected = true := by
+  decide +kernel
+
+#print axioms original_first_record
+
+end GeoLean.W39PublishedRecord
+'''.encode("utf-8")
+
+
+def prepare_publication(raw, *, expected_publication, expected_request, original, first_record=False):
+    """Select the original publication and prepare its import or first-record proof."""
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
             and expected_publication != expected_request, code)
@@ -261,16 +331,25 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     identity = _request_scope(marker, files)
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
-    span, body_start = _expected_import(files, rows[1], identity)
-    source = _render(files, rows, span, body_start)
+    span, body_start, first = _expected_import(files, rows[1], identity)
+    if first_record:
+        record = _expected_record(first, len(files["original_source"]), body_start)
+        source = _render_record(files["original_source"], record)
+        scoped = {"format": RECORD_RESULT, "status": "PREPARED_RECORD_SOURCE_PROOF",
+                  "expected_first_record": record,
+                  "declarations": ["GeoLean.W39PublishedRecord.original_first_record"]}
+    else:
+        source = _render(files, rows, span, body_start)
+        scoped = {"format": RESULT, "status": "PREPARED_IMPORT_SOURCE_PROOF",
+                  "root_owner": 1, "provider_owner": 0, "expected_import_span": span,
+                  "declarations": ["GeoLean.W39PublishedImports.original_owner_import",
+                                   "GeoLean.W39PublishedImports.original_provider_has_no_imports"]}
     result = {
-        "format": RESULT, "status": "PREPARED_IMPORT_SOURCE_PROOF",
+        **scoped,
         "candidate": candidate, "source_commit": marker["source_commit"],
         "publication_sha256": expected_publication, "proof_request_sha256": expected_request,
         "roles": roles, "resolved_module_lock_sha256": marker["module_lock_sha256"],
-        "generated_source": _index(source), "root_owner": 1, "provider_owner": 0, "expected_import_span": span,
-        "declarations": ["GeoLean.W39PublishedImports.original_owner_import",
-                         "GeoLean.W39PublishedImports.original_provider_has_no_imports"],
+        "generated_source": _index(source),
         "host_sha256_measurement_premise": True, "kernel_checked": False, "full_syntax_and_type_proof_established": False,
         "full_module_lock_linking_established": False, "scientific_qualification_established": False,
     }
@@ -291,6 +370,7 @@ def main(argv=None):
     parser.add_argument("--publication-sha256", required=True)
     parser.add_argument("--request-sha256", required=True)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--first-record", action="store_true", help="prepare the original first record proof")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -302,7 +382,7 @@ def main(argv=None):
 
         result, source, originals = prepare_publication(
             _read_file(publication, _LIMITS.bytes), expected_publication=args.publication_sha256,
-            expected_request=args.request_sha256, original=original,
+            expected_request=args.request_sha256, original=original, first_record=args.first_record,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -313,8 +393,8 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            (staged / "Input.lean").write_bytes(source)
-            (staged / MARKER).write_bytes(marker)
+            (staged / ("RecordInput.lean" if args.first_record else "Input.lean")).write_bytes(source)
+            (staged / (RECORD_MARKER if args.first_record else MARKER)).write_bytes(marker)
             require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT_EXISTS")
             staged.rename(output)
     except (OSError, VerificationError, ValueError, TypeError, KeyError) as exc:

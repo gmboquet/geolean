@@ -63,8 +63,8 @@ private def readLeadingImports (bytes : List UInt8) :
             some (decl :: decls, finish)
 termination_by structural remaining _ => remaining
 
-/-- Return the located leading import prefix and the position of the next token. -/
-def parseSourceImports (limits : Limits) (bytes : List UInt8) : Option SourceImports := do
+/-- Return the checked leading import prefix and cursor at the original body. -/
+def parseSourceImportPrefix (limits : Limits) (bytes : List UInt8) : Option (SourceImports × Cursor) := do
   let tokens ← lex limits bytes
   let (header, remaining) ← parseHeader tokens
   ensure (header.language == "1.0" && !header.version.isEmpty)
@@ -72,7 +72,11 @@ def parseSourceImports (limits : Limits) (bytes : List UInt8) : Option SourceImp
   ensure (start.tokens == remaining)
   let (decls, finish) ← readLeadingImports bytes limits.maxDeclarations start
   let next ← finish.tokens.head?
-  some ⟨header, decls, next.location.start⟩
+  some (⟨header, decls, next.location.start⟩, finish)
+
+/-- Return the located leading import prefix and the position of the next token. -/
+def parseSourceImports (limits : Limits) (bytes : List UInt8) : Option SourceImports :=
+  (parseSourceImportPrefix limits bytes).map Prod.fst
 
 /-- Source declares namespace, name and version. The selected graph measures the target file. -/
 def matchesEdge (decl : LocatedImport) (edge : ModulesNative.Import) : Bool :=
