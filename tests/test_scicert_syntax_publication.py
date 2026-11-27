@@ -92,14 +92,15 @@ def publication():
     return marker, files
 
 
-def prepare(marker, files, *, override=None, request=None, first_record=False, first_function_header=False):
+def prepare(marker, files, *, override=None, request=None, first_record=False,
+            first_function_header=False, first_function_body=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
     return ingress.prepare_publication(
         raw, expected_publication=raw_digest(raw), expected_request=request or raw_digest(files["proof_request"]),
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
-        first_function_header=first_function_header,
+        first_function_header=first_function_header, first_function_body=first_function_body,
     )
 
 
@@ -237,3 +238,84 @@ def test_function_scope_rejects_an_extra_parameter(publication):
     files["positioned_ast"] = canonical(ast)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_FUNCTION_HEADER"):
         prepare(marker, files, first_function_header=True)
+
+
+def function_body_projection():
+    source = _SOURCE.read_bytes()
+
+    def node(kind, start, spelling, **fields):
+        end = start + len(spelling)
+        assert source[start:end] == spelling
+        return {"kind": kind, "fields": fields, "span": {
+            "start": start, "end": end, "line": source.count(b"\n", 0, start) + 1,
+            "column": start - source.rfind(b"\n", 0, start),
+        }}
+
+    def ratio(start, numerator, denominator):
+        return node("binary", start, b"(" + numerator + b" / " + denominator + b")", op="/",
+                    left=node("number", start + 1, numerator, text=numerator.decode()),
+                    right=node("number", start + 5, denominator, text=denominator.decode()))
+
+    def field(start, name):
+        target = node("name", start, b"event", name="event")
+        return node("field", start, b"event." + name, name=name.decode(), value=target)
+
+    def member(start, name, other):
+        subtraction = b"(event." + name + b" - (3 / 5) * event." + other + b")"
+        value = b"(5 / 4) * " + subtraction
+        expression_start = start + len(name) + 2
+        subtraction_start = expression_start + len(b"(5 / 4) * ")
+        product_start = subtraction_start + len(b"(event." + name + b" - ")
+        product = node("binary", product_start, b"(3 / 5) * event." + other, op="*",
+                       left=ratio(product_start, b"3", b"5"),
+                       right=field(product_start + len(b"(3 / 5) * "), other))
+        grouped = node("binary", subtraction_start, subtraction, op="-",
+                       left=field(subtraction_start + 1, name), right=product)
+        scaled = node("binary", expression_start, value, op="*",
+                      left=ratio(expression_start, b"5", b"4"), right=grouped)
+        return node("property", start, name + b": " + value, name=name.decode(), value=scaled)
+
+    start = source.index(b"return {time:")
+    result_start = start + len(b"return ")
+    result_end = source.index(b"};", start) + 1
+    value = node("record_value", result_start, source[result_start:result_end], members=[
+        member(result_start + 1, b"time", b"space"),
+        member(source.index(b"space: (5 / 4)", result_start), b"space", b"time"),
+    ])
+    return node("return", start, source[start:result_end + 1], value=value)
+
+
+def with_function_body(files):
+    ast = json.loads(files["positioned_ast"])
+    function = function_projection()
+    function["fields"]["body"] = [function_body_projection()]
+    ast["declarations"][1:] = [record_projection(), function]
+    files["positioned_ast"] = canonical(ast)
+
+
+def test_prepares_original_function_body_from_retained_positions(publication):
+    marker, files = publication
+    with_function_body(files)
+    result, lean, originals = prepare(marker, files, first_function_body=True)
+    body = result["expected_following_function_body"]
+    assert result["format"] == ingress.BODY_RESULT
+    assert body["declaration_span"]["end"] == 409
+    assert body["return_statement"] == function_body_projection()
+    assert [member["fields"]["name"] for member in body["return_statement"]["fields"]["value"]["fields"]["members"]] == [
+        "time", "space",
+    ]
+    assert b"checkOriginalFollowingFunctionBody defaultLimits original record header expected" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_function_body_refuses_an_extra_statement(publication):
+    marker, files = publication
+    with_function_body(files)
+    ast = json.loads(files["positioned_ast"])
+    statements = ast["declarations"][2]["fields"]["body"]
+    statements.append(statements[0])
+    files["positioned_ast"] = canonical(ast)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_FUNCTION_BODY"):
+        prepare(marker, files, first_function_body=True)

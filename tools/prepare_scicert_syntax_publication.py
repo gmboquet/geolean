@@ -22,6 +22,8 @@ RECORD_RESULT = "geolean-w39-original-record-preparation/1"
 RECORD_MARKER = "record-source-preparation.json"
 FUNCTION_RESULT = "geolean-w39-original-function-header-preparation/1"
 FUNCTION_MARKER = "function-header-preparation.json"
+BODY_RESULT = "geolean-w39-original-function-body-preparation/1"
+BODY_MARKER = "function-body-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -244,6 +246,7 @@ end GeoLean.W39PublishedImports
 
 _RECORD_CODE = _CODE + "_POSITIONED_RECORD"
 _FUNCTION_CODE = _CODE + "_POSITIONED_FUNCTION_HEADER"
+_BODY_CODE = _CODE + "_POSITIONED_FUNCTION_BODY"
 
 
 def _source_span(value, source_bytes, code):
@@ -342,7 +345,7 @@ end GeoLean.W39PublishedRecord
 '''.encode("utf-8")
 
 
-def _render_function_header(original, record, header):
+def _function_header_term(header):
     def name(value):
         return _name_term(value, _FUNCTION_CODE)
 
@@ -350,6 +353,12 @@ def _render_function_header(original, record, header):
         return f'⟨{_span_term(view["span"])}, {name(view["name"])}⟩'
 
     parameter = header["parameter"]
+    return (f'⟨{_span_term(header["span"])}, {name(header["name"])},\n'
+            f'    ⟨{_span_term(parameter["span"])}, {name(parameter["name"])}, {annotation(parameter["type"])}⟩,\n'
+            f'    {annotation(header["result"])}⟩')
+
+
+def _render_function_header(original, record, header):
     return f'''import GeoLean.Language.V1.FunctionHeaderSource
 
 namespace GeoLean.W39PublishedFunctionHeader
@@ -366,9 +375,7 @@ private def record : PositionedRecord :=
   {_record_term(record)}
 
 private def expected : PositionedFunctionHeader :=
-  ⟨{_span_term(header["span"])}, {name(header["name"])},
-    ⟨{_span_term(parameter["span"])}, {name(parameter["name"])}, {annotation(parameter["type"])}⟩,
-    {annotation(header["result"])}⟩
+  {_function_header_term(header)}
 
 theorem original_following_function_header :
     checkOriginalFollowingFunctionHeader defaultLimits original record expected = true := by
@@ -380,10 +387,96 @@ end GeoLean.W39PublishedFunctionHeader
 '''.encode("utf-8")
 
 
+def _expression_term(expression, source_bytes):
+    code = _BODY_CODE
+    node = _fields(expression, ("kind", "fields", "span"), code)
+    kind = node["kind"]
+    location = _span_term(_source_span(node["span"], source_bytes, code))
+    fields = node["fields"]
+    if kind == "record_value":
+        members = _fields(fields, ("members",), code)["members"]
+        require(type(members) is list, code)
+        spans, names, values = [], [], []
+        for member in members:
+            _fields(member, ("kind", "fields", "span"), code)
+            require(member["kind"] == "property", code)
+            field = _fields(member["fields"], ("name", "value"), code)
+            spans.append(_span_term(_source_span(member["span"], source_bytes, code)))
+            names.append(_name_term(field["name"], code))
+            values.append(_expression_term(field["value"], source_bytes))
+        return f'(.record {location} [{", ".join(spans)}] [{", ".join(names)}] [{", ".join(values)}])'
+    if kind == "binary":
+        binary = _fields(fields, ("op", "left", "right"), code)
+        require(binary["op"] in ("+", "-", "*", "/", "^"), code)
+        left = _expression_term(binary["left"], source_bytes)
+        right = _expression_term(binary["right"], source_bytes)
+        return f'(.binary {location} {json.dumps(binary["op"])} {left} {right})'
+    if kind == "field":
+        field = _fields(fields, ("name", "value"), code)
+        return (f'(.field {location} {_expression_term(field["value"], source_bytes)} '
+                f'{_name_term(field["name"], code)})')
+    if kind == "name":
+        name = _fields(fields, ("name",), code)["name"]
+        return f'(.name {location} {_name_term(name, code)})'
+    require(kind == "number", code)
+    number = _fields(fields, ("text",), code)["text"]
+    require(type(number) is str and re.fullmatch(
+        r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?(?:0|[1-9][0-9]*))?", number,
+    ), code)
+    return f'(.number {location} {json.dumps(number)})'
+
+
+def _expected_function_body(function, source_bytes):
+    code = _BODY_CODE
+    statements = function["fields"]["body"]
+    require(len(statements) == 1, code)
+    statement = _fields(statements[0], ("kind", "fields", "span"), code)
+    require(statement["kind"] == "return", code)
+    declaration = _source_span(function["span"], source_bytes, code)
+    span = _source_span(statement["span"], source_bytes, code)
+    value = _fields(statement["fields"], ("value",), code)["value"]
+    require(type(value) is dict and value.get("kind") == "record_value", code)
+    term = f'⟨{_span_term(declaration)}, ⟨{_span_term(span)}, {_expression_term(value, source_bytes)}⟩⟩'
+    return {"declaration_span": declaration, "return_statement": statement}, term
+
+
+def _render_function_body(original, record, header, body_term):
+    return f'''import GeoLean.Language.V1.FunctionBodySource
+
+namespace GeoLean.W39PublishedFunctionBody
+
+open GeoLean.Language.V1.Parser GeoLean.Language.V1.FunctionBodySource
+open GeoLean.Language.V1.RecordSource (PositionedRecord)
+open GeoLean.Language.V1.FunctionHeaderSource (PositionedFunctionHeader)
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 24000000
+
+private def original : List UInt8 := [{", ".join(map(str, original))}]
+
+private def record : PositionedRecord :=
+  {_record_term(record)}
+
+private def header : PositionedFunctionHeader :=
+  {_function_header_term(header)}
+
+private def expected : PositionedFunctionBody :=
+  {body_term}
+
+theorem original_following_function_body :
+    checkOriginalFollowingFunctionBody defaultLimits original record header expected = true := by
+  decide +kernel
+
+#print axioms original_following_function_body
+
+end GeoLean.W39PublishedFunctionBody
+'''.encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
-                        first_record=False, first_function_header=False):
+                        first_record=False, first_function_header=False, first_function_body=False):
     """Select one original publication and prepare a scoped syntax proof."""
-    require(not (first_record and first_function_header), _CODE + "_PROOF_SELECTION")
+    require(sum((first_record, first_function_header, first_function_body)) <= 1, _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
             and expected_publication != expected_request, code)
@@ -406,7 +499,17 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    if first_function_header:
+    if first_function_body:
+        owner_source = files["original_source"]
+        record = _expected_record(declarations[0], len(owner_source), body_start)
+        header = _expected_function_header(declarations, len(owner_source), record)
+        body, term = _expected_function_body(declarations[1], len(owner_source))
+        source = _render_function_body(owner_source, record, header, term)
+        scoped = {"format": BODY_RESULT, "status": "PREPARED_FUNCTION_BODY_PROOF",
+                  "preceding_record": record, "expected_following_function_header": header,
+                  "expected_following_function_body": body,
+                  "declarations": ["GeoLean.W39PublishedFunctionBody.original_following_function_body"]}
+    elif first_function_header:
         owner_source = files["original_source"]
         record = _expected_record(declarations[0], len(owner_source), body_start)
         header = _expected_function_header(declarations, len(owner_source), record)
@@ -455,6 +558,7 @@ def main(argv=None):
     proof = parser.add_mutually_exclusive_group()
     proof.add_argument("--first-record", action="store_true", help="prepare the original first record proof")
     proof.add_argument("--first-function-header", action="store_true", help="prepare the following function header proof")
+    proof.add_argument("--first-function-body", action="store_true", help="prepare the following function return-record proof")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -467,7 +571,7 @@ def main(argv=None):
         result, source, originals = prepare_publication(
             _read_file(publication, _LIMITS.bytes), expected_publication=args.publication_sha256,
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
-            first_function_header=args.first_function_header,
+            first_function_header=args.first_function_header, first_function_body=args.first_function_body,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -478,7 +582,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.first_function_header:
+            if args.first_function_body:
+                source_name, marker_name = "FunctionBodyInput.lean", BODY_MARKER
+            elif args.first_function_header:
                 source_name, marker_name = "FunctionHeaderInput.lean", FUNCTION_MARKER
             elif args.first_record:
                 source_name, marker_name = "RecordInput.lean", RECORD_MARKER
