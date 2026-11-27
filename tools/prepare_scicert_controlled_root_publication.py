@@ -141,21 +141,29 @@ def _graph_attachments(raw, root, restricted):
 
 def _render(scope):
     values = ", ".join(json.dumps(scope[key]) for key in _SCOPE)
-    return f'''import GeoLean.Proof.ControlledStudyRootWire
+    return f'''import GeoLean.Proof.ControlledStudyRootIntake
 
 namespace GeoLean.SelectedW48RootRequest
 
 open GeoLean.Wire GeoLean.Wire.Fields
-open GeoLean.Proof.ControlledStudy (Scope)
-open GeoLean.Proof.ControlledStudyCoupledRoot (RequestProjection)
+open GeoLean.Proof.ControlledStudy (Branch Handoff Scope)
+open GeoLean.Proof.ControlledStudyOriginals (BranchFiles Hasher Selection)
+open GeoLean.Proof.ControlledStudyCoupledRoot (Inputs RequestProjection)
+open GeoLean.Proof.ControlledStudyRootIntake (bindPreparedRequest)
 open GeoLean.Proof.ControlledStudyRootWire (interpret requestLimits)
 
 set_option maxRecDepth 80000
 set_option maxHeartbeats 60000000
 
 def requestBytes : List UInt8 := (include_str "root-request.json").toUTF8.data.toList
+def graphBytes : List UInt8 := (include_str "root-graph.json").toUTF8.data.toList
 def expectedScope : Scope := ⟨{values}⟩
 def projection := decodeBytes interpret requestBytes requestLimits
+
+def bind (hash : Hasher) (selected : Selection) (branches : Branch → BranchFiles)
+    (limits : Limits) (handoffs : List Handoff) (inputs : Inputs) :=
+  bindPreparedRequest hash selected ⟨graphBytes, requestBytes, branches⟩ limits handoffs
+    expectedScope.protocol inputs
 
 theorem selected_request_document {{result : RequestProjection}} (accepted : projection = some result) :
     ∃ value, Grammar.ByteDocument requestBytes value ∧
@@ -294,6 +302,7 @@ def main(argv=None):
             for value in retained.values():
                 store.put_attachment(value)
             (staged / "root-request.json").write_bytes(request)
+            (staged / "root-graph.json").write_bytes(retained[result["graph"]["sha256"]])
             (staged / PROOF).write_bytes(proof)
             (staged / MARKER).write_bytes(canonical(result, _MANIFEST_LIMITS))
             require(not destination.exists() and not destination.is_symlink(), _CODE + "_OUTPUT")
