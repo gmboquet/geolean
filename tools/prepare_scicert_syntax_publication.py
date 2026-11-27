@@ -36,6 +36,8 @@ CONJUNCTION_LET_RESULT = "geolean-w39-original-conjunction-let-preparation/1"
 CONJUNCTION_LET_MARKER = "conjunction-let-preparation.json"
 EVIDENCE_INPUTS_RESULT = "geolean-w39-original-evidence-inputs-preparation/1"
 EVIDENCE_INPUTS_MARKER = "evidence-inputs-preparation.json"
+CLAIM_RESULT = "geolean-w39-original-claim-preparation/1"
+CLAIM_MARKER = "claim-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -265,6 +267,7 @@ _CALL_LET_CODE = _CODE + "_POSITIONED_CALL_LET"
 _EQUALITY_LET_CODE = _CODE + "_POSITIONED_EQUALITY_LET"
 _CONJUNCTION_LET_CODE = _CODE + "_POSITIONED_CONJUNCTION_LET"
 _EVIDENCE_INPUTS_CODE = _CODE + "_POSITIONED_EVIDENCE_INPUTS"
+_CLAIM_CODE = _CODE + "_POSITIONED_CLAIM"
 
 
 def _source_span(value, source_bytes, code):
@@ -448,6 +451,10 @@ def _expression_term(expression, source_bytes, code=_BODY_CODE):
     if kind == "name":
         name = _fields(fields, ("name",), code)["name"]
         return f'(.name {location} {_name_term(name, code)})'
+    if kind == "string":
+        value = _fields(fields, ("value",), code)["value"]
+        require(type(value) is str and _VERSION.fullmatch(value), code)
+        return f'(.string {location} {json.dumps(value)})'
     require(kind == "number", code)
     number = _fields(fields, ("text",), code)["text"]
     require(type(number) is str and re.fullmatch(
@@ -687,15 +694,20 @@ def _expected_evidence_inputs(declarations, source_bytes, previous_end):
     return inputs, terms
 
 
-def _render_evidence_inputs(prefix, call_binding, equality_binding, conjunction_binding, inputs):
+def _render_evidence_inputs_prefix(prefix, call_binding, equality_binding, conjunction_binding, inputs):
     prefix = _render_conjunction_let_prefix(prefix, call_binding, equality_binding, conjunction_binding)
-    return (prefix + f'''private def earlier : PositionedRelativityPrefix :=
+    return prefix + f'''private def earlier : PositionedRelativityPrefix :=
   ⟨record, firstHeader, firstBody, secondHeader, secondBody, binding, transformed, invariant, ordering⟩
 
 private def inputs : List PositionedEvidenceInput :=
   [{", ".join(inputs)}]
 
-theorem original_evidence_inputs :
+'''
+
+
+def _render_evidence_inputs(prefix, call_binding, equality_binding, conjunction_binding, inputs):
+    prefix = _render_evidence_inputs_prefix(prefix, call_binding, equality_binding, conjunction_binding, inputs)
+    return (prefix + '''theorem original_evidence_inputs :
     checkOriginalEvidenceInputs defaultLimits original earlier inputs = true := by
   decide +kernel
 
@@ -705,13 +717,49 @@ end GeoLean.W39PublishedEvidenceInputs
 ''').encode("utf-8")
 
 
+def _expected_scientific_block(declaration, source_bytes, previous_end, category, code):
+    node = _fields(declaration, ("kind", "fields", "span"), code)
+    fields = _fields(node["fields"], ("name", "category", "members"), code)
+    require(node["kind"] == "scientific" and fields["category"] == category
+            and type(fields["members"]) is list, code)
+    block_span = _source_span(node["span"], source_bytes, code)
+    require(previous_end <= block_span["start"], code)
+    terms = []
+    for member in fields["members"]:
+        _fields(member, ("kind", "fields", "span"), code)
+        require(member["kind"] == "property", code)
+        entry = _fields(member["fields"], ("name", "value"), code)
+        span = _source_span(member["span"], source_bytes, code)
+        name = _name_term(entry["name"], code)
+        value = _expression_term(entry["value"], source_bytes, code)
+        terms.append(f'⟨{_span_term(span)}, {name}, {value}⟩')
+    name = _name_term(fields["name"], code)
+    return {**fields, "span": block_span}, f'⟨{_span_term(block_span)}, {name}, [{", ".join(terms)}]⟩'
+
+
+def _render_claim(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim):
+    prefix += "open GeoLean.Language.V1.EvidenceInputSource (PositionedRelativityPrefix PositionedEvidenceInput)\n\n"
+    prefix = _render_evidence_inputs_prefix(prefix, call_binding, equality_binding, conjunction_binding, inputs)
+    return (prefix + f'''private def claim : PositionedScientificBlock :=
+  {claim}
+
+theorem original_claim :
+    checkOriginalClaim defaultLimits original earlier inputs claim = true := by
+  decide +kernel
+
+#print axioms original_claim
+
+end GeoLean.W39PublishedClaim
+''').encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
-                        conjunction_let=False, evidence_inputs=False):
+                        conjunction_let=False, evidence_inputs=False, claim=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
-                 second_function, first_typed_let, call_let, equality_let, conjunction_let, evidence_inputs)) <= 1,
+                 second_function, first_typed_let, call_let, equality_let, conjunction_let, evidence_inputs, claim)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -735,7 +783,8 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    prepare_conjunction = conjunction_let or evidence_inputs
+    prepare_inputs = evidence_inputs or claim
+    prepare_conjunction = conjunction_let or prepare_inputs
     prepare_equality = equality_let or prepare_conjunction
     prepare_call = call_let or prepare_equality
     prepare_typed_let = first_typed_let or prepare_call
@@ -785,22 +834,38 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                     _CONJUNCTION_LET_CODE,
                                 )
                                 scoped["expected_conjunction_let"] = ordering
-                                if evidence_inputs:
+                                if prepare_inputs:
                                     inputs, input_terms = _expected_evidence_inputs(
                                         declarations[7:11], source_size, ordering["span"]["end"],
                                     )
-                                    prefix = _render_typed_let_prefix(
-                                        owner_source, record, header, term, second_header, second_term, binding_term,
-                                        method="EvidenceInputSource", namespace="GeoLean.W39PublishedEvidenceInputs",
-                                    )
-                                    source = _render_evidence_inputs(
-                                        prefix, call_term, equality_term, ordering_term, input_terms,
-                                    )
-                                    scoped.update(
-                                        format=EVIDENCE_INPUTS_RESULT, status="PREPARED_EVIDENCE_INPUTS_PROOF",
-                                        expected_evidence_inputs=inputs,
-                                        declarations=["GeoLean.W39PublishedEvidenceInputs.original_evidence_inputs"],
-                                    )
+                                    scoped["expected_evidence_inputs"] = inputs
+                                    if claim:
+                                        require(len(declarations) >= 12, _CLAIM_CODE)
+                                        claim_block, claim_term = _expected_scientific_block(
+                                            declarations[11], source_size, inputs[-1]["span"]["end"], "claim", _CLAIM_CODE,
+                                        )
+                                        prefix = _render_typed_let_prefix(
+                                            owner_source, record, header, term, second_header, second_term, binding_term,
+                                            method="ClaimSource", namespace="GeoLean.W39PublishedClaim",
+                                        )
+                                        source = _render_claim(
+                                            prefix, call_term, equality_term, ordering_term, input_terms, claim_term,
+                                        )
+                                        scoped.update(format=CLAIM_RESULT, status="PREPARED_CLAIM_PROOF",
+                                                      expected_claim=claim_block,
+                                                      declarations=["GeoLean.W39PublishedClaim.original_claim"])
+                                    else:
+                                        prefix = _render_typed_let_prefix(
+                                            owner_source, record, header, term, second_header, second_term, binding_term,
+                                            method="EvidenceInputSource", namespace="GeoLean.W39PublishedEvidenceInputs",
+                                        )
+                                        source = _render_evidence_inputs(
+                                            prefix, call_term, equality_term, ordering_term, input_terms,
+                                        )
+                                        scoped.update(
+                                            format=EVIDENCE_INPUTS_RESULT, status="PREPARED_EVIDENCE_INPUTS_PROOF",
+                                            declarations=["GeoLean.W39PublishedEvidenceInputs.original_evidence_inputs"],
+                                        )
                                 else:
                                     prefix = _render_typed_let_prefix(
                                         owner_source, record, header, term, second_header, second_term, binding_term,
@@ -888,6 +953,7 @@ def main(argv=None):
     proof.add_argument("--equality-let", action="store_true", help="prepare the original invariant equality binding proof")
     proof.add_argument("--conjunction-let", action="store_true", help="prepare the original ordering conjunction proof")
     proof.add_argument("--evidence-inputs", action="store_true", help="prepare the original ordered evidence inputs proof")
+    proof.add_argument("--claim", action="store_true", help="prepare the original invariance claim proof")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -902,7 +968,7 @@ def main(argv=None):
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
             first_function_header=args.first_function_header, first_function_body=args.first_function_body,
             second_function=args.second_function, first_typed_let=args.first_typed_let, call_let=args.call_let,
-            equality_let=args.equality_let, conjunction_let=args.conjunction_let, evidence_inputs=args.evidence_inputs,
+            equality_let=args.equality_let, conjunction_let=args.conjunction_let, evidence_inputs=args.evidence_inputs, claim=args.claim,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -913,7 +979,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.evidence_inputs:
+            if args.claim:
+                source_name, marker_name = "ClaimInput.lean", CLAIM_MARKER
+            elif args.evidence_inputs:
                 source_name, marker_name = "EvidenceInputsInput.lean", EVIDENCE_INPUTS_MARKER
             elif args.conjunction_let:
                 source_name, marker_name = "ConjunctionLetInput.lean", CONJUNCTION_LET_MARKER

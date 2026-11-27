@@ -94,7 +94,8 @@ def publication():
 
 def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
-            first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False, evidence_inputs=False):
+            first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
+            evidence_inputs=False, claim=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -103,7 +104,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
         first_function_header=first_function_header, first_function_body=first_function_body,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
-        equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
+        equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs, claim=claim,
     )
 
 
@@ -673,3 +674,112 @@ def test_evidence_inputs_rejects_an_incomplete_roster(publication):
     files["positioned_ast"] = canonical(ast)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_EVIDENCE_INPUTS"):
         prepare(marker, files, evidence_inputs=True)
+
+
+def claim_projection():
+    source = _SOURCE.read_bytes()
+    start = source.index(b"claim invariance {")
+
+    def node(kind, position, fragment, **fields):
+        end = position + len(fragment)
+        assert source[position:end] == fragment
+        return {"kind": kind, "fields": fields, "span": {
+            "start": position, "end": end, "line": source.count(b"\n", 0, position) + 1,
+            "column": position - source.rfind(b"\n", 0, position),
+        }}
+
+    def name(position, text):
+        return node("name", position, text, name=text.decode())
+
+    def field(position, owner, member):
+        return node("field", position, owner + b"." + member, name=member.decode(), value=name(position, owner))
+
+    def call(position, text, callee, *values):
+        arguments = [
+            {"kind": "argument", "fields": {"name": None, "value": value}, "span": value["span"]}
+            for value in values
+        ]
+        return node("call", position, text, callee=callee, arguments=arguments)
+
+    def interval(position, argument):
+        callee = b"interval_value"
+        argument_at = position + len(callee) + 1
+        text = callee + b"(" + argument + b")"
+        return call(position, text, name(position, callee), name(argument_at, argument))
+
+    def property_start(label):
+        return source.index(label + b" = ", start)
+
+    def value_start(label):
+        return property_start(label) + len(label) + len(b" = ")
+
+    def property_node(label, value):
+        position = property_start(label)
+        end = value["span"]["end"]
+        assert source[end:end + 1] == b";"
+        return node("property", position, source[position:end + 1], name=label.decode(), value=value)
+
+    conjunction_at = value_start(b"statement")
+    equal_text = b"logic.equal(interval_value(original), interval_value(transformed))"
+    equal_at = source.index(equal_text, conjunction_at)
+    original_at = equal_at + equal_text.index(b"interval_value(original)")
+    transformed_at = equal_at + equal_text.index(b"interval_value(transformed)")
+    equal = call(equal_at, equal_text, field(equal_at, b"logic", b"equal"),
+                 interval(original_at, b"original"), interval(transformed_at, b"transformed"))
+
+    less_text = b"logic.less(transformed.time, 0)"
+    less_at = source.index(less_text, equal_at)
+    projection = field(less_at + len(b"logic.less("), b"transformed", b"time")
+    zero = node("number", less_at + less_text.index(b"0"), b"0", text="0")
+    less = call(less_at, less_text, field(less_at, b"logic", b"less"), projection, zero)
+    end_of_conjunction = source.index(b");", less["span"]["end"]) + 1
+    conjunction = call(conjunction_at, source[conjunction_at:end_of_conjunction],
+                       field(conjunction_at, b"logic", b"and"), equal, less)
+
+    kind = node("string", value_start(b"kind"), b'"mathematical"', value="mathematical")
+    members = [
+        property_node(b"kind", kind),
+        property_node(b"subject", name(value_start(b"subject"), b"transformed")),
+        property_node(b"statement", conjunction),
+        property_node(b"assumptions", name(value_start(b"assumptions"), b"assumptions")),
+        property_node(b"evidence", name(value_start(b"evidence"), b"checked_evidence")),
+    ]
+    end = source.index(b"}", members[-1]["span"]["end"]) + 1
+    return node("scientific", start, source[start:end], name="invariance", category="claim", members=members)
+
+
+def with_claim(files):
+    with_evidence_inputs(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"].append(claim_projection())
+    files["positioned_ast"] = canonical(ast)
+
+
+def test_prepares_original_claim_with_ordered_properties_and_nested_calls(publication):
+    marker, files = publication
+    with_claim(files)
+    result, lean, originals = prepare(marker, files, claim=True)
+    assert result["format"] == ingress.CLAIM_RESULT
+    selected = result["expected_claim"]
+    original = claim_projection()
+    assert selected == {**original["fields"], "span": original["span"]}
+    assert [item["fields"]["name"] for item in selected["members"]] == [
+        "kind", "subject", "statement", "assumptions", "evidence",
+    ]
+    statement = selected["members"][2]["fields"]["value"]["fields"]
+    assert statement["callee"]["fields"]["name"] == "and"
+    assert [
+        entry["fields"]["value"]["fields"]["callee"]["fields"]["name"]
+        for entry in statement["arguments"]
+    ] == ["equal", "less"]
+    assert b"checkOriginalClaim defaultLimits original earlier inputs claim" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_claim_requires_the_adjacent_original_block(publication):
+    marker, files = publication
+    with_evidence_inputs(files)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_CLAIM"):
+        prepare(marker, files, claim=True)
