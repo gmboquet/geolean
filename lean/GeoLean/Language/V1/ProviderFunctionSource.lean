@@ -89,9 +89,10 @@ the existing module resolver for the three source-qualified claim calls. -/
 open ModulesNative (ModuleNode Packet Symbol Valid baseLinkedName graphNodesValid resolveExport)
 open ImportSource (checkOriginalImports)
 open EvidenceInputSource (PositionedEvidenceInput PositionedRelativityPrefix)
-open ClaimSource (PositionedScientificBlock PositionedScientificProperty grammarOriginalClaim
+open ClaimSource (PositionedScientificBlock PositionedScientificProperty RelativityClaimRoleTyping
+  grammarOriginalClaim
   deriveRelativityClaimRoles)
-open StudySource (grammarOriginalStudy)
+open StudySource (RelativityStudyTyping grammarOriginalStudy deriveRelativityStudyTypes)
 
 structure PositionedLogicProvider where
   relation : PositionedProviderEnum
@@ -312,21 +313,36 @@ def deriveRelativityStatementTypes (limits : Limits) (nodes : List ModuleNode)
     [.record equal.resultSymbol.originalName, .record less.resultSymbol.originalName]
   return ⟨ownerRecord, [conjunction, equal, less]⟩
 
-/-- Check both original sources and the entire selected symbol lock. Derive
-the claim role environment and the imported statement's nominal call types
-from those same original projections. -/
-def deriveOriginalRelativityStatementTypes (limits : Limits) (providerBytes ownerBytes : List UInt8)
+private def checkedRelativityClaimTypes (limits : Limits) (providerBytes ownerBytes : List UInt8)
     (packet : Packet) (provider : PositionedLogicProvider)
     (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
-    (claim study : PositionedScientificBlock) : Option RelativityStatementTyping := do
+    (claim study : PositionedScientificBlock) : Option (RelativityClaimRoleTyping × RelativityStatementTyping) := do
   ensure (checkOriginalW39SymbolLock limits providerBytes ownerBytes packet provider earlier inputs claim study)
   let boost ← deriveOwnerFunctionReturn limits earlier.record earlier.boostHeader earlier.boostBody
   let interval ← deriveOwnerFunctionReturn limits earlier.record earlier.intervalHeader earlier.intervalBody
   let locals ← deriveOwnerBindingTypes limits earlier.record [boost, interval]
     earlier.original earlier.transformed earlier.invariant earlier.ordering
-  let _ ← deriveRelativityClaimRoles locals inputs claim
+  let roles ← deriveRelativityClaimRoles locals inputs claim
   let statement ← claim.members[2]?
-  deriveRelativityStatementTypes limits packet.nodes provider earlier.record interval locals statement.value
+  let types ← deriveRelativityStatementTypes limits packet.nodes provider earlier.record interval locals statement.value
+  return (roles, types)
+
+/-- Check both original sources and the entire selected symbol lock. Derive
+the imported statement from the same owner and provider projections. -/
+def deriveOriginalRelativityStatementTypes (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (packet : Packet) (provider : PositionedLogicProvider)
+    (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
+    (claim study : PositionedScientificBlock) : Option RelativityStatementTyping :=
+  (checkedRelativityClaimTypes limits providerBytes ownerBytes packet provider earlier inputs claim study).map Prod.snd
+
+/-- Check the study in the original evidence and imported claim environment,
+with the intended-use type obtained from the selected protocol schema bytes. -/
+def deriveOriginalRelativityStudyTypes (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (packet : Packet) (provider : PositionedLogicProvider)
+    (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
+    (claim study : PositionedScientificBlock) (protocolSchema : List UInt8) : Option RelativityStudyTyping := do
+  let (roles, _) ← checkedRelativityClaimTypes limits providerBytes ownerBytes packet provider earlier inputs claim study
+  deriveRelativityStudyTypes roles claim.name study protocolSchema
 
 private def linkedClaimCallee (nodes : List ModuleNode) (name : String) : Expr → Option Expr
   | .field location (.name _ "logic") exported => do
