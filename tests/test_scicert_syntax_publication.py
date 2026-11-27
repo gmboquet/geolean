@@ -99,7 +99,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
             provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False,
             linked_provider=False, linked_tree=False, provider_types=False, owner_function_types=False,
-            owner_binding_types=False):
+            owner_binding_types=False, claim_role_types=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -113,7 +113,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         provider_functions=provider_functions, provider_links=provider_links, symbol_lock=symbol_lock,
         linked_claim=linked_claim, linked_provider=linked_provider, linked_tree=linked_tree,
         provider_types=provider_types, owner_function_types=owner_function_types,
-        owner_binding_types=owner_binding_types,
+        owner_binding_types=owner_binding_types, claim_role_types=claim_role_types,
     )
 
 
@@ -1443,3 +1443,42 @@ def test_owner_binding_types_preparation_refuses_an_omitted_binding(publication)
     files["positioned_ast"] = canonical(positioned)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_CONJUNCTION_LET"):
         prepare(marker, files, owner_binding_types=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-claim-role-types"])
+def test_claim_role_types_preparation_retains_exact_original_declarations(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    result, lean, originals = prepare(marker, files, claim_role_types=True)
+
+    assert result["format"] == ingress.CLAIM_ROLE_TYPES_RESULT
+    assert result["expected_claim_input_types"] == [
+        {"input": "checked_evidence", "type": "Certificate"},
+        {"input": "assumptions", "type": "AssumptionSet"},
+        {"input": "assurance_plan", "type": "AssurancePlan"},
+        {"input": "protocol", "type": "ValidationProtocol"},
+    ]
+    assert result["expected_claim_roles"] == [
+        {"property": "subject", "reference": "transformed", "type": "Separation"},
+        {"property": "assumptions", "reference": "assumptions", "type": "AssumptionSet"},
+        {"property": "evidence", "reference": "checked_evidence", "type": "Certificate"},
+    ]
+    positioned = json.loads(files["positioned_ast"])["declarations"]
+    assert result["expected_claim"]["members"] == positioned[12]["fields"]["members"]
+    for original, projected in zip(result["expected_evidence_inputs"], positioned[8:12], strict=True):
+        assert original["name"] == projected["fields"]["name"]
+        assert original["type"]["name"] == projected["fields"]["type"]["fields"]["name"]
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert b"deriveOriginalRelativityClaimRoles defaultLimits original earlier inputs claim" in lean
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-claim-role-types"])
+def test_claim_role_types_preparation_refuses_an_omitted_input(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    positioned = json.loads(files["positioned_ast"])
+    del positioned["declarations"][11]
+    files["positioned_ast"] = canonical(positioned)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_EVIDENCE_INPUTS"):
+        prepare(marker, files, claim_role_types=True)

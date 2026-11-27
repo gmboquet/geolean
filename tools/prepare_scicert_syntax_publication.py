@@ -63,6 +63,8 @@ OWNER_FUNCTION_TYPES_RESULT = "geolean-w39-owner-function-types-preparation/1"
 OWNER_FUNCTION_TYPES_MARKER = "owner-function-types-preparation.json"
 OWNER_BINDING_TYPES_RESULT = "geolean-w39-owner-binding-types-preparation/1"
 OWNER_BINDING_TYPES_MARKER = "owner-binding-types-preparation.json"
+CLAIM_ROLE_TYPES_RESULT = "geolean-w39-claim-role-types-preparation/1"
+CLAIM_ROLE_TYPES_MARKER = "claim-role-types-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -886,6 +888,36 @@ end GeoLean.W39PublishedClaim
 ''').encode("utf-8")
 
 
+_CLAIM_INPUT_TYPES = (
+    ("checked_evidence", "Certificate"),
+    ("assumptions", "AssumptionSet"),
+    ("assurance_plan", "AssurancePlan"),
+    ("protocol", "ValidationProtocol"),
+)
+_CLAIM_ROLE_TYPES = (
+    ("subject", "transformed", "Separation"),
+    ("assumptions", "assumptions", "AssumptionSet"),
+    ("evidence", "checked_evidence", "Certificate"),
+)
+
+
+def _render_claim_role_types(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim):
+    prefix = _render_claim_prefix(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim)
+    input_terms = ", ".join("(" + ", ".join(map(json.dumps, row)) + ")" for row in _CLAIM_INPUT_TYPES)
+    role_terms = ", ".join("⟨" + ", ".join(map(json.dumps, row)) + "⟩" for row in _CLAIM_ROLE_TYPES)
+    return (prefix + f'''private def expectedRoles : RelativityClaimRoleTyping :=
+  ⟨[{input_terms}], [{role_terms}]⟩
+
+theorem original_claim_role_types :
+    deriveOriginalRelativityClaimRoles defaultLimits original earlier inputs claim = some expectedRoles := by
+  decide +kernel
+
+#print axioms original_claim_role_types
+
+end GeoLean.W39PublishedClaimRoleTypes
+''').encode("utf-8")
+
+
 def _render_study(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study):
     prefix += "open GeoLean.Language.V1.ClaimSource (PositionedScientificBlock)\n\n"
     prefix = _render_claim_prefix(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim)
@@ -1481,13 +1513,14 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                         conjunction_let=False, evidence_inputs=False, claim=False, study=False,
                         provider_enum=False, provider_records=False, provider_functions=False, provider_links=False,
                         symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False,
-                        provider_types=False, owner_function_types=False, owner_binding_types=False):
+                        provider_types=False, owner_function_types=False, owner_binding_types=False,
+                        claim_role_types=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
                  evidence_inputs, claim, study, provider_enum, provider_records, provider_functions,
                  provider_links, symbol_lock, linked_claim, linked_provider, linked_tree, provider_types,
-                 owner_function_types, owner_binding_types)) <= 1,
+                 owner_function_types, owner_binding_types, claim_role_types)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1520,7 +1553,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     require(not provider_types or provider_ast is not None, _PROVIDER_TYPES_CODE)
     prepare_symbol_lock = symbol_lock or linked_claim or linked_tree
     prepare_study = study or prepare_symbol_lock
-    prepare_claim = claim or prepare_study or provider_links
+    prepare_claim = claim or prepare_study or provider_links or claim_role_types
     prepare_inputs = evidence_inputs or prepare_claim
     prepare_conjunction = conjunction_let or prepare_inputs or owner_binding_types
     prepare_equality = equality_let or prepare_conjunction
@@ -1736,6 +1769,26 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                                 )
                                                 scoped.update(format=STUDY_RESULT, status="PREPARED_STUDY_PROOF",
                                                               declarations=["GeoLean.W39PublishedStudy.original_study"])
+                                        elif claim_role_types:
+                                            prefix = _render_typed_let_prefix(
+                                                owner_source, record, header, term, second_header, second_term, binding_term,
+                                                method="ClaimSource", namespace="GeoLean.W39PublishedClaimRoleTypes",
+                                            )
+                                            source = _render_claim_role_types(
+                                                prefix, call_term, equality_term, ordering_term, input_terms, claim_term,
+                                            )
+                                            scoped.update(
+                                                format=CLAIM_ROLE_TYPES_RESULT, status="PREPARED_CLAIM_ROLE_TYPES_PROOF",
+                                                expected_claim_input_types=[
+                                                    {"input": name, "type": nominal_type}
+                                                    for name, nominal_type in _CLAIM_INPUT_TYPES
+                                                ],
+                                                expected_claim_roles=[
+                                                    {"property": name, "reference": reference, "type": nominal_type}
+                                                    for name, reference, nominal_type in _CLAIM_ROLE_TYPES
+                                                ],
+                                                declarations=["GeoLean.W39PublishedClaimRoleTypes.original_claim_role_types"],
+                                            )
                                         else:
                                             prefix = _render_typed_let_prefix(
                                                 owner_source, record, header, term, second_header, second_term, binding_term,
@@ -1884,6 +1937,7 @@ def main(argv=None):
     proof.add_argument("--provider-types", action="store_true", help="prepare original provider return typing")
     proof.add_argument("--owner-function-types", action="store_true", help="prepare original owner function return typing")
     proof.add_argument("--owner-binding-types", action="store_true", help="prepare original lexical owner binding typing")
+    proof.add_argument("--claim-role-types", action="store_true", help="prepare original evidence and claim-role typing")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1904,7 +1958,7 @@ def main(argv=None):
             provider_links=args.provider_links, symbol_lock=args.symbol_lock, linked_claim=args.linked_claim,
             linked_provider=args.linked_provider, linked_tree=args.linked_tree,
             provider_types=args.provider_types, owner_function_types=args.owner_function_types,
-            owner_binding_types=args.owner_binding_types,
+            owner_binding_types=args.owner_binding_types, claim_role_types=args.claim_role_types,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1915,7 +1969,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.owner_binding_types:
+            if args.claim_role_types:
+                source_name, marker_name = "ClaimRoleTypesInput.lean", CLAIM_ROLE_TYPES_MARKER
+            elif args.owner_binding_types:
                 source_name, marker_name = "OwnerBindingTypesInput.lean", OWNER_BINDING_TYPES_MARKER
             elif args.owner_function_types:
                 source_name, marker_name = "OwnerFunctionTypesInput.lean", OWNER_FUNCTION_TYPES_MARKER
