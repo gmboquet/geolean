@@ -1,0 +1,149 @@
+{
+  "format": "geolean-task-source-handoff/1",
+  "task_id": "GL-E2E-SOLVER-FEM-BIND-REQUEST",
+  "status": "SOURCE_PREPARED_AWAITING_FROZEN_INSTALLED_PUBLICATION",
+  "base_revision": "1e9cc51a2e27904c417319378747a37c687682bd",
+  "implementation": [
+    {
+      "path": "tools/prepare_scicert_solver_fem_publication.py",
+      "bytes": 15707,
+      "sha256": "sha256:37c182eaa60c884498f9eef7b3b6ff96e3b5d9fd4a91396508af2c946b5f5337"
+    },
+    {
+      "path": "tests/test_scicert_solver_fem_publication.py",
+      "bytes": 7010,
+      "sha256": "sha256:082c99d39d77dc049e828a91854cabe0eb9ec2c48c34ff0a5bf52033bce24111"
+    }
+  ],
+  "previous_preflight": {
+    "metadata_commit": "64658a4ede1f587e77a54e6d2b2986a37b1dd1f8",
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/registered-request-preflight.json",
+    "bytes": 6732,
+    "sha256": "sha256:7dbc48353885984575fb58342cca3f5840da5153298e639aca7c491d827ce34e"
+  },
+  "scope": {
+    "publication_producer": {
+      "repository": "scicert",
+      "revision": "d0f3e20bae58729e5aabf10056aaf8f30ff8625b",
+      "path": "scicert/evidence/e2e_fem_publication.py",
+      "bytes": 12577,
+      "sha256": "sha256:87f2be8af4cf237cd22f327759e0e8efa893641d786173d18386b337ee9c2611"
+    },
+    "registered_request": {
+      "repository": "scicert",
+      "revision": "d723559fbdd4ccf960bcda2830ab5a7a4aad2906",
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/scicert-solver-fem-proof-request.json",
+      "bytes": 7085,
+      "sha256": "sha256:693e7d4f82fa8406427b2334eb402c64f580e5b80d82c3d84cfab8ed68df984c"
+    },
+    "producer_scope": {
+      "repository": "scicert",
+      "revision": "d0f3e20bae58729e5aabf10056aaf8f30ff8625b",
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/E2E-SOLVER-FEM-PUBLICATION-ENTRYPOINT.json",
+      "bytes": 6174,
+      "sha256": "sha256:6e9da60b7e5e7658d22667f79c2329041560f18afba5bde95a6b8cb825682e3e"
+    },
+    "upstream_handoffs": {
+      "GL-W41-A01-HANDOFF": {
+        "bytes": 17902,
+        "path": "release/formal-handoffs/GL-W41-A01/linux-requested-solver-handoff.json",
+        "revision": "d43f0f696bc98a614d0e8b69e78de03c1106ff26",
+        "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a"
+      },
+      "GL-W42-A03-HANDOFF": {
+        "bytes": 278628,
+        "path": "release/formal-handoffs/GL-W42-A03/linux-refinement-qoi-handoff.json",
+        "revision": "c2557dc2527f8961b64ea9e1d3b874c3604b9156",
+        "sha256": "sha256:d9152acb097d8567aa0157333e0da005f5a60d849c0bb63bcad2fe198df4942f"
+      }
+    },
+    "owned_proof_renderer": {
+      "repository": "geolean",
+      "revision": "1e9cc51a2e27904c417319378747a37c687682bd",
+      "path": "geolean/core/mixed_square_native.py",
+      "bytes": 6247,
+      "sha256": "sha256:061d000e102a0f3f0f9c047459a546cf91fcad4bd659a4920a6dc098ced0c313"
+    },
+    "proof_method": {
+      "repository": "geolean",
+      "revision": "1e9cc51a2e27904c417319378747a37c687682bd",
+      "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+      "bytes": 12851,
+      "sha256": "sha256:deba1f0fd646e35ed32de427e44ee12f0d28d10a49cd0d25e93b090c9235bb57"
+    },
+    "geoLean_support": "GeoLean.FEM.MixedSquareReplay.resolved_original_enclosures",
+    "generated_geoLean_declarations": [
+      "MixedSquareInput.resolved",
+      "MixedSquareInput.certified"
+    ],
+    "requested_scicert_theorem": "SciCert.E2ETwoCellInput.originalContinuumQoIBound",
+    "result": "Reopen the canonical solver/FEM original publication under independently selected publication, request, installed candidate, and producer-selection identities. Match the registered source protocol and its selected execution copy, with the sole allowed harness identity change. Reuse the owned original-input proof renderer on the selected numerical report, independently adopted FEM request, and exact scoped bounds. Keep separately selected model, reference, and producer originals in the proposed replay inventory.",
+    "limits": "The preparation records host byte selection and generates Lean source. It supplies no current compiled theorem, approved installed publication, signed approvals, or scientific qualification. The SciCert theorem name is recorded as the requested target; the generated GeoLean proof uses its existing distinct theorem names. Exact candidate approval, closure and applicability must be checked before issuing a formal handoff."
+  },
+  "consumer": {
+    "prepare": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_solver_fem_publication",
+      "--publication",
+      "<solver-fem-originals.json>",
+      "--publication-sha256",
+      "<publication-pin>",
+      "--request-sha256",
+      "<registered-request-pin>",
+      "--candidate-sha256",
+      "<candidate-pin>",
+      "--selection-sha256",
+      "<approved-producer-selection-pin>",
+      "--output",
+      "<fresh-output-directory>"
+    ],
+    "outputs": [
+      "SolverFEMInput.lean",
+      "solver-fem-preparation.json",
+      "store/attachment"
+    ],
+    "owned_replay": [
+      "lake",
+      "build",
+      "+GeoLean.FEM.MixedSquareReplay"
+    ],
+    "proof_input": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "<fresh-output-directory>/SolverFEMInput.lean"
+    ]
+  },
+  "observed": {
+    "scope": "GeoLean host-only checks use the registered numerical development archive with deliberately local transport metadata. The archive contains no installed solver/FEM branch publication.",
+    "fixture": {
+      "repository": "geolean",
+      "revision": "1e9cc51a2e27904c417319378747a37c687682bd",
+      "path": "tests/fixtures/e2e_registered_fem/development-inputs.tar.gz",
+      "bytes": 280868,
+      "sha256": "sha256:fd0d3501f4de82c3bd7a8011b753352b95a4fb75e92c53482787fc732cdefd11"
+    },
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_scicert_solver_fem_publication.py"
+    ],
+    "result": "Three passed. The exact archived request and report render an owned source and the separate candidate and packet controls refuse. Lean and SciCert execution remain deferred for the selected publication.",
+    "log": {
+      "path": "/private/tmp/geolean-solver-fem-selection.t1225V/focused-host.log",
+      "bytes": 98,
+      "sha256": "sha256:c2cba0e5b1275bde99432021fd22a26635493fa35d0886fcd5cd38708b0f7cca"
+    }
+  },
+  "remaining": [
+    "Collect E2E-SOLVER-FEM-PUBLISH-INPUTS after W51-E2E01-HANDOFF, W52-E2E01-HANDOFF and IMPLEMENTATION-READY.",
+    "Obtain the independently approved current publication, installed candidate, producer selection and exact installed FEM request. Match the source and execution protocol assumptions to both current upstream prerequisite handoffs.",
+    "Compile and audit the exact selected proof under the approved environment and retain the input, source, output, theorem comparison and axiom originals before publishing GL-E2E-SOLVER-FEM-HANDOFF."
+  ]
+}
