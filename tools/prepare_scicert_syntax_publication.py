@@ -61,6 +61,8 @@ PROVIDER_TYPES_RESULT = "geolean-w39-provider-types-preparation/1"
 PROVIDER_TYPES_MARKER = "provider-types-preparation.json"
 OWNER_FUNCTION_TYPES_RESULT = "geolean-w39-owner-function-types-preparation/1"
 OWNER_FUNCTION_TYPES_MARKER = "owner-function-types-preparation.json"
+OWNER_BINDING_TYPES_RESULT = "geolean-w39-owner-binding-types-preparation/1"
+OWNER_BINDING_TYPES_MARKER = "owner-binding-types-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -774,6 +776,32 @@ end GeoLean.W39PublishedConjunctionLet
 ''').encode("utf-8")
 
 
+_OWNER_BINDING_TYPES = (
+    ("original", "Separation"),
+    ("transformed", "Separation"),
+    ("invariant_preserved", "Bool"),
+    ("spacelike_order_changes", "Bool"),
+)
+
+
+def _render_owner_binding_types(prefix, call_binding, equality_binding, conjunction_binding):
+    prefix = _render_conjunction_let_prefix(prefix, call_binding, equality_binding, conjunction_binding)
+    terms = ["(" + ", ".join(map(json.dumps, entry)) + ")" for entry in _OWNER_BINDING_TYPES]
+    expected = ",\n  ".join(terms)
+    return (prefix + f'''private def expectedBindings : List (String × String) := [
+  {expected}]
+
+theorem original_owner_binding_types :
+    deriveOriginalOwnerBindingTypes defaultLimits original record firstHeader firstBody secondHeader secondBody
+      binding transformed invariant ordering = some expectedBindings := by
+  decide +kernel
+
+#print axioms original_owner_binding_types
+
+end GeoLean.W39PublishedOwnerBindingTypes
+''').encode("utf-8")
+
+
 def _expected_evidence_inputs(declarations, source_bytes, previous_end):
     code = _EVIDENCE_INPUTS_CODE
     require(len(declarations) == 4, code)
@@ -1453,13 +1481,13 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                         conjunction_let=False, evidence_inputs=False, claim=False, study=False,
                         provider_enum=False, provider_records=False, provider_functions=False, provider_links=False,
                         symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False,
-                        provider_types=False, owner_function_types=False):
+                        provider_types=False, owner_function_types=False, owner_binding_types=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
                  evidence_inputs, claim, study, provider_enum, provider_records, provider_functions,
                  provider_links, symbol_lock, linked_claim, linked_provider, linked_tree, provider_types,
-                 owner_function_types)) <= 1,
+                 owner_function_types, owner_binding_types)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1494,7 +1522,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     prepare_study = study or prepare_symbol_lock
     prepare_claim = claim or prepare_study or provider_links
     prepare_inputs = evidence_inputs or prepare_claim
-    prepare_conjunction = conjunction_let or prepare_inputs
+    prepare_conjunction = conjunction_let or prepare_inputs or owner_binding_types
     prepare_equality = equality_let or prepare_conjunction
     prepare_call = call_let or prepare_equality
     prepare_typed_let = first_typed_let or prepare_call
@@ -1730,6 +1758,20 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                             format=EVIDENCE_INPUTS_RESULT, status="PREPARED_EVIDENCE_INPUTS_PROOF",
                                             declarations=["GeoLean.W39PublishedEvidenceInputs.original_evidence_inputs"],
                                         )
+                                elif owner_binding_types:
+                                    prefix = _render_typed_let_prefix(
+                                        owner_source, record, header, term, second_header, second_term, binding_term,
+                                        method="ConjunctionLetSource", namespace="GeoLean.W39PublishedOwnerBindingTypes",
+                                    )
+                                    source = _render_owner_binding_types(prefix, call_term, equality_term, ordering_term)
+                                    scoped.update(
+                                        format=OWNER_BINDING_TYPES_RESULT, status="PREPARED_OWNER_BINDING_TYPES_PROOF",
+                                        expected_owner_binding_types=[
+                                            {"binding": name, "type": binding_type}
+                                            for name, binding_type in _OWNER_BINDING_TYPES
+                                        ],
+                                        declarations=["GeoLean.W39PublishedOwnerBindingTypes.original_owner_binding_types"],
+                                    )
                                 else:
                                     prefix = _render_typed_let_prefix(
                                         owner_source, record, header, term, second_header, second_term, binding_term,
@@ -1841,6 +1883,7 @@ def main(argv=None):
     proof.add_argument("--linked-tree", action="store_true", help="prepare bounded correspondence for the complete v2 linked tree")
     proof.add_argument("--provider-types", action="store_true", help="prepare original provider return typing")
     proof.add_argument("--owner-function-types", action="store_true", help="prepare original owner function return typing")
+    proof.add_argument("--owner-binding-types", action="store_true", help="prepare original lexical owner binding typing")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1861,6 +1904,7 @@ def main(argv=None):
             provider_links=args.provider_links, symbol_lock=args.symbol_lock, linked_claim=args.linked_claim,
             linked_provider=args.linked_provider, linked_tree=args.linked_tree,
             provider_types=args.provider_types, owner_function_types=args.owner_function_types,
+            owner_binding_types=args.owner_binding_types,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1871,7 +1915,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.owner_function_types:
+            if args.owner_binding_types:
+                source_name, marker_name = "OwnerBindingTypesInput.lean", OWNER_BINDING_TYPES_MARKER
+            elif args.owner_function_types:
                 source_name, marker_name = "OwnerFunctionTypesInput.lean", OWNER_FUNCTION_TYPES_MARKER
             elif args.provider_types:
                 source_name, marker_name = "ProviderTypesInput.lean", PROVIDER_TYPES_MARKER
