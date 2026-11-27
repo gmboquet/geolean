@@ -97,7 +97,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
-            provider_functions=False):
+            provider_functions=False, provider_links=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -108,7 +108,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
         equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
         claim=claim, study=study, provider_enum=provider_enum, provider_records=provider_records,
-        provider_functions=provider_functions,
+        provider_functions=provider_functions, provider_links=provider_links,
     )
 
 
@@ -961,3 +961,63 @@ def test_provider_functions_refuse_an_altered_constructor_case(publication):
     marker, files = publication
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_PROVIDER_FUNCTIONS"):
         prepare(marker, files, provider_functions=True)
+
+
+def with_local_projected_provider_links(marker, files):
+    with_claim(files)
+    lock = json.loads(files["module_lock"])
+    binding = lock["modules"][0]
+    digest = binding["source_sha256"]
+    positions = (
+        ("Relation", "enum", 125, 155, 5),
+        ("Comparison", "record", 156, 230, 6),
+        ("Conjunction", "record", 231, 290, 7),
+        ("equal", "function", 292, 403, 9),
+        ("less", "function", 405, 514, 13),
+        ("and", "function", 516, 615, 17),
+    )
+    lock["symbols"] = [
+        {"module": binding["name"], "version": binding["version"], "source_sha256": digest,
+         "original_name": name, "linked_name": f"__scl_import_{digest[7:]}_{name}", "kind": kind,
+         "span": {"start": start, "end": end, "line": line, "column": 1}}
+        for name, kind, start, end, line in positions
+    ]
+    lock["linked_ast_sha256"] = raw_digest(b"provider-only projected local fixture")
+    files["module_lock"] = canonical(lock)
+    resolved = raw_digest(files["module_lock"])
+    marker["module_lock_sha256"] = resolved
+    admission = json.loads(files["static_admission"])
+    admission["module_lock"].update(
+        reconstructed=lock, resolved_sha256=resolved, selected_original_sha256=resolved,
+    )
+    files["static_admission"] = canonical(admission)
+    selection = json.loads(files["selection"])
+    selection["module_lock"]["sha256"] = resolved
+    files["selection"] = canonical(selection)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["original-logic-provider"])
+def test_provider_links_use_exact_selected_symbol_rows(publication):
+    marker, files = publication
+    with_local_projected_provider_links(marker, files)
+    result, lean, originals = prepare(marker, files, provider_links=True)
+    assert result["format"] == ingress.PROVIDER_LINKS_RESULT
+    symbols = result["expected_provider_symbols"]
+    assert symbols == json.loads(files["module_lock"])["symbols"]
+    assert [row["original_name"] for row in symbols] == ["Relation", "Comparison", "Conjunction", "equal", "less", "and"]
+    expected = result["expected_qualified_references"]
+    assert [(item["namespace"], item["name"]) for item in expected] == [
+        ("logic", "and"), ("logic", "equal"), ("logic", "less"),
+    ]
+    assert [item["linked_name"] for item in expected] == [symbols[index]["linked_name"] for index in (5, 3, 4)]
+    assert b"resolveOriginalProviderClaim defaultLimits providerBytes original nodes provider earlier inputs claim" in lean
+    assert originals[raw_digest(files["module_lock"])] == files["module_lock"]
+    assert result["kernel_checked"] is result["full_module_lock_linking_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["empty-symbol-table"])
+def test_provider_links_require_selected_symbol_rows(publication):
+    marker, files = publication
+    with_claim(files)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_PROVIDER_LINK_TABLE"):
+        prepare(marker, files, provider_links=True)

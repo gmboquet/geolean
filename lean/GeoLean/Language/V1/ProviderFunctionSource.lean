@@ -1,5 +1,6 @@
 import GeoLean.Language.V1.ProviderRecordSource
 import GeoLean.Language.V1.FunctionBodySource
+import GeoLean.Language.V1.ClaimSource
 
 /-! Check the original provider's three functions and final source boundary.
 Constructor spelling, argument order and annotation positions are syntax.
@@ -78,5 +79,56 @@ def checkOriginalProviderFunctions (limits : Limits) (bytes : List UInt8)
     (relation : PositionedProviderEnum) (comparison conjunction : PositionedProviderRecord)
     (functions : List PositionedProviderFunction) : Bool :=
   (grammarOriginalProviderFunctions limits bytes relation comparison conjunction functions).isSome
+
+/-! Match the provider projection to the original declarations before using
+the existing module resolver for the three source-qualified claim calls. -/
+
+open ModulesNative (ModuleNode Symbol baseLinkedName graphNodesValid resolveExport)
+open ImportSource (checkOriginalImports)
+open EvidenceInputSource (PositionedEvidenceInput PositionedRelativityPrefix)
+open ClaimSource (PositionedScientificBlock grammarOriginalClaim)
+
+structure PositionedLogicProvider where
+  relation : PositionedProviderEnum
+  comparison : PositionedProviderRecord
+  conjunction : PositionedProviderRecord
+  functions : List PositionedProviderFunction
+
+private def originalSymbol (provider : ModuleNode) (name kind : String) (span : Span) : Symbol :=
+  let row : Symbol := ⟨provider.name, provider.version, provider.sourceSha256, name, "", kind,
+    span.start, span.finish, span.line, span.column⟩
+  { row with linkedName := baseLinkedName row }
+
+private def originalProviderSymbols (provider : ModuleNode) (source : PositionedLogicProvider) : List Symbol :=
+  [originalSymbol provider source.relation.name "enum" source.relation.location,
+   originalSymbol provider source.comparison.name "record" source.comparison.location,
+   originalSymbol provider source.conjunction.name "record" source.conjunction.location] ++
+    source.functions.map (fun fn => originalSymbol provider fn.name "function" fn.body.declaration)
+
+private def qualifiedCall : Expr → Option (String × String)
+  | .call _ (.field _ (.name _ qualifier) exported) _ _ _ => some (qualifier, exported)
+  | _ => none
+
+/-- Bind the checked provider's complete symbol roster to the selected table,
+then resolve the three original claim calls through the checked owner import.
+The byte-to-digest association is supplied by the host. -/
+def resolveOriginalProviderClaim (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (nodes : List ModuleNode) (source : PositionedLogicProvider)
+    (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
+    (claim : PositionedScientificBlock) : Option (List String) := do
+  let [provider, owner] := nodes | none
+  ensure (provider.sourceBytes == providerBytes.length && owner.sourceBytes == ownerBytes.length)
+  ensure (graphNodesValid nodes)
+  let _ ← grammarOriginalProviderFunctions limits providerBytes source.relation source.comparison
+    source.conjunction source.functions
+  let .ok _ := checkOriginalImports limits providerBytes nodes 0 | none
+  let .ok _ := checkOriginalImports limits ownerBytes nodes 1 | none
+  let _ ← grammarOriginalClaim limits ownerBytes earlier inputs claim
+  ensure (provider.symbols == originalProviderSymbols provider source)
+  let statement ← claim.members[2]?
+  let .call _ _ [_, _] [none, none] [comparison, ordering] := statement.value | none
+  let references ← [statement.value, comparison, ordering].mapM qualifiedCall
+  ensure (references == [("logic", "and"), ("logic", "equal"), ("logic", "less")])
+  references.mapM (fun pair => resolveExport nodes 1 pair.1 pair.2)
 
 end GeoLean.Language.V1.ProviderFunctionSource
