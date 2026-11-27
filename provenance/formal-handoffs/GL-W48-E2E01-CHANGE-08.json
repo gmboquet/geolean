@@ -1,0 +1,115 @@
+{
+  "format": "geolean-scoped-formal-continuation/1",
+  "task": "GL-W48-E2E01-CHANGE-08",
+  "previous_source": "87d21a6c6ab0e4d52051e030a90b09b591948e32",
+  "base_revision": "9432cc7129b65f2894b53fbc69c2f17f12f8e4bb",
+  "status": "SCOPED_DECODER_CHECKED",
+  "sciCert_request_wire": {
+    "format": "scicert-w48-controlled-study-root-request/1",
+    "source": {
+      "path": "scicert/evidence/e2e_root_publication.py",
+      "revision": "7edb665cb",
+      "bytes": 11068,
+      "sha256": "sha256:ec0fe642194c01a257ea81a59b2f6d0bfbdfe346115a34149b353b2dd68e68e6"
+    },
+    "publisher_entrypoint": {
+      "path": "scicert/evidence/e2e_root_publication_cli.py",
+      "revision": "7fe93db88",
+      "bytes": 5551,
+      "sha256": "sha256:bc3016f6b783b81aa694051e159062efd77dc8248c3f389f82ec81db3eece5a1",
+      "command": "scicert-e2e-publish-controlled-root"
+    }
+  },
+  "sources": [
+    {
+      "path": "lean/GeoLean/Proof/ControlledStudyRootWire.lean",
+      "bytes": 8799,
+      "sha256": "sha256:d767bde3859e42112baddb3ac240ddaab7d76d5e9e60c986bc151d08d5db7526"
+    },
+    {
+      "path": "tests/lean/accept/ControlledStudyRootWire.lean",
+      "bytes": 5163,
+      "sha256": "sha256:a55766d39c99bd929404ce1cc28695e42b289381a7e9f739876ed0ea566a2194"
+    }
+  ],
+  "exact_scope": [
+    "Decode the independently selected structured request to the existing request projection from strict original JSON.",
+    "Validate the scope, graph pin, certificate selector, eight ordered branch goal and upstream receipt roles, all original size pins, exact ordered scientific roles and rational coverage.",
+    "Check graph and branch file lengths before the typed binder measures their digests and branch identities."
+  ],
+  "observed_focused_checks": {
+    "compiler": {
+      "path": "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "version": "Lean 4.24.0 arm64-apple-darwin23.6.0",
+    "lean_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "reused_root_dependency": {
+      "path": "/Users/grantboquet/git/geolean/.lake/build/lib/lean/GeoLean/Proof/ControlledStudyCoupledRoot.olean",
+      "bytes": 878696,
+      "sha256": "sha256:36952d0c1c30d2c7444be4b907d5f97c022e05c79f8133ed569b004531797f3f"
+    },
+    "method": {
+      "command": [
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "lean",
+        "-o",
+        "<private-output>/GeoLean/Proof/ControlledStudyRootWire.olean",
+        "lean/GeoLean/Proof/ControlledStudyRootWire.lean"
+      ],
+      "object": {
+        "path": "/private/tmp/geolean-w48-decoder.moMMQn/out/GeoLean/Proof/ControlledStudyRootWire.olean",
+        "bytes": 672904,
+        "sha256": "sha256:7eb89da7a8a894bace6596c881312a3e0836eb8003c2f607c358a73746e6d781"
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w48-decoder.moMMQn/out/decoder.log",
+        "bytes": 117,
+        "sha256": "sha256:c83e3c060d53b0fe9f983ae44a0f060ee370703855ed2fdc5ce5e3c91ae94062"
+      },
+      "exit_code": 0,
+      "named_audit": {
+        "GeoLean.Proof.ControlledStudyRootWire.original_document": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "focused_control": {
+      "command": [
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "tests/lean/accept",
+        "-o",
+        "<private-output>/ControlledStudyRootWireFixture.olean",
+        "tests/lean/accept/ControlledStudyRootWire.lean"
+      ],
+      "object": {
+        "path": "/private/tmp/geolean-w48-decoder.moMMQn/out/ControlledStudyRootWireFixture.olean",
+        "bytes": 297800,
+        "sha256": "sha256:79c80a22e32a08bcad5b02d822dce63aa7c9ba544d2550c4155b7ffa757a6858"
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w48-decoder.moMMQn/out/control.log",
+        "bytes": 57,
+        "sha256": "sha256:ae7d109c675744b8c570d434eb27c1c66dbc9074f7b5efa41b52b820202e0fc9"
+      },
+      "exit_code": 0,
+      "observed": "W48 original request projection and nine refusals passed"
+    },
+    "limits": "Used the exact-version installed compiler and existing measured dependency object. Independent installed candidate environment qualification remains open."
+  },
+  "remaining": [
+    "A host must independently select and publish the exact common-candidate request, graph, eight branch proof bundles and ordered scientific originals.",
+    "GL-W48-E2E01-BIND-REQUEST and GL-W48-E2E01-HANDOFF still require the actual common-candidate binding, approved proof environment and audited scoped scientific return."
+  ]
+}
