@@ -10,7 +10,10 @@ namespace GeoLean.Language.V1.ProviderFunctionSource
 
 open Parser
 open FunctionHeaderSource (NamedAnnotation NamedParameter)
-open FunctionBodySource (PositionedFunctionBody grammarFunctionReturn)
+open FunctionBodySource (PositionedFunctionBody OwnerFunctionTyping grammarFunctionReturn
+  deriveOwnerFunctionReturn ownerRationalFields ownerUnsignedDigits)
+open ConjunctionLetSource (deriveOwnerBindingTypes)
+open RecordSource (PositionedRecord)
 open ProviderEnumSource (PositionedProviderEnum)
 open ProviderRecordSource
   (PositionedProviderRecord grammarOriginalProviderRecords grammarProviderAnnotation grammarProviderParameter)
@@ -86,7 +89,8 @@ the existing module resolver for the three source-qualified claim calls. -/
 open ModulesNative (ModuleNode Packet Symbol Valid baseLinkedName graphNodesValid resolveExport)
 open ImportSource (checkOriginalImports)
 open EvidenceInputSource (PositionedEvidenceInput PositionedRelativityPrefix)
-open ClaimSource (PositionedScientificBlock PositionedScientificProperty grammarOriginalClaim)
+open ClaimSource (PositionedScientificBlock PositionedScientificProperty grammarOriginalClaim
+  deriveRelativityClaimRoles)
 open StudySource (grammarOriginalStudy)
 
 structure PositionedLogicProvider where
@@ -236,6 +240,93 @@ def checkOriginalW39SymbolLock (limits : Limits) (providerBytes ownerBytes : Lis
     ensure (packet.namingOrder == [1, 0])
     ensure (Valid { packet with initialOccupied := occupied })
   checked.isSome
+
+structure ResolvedStatementCallTyping where
+  functionSymbol : Symbol
+  argumentTypes : List ProviderType
+  resultSymbol : Symbol
+  deriving DecidableEq
+
+structure RelativityStatementTyping where
+  ownerRecord : Symbol
+  calls : List ResolvedStatementCallTyping
+  deriving DecidableEq
+
+private def resolveStatementSymbol (node : ModuleNode) (name kind : String) : Option Symbol :=
+  node.symbols.find? (fun entry => entry.originalName == name && entry.kind == kind)
+
+private def positionalPair : Expr → Option (Expr × Expr × Expr)
+  | .call _ callee [_, _] [none, none] [left, right] => some (callee, left, right)
+  | _ => none
+
+private def typeStatementCall (nodes : List ModuleNode) (provider : PositionedLogicProvider)
+    (providerNode : ModuleNode) (expected : String) (callee : Expr)
+    (arguments : List ProviderType) : Option ResolvedStatementCallTyping := do
+  let .field _ (.name _ "logic") exported := callee | none
+  ensure (exported == expected)
+  let linked ← resolveExport nodes 1 "logic" exported
+  let symbol ← resolveStatementSymbol providerNode exported "function"
+  ensure (symbol.linkedName == linked)
+  let fn ← provider.functions.find? (fun entry => entry.name == exported)
+  let parameters ← fn.parameters.mapM (typedParameter provider)
+  ensure (parameters.map Prod.snd == arguments)
+  let result ← deriveProviderReturn provider fn
+  let .record name := result.result | none
+  let resultSymbol ← resolveStatementSymbol providerNode name "record"
+  return ⟨symbol, arguments, resultSymbol⟩
+
+private def typeIntervalArgument (locals : List (String × String))
+    (interval : OwnerFunctionTyping) (expectedReference recordName : String) :
+    Expr → Option ProviderType
+  | .call _ (.name _ callee) [_] [none] [.name _ reference] => do
+    let argumentType ← locals.lookup reference
+    ensure (callee == "interval_value" && callee == interval.functionName && reference == expectedReference)
+    ensure (argumentType == recordName && argumentType == interval.parameterType && interval.returnType == "Rational")
+    return .rational
+  | _ => none
+
+/-- Derive the bounded statement against resolved original provider exports.
+The owner interval calls and field selection come from the lexical scope.
+The two comparison result types carry the provider's original declaration
+identity before entering the conjunction. -/
+def deriveRelativityStatementTypes (limits : Limits) (nodes : List ModuleNode)
+    (provider : PositionedLogicProvider) (record : PositionedRecord) (interval : OwnerFunctionTyping)
+    (locals : List (String × String)) (statement : Expr) : Option RelativityStatementTyping := do
+  let [providerNode, ownerNode] := nodes | none
+  let ownerRecord ← resolveStatementSymbol ownerNode record.name "record"
+  let fields ← ownerRationalFields record
+  let (andCallee, equality, ordering) ← positionalPair statement
+  let (equalCallee, before, after) ← positionalPair equality
+  let beforeType ← typeIntervalArgument locals interval "original" record.name before
+  let afterType ← typeIntervalArgument locals interval "transformed" record.name after
+  let equal ← typeStatementCall nodes provider providerNode "equal" equalCallee [beforeType, afterType]
+  let (lessCallee, measured, zero) ← positionalPair ordering
+  let .field _ (.name _ "transformed") "time" := measured | none
+  ensure (locals.lookup "transformed" == some record.name && fields.contains "time")
+  let .number _ "0" := zero | none
+  let digits ← ownerUnsignedDigits limits "0"
+  let .integer ← CompilerNative.infer (.number digits) | none
+  let .rational ← CompilerNative.numericJoin .integer .rational | none
+  let less ← typeStatementCall nodes provider providerNode "less" lessCallee [.rational, .rational]
+  let conjunction ← typeStatementCall nodes provider providerNode "and" andCallee
+    [.record equal.resultSymbol.originalName, .record less.resultSymbol.originalName]
+  return ⟨ownerRecord, [conjunction, equal, less]⟩
+
+/-- Check both original sources and the entire selected symbol lock. Derive
+the claim role environment and the imported statement's nominal call types
+from those same original projections. -/
+def deriveOriginalRelativityStatementTypes (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (packet : Packet) (provider : PositionedLogicProvider)
+    (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
+    (claim study : PositionedScientificBlock) : Option RelativityStatementTyping := do
+  ensure (checkOriginalW39SymbolLock limits providerBytes ownerBytes packet provider earlier inputs claim study)
+  let boost ← deriveOwnerFunctionReturn limits earlier.record earlier.boostHeader earlier.boostBody
+  let interval ← deriveOwnerFunctionReturn limits earlier.record earlier.intervalHeader earlier.intervalBody
+  let locals ← deriveOwnerBindingTypes limits earlier.record [boost, interval]
+    earlier.original earlier.transformed earlier.invariant earlier.ordering
+  let _ ← deriveRelativityClaimRoles locals inputs claim
+  let statement ← claim.members[2]?
+  deriveRelativityStatementTypes limits packet.nodes provider earlier.record interval locals statement.value
 
 private def linkedClaimCallee (nodes : List ModuleNode) (name : String) : Expr → Option Expr
   | .field location (.name _ "logic") exported => do
