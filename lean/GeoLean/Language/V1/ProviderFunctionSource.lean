@@ -313,10 +313,16 @@ def deriveRelativityStatementTypes (limits : Limits) (nodes : List ModuleNode)
     [.record equal.resultSymbol.originalName, .record less.resultSymbol.originalName]
   return ⟨ownerRecord, [conjunction, equal, less]⟩
 
+private structure CheckedRelativityClaimTyping where
+  ownerFunctions : List OwnerFunctionTyping
+  ownerBindings : List (String × String)
+  roles : RelativityClaimRoleTyping
+  statement : RelativityStatementTyping
+
 private def checkedRelativityClaimTypes (limits : Limits) (providerBytes ownerBytes : List UInt8)
     (packet : Packet) (provider : PositionedLogicProvider)
     (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
-    (claim study : PositionedScientificBlock) : Option (RelativityClaimRoleTyping × RelativityStatementTyping) := do
+    (claim study : PositionedScientificBlock) : Option CheckedRelativityClaimTyping := do
   ensure (checkOriginalW39SymbolLock limits providerBytes ownerBytes packet provider earlier inputs claim study)
   let boost ← deriveOwnerFunctionReturn limits earlier.record earlier.boostHeader earlier.boostBody
   let interval ← deriveOwnerFunctionReturn limits earlier.record earlier.intervalHeader earlier.intervalBody
@@ -325,7 +331,7 @@ private def checkedRelativityClaimTypes (limits : Limits) (providerBytes ownerBy
   let roles ← deriveRelativityClaimRoles locals inputs claim
   let statement ← claim.members[2]?
   let types ← deriveRelativityStatementTypes limits packet.nodes provider earlier.record interval locals statement.value
-  return (roles, types)
+  return ⟨[boost, interval], locals, roles, types⟩
 
 /-- Check both original sources and the entire selected symbol lock. Derive
 the imported statement from the same owner and provider projections. -/
@@ -333,7 +339,7 @@ def deriveOriginalRelativityStatementTypes (limits : Limits) (providerBytes owne
     (packet : Packet) (provider : PositionedLogicProvider)
     (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
     (claim study : PositionedScientificBlock) : Option RelativityStatementTyping :=
-  (checkedRelativityClaimTypes limits providerBytes ownerBytes packet provider earlier inputs claim study).map Prod.snd
+  (checkedRelativityClaimTypes limits providerBytes ownerBytes packet provider earlier inputs claim study).map CheckedRelativityClaimTyping.statement
 
 /-- Check the study in the original evidence and imported claim environment,
 with the intended-use type obtained from the selected protocol schema bytes. -/
@@ -341,8 +347,8 @@ def deriveOriginalRelativityStudyTypes (limits : Limits) (providerBytes ownerByt
     (packet : Packet) (provider : PositionedLogicProvider)
     (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
     (claim study : PositionedScientificBlock) (protocolSchema : List UInt8) : Option RelativityStudyTyping := do
-  let (roles, _) ← checkedRelativityClaimTypes limits providerBytes ownerBytes packet provider earlier inputs claim study
-  deriveRelativityStudyTypes roles claim.name study protocolSchema
+  let typed ← checkedRelativityClaimTypes limits providerBytes ownerBytes packet provider earlier inputs claim study
+  deriveRelativityStudyTypes typed.roles claim.name study protocolSchema
 
 private def linkedClaimCallee (nodes : List ModuleNode) (name : String) : Expr → Option Expr
   | .field location (.name _ "logic") exported => do
@@ -486,5 +492,85 @@ def checkOriginalW39LinkedTree (limits : Limits) (providerBytes ownerBytes : Lis
     checkOriginalW39SymbolLock limits providerBytes ownerBytes packet provider earlier inputs claim study &&
     compareLinkedProvider packet.nodes provider linkedProvider &&
     compareLinkedClaim packet.nodes claim linkedClaim
+
+structure LinkedRelativityTyping where
+  providerNominals : List Symbol
+  providerReturns : List ProviderReturnTyping
+  statement : RelativityStatementTyping
+  ownerFunctions : List OwnerFunctionTyping
+  ownerBindings : List (String × String)
+  claimRoles : RelativityClaimRoleTyping
+  study : RelativityStudyTyping
+  deriving DecidableEq
+
+private def transportProviderType (provider : ModuleNode) : ProviderType → Option ProviderType
+  | .rational => some .rational
+  | .enumeration name => do
+    let symbol ← resolveStatementSymbol provider name "enum"
+    return .enumeration symbol.linkedName
+  | .record name => do
+    let symbol ← resolveStatementSymbol provider name "record"
+    return .record symbol.linkedName
+
+private def transportProviderReturn (provider : ModuleNode) (typing : ProviderReturnTyping) :
+    Option ProviderReturnTyping := do
+  let function ← resolveStatementSymbol provider typing.functionName "function"
+  let arguments ← typing.arguments.mapM (transportProviderType provider)
+  let result ← transportProviderType provider typing.result
+  return ⟨function.linkedName, arguments, result⟩
+
+private def typeLinkedStatementCall (node : ModuleNode) (provider : PositionedLogicProvider)
+    (returns : List ProviderReturnTyping) (source : ResolvedStatementCallTyping)
+    (callee : Expr) (arguments : List ProviderType) : Option ResolvedStatementCallTyping := do
+  let .name _ linked := callee | none
+  let original ← resolveStatementSymbol node source.functionSymbol.originalName "function"
+  ensure (original == source.functionSymbol && linked == original.linkedName)
+  let fn ← provider.functions.find? (fun entry => entry.name == linked)
+  let parameters ← fn.parameters.mapM (typedParameter provider)
+  let transported ← source.argumentTypes.mapM (transportProviderType node)
+  ensure (arguments == parameters.map Prod.snd && arguments == transported)
+  let typed ← returns.find? (fun entry => entry.functionName == linked)
+  let result ← resolveStatementSymbol node source.resultSymbol.originalName "record"
+  ensure (result == source.resultSymbol && typed.result == .record result.linkedName)
+  return ⟨original, arguments, result⟩
+
+private def typeLinkedStatement (node : ModuleNode) (provider : PositionedLogicProvider)
+    (returns : List ProviderReturnTyping) (source : RelativityStatementTyping)
+    (linkedClaim : PositionedScientificBlock) : Option RelativityStatementTyping := do
+  let [sourceAnd, sourceEqual, sourceLess] := source.calls | none
+  let statement ← linkedClaim.members[2]?
+  let (andCallee, equality, ordering) ← positionalPair statement.value
+  let (equalCallee, _, _) ← positionalPair equality
+  let (lessCallee, _, _) ← positionalPair ordering
+  let equal ← typeLinkedStatementCall node provider returns sourceEqual equalCallee [.rational, .rational]
+  let less ← typeLinkedStatementCall node provider returns sourceLess lessCallee [.rational, .rational]
+  let conjunction ← typeLinkedStatementCall node provider returns sourceAnd andCallee
+    [.record equal.resultSymbol.linkedName, .record less.resultSymbol.linkedName]
+  return ⟨source.ownerRecord, [conjunction, equal, less]⟩
+
+/-- Check type preservation of the complete bounded v2 link. Provider
+constructor and call judgments are rederived under the selected linked names
+and compared against the original issuers. The exact retained owner slices
+carry their original typing and study judgments into the linked module. -/
+def deriveOriginalW39LinkedTypes (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (packet : Packet) (provider linkedProvider : PositionedLogicProvider)
+    (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
+    (claim study linkedClaim : PositionedScientificBlock) (protocolSchema : List UInt8)
+    (originalOwner linkedOwner : List String) : Option LinkedRelativityTyping := do
+  ensure (originalOwner.length == 12 && originalOwner == linkedOwner)
+  ensure (compareLinkedProvider packet.nodes provider linkedProvider && compareLinkedClaim packet.nodes claim linkedClaim)
+  let source ← checkedRelativityClaimTypes limits providerBytes ownerBytes packet provider earlier inputs claim study
+  let node ← packet.nodes[0]?
+  let relation ← resolveStatementSymbol node provider.relation.name "enum"
+  let comparison ← resolveStatementSymbol node provider.comparison.name "record"
+  let conjunction ← resolveStatementSymbol node provider.conjunction.name "record"
+  let originalReturns ← deriveProviderReturns provider
+  let expected ← originalReturns.mapM (transportProviderReturn node)
+  let returns ← deriveProviderReturns linkedProvider
+  ensure (returns == expected)
+  let statement ← typeLinkedStatement node linkedProvider returns source.statement linkedClaim
+  let studyTypes ← deriveRelativityStudyTypes source.roles claim.name study protocolSchema
+  return ⟨[relation, comparison, conjunction], returns, statement, source.ownerFunctions, source.ownerBindings,
+    source.roles, studyTypes⟩
 
 end GeoLean.Language.V1.ProviderFunctionSource

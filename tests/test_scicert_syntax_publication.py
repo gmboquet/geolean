@@ -100,7 +100,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False,
             linked_provider=False, linked_tree=False, provider_types=False, owner_function_types=False,
             owner_binding_types=False, claim_role_types=False, statement_types=False,
-            study_types=False, protocol_schema_source=None, expected_protocol_schema=None):
+            study_types=False, linked_types=False, protocol_schema_source=None, expected_protocol_schema=None):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -115,7 +115,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         linked_claim=linked_claim, linked_provider=linked_provider, linked_tree=linked_tree,
         provider_types=provider_types, owner_function_types=owner_function_types,
         owner_binding_types=owner_binding_types, claim_role_types=claim_role_types,
-        statement_types=statement_types, study_types=study_types,
+        statement_types=statement_types, study_types=study_types, linked_types=linked_types,
         protocol_schema_source=protocol_schema_source, expected_protocol_schema=expected_protocol_schema,
     )
 
@@ -1566,3 +1566,37 @@ def test_study_types_preparation_refuses_an_unbound_or_nonstr_schema(publication
         code += "_PIN"
     with pytest.raises(VerificationError, match=code):
         prepare(marker, files, study_types=True, protocol_schema_source=wrong, expected_protocol_schema=chosen)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-linked-types"])
+def test_linked_types_preparation_retains_symbol_names_and_owner_types(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    result, lean, originals = prepare(marker, files, linked_types=True, protocol_schema_source=_PROTOCOL_SOURCE,
+                                      expected_protocol_schema=raw_digest(_PROTOCOL_SOURCE))
+    lock = json.loads(files["module_lock"])
+    symbols = {entry["original_name"]: entry for entry in lock["symbols"]}
+    linked = result["expected_linked_types"]
+    comparison = symbols["Comparison"]["linked_name"]
+
+    assert result["format"] == ingress.LINKED_TYPES_RESULT
+    assert linked["provider_nominals"] == [symbols[name] for name in ("Relation", "Comparison", "Conjunction")]
+    assert linked["statement"]["owner_record"] == symbols["Separation"]
+    assert linked["statement"]["calls"][0] == {
+        "function": symbols["and"], "arguments": [comparison, comparison], "result": symbols["Conjunction"],
+    }
+    assert len(linked["owner_bindings"]) == len(linked["claim_inputs"]) == 4
+    assert linked["study"]["use"] == {"reference": "protocol", "field": "intended_use", "type": "String"}
+    assert [row["linked_index"] for row in result["retained_owner_declarations"]] == [*range(6, 17), 18]
+    assert originals[raw_digest(files["linked_positioned_ast"])] == files["linked_positioned_ast"]
+    assert originals[raw_digest(_PROTOCOL_SOURCE)] == _PROTOCOL_SOURCE
+    assert b"deriveOriginalW39LinkedTypes defaultLimits providerBytes original packet" in lean
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-linked-types"])
+def test_linked_types_preparation_requires_the_separately_selected_schema(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_PROTOCOL_SCHEMA_SELECTION"):
+        prepare(marker, files, linked_types=True)

@@ -70,6 +70,8 @@ STATEMENT_TYPES_RESULT = "geolean-w39-imported-statement-types-preparation/1"
 STATEMENT_TYPES_MARKER = "imported-statement-types-preparation.json"
 STUDY_TYPES_RESULT = "geolean-w39-study-property-types-preparation/1"
 STUDY_TYPES_MARKER = "study-property-types-preparation.json"
+LINKED_TYPES_RESULT = "geolean-w39-linked-types-preparation/1"
+LINKED_TYPES_MARKER = "linked-types-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -1604,9 +1606,9 @@ def _retained_owner_declarations(original, linked_ast, provider_count, root_coun
     return retained
 
 
-def _render_linked_tree(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
-                        provider, enum, records, functions, lock, rows, symbols, linked_claim,
-                        linked_provider, retained):
+def _render_linked_tree_prefix(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+                               provider, enum, records, functions, lock, rows, symbols, linked_claim,
+                               linked_provider, retained):
     prefix = _render_symbol_lock_prefix(
         prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
         provider, enum, records, functions, lock, rows, symbols,
@@ -1614,7 +1616,7 @@ def _render_linked_tree(prefix, call_binding, equality_binding, conjunction_bind
     provider_term = _provider_projection_term(linked_provider, len(provider))
     originals = ",\n  ".join(json.dumps(source.decode("ascii")) for _, _, source, _ in retained)
     linked = ",\n  ".join(json.dumps(target.decode("ascii")) for _, _, _, target in retained)
-    return (prefix + f'''private def linkedProvider : PositionedLogicProvider :=
+    return prefix + f'''private def linkedProvider : PositionedLogicProvider :=
   {provider_term}
 
 private def selectedClaim : PositionedScientificBlock :=
@@ -1626,7 +1628,11 @@ private def originalOwnerDeclarations : List String := [
 private def linkedOwnerDeclarations : List String := [
   {linked}]
 
-theorem original_linked_tree :
+'''
+
+
+def _render_linked_tree(*tree_inputs):
+    return (_render_linked_tree_prefix(*tree_inputs) + '''theorem original_linked_tree :
     checkOriginalW39LinkedTree defaultLimits providerBytes original packet provider linkedProvider earlier inputs
       claim study selectedClaim originalOwnerDeclarations linkedOwnerDeclarations = true := by
   decide +kernel
@@ -1637,6 +1643,95 @@ end GeoLean.W39PublishedLinkedTree
 ''').encode("utf-8")
 
 
+def _expected_linked_types(symbols):
+    provider = {row["original_name"]: row for row in symbols[0]}
+    require(all(name in provider for name in ("Relation", "Comparison", "Conjunction")), _LINKED_TREE_CODE)
+    statement = _expected_statement_types(symbols)
+
+    def linked(name):
+        return name if name == "Rational" else provider[name]["linked_name"]
+
+    for call in statement["calls"]:
+        call["arguments"] = list(map(linked, call["arguments"]))
+    return {
+        "provider_nominals": [provider[name] for name in ("Relation", "Comparison", "Conjunction")],
+        "provider_returns": [
+            {"function": linked(name), "arguments": list(map(linked, arguments)), "result": linked(result)}
+            for name, arguments, result in _PROVIDER_RETURN_TYPES
+        ],
+        "statement": statement,
+        "owner_functions": [
+            {"function": name, "parameter": parameter, "result": result}
+            for name, parameter, result in _OWNER_FUNCTION_TYPES
+        ],
+        "owner_bindings": [{"binding": name, "type": type_name} for name, type_name in _OWNER_BINDING_TYPES],
+        "claim_inputs": [{"input": name, "type": type_name} for name, type_name in _CLAIM_INPUT_TYPES],
+        "claim_roles": [
+            {"property": name, "reference": reference, "type": type_name}
+            for name, reference, type_name in _CLAIM_ROLE_TYPES
+        ],
+        "study": _STUDY_PROPERTY_TYPES,
+    }
+
+
+def _render_linked_types(tree_inputs, expected, protocol_excerpt):
+    prefix = _render_linked_tree_prefix(*tree_inputs)
+
+    def symbol(row):
+        return _symbol_term(row, _LINKED_TREE_CODE)
+
+    enum = expected["provider_nominals"][0]["linked_name"]
+
+    def type_term(name):
+        if name == "Rational":
+            return ".rational"
+        tag = ".enumeration" if name == enum else ".record"
+        return f"{tag} {json.dumps(name)}"
+
+    def arguments(values):
+        return "[" + ", ".join(map(type_term, values)) + "]"
+
+    def tuple_terms(rows, opening, closing):
+        return ", ".join(opening + ", ".join(map(json.dumps, row)) + closing for row in rows)
+
+    nominals = ", ".join(map(symbol, expected["provider_nominals"]))
+    returns = ",\n     ".join(
+        f'⟨{json.dumps(row["function"])}, {arguments(row["arguments"])}, {type_term(row["result"])}⟩'
+        for row in expected["provider_returns"]
+    )
+    owner = symbol(expected["statement"]["owner_record"])
+    calls = ",\n      ".join(
+        f'⟨{symbol(row["function"])}, {arguments(row["arguments"])}, {symbol(row["result"])}⟩'
+        for row in expected["statement"]["calls"]
+    )
+    owner_functions = tuple_terms(_OWNER_FUNCTION_TYPES, "⟨", "⟩")
+    owner_bindings = tuple_terms(_OWNER_BINDING_TYPES, "(", ")")
+    claim_inputs = tuple_terms(_CLAIM_INPUT_TYPES, "(", ")")
+    claim_roles = tuple_terms(_CLAIM_ROLE_TYPES, "⟨", "⟩")
+    return (prefix + f'''private def protocolSchema : List UInt8 := [{", ".join(map(str, protocol_excerpt))}]
+
+private def expectedTypes : LinkedRelativityTyping :=
+  ⟨[{nominals}],
+   [{returns}],
+   ⟨{owner}, [
+      {calls}]⟩,
+   [{owner_functions}],
+   [{owner_bindings}],
+   ⟨[{claim_inputs}], [{claim_roles}]⟩,
+   ⟨"assurance_plan", "AssurancePlan", 0, ["invariance"], "protocol", "intended_use", "String",
+     "relativity-invariant"⟩⟩
+
+theorem original_linked_types :
+    deriveOriginalW39LinkedTypes defaultLimits providerBytes original packet provider linkedProvider earlier inputs
+      claim study selectedClaim protocolSchema originalOwnerDeclarations linkedOwnerDeclarations = some expectedTypes := by
+  decide +kernel
+
+#print axioms original_linked_types
+
+end GeoLean.W39PublishedLinkedTypes
+''').encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
@@ -1644,14 +1739,15 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                         provider_enum=False, provider_records=False, provider_functions=False, provider_links=False,
                         symbol_lock=False, linked_claim=False, linked_provider=False, linked_tree=False,
                         provider_types=False, owner_function_types=False, owner_binding_types=False,
-                        claim_role_types=False, statement_types=False, study_types=False,
+                        claim_role_types=False, statement_types=False, study_types=False, linked_types=False,
                         protocol_schema_source=None, expected_protocol_schema=None):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
                  evidence_inputs, claim, study, provider_enum, provider_records, provider_functions,
                  provider_links, symbol_lock, linked_claim, linked_provider, linked_tree, provider_types,
-                 owner_function_types, owner_binding_types, claim_role_types, statement_types, study_types)) <= 1,
+                 owner_function_types, owner_binding_types, claim_role_types, statement_types, study_types,
+                 linked_types)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1674,22 +1770,23 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     identity = _request_scope(marker, files)
     _selection_scope(marker, files)
     rows, lock = _module_material(marker, files, identity)
-    span, body_start, declarations = _expected_import(files, rows[1], identity, require_canonical=linked_tree)
+    span, body_start, declarations = _expected_import(files, rows[1], identity, require_canonical=linked_tree or linked_types)
     provider_ast = linked_ast = None
     if marker["format"] == LINKED_PUBLICATION:
         provider_ast, linked_ast = _check_link_projections(files, rows, lock)
     require(not linked_claim or linked_ast is not None, _LINKED_CLAIM_CODE)
     require(not linked_provider or linked_ast is not None, _LINKED_PROVIDER_CODE)
-    require(not linked_tree or linked_ast is not None, _LINKED_TREE_CODE)
+    require(not (linked_tree or linked_types) or linked_ast is not None, _LINKED_TREE_CODE)
     require(not provider_types or provider_ast is not None, _PROVIDER_TYPES_CODE)
     require(not (statement_types or study_types) or provider_ast is not None, _STATEMENT_TYPES_CODE)
-    require(study_types == (protocol_schema_source is not None) == (expected_protocol_schema is not None),
+    schema_needed = study_types or linked_types
+    require(schema_needed == (protocol_schema_source is not None) == (expected_protocol_schema is not None),
             _PROTOCOL_SCHEMA_CODE + "_SELECTION")
-    if study_types:
+    if schema_needed:
         protocol_excerpt, protocol_material = _protocol_schema_material(protocol_schema_source, expected_protocol_schema)
         stored[expected_protocol_schema] = protocol_schema_source
         stored[raw_digest(protocol_excerpt)] = protocol_excerpt
-    prepare_symbol_lock = symbol_lock or linked_claim or linked_tree or statement_types or study_types
+    prepare_symbol_lock = symbol_lock or linked_claim or linked_tree or statement_types or schema_needed
     prepare_study = study or prepare_symbol_lock
     prepare_claim = claim or prepare_study or provider_links or claim_role_types
     prepare_inputs = evidence_inputs or prepare_claim
@@ -1832,12 +1929,14 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                                 provider = files["logic_source"]
                                                 symbols = _selected_symbol_lock(lock, *rows)
                                                 namespace = "GeoLean.W39PublishedSymbolLock"
-                                                if linked_tree or statement_types or study_types:
+                                                if linked_tree or statement_types or schema_needed:
                                                     namespace = "GeoLean.W39PublishedStudyTypes"
                                                     if linked_tree:
                                                         namespace = "GeoLean.W39PublishedLinkedTree"
                                                     elif statement_types:
                                                         namespace = "GeoLean.W39PublishedStatementTypes"
+                                                    elif linked_types:
+                                                        namespace = "GeoLean.W39PublishedLinkedTypes"
                                                     provider_projection = _project_provider_declarations(
                                                         provider_ast["declarations"], len(provider),
                                                     )
@@ -1881,12 +1980,12 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                                         source_provider_projection=provider_projection,
                                                         declarations=["GeoLean.W39PublishedStatementTypes.original_imported_statement_types"],
                                                     )
-                                                elif linked_claim or linked_tree:
+                                                elif linked_claim or linked_tree or linked_types:
                                                     linked_block, linked_term = _expected_linked_claim(
                                                         linked_ast, symbols[1], source_size, inputs[-1]["span"]["end"],
                                                     )
                                                     scoped["expected_linked_claim"] = linked_block
-                                                    if linked_tree:
+                                                    if linked_tree or linked_types:
                                                         provider_count = len(symbols[0])
                                                         linked_provider_projection = _project_provider_declarations(
                                                             linked_ast["declarations"][:provider_count], len(provider),
@@ -1894,19 +1993,33 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                                         retained = _retained_owner_declarations(
                                                             declarations, linked_ast, provider_count, len(symbols[1]),
                                                         )
-                                                        source = _render_linked_tree(
+                                                        tree_inputs = (
                                                             *render_inputs, linked_term, linked_provider_projection, retained,
                                                         )
                                                         scoped.update(
-                                                            format=LINKED_TREE_RESULT, status="PREPARED_LINKED_TREE_PROOF",
                                                             source_provider_projection=provider_projection,
                                                             expected_linked_provider=linked_provider_projection,
                                                             retained_owner_declarations=[
                                                                 {"linked_index": index, "name": name, **_index(raw)}
                                                                 for index, name, raw, _ in retained
                                                             ],
-                                                            declarations=["GeoLean.W39PublishedLinkedTree.original_linked_tree"],
                                                         )
+                                                        if linked_types:
+                                                            expected = _expected_linked_types(symbols)
+                                                            source = _render_linked_types(tree_inputs, expected, protocol_excerpt)
+                                                            scoped.update(
+                                                                format=LINKED_TYPES_RESULT,
+                                                                status="PREPARED_LINKED_TYPES_PROOF",
+                                                                protocol_schema=protocol_material,
+                                                                expected_linked_types=expected,
+                                                                declarations=["GeoLean.W39PublishedLinkedTypes.original_linked_types"],
+                                                            )
+                                                        else:
+                                                            source = _render_linked_tree(*tree_inputs)
+                                                            scoped.update(
+                                                                format=LINKED_TREE_RESULT, status="PREPARED_LINKED_TREE_PROOF",
+                                                                declarations=["GeoLean.W39PublishedLinkedTree.original_linked_tree"],
+                                                            )
                                                     else:
                                                         source = _render_linked_claim(*render_inputs, linked_term)
                                                         scoped.update(
@@ -2103,6 +2216,7 @@ def main(argv=None):
     proof.add_argument("--study-types", action="store_true", help="prepare original study property typing")
     parser.add_argument("--protocol-schema-source", type=Path, help="host-selected original ValidationProtocol source")
     parser.add_argument("--protocol-schema-sha256", help="independent SHA-256 pin for the original schema source")
+    proof.add_argument("--linked-types", action="store_true", help="prepare the complete selected v2 linked typing")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -2126,7 +2240,7 @@ def main(argv=None):
             linked_provider=args.linked_provider, linked_tree=args.linked_tree,
             provider_types=args.provider_types, owner_function_types=args.owner_function_types,
             owner_binding_types=args.owner_binding_types, claim_role_types=args.claim_role_types,
-            statement_types=args.statement_types, study_types=args.study_types,
+            statement_types=args.statement_types, study_types=args.study_types, linked_types=args.linked_types,
             protocol_schema_source=protocol_source, expected_protocol_schema=args.protocol_schema_sha256,
         )
         marker = canonical(result, _LIMITS)
@@ -2138,7 +2252,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.study_types:
+            if args.linked_types:
+                source_name, marker_name = "LinkedTypesInput.lean", LINKED_TYPES_MARKER
+            elif args.study_types:
                 source_name, marker_name = "StudyPropertyTypesInput.lean", STUDY_TYPES_MARKER
             elif args.statement_types:
                 source_name, marker_name = "ImportedStatementTypesInput.lean", STATEMENT_TYPES_MARKER
