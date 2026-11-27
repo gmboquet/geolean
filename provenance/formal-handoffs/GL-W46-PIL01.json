@@ -1,0 +1,483 @@
+{
+  "format": "geolean-scoped-formal-handoff/1",
+  "task": "GL-W46-PIL01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W46-PIL01",
+  "status": "published_scoped_linux",
+  "candidate_revision": "8e980d4aeb6158627c54f08e691e4e042c422969",
+  "scope": "Given the independently selected nondetect observation relation and signed residual band, the checked affine instrument response puts the nonnegative physical concentration in the exact original inverse range. A favorable verdict bounds the actual concentration and meets the original useful-width criterion. A strict adverse verdict follows from the original lower bound.",
+  "premises": [
+    "Independently selected observation relation, signed residual bound and positive response coefficient for one nonnegative quantity.",
+    "Exact original plan, released observation and specimen, support, instrument, calibration, analyte and clock roles or named refusal.",
+    "Prospective adoption, acquisition and availability on the stated clock and original registered cutoff."
+  ],
+  "originals": {
+    "request_format": "scicert-pilot-toxin-assay-request/1",
+    "scicert_development_fixture": {
+      "bytes": 6286,
+      "path": "tests/fixtures/pilot_assay_originals.json",
+      "sha256": "sha256:3fee88cdbf6939767ef20c4d510ff2c79aa60d566675d6350e8981a83a0eab41",
+      "revision": "83b65cc07ef61e0b85176c539d2f91a49eb61860"
+    },
+    "role_originals": {
+      "plan": {
+        "path": "tests/fixtures/pilot_assay_calibration/plan.json",
+        "sha256": "sha256:df53b12e59c59a97e3fe5bbd820c545cf320296ca72fb1a3638bf2b3693973d9",
+        "bytes": 875
+      },
+      "reading": {
+        "path": "tests/fixtures/pilot_assay_calibration/nondetect.json",
+        "sha256": "sha256:ae759de5127c12f42060d5bb612866a651de191455dd1439f7615f2f4fc071d4",
+        "bytes": 901
+      },
+      "analyte": {
+        "path": "tests/fixtures/pilot_assay_calibration/analyte.json",
+        "sha256": "sha256:30c3b533ce2af1f580a4d31d6be20f591bdb88934b74fda8efde408c070642ce",
+        "bytes": 55
+      },
+      "calibration": {
+        "path": "tests/fixtures/pilot_assay_calibration/calibration.json",
+        "sha256": "sha256:e51f7bbae875c2f2ac06896f1b8f7cdc61a2b562288e7186f5576eb28f4adee2",
+        "bytes": 112
+      },
+      "clock": {
+        "path": "tests/fixtures/pilot_assay_calibration/clock.json",
+        "sha256": "sha256:ef83a45676f17a3d7f3c3c1fa596a9fb962c4a6990733d259c38915f9ee4deac",
+        "bytes": 61
+      },
+      "instrument": {
+        "path": "tests/fixtures/pilot_endpoint_risk/instrument-bloom.json",
+        "sha256": "sha256:982d3855e6fc6ae9d40760256f002b17228b64d6afe8b17da34a197c279ca55b",
+        "bytes": 49
+      },
+      "specimen": {
+        "path": "tests/fixtures/pilot_assay_calibration/specimen.json",
+        "sha256": "sha256:07aa976bcde54dc02930fb355e9c7e8cc302195d93841f01cf2f77afacdda154",
+        "bytes": 52
+      },
+      "support": {
+        "path": "tests/fixtures/pilot_assay_calibration/support.json",
+        "sha256": "sha256:5d6112965a35a4918747d0a845dcca835527639cd75868dea4e6c8f9dfa31172",
+        "bytes": 80
+      },
+      "late": {
+        "path": "tests/fixtures/pilot_assay_calibration/late-nondetect.json",
+        "sha256": "sha256:182ab600ab4904adf863156d71dde8ccb0f640046064ff46ce4dcd3fe44f1bf9",
+        "bytes": 901
+      }
+    },
+    "selected_role_receipt": {
+      "path": "selected-assay-host-roles.json",
+      "sha256": "sha256:97d83cf4b60c95ef3961a6a57991da5f7006bc886a12cf21701194c8cb2712b2",
+      "bytes": 2292
+    }
+  },
+  "formal": {
+    "module": "GeoLean.Validation.PilotAssayCalibration",
+    "source": {
+      "bytes": 13134,
+      "path": "lean/GeoLean/Validation/PilotAssayCalibration.lean",
+      "sha256": "sha256:b9c820d6b49250f7d7042388376ce63b75a7ff08679faa4bb929549ed8810c70"
+    },
+    "object": {
+      "bytes": 1275376,
+      "path": "output/objects/PilotAssayCalibration.olean",
+      "sha256": "sha256:fffa6bcf5e911eb0e6fc35784c5dd6f8bf3e3ec8596552dd9f28d969cf4b7ba3"
+    },
+    "exact_statements": {
+      "GeoLean.LatePilotAssayCalibrationFixture.late_original_keeps_acquisition": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "LatePilotAssayCalibration",
+        "statement": "GeoLean.LatePilotAssayCalibrationFixture.late_original_keeps_acquisition :\n  Option.map (fun original => (original.acquiredAt, original.availableAt))\n      (GeoLean.Wire.Fields.decodeBytes GeoLean.Validation.PilotAssayCalibration.decodeReading\n        GeoLean.LatePilotAssayCalibrationFixture.late✝.contents GeoLean.LatePilotAssayCalibrationFixture.limits✝) =\n    Option.some (110, 121)"
+      },
+      "GeoLean.LatePilotAssayCalibrationFixture.late_result_unavailable_by_cutoff": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "LatePilotAssayCalibration",
+        "statement": "GeoLean.LatePilotAssayCalibrationFixture.late_result_unavailable_by_cutoff :\n  GeoLean.LatePilotAssayCalibrationFixture.refusal✝ =\n    Option.some GeoLean.Validation.PilotAssayCalibration.Refusal.unavailable"
+      },
+      "GeoLean.PilotAssayCalibrationFixture.original_nondetect_within": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "OriginalPilotAssayCalibration",
+        "statement": "GeoLean.PilotAssayCalibrationFixture.original_nondetect_within :\n  GeoLean.PilotAssayCalibrationFixture.projection✝ =\n    Option.some ((0, 1 / 8), GeoLean.Validation.PilotAssayCalibration.Decision.within, 110, 115)"
+      },
+      "GeoLean.PilotAssayCalibrationFixture.original_physical_concentration_enclosed": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "OriginalPilotAssayCalibration",
+        "statement": "GeoLean.PilotAssayCalibrationFixture.original_physical_concentration_enclosed\n  (accepted :\n    GeoLean.Validation.PilotAssayCalibration.Checked GeoLean.PilotAssayCalibrationFixture.plan✝.measured\n      GeoLean.PilotAssayCalibrationFixture.reading✝.measured GeoLean.PilotAssayCalibrationFixture.plan✝¹\n      GeoLean.PilotAssayCalibrationFixture.reading✝¹ GeoLean.PilotAssayCalibrationFixture.limits✝)\n  (replayed : GeoLean.PilotAssayCalibrationFixture.checked✝ = Except.ok accepted) {concentration residual : ℝ}\n  (fits : GeoLean.Validation.PilotAssayCalibration.Fits (↑accepted.plan) (↑accepted.reading) concentration residual) :\n  concentration ∈ Set.Icc 0 (1 / 8)"
+      },
+      "GeoLean.SelectedPilotAssayOriginalsFixture.aliased_scope_roles": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "SelectedPilotAssayOriginals",
+        "statement": "GeoLean.SelectedPilotAssayOriginalsFixture.aliased_scope_roles :\n  GeoLean.SelectedPilotAssayOriginalsFixture.refusal✝\n      (GeoLean.Validation.PilotAssayCalibration.checkSelected\n        GeoLean.SelectedPilotAssayOriginalsFixture.selection✝.measured\n        GeoLean.SelectedPilotAssayOriginalsFixture.selection✝¹ GeoLean.SelectedPilotAssayOriginalsFixture.plan✝\n        GeoLean.SelectedPilotAssayOriginalsFixture.reading✝\n        (have __src := GeoLean.SelectedPilotAssayOriginalsFixture.originals✝;\n        { specimen := __src.specimen, support := __src.support, analyte := __src.analyte,\n          instrument := __src.instrument, calibration := GeoLean.SelectedPilotAssayOriginalsFixture.instrument✝,\n          clock := __src.clock })\n        GeoLean.SelectedPilotAssayOriginalsFixture.limits✝) =\n    Option.some GeoLean.Validation.PilotAssayCalibration.Refusal.roleAlias"
+      },
+      "GeoLean.SelectedPilotAssayOriginalsFixture.changed_scope_role": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "SelectedPilotAssayOriginals",
+        "statement": "GeoLean.SelectedPilotAssayOriginalsFixture.changed_scope_role :\n  GeoLean.SelectedPilotAssayOriginalsFixture.refusal✝\n      (GeoLean.Validation.PilotAssayCalibration.checkSelected\n        GeoLean.SelectedPilotAssayOriginalsFixture.selection✝.measured\n        GeoLean.SelectedPilotAssayOriginalsFixture.selection✝¹ GeoLean.SelectedPilotAssayOriginalsFixture.plan✝\n        GeoLean.SelectedPilotAssayOriginalsFixture.reading✝\n        (have __src := GeoLean.SelectedPilotAssayOriginalsFixture.originals✝;\n        { specimen := __src.specimen, support := __src.support, analyte := __src.analyte,\n          instrument := __src.instrument,\n          calibration :=\n            have __src := GeoLean.SelectedPilotAssayOriginalsFixture.calibration✝;\n            { contents := [], measured := __src.measured },\n          clock := __src.clock })\n        GeoLean.SelectedPilotAssayOriginalsFixture.limits✝) =\n    Option.some GeoLean.Validation.PilotAssayCalibration.Refusal.scopeOriginalMismatch"
+      },
+      "GeoLean.SelectedPilotAssayOriginalsFixture.changed_selection_bytes": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "SelectedPilotAssayOriginals",
+        "statement": "GeoLean.SelectedPilotAssayOriginalsFixture.changed_selection_bytes :\n  GeoLean.SelectedPilotAssayOriginalsFixture.refusal✝\n      (GeoLean.Validation.PilotAssayCalibration.checkSelected\n        GeoLean.SelectedPilotAssayOriginalsFixture.selection✝.measured\n        (have __src := GeoLean.SelectedPilotAssayOriginalsFixture.selection✝¹;\n        { contents := [], measured := __src.measured })\n        GeoLean.SelectedPilotAssayOriginalsFixture.plan✝ GeoLean.SelectedPilotAssayOriginalsFixture.reading✝\n        GeoLean.SelectedPilotAssayOriginalsFixture.originals✝ GeoLean.SelectedPilotAssayOriginalsFixture.limits✝) =\n    Option.some GeoLean.Validation.PilotAssayCalibration.Refusal.selectionOriginalMismatch"
+      },
+      "GeoLean.SelectedPilotAssayOriginalsFixture.selected_late_release": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "SelectedPilotAssayOriginals",
+        "statement": "GeoLean.SelectedPilotAssayOriginalsFixture.selected_late_release :\n  GeoLean.SelectedPilotAssayOriginalsFixture.refusal✝\n      (GeoLean.Validation.PilotAssayCalibration.checkSelected\n        GeoLean.SelectedPilotAssayOriginalsFixture.lateSelection✝.measured\n        GeoLean.SelectedPilotAssayOriginalsFixture.lateSelection✝¹ GeoLean.SelectedPilotAssayOriginalsFixture.plan✝\n        GeoLean.SelectedPilotAssayOriginalsFixture.late✝ GeoLean.SelectedPilotAssayOriginalsFixture.originals✝\n        GeoLean.SelectedPilotAssayOriginalsFixture.limits✝) =\n    Option.some GeoLean.Validation.PilotAssayCalibration.Refusal.unavailable"
+      },
+      "GeoLean.SelectedPilotAssayOriginalsFixture.selected_nondetect": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "SelectedPilotAssayOriginals",
+        "statement": "GeoLean.SelectedPilotAssayOriginalsFixture.selected_nondetect :\n  Option.map (fun result => ((↑result.nondetect.plan).band, (↑result.nondetect.plan).decision))\n      GeoLean.SelectedPilotAssayOriginalsFixture.received✝.toOption =\n    Option.some ((0, 1 / 8), GeoLean.Validation.PilotAssayCalibration.Decision.within)"
+      },
+      "GeoLean.Validation.PilotAssayCalibration.Checked.adverse_sound": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.Validation.PilotAssayCalibration",
+        "statement": "GeoLean.Validation.PilotAssayCalibration.Checked.adverse_sound {planPin readingPin : GeoLean.General.SourceIndex}\n  {planRaw readingRaw : GeoLean.Validation.SharedBiasOriginals.Document} {limits : GeoLean.Wire.Limits}\n  (checked : GeoLean.Validation.PilotAssayCalibration.Checked planPin readingPin planRaw readingRaw limits)\n  {concentration residual : ℝ}\n  (fits : GeoLean.Validation.PilotAssayCalibration.Fits (↑checked.plan) (↑checked.reading) concentration residual)\n  (decision : (↑checked.plan).decision = GeoLean.Validation.PilotAssayCalibration.Decision.adverse) :\n  ↑(↑checked.plan).concentrationLimit < concentration"
+      },
+      "GeoLean.Validation.PilotAssayCalibration.Checked.concentration_in_band": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.Validation.PilotAssayCalibration",
+        "statement": "GeoLean.Validation.PilotAssayCalibration.Checked.concentration_in_band\n  {planPin readingPin : GeoLean.General.SourceIndex}\n  {planRaw readingRaw : GeoLean.Validation.SharedBiasOriginals.Document} {limits : GeoLean.Wire.Limits}\n  (checked : GeoLean.Validation.PilotAssayCalibration.Checked planPin readingPin planRaw readingRaw limits)\n  {concentration residual : ℝ}\n  (fits : GeoLean.Validation.PilotAssayCalibration.Fits (↑checked.plan) (↑checked.reading) concentration residual) :\n  concentration ∈ Set.Icc ↑(↑checked.plan).band.1 ↑(↑checked.plan).band.2"
+      },
+      "GeoLean.Validation.PilotAssayCalibration.Checked.within_sound": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.Validation.PilotAssayCalibration",
+        "statement": "GeoLean.Validation.PilotAssayCalibration.Checked.within_sound {planPin readingPin : GeoLean.General.SourceIndex}\n  {planRaw readingRaw : GeoLean.Validation.SharedBiasOriginals.Document} {limits : GeoLean.Wire.Limits}\n  (checked : GeoLean.Validation.PilotAssayCalibration.Checked planPin readingPin planRaw readingRaw limits)\n  {concentration residual : ℝ}\n  (fits : GeoLean.Validation.PilotAssayCalibration.Fits (↑checked.plan) (↑checked.reading) concentration residual)\n  (decision : (↑checked.plan).decision = GeoLean.Validation.PilotAssayCalibration.Decision.within) :\n  concentration ≤ ↑(↑checked.plan).concentrationLimit ∧\n    (↑checked.plan).band.2 - (↑checked.plan).band.1 ≤ (↑checked.plan).maxWidth"
+      },
+      "GeoLean.Validation.PilotAssayCalibration.SelectedChecked.sourceContext": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.Validation.PilotAssayCalibration",
+        "statement": "GeoLean.Validation.PilotAssayCalibration.SelectedChecked.sourceContext {requestPin : GeoLean.General.SourceIndex}\n  {request planRaw readingRaw : GeoLean.Validation.SharedBiasOriginals.Document}\n  {originals : GeoLean.Validation.PilotAssayCalibration.ScopeOriginals} {limits : GeoLean.Wire.Limits}\n  (checked :\n    GeoLean.Validation.PilotAssayCalibration.SelectedChecked requestPin request planRaw readingRaw originals limits) :\n  (∃ value,\n      GeoLean.Wire.Grammar.ByteDocument request.contents value ∧\n        GeoLean.Wire.Grammar.Admissible limits request.contents value ∧\n          GeoLean.Validation.PilotAssayCalibration.decodeSelection value = Option.some ↑checked.selection) ∧\n    request.Binds requestPin ∧\n      planRaw.Binds (↑checked.selection).plan ∧\n        readingRaw.Binds (↑checked.selection).reading ∧\n          originals.Binds (↑checked.nondetect.plan).scope ∧\n            ([requestPin.digest, (↑checked.selection).plan.digest, (↑checked.selection).reading.digest] ++\n                originals.digests).Nodup"
+      }
+    }
+  },
+  "environment": {
+    "compiler": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "import_roles": {
+      "approved-library": 37,
+      "locally-compiled": 4,
+      "measured-binary-tcb": 4968
+    },
+    "kernel_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "manifest": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "platform": "Linux aarch64"
+  },
+  "upstream": {
+    "task": "GL-W38-A01-HANDOFF",
+    "published": {
+      "candidate": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+      "path": "release/formal-handoffs/GL-W38-A01/linux-statement-fuel-handoff.json",
+      "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e",
+      "revision": "c6f682468c4ee9fb7f41268279ed53199147d2dd"
+    },
+    "import_comparison": {
+      "path": "w38-a01-exact-comparison.json",
+      "sha256": "sha256:232d5ab430c8fcfe0e90944144d3eb1bd8fe2d85e8d62ee23e7f9e22f49f6e3c",
+      "bytes": 1316
+    },
+    "shared_imports": 4982,
+    "byte_identical_imports": 4981,
+    "shared_wire_modules": {
+      "GeoLean.Wire.Fields": {
+        "kind": "approved-library",
+        "object": {
+          "bytes": 263752,
+          "path": "project/.lake/build/lib/lean/GeoLean/Wire/Fields.olean",
+          "sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9"
+        },
+        "source": {
+          "bytes": 3511,
+          "path": "project/lean/GeoLean/Wire/Fields.lean",
+          "sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+        }
+      },
+      "GeoLean.Wire.RationalText": {
+        "kind": "approved-library",
+        "object": {
+          "bytes": 470280,
+          "path": "project/.lake/build/lib/lean/GeoLean/Wire/RationalText.olean",
+          "sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b"
+        },
+        "source": {
+          "bytes": 10001,
+          "path": "project/lean/GeoLean/Wire/RationalText.lean",
+          "sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+        }
+      },
+      "GeoLean.Wire.StrictJson": {
+        "kind": "approved-library",
+        "object": {
+          "bytes": 1163824,
+          "path": "project/.lake/build/lib/lean/GeoLean/Wire/StrictJson.olean",
+          "sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+        },
+        "source": {
+          "bytes": 8924,
+          "path": "project/lean/GeoLean/Wire/StrictJson.lean",
+          "sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+        }
+      }
+    },
+    "remaining_difference": {
+      "GeoLean.Analysis": {
+        "observed": {
+          "object": {
+            "bytes": 221680,
+            "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+          },
+          "source": {
+            "bytes": 5512,
+            "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+          }
+        },
+        "published": {
+          "object": {
+            "bytes": 237856,
+            "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+          },
+          "source": {
+            "bytes": 6132,
+            "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+          }
+        }
+      }
+    },
+    "compatibility": "The measured common wire dependencies and exact interpretation used here agree. Analysis differs by the independent rational exponential lower-bound declaration. Each historical object tuple remains distinct and joint installed replay is still required."
+  },
+  "replay": {
+    "index": {
+      "path": "release/formal-handoffs/GL-W46-PIL01/linux-selected-assay-originals-status.json",
+      "sha256": "sha256:34dd5d3caf8561592432fc64dcff1ebbc2a5b78a8b401e3c8687647a0df4bb73",
+      "bytes": 7341,
+      "revision": "8e980d4aeb6158627c54f08e691e4e042c422969"
+    },
+    "archive": {
+      "bytes": 1158828,
+      "members": 46,
+      "path": "release/formal-handoffs/GL-W46-PIL01/linux-selected-assay-originals-evidence.tar.gz",
+      "sha256": "sha256:708de35dd5df36bda3c208341466d34a5fbeecfa6008863499c30f78de4265e7"
+    },
+    "methods": {
+      "bytes": 14283,
+      "path": "output/audit-receipt.json",
+      "sha256": "sha256:801a091ebd882e54632fe1d0b17ded8b139b2366351cccc0621f042898bc01a8"
+    },
+    "fixtures": {
+      "OriginalPilotAssayCalibration": {
+        "source": {
+          "path": "tests/lean/accept/OriginalPilotAssayCalibration.lean",
+          "sha256": "sha256:9b11f7ff6f719420bccee695114d8095157d03687e8d16e548c7866016adc5b6",
+          "bytes": 1966
+        },
+        "object": {
+          "path": "output/objects/OriginalPilotAssayCalibration.olean",
+          "sha256": "sha256:ea174404a35c9ab2ca215f2f97632c3ea08e62016e4f2bad7604fa0e68556ced",
+          "bytes": 115352
+        },
+        "diagnostics": {
+          "path": "output/OriginalPilotAssayCalibration.log",
+          "sha256": "sha256:4a63d29fd1932666b654866f59528997111bfffb6b8b8c6496263e8153bb17a2",
+          "bytes": 267
+        }
+      },
+      "LatePilotAssayCalibration": {
+        "source": {
+          "path": "tests/lean/accept/LatePilotAssayCalibration.lean",
+          "sha256": "sha256:573a775d21ef950de41835f6005a4540c8a661d573f0fab43770e9387511a010",
+          "bytes": 1388
+        },
+        "object": {
+          "path": "output/objects/LatePilotAssayCalibration.olean",
+          "sha256": "sha256:d77510e675d328d1ab952cf7b8d69a58f2481b0c1a30d7a05dc9d5bc2b599441",
+          "bytes": 78472
+        },
+        "diagnostics": {
+          "path": "output/LatePilotAssayCalibration.log",
+          "sha256": "sha256:fb24d12886aa5a56225d0234c14201cc52e374aa5d46de5056e34738e4620fc1",
+          "bytes": 274
+        }
+      },
+      "SelectedPilotAssayOriginals": {
+        "source": {
+          "path": "tests/lean/accept/SelectedPilotAssayOriginals.lean",
+          "sha256": "sha256:a2548ab26edadd2d46a25d4bd967c31c22ef6201023501a1a614d2dd36818507",
+          "bytes": 4760
+        },
+        "object": {
+          "path": "output/objects/SelectedPilotAssayOriginals.olean",
+          "sha256": "sha256:444a469be50b18fab5933a0068994462f30f290cbeb73ad16ffb612d83794a74",
+          "bytes": 153464
+        },
+        "diagnostics": {
+          "path": "output/SelectedPilotAssayOriginals.log",
+          "sha256": "sha256:fbcbe48813eb23d6b16fe423685aad34bace880b52641cfc4ae981418dbbd7b8",
+          "bytes": 634
+        }
+      }
+    },
+    "method_command": [
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-M",
+      "4096",
+      "--root=/var/tmp/geolean-pilot-assay.258qnTPa/output",
+      "-o",
+      "/var/tmp/geolean-pilot-assay.258qnTPa/output/PilotAssayMeasuredAudit.olean",
+      "/var/tmp/geolean-pilot-assay.258qnTPa/output/PilotAssayMeasuredAudit.lean"
+    ],
+    "fixture_command_script": {
+      "path": "replay-assay.sh",
+      "sha256": "sha256:dad75fde5d8ccb1e164d9ab3775560a2cd5a11f058e1040935b9a37f2f22e9fb",
+      "bytes": 2204
+    },
+    "resolved_import_inventory": {
+      "path": "output/observed-imports.json",
+      "sha256": "sha256:85564d76c3dc6caf0bebb5735b593416e4dbf861e1b4764cf034468c7067d897",
+      "bytes": 2637582
+    },
+    "measured_original_inputs": {
+      "path": "output/observed-inputs.sha256",
+      "sha256": "sha256:27f8c76c30754ccb133e416946d15727a6db30405ea52c49a72ca44d9d893470",
+      "bytes": 1418
+    },
+    "positive": {
+      "acquired_at": 110,
+      "adopted_at": 100,
+      "available_at": 115,
+      "band_ug_per_l": [
+        "0/1",
+        "1/8"
+      ],
+      "cutoff": 120,
+      "decision": "within"
+    },
+    "changed_originals": {
+      "availability_only_at_121": "unavailable",
+      "empty_request_under_original_pin": "selectionOriginalMismatch",
+      "instrument_aliased_into_calibration": "roleAlias",
+      "truncated_calibration_role": "scopeOriginalMismatch"
+    },
+    "registered_scope_audit": {
+      "path": "release/formal-handoffs/GL-W46-PIL01/local-pilot-assay-audit.json",
+      "sha256": "sha256:eda8664b8d700c12d80063099500b46bd02f05430282d05975cebe589ea01013",
+      "bytes": 11650,
+      "revision": "dd6682a9fbf8e9fb23d998e78b514443dcd9ff4a"
+    }
+  },
+  "pending_consumer": {
+    "gate": "IMPLEMENTATION-READY",
+    "remaining": [
+      "A lawful, independently signed adopted assay plan, calibrated instrument response and released observation from the same actual population and support.",
+      "Lab/custodian authority, independent partition lineage, actual collection and availability originals, residual uncertainty and physical applicability of the response.",
+      "Same-candidate installed artifact selection and reconciliation with the published W38 import lineage."
+    ],
+    "field_and_installed_qualification_established": false
+  },
+  "transport": "Retrieve the exact retained archive from the shared GeoLean workspace and verify the listed digests. A fresh clone needs the referenced local archive."
+}
