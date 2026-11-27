@@ -1,0 +1,284 @@
+{
+  "format": "geolean-task-source-handoff/1",
+  "task_id": "GL-W39-LANG01-CHANGE-04",
+  "status": "SCOPED_FOLLOWING_FUNCTION_HEADER_AND_ORIGINAL_CONTROLS_CHECKED",
+  "previous": {
+    "repository": "geolean",
+    "revision": "8d99f88da24655abf01d4b135e35a0d0c88a4686",
+    "path": "provenance/formal-handoffs/GL-W39-LANG01-CHANGE-03.json",
+    "bytes": 11138,
+    "sha256": "sha256:8a4c48e32876e4612503fe69b5e03b745ff694d8af438bc0a4e1a2478721ae5d"
+  },
+  "selected_original_source": {
+    "repository": "geolean",
+    "revision": "8d99f88da24655abf01d4b135e35a0d0c88a4686",
+    "path": "tests/fixtures/language_v1_original_imports/relativity.sci",
+    "bytes": 1356,
+    "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+  },
+  "selected_scicert_request": {
+    "repository": "scicert",
+    "revision": "adbbca023568ccf323a35b139e94b90a230e542c",
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG01.json",
+    "bytes": 6260,
+    "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+  },
+  "implementation_originals": [
+    {
+      "path": "lean/GeoLean/Language/V1/FunctionHeaderSource.lean",
+      "bytes": 2849,
+      "sha256": "sha256:a6a81556d53163eba48dc4e23fa03cb1ab460cf31de4204f492e382a8dd1cc34"
+    },
+    {
+      "path": "tools/prepare_scicert_syntax_publication.py",
+      "bytes": 24326,
+      "sha256": "sha256:3259316d1ef54bd0f3a21c85f1a9e7212e719f52685d957389c01287f9b04806"
+    },
+    {
+      "path": "tests/test_scicert_syntax_publication.py",
+      "bytes": 11644,
+      "sha256": "sha256:d64aed8bebf17e130bb36bf4fc7f5c12cc5b52d5e6c5581d2baad25540a19e4c"
+    },
+    {
+      "path": "tests/lean/accept/W39OriginalFunctionHeader.lean",
+      "bytes": 2721,
+      "sha256": "sha256:3ed45fd88a29377fc488bc6ac4cc8644ca290a5ddc7827d915ec453b89fe5ae1"
+    }
+  ],
+  "scope": {
+    "method": "GeoLean.Language.V1.FunctionHeaderSource.checkOriginalFollowingFunctionHeader",
+    "native_input": "Independently pinned W39 publication. The selected first record supplies the original post-record cursor and the exact local name used in both annotations. The raw host function body is a list and supplies no body span.",
+    "claim": "The next original nongeneric function header is boost with exactly one event parameter. Both named type annotations refer to the preceding Separation declaration. The checker verifies the original field and type positions, header through the result annotation, and the subsequent opening brace.",
+    "expected_projection": {
+      "name": "boost",
+      "parameter": {
+        "name": "event",
+        "span": {
+          "column": 10,
+          "end": 256,
+          "line": 8,
+          "start": 239
+        },
+        "type": {
+          "name": "Separation",
+          "span": {
+            "column": 17,
+            "end": 256,
+            "line": 8,
+            "start": 246
+          }
+        }
+      },
+      "result": {
+        "name": "Separation",
+        "span": {
+          "column": 32,
+          "end": 271,
+          "line": 8,
+          "start": 261
+        }
+      },
+      "span": {
+        "column": 1,
+        "end": 271,
+        "line": 8,
+        "start": 230
+      }
+    },
+    "authority_limit": "Host SHA-256 measurement remains a premise. The result covers the selected header syntax, positions and local type name only."
+  },
+  "consumer": {
+    "prepare": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_syntax_publication",
+      "--publication",
+      "<w39-syntax-originals.json>",
+      "--publication-sha256",
+      "<publication-pin>",
+      "--request-sha256",
+      "<selected-request-pin>",
+      "--first-function-header",
+      "--output",
+      "<output-dir>"
+    ],
+    "output": "FunctionHeaderInput.lean, function-header-preparation.json and selected original content store",
+    "replay": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "<output-dir>/FunctionHeaderInput.lean"
+    ],
+    "build": [
+      "lake",
+      "build",
+      "+GeoLean.Language.V1.FunctionHeaderSource"
+    ]
+  },
+  "observed_focused_checks": {
+    "compiler": {
+      "path": "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "lean_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "formal_method": {
+      "original": {
+        "path": "lean/GeoLean/Language/V1/FunctionHeaderSource.lean",
+        "bytes": 2849,
+        "sha256": "sha256:a6a81556d53163eba48dc4e23fa03cb1ab460cf31de4204f492e382a8dd1cc34"
+      },
+      "object": {
+        "path": "/private/tmp/geolean-w39-function-header.q4ZlKU/out/GeoLean/Language/V1/FunctionHeaderSource.olean",
+        "bytes": 331616,
+        "sha256": "sha256:0b598c867d6f6a1e8f87a604147c953bbabe297a640c44446d6e17fe2a5825f5"
+      },
+      "command": [
+        "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "/private/tmp/geolean-w39-function-header.q4ZlKU/lean",
+        "-o",
+        "/private/tmp/geolean-w39-function-header.q4ZlKU/out/GeoLean/Language/V1/FunctionHeaderSource.olean",
+        "/private/tmp/geolean-w39-function-header.q4ZlKU/lean/GeoLean/Language/V1/FunctionHeaderSource.lean"
+      ],
+      "log": {
+        "path": "/private/tmp/geolean-w39-function-header.q4ZlKU/methods.log",
+        "bytes": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "reused_dependency": {
+      "path": "/private/tmp/geolean-w39-record-source.19dx0a/out/GeoLean/Language/V1/RecordSource.olean",
+      "bytes": 210240,
+      "sha256": "sha256:92137bc0e07f5827bbc173f3d48a68a2544e5f64ce33793ee67b716377fdf2da"
+    },
+    "python": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_scicert_syntax_publication.py"
+      ],
+      "result": "Seven passed, including the header projection and refusal of a second parameter. The byte-only preparation of the earlier import and record modules reproduced their exact previous source digests."
+    },
+    "publication_fixture": {
+      "scope": "Local wrapper with independently derived positioned header around the exact recorded request and original source bytes. The installed SciCert publication has not been supplied.",
+      "publication_fixture_sha256": "sha256:ac2c526b9abbd80cf1982c321d1243e89cf410cd9a17bc81135597256fca2514",
+      "preparation": {
+        "path": "/private/tmp/geolean-w39-function-header.q4ZlKU/prepared/function-header-preparation.json",
+        "bytes": 3180,
+        "sha256": "sha256:9be7ad2156401550794e69ffc6cb25f5a287f27ab6ff9c8e0df789e8db229012"
+      },
+      "fixture_originals": {
+        "original_source": {
+          "bytes": 1356,
+          "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+        },
+        "proof_request": {
+          "bytes": 6260,
+          "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+        },
+        "logic_source": {
+          "bytes": 616,
+          "sha256": "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb"
+        },
+        "positioned_ast": {
+          "bytes": 1355,
+          "sha256": "sha256:de196f350f7fae1bbbf0f495907d1890e2a4845afe26fb45a58d5a0090488470"
+        },
+        "module_lock": {
+          "bytes": 1096,
+          "sha256": "sha256:e97a25c8a370ada69a9565a1a6c8c66e207ff00176785723e5b00613b889f439"
+        }
+      },
+      "command": [
+        "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "/private/tmp/geolean-w39-function-header.q4ZlKU/prepared",
+        "-o",
+        "/private/tmp/geolean-w39-function-header.q4ZlKU/out/FunctionHeaderInput.olean",
+        "/private/tmp/geolean-w39-function-header.q4ZlKU/prepared/FunctionHeaderInput.lean"
+      ],
+      "source": {
+        "path": "/private/tmp/geolean-w39-function-header.q4ZlKU/prepared/FunctionHeaderInput.lean",
+        "bytes": 7242,
+        "sha256": "sha256:c31370dd1268916323e7b3eaf15fccb788b9cd12a26f43b208d4b318fbaeb421"
+      },
+      "object": {
+        "path": "/private/tmp/geolean-w39-function-header.q4ZlKU/out/FunctionHeaderInput.olean",
+        "bytes": 1840816,
+        "sha256": "sha256:34e1c228f00d4634f91d5276c19950d4570f7cf42030c257d4265f2c35fc8213"
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w39-function-header.q4ZlKU/header-proof.log",
+        "bytes": 102,
+        "sha256": "sha256:f973217248bf611598e8372ff7a29e55ad0ef44fda78f180383095614a7beb18"
+      },
+      "axioms": {
+        "GeoLean.W39PublishedFunctionHeader.original_following_function_header": []
+      }
+    },
+    "original_byte_controls": {
+      "command": [
+        "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "/private/tmp/geolean-w39-function-header.q4ZlKU/tests/lean/accept",
+        "-o",
+        "/private/tmp/geolean-w39-function-header.q4ZlKU/out/W39OriginalFunctionHeader.olean",
+        "/private/tmp/geolean-w39-function-header.q4ZlKU/tests/lean/accept/W39OriginalFunctionHeader.lean"
+      ],
+      "source": {
+        "path": "tests/lean/accept/W39OriginalFunctionHeader.lean",
+        "bytes": 2721,
+        "sha256": "sha256:3ed45fd88a29377fc488bc6ac4cc8644ca290a5ddc7827d915ec453b89fe5ae1"
+      },
+      "object": {
+        "path": "/private/tmp/geolean-w39-function-header.q4ZlKU/out/W39OriginalFunctionHeader.olean",
+        "bytes": 107560,
+        "sha256": "sha256:be0c32ba7ba87e998e22ed756d636a589846a1457850347a3831f89bf4d3a23f"
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w39-function-header.q4ZlKU/header-control.log",
+        "bytes": 710,
+        "sha256": "sha256:dfe5bcd18f24ffd7569063fd1c1135cfc6fe35a05466a12fc112ba54d3215404"
+      },
+      "axioms": {
+        "GeoLean.W39OriginalFunctionHeaderFixture.original_boost_header": [],
+        "GeoLean.W39OriginalFunctionHeaderFixture.changed_function_name_refused": [],
+        "GeoLean.W39OriginalFunctionHeaderFixture.changed_parameter_name_refused": [],
+        "GeoLean.W39OriginalFunctionHeaderFixture.changed_parameter_type_refused": [],
+        "GeoLean.W39OriginalFunctionHeaderFixture.changed_result_type_refused": [],
+        "GeoLean.W39OriginalFunctionHeaderFixture.wrong_header_extent_refused": [],
+        "GeoLean.W39OriginalFunctionHeaderFixture.changed_body_opening_refused": []
+      },
+      "result": "The original header passes. Changed function or parameter names, either substituted annotation, a false header end and a changed original opening brace each return false."
+    }
+  },
+  "remaining": [
+    "Supply the independently adopted installed W39-LANG01-PUBLISH-INPUTS after the SciCert implementation gate, with the exact current original lock, request, provider, positioned AST and candidate identities.",
+    "Select the approved native environment and verify applicability of GL-W06-HANDOFF and GL-W07-A01-HANDOFF to the exact candidate before original-input replay and the GL-W39-LANG01-BIND-REQUEST release.",
+    "The boost body, following declarations, full AST, link and type correspondence, and separately adopted DF01 inputs are still required for the broader handoff."
+  ],
+  "continuation": {
+    "task_id": "GL-W39-LANG01-CHANGE-05",
+    "source": "lean/GeoLean/Language/V1/FunctionHeaderSource.lean",
+    "subgoal": "Use the checked cursor after the opening brace and existing expression grammar to match the original boost return record and its ordered fields and arithmetic expressions.",
+    "expected": "Retain exact original expression structure and spans. A changed arithmetic operator or swapped named output fields must fail the original-body comparison. Whole-module typing stays open."
+  }
+}
