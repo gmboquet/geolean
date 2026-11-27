@@ -8,17 +8,19 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from geolean.core import shared_study_coverage_native
+from geolean.core import coupled_coverage_handoff, owned_library, proof_environment, shared_study_coverage_native
 from geolean.core.budget import Budget, Limits
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError, require
 from geolean.core.lean_bridge import LeanInstallation
+from geolean.core.store import ContentStore
 from tools import replay_e2e_forward, replay_e2e_identification, replay_witnessed_campaign
 from tools.replay_fixed_campaign import verify_signature
 
 
 FORMAT = "scicert-e2e-statistical-coverage-original-publication/1"
 RELEASE_FORMAT = "scicert-w49-e2e-campaign-release/1"
+IMPORTS_FORMAT = "scicert-e2e-statistical-coverage-geolean-imports/2"
 REQUEST_TASK = "PROOF-REQUEST-E2E-STATISTICAL-COVERAGE"
 _CODE = "SCICERT_STATISTICAL_PUBLICATION"
 _MAX_ORIGINAL = 64 * 1024 * 1024
@@ -191,6 +193,50 @@ def prepare_campaign(publication, execution, authorize):
     return documents, witness, campaign
 
 
+def retain_return_imports(receipt, store, environment_path, compiler_path):
+    """Export the original owned cohort from this replay alongside its measured base."""
+    code = _CODE + "_RETAINED_IMPORTS"
+    early, completed = receipt["preflight"]["kernel_evidence"], receipt["kernel_evidence"]
+    checker = coupled_coverage_handoff.checker_identity(early)
+    cohort_pin = early["owned_library"]["manifest_sha256"]
+    require(coupled_coverage_handoff.checker_identity(completed) == checker
+            and completed["owned_library"]["manifest_sha256"] == cohort_pin, code)
+    raw = store.get_attachment(cohort_pin, max_bytes=owned_library.METADATA_LIMITS.bytes)
+    cohort = decode(raw, owned_library.METADATA_LIMITS)
+    binding = cohort["binding"]
+    require(raw == canonical(cohort, owned_library.METADATA_LIMITS)
+            and cohort["format"] == owned_library.FORMAT
+            and raw_digest(canonical(binding, owned_library.METADATA_LIMITS)) == checker["library_binding_sha256"]
+            and binding["base_environment"] == checker["environment_sha256"]
+            and all(binding[key] == checker[key] for key in ("compiler_sha256", "checker_build", "registry")), code)
+
+    modules = {}
+    for module in binding["modules"]:
+        source = binding["sources"][module]
+        obj = cohort["objects"][module]
+        require(early["method_sources"][owned_library.object_name(module).removesuffix(".olean") + ".lean"] == source
+                and 0 < obj["bytes"] <= _MAX_ORIGINAL, code, module)
+        store.get_attachment(source, max_bytes=owned_library.MAX_SOURCE_BYTES)
+        original = store.get_attachment(obj["sha256"], max_bytes=obj["bytes"])
+        require(len(original) == obj["bytes"], code, module)
+        modules[module] = {"source_sha256": source, "object_sha256": obj["sha256"]}
+    require(bool(modules), code)
+
+    environment = replay_witnessed_campaign.measured(
+        environment_path, checker["environment_sha256"], proof_environment.MAX_MANIFEST,
+    )
+    compiler = replay_witnessed_campaign.measured(compiler_path, checker["compiler_sha256"], _MAX_ORIGINAL)
+    store.put_attachment(environment)
+    store.put_attachment(compiler)
+    return canonical({
+        "format": IMPORTS_FORMAT,
+        "proof_environment_sha256": checker["environment_sha256"],
+        "compiler_sha256": checker["compiler_sha256"],
+        "owned_library_manifest_sha256": cohort_pin,
+        "modules": modules,
+    })
+
+
 def replay_publication(args):
     publication = read_publication(args.statistical_publication, args.statistical_publication_sha256,
                                    args.statistical_request_sha256)
@@ -203,16 +249,20 @@ def replay_publication(args):
     )
     require(forward_inventory["source_commit"] == publication.marker["source_commit"], _CODE + "_CANDIDATE")
     bundle = args.bundle.resolve()
-    installation = LeanInstallation(
-        bundle / "data/toolchain/bin/lean", bundle / "data/project/.lake/packages",
-        environment_root=bundle / "data", environment_manifest=bundle / "manifest.json",
-        expected_environment=args.expected, timeout=args.seconds, measure_compiler=True,
-    )
+    compiler, environment = bundle / "data/toolchain/bin/lean", bundle / "manifest.json"
     destination = args.destination.absolute()
     require(not destination.exists() and not destination.is_symlink(), _CODE + "_OUTPUT_EXISTS")
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".geolean-statistical-", dir=destination.parent) as directory:
-        output = Path(directory) / "replay"
+        staging = Path(directory)
+        output = staging / "replay"
+        store = ContentStore(staging / "store")
+        installation = LeanInstallation(
+            compiler, bundle / "data/project/.lake/packages",
+            environment_root=bundle / "data", environment_manifest=environment,
+            expected_environment=args.expected, timeout=args.seconds, measure_compiler=True,
+            artifact_directory=store.root,
+        )
         receipt = shared_study_coverage_native.replay_coupled(
             args.inverse_inventory, args.inverse_inventory_sha256, args.inverse_request_sha256,
             forward, forward_inventory["custody"], lambda execution, authorize: prepare_campaign(publication, execution, authorize),
@@ -220,6 +270,9 @@ def replay_publication(args):
             expected_identification=args.identification_sha256, forward_inventory=args.forward_inventory,
             expected_forward_inventory=args.forward_inventory_sha256,
         )
+        imports = retain_return_imports(receipt, store, environment, compiler)
+        (output / "imports.json").write_bytes(imports)
+        store.root.rename(output / "store")
         (output / "scicert-statistical-lineage.json").write_bytes(canonical({
             "format": "geolean-scicert-statistical-lineage/1", "publication_sha256": publication.sha256,
             "proof_request_sha256": args.statistical_request_sha256, "candidate": publication.marker["candidate"],
@@ -243,7 +296,8 @@ def main():
         receipt = replay_publication(args)
     except (VerificationError, OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"{error}\n")
-    print(json.dumps({"theorem": receipt["theorem"], "destination": str(args.destination)}))
+    print(json.dumps({"theorem": receipt["theorem"], "destination": str(args.destination),
+                      "import_inventory_sha256": raw_digest((args.destination / "imports.json").read_bytes())}))
 
 
 if __name__ == "__main__":
