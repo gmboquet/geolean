@@ -220,4 +220,82 @@ def checkOriginalW39LinkedClaim (limits : Limits) (providerBytes ownerBytes : Li
     ensure ((expected.zip linkedClaim.members).all sameScientificProperty)
   checked.isSome
 
+private def providerLinkedName (symbols : List Symbol) (name : String) : Option String :=
+  (symbols.find? (fun row => row.originalName == name)).map Symbol.linkedName
+
+private def rewriteProviderAnnotation (symbols : List Symbol)
+    (annotation : NamedAnnotation) : Option NamedAnnotation := do
+  if annotation.name == "Rational" then pure annotation
+  else
+    let linked ← providerLinkedName symbols annotation.name
+    pure { annotation with name := linked }
+
+private def rewriteProviderParameter (symbols : List Symbol)
+    (parameter : NamedParameter) : Option NamedParameter := do
+  let annotation ← rewriteProviderAnnotation symbols parameter.annotation
+  pure { parameter with annotation := annotation }
+
+private def rewriteProviderRecord (symbols : List Symbol)
+    (record : PositionedProviderRecord) : Option PositionedProviderRecord := do
+  let name ← providerLinkedName symbols record.name
+  let fields ← record.fields.mapM (rewriteProviderParameter symbols)
+  pure { record with name := name, fields := fields }
+
+private def rewriteConstructorArgument (symbols : List Symbol) : Expr → Option Expr
+  | .field span (.name _ "Relation") selector => do
+      let linked ← providerLinkedName symbols "Relation"
+      -- The qualified-path rewrite uses the whole original span for both nodes.
+      pure (.field span (.name span linked) selector)
+  | .name span name => some (.name span name)
+  | _ => none
+
+private def rewriteProviderReturn (symbols : List Symbol) : Expr → Option Expr
+  | .call span (.name calleeSpan constructor) argumentSpans argumentNames arguments => do
+      let callee ← providerLinkedName symbols constructor
+      let values ← arguments.mapM (rewriteConstructorArgument symbols)
+      pure (.call span (.name calleeSpan callee) argumentSpans argumentNames values)
+  | _ => none
+
+private def rewriteProviderFunction (symbols : List Symbol)
+    (function : PositionedProviderFunction) : Option PositionedProviderFunction := do
+  let name ← providerLinkedName symbols function.name
+  let parameters ← function.parameters.mapM (rewriteProviderParameter symbols)
+  let result ← rewriteProviderAnnotation symbols function.result
+  let value ← rewriteProviderReturn symbols function.body.statement.value
+  let body := { function.body with statement := { function.body.statement with value := value } }
+  pure { function with name := name, parameters := parameters, result := result, body := body }
+
+private def sameProviderEnum (expected actual : PositionedProviderEnum) : Bool :=
+  expected.name == actual.name && expected.location == actual.location &&
+    (expected.cases.map (fun branch => (branch.name, branch.location))) ==
+      (actual.cases.map (fun branch => (branch.name, branch.location)))
+
+private def sameProviderRecord (expected actual : PositionedProviderRecord) : Bool :=
+  expected.name == actual.name && expected.location == actual.location && expected.fields == actual.fields
+
+private def sameProviderFunction (pair : PositionedProviderFunction × PositionedProviderFunction) : Bool :=
+  let (expected, actual) := pair
+  expected.name == actual.name && expected.location == actual.location &&
+    expected.parameters == actual.parameters && expected.result == actual.result &&
+    expected.body.declaration == actual.body.declaration && expected.body.statement == actual.body.statement
+
+/-- Check the positioned provider projection against its original bytes, then
+compare its selected linked projection with the six original declaration
+rewrites. The host pins both projection documents and the module lock. -/
+def checkOriginalW39LinkedProvider (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (nodes : List ModuleNode) (source linked : PositionedLogicProvider) : Bool :=
+  let checked := do
+    checkProviderSource limits providerBytes ownerBytes nodes source
+    let provider ← nodes[0]?
+    let symbols := provider.symbols
+    let enumName ← providerLinkedName symbols source.relation.name
+    ensure (sameProviderEnum { source.relation with name := enumName } linked.relation)
+    let comparison ← rewriteProviderRecord symbols source.comparison
+    let conjunction ← rewriteProviderRecord symbols source.conjunction
+    ensure (sameProviderRecord comparison linked.comparison && sameProviderRecord conjunction linked.conjunction)
+    let functions ← source.functions.mapM (rewriteProviderFunction symbols)
+    ensure (functions.length == linked.functions.length)
+    ensure ((functions.zip linked.functions).all sameProviderFunction)
+  checked.isSome
+
 end GeoLean.Language.V1.ProviderFunctionSource

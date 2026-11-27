@@ -97,7 +97,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
-            provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False):
+            provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False, linked_provider=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -109,7 +109,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
         claim=claim, study=study, provider_enum=provider_enum, provider_records=provider_records,
         provider_functions=provider_functions, provider_links=provider_links, symbol_lock=symbol_lock,
-        linked_claim=linked_claim,
+        linked_claim=linked_claim, linked_provider=linked_provider,
     )
 
 
@@ -1212,3 +1212,95 @@ def test_linked_claim_preparation_requires_a_v2_projection(publication):
     with_local_complete_symbol_lock(marker, files)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_LINKED_CLAIM"):
         prepare(marker, files, linked_claim=True)
+
+
+def positioned_provider_fixture(source):
+    def declaration(kind, span, **fields):
+        return {"kind": kind, "fields": fields, "span": span}
+
+    def annotation(item):
+        return declaration("type", item["span"], name=item["name"], args=[])
+
+    def parameter(item):
+        return declaration("parameter", item["span"], name=item["name"], type=annotation(item["type"]))
+
+    enum = ingress._expected_provider_enum(source)
+    records = ingress._expected_provider_records(source, enum["span"]["end"])
+    functions = ingress._expected_provider_functions(source, records[-1]["span"]["end"])
+    cases = [declaration("case", item["span"], name=item["name"], types=[]) for item in enum["cases"]]
+    return [
+        declaration("enum", enum["span"], name=enum["name"], generics=[], cases=cases),
+        *(declaration("record", item["span"], name=item["name"], generics=[],
+                      members=[parameter(field) for field in item["fields"]]) for item in records),
+        *(declaration("function", item["body"]["declaration_span"], name=item["name"], generics=[],
+                      parameters=[parameter(field) for field in item["parameters"]], result=annotation(item["result"]),
+                      effects=["pure"], limit=None, body=[item["body"]["return_statement"]]) for item in functions),
+    ]
+
+
+def with_local_projected_linked_provider(marker, files):
+    """Build local positioned provider and linked trees for correspondence controls."""
+    with_local_projected_linked_claim(marker, files)
+    lock = json.loads(files["module_lock"])
+    renamed = {row["original_name"]: row["linked_name"] for row in lock["symbols"][:6]}
+    provider = json.loads(files["provider_positioned_ast"])
+    provider["declarations"] = positioned_provider_fixture(files["logic_source"])
+    files["provider_positioned_ast"] = canonical(provider)
+
+    selected = json.loads(files["provider_positioned_ast"])["declarations"]
+    for row in selected:
+        fields = row["fields"]
+        fields["name"] = renamed[fields["name"]]
+        if row["kind"] == "record":
+            for member in fields["members"]:
+                annotation = member["fields"]["type"]["fields"]
+                annotation["name"] = renamed.get(annotation["name"], annotation["name"])
+        if row["kind"] == "function":
+            for parameter in fields["parameters"]:
+                annotation = parameter["fields"]["type"]["fields"]
+                annotation["name"] = renamed.get(annotation["name"], annotation["name"])
+            result = fields["result"]["fields"]
+            result["name"] = renamed[result["name"]]
+            call = fields["body"][0]["fields"]["value"]["fields"]
+            callee = call["callee"]["fields"]
+            callee["name"] = renamed[callee["name"]]
+            case = call["arguments"][0]["fields"]["value"]
+            if case["kind"] == "field":
+                owner = case["fields"]["value"]
+                owner["fields"]["name"] = renamed[owner["fields"]["name"]]
+                owner["span"] = case["span"]
+    linked = json.loads(files["linked_positioned_ast"])
+    linked["declarations"][:6] = selected
+    files["linked_positioned_ast"] = canonical(linked)
+    lock["linked_ast_sha256"] = raw_digest(files["linked_positioned_ast"])
+    _select_fixture_lock(marker, files, lock)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-linked-provider"])
+def test_linked_provider_preparation_uses_both_v2_projections(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    result, lean, originals = prepare(marker, files, linked_provider=True)
+    assert result["format"] == ingress.LINKED_PROVIDER_RESULT
+    assert result["publication_format"] == ingress.LINKED_PUBLICATION
+    source = result["source_provider_projection"]
+    linked = result["expected_linked_provider"]
+    assert source["enum"]["name"] == "Relation"
+    assert linked["enum"]["name"] != source["enum"]["name"]
+    assert linked["enum"]["cases"] == source["enum"]["cases"]
+    assert [function["name"] for function in source["functions"]] == ["equal", "less", "and"]
+    values = linked["functions"][0]["body"]["return_statement"]["fields"]["value"]["fields"]
+    selector = values["arguments"][0]["fields"]["value"]
+    assert selector["fields"]["value"]["span"] == selector["span"]
+    for role in ("provider_positioned_ast", "linked_positioned_ast"):
+        assert originals[raw_digest(files[role])] == files[role]
+    assert b"checkOriginalW39LinkedProvider defaultLimits providerBytes ownerBytes nodes source linked" in lean
+    assert result["kernel_checked"] is result["full_module_lock_linking_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v1-only"])
+def test_linked_provider_preparation_requires_a_v2_projection(publication):
+    marker, files = publication
+    with_local_complete_symbol_lock(marker, files)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_LINKED_PROVIDER"):
+        prepare(marker, files, linked_provider=True)
