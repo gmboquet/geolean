@@ -46,6 +46,8 @@ PROVIDER_RECORDS_RESULT = "geolean-w39-original-provider-records-preparation/1"
 PROVIDER_RECORDS_MARKER = "provider-records-preparation.json"
 PROVIDER_FUNCTIONS_RESULT = "geolean-w39-original-provider-functions-preparation/1"
 PROVIDER_FUNCTIONS_MARKER = "provider-functions-preparation.json"
+PROVIDER_LINKS_RESULT = "geolean-w39-provider-claim-links-preparation/1"
+PROVIDER_LINKS_MARKER = "provider-claim-links-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -205,22 +207,23 @@ def _literal(value):
     return json.dumps(value)
 
 
-def _render(files, rows, span, body_start):
-    def node(row):
-        fields = {key: row[key] for key in ("name", "version", "source_sha256")}
-        module_pin = raw_digest(canonical({"format": "scicert-v1-module-identity/1", "language": "1.0", **fields}, _LIMITS))
-        edges = []
-        for item in row["imports"]:
-            edge = ", ".join(_literal(item[key]) for key in ("namespace", "name", "version"))
-            edges.append(f"⟨{edge}, {json.dumps(item['source_sha256'])}, 0⟩")
-        prefix = ", ".join(_literal(row[key]) for key in ("name", "version"))
-        return (f'⟨{prefix}, "1.0", {json.dumps(row["source_sha256"])}, {json.dumps(module_pin)}, '
-                f'{row["source_bytes"]}, [{", ".join(edges)}], []⟩')
+def _module_node_term(row, symbols=()):
+    fields = {key: row[key] for key in ("name", "version", "source_sha256")}
+    module_pin = raw_digest(canonical({"format": "scicert-v1-module-identity/1", "language": "1.0", **fields}, _LIMITS))
+    edges = []
+    for item in row["imports"]:
+        edge = ", ".join(_literal(item[key]) for key in ("namespace", "name", "version"))
+        edges.append(f"⟨{edge}, {json.dumps(item['source_sha256'])}, 0⟩")
+    prefix = ", ".join(_literal(row[key]) for key in ("name", "version"))
+    return (f'⟨{prefix}, "1.0", {json.dumps(row["source_sha256"])}, {json.dumps(module_pin)}, '
+            f'{row["source_bytes"]}, [{", ".join(edges)}], [{", ".join(symbols)}]⟩')
 
+
+def _render(files, rows, span, body_start):
     def bytes_value(role):
         return "[" + ", ".join(map(str, files[role])) + "]"
 
-    rendered_rows = ",\n  ".join(map(node, rows))
+    rendered_rows = ",\n  ".join(map(_module_node_term, rows))
     edge = rows[1]["imports"][0]
     location = ", ".join(str(span[key]) for key in ("start", "end", "line", "column"))
     return f'''import GeoLean.Language.V1.ImportSource
@@ -280,6 +283,7 @@ _STUDY_CODE = _CODE + "_POSITIONED_STUDY"
 _PROVIDER_ENUM_CODE = _CODE + "_POSITIONED_PROVIDER_ENUM"
 _PROVIDER_RECORDS_CODE = _CODE + "_POSITIONED_PROVIDER_RECORDS"
 _PROVIDER_FUNCTIONS_CODE = _CODE + "_POSITIONED_PROVIDER_FUNCTIONS"
+_PROVIDER_LINKS_CODE = _CODE + "_PROVIDER_LINK_TABLE"
 
 
 def _source_span(value, source_bytes, code):
@@ -1024,15 +1028,78 @@ end GeoLean.W39PublishedProviderFunctions
 ''').encode("utf-8")
 
 
+def _selected_provider_symbols(raw_lock, provider, owner):
+    code = _PROVIDER_LINKS_CODE
+    symbols = decode(raw_lock, _LIMITS)["symbols"]
+    require(len(symbols) >= 6, code)
+    for row in symbols[6:]:
+        require(type(row) is dict and row.get("module") == owner["name"], code)
+    result = []
+    for row in symbols[:6]:
+        _fields(row, ("module", "version", "source_sha256", "original_name", "linked_name", "kind", "span"), code)
+        require((row["module"], row["version"], row["source_sha256"]) ==
+                (provider["name"], provider["version"], provider["source_sha256"]), code)
+        _source_span(row["span"], provider["source_bytes"], code)
+        result.append(row)
+    return result
+
+
+def _provider_symbol_term(symbol):
+    code = _PROVIDER_LINKS_CODE
+    module = _literal(symbol["module"])
+    version = _literal(symbol["version"])
+    require(_pin(symbol["source_sha256"]), code)
+    digest = json.dumps(symbol["source_sha256"])
+    original = _name_term(symbol["original_name"], code)
+    linked = _name_term(symbol["linked_name"], code)
+    kind = _name_term(symbol["kind"], code)
+    positions = ", ".join(str(symbol["span"][key]) for key in ("start", "end", "line", "column"))
+    return f"⟨{module}, {version}, {digest}, {original}, {linked}, {kind}, {positions}⟩"
+
+
+def _expected_provider_links(source_sha256):
+    return [{"namespace": "logic", "name": name, "linked_name": f"__scl_import_{source_sha256[7:]}_{name}"}
+            for name in ("and", "equal", "less")]
+
+
+def _render_provider_links(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim,
+                           provider, enum, records, functions, rows, symbols, references):
+    prefix += ("open GeoLean.Language.V1.ClaimSource (PositionedScientificBlock)\n"
+               "open GeoLean.Language.V1.ModulesNative (ModuleNode)\n\n")
+    prefix = _render_claim_prefix(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim)
+    provider_node = _module_node_term(rows[0], [_provider_symbol_term(symbol) for symbol in symbols])
+    owner_node = _module_node_term(rows[1])
+    function_terms = [_provider_function_term(function, len(provider)) for function in functions]
+    references_term = ", ".join(_name_term(item["linked_name"], _PROVIDER_LINKS_CODE) for item in references)
+    return (prefix + f'''private def providerBytes : List UInt8 := [{", ".join(map(str, provider))}]
+
+private def provider : PositionedLogicProvider :=
+  ⟨{_provider_enum_term(enum)}, {_provider_record_term(records[0])}, {_provider_record_term(records[1])},
+    [{", ".join(function_terms)}]⟩
+
+private def nodes : List ModuleNode :=
+  [{provider_node}, {owner_node}]
+
+theorem original_provider_claim_links :
+    resolveOriginalProviderClaim defaultLimits providerBytes original nodes provider earlier inputs claim =
+      some [{references_term}] := by
+  decide +kernel
+
+#print axioms original_provider_claim_links
+
+end GeoLean.W39PublishedProviderLinks
+''').encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
                         conjunction_let=False, evidence_inputs=False, claim=False, study=False,
-                        provider_enum=False, provider_records=False, provider_functions=False):
+                        provider_enum=False, provider_records=False, provider_functions=False, provider_links=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
-                 evidence_inputs, claim, study, provider_enum, provider_records, provider_functions)) <= 1,
+                 evidence_inputs, claim, study, provider_enum, provider_records, provider_functions, provider_links)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1056,7 +1123,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    prepare_claim = claim or study
+    prepare_claim = claim or study or provider_links
     prepare_inputs = evidence_inputs or prepare_claim
     prepare_conjunction = conjunction_let or prepare_inputs
     prepare_equality = equality_let or prepare_conjunction
@@ -1140,7 +1207,27 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                             declarations[11], source_size, inputs[-1]["span"]["end"], "claim", _CLAIM_CODE,
                                         )
                                         scoped["expected_claim"] = claim_block
-                                        if study:
+                                        if provider_links:
+                                            provider = files["logic_source"]
+                                            enum = _expected_provider_enum(provider)
+                                            records = _expected_provider_records(provider, enum["span"]["end"])
+                                            functions = _expected_provider_functions(provider, records[-1]["span"]["end"])
+                                            symbols = _selected_provider_symbols(files["module_lock"], *rows)
+                                            references = _expected_provider_links(rows[0]["source_sha256"])
+                                            prefix = _render_typed_let_prefix(
+                                                owner_source, record, header, term, second_header, second_term, binding_term,
+                                                method="ProviderFunctionSource", namespace="GeoLean.W39PublishedProviderLinks",
+                                            )
+                                            source = _render_provider_links(
+                                                prefix, call_term, equality_term, ordering_term, input_terms, claim_term,
+                                                provider, enum, records, functions, rows, symbols, references,
+                                            )
+                                            scoped.update(
+                                                format=PROVIDER_LINKS_RESULT, status="PREPARED_PROVIDER_LINKS_PROOF",
+                                                expected_provider_symbols=symbols, expected_qualified_references=references,
+                                                declarations=["GeoLean.W39PublishedProviderLinks.original_provider_claim_links"],
+                                            )
+                                        elif study:
                                             require(len(declarations) == 13, _STUDY_CODE)
                                             study_block, study_term = _expected_scientific_block(
                                                 declarations[12], source_size, claim_block["span"]["end"], "study", _STUDY_CODE,
@@ -1270,6 +1357,7 @@ def main(argv=None):
     proof.add_argument("--provider-enum", action="store_true", help="prepare the original logic provider enum")
     proof.add_argument("--provider-records", action="store_true", help="prepare the original logic provider records")
     proof.add_argument("--provider-functions", action="store_true", help="prepare the original provider functions through EOF")
+    proof.add_argument("--provider-links", action="store_true", help="prepare qualified claim links against the selected lock")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1286,7 +1374,7 @@ def main(argv=None):
             second_function=args.second_function, first_typed_let=args.first_typed_let, call_let=args.call_let,
             equality_let=args.equality_let, conjunction_let=args.conjunction_let, evidence_inputs=args.evidence_inputs,
             claim=args.claim, study=args.study, provider_enum=args.provider_enum,
-            provider_records=args.provider_records, provider_functions=args.provider_functions,
+            provider_records=args.provider_records, provider_functions=args.provider_functions, provider_links=args.provider_links,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1297,7 +1385,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.provider_functions:
+            if args.provider_links:
+                source_name, marker_name = "ProviderLinksInput.lean", PROVIDER_LINKS_MARKER
+            elif args.provider_functions:
                 source_name, marker_name = "ProviderFunctionsInput.lean", PROVIDER_FUNCTIONS_MARKER
             elif args.provider_records:
                 source_name, marker_name = "ProviderRecordsInput.lean", PROVIDER_RECORDS_MARKER
