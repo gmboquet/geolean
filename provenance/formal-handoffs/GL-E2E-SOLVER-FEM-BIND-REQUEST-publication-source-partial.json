@@ -17,6 +17,7 @@
   ],
   "previous_preflight": {
     "metadata_commit": "64658a4ede1f587e77a54e6d2b2986a37b1dd1f8",
+    "availability": "local release artifact",
     "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/registered-request-preflight.json",
     "bytes": 6732,
     "sha256": "sha256:7dbc48353885984575fb58342cca3f5840da5153298e639aca7c491d827ce34e"
@@ -47,13 +48,15 @@
       "GL-W41-A01-HANDOFF": {
         "bytes": 17902,
         "path": "release/formal-handoffs/GL-W41-A01/linux-requested-solver-handoff.json",
-        "revision": "d43f0f696bc98a614d0e8b69e78de03c1106ff26",
+        "metadata_commit": "d43f0f696bc98a614d0e8b69e78de03c1106ff26",
+        "availability": "local release artifact",
         "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a"
       },
       "GL-W42-A03-HANDOFF": {
         "bytes": 278628,
         "path": "release/formal-handoffs/GL-W42-A03/linux-refinement-qoi-handoff.json",
-        "revision": "c2557dc2527f8961b64ea9e1d3b874c3604b9156",
+        "metadata_commit": "c2557dc2527f8961b64ea9e1d3b874c3604b9156",
+        "availability": "local release artifact",
         "sha256": "sha256:d9152acb097d8567aa0157333e0da005f5a60d849c0bb63bcad2fe198df4942f"
       }
     },
