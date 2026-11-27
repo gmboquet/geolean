@@ -96,7 +96,8 @@ def publication(request):
 def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
-            evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False):
+            evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
+            provider_functions=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -107,6 +108,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
         equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
         claim=claim, study=study, provider_enum=provider_enum, provider_records=provider_records,
+        provider_functions=provider_functions,
     )
 
 
@@ -925,3 +927,37 @@ def test_provider_records_refuse_an_altered_named_annotation(publication):
     marker, files = publication
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_PROVIDER_RECORDS"):
         prepare(marker, files, provider_records=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["original-logic-provider"])
+def test_prepares_original_provider_functions_with_exact_constructor_shapes(publication):
+    marker, files = publication
+    result, lean, originals = prepare(marker, files, provider_functions=True)
+    assert result["format"] == ingress.PROVIDER_FUNCTIONS_RESULT
+    declarations = result["expected_provider_functions"]
+    assert [function["name"] for function in declarations] == ["equal", "less", "and"]
+    assert [function["result"]["name"] for function in declarations] == ["Comparison", "Comparison", "Conjunction"]
+    assert [[item["type"]["name"] for item in function["parameters"]] for function in declarations] == [
+        ["Rational", "Rational"], ["Rational", "Rational"], ["Comparison", "Comparison"],
+    ]
+    assert [(function["span"]["start"], function["body"]["declaration_span"]["end"]) for function in declarations] == [
+        (292, 403), (405, 514), (516, 615),
+    ]
+    calls = [function["body"]["return_statement"]["fields"]["value"]["fields"] for function in declarations]
+    assert [call["callee"]["fields"]["name"] for call in calls] == ["Comparison", "Comparison", "Conjunction"]
+    assert [call["arguments"][0]["fields"]["value"]["fields"]["name"] for call in calls[:2]] == ["Equal", "Less"]
+    assert [len(call["arguments"]) for call in calls] == [3, 3, 2]
+    assert b"checkOriginalProviderFunctions defaultLimits providerBytes relation comparison conjunction functions" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[result["roles"]["logic_source"]["sha256"]] == _PROVIDER.read_bytes()
+    assert result["kernel_checked"] is result["full_module_lock_linking_established"] is False
+
+
+@pytest.mark.parametrize(
+    "publication", [_PROVIDER.read_bytes().replace(b"Comparison(Relation.Equal, left, right)", b"Comparison(Relation.Less, left, right)", 1)],
+    indirect=True, ids=["substituted-provider-case"],
+)
+def test_provider_functions_refuse_an_altered_constructor_case(publication):
+    marker, files = publication
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_PROVIDER_FUNCTIONS"):
+        prepare(marker, files, provider_functions=True)
