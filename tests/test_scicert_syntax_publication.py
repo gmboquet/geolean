@@ -92,13 +92,13 @@ def publication():
     return marker, files
 
 
-def prepare(marker, files, *, override=None, request=None):
+def prepare(marker, files, *, override=None, request=None, first_record=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
     return ingress.prepare_publication(
         raw, expected_publication=raw_digest(raw), expected_request=request or raw_digest(files["proof_request"]),
-        original=lambda pin, size: originals[pin][:size + 1],
+        original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
     )
 
 
@@ -141,3 +141,51 @@ def test_refuses_a_republished_wrong_lock_or_import_span(publication):
     files["positioned_ast"] = canonical(ast)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_IMPORT"):
         prepare(marker, files)
+
+
+def record_projection():
+    def span(start, end, column):
+        return {"start": start, "end": end, "line": 7, "column": column}
+
+    def field(name, start, annotation_start, end, column):
+        return {
+            "kind": "parameter",
+            "fields": {
+                "name": name, "type": {"kind": "type", "fields": {"name": "Rational", "args": []},
+                                       "span": span(annotation_start, end, column + annotation_start - start)},
+            },
+            "span": span(start, end, column),
+        }
+
+    return {
+        "kind": "record",
+        "fields": {"name": "Separation", "generics": [],
+                   "members": [field("time", 195, 201, 209, 21), field("space", 211, 218, 226, 37)]},
+        "span": span(175, 229, 1),
+    }
+
+
+def test_prepares_record_with_all_selected_field_and_type_spans(publication):
+    marker, files = publication
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"][1] = record_projection()
+    files["positioned_ast"] = canonical(ast)
+    result, lean, _ = prepare(marker, files, first_record=True)
+    assert result["format"] == ingress.RECORD_RESULT
+    want = result["expected_first_record"]
+    assert want["name"] == "Separation"
+    assert [field["name"] for field in want["members"]] == ["time", "space"]
+    assert [field["type"]["span"]["start"] for field in want["members"]] == [201, 218]
+    assert b"checkOriginalFirstRecord defaultLimits original expected" in lean
+    assert b"original_owner_import" not in lean
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_record_scope_rejects_an_unadmitted_type_argument(publication):
+    marker, files = publication
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"][1] = record_projection()
+    ast["declarations"][1]["fields"]["members"][0]["fields"]["type"]["fields"]["args"] = ["unselected type"]
+    files["positioned_ast"] = canonical(ast)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_RECORD"):
+        prepare(marker, files, first_record=True)
