@@ -1,0 +1,1271 @@
+{
+  "format": "geolean-scoped-formal-handoff/1",
+  "task": "GL-W46-RSI03-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W46-RSI03",
+  "status": "published_scoped_linux",
+  "candidate_revision": "dd72fd3368829df5f340859700522119fd379499",
+  "scope": "Instantaneous Flooding R03 co-datum observation and discrepancy implications with exact synthetic original survey, prediction and release fixtures.",
+  "formal_interface": {
+    "module": "GeoLean.Validation.CoDatumFloodReplay",
+    "entrypoint": "GeoLean.Validation.CoDatumFloodObservation.replaySurvey",
+    "statements": {
+      "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodObservation",
+        "raw_statement_sha256": "sha256:3000619b7a0c93678e39b89b3b3974df510385cf11fd08dc152fcd7feee9d3db",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq {observed truth residual : GeoLean.Validation.CoDatumFloodObservation.Pair ℝ} {offset : ℝ} (joint : GeoLean.Validation.CoDatumFloodObservation.CoDatum observed truth residual offset) : truth.contrast = observed.contrast - residual.contrast"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodCensoring",
+        "raw_statement_sha256": "sha256:cc7c5ef32186c2cb68b8330f635d29d1d07fe4ab4fa50b9894a3dce6c7237ebc",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound (accepted : GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure) {observed truth residual : GeoLean.Validation.CoDatumFloodObservation.Pair ℝ} {offset : ℝ} (joint : GeoLean.Validation.CoDatumFloodObservation.CoDatum observed truth residual offset) (water : accepted.readings.water.Contains observed.water) (bed : accepted.readings.bed.Contains observed.bed) (contrast : residual.contrast ∈ GeoLean.Validation.SharedSystematicConsistency.realBand accepted.contrastResidual) : accepted.depth.Contains (GeoLean.Validation.CoDatumFloodObservation.physicalDepth truth)"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.missing_water": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodCensoring",
+        "raw_statement_sha256": "sha256:43d97067e4cf89c8092d701d0729ea7d010d7f1d93743b69d6be6fd9afc85409",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.missing_water (accepted : GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure) (missing : accepted.readings.water = GeoLean.Validation.CoDatumFloodObservation.Elevation.missing) : accepted.depth = { lower := 0, upper := none }"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodCovariance",
+        "raw_statement_sha256": "sha256:79ba517c6390341f9c70d4187303ea42807cacb26ebc98bf8ca181581fa0c8c0",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative (covariance : GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance) : 0 ≤ covariance.entries.variance"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodCovariance",
+        "raw_statement_sha256": "sha256:4df8077c0f5d8cc1bd166b5fc7287785665287e7858e7daa60464153f14dd170",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {law : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure law] {registered : GeoLean.Validation.CoDatumFloodObservation.ResidualCovariance} {residual : Ω → GeoLean.Validation.CoDatumFloodObservation.Pair ℝ} (interpreted : GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning registered residual law) (datum : Ω → ℝ) : ProbabilityTheory.variance (GeoLean.Validation.CoDatumFloodObservation.coDatumErrors residual datum).contrast law = ↑registered.variance"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodRisk",
+        "raw_statement_sha256": "sha256:d701ae0ba44f87ab9695222af3e9ea6e7a078fea77df59d46f1ff0e814b958fc",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {calibrations : List GeoLean.Validation.CoDatumFloodObservation.Calibration} {declared : GeoLean.Statistics.DependentRiskSource.Declaration} (matched : GeoLean.Validation.CoDatumFloodObservation.RiskMatches calibrations (some declared)) (law : GeoLean.Statistics.DependentRiskSource.Interpretation declared) (residual : GeoLean.Validation.CoDatumFloodObservation.Calibration → Ω → ℝ) (premises : ∀ row ∈ calibrations, row.BandPremise law.event (residual row)) : have success := (GeoLean.Statistics.DependentRiskSource.eventUnion law.event declared.uses)ᶜ; 1 - ↑declared.total ≤ law.law.real success ∧ ∀ world ∈ success, ∀ row ∈ calibrations, residual row world ∈ GeoLean.Validation.SharedSystematicConsistency.realBand row.residual"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.deterministic_residual_coverage": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodRisk",
+        "raw_statement_sha256": "sha256:1e9bb155c94e86d4b1fd0df8ce73b497e1a011c7cff3906a194abd483dbc7d41",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.deterministic_residual_coverage.{u_1} {Ω : Type u_1} {calibrations : List GeoLean.Validation.CoDatumFloodObservation.Calibration} (matched : GeoLean.Validation.CoDatumFloodObservation.RiskMatches calibrations none) (event : GeoLean.General.SourceIndex → Set Ω) (residual : GeoLean.Validation.CoDatumFloodObservation.Calibration → Ω → ℝ) (premises : ∀ row ∈ calibrations, row.BandPremise event (residual row)) (world : Ω) (row : GeoLean.Validation.CoDatumFloodObservation.Calibration) : row ∈ calibrations → residual row world ∈ GeoLean.Validation.SharedSystematicConsistency.realBand row.residual"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodIngress",
+        "raw_statement_sha256": "sha256:acac60bbdf706ca3421f30d9c47e6cbd6b8d1b45fc7dd081b6bb3f2ea346cb7a",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage {originals : GeoLean.Validation.CoDatumFloodObservation.PublicInputs} {limits : GeoLean.Wire.Limits} (checked : GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey originals limits) : originals.produced.Binds (↑checked.run.decoded).identity.output ∧ (↑checked.release.decoded).run = originals.runSelection.original ∧ (↑checked.release.decoded).scope = (↑checked.prediction.decoded).scope"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodReplay",
+        "raw_statement_sha256": "sha256:1992a16b9cca5076c3a66a89e03f9930dbfc12ca5288054d4e0a2f3e43657607",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} (rows : List GeoLean.Validation.CoDatumFloodObservation.PatchProjection) (supports : Fin rows.length → Set Ω) (domain : Set Ω) (cover : GeoLean.Validation.CoDatumFloodObservation.PatchCover μ supports domain fun i => (rows.get i).patch.area) (actual : Ω → ℝ) (measurable : Measurable actual) (threshold : ℚ) (bounds : ∀ (i : Fin rows.length), ∀ point ∈ supports i, (rows.get i).depth.Contains (actual point)) : μ.real (GeoLean.Validation.CoDatumFloodObservation.wetSupport domain actual threshold) ∈ GeoLean.Validation.SharedSystematicConsistency.realBand (GeoLean.Validation.CoDatumFloodObservation.projectedExtent rows threshold)"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodReplay",
+        "raw_statement_sha256": "sha256:86d657792aa9b643da18a53dddf79dbc9f433d0191cc5ec85d7ef2d8a8de11c7",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} (rows : List GeoLean.Validation.CoDatumFloodObservation.PatchProjection) (supports : Fin rows.length → Set Ω) (cell : Set Ω) (cover : GeoLean.Validation.CoDatumFloodObservation.PatchCover μ supports cell fun i => (rows.get i).patch.area) (actual : Ω → ℝ) (integrable : ∀ (i : Fin rows.length), MeasureTheory.IntegrableOn actual (supports i) μ) (positive : 0 < ∑ i, (rows.get i).patch.area) (bounds : ∀ (i : Fin rows.length), ∀ point ∈ supports i, (rows.get i).depth.Contains (actual point)) : (GeoLean.Validation.CoDatumFloodObservation.projectedMean rows).Contains ((∫ (point : Ω) in cell, actual point ∂μ) / μ.real cell)"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodReplay",
+        "raw_statement_sha256": "sha256:bcdcbe80381c9c9ebc5ebd72e10321c5264174096a267d86f441bbef7ae0839e",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound (comparison : GeoLean.Validation.CoDatumFloodObservation.Comparison) {prediction observed : ℝ} (model : prediction ∈ GeoLean.Validation.SharedSystematicConsistency.realBand comparison.prediction) (field : comparison.observed.Contains observed) (adverse : comparison.decision = GeoLean.Validation.RegisteredAllowanceCriteria.Decision.rejected) : ↑comparison.tolerance < |observed - prediction|"
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.Comparison.within_sound": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "owner": "GeoLean.Validation.CoDatumFloodReplay",
+        "raw_statement_sha256": "sha256:e60bebc7cea38745ec2c87f3299a46d5fc0339db01fa1b5ce944a64fcb5d3cd5",
+        "statement": "GeoLean.Validation.CoDatumFloodObservation.Comparison.within_sound (comparison : GeoLean.Validation.CoDatumFloodObservation.Comparison) {prediction observed : ℝ} (model : prediction ∈ GeoLean.Validation.SharedSystematicConsistency.realBand comparison.prediction) (field : comparison.observed.Contains observed) (within : comparison.decision = GeoLean.Validation.RegisteredAllowanceCriteria.Decision.within) : |observed - prediction| ≤ ↑comparison.tolerance"
+      }
+    },
+    "source_originals": {
+      "lean/GeoLean/Validation/CoDatumFloodCalibration.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodCalibration.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodCalibration.lean",
+        "bytes": 6042,
+        "sha256": "sha256:02ceb3382b75d55e6420565299ee7903c963ab7c418beed07b81bff4518b4584",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodCensoring.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodCensoring.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodCensoring.lean",
+        "bytes": 5163,
+        "sha256": "sha256:c20bca74d4ba8645d696cd7da47e1c60e93c462f0fc77a7b9506496a35e9545b",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodComparison.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodComparison.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodComparison.lean",
+        "bytes": 3875,
+        "sha256": "sha256:ec390d764ea64729708738a39e82727aa0a8af23542cab0068b4f24679e7f97e",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodCovariance.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodCovariance.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodCovariance.lean",
+        "bytes": 4085,
+        "sha256": "sha256:a2f19644a60eec87e90f23846eb4f4889b1e361683848349610e98403b4bdb2d",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodExtent.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodExtent.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodExtent.lean",
+        "bytes": 3270,
+        "sha256": "sha256:f3f3f639c41746a6c3ce6bda7fbeb1a078424c912aa1619bd6e0662f98a2500c",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodIngress.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodIngress.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodIngress.lean",
+        "bytes": 3003,
+        "sha256": "sha256:94d5f8843f0fd1a244064e26f06cbb45491f14fc05efff634c92d33b13c4a1e5",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodMean.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodMean.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodMean.lean",
+        "bytes": 4403,
+        "sha256": "sha256:9be1130fd0dc16fd34b072d8aa0738dc99133f1549823616dd345253e53590ab",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodMethod.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodMethod.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodMethod.lean",
+        "bytes": 6646,
+        "sha256": "sha256:f98f98ff7b2343b407e5ee2dbbe27e8a88e4f1390bd64d4cbf66f46e57250ba1",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodObservation.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodObservation.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodObservation.lean",
+        "bytes": 3242,
+        "sha256": "sha256:7ea137c7d2bc249f2d49de5524f03292c81918e99e2500a3a3e99fc5306ff0dc",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodPartition.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodPartition.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodPartition.lean",
+        "bytes": 4736,
+        "sha256": "sha256:d58fbb28793aefb34a2c6028be3cf271284ec50c0a53fa34ae434792cf08dab2",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodPlan.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodPlan.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodPlan.lean",
+        "bytes": 6110,
+        "sha256": "sha256:2c93844e0a5a92cd6b3a45e8bf30465130565a614ce65f1c131ad571361e6696",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodPrediction.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodPrediction.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodPrediction.lean",
+        "bytes": 4482,
+        "sha256": "sha256:f5926d79b534d5f5e94f84f180c350adbcb98cad60c4a419b63bb0bc193112b9",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodProjection.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodProjection.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodProjection.lean",
+        "bytes": 3917,
+        "sha256": "sha256:b1578895b9df3bcf438dff6ede57398e383d7292df12dc71f23f1d92d254af9e",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodReading.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodReading.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodReading.lean",
+        "bytes": 4977,
+        "sha256": "sha256:3403206f93453d7302efd36bb2ebf515ea723b9383318019630678208425036e",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodRelease.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodRelease.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodRelease.lean",
+        "bytes": 7275,
+        "sha256": "sha256:7a67d400f118524fdef51f2f13d3ca85babfe97369820a7b96686c14a30fd700",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodReplay.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodReplay.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodReplay.lean",
+        "bytes": 5613,
+        "sha256": "sha256:eb9cea4b8da184c2212b33094417e54e46cb84bd764233f75c0557b3ef6ff93d",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodRisk.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodRisk.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodRisk.lean",
+        "bytes": 3276,
+        "sha256": "sha256:76fd55209f6db90d31cacd8b29f3071e4c3314a250285611027c21084ed8f7d2",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodRun.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodRun.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodRun.lean",
+        "bytes": 4555,
+        "sha256": "sha256:0cb5ed9702f28abe4d8fdfea0cb49ed4ec5380d28b60ab09bbb3fc99e49f6a69",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      },
+      "lean/GeoLean/Validation/CoDatumFloodSupport.lean": {
+        "archive_member": "source/lean/GeoLean/Validation/CoDatumFloodSupport.lean",
+        "path": "lean/GeoLean/Validation/CoDatumFloodSupport.lean",
+        "bytes": 3143,
+        "sha256": "sha256:54cf773ece0c70c8b7fb8b052c5966a59babf2485e86ee484e0ba4a35f89ec8d",
+        "revision": "dd72fd3368829df5f340859700522119fd379499"
+      }
+    },
+    "premises": [
+      "Equal datum loading in the selected water/bed contrast and the actual same-time, same-support observation relation.",
+      "A selected signed contrast error enclosure; probability claims require a measurable probability model, per-block event bounds and the registered dependence conditions, or a deterministic all-outcome relation.",
+      "An adopted measurable partition with matching patch areas and pointwise actual depths inside the recorded enclosures. Cell means also require integrability and positive total area.",
+      "A prediction in its returned model enclosure and an actual field value in the replayed enclosure for each within or rejected implication."
+    ]
+  },
+  "environment": {
+    "compiler": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "manifest": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "network": {
+      "bytes": 341,
+      "path": "output/network.txt",
+      "sha256": "sha256:2b305bf0cb397e7a2cd44447cbae74ae391b90c35e1eb8315c25fea8dd78608a"
+    },
+    "platform": "Linux aarch64",
+    "approved_standalone_linux": {
+      "path": "release/formal-handoffs/GL-ENV-LINUX/linux-environment-handoff.json",
+      "bytes": 17378,
+      "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794",
+      "revision": "e3123d3a21695d845471cfe728f5b564afc36c39"
+    },
+    "resolved_imports": {
+      "bytes": 2648623,
+      "path": "output/w38-compatible/resolved-imports.json",
+      "sha256": "sha256:8d5ca4682367781e35d44da7f057a790948c52f76a7ce7eca9f4a777eb9cfae1"
+    }
+  },
+  "upstream": {
+    "handoff": {
+      "path": "release/formal-handoffs/GL-W38-A01/linux-statement-fuel-handoff.json",
+      "bytes": 58103,
+      "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e",
+      "revision": "c6f682468c4ee9fb7f41268279ed53199147d2dd"
+    },
+    "task": "GL-W38-A01-HANDOFF",
+    "shared_import_count": 4982,
+    "exact_matches": 4982,
+    "shared_import_reference": {
+      "bytes": 3708490,
+      "path": "output/w38-a01-resolved-imports.json",
+      "sha256": "sha256:af16dc275d90a3bad9d9931cee882bb1595a0b3e6b3e0e05a6fdf64f1adb26fd"
+    },
+    "compatible_analysis_owner": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46-rsi03.Kbni86uQ/source/lean",
+        "-o",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/source/.lake/build/lib/lean/GeoLean/Analysis.olean",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/source/lean/GeoLean/Analysis.lean"
+      ],
+      "diagnostics": {
+        "bytes": 0,
+        "path": "output/w38-compatible/Analysis-build.log",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit_code": 0,
+      "object": {
+        "bytes": 237856,
+        "path": "output/w38-compatible/Analysis-owner.olean",
+        "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+      },
+      "source": {
+        "bytes": 6132,
+        "path": "bridge/Analysis.lean",
+        "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+      }
+    }
+  },
+  "replay": {
+    "observed_replay_index": {
+      "path": "release/formal-handoffs/GL-W46-RSI03/linux-synthetic-codatum-status.json",
+      "bytes": 713598,
+      "sha256": "sha256:675b70230fa38b0daec5d7ca2c5d09adffb990b1db0c0046b28357986100d6d8",
+      "revision": "ac28d2e4dbec5c42c0e29b47878f57b117483891"
+    },
+    "observed_receipt": {
+      "bytes": 580300,
+      "path": "output/receipt.json",
+      "sha256": "sha256:cf170089099830e205e197e25781db98bfe604b6bba9fda596bd71421e64204f"
+    },
+    "retained_archive": {
+      "bytes": 9268405,
+      "path": "release/formal-handoffs/GL-W46-RSI03/linux-synthetic-codatum-evidence.tar.gz",
+      "sha256": "sha256:3ed54fca7bd23b32b202c4c93fd6cae9142195389bd9ab827a4e600b24b5f460"
+    },
+    "verified_regular_archive_members": 374,
+    "reconciled_standalone_audit": {
+      "path": "release/formal-handoffs/GL-W46-RSI03/linux-codatum-standalone-local-audit.json",
+      "bytes": 23394,
+      "sha256": "sha256:33f617838f3aa975a98bbd7fc4ba11010f2d368fef55f8b4cfc6eca590d7af95",
+      "revision": "0c04c66670301aed375694223c3cf53993fb25c6"
+    },
+    "prior_audit": {
+      "bytes": 61459,
+      "path": "release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-audit.json",
+      "revision": "cb89b67d7f628242a5881dcdc75e11b7e1d25170",
+      "sha256": "sha256:93257faf4c15a8aeb263ee672a8e0330658bfe411a18327c139894df900dde13",
+      "task": "GL-W46-RSI03-AUDIT"
+    },
+    "positive": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46-rsi03.Kbni86uQ/positive",
+        "-o",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/output/w38-compatible/positive.olean",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/positive/tests/lean/accept/CoDatumFloodReplay.lean"
+      ],
+      "diagnostics": {
+        "bytes": 1358,
+        "path": "output/w38-compatible/positive.log",
+        "sha256": "sha256:33ee470c3805f7fb100fede3d538380d15a60f29421b15ec1c267808987d498f"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object": {
+        "bytes": 511016,
+        "path": "output/w38-compatible/positive.olean",
+        "sha256": "sha256:91567367ee29bb8c5412b9de2fa6e692adb81570ab4fd67796d8f74cd3f6607e"
+      },
+      "source": {
+        "bytes": 12302,
+        "path": "positive/tests/lean/accept/CoDatumFloodReplay.lean",
+        "sha256": "sha256:011a061dcc65529adc0cf8b032eb890fbf8ede0c84df50fe49a17fb42c5220fd"
+      }
+    },
+    "adverse": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46-rsi03.Kbni86uQ/negative",
+        "-o",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/output/w38-compatible/negative.olean",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/negative/tests/lean/accept/CoDatumFloodReplay.lean"
+      ],
+      "diagnostics": {
+        "bytes": 1358,
+        "path": "output/w38-compatible/negative.log",
+        "sha256": "sha256:33ee470c3805f7fb100fede3d538380d15a60f29421b15ec1c267808987d498f"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object": {
+        "bytes": 745488,
+        "path": "output/w38-compatible/negative.olean",
+        "sha256": "sha256:7340b75165b0ca5fa038f159c0064354e193073187cff92d636f48d676c50ffb"
+      },
+      "source": {
+        "bytes": 22069,
+        "path": "negative/tests/lean/accept/CoDatumFloodReplay.lean",
+        "sha256": "sha256:32d74c63ea4247042a6ed7b2e1f21c5d42649dffd5dc508b0225cc2915d4f46b"
+      }
+    },
+    "native_probe": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46-rsi03.Kbni86uQ/output/w38-compatible/runtime-source",
+        "-o",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/output/w38-compatible/CoDatumFloodRuntime.olean",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/output/w38-compatible/runtime-source/tests/lean/accept/CoDatumFloodRuntime.lean"
+      ],
+      "diagnostics": {
+        "bytes": 1368,
+        "path": "output/w38-compatible/runtime.log",
+        "sha256": "sha256:6cd94e8e3354c5fcc7c6845b41e6eefeb681b96f1338a43a410b04e6c4438737"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object": {
+        "bytes": 745544,
+        "path": "output/w38-compatible/CoDatumFloodRuntime.olean",
+        "sha256": "sha256:fdb0236733773abca4540d8bf0b2b92a8d1578677b62e2f5c15691977e14fa63"
+      },
+      "source": {
+        "bytes": 22163,
+        "path": "output/w38-compatible/runtime-source/tests/lean/accept/CoDatumFloodRuntime.lean",
+        "sha256": "sha256:bfad32883ebb36696ede77c955f2facf495fa3a7e13a146d4eadbed6a7c984d8"
+      }
+    },
+    "named_audit": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46-rsi03.Kbni86uQ/output/w38-compatible",
+        "-o",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/output/w38-compatible/MeasuredCoDatumScope.olean",
+        "/var/tmp/geolean-w46-rsi03.Kbni86uQ/output/w38-compatible/MeasuredCoDatumScope.lean"
+      ],
+      "diagnostics": {
+        "bytes": 1051031,
+        "path": "output/w38-compatible/measured-source.log",
+        "sha256": "sha256:daa8e0a517c2f4f83e5ca301970a43e5f950822008f123bdf9cff2098126db13"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GeoLean.Validation.CoDatumFloodObservation.CalibrationBatch.complete": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedCalibration.originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedPartition.excluded_originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedPlan.cell_area": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedPrediction.measured_output": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedRun.original_clock": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.Comparison.within_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.DepthRange.missing_extent": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.DepthRange.rejection_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.DepthRange.wet_area_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.DepthRange.within_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.Enclosure.contrast_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.Enclosure.depth_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.missing_water": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PatchCover.cell_mean_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PatchCover.extent_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PatchProjection.depth_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.VerifiedReading.bound_original_scope": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.deterministic_residual_coverage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.discrepancy_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object": {
+        "bytes": 197216,
+        "path": "output/w38-compatible/MeasuredCoDatumScope.olean",
+        "sha256": "sha256:1d929f748755a9373a05e3b0c53311db750dfbe850d8f4d3dbbe6b80b8ebd2b1"
+      },
+      "source": {
+        "bytes": 11160,
+        "path": "output/w38-compatible/MeasuredCoDatumScope.lean",
+        "sha256": "sha256:e3351f0eea5cdf98811dd13d52cb81d71855c67fa088ebbd60ca48ced77f2b3a"
+      }
+    },
+    "scicert_original_fixture": {
+      "path": "tests/fixtures/codatum_survey_patch_originals.json",
+      "bytes": 29621,
+      "sha256": "sha256:42a5bb59872b87e858d06bf714dfca1d9f02d8b8739d155fa1ab5b032328f696",
+      "revision": "4afc604686a320e6ed759284cf98d57cdd19d8ec"
+    },
+    "exact_shared_originals": {
+      "positive": [
+        "positive/tests/fixtures/codatum_flood/calibration/dry.json",
+        "positive/tests/fixtures/codatum_flood/calibration/missing.json",
+        "positive/tests/fixtures/codatum_flood/calibration/wet.json",
+        "positive/tests/fixtures/codatum_flood/context/alpha-dry-water-key.json",
+        "positive/tests/fixtures/codatum_flood/context/alpha-dry.json",
+        "positive/tests/fixtures/codatum_flood/context/alpha-wet-water-key.json",
+        "positive/tests/fixtures/codatum_flood/context/alpha-wet.json",
+        "positive/tests/fixtures/codatum_flood/context/bed-instrument.json",
+        "positive/tests/fixtures/codatum_flood/context/beta-bed-key.json",
+        "positive/tests/fixtures/codatum_flood/context/beta-missing-water-key.json",
+        "positive/tests/fixtures/codatum_flood/context/beta-missing.json",
+        "positive/tests/fixtures/codatum_flood/context/candidate.json",
+        "positive/tests/fixtures/codatum_flood/context/clock.json",
+        "positive/tests/fixtures/codatum_flood/context/datum-study.json",
+        "positive/tests/fixtures/codatum_flood/context/datum.json",
+        "positive/tests/fixtures/codatum_flood/context/deterministic.json",
+        "positive/tests/fixtures/codatum_flood/context/environment.json",
+        "positive/tests/fixtures/codatum_flood/context/frame.json",
+        "positive/tests/fixtures/codatum_flood/context/implementation.json",
+        "positive/tests/fixtures/codatum_flood/context/joint-event.json",
+        "positive/tests/fixtures/codatum_flood/context/joint-law.json",
+        "positive/tests/fixtures/codatum_flood/context/marginal.json",
+        "positive/tests/fixtures/codatum_flood/context/mesh.json",
+        "positive/tests/fixtures/codatum_flood/context/model.json",
+        "positive/tests/fixtures/codatum_flood/context/observer-receipt.json",
+        "positive/tests/fixtures/codatum_flood/context/run-inputs.json",
+        "positive/tests/fixtures/codatum_flood/context/shared-bed-key.json",
+        "positive/tests/fixtures/codatum_flood/context/target-map.json",
+        "positive/tests/fixtures/codatum_flood/context/water-instrument.json",
+        "positive/tests/fixtures/codatum_flood/context/workload.json",
+        "positive/tests/fixtures/codatum_flood/public/method.json",
+        "positive/tests/fixtures/codatum_flood/public/partition.json",
+        "positive/tests/fixtures/codatum_flood/public/plan.json",
+        "positive/tests/fixtures/codatum_flood/public/prediction.json",
+        "positive/tests/fixtures/codatum_flood/public/release.json",
+        "positive/tests/fixtures/codatum_flood/public/run.json",
+        "positive/tests/fixtures/codatum_flood/released/beta-bed.json",
+        "positive/tests/fixtures/codatum_flood/released/dry-water.json",
+        "positive/tests/fixtures/codatum_flood/released/shared-bed.json",
+        "positive/tests/fixtures/codatum_flood/released/wet-water.json"
+      ],
+      "negative": [
+        "negative/tests/fixtures/codatum_flood/calibration/dry.json",
+        "negative/tests/fixtures/codatum_flood/calibration/missing.json",
+        "negative/tests/fixtures/codatum_flood/calibration/wet.json",
+        "negative/tests/fixtures/codatum_flood/context/alpha-dry-water-key.json",
+        "negative/tests/fixtures/codatum_flood/context/alpha-dry.json",
+        "negative/tests/fixtures/codatum_flood/context/alpha-wet-water-key.json",
+        "negative/tests/fixtures/codatum_flood/context/alpha-wet.json",
+        "negative/tests/fixtures/codatum_flood/context/bed-instrument.json",
+        "negative/tests/fixtures/codatum_flood/context/beta-bed-key.json",
+        "negative/tests/fixtures/codatum_flood/context/beta-missing-water-key.json",
+        "negative/tests/fixtures/codatum_flood/context/beta-missing.json",
+        "negative/tests/fixtures/codatum_flood/context/candidate.json",
+        "negative/tests/fixtures/codatum_flood/context/clock.json",
+        "negative/tests/fixtures/codatum_flood/context/datum-study.json",
+        "negative/tests/fixtures/codatum_flood/context/datum.json",
+        "negative/tests/fixtures/codatum_flood/context/deterministic.json",
+        "negative/tests/fixtures/codatum_flood/context/environment.json",
+        "negative/tests/fixtures/codatum_flood/context/frame.json",
+        "negative/tests/fixtures/codatum_flood/context/implementation.json",
+        "negative/tests/fixtures/codatum_flood/context/joint-event.json",
+        "negative/tests/fixtures/codatum_flood/context/joint-law.json",
+        "negative/tests/fixtures/codatum_flood/context/marginal.json",
+        "negative/tests/fixtures/codatum_flood/context/mesh.json",
+        "negative/tests/fixtures/codatum_flood/context/model.json",
+        "negative/tests/fixtures/codatum_flood/context/observer-receipt.json",
+        "negative/tests/fixtures/codatum_flood/context/run-inputs.json",
+        "negative/tests/fixtures/codatum_flood/context/shared-bed-key.json",
+        "negative/tests/fixtures/codatum_flood/context/target-map.json",
+        "negative/tests/fixtures/codatum_flood/context/water-instrument.json",
+        "negative/tests/fixtures/codatum_flood/context/workload.json",
+        "negative/tests/fixtures/codatum_flood/public/method.json",
+        "negative/tests/fixtures/codatum_flood/public/partition.json",
+        "negative/tests/fixtures/codatum_flood/public/plan.json",
+        "negative/tests/fixtures/codatum_flood/public/prediction.json",
+        "negative/tests/fixtures/codatum_flood/public/release.json",
+        "negative/tests/fixtures/codatum_flood/public/run.json",
+        "negative/tests/fixtures/codatum_flood/released/beta-bed.json",
+        "negative/tests/fixtures/codatum_flood/released/dry-water.json",
+        "negative/tests/fixtures/codatum_flood/released/shared-bed.json",
+        "negative/tests/fixtures/codatum_flood/released/wet-water.json"
+      ]
+    },
+    "diagnostic_scope": "Both Lean fixtures compiled. The adverse fixture checks 27 expected typed refusals, including a one-field instrument substitution.",
+    "fixture_results": {
+      "covariance_classifications": [
+        "positive-definite",
+        "singular",
+        "singular"
+      ],
+      "extent": [
+        "2",
+        "6"
+      ],
+      "mean_depths": {
+        "alpha": [
+          "1",
+          "31/10"
+        ],
+        "beta": [
+          "0",
+          null
+        ]
+      },
+      "patches": [
+        {
+          "lower": "5/2",
+          "upper": "11/2",
+          "variance": "4"
+        },
+        {
+          "lower": "0",
+          "upper": "3/2",
+          "variance": "1"
+        },
+        {
+          "lower": "0",
+          "upper": null,
+          "variance": "0"
+        }
+      ],
+      "retained_comparisons": {
+        "alpha": {
+          "absolute_error": [
+            "0",
+            "8/5"
+          ],
+          "decision": "within"
+        },
+        "beta": {
+          "absolute_error": [
+            "0",
+            null
+          ],
+          "decision": "unresolved"
+        },
+        "extent": {
+          "absolute_error": [
+            "1",
+            "6"
+          ],
+          "decision": "rejected"
+        }
+      },
+      "risk": {
+        "events": 1,
+        "failure": "1/10",
+        "success": "9/10",
+        "uses": 2
+      },
+      "shared_bed_by_patch": {
+        "context/alpha-dry.json": "released/shared-bed.json",
+        "context/alpha-wet.json": "released/shared-bed.json",
+        "context/beta-missing.json": "released/beta-bed.json"
+      }
+    }
+  },
+  "transport": "The exact archive and observed local records are retained at the indicated GeoLean workspace paths. A separate checkout needs those bytes under the published SHA-256 pins.",
+  "pending_scicert_intake": {
+    "gate": "IMPLEMENTATION-READY",
+    "independent_requirements": [
+      "Domain-adopt the exact R03 site, hydraulic equations, mesh, structures, target map and scope, including patch supports, area closure, date, datum, time, resolution and units.",
+      "Supply the exact independently observed hydraulic execution, output, observer signature and justified numerical reference/enclosure.",
+      "Supply original prospectively registered survey allocation/partition, independent signed co-datum water and bed release, exact field worksheet and explicit signed missingness/censoring custody.",
+      "Adopt equal datum loading and the jointly calibrated signed contrast-error warrant and same-law covariance/coverage, or a separately justified deterministic contrast-error warrant.",
+      "Select separate whole-slab signed hydrograph and temporal evidence for timing qualification and complete same-candidate SciCert intake after IMPLEMENTATION-READY."
+    ],
+    "continuation": "Select the corresponding installed SciCert candidate and original adopted same-scope release; check the current host environment, recorded prerequisites and actual original preconditions before using the implication.",
+    "installed_qualification_established": false,
+    "field_qualification_established": false,
+    "temporal_qualification_established": false
+  }
+}
