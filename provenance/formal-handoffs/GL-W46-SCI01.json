@@ -1,0 +1,889 @@
+{
+  "format": "geolean-w46-sci01-scoped-formal-handoff/1",
+  "task": "GL-W46-SCI01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W46-SCI01",
+  "status": "published_scoped_standalone",
+  "depends_on": [
+    "GL-W46-SCI01-AUDIT",
+    "GL-W38-A01-HANDOFF"
+  ],
+  "requirement": "W46-SCI01",
+  "versioned_input_contract": "geolean-source-bound-dated-controls/1",
+  "geolean_source_revision_and_proof_input": {
+    "candidate_revision": "42a662f556eff41595c2263200fd8262767689d6",
+    "base_fixture": {
+      "bytes": 37003,
+      "path": "historical/tests/lean/accept/DatedControlReading.lean",
+      "sha256": "sha256:de30f9443f9f5a513dc96a2dc2a3668b35ecaa539f694617b8f5b13d2250e495"
+    },
+    "selected_original_input_scope": [
+      "Exact frozen synthetic archive, sampled location and original contact sides and gaps.",
+      "Exact original dated readings and ordered calibration alternatives, axes and separate signed correction roles.",
+      "Exact registered calibration and release roles including independent and tuned rows and a case with an absent original reading."
+    ],
+    "source_scope": "For an original calibrated dated control, derive its conditional material age and the relation warranted by its registered deposition mechanism. Preserve explicit epoch direction, calibration alternatives, reservoirs, shared systematic groups, hiatus sides, reworked material and mixed components, together with the distinct authority of independent and tuned dates."
+  },
+  "approved_proof_environment": {
+    "retained_environment_handoff": {
+      "bytes": 17378,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/linux-environment-handoff.json",
+      "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794"
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "machine": "aarch64",
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "offline": {
+      "interfaces": [
+        "lo"
+      ],
+      "namespace": "net:[4026532350]",
+      "route_tables": {
+        "-4": "",
+        "-6": ""
+      }
+    },
+    "system": "Linux"
+  },
+  "standalone_proof_artifacts": {
+    "local_archive": {
+      "bytes": 3565470,
+      "path": "release/formal-handoffs/GL-W46-SCI01/linux-synthetic-dated-controls-evidence.tar.gz",
+      "sha256": "sha256:8461d6c0b53c3d02724731cd6a54995ead71f05c549e57b574454efefbac868e",
+      "publication_revision": "a365f62ab218dfdd5181dd47f1065c8546b7c6af"
+    },
+    "publication_record": {
+      "bytes": 211187,
+      "path": "release/formal-handoffs/GL-W46-SCI01/linux-synthetic-dated-controls-status.json",
+      "sha256": "sha256:30abf1f39b312fd2e25ec8b510946eaa17ce6cd0c83429e244a1266e67fa5520",
+      "publication_revision": "a365f62ab218dfdd5181dd47f1065c8546b7c6af"
+    },
+    "receipt": {
+      "bytes": 140543,
+      "path": "output/receipt.json",
+      "sha256": "sha256:507aae79e85b2c70afacf1ae3621f662d73f4a6fdc80ff3d93d301467bcd9435"
+    },
+    "verified_inventory_members": 127,
+    "resolved_import_inventory": {
+      "bytes": 2653910,
+      "path": "output/dated-control-origins-imports.json",
+      "sha256": "sha256:9829d53aa0fdf435548d646854831fbe1db56766c002bf17354098c246fffb07"
+    },
+    "resolved_import_inventory_rows": 5043,
+    "named_origin_source": {
+      "bytes": 16725,
+      "path": "output/dated-control-originsOrigin.lean",
+      "sha256": "sha256:29635e656b1b0d2bd0c54f6c9e1f74108a2cc19d7fca3c5985c546967c92553d"
+    },
+    "named_origin_object": {
+      "bytes": 189200,
+      "path": "output/dated-control-originsOrigin.olean",
+      "sha256": "sha256:922dbcf78dc280900f28b6e82d9f9eab96c81f9b00aad7d7431ad9003af9894e"
+    },
+    "named_origin_command_and_log": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46-sci01.3eogr9h3/output",
+        "-o",
+        "/var/tmp/geolean-w46-sci01.3eogr9h3/output/dated-control-originsOrigin.olean",
+        "/var/tmp/geolean-w46-sci01.3eogr9h3/output/dated-control-originsOrigin.lean"
+      ],
+      "cwd": "source",
+      "exit_code": 0,
+      "log": {
+        "bytes": 1101919,
+        "path": "output/dated-control-origins.log",
+        "sha256": "sha256:03d62c0e01b696242ff519485c6738591797387579e7a710b5b8215e9f69b076"
+      }
+    },
+    "owned_method_recompilations": {
+      "GeoLean.Validation.DatedControlAxisInvariance": {
+        "object": {
+          "bytes": 69872,
+          "path": "output/DatedControlAxisInvariance-owned.olean",
+          "sha256": "sha256:41c3fd6183a22b276573d24d3df01a07b9993d1e7ba2d54e91df060c8a3efb19"
+        },
+        "run": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "--root=/var/tmp/geolean-w46-sci01.3eogr9h3/source/lean",
+            "-o",
+            "/var/tmp/geolean-w46-sci01.3eogr9h3/source/.lake/build/lib/lean/GeoLean/Validation/DatedControlAxisInvariance.olean",
+            "/var/tmp/geolean-w46-sci01.3eogr9h3/source/lean/GeoLean/Validation/DatedControlAxisInvariance.lean"
+          ],
+          "cwd": "source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 379,
+            "path": "output/DatedControlAxisInvariance-build.log",
+            "sha256": "sha256:8260387359bcb2dd572d19a07ed22d4cda9dd10fb40f92ba7f2fb2c41917bfe8"
+          }
+        },
+        "source": {
+          "bytes": 2144,
+          "path": "source/lean/GeoLean/Validation/DatedControlAxisInvariance.lean",
+          "sha256": "sha256:bfa330888d264448d87cd691b577be076c374262cc591b9a84da2f6eaa874d7e"
+        }
+      },
+      "GeoLean.Validation.DatedControlCalibration": {
+        "object": {
+          "bytes": 303848,
+          "path": "output/DatedControlCalibration-owned.olean",
+          "sha256": "sha256:9b4011f6035a47ff49ba71f54b335c056c024f4ed959956837ebc8c801af5880"
+        },
+        "run": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "--root=/var/tmp/geolean-w46-sci01.3eogr9h3/source/lean",
+            "-o",
+            "/var/tmp/geolean-w46-sci01.3eogr9h3/source/.lake/build/lib/lean/GeoLean/Validation/DatedControlCalibration.olean",
+            "/var/tmp/geolean-w46-sci01.3eogr9h3/source/lean/GeoLean/Validation/DatedControlCalibration.lean"
+          ],
+          "cwd": "source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 229,
+            "path": "output/DatedControlCalibration-build.log",
+            "sha256": "sha256:87bb2a848c28efabd2cfe3caf78b404dc92cc8ec65ff5e5461dcd668ff3135a1"
+          }
+        },
+        "source": {
+          "bytes": 3974,
+          "path": "source/lean/GeoLean/Validation/DatedControlCalibration.lean",
+          "sha256": "sha256:021f91c9ad1dedf3de39b9cbc7db6504df15b190f4ee19197628207f96d2a2e0"
+        }
+      }
+    },
+    "fixture_and_command": {
+      "full_fixture_guards": 84,
+      "object": {
+        "bytes": 1910120,
+        "path": "output/DatedControlFixture.olean",
+        "sha256": "sha256:d4430b9123e24bd2520094e3753e0ede73693004c9774f7e68ca0c1b7449bbfa"
+      },
+      "run": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-sci01.3eogr9h3/historical",
+          "-o",
+          "/var/tmp/geolean-w46-sci01.3eogr9h3/output/DatedControlFixture.olean",
+          "/var/tmp/geolean-w46-sci01.3eogr9h3/historical/tests/lean/accept/DatedControlReading.lean"
+        ],
+        "cwd": "source",
+        "exit_code": 0,
+        "log": {
+          "bytes": 5771,
+          "path": "output/original-fixture.log",
+          "sha256": "sha256:6dc155777ad8a152322ae26d129b6a6826525e312609b5b8e7d80125c894f6c8"
+        }
+      },
+      "source": {
+        "bytes": 37003,
+        "path": "historical/tests/lean/accept/DatedControlReading.lean",
+        "sha256": "sha256:de30f9443f9f5a513dc96a2dc2a3668b35ecaa539f694617b8f5b13d2250e495"
+      }
+    },
+    "positive": {
+      "actual_true_checks": 12,
+      "object": {
+        "bytes": 1910128,
+        "path": "output/DatedControlPositiveRuntime.olean",
+        "sha256": "sha256:3ac50871df833bf26c8f7e436e9143eb42f0563629f5b4120a391de8dfbc2f47"
+      },
+      "observed_scope": {
+        "authorized_epoch_equivalence": {
+          "alternate_same_ce_ordered_endpoints": [
+            -1050,
+            -1050
+          ],
+          "bp_calendar_epoch": 1950,
+          "bp_positive_in_past": true,
+          "bp_unit": "kiloyear",
+          "calendar_unit": "year",
+          "primary_same_ce_ordered_endpoints": [
+            -50,
+            950
+          ]
+        },
+        "bounded_branch_roster": {
+          "alternate_pair_result": "possible",
+          "branch_count": 4,
+          "common_signed_bias": "-6/1",
+          "independent_reading_absence": "explicit unresolved incomplete branch",
+          "original_modes_in_order": [
+            [
+              "alternate",
+              "primary"
+            ],
+            [
+              "alternate",
+              "alternate"
+            ],
+            [
+              "primary",
+              "primary"
+            ],
+            [
+              "primary",
+              "alternate"
+            ]
+          ],
+          "remaining_three_branches": "adverse"
+        },
+        "original_contacts": {
+          "archive_parameter": "1/1",
+          "continuity_gap_years": "0/1",
+          "hiatus_gap_years": "15/1",
+          "same_under_authorized_calendar": true
+        },
+        "scope": "These are deterministic conditional results for the retained synthetic archive and measurement originals. Operational calibration, deposition mechanism, dates, roles, and exact signed custody still require independent inputs.",
+        "separate_independent_roles": {
+          "independent_reference_remains_separate_from_tuned": true,
+          "missing_independent_reading": "incomplete",
+          "no_independent_controls": "absent"
+        }
+      },
+      "run": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-sci01.3eogr9h3/historical",
+          "-o",
+          "/var/tmp/geolean-w46-sci01.3eogr9h3/output/DatedControlPositiveRuntime.olean",
+          "/var/tmp/geolean-w46-sci01.3eogr9h3/historical/tests/lean/accept/DatedControlPositiveRuntime.lean"
+        ],
+        "cwd": "source",
+        "exit_code": 0,
+        "log": {
+          "bytes": 5831,
+          "path": "output/DatedControlPositiveRuntime.log",
+          "sha256": "sha256:5a1438f9a6becbd16955a70e840f75c1de16ea5e0d154181577310c30a1d3a93"
+        }
+      },
+      "source": {
+        "bytes": 39365,
+        "path": "historical/tests/lean/accept/DatedControlPositiveRuntime.lean",
+        "sha256": "sha256:22766c88cd1549f59cdfc105b34c7204cc6d0cbd74a6f53da31b26e457c49ab6"
+      }
+    },
+    "negative": {
+      "actual_true_checks": 14,
+      "object": {
+        "bytes": 1910128,
+        "path": "output/DatedControlNegativeRuntime.olean",
+        "sha256": "sha256:93f48b17f5de5384a379caf0c096fd042def5bbe31157c440f88a7a4d6e43489"
+      },
+      "observed_scope": {
+        "branch_cap_before_enumeration": {
+          "guard_sha256": "sha256:db34b566f6b9602c29eb9e3165ec7b470a19d974f59be3d9b85f8fc681d812d8",
+          "native_return": ".rejected (.branchLimit 4 3)"
+        },
+        "branch_cap_prevents_assessment": {
+          "guard_sha256": "sha256:bdc58b1afe787327d5c6dc5f57005193bccc86ce9003799f9143288659e02ac9",
+          "native_return": ".rejected (.branchLimit 4 3)"
+        },
+        "claimed_continuity_hides_hiatus": {
+          "guard_sha256": "sha256:503ae28b3d7bb1bbc7c84fc256877c552eeaa97d2ae393222a235902a6da397b",
+          "native_return": ".replayRejected (.contacts (.horizon \"hiatus\" .gapMismatch))"
+        },
+        "contact_outside_archive_coordinate": {
+          "guard_sha256": "sha256:13b487573d163e5e4fe2921c5d8833c057f4a91ba98feda35f1c108aeb3e1246",
+          "native_return": ".replayRejected (.contacts (.outsideArchive \"hiatus\"))"
+        },
+        "foreign_epoch_document": {
+          "guard_sha256": "sha256:51535c883d600054f75d14eced2f7b0387d88d6f3fa9ba8ecbe0f58c76f5f937",
+          "native_return": ".replayRejected (.epoch .epochMismatch)"
+        },
+        "independent_evidence_alias": {
+          "guard_sha256": "sha256:0ebb8e34aac0a01c7564a0aafe35747a4486697e434f23a1303c3f17d3b2f0bc",
+          "native_return": ".replayRejected .independentEvidenceAlias"
+        },
+        "missing_contact_original": {
+          "guard_sha256": "sha256:3ae98fe17f808d8616224a8e9a28f2142d48ae03b309b275e71c538331fd3e8d",
+          "native_return": ".replayRejected (.contacts .rosterMismatch)"
+        },
+        "missing_released_reading_body": {
+          "guard_sha256": "sha256:cff9c300d70fdfda2265232e46acde735c7bbd9362d9fe83c38dedb20a565551",
+          "native_return": ".replayRejected (.control \"anchor\" (.reading .releasedBodyAbsent))"
+        },
+        "omitted_group_original": {
+          "guard_sha256": "sha256:1cb6ce5b7c8ddd63156d962b6f87a10ca834153a8b92567a13fb5767b2ddf41a",
+          "native_return": ".replayRejected .inputRosterMismatch"
+        },
+        "reordered_contact_originals": {
+          "guard_sha256": "sha256:fc8b245bc2326b2e6d0ca66a972571c10f2f097911beef59bf7b65685b927c9f",
+          "native_return": ".replayRejected (.contacts (.wrongName \"hiatus\" \"continuity\"))"
+        },
+        "reversed_group_originals": {
+          "guard_sha256": "sha256:7f206b6164d02369d73573fdf866b8652065b5f91b34c1bb68f292fcf647d0d5",
+          "native_return": ".replayRejected .inputRosterMismatch"
+        },
+        "swapped_surveyed_contact_sides": {
+          "guard_sha256": "sha256:61f030d44c89c7d8c61c4bd9a3c81bbf19c0d669368b52ae867e0a87f5f6dd6b",
+          "native_return": ".replayRejected (.contacts (.horizon \"hiatus\" .originalMismatch))"
+        },
+        "unregistered_calendar_epoch": {
+          "guard_sha256": "sha256:f80cf8c7d0ad4ed85ec49f2fa3bd8b22af49c06489a35bf7f2560c0f58cde8f2",
+          "native_return": ".replayRejected (.control \"anchor\" (.calibration .unsupportedAxis))"
+        },
+        "wrong_calibration_basis": {
+          "guard_sha256": "sha256:1b8439a5b3d2d2cf940bf6d18792d7dbdaba1497e0774e91dc61b59d31e2abf6",
+          "native_return": ".replayRejected (.control \"anchor\" (.calibration .originalMismatch))"
+        }
+      },
+      "run": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-sci01.3eogr9h3/historical",
+          "-o",
+          "/var/tmp/geolean-w46-sci01.3eogr9h3/output/DatedControlNegativeRuntime.olean",
+          "/var/tmp/geolean-w46-sci01.3eogr9h3/historical/tests/lean/accept/DatedControlNegativeRuntime.lean"
+        ],
+        "cwd": "source",
+        "exit_code": 0,
+        "log": {
+          "bytes": 5841,
+          "path": "output/DatedControlNegativeRuntime.log",
+          "sha256": "sha256:2427c3ff42d4a2f39891da5775cc042fe6f736de4cb01ce66808dcb902c40d1d"
+        }
+      },
+      "source": {
+        "bytes": 38710,
+        "path": "historical/tests/lean/accept/DatedControlNegativeRuntime.lean",
+        "sha256": "sha256:e80ce6d554112ae549d4af44bd8296d88edb8410793e47a07d6982501f76b2f3"
+      }
+    },
+    "registered_calendar_guards": {
+      "negative": {
+        "count": 1,
+        "equivalent_runtime": {
+          "bytes": 1910128,
+          "path": "output/DatedControlNegativeRuntime.olean",
+          "sha256": "sha256:93f48b17f5de5384a379caf0c096fd042def5bbe31157c440f88a7a4d6e43489"
+        },
+        "expected": {
+          "native_result": "replayRejected (control anchor (calibration unsupportedAxis))",
+          "output_scope": "One true guard for typed refusal before a chronology decision.",
+          "reason": "The signed authority has no registered forward calendar axis with the new offset."
+        },
+        "fragment": {
+          "bytes": 165,
+          "path": "source/release/formal-handoffs/GL-W46-SCI01/fixtures/calendar-unregistered-epoch.lean.inc",
+          "sha256": "sha256:f7540fc290c7bb72c770568536c6d18282c695d76bfc6c0327f027ac1a0e18a4"
+        },
+        "generated": {
+          "bytes": 37169,
+          "path": "output/registered-negative.lean",
+          "sha256": "sha256:3196a57ac91f80567c278d5c9e9784950a9d34b3ab1cdd40fd41c84c61a224c9"
+        }
+      },
+      "positive": {
+        "count": 3,
+        "equivalent_runtime": {
+          "bytes": 1910128,
+          "path": "output/DatedControlPositiveRuntime.olean",
+          "sha256": "sha256:3ac50871df833bf26c8f7e436e9143eb42f0563629f5b4120a391de8dfbc2f47"
+        },
+        "expected": {
+          "bias_derivation": "At depth 1 and shared parameter 0, the archive evaluates to 2940 years BP. Subtracting lab, reservoir and archive age from the alternate 3000 years projects [−6,5], which intersects [−7,−6] at −6. The primary projection [−1961,−948] misses [−3,4]. Any assignment containing the primary choice is adverse.",
+          "branch_roster": "Two independent controls each have two alternatives. Their Cartesian roster has four assignments and is identical on the authorized calendar and BP axes.",
+          "contact_derivation": "At depth 2 the older side is 2960 + 15 and the younger side is 2950 + 10. Both sides at depth 4 are 2980 + 15.",
+          "coordinate_conversion": "1950 − 1000 × BP1950-kyr. The primary alternatives [1,2] become calendar [−50,950]. The alternate 3 becomes calendar −1050.",
+          "three_true_guards": "Complete branch agreement, an alternate/alternate shared signed bias of −6 years, and original contact gaps of 15 and 0 years at parameter 1."
+        },
+        "fragment": {
+          "bytes": 369,
+          "path": "source/release/formal-handoffs/GL-W46-SCI01/fixtures/calendar-bp-agreement.lean.inc",
+          "sha256": "sha256:24982ce06b4cd99568d9add152d51bfd9ac3040abea7ecc0a1aa070185c83296"
+        },
+        "generated": {
+          "bytes": 37373,
+          "path": "output/registered-positive.lean",
+          "sha256": "sha256:10a6e02b7036aa59fe12fc7925da5a651b3f7cb5f4499a2361ac6db6ae007427"
+        }
+      }
+    },
+    "archive_transport_scope": "The named archive is retained locally under release/formal-handoffs. Reopen its exact digest before loading the receipt, proof sources, objects, imports or logs."
+  },
+  "actual_standalone_result": {
+    "separate_contact_gaps_years": {
+      "continuous": 0,
+      "hiatus": 15
+    },
+    "supports_in_ce_year": {
+      "alternate": [
+        -1050,
+        -1050
+      ],
+      "primary": [
+        -50,
+        950
+      ]
+    },
+    "synthetic_shared_correction": {
+      "alternate": [
+        [
+          "-6",
+          "5"
+        ],
+        [
+          "-6",
+          "-6"
+        ],
+        true
+      ],
+      "archive_at_depth_one_years_bp": "2940",
+      "primary": [
+        [
+          "-1961",
+          "-948"
+        ],
+        [
+          "-3",
+          "-948"
+        ],
+        false
+      ]
+    },
+    "unauthorized_calendar_epoch_offset": 1
+  },
+  "kernel_statement_and_axiom_audit": {
+    "signatures_observed_in_source_audit": "GeoLean.Validation.DatedControls.ageBand_invariant {source destination : GeoLean.General.TemporalTargetSource.Axis}\n  {first second : GeoLean.General.TemporalTargetSource.Interval}\n  (same : GeoLean.Validation.DatedControls.SameCanonicalEndpoints source first destination second) :\n  GeoLean.Validation.DatedControls.ageBand source first = GeoLean.Validation.DatedControls.ageBand destination second\nGeoLean.Validation.DatedControls.Calibration.materialBand_invariant\n  {source destination : GeoLean.Validation.DatedControls.Calibration}\n  (same :\n    GeoLean.Validation.DatedControls.SameCanonicalEndpoints source.timeAxis source.calibrated destination.timeAxis\n      destination.calibrated)\n  (terms : source.terms = destination.terms) : source.materialBand = destination.materialBand\nGeoLean.Validation.DatedControls.Calibration.biasRangeWithLead_invariant\n  {source destination : GeoLean.Validation.DatedControls.Calibration}\n  (same :\n    GeoLean.Validation.DatedControls.SameCanonicalEndpoints source.timeAxis source.calibrated destination.timeAxis\n      destination.calibrated)\n  (terms : source.terms = destination.terms) (deposition : ℚ)\n  (lead : GeoLean.Validation.SharedSystematicConsistency.Band) :\n  source.biasRangeWithLead deposition lead = destination.biasRangeWithLead deposition lead\nGeoLean.Validation.DatedControls.CheckedGroupCombinations.assessment_possible\n  {selected : GeoLean.Validation.DatedControls.StudySelection}\n  {studyBytes : GeoLean.Validation.SharedBiasOriginals.Document} {limits : GeoLean.Wire.Limits}\n  {study : GeoLean.Validation.DatedControls.CheckedStudy selected studyBytes limits}\n  {publication : GeoLean.Validation.DatedControls.ReleaseSelection}\n  {manifest : GeoLean.Validation.SharedBiasOriginals.Document}\n  {release : GeoLean.Validation.DatedControls.CheckedRelease study publication manifest} {parameter : ℚ}\n  {group : GeoLean.General.SourceIndex} {cap : ℕ}\n  (checked : GeoLean.Validation.DatedControls.CheckedGroupCombinations release parameter group cap)\n  {branch : GeoLean.Validation.DatedControls.CheckedGroup release parameter group} {bias : ℚ}\n  (result : checked.assessment = GeoLean.Validation.DatedControls.GroupAssessment.possible branch bias) :\n  branch ∈ checked.branches ∧\n    ∃ range,\n      branch.decision = GeoLean.Validation.DatedControls.GroupDecision.possible range ∧\n        ↑bias ∈ GeoLean.Validation.SharedSystematicConsistency.realBand range ∧ ∀ row ∈ branch.rows, row.Supports ↑bias\nGeoLean.Validation.DatedControls.CheckedGroup.independentDecision_absent\n  {selected : GeoLean.Validation.DatedControls.StudySelection}\n  {studyBytes : GeoLean.Validation.SharedBiasOriginals.Document} {limits : GeoLean.Wire.Limits}\n  {study : GeoLean.Validation.DatedControls.CheckedStudy selected studyBytes limits}\n  {publication : GeoLean.Validation.DatedControls.ReleaseSelection}\n  {manifest : GeoLean.Validation.SharedBiasOriginals.Document}\n  {release : GeoLean.Validation.DatedControls.CheckedRelease study publication manifest} {parameter : ℚ}\n  {group : GeoLean.General.SourceIndex}\n  (checked : GeoLean.Validation.DatedControls.CheckedGroup release parameter group) :\n  checked.independentDecision = none ↔\n    List.filter (fun control => control.role.reserved)\n        (GeoLean.Validation.DatedControls.groupControls (↑study.decoded) group) =\n      []\nGeoLean.Validation.DatedControls.GroupRow.independent_reference_time\n  {selected : GeoLean.Validation.DatedControls.StudySelection}\n  {studyBytes : GeoLean.Validation.SharedBiasOriginals.Document} {limits : GeoLean.Wire.Limits}\n  {study : GeoLean.Validation.DatedControls.CheckedStudy selected studyBytes limits}\n  {publication : GeoLean.Validation.DatedControls.ReleaseSelection}\n  {manifest : GeoLean.Validation.SharedBiasOriginals.Document}\n  {release : GeoLean.Validation.DatedControls.CheckedRelease study publication manifest} {parameter : ℚ}\n  (row : GeoLean.Validation.DatedControls.GroupRow release parameter)\n  {reference : GeoLean.Validation.DatedControls.DateReadingReference}\n  (independent : row.control.role = GeoLean.Validation.DatedControls.DateRole.independent)\n  (present : row.releasedReference = some reference) :\n  selected.adoptedAt < reference.availableAt ∧ reference.availableAt ≤ publication.publishedAt\nGeoLean.Validation.DatedControls.ReplayedDatedGroup.independent_sources_disjoint\n  {selected : GeoLean.Validation.DatedControls.StudySelection}\n  {publication : GeoLean.Validation.DatedControls.ReleaseSelection}\n  {originals : GeoLean.Validation.DatedControls.DatedGroupOriginals} {limits : GeoLean.Wire.Limits}\n  {group : GeoLean.General.SourceIndex} {parameter : ℚ} {cap : ℕ}\n  (checked :\n    GeoLean.Validation.DatedControls.ReplayedDatedGroup selected publication originals limits group parameter cap) :\n  (List.map GeoLean.General.SourceIndex.digest (↑checked.release.decoded).independentSources).Disjoint\n    (List.map GeoLean.General.SourceIndex.digest\n      (List.flatMap GeoLean.Validation.DatedControls.DatedControlOriginals.evidenceSources originals.controls))\nGeoLean.Validation.DatedControls.CheckedContactAt.gap_exact {scope : GeoLean.Validation.DatedControls.StudyScope}\n  {archive : GeoLean.Validation.SharedBiasOriginals.Document} {parameter : ℚ}\n  (contact : GeoLean.Validation.DatedControls.CheckedContactAt scope archive parameter) :\n  ↑contact.gapYears =\n    GeoLean.Validation.DatedControls.atCalibrationReal contact.checked.second.projected.coefficients ↑parameter -\n      GeoLean.Validation.DatedControls.atCalibrationReal contact.checked.first.projected.coefficients ↑parameter",
+    "source_audit_source": {
+      "bytes": 6018,
+      "path": "source/.lake/w46-sci01/DatedControlNamed.lean",
+      "sha256": "sha256:0a474f0a75463a82b9d224cb604607a2136e8110370f45484e0369e80d4dae47"
+    },
+    "source_audit_object": {
+      "bytes": 37560,
+      "path": "output/DatedControlNamed.olean",
+      "sha256": "sha256:444ad0a6191189d2d0e58c37fc26928ddc3dcb4f2738933b30a6cf2e8b4a2122"
+    },
+    "source_audit_command_and_log": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46-sci01.3eogr9h3/source",
+        "-o",
+        "/var/tmp/geolean-w46-sci01.3eogr9h3/output/DatedControlNamed.olean",
+        "/var/tmp/geolean-w46-sci01.3eogr9h3/source/.lake/w46-sci01/DatedControlNamed.lean"
+      ],
+      "cwd": "source",
+      "exit_code": 0,
+      "log": {
+        "bytes": 14221,
+        "path": "output/historical-named-audit.log",
+        "sha256": "sha256:ed3e7375137d796eca6352d5287226f799cf52e166152189de281a14527c2b89"
+      }
+    },
+    "named_declaration_count": 68,
+    "every_named_audit_passed": true,
+    "exact_named_axiom_rosters": [
+      {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declarations": [
+          "GeoLean.Statistics.ChronologyOriginals.sampleOriginalArchive_real_bounds",
+          "GeoLean.Statistics.ChronologyOriginals.sampleRegisteredArchive_projects",
+          "GeoLean.Validation.DatedControls.AgeConstraint.compareHorizon_exact",
+          "GeoLean.Validation.DatedControls.AgeConstraint.parameterSupport_exact",
+          "GeoLean.Validation.DatedControls.Calibration.biasRangeWithLead_exact",
+          "GeoLean.Validation.DatedControls.Calibration.biasRangeWithLead_invariant",
+          "GeoLean.Validation.DatedControls.Calibration.biasRange_iff",
+          "GeoLean.Validation.DatedControls.Calibration.biasReading_valid",
+          "GeoLean.Validation.DatedControls.Calibration.materialBand_invariant",
+          "GeoLean.Validation.DatedControls.Calibration.material_sound",
+          "GeoLean.Validation.DatedControls.CheckedBasis.evidence_matches",
+          "GeoLean.Validation.DatedControls.CheckedContact.hiatus_order",
+          "GeoLean.Validation.DatedControls.CheckedContactAt.continuous_at",
+          "GeoLean.Validation.DatedControls.CheckedContactAt.gap_exact",
+          "GeoLean.Validation.DatedControls.CheckedContactAt.hiatus_at",
+          "GeoLean.Validation.DatedControls.CheckedGroup.adverse_sound",
+          "GeoLean.Validation.DatedControls.CheckedGroup.independentDecision_absent",
+          "GeoLean.Validation.DatedControls.CheckedGroup.independentDecision_adverse",
+          "GeoLean.Validation.DatedControls.CheckedGroup.independentDecision_possible",
+          "GeoLean.Validation.DatedControls.CheckedGroup.independentRows_exact",
+          "GeoLean.Validation.DatedControls.CheckedGroup.mem_independentRows",
+          "GeoLean.Validation.DatedControls.CheckedGroup.overlap_exact",
+          "GeoLean.Validation.DatedControls.CheckedGroup.possible_sound",
+          "GeoLean.Validation.DatedControls.CheckedGroupCombinations.assessment_adverse",
+          "GeoLean.Validation.DatedControls.CheckedGroupCombinations.assessment_incomplete",
+          "GeoLean.Validation.DatedControls.CheckedGroupCombinations.assessment_possible",
+          "GeoLean.Validation.DatedControls.CheckedGroupCombinations.branches_bounded",
+          "GeoLean.Validation.DatedControls.CheckedGroupCombinations.branches_exact",
+          "GeoLean.Validation.DatedControls.CheckedGroupCombinations.branches_nonempty",
+          "GeoLean.Validation.DatedControls.CheckedHorizon.coefficients_exact",
+          "GeoLean.Validation.DatedControls.CheckedMechanism.original_components",
+          "GeoLean.Validation.DatedControls.CheckedRelease.independent_after_adoption",
+          "GeoLean.Validation.DatedControls.CheckedRelease.independent_separation",
+          "GeoLean.Validation.DatedControls.CheckedRelease.registered_role",
+          "GeoLean.Validation.DatedControls.CheckedStudy.independent_separation",
+          "GeoLean.Validation.DatedControls.Contact.gap_sound",
+          "GeoLean.Validation.DatedControls.Contact.positive_hiatus",
+          "GeoLean.Validation.DatedControls.ControlChoices.rows_nonempty",
+          "GeoLean.Validation.DatedControls.DatePermit.independent_time",
+          "GeoLean.Validation.DatedControls.DateReadout.depositionModes_material",
+          "GeoLean.Validation.DatedControls.DateReadout.groupAlternatives_control",
+          "GeoLean.Validation.DatedControls.DateReadout.groupAlternatives_identities",
+          "GeoLean.Validation.DatedControls.DateReadout.modeIdentities_nonempty",
+          "GeoLean.Validation.DatedControls.DepositionMode.deposition_sound",
+          "GeoLean.Validation.DatedControls.DepositionMode.horizonBiasRange_exact",
+          "GeoLean.Validation.DatedControls.DepositionMode.mixed_sources_exact",
+          "GeoLean.Validation.DatedControls.GroupRow.independent_reference_time",
+          "GeoLean.Validation.DatedControls.GroupRow.range_exact",
+          "GeoLean.Validation.DatedControls.MaterialMode.impliedLead_exact",
+          "GeoLean.Validation.DatedControls.MaterialMode.material_ordered",
+          "GeoLean.Validation.DatedControls.MaterialMode.material_sound",
+          "GeoLean.Validation.DatedControls.Mechanism.project_sound",
+          "GeoLean.Validation.DatedControls.Mechanism.registered_reworked_age",
+          "GeoLean.Validation.DatedControls.ReplayedDatedGroup.independent_sources_disjoint",
+          "GeoLean.Validation.DatedControls.ReplayedDatedGroup.original_branch_roster",
+          "GeoLean.Validation.DatedControls.VerifiedDate.materialModes_readings",
+          "GeoLean.Validation.DatedControls.VerifiedDate.registered_mode",
+          "GeoLean.Validation.DatedControls.affineBand_sound",
+          "GeoLean.Validation.DatedControls.ageBand_complete",
+          "GeoLean.Validation.DatedControls.ageBand_invariant",
+          "GeoLean.Validation.DatedControls.ageBand_sound",
+          "GeoLean.Validation.DatedControls.compatibleComponents_exact",
+          "GeoLean.Validation.DatedControls.empty_components_adverse",
+          "GeoLean.Validation.DatedControls.intersectRanges_exact",
+          "GeoLean.Validation.DatedControls.mem_sumBand",
+          "GeoLean.Validation.DatedControls.overlaps_iff"
+        ]
+      },
+      {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "declarations": [
+          "GeoLean.Validation.DatedControls.choiceProduct_count",
+          "GeoLean.Validation.DatedControls.choiceProduct_mem"
+        ]
+      }
+    ]
+  },
+  "separately_replayed_calibration_corrections": {
+    "candidate_working_scope": "cecc9879b3c437d0d6cad0e5d6a757102048781b",
+    "source_baseline": "e9dd4216f87ab50543cde7ab8d6d354421f4a075",
+    "local_archive": {
+      "bytes": 648371,
+      "path": "release/formal-handoffs/GL-W46-SCI01/linux-original-correction-rows-evidence.tar.gz",
+      "sha256": "sha256:bd1e78acd1562873cf196b2f91e1070488adff5136917ccf4be2e1d2bbcbca52",
+      "publication_revision": "75939a61ca4a19ad38d56ac35a56591c32142b98"
+    },
+    "receipt": {
+      "bytes": 153272,
+      "path": "release/formal-handoffs/GL-W46-SCI01/linux-original-correction-rows-replay.json",
+      "sha256": "sha256:1ef23338084239a8203c2c1564cff4cec4288ef738eee1553162314ebd6574c6",
+      "publication_revision": "75939a61ca4a19ad38d56ac35a56591c32142b98"
+    },
+    "replay_driver": {
+      "bytes": 6121,
+      "path": "replay.py",
+      "sha256": "sha256:45a2a633a2a9d83892182bf70f81e13424afa84e98e87a6294a6f1f9b7bb6b03"
+    },
+    "selection": {
+      "bytes": 1778,
+      "path": "selection.json",
+      "sha256": "sha256:f0155dbb71fda6c3387d6338c426c4474e0cfaf29ff2ceeecbddfbf72a5e386c"
+    },
+    "compiler_command": {
+      "arguments": [
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "<proof-object>",
+        "<proof-source>"
+      ],
+      "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+      "returncode": 0
+    },
+    "proof_sources_and_objects": {
+      "proof_source_sha256": {
+        "bytes": 49706,
+        "path": "artifacts/attachment/df/256d970a25470413e02bea57e55a77cd4699de2bdade6abf5a6a123dce5675",
+        "sha256": "sha256:df256d970a25470413e02bea57e55a77cd4699de2bdade6abf5a6a123dce5675"
+      },
+      "proof_object_sha256": {
+        "bytes": 2201216,
+        "path": "artifacts/attachment/d0/f090417db6ef3c906525c5bf807f9855dc3a1c3f7e823aba776f7cc06bae02",
+        "sha256": "sha256:d0f090417db6ef3c906525c5bf807f9855dc3a1c3f7e823aba776f7cc06bae02"
+      }
+    },
+    "proof_environment": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 9839811649,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 86498,
+      "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+      "platform": {
+        "machine": "aarch64",
+        "system": "Linux"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    },
+    "selected_input_audit": {
+      "GeoLean.Validation.DatedControls.MaterialMode.material_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.VerifiedDate.materialModes_readings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.VerifiedDate.projectMode_reading": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "observed_projection_scope": "Each verified reading preserves its original curve and signed calibration roles in order. An absent original has no material projection.",
+    "observed_projection": {
+      "curve_and_signed_roles_preserved_per_mode": true,
+      "existing_original_refusals_retained": 17,
+      "explicit_absence_has_no_projection": true,
+      "mode_bands_years": [
+        [
+          2940,
+          2952
+        ],
+        [
+          975,
+          1995
+        ]
+      ],
+      "reading_order": [
+        "alternate",
+        "primary"
+      ]
+    },
+    "proof_subject_limits": "Supplemental exact later proof lane. Its objects and imports stay under its own selection and are not assigned to the historical positive/negative replay."
+  },
+  "upstream_handoffs": {
+    "pinned": [
+      {
+        "bytes": 54286,
+        "path": "release/formal-handoffs/GL-W46-SCI01/local-source-bound-dated-controls-audit.json",
+        "sha256": "sha256:77c2325ee21b2c68f5c5e2970d26618588a02cf64c75e0d16e23b241b725da88",
+        "task": "GL-W46-SCI01-AUDIT",
+        "publication_revision": "93b243473aecba09bfc7876316416b69bac36434"
+      },
+      {
+        "bytes": 58103,
+        "path": "release/formal-handoffs/GL-W38-A01/linux-statement-fuel-handoff.json",
+        "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e",
+        "task": "GL-W38-A01-HANDOFF",
+        "publication_revision": "c6f682468c4ee9fb7f41268279ed53199147d2dd"
+      }
+    ],
+    "verified_compatible_original_decoder": {
+      "conditional_boundary": "The exact W38 original-byte and dependent lookup audit supplies a scoped parser and reference precedent. The W46 dated-control replay reopens the scoped chronology, calibrated alternatives and archive sides from its own selected synthetic original JSON. Its conditional role and physical assumptions require independent custody in field application.",
+      "exact_selected_decode_pairs": {
+        "GeoLean.Wire.Fields": {
+          "kind": "owned",
+          "object": {
+            "bytes": 263752,
+            "path": ".lake/build/lib/lean/GeoLean/Wire/Fields.olean",
+            "sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9"
+          },
+          "source": {
+            "bytes": 3511,
+            "path": "lean/GeoLean/Wire/Fields.lean",
+            "sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+          }
+        },
+        "GeoLean.Wire.FormalGrammar": {
+          "kind": "owned",
+          "object": {
+            "bytes": 543728,
+            "path": ".lake/build/lib/lean/GeoLean/Wire/FormalGrammar.olean",
+            "sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629"
+          },
+          "source": {
+            "bytes": 7394,
+            "path": "lean/GeoLean/Wire/FormalGrammar.lean",
+            "sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+          }
+        },
+        "GeoLean.Wire.ParserSoundness": {
+          "kind": "owned",
+          "object": {
+            "bytes": 1254776,
+            "path": ".lake/build/lib/lean/GeoLean/Wire/ParserSoundness.olean",
+            "sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b"
+          },
+          "source": {
+            "bytes": 10667,
+            "path": "lean/GeoLean/Wire/ParserSoundness.lean",
+            "sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+          }
+        },
+        "GeoLean.Wire.RationalText": {
+          "kind": "owned",
+          "object": {
+            "bytes": 470280,
+            "path": ".lake/build/lib/lean/GeoLean/Wire/RationalText.olean",
+            "sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b"
+          },
+          "source": {
+            "bytes": 10001,
+            "path": "lean/GeoLean/Wire/RationalText.lean",
+            "sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+          }
+        }
+      },
+      "historical_audit": {
+        "bytes": 167895,
+        "path": "input/w38-historical-audit.json",
+        "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+      },
+      "matching_measured_shared_modules": 4981,
+      "newer_statement_audit": {
+        "bytes": 15300,
+        "path": "input/w38-linux-audit.json",
+        "sha256": "sha256:34fde3b24b56e437de67102db559c34e95bd49ddb66a2ec97fd6dac44bf57601"
+      },
+      "publication": {
+        "bytes": 58103,
+        "path": "input/w38-handoff.json",
+        "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e"
+      },
+      "replay": {
+        "bytes": 24513,
+        "path": "input/w38-linux-receipt.json",
+        "sha256": "sha256:6a84a15979495310df8a1dbec3416b9079df7527f23c6f2a54852d5e6e5b96c0"
+      },
+      "separately_scoped_owned_import_differences": {
+        "GeoLean.Analysis": {
+          "dated_chronology": {
+            "kind": "owned",
+            "object": {
+              "bytes": 221680,
+              "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+              "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+            },
+            "source": {
+              "bytes": 5512,
+              "path": "lean/GeoLean/Analysis.lean",
+              "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+            }
+          },
+          "w38_statement": {
+            "kind": "owned",
+            "object": {
+              "bytes": 237856,
+              "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+              "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+            },
+            "source": {
+              "bytes": 6132,
+              "path": "lean/GeoLean/Analysis.lean",
+              "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+            }
+          }
+        }
+      },
+      "shared_decoder_scope": {
+        "GeoLean.Wire.Fields": {
+          "audited_source_sha256": "sha256:bf3b085406a52c1e3df200965768310bf56ad11be053b91940a8add412c2be28",
+          "current_source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
+          "source": "lean/GeoLean/Wire/Fields.lean",
+          "unchanged_decodeBytes_and_soundness_sha256": "sha256:38b531e1410aff6f8527f7f750df5172305ac830d3e9bc2a923fef6a2cdc01bb"
+        },
+        "GeoLean.Wire.FormalGrammar": {
+          "sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+          "source": "lean/GeoLean/Wire/FormalGrammar.lean"
+        },
+        "GeoLean.Wire.ParserSoundness": {
+          "sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+          "source": "lean/GeoLean/Wire/ParserSoundness.lean"
+        },
+        "GeoLean.Wire.RationalText": {
+          "sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+          "source": "lean/GeoLean/Wire/RationalText.lean"
+        }
+      },
+      "unchanged_exact_decoder_and_soundness_digest": "sha256:c6255d1010c0b637dc6b492fedc05d5a2daf6f8d3a6141e64e86c41a18858581"
+    },
+    "compatibility_scope": "Same Linux compiler and selected environment. Four direct wire source/object pairs and 4,981 joint resolved modules match. The separate GeoLean.Analysis imports are retained with distinct scopes; install-time equality of all imports is still unestablished.",
+    "closed_followup_audit": {
+      "bytes": 21434,
+      "path": "release/formal-handoffs/GL-W46-SCI01/linux-standalone-dated-control-local-audit.json",
+      "sha256": "sha256:773f77d9599ec5b62e43b97e236b839a686f74917734361701c69f504f440127",
+      "publication_revision": "17823ea489c5aa2b522d76e19c5f23c3ed317016"
+    }
+  },
+  "open_application_premises": {
+    "scientific": [
+      "An independently authorized study binds exact prospectively selected hypothesis and dated-control roles, original joint chronology archive and physical sample/contact supports, and a documented independent/tuned/fitting split.",
+      "The original approved epoch and each calibrated mode bind the exact calibration curves and separate laboratory, reservoir and common systematic warrants. Documentary source and shared systematic claims require independent authentication and physical support.",
+      "The custodian-controlled release manifest binds exact original released readings, specimen and control identities, authorized timing and explicit missingness. Any reused diagnostic, calibration or hypothesis-tuned specimen needs the correct non-independent role.",
+      "The current independently authorized candidate must replay those adopted bytes and retain its receipt and applicable approval. The synthetic objects validate the conditional method and cannot qualify a real deployment."
+    ],
+    "host": "SciCert PP07 independently selects the frozen installed candidate, exact current request and original date/release roles and verifies them under its approved host environment through GEOLEAN-IN-W46-SCI01 after IMPLEMENTATION-READY."
+  },
+  "known_limits": [
+    "The original recorded standalone proof covers explicitly synthetic fixture bytes and a conditional interpretation of calibrated dates and deposition. Actual independence, source custody and calibration applicability require separate originals and scientific authority.",
+    "The named import match covers the retained shared W38 wire surface. Independently verify installed artifact selection and exact current input correspondence separately before consumer acceptance.",
+    "This handoff reopens retained bytes and Git identities. No new Lean execution, protected field inputs, SciCert validation, scientific qualification or release authority were observed."
+  ]
+}
