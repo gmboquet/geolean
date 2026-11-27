@@ -1,0 +1,206 @@
+{
+  "format": "geolean-task-source-handoff/1",
+  "task_id": "GL-W39-LANG01-CHANGE-02",
+  "status": "SCOPED_IMPORT_CONSUMER_PREPARED_AND_FIXTURE_CHECKED",
+  "scope": "The exact original root and dependency headers, leading import extent and selected local lock edge.",
+  "previous_method": {
+    "repository": "geolean",
+    "revision": "cfa110eb613c61c2c21c22d6b87257d334e90fa3",
+    "path": "lean/GeoLean/Language/V1/ImportSource.lean",
+    "bytes": 5595,
+    "sha256": "sha256:206471318dadc7653d57f4dff05d0570f8d94649f241995e661ea82c6d6f3f30"
+  },
+  "selected_scicert_producer": {
+    "repository": "scicert",
+    "revision": "adbbca023568ccf323a35b139e94b90a230e542c",
+    "path": "scicert/evidence/w39_syntax_publication.py",
+    "bytes": 7040,
+    "sha256": "sha256:596c87e2cb657fc9bd65206101f712c4e3559beb1f7d0ba775375f5ec890c4d5"
+  },
+  "selected_scicert_request": {
+    "repository": "scicert",
+    "revision": "adbbca023568ccf323a35b139e94b90a230e542c",
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG01.json",
+    "bytes": 6260,
+    "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+  },
+  "implementation_originals": [
+    {
+      "path": "tools/prepare_scicert_syntax_publication.py",
+      "bytes": 16731,
+      "sha256": "sha256:53f36e1b1431c804e31ef535272637237a71b3916f5c19fead328ec889b20581"
+    },
+    {
+      "path": "tests/test_scicert_syntax_publication.py",
+      "bytes": 7090,
+      "sha256": "sha256:d9efde4fc73fe3bd73410b7ef2c58264ec06685ef45d5a204e2d27ea6031678a"
+    }
+  ],
+  "consumer": {
+    "command": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_syntax_publication",
+      "--publication",
+      "<w39-syntax-originals.json>",
+      "--publication-sha256",
+      "<independent-publication-pin>",
+      "--request-sha256",
+      "<independent-request-pin>",
+      "--output",
+      "<new-directory>"
+    ],
+    "input_format": "scicert-w39-syntax-original-publication/1",
+    "output_format": "geolean-w39-original-import-preparation/1",
+    "scope": "Reopen exact originals by digest and length, validate the selected request, raw and normalized local lock, two ordered source nodes and import identity, and project the host positioned import into a concrete Lean comparison. The provider must have no imports.",
+    "prep_output": "Input.lean and import-source-preparation.json with the original content-addressed store.",
+    "limits": "Source headers, import names, version, namespace, source span and first body token. Full AST, type and symbol/linking checks and the supplied DF01 scientific inputs remain separate."
+  },
+  "observed_focused_checks": {
+    "compiler": {
+      "path": "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lean_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "method_build": {
+      "log": {
+        "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/methods.log",
+        "bytes": 4603,
+        "sha256": "sha256:40c3c025f9e121f35fca151bf1b168a5a621abce8e6420d827fc0ff7e396e03b"
+      },
+      "owned_objects": [
+        {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/out/GeoLean/Language/Types.olean",
+          "bytes": 4319808,
+          "sha256": "sha256:840d3263ccb3ccee064d4104440b2d449fd3b34afb91c3f956de0abd55fe5d66"
+        },
+        {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/out/GeoLean/Language/V1/Parser.olean",
+          "bytes": 4363920,
+          "sha256": "sha256:ce4d108e7ef265a06d1cd94e2fd3d00397dcf5d3922f07197116d890c06cf039"
+        },
+        {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/out/GeoLean/Language/V1/ParserSoundness.olean",
+          "bytes": 1641416,
+          "sha256": "sha256:6c91412034e77d0206bb902a1320bbe3c0c5b73cf05c6837495938202dd96ca3"
+        },
+        {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/out/GeoLean/Language/V1/ModulesNative.olean",
+          "bytes": 1323432,
+          "sha256": "sha256:c6ad431f13d439376727e5684cc36a8ad33ab56e9a55e0a279fcce1fceb72663"
+        },
+        {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/out/GeoLean/Language/V1/ImportSource.olean",
+          "bytes": 561728,
+          "sha256": "sha256:d1d318eb9b2a82e21a0b0a7ffcb17b97d6f50f4bb96bb0147b3af4f626329d3f"
+        }
+      ],
+      "scope": "Focused local compiler with existing dependency objects. No candidate environment qualification."
+    },
+    "python_controls": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_scicert_syntax_publication.py"
+      ],
+      "result": "3 passed: selected role retention, foreign request and changed provider, changed lock and span refusal."
+    },
+    "fixture_only": {
+      "scope": "One locally authored publication wrapper and projected lock and AST around the exact archived request, original study and original current logic provider. This is not a selected installed SciCert publication.",
+      "selected_originals": {
+        "proof_request": {
+          "bytes": 6260,
+          "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+        },
+        "original_source": {
+          "bytes": 1356,
+          "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+        },
+        "logic_source": {
+          "bytes": 616,
+          "sha256": "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb"
+        },
+        "language_grammar": {
+          "bytes": 10467,
+          "sha256": "sha256:a05f8df5be4efe7c24594a288d766f451f8e96ae3ef70ac41228f739957833d3"
+        },
+        "provider_grammar": {
+          "bytes": 10583,
+          "sha256": "sha256:342d71ae8d03790cbfd923bad539f2ed658b75160ac97bf825941854b769066d"
+        }
+      },
+      "publication_sha256": "sha256:32244a9a9327cbc7afe689a3075cd91a0bdaff8827c01497b9b9ebfdd8e18c75",
+      "scope_record": {
+        "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/prepared/import-source-preparation.json",
+        "bytes": 2563,
+        "sha256": "sha256:7f4c740c72e2e0fde68615b2da9168778bc6182d6ea44346a2aed6bf34cf3afa"
+      },
+      "replay": {
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-import-publication.qMVfTu/prepared",
+          "-o",
+          "/private/tmp/geolean-w39-import-publication.qMVfTu/out/Input.olean",
+          "/private/tmp/geolean-w39-import-publication.qMVfTu/prepared/Input.lean"
+        ],
+        "input": {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/prepared/Input.lean",
+          "bytes": 10892,
+          "sha256": "sha256:8c03d8e338d1c1e61ad74856deefca0c9528b7fd237ef9dc05e40aa9a12303b5"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/out/Input.olean",
+          "bytes": 2560312,
+          "sha256": "sha256:237c2e07287e0c65579a814b5b0a1eff0e406e374535a6f58bccd59ed8667e2b"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/focused-proof.log",
+          "bytes": 175,
+          "sha256": "sha256:4cdf19fc235cb8eaca344c3df797a0cbe57196d2fb250061a404827124aa733d"
+        },
+        "result": {
+          "GeoLean.W39PublishedImports.original_owner_import": [],
+          "GeoLean.W39PublishedImports.original_provider_has_no_imports": []
+        }
+      },
+      "adverse": {
+        "scope": "Re-pin the host import column from 1 to 2 and prove the selected original parser comparison returns false.",
+        "baseline_publication_sha256": "sha256:32244a9a9327cbc7afe689a3075cd91a0bdaff8827c01497b9b9ebfdd8e18c75",
+        "altered_publication_sha256": "sha256:929fa834ee1993fae97eb39f99bc7e3a27b7b0b40b00382c52169fbdde5ad103",
+        "input": {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/altered/Control.lean",
+          "bytes": 10891,
+          "sha256": "sha256:f3c5836d218d59bcd67fdc47140577c9c386acb587b5ff34ae7b79b04a93f7e2"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/out/Control.olean",
+          "bytes": 2560552,
+          "sha256": "sha256:5d8a4bcc75d28dc89d60692e5a7d45b0e3d81b18b1de1e7525331e6431708304"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-import-publication.qMVfTu/control-proof.log",
+          "bytes": 174,
+          "sha256": "sha256:53b448f111849119f02a91c62c4ca30ab720f125f743c75eacb364be41fd795d"
+        },
+        "result": {
+          "GeoLean.W39PublishedImports.altered_span_refused": []
+        }
+      }
+    }
+  },
+  "remaining": [
+    "Select the exact installed W39-LANG01-PUBLISH-INPUTS candidate and the independently approved adoption, runtime and upstream handoff identities. No SciCert commands ran.",
+    "Replay the generated import statements on that approved candidate and retain exact source, objects and named axiom output.",
+    "Complete exact original AST, resolved symbol and type correspondence and retain the four separately adopted DF01 inputs. GL-W39-LANG01-BIND-REQUEST and GL-W39-LANG01-HANDOFF remain open."
+  ]
+}
