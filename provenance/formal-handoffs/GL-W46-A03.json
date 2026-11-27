@@ -1,0 +1,979 @@
+{
+  "format": "geolean-scoped-formal-handoff/1",
+  "task": "GL-W46-A03-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W46-A03",
+  "status": "SCOPED_CONDITIONAL_FORMAL_ARTIFACT",
+  "candidate_revision": "e613ffcc496e2da8df7d3258b73751dfe3130c3b",
+  "wire_contracts": [
+    "geolean-validation-discrepancy-transfer/1",
+    "geolean-validation-discrepancy-transfer-result/1"
+  ],
+  "subject": "The exact prefix budgets bound the signed discrepancy along the applicable path. Under the original physical warrant premises, the reconstructed target bound is the additive budget. The conditional result meets the original tolerance exactly when that budget fits. Observed coverage requires matching spatial and time support, averaging scale and regime.",
+  "conditional_premises": "The same candidate, quantity, frames, support and observed originals fix all stages. Each changed location, scale or regime has its own exact independently selected warrant and application premise. Unchanged scopes carry no warrant or error. The selected tolerance and provided report remain bound to the exact original request.",
+  "prepared_scicert_input": {
+    "ready": {
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/W46-A03-READY.json",
+      "bytes": 3834,
+      "sha256": "sha256:36e2b671474ebb3a5f26a7d5d63fce5da3e7f9196e3dabaff265671ad937d6e8",
+      "revision": "1215df00040ce76b3e438fa9c71cc2f6fdb17f74"
+    },
+    "archive": {
+      "revision": "b2536969aef17614e54d433015642cb7c1b05f48",
+      "path": "tests/fixtures/w46_discrepancy_transfer_originals.zip",
+      "bytes": 35106,
+      "sha256": "sha256:925600b35222c49f40f3ab4d649eb85a687fa5bd2fe663829522f2f961ef4885"
+    },
+    "embedded_exact_archive": {
+      "bytes": 35106,
+      "path": "materials/w46_discrepancy_transfer_originals.zip",
+      "sha256": "sha256:925600b35222c49f40f3ab4d649eb85a687fa5bd2fe663829522f2f961ef4885"
+    },
+    "fixture_matches": {
+      "negative": {
+        "original_member_root": "negative/tests/fixtures/discrepancy_transfer/",
+        "matched_members": 57
+      },
+      "positive": {
+        "original_member_root": "positive/tests/fixtures/discrepancy_transfer/",
+        "matched_members": 29
+      }
+    },
+    "cases": {
+      "interior": {
+        "request": {
+          "path": "interior/request.json",
+          "bytes": 2845,
+          "sha256": "sha256:4b349b9f7e4d5e9f4fa5e70f4c063cc099475297c5dcf43eabeb2d21ba77abb2"
+        },
+        "report": {
+          "path": "interior/report.json",
+          "bytes": 274,
+          "sha256": "sha256:60779a631109d35313a7d5a89d233d4f4a66ca6c10917292e7f7f18a026c693b"
+        }
+      },
+      "transfer": {
+        "request": {
+          "path": "transfer/request.json",
+          "bytes": 3269,
+          "sha256": "sha256:9c31cc53a96f5ea9a64057da310e2b10c30efa76191a2f4dc2fcecf9a5fb6de2"
+        },
+        "report": {
+          "path": "transfer/report.json",
+          "bytes": 282,
+          "sha256": "sha256:5ab5a71ece7c3b30dd774137b5a1014616b851610c71cd208de1eb82f346d9af"
+        }
+      },
+      "unchanged": {
+        "request": {
+          "path": "unchanged/request.json",
+          "bytes": 2629,
+          "sha256": "sha256:ea16f6ce51f5112d33d174a449455b7e25bc653859747a70d83d33c99565cedf"
+        },
+        "report": {
+          "path": "unchanged/report.json",
+          "bytes": 269,
+          "sha256": "sha256:bb1411c2a92c17d1c0bfe2c96af775d43b3378f461577c7b924f9135bfc3cfe4"
+        }
+      },
+      "unresolved": {
+        "request": {
+          "path": "unresolved/request.json",
+          "bytes": 3271,
+          "sha256": "sha256:1113b2d14583f2c40228bebbdab8cb79bd9d16e2d9215f46cb16ce6b6389d785"
+        },
+        "report": {
+          "path": "unresolved/report.json",
+          "bytes": 280,
+          "sha256": "sha256:d005fcc08ff89c53f7ca8fb042961f3ba4ffbbd585427d08944adfefc9082243"
+        }
+      }
+    }
+  },
+  "formal_statements": {
+    "target_bound": {
+      "declaration": "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_target_bound",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "module": "GeoLean.Validation.DiscrepancyTransferSource",
+      "statement": "@GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_target_bound : ∀\n  {originals : GeoLean.Validation.DiscrepancyTransferSource.Originals}\n  {pins : GeoLean.Validation.DiscrepancyTransferSource.Pins}\n  {approved : GeoLean.Validation.DiscrepancyTransferRequest.Request} {limits : GeoLean.Wire.Limits} {bits : ℕ}\n  (checked : GeoLean.Validation.DiscrepancyTransferSource.Certificate originals pins approved limits bits)\n  (application : GeoLean.Validation.DiscrepancyApplication.Application),\n  (∀ (channel : GeoLean.Validation.DiscrepancyWarrants.Channel)\n      (original : GeoLean.Validation.DiscrepancyWarrants.Warrant),\n      approved.bundle.atChannel channel = some original → application.Confirms channel original) →\n    |application.discrepancy approved.target| ≤ ↑(↑checked.report).result.upper"
+    },
+    "within_selected_tolerance": {
+      "declaration": "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_within_limit",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "module": "GeoLean.Validation.DiscrepancyTransferSource",
+      "statement": "@GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_within_limit : ∀\n  {originals : GeoLean.Validation.DiscrepancyTransferSource.Originals}\n  {pins : GeoLean.Validation.DiscrepancyTransferSource.Pins}\n  {approved : GeoLean.Validation.DiscrepancyTransferRequest.Request} {limits : GeoLean.Wire.Limits} {bits : ℕ}\n  (checked : GeoLean.Validation.DiscrepancyTransferSource.Certificate originals pins approved limits bits)\n  (application : GeoLean.Validation.DiscrepancyApplication.Application),\n  (∀ (channel : GeoLean.Validation.DiscrepancyWarrants.Channel)\n      (original : GeoLean.Validation.DiscrepancyWarrants.Warrant),\n      approved.bundle.atChannel channel = some original → application.Confirms channel original) →\n    (↑checked.report).result.status = GeoLean.Validation.DiscrepancyTransferRequest.ConditionalStatus.withinLimit →\n      |application.discrepancy approved.target| ≤ ↑approved.tolerance"
+    },
+    "original_documents": {
+      "declaration": "GeoLean.Validation.DiscrepancyTransferSource.Certificate.original_documents",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "module": "GeoLean.Validation.DiscrepancyTransferSource",
+      "statement": "@GeoLean.Validation.DiscrepancyTransferSource.Certificate.original_documents : ∀\n  {originals : GeoLean.Validation.DiscrepancyTransferSource.Originals}\n  {pins : GeoLean.Validation.DiscrepancyTransferSource.Pins}\n  {approved : GeoLean.Validation.DiscrepancyTransferRequest.Request} {limits : GeoLean.Wire.Limits} {bits : ℕ}\n  (checked : GeoLean.Validation.DiscrepancyTransferSource.Certificate originals pins approved limits bits),\n  GeoLean.Validation.SharedBiasOriginals.OriginalDocument\n      (GeoLean.Validation.DiscrepancyTransferRequest.decodeRequest bits) originals.request limits approved ∧\n    GeoLean.Validation.SharedBiasOriginals.OriginalDocument\n      (GeoLean.Validation.DiscrepancyTransferRequest.decodeReport bits) originals.report limits ↑checked.report"
+    },
+    "conditional_target_interval": {
+      "declaration": "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_physical_target_interval",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "module": "GeoLean.Validation.DiscrepancyTargetEnclosure",
+      "statement": "@GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_physical_target_interval : ∀\n  {originals : GeoLean.Validation.DiscrepancyTransferSource.Originals}\n  {pins : GeoLean.Validation.DiscrepancyTransferSource.Pins}\n  {approved : GeoLean.Validation.DiscrepancyTransferRequest.Request} {limits : GeoLean.Wire.Limits} {bits : ℕ}\n  (checked : GeoLean.Validation.DiscrepancyTransferSource.Certificate originals pins approved limits bits)\n  (application : GeoLean.Validation.DiscrepancyApplication.Application),\n  (∀ (channel : GeoLean.Validation.DiscrepancyWarrants.Channel)\n      (original : GeoLean.Validation.DiscrepancyWarrants.Warrant),\n      approved.bundle.atChannel channel = some original → application.Confirms channel original) →\n    ∀ {lower upper : ℝ},\n      application.candidate approved.target ∈ Set.Icc lower upper →\n        application.physical approved.target ∈\n          Set.Icc (lower - ↑(↑checked.report).result.upper) (upper + ↑(↑checked.report).result.upper)"
+    },
+    "original_interval_fixture": {
+      "declaration": "OriginalDiscrepancyTargetIntervalCheck.original_transfer_encloses_physical_interval",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "module": "OriginalDiscrepancyTargetIntervalCheck",
+      "statement": "@OriginalDiscrepancyTargetIntervalCheck.original_transfer_encloses_physical_interval : ∀\n  {originals : GeoLean.Validation.DiscrepancyTransferSource.Originals}\n  {pins : GeoLean.Validation.DiscrepancyTransferSource.Pins} {limits : GeoLean.Wire.Limits} {bits : ℕ}\n  (checked :\n    GeoLean.Validation.DiscrepancyTransferSource.Certificate originals pins\n      OriginalDiscrepancyTargetIntervalCheck.approved✝ limits bits)\n  (application : GeoLean.Validation.DiscrepancyApplication.Application),\n  (∀ (channel : GeoLean.Validation.DiscrepancyWarrants.Channel)\n      (original : GeoLean.Validation.DiscrepancyWarrants.Warrant),\n      OriginalDiscrepancyTargetIntervalCheck.approved✝¹.bundle.atChannel channel = some original →\n        application.Confirms channel original) →\n    application.candidate OriginalDiscrepancyTargetIntervalCheck.approved✝².target ∈ Set.Icc 11 13 →\n      application.physical OriginalDiscrepancyTargetIntervalCheck.approved✝³.target ∈ Set.Icc (49 / 5) (71 / 5)"
+    },
+    "original_regime_scope": {
+      "declaration": "GeoLean.OriginalUnobservedRegimeScope.unobserved_regime_requires_its_original_warrant",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "module": "OriginalUnobservedRegimeScope",
+      "statement": "@GeoLean.OriginalUnobservedRegimeScope.unobserved_regime_requires_its_original_warrant : ∀\n  {originals : GeoLean.Validation.DiscrepancyTransferSource.Originals}\n  {pins : GeoLean.Validation.DiscrepancyTransferSource.Pins}\n  {approved : GeoLean.Validation.DiscrepancyTransferRequest.Request} {limits : GeoLean.Wire.Limits} {bits : ℕ}\n  (checked : GeoLean.Validation.DiscrepancyTransferSource.Certificate originals pins approved limits bits),\n  (↑checked.report).result.regime = GeoLean.Validation.DiscrepancyScope.RegimeStatus.unobserved →\n    ∃ warrant,\n      approved.bundle.atChannel GeoLean.Validation.DiscrepancyWarrants.Channel.regime = some warrant ∧\n        warrant.kind = GeoLean.Validation.DiscrepancyWarrants.Kind.unobservedRegime ∧\n          warrant.candidate = approved.candidate ∧\n            warrant.quantity = approved.quantity ∧\n              warrant.sourceScope = approved.plan.stage GeoLean.Validation.DiscrepancyTransfer.Stage.rescaled ∧\n                warrant.targetScope = approved.target ∧ warrant.radius = approved.budget.regime"
+    }
+  },
+  "real_use_premises": [
+    "Authenticate the adopted candidate, quantity, units, reference frames, observed anchor and target supports.",
+    "Supply independently justified anchor, location, scale and regime transition bounds for actual physical inputs.",
+    "Supply an independent signed field decision and any adopted calibration and uncertainty evidence.",
+    "Select the exact installed SciCert candidate and its W38-A01 constructor and original-input correspondence."
+  ],
+  "observed_linux_replay": {
+    "archive": {
+      "bytes": 10052456,
+      "path": "release/formal-handoffs/GL-W46-A03/linux-unobserved-regime-synthetic-evidence.tar.gz",
+      "sha256": "sha256:26e3df8224b2b065851af77a51b535eee433d6b1159e869459444672fb3727af"
+    },
+    "verified_archive_members": 238,
+    "archive_member_inventory": {
+      "path": "release/formal-handoffs/GL-W46-A03/linux-unobserved-regime-synthetic-status.json",
+      "bytes": 685169,
+      "sha256": "sha256:d26c4de11f6d342b5ac56a85798a984ff4de5ec93ad1d8437dd67fd8b305df0b",
+      "metadata_revision": "8aab07a5"
+    },
+    "receipt": {
+      "bytes": 589434,
+      "path": "output/receipt.json",
+      "sha256": "sha256:57a600eb542fc2c5ec92639e06c37cf8e86fabf42bc7b0bb9cafd9909292ce04"
+    },
+    "selected_lane": "w38-compatible",
+    "compiler": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "manifest": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "platform": "linux-aarch64",
+    "network": {
+      "bytes": 341,
+      "path": "output/network.txt",
+      "sha256": "sha256:dd4bfc357f58b8d0a77d7b955795763cc51ea4d7b26e4aa48a91cbc866c6fda1"
+    },
+    "approved_environment_handoff": {
+      "bytes": 17378,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/linux-environment-handoff.json",
+      "revision": "e3123d3a21695d845471cfe728f5b564afc36c39",
+      "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794",
+      "task": "GL-ENV-LINUX-HANDOFF"
+    },
+    "source_and_object": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46a03.DIzUMvws/source/lean",
+        "-o",
+        "/var/tmp/geolean-w46a03.DIzUMvws/source/.lake/build/lib/lean/GeoLean/Validation/DiscrepancyTransferSource.olean",
+        "/var/tmp/geolean-w46a03.DIzUMvws/source/lean/GeoLean/Validation/DiscrepancyTransferSource.lean"
+      ],
+      "diagnostics": {
+        "bytes": 429,
+        "path": "output/w38-compatible/GeoLean.Validation.DiscrepancyTransferSource.log",
+        "sha256": "sha256:bfecda8d267675ef3dccabcc42b3411e7e0c832c96dea9e8b27d298b2593a33b"
+      },
+      "exit_code": 0,
+      "object": {
+        "bytes": 1194544,
+        "path": "output/w38-compatible/rebuilt/GeoLean/Validation/DiscrepancyTransferSource.olean",
+        "sha256": "sha256:e1ff979a18e3d7561d9c7328f7b63a235807ffed398ef51fdacd47476506ad7a"
+      },
+      "source": {
+        "bytes": 10681,
+        "path": "source/lean/GeoLean/Validation/DiscrepancyTransferSource.lean",
+        "sha256": "sha256:f445d0d50daf08302141f8205af84679f4547a278bc910a2e8f41e847a356345"
+      }
+    },
+    "main_fixtures": {
+      "negative": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46a03.DIzUMvws/negative",
+          "-o",
+          "/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible/negative-fixture.olean",
+          "/var/tmp/geolean-w46a03.DIzUMvws/negative/tests/lean/accept/DiscrepancyTransferSource.lean"
+        ],
+        "diagnostics": {
+          "bytes": 139,
+          "path": "output/w38-compatible/negative-fixture.log",
+          "sha256": "sha256:b7e8cb9b78ecf52a3efe1dd71f50a3553bdc73532d1b37e9e09e6f2a84c767bc"
+        },
+        "exit_code": 0,
+        "named_axioms": {
+          "GeoLean.DiscrepancyTransferFixture.synthetic_path_attains_transferred_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 517672,
+          "path": "output/w38-compatible/negative-fixture.olean",
+          "sha256": "sha256:8be62930ac2682bd1425c0f0ce3b623e11d0819ab2c5e96a578da306323868d5"
+        },
+        "source": {
+          "bytes": 21656,
+          "path": "negative/tests/lean/accept/DiscrepancyTransferSource.lean",
+          "sha256": "sha256:2112cb2d7c5100574872c8ecc42c9b40336f6c210c7df05f9a73fe93de5ea483"
+        }
+      },
+      "positive": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46a03.DIzUMvws/positive",
+          "-o",
+          "/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible/positive-fixture.olean",
+          "/var/tmp/geolean-w46a03.DIzUMvws/positive/tests/lean/accept/DiscrepancyTransferSource.lean"
+        ],
+        "diagnostics": {
+          "bytes": 139,
+          "path": "output/w38-compatible/positive-fixture.log",
+          "sha256": "sha256:b7e8cb9b78ecf52a3efe1dd71f50a3553bdc73532d1b37e9e09e6f2a84c767bc"
+        },
+        "exit_code": 0,
+        "named_axioms": {
+          "GeoLean.DiscrepancyTransferFixture.synthetic_path_attains_transferred_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 484640,
+          "path": "output/w38-compatible/positive-fixture.olean",
+          "sha256": "sha256:c645815c858648ecf2de16ff96f4978ae63e45b970657f4cb31deb1a734e9b81"
+        },
+        "source": {
+          "bytes": 11614,
+          "path": "positive/tests/lean/accept/DiscrepancyTransferSource.lean",
+          "sha256": "sha256:d3ad00007b69c227237128d4e42eaccf44378386cd0bf6b39c70ebf67a952e7b"
+        }
+      }
+    },
+    "method_audits": {
+      "source_audit": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible",
+          "-o",
+          "/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible/DiscrepancyAuditSource.olean",
+          "/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible/DiscrepancyAuditSource.lean"
+        ],
+        "diagnostics": {
+          "bytes": 11804,
+          "path": "output/w38-compatible/source-original-audit.log",
+          "sha256": "sha256:61239b38caaae9b6df6b0f4c1076b4313a9b3fe4a52f32a981f3f97e87585970"
+        },
+        "exit_code": 0,
+        "named_axioms": {
+          "GeoLean.Validation.DiscrepancyApplication.exact_target_discrepancy": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyApplication.same_scope_without_warrant": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyApplication.warranted_path": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyScope.Plan.extrapolated_iff": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyScope.Plan.stages_preserve_other_axes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyScope.Plan.unobserved_regime_iff": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransfer.Warranted.prefix_bounds": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransfer.Warranted.target_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferDocument.ObservationCertificate.original_document": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferDocument.WarrantCertificate.original_document": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferRequest.Request.within_limit_iff": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_target_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_within_limit": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferSource.Certificate.original_documents": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyWarrants.Certificate.required_warrant": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyWarrants.Certificate.uncharged_without_transition": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 37560,
+          "path": "output/w38-compatible/DiscrepancyAuditSource.olean",
+          "sha256": "sha256:1ba3d0ede37ad80f3b8f8bb882df419d51ecc123f969a4c657d0752157274c74"
+        },
+        "source": {
+          "bytes": 2666,
+          "path": "output/w38-compatible/DiscrepancyAuditSource.lean",
+          "sha256": "sha256:aa8ea902a39a5ac870ff16f8854315db2a00d1a8ee0dfd3f39fd939493cf9bcc"
+        }
+      },
+      "measured_kernel_audit": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible",
+          "-o",
+          "/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible/MeasuredDiscrepancy.olean",
+          "/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible/MeasuredDiscrepancy.lean"
+        ],
+        "diagnostics": {
+          "bytes": 1038637,
+          "path": "output/w38-compatible/measured.log",
+          "sha256": "sha256:a22500a81772ddb351b69094c79fc4a77dccae06876baa7413f76e3b268950b2"
+        },
+        "exit_code": 0,
+        "named_axioms": {
+          "GeoLean.DiscrepancyTransferFixture.synthetic_path_attains_transferred_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.OriginalUnobservedRegimeScope.unobserved_regime_requires_its_original_warrant": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyApplication.exact_target_discrepancy": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyApplication.same_scope_without_warrant": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyApplication.warranted_path": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyScope.Plan.extrapolated_iff": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyScope.Plan.stages_preserve_other_axes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyScope.Plan.unobserved_regime_iff": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransfer.Warranted.prefix_bounds": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransfer.Warranted.target_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferDocument.ObservationCertificate.original_document": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferDocument.WarrantCertificate.original_document": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferRequest.Request.within_limit_iff": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_physical_target_interval": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_target_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_within_limit": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyTransferSource.Certificate.original_documents": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyWarrants.Certificate.required_warrant": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Validation.DiscrepancyWarrants.Certificate.uncharged_without_transition": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "OriginalDiscrepancyTargetIntervalCheck.original_transfer_encloses_physical_interval": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 189664,
+          "path": "output/w38-compatible/MeasuredDiscrepancy.olean",
+          "sha256": "sha256:36e58c1b71c424b91e49b53722a066af874bee5746ff4c768a69fb02a1985c5a"
+        },
+        "source": {
+          "bytes": 6233,
+          "path": "output/w38-compatible/MeasuredDiscrepancy.lean",
+          "sha256": "sha256:9e63e3702ca17b9d17543dd73d875a8b58585e32c18855eb5d91d3fc0d38563a"
+        }
+      },
+      "conditional_enclosure": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46a03.DIzUMvws/source/lean",
+          "-o",
+          "/var/tmp/geolean-w46a03.DIzUMvws/source/.lake/build/lib/lean/GeoLean/Validation/DiscrepancyTargetEnclosure.olean",
+          "/var/tmp/geolean-w46a03.DIzUMvws/source/lean/GeoLean/Validation/DiscrepancyTargetEnclosure.lean"
+        ],
+        "diagnostics": {
+          "bytes": 157,
+          "path": "output/w38-compatible/target-enclosure.log",
+          "sha256": "sha256:90f9d9e38d9ca0840b3cfa11abd95cfaf4c5c32935c98945b3fdb0d177759a6c"
+        },
+        "exit_code": 0,
+        "named_axioms": {
+          "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_physical_target_interval": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 96992,
+          "path": "output/w38-compatible/DiscrepancyTargetEnclosure.olean",
+          "sha256": "sha256:d9556524adfb5342f4e788dc19d471aae4f7d294bf9b6eb7323dbc4b21d6507f"
+        },
+        "source": {
+          "bytes": 1264,
+          "path": "source/lean/GeoLean/Validation/DiscrepancyTargetEnclosure.lean",
+          "sha256": "sha256:bdcff0aeeb95ec5212b313259d90e2f52b4b1159eba7399e590ed2bae7eb6bf3"
+        }
+      },
+      "conditional_interval_original": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46a03.DIzUMvws/supplement",
+          "-o",
+          "/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible/OriginalDiscrepancyTargetIntervalCheck.olean",
+          "/var/tmp/geolean-w46a03.DIzUMvws/supplement/OriginalDiscrepancyTargetIntervalCheck.lean"
+        ],
+        "diagnostics": {
+          "bytes": 147,
+          "path": "output/w38-compatible/target-interval-check.log",
+          "sha256": "sha256:648942a22b04cf3a74d3258c450417309d1c622fa97d0ee72f7c1ba395ed46f8"
+        },
+        "exit_code": 0,
+        "named_axioms": {
+          "OriginalDiscrepancyTargetIntervalCheck.original_transfer_encloses_physical_interval": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 104088,
+          "path": "output/w38-compatible/OriginalDiscrepancyTargetIntervalCheck.olean",
+          "sha256": "sha256:10cb32cf18ee0ac1cfcc3e36ac4c8b8264b0c2d7c1f1c846937f8c5e109cd5c8"
+        },
+        "source": {
+          "bytes": 1284,
+          "path": "supplement/OriginalDiscrepancyTargetIntervalCheck.lean",
+          "sha256": "sha256:1ca7bbc5349e00b9f3c08fd2b3f33021dd06e3cc8f10459e478821a60b669bf3"
+        }
+      },
+      "regime_scope": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46a03.DIzUMvws/supplement/tests/lean/accept",
+          "-o",
+          "/var/tmp/geolean-w46a03.DIzUMvws/output/w38-compatible/OriginalUnobservedRegimeScope.olean",
+          "/var/tmp/geolean-w46a03.DIzUMvws/supplement/tests/lean/accept/OriginalUnobservedRegimeScope.lean"
+        ],
+        "diagnostics": {
+          "bytes": 149,
+          "path": "output/w38-compatible/scope.log",
+          "sha256": "sha256:f35827dd2ed303ae184ffdb96d3e70147abd13944d7f3b46f282df27eee94bdc"
+        },
+        "exit_code": 0,
+        "named_axioms": {
+          "GeoLean.OriginalUnobservedRegimeScope.unobserved_regime_requires_its_original_warrant": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 56976,
+          "path": "output/w38-compatible/OriginalUnobservedRegimeScope.olean",
+          "sha256": "sha256:3a9af582b7bf72da5f23bd67ef13a3e10ba3201d3f57f5b71ab36e9c13ba18cf"
+        },
+        "source": {
+          "bytes": 1319,
+          "path": "supplement/tests/lean/accept/OriginalUnobservedRegimeScope.lean",
+          "sha256": "sha256:676ae0fa7bae97ff81f7d0d75d13a2de65a12ddb85383259e3c6f186663abae1"
+        }
+      }
+    },
+    "method_audit_declarations": [
+      "GeoLean.DiscrepancyTransferFixture.synthetic_path_attains_transferred_bound",
+      "GeoLean.OriginalUnobservedRegimeScope.unobserved_regime_requires_its_original_warrant",
+      "GeoLean.Validation.DiscrepancyApplication.exact_target_discrepancy",
+      "GeoLean.Validation.DiscrepancyApplication.same_scope_without_warrant",
+      "GeoLean.Validation.DiscrepancyApplication.warranted_path",
+      "GeoLean.Validation.DiscrepancyScope.Plan.extrapolated_iff",
+      "GeoLean.Validation.DiscrepancyScope.Plan.stages_preserve_other_axes",
+      "GeoLean.Validation.DiscrepancyScope.Plan.unobserved_regime_iff",
+      "GeoLean.Validation.DiscrepancyTransfer.Warranted.prefix_bounds",
+      "GeoLean.Validation.DiscrepancyTransfer.Warranted.target_bound",
+      "GeoLean.Validation.DiscrepancyTransferDocument.ObservationCertificate.original_document",
+      "GeoLean.Validation.DiscrepancyTransferDocument.WarrantCertificate.original_document",
+      "GeoLean.Validation.DiscrepancyTransferRequest.Request.within_limit_iff",
+      "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_physical_target_interval",
+      "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_target_bound",
+      "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_within_limit",
+      "GeoLean.Validation.DiscrepancyTransferSource.Certificate.original_documents",
+      "GeoLean.Validation.DiscrepancyWarrants.Certificate.required_warrant",
+      "GeoLean.Validation.DiscrepancyWarrants.Certificate.uncharged_without_transition",
+      "OriginalDiscrepancyTargetIntervalCheck.original_transfer_encloses_physical_interval"
+    ],
+    "resolved_imports": {
+      "bytes": 2640172,
+      "path": "output/w38-compatible/resolved-imports.json",
+      "sha256": "sha256:05054001f4eb7f201da58e72d78f0444d49506125f12aa13d13162c2aa591d1c"
+    },
+    "original_case_guards": [
+      "#guard accepts transferInput transferSelection ⟨.extrapolated, true, .unobserved, 6/5, .withinLimit⟩",
+      "#guard accepts unresolvedInput unresolvedSelection ⟨.extrapolated, true, .unobserved, 6/5, .unresolved⟩",
+      "#guard accepts unchangedInput unchangedSelection ⟨.same, false, .same, 1/5, .withinLimit⟩",
+      "#guard accepts interiorInput interiorSelection ⟨.observed, false, .same, 3/10, .withinLimit⟩"
+    ],
+    "typed_refusals": {
+      "dropped-scale-error": ".reportProjectionMismatch",
+      "empirical-promotion": ".reportRejected",
+      "foreign-observed-scale": "(.observationRejected .scopeMismatch)",
+      "foreign-request-reference": ".requestReferenceMismatch",
+      "forged-tighter-pass": ".reportProjectionMismatch",
+      "invented-unchanged-error": "(.scopeRejected .unmatchedWarrants)",
+      "loosened-tolerance": ".selectionMismatch",
+      "missing-adopted-observation": ".observationCountMismatch",
+      "missing-registered-location": ".warrantsSelectionMismatch",
+      "missing-registered-regime": ".warrantsSelectionMismatch",
+      "missing-registered-scale": ".warrantsSelectionMismatch",
+      "missing-scale-original": "(.warrantRosterMismatch .scale)",
+      "negative-tolerance": ".invalidTolerance",
+      "omitted-operator": ".contextMismatch",
+      "shared-transition-warrant": "(.scopeRejected .repeatedOriginal)",
+      "stale-coordinate-frame": ".contextMismatch",
+      "stale-scale-endpoint": "(.warrantRejected .scale .scopeMismatch)",
+      "substituted-regime-evidence": "(.warrantRejected .regime .originalMismatch)",
+      "unnecessary-unchanged-warrant": ".warrantsSelectionMismatch",
+      "unwarranted-observed-regime": ".reportProjectionMismatch"
+    },
+    "checked_original_findings": {
+      "interior": {
+        "bound": "3/10",
+        "location": "observed",
+        "regime": "same",
+        "scale_changed": false,
+        "status": "within-limit",
+        "tolerance": "3/10"
+      },
+      "transfer": {
+        "bound": "6/5",
+        "location": "extrapolated",
+        "regime": "unobserved",
+        "scale_changed": true,
+        "status": "within-limit",
+        "tolerance": "6/5"
+      },
+      "unchanged": {
+        "bound": "1/5",
+        "location": "same",
+        "regime": "same",
+        "scale_changed": false,
+        "status": "within-limit",
+        "tolerance": "1/5"
+      },
+      "unresolved": {
+        "bound": "6/5",
+        "location": "extrapolated",
+        "regime": "unobserved",
+        "scale_changed": true,
+        "status": "unresolved",
+        "tolerance": "11/10"
+      }
+    },
+    "synthetic_warrant_radii": {
+      "anchor": "1/5",
+      "location": "1/10",
+      "regime": "3/5",
+      "scale": "3/10"
+    },
+    "synthetic_candidate_interval": [
+      "11/1",
+      "13/1"
+    ],
+    "conditional_physical_interval": [
+      "49/5",
+      "71/5"
+    ]
+  },
+  "candidate_compatibility": {
+    "task": "GL-W38-A01-HANDOFF",
+    "candidate": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+    "handoff": {
+      "path": "release/formal-handoffs/GL-W38-A01/linux-statement-fuel-handoff.json",
+      "bytes": 58103,
+      "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e",
+      "metadata_revision": "c6f682468c4ee9fb7f41268279ed53199147d2dd"
+    },
+    "embedded_handoff": {
+      "path": "materials/linux-statement-fuel-handoff.json",
+      "bytes": 58103,
+      "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e"
+    },
+    "upstream_replay_archive": {
+      "bytes": 4563194,
+      "path": "release/formal-handoffs/GL-W38-A01/w38-a01-linux-replay.tar.gz",
+      "sha256": "sha256:8455f88ba915472fc14a503ba1b0caaedc6fcfd64b8ac33ee7e3beb70f8e7515"
+    },
+    "embedded_replay_receipt": {
+      "path": "materials/w38-receipt.json",
+      "bytes": 24513,
+      "sha256": "sha256:6a84a15979495310df8a1dbec3416b9079df7527f23c6f2a54852d5e6e5b96c0"
+    },
+    "embedded_resolved_import_inventory": {
+      "path": "materials/w38-imports.json",
+      "bytes": 3708490,
+      "sha256": "sha256:af16dc275d90a3bad9d9931cee882bb1595a0b3e6b3e0e05a6fdf64f1adb26fd"
+    },
+    "matching_source_and_object_pairs": 4982,
+    "differences": {},
+    "composition_scope": "Select the observed W38-compatible replay lane. Every overlapping source and object agrees with the published W38 inventory. The archived Analysis bridge carries the W38 source and the resulting object identity for that lane. Current installed constructor and actual field scope remain a SciCert intake premise."
+  },
+  "audits": {
+    "registered": {
+      "bytes": 56743,
+      "path": "release/formal-handoffs/GL-W46-A03/local-discrepancy-transfer-audit.json",
+      "revision": "c1f431e3bfbd8eec7a5e275ac1f01bc6d9c2ca35",
+      "sha256": "sha256:fccad6f005a0dda551a225cd228690fb4edefff326945b1e02125fe8d2ec8adb",
+      "task": "GL-W46-A03-AUDIT"
+    },
+    "scoped_linux_originals": {
+      "path": "release/formal-handoffs/GL-W46-A03/linux-discrepancy-standalone-audit.json",
+      "bytes": 13916,
+      "sha256": "sha256:a17e537d2f7c489fde64a6f56346a94ac92e44a21d293dc08f067e76f267c98c",
+      "metadata_revision": "813b4042"
+    }
+  },
+  "retrieval": "Read the exact archive in the shared GeoLean checkout and verify digest and named members before replay. A fresh clone needs the retained archive and referenced evidence transport. The observed Linux commands and source/import closure are in the indexed receipt.",
+  "scientific_adoption_established": false,
+  "field_qualification_established": false,
+  "scicert_installed_replay_observed": false,
+  "scicert_validation_gate": "IMPLEMENTATION-READY"
+}
