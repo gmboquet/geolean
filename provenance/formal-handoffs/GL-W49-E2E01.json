@@ -1,0 +1,579 @@
+{
+  "format": "geolean-conditional-formal-handoff/1",
+  "task": "GL-W49-E2E01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W49-E2E01",
+  "status": "published_scoped_linux",
+  "depends_on": [
+    "GL-W49-E2E01-AUDIT",
+    "GL-W13-HANDOFF",
+    "GL-W07-A01-HANDOFF"
+  ],
+  "candidate": {
+    "kind": "conditional standalone formal replay",
+    "base_synthetic_fixture_revision": "520104e89bd0efa410ba36185748a3066f78a608",
+    "selected_common_source_revision": "d699f517200325fab98301ecbe4cf89bcaba05ff",
+    "exact_source_substitutions": {
+      "GeoLean.Analysis": {
+        "common_source_sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c",
+        "expected_common_object_sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f",
+        "original_source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82",
+        "repository_path": "lean/GeoLean/Analysis.lean"
+      },
+      "GeoLean.BoundedMean": {
+        "common_source_sha256": "sha256:6f352263d3a2c6a87f807f871385f0a2e46973b1f02a1474e57ff2251b33887b",
+        "expected_common_object_sha256": "sha256:eddb68dded347e8f162141507278f90dc8193095ed300e0d2b8f68dac0f65f35",
+        "original_source_sha256": "sha256:ef695c07b128921de0ed67cd739b55b133b090f3d6304938c82e3ba39b6b4b3d",
+        "repository_path": "lean/GeoLean/BoundedMean.lean"
+      },
+      "GeoLean.RecordedRun": {
+        "common_source_sha256": "sha256:e520a1d57f39d3584ba3fa9704f8b87d7d050a49a93b965f48d33216e6d4fc1f",
+        "expected_common_object_sha256": "sha256:0fddeb034d30f11ffdc4069f382a97fd63f3435f79efcea4eb4967b1c90e1a0c",
+        "original_source_sha256": "sha256:565df46e02f33ee492af0885dcbab873fbf507f4064f712703a8140f13c6d2ac",
+        "repository_path": "lean/GeoLean/RecordedRun.lean"
+      }
+    },
+    "composition_selection": {
+      "path": "input/composition-selection.json",
+      "bytes": 1734,
+      "sha256": "sha256:851d053cd924b24f401388e213e362c8f6c85699e77615551a531a547f86d6f2"
+    }
+  },
+  "formal_input_contract": {
+    "host_boundary": "The verifier selects and authenticates the original recorder bytes and the current withdrawal list. The Lean result is scoped to the exact decoded declared campaign.",
+    "lean_projection": "geolean-fixed-campaign-projection/1",
+    "protected_profile": "FixedCampaign.replayProtected",
+    "recorded_protocol": "scicert-controlled-fixed-n-protocol/0.1",
+    "recorded_report": "scicert-e2e-controlled-fixed-n-ledger-report/0.1"
+  },
+  "named_declarations": {
+    "GeoLean.RecordedRun.protected_campaign_replay_retains_declared_credit": {
+      "kernel_statement": "GeoLean.RecordedRun.protected_campaign_replay_retains_declared_credit {original : List UInt8}\n  {limits : GeoLean.Wire.Limits} {campaign : GeoLean.RecordedRun.FixedCampaign.Campaign}\n  (accepted : GeoLean.RecordedRun.FixedCampaign.replayProtected original limits = Except.ok campaign)\n  (withdrawn : List String) :\n  [campaign.header.fit, campaign.header.calibration, campaign.header.confirmation].Nodup ∧\n    ((∃ first ∈ campaign.rows, first.outcome.lineageSequence = campaign.header.firstFeedback) ∧\n        ∀ exposed ∈ campaign.rows,\n          ∀ feedback ∈ campaign.rows, exposed.exposure.sequence < feedback.outcome.lineageSequence) ∧\n      GeoLean.RecordedRun.FixedCampaign.recordedSamples (campaign.rows ++ campaign.rows) =\n          GeoLean.RecordedRun.FixedCampaign.recordedSamples campaign.rows ∧\n        GeoLean.RecordedRun.FixedCampaign.completedRewards campaign.header (campaign.rows ++ campaign.rows) withdrawn =\n            GeoLean.RecordedRun.FixedCampaign.completedRewards campaign.header campaign.rows withdrawn ∧\n          (∀ row ∈ campaign.rows,\n              row.outcome.status ≠ GeoLean.RecordedRun.FixedCampaign.Status.completed →\n                row.outcome.reward ∉\n                  GeoLean.RecordedRun.FixedCampaign.completedRewards campaign.header (campaign.rows ++ campaign.rows)\n                    withdrawn) ∧\n            ∀ row ∈ campaign.rows,\n              ∀ key ∈ GeoLean.RecordedRun.FixedCampaign.Row.creditInputs campaign.header row,\n                key ∈ withdrawn →\n                  row.outcome.reward ∉\n                    GeoLean.RecordedRun.FixedCampaign.completedRewards campaign.header (campaign.rows ++ campaign.rows)\n                      withdrawn",
+      "statement_sha256": "sha256:811d277fbd46252b9192510eceee441043632bb2a2dcb0c4dd4de68859bd4048",
+      "module": "GeoLean.RecordedRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "statement_digest_preimage": "Exact UTF-8 archived kernel statement without an added newline.",
+  "premises_and_limits": [
+    "Original bytes pass FixedCampaign.replayProtected under the selected bounded parser, and the consumer supplies the exact current withdrawal list.",
+    "For the selected declared campaign, fitting, calibration and confirmation are distinct. Every declared exposure precedes feedback. Replaying the same recorded rows duplicates neither samples nor rewards; failed or aborted attempts and withdrawn dependencies earn no credit.",
+    "The exact signed synthetic four-slot preparation and original projection yield the declared word and slot correspondence. This supports only the selected record; acquisition validity, family independence and hidden accesses are external premises."
+  ],
+  "formal_environment": {
+    "compiler": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "loopback_only": true,
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "host_machine_sha256": "sha256:3552e6d9281ebc618b89d136f41cbc59372e4c397bebc18fd87ed546fbedf4bd",
+    "machine": "aarch64",
+    "system": "Linux",
+    "approved_handoff": {
+      "path": "release/formal-handoffs/GL-ENV-LINUX/linux-environment-handoff.json",
+      "bytes": 17378,
+      "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794",
+      "transport": "local-evidence-store"
+    }
+  },
+  "upstream_compatibility": {
+    "w13_handoff": {
+      "path": "release/formal-handoffs/GL-W13/common-event-risk-handoff.json",
+      "bytes": 91545,
+      "sha256": "sha256:7f83d82bd0298b1552efa0e2aa48916237ecb8bc3d5adfd79fd468f9dc7af1cd",
+      "transport": "local-evidence-store"
+    },
+    "w07_handoff": {
+      "path": "release/formal-handoffs/GL-W07-A01/authority-path-handoff.json",
+      "bytes": 31579,
+      "sha256": "sha256:40a7876147535c597ca1499163b7acf1266cbb8eade5e028270cd847fd109616",
+      "transport": "local-evidence-store"
+    },
+    "w13_common_w07_replay": {
+      "archive": {
+        "path": "release/formal-handoffs/GL-W13/common-event-risk-native-evidence.tar.gz",
+        "bytes": 3002017,
+        "sha256": "sha256:69bc3a4f4d7f623d5db0a3c53a5f1165e0dbffd4766484c8fac24bcaa9803b2c"
+      },
+      "direct_shared_changes": [
+        "GeoLean.Analysis",
+        "GeoLean.BoundedMean"
+      ],
+      "measurements": {
+        "GeoLean.Analysis": {
+          "common_replay_object": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f",
+          "common_replay_source": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c",
+          "delivery_object": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+          "delivery_source": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+        },
+        "GeoLean.BoundedMean": {
+          "common_replay_object": "sha256:eddb68dded347e8f162141507278f90dc8193095ed300e0d2b8f68dac0f65f35",
+          "common_replay_source": "sha256:6f352263d3a2c6a87f807f871385f0a2e46973b1f02a1474e57ff2251b33887b",
+          "delivery_object": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c",
+          "delivery_source": "sha256:ef695c07b128921de0ed67cd739b55b133b090f3d6304938c82e3ba39b6b4b3d"
+        }
+      },
+      "recompiled_w07_original_artifacts": {
+        "proofs/AuthorityTransport.olean": {
+          "bytes": 104264,
+          "sha256": "sha256:8da3bd5d7c656a04a8420084a0db4021777f39c5384ab2ec050f2c2ca30ff3c1"
+        },
+        "w07-originals/AssumptionBundleSyntax.olean": {
+          "bytes": 1833824,
+          "sha256": "sha256:ea183bf3ab78614606695f5ec2c61a1c5c4a9b1fcf3dc9d9350957682e1f9abf"
+        },
+        "w07-originals/AssumptionSourceKernel.olean": {
+          "bytes": 1100336,
+          "sha256": "sha256:3f826090d08b5419408049e0a72976c276532c9469699277317aae86208d5d52"
+        },
+        "w07-originals/replay.json": {
+          "bytes": 4797,
+          "sha256": "sha256:69f2df99ca6dfc9d79ca073701c02172e1f1ca387bbc643bb51101674f5cac93"
+        }
+      }
+    },
+    "measured_source_object_comparison": {
+      "GL-W13-HANDOFF": {
+        "shared_source_and_object_pairs": 5015,
+        "exact_direct_pairs": 5015,
+        "changed_direct_pairs": {},
+        "shared_module_names_sha256": "sha256:c5159a51636f1a518e4117579a8c61164d1a0fc36ba33418916a7e93e807aa49"
+      },
+      "GL-W07-A01-HANDOFF": {
+        "shared_source_and_object_pairs": 5000,
+        "exact_direct_pairs": 4998,
+        "changed_direct_pairs": {
+          "GeoLean.Analysis": {
+            "composed": {
+              "source": {
+                "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c",
+                "bytes": 6132
+              },
+              "object": {
+                "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f",
+                "bytes": 237856
+              }
+            },
+            "published_direct": {
+              "source": {
+                "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82",
+                "bytes": 5512
+              },
+              "object": {
+                "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+                "bytes": 221680
+              }
+            }
+          },
+          "GeoLean.BoundedMean": {
+            "composed": {
+              "source": {
+                "sha256": "sha256:6f352263d3a2c6a87f807f871385f0a2e46973b1f02a1474e57ff2251b33887b",
+                "bytes": 5369
+              },
+              "object": {
+                "sha256": "sha256:eddb68dded347e8f162141507278f90dc8193095ed300e0d2b8f68dac0f65f35",
+                "bytes": 338840
+              }
+            },
+            "published_direct": {
+              "source": {
+                "sha256": "sha256:ef695c07b128921de0ed67cd739b55b133b090f3d6304938c82e3ba39b6b4b3d",
+                "bytes": 4839
+              },
+              "object": {
+                "sha256": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c",
+                "bytes": 316056
+              }
+            }
+          }
+        },
+        "shared_module_names_sha256": "sha256:28ddb411a8f91e9706c87f72df144d624fc59f483c376542f3f583084c9ec75b"
+      }
+    }
+  },
+  "observed_replay": {
+    "scope": "Targeted fresh isolated replay of the synthetic fixtures after composing the exact W13 object versions.",
+    "prior_scoped_evidence": {
+      "path": "release/formal-handoffs/GL-W49-E2E01/linux-protected-credit-scoped-evidence.json",
+      "bytes": 305366,
+      "sha256": "sha256:0f2d9be5f572dfd9d5f41976f3aaad0dc20d0d7144d3dc807e698b0f73e0609b",
+      "transport": "local-evidence-store"
+    },
+    "local_proof_audit": {
+      "path": "release/formal-handoffs/GL-W49-E2E01/local-protected-credit-audit.json",
+      "bytes": 32064,
+      "sha256": "sha256:9bb832be3d5eb6bbf2ac41d63014014eb828e6c351af1079c3a54c48fd0473d0",
+      "transport": "local-evidence-store"
+    },
+    "archive": {
+      "path": "release/formal-handoffs/GL-W49-E2E01/linux-w13-common-protected-credit-evidence.tar.gz",
+      "bytes": 6797880,
+      "sha256": "sha256:9f8ca7fbf3cbfad6589e889bfed826720d65eeddf7db3330529c6adeaca21e61",
+      "transport": "local-evidence-store"
+    },
+    "transport_requires_retained_local_archive": true,
+    "verified_archive_member_count": 1046,
+    "receipt": {
+      "path": "output/linux-scoped-result.json",
+      "bytes": 35129,
+      "sha256": "sha256:b0989730238cbdc0f66971daf4bf406643cec80ffd7568859f3b546204ab49cc"
+    },
+    "resolved_imports": {
+      "bytes": 2639940,
+      "path": "output/resolved-imports.json",
+      "sha256": "sha256:9ceaa0e2fd94aff0300e60890c811408fdcea0c372014ada690b189703db78c0"
+    },
+    "original_controls": {
+      "positive_fixture": {
+        "path": "source/tests/lean/support/ProtectedCampaignCreditReplay.lean",
+        "bytes": 3317,
+        "sha256": "sha256:e853501a5b0d441548c62c8d0a209aecb2e5e9564eb2fa091c6edd2cf6af0969"
+      },
+      "negative_fixture": {
+        "path": "source/tests/lean/accept/ProtectedCampaignAlias.lean",
+        "bytes": 1034,
+        "sha256": "sha256:9ec6b1fa3f25b29e5bdcf53b3d8c08317f89524861f70cf1682c03af157e44d1"
+      },
+      "projection_harness": {
+        "path": "source/tests/lean/support/FixedCampaignReplay.lean",
+        "bytes": 1303,
+        "sha256": "sha256:ec619973f161c8a03d9cad76b22243fbea9a5e57c8821f82bed43674a9a1a1d7"
+      },
+      "word_harness": {
+        "path": "source/tests/lean/support/ConfirmationWordsReplay.lean",
+        "bytes": 1192,
+        "sha256": "sha256:854fef4c3871f3901df3d99def8de152a68028ccfaa538d9b8325308afed581f"
+      },
+      "synthetic": {
+        "path": "source/tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json",
+        "bytes": 1109,
+        "sha256": "sha256:8636b9a4e6f2bb19dfc81bf4c5873721f1a4f35b1daaf77380659547d5bb46f9"
+      },
+      "altered": {
+        "path": "source/tests/fixtures/fixed_campaign_lineage/derived-confirmation-alias.json",
+        "bytes": 1118,
+        "sha256": "sha256:73c39ad0ce83f2532bf64329a482bf6f7ecb055bb0bbba7ee0c1d972d48bae2c"
+      },
+      "outcomes": {
+        "path": "synthetic-prepared/outcomes.json",
+        "bytes": 1882,
+        "sha256": "sha256:a070330e42fb666499f6c825c72b31668102f0f407b1d7e58e073b12a720dff5"
+      },
+      "projection": {
+        "path": "synthetic-prepared/projection.json",
+        "bytes": 4632,
+        "sha256": "sha256:bf531f080867ab01540434a076e71d03f29f3d09af8351e01adecd78ce5ae96a"
+      },
+      "request": {
+        "path": "synthetic-prepared/request.json",
+        "bytes": 912,
+        "sha256": "sha256:21dd24606ad307085964567d887fd8c9007238cadd78614f950b4d37306483bb"
+      },
+      "transcript": {
+        "path": "synthetic-prepared/transcript.json",
+        "bytes": 183,
+        "sha256": "sha256:7df2b436e554f057837f2ab89d9437f692e9456f7536d74f722d88080210d2f8"
+      }
+    },
+    "synthetic_results": {
+      "authenticated_synthetic_words": "2,1,7",
+      "changed_alias": "uncaught exception: Fixed-count ledger projection rejected",
+      "protected_synthetic_credit": "3,1,1,1,1,0",
+      "synthetic_projection": "3,1,1,1,1,19"
+    },
+    "main_method_objects": {
+      "GeoLean.Analysis": {
+        "path": "output/method-objects/GeoLean/Analysis.olean",
+        "bytes": 237856,
+        "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+      },
+      "GeoLean.BoundedMean": {
+        "path": "output/method-objects/GeoLean/BoundedMean.olean",
+        "bytes": 338840,
+        "sha256": "sha256:eddb68dded347e8f162141507278f90dc8193095ed300e0d2b8f68dac0f65f35"
+      },
+      "GeoLean.RecordedRun": {
+        "path": "output/method-objects/GeoLean/RecordedRun.olean",
+        "bytes": 700672,
+        "sha256": "sha256:0fddeb034d30f11ffdc4069f382a97fd63f3435f79efcea4eb4967b1c90e1a0c"
+      }
+    },
+    "named_fixture_audits": {
+      "GeoLean.ProtectedCampaignAliasFixture.altered_confirmation_alias_decodes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ProtectedCampaignAliasFixture.protected_replay_refuses_derived_confirmation_alias": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ProtectedCampaignCreditFixture.protected_fixture_keeps_credit_boundary": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "all_method_axioms": {
+      "GeoLean.RecordedRun.ConfirmationWords.Evidence.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RecordedRun.ConfirmationWords.checkSlots_sound": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RecordedRun.ConfirmationWords.replay_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RecordedRun.FixedCampaign.protected_feedback_follows_every_exposure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RecordedRun.FixedCampaign.replayProtected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RecordedRun.FixedCampaign.replayWitnessed_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RecordedRun.protected_campaign_replay_retains_declared_credit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "named_fixture_objects": {
+      "ProtectedCampaignCreditReplay.olean": {
+        "path": "output/ProtectedCampaignCreditReplay.olean",
+        "bytes": 198648,
+        "sha256": "sha256:2be19fac1a37939bdeb03908a857af1fdbc4cc08ca99344e62e11fe75076d4d2"
+      },
+      "ProtectedCampaignAlias.olean": {
+        "path": "output/ProtectedCampaignAlias.olean",
+        "bytes": 62576,
+        "sha256": "sha256:500be50dcbde09e77b76e794962c2f0febe9269028e157da8759c16cdbc0e5e8"
+      },
+      "AuditProtectedCredit.olean": {
+        "path": "output/AuditProtectedCredit.olean",
+        "bytes": 189080,
+        "sha256": "sha256:b728a792500e40ef567c531b919245a784716d04bdfe8f0617105b0546c7c93e"
+      }
+    },
+    "commands": {
+      "audit-protected-credit": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "3072",
+          "--root=/dev/shm/geolean-w49-common.sSyBYR",
+          "-o",
+          "/dev/shm/geolean-w49-common.sSyBYR/output/AuditProtectedCredit.olean",
+          "/dev/shm/geolean-w49-common.sSyBYR/AuditProtectedCredit.lean"
+        ],
+        "exit_code": 0,
+        "log": {
+          "bytes": 1020079,
+          "path": "output/audit-protected-credit.log",
+          "sha256": "sha256:5c73de5c2175a5f2157d1902004fa0bab432371e107b742b72491a64ddedbf7d"
+        }
+      },
+      "compile-protected-negative": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "3072",
+          "--root=/dev/shm/geolean-w49-common.sSyBYR/source/tests/lean/accept",
+          "-o",
+          "/dev/shm/geolean-w49-common.sSyBYR/output/ProtectedCampaignAlias.olean",
+          "/dev/shm/geolean-w49-common.sSyBYR/source/tests/lean/accept/ProtectedCampaignAlias.lean"
+        ],
+        "exit_code": 0,
+        "log": {
+          "bytes": 289,
+          "path": "output/compile-protected-negative.log",
+          "sha256": "sha256:da047aa853ad4d25289be94a3fc1a3d4038ecf6f65f3ce27a32d12e1cc11b76c"
+        }
+      },
+      "compile-protected-positive": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "3072",
+          "--root=/dev/shm/geolean-w49-common.sSyBYR/source/tests/lean/support",
+          "-o",
+          "/dev/shm/geolean-w49-common.sSyBYR/output/ProtectedCampaignCreditReplay.olean",
+          "/dev/shm/geolean-w49-common.sSyBYR/source/tests/lean/support/ProtectedCampaignCreditReplay.lean"
+        ],
+        "exit_code": 0,
+        "log": {
+          "bytes": 142,
+          "path": "output/compile-protected-positive.log",
+          "sha256": "sha256:72b0c7fbafeaa64c1f0264e88cc7a67b6423fabbd9bf8704a443ba7204e8b1d0"
+        }
+      },
+      "native-alias-refusal": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "3072",
+          "--run",
+          "/dev/shm/geolean-w49-common.sSyBYR/source/tests/lean/support/FixedCampaignReplay.lean",
+          "/dev/shm/geolean-w49-common.sSyBYR/source/tests/fixtures/fixed_campaign_lineage/derived-confirmation-alias.json"
+        ],
+        "exit_code": 1,
+        "log": {
+          "bytes": 59,
+          "path": "output/native-alias-refusal.log",
+          "sha256": "sha256:2a513c36953fbf4b7bbe3c5a8ef1898af8e1017f755df0edfb50c178dd2b13e3"
+        }
+      },
+      "native-baseline": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "3072",
+          "--run",
+          "/dev/shm/geolean-w49-common.sSyBYR/source/tests/lean/support/FixedCampaignReplay.lean",
+          "/dev/shm/geolean-w49-common.sSyBYR/source/tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json"
+        ],
+        "exit_code": 0,
+        "log": {
+          "bytes": 13,
+          "path": "output/native-baseline.log",
+          "sha256": "sha256:dcb1339d2d2bf92c79f79772369c112e4919ccf60dc551a13402c2e771ca9384"
+        }
+      },
+      "native-protected-credit": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "3072",
+          "--run",
+          "/dev/shm/geolean-w49-common.sSyBYR/source/tests/lean/support/ProtectedCampaignCreditReplay.lean",
+          "/dev/shm/geolean-w49-common.sSyBYR/source/tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json",
+          "source0"
+        ],
+        "exit_code": 0,
+        "log": {
+          "bytes": 154,
+          "path": "output/native-protected-credit.log",
+          "sha256": "sha256:c147260e41b4e397204bc4b3d69bdc6fdbf677c454dd9762207781fe438b5582"
+        }
+      },
+      "native-witnessed-words": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "3072",
+          "--run",
+          "/dev/shm/geolean-w49-common.sSyBYR/source/tests/lean/support/ConfirmationWordsReplay.lean",
+          "/dev/shm/geolean-w49-common.sSyBYR/synthetic-prepared",
+          "sha256:21dd24606ad307085964567d887fd8c9007238cadd78614f950b4d37306483bb",
+          "sha256:edc91f4c9732160bf505f3d8f811aad93b6f6aa6b14a6537d14f2b8412861f89",
+          "sha256:3884f33ebfc4cf528d92c067d66d3927613ca8e7a3a7f9211d18fa1fee9daff2",
+          "fixture:independent-words",
+          "sha256:073171f7f5e1438ae632cb252bda87d19e1bfab1a0ba309e91bdd645886f24ea",
+          "sha256:fd66a185bfff4f3a15de919c1ba737542fc140201351b464673a4c047370f074"
+        ],
+        "exit_code": 0,
+        "log": {
+          "bytes": 6,
+          "path": "output/native-witnessed-words.log",
+          "sha256": "sha256:21624a981bb7d800589865e5f932763de2d38f2b15fdff44efe75f923e358b26"
+        }
+      }
+    },
+    "observed_module_build_count": 17
+  },
+  "consumer_selection": {
+    "state": "open",
+    "consumer_gate": "IMPLEMENTATION-READY",
+    "scicert_preparation": {
+      "path": "release/parallel-runs/PP08/2026-11-25-task-register/W49-E2E01-READY-partial-delivery.json",
+      "revision": "799d33b292086d820a86a81b98fbe4cd8c68e82c",
+      "bytes": 5004,
+      "sha256": "sha256:9234effe572df4a45b24bafd6fe9db0c8e8869fc168bda94028ce61746f57927"
+    },
+    "qualification_authority": "none",
+    "held_out_originals_read": false,
+    "required_originals": [
+      "SciCert's campaign recorder and acquisition owners must supply the actual selected current frozen generation, signed chronological ledger, original observations and held-out request. A recorded seed or word transcript alone leaves current independent acquisition and sampling validity open.",
+      "Independent source-family authority must establish exposure and lineage beyond the selected projection, including transformed aliases and any undeclared retries or crashes. The installed shared-FEM candidate and release trust remain separate prerequisites."
+    ],
+    "next": "Select the current original signed campaign, exact W13 and W07 application scopes and host trust. Reopen the retained bundle and replay the approved consumer against that installed candidate."
+  }
+}
