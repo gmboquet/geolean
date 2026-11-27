@@ -983,6 +983,10 @@ def with_local_projected_provider_links(marker, files):
         for name, kind, start, end, line in positions
     ]
     lock["linked_ast_sha256"] = raw_digest(b"provider-only projected local fixture")
+    _select_fixture_lock(marker, files, lock)
+
+
+def _select_fixture_lock(marker, files, lock):
     files["module_lock"] = canonical(lock)
     resolved = raw_digest(files["module_lock"])
     marker["module_lock_sha256"] = resolved
@@ -1021,3 +1025,84 @@ def test_provider_links_require_selected_symbol_rows(publication):
     with_claim(files)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_PROVIDER_LINK_TABLE"):
         prepare(marker, files, provider_links=True)
+
+
+def with_synthetic_v2_projection(marker, files):
+    """Prepare shaped byte-control documents without an installed publisher."""
+    marker["format"] = ingress.LINKED_PUBLICATION
+    lock = json.loads(files["module_lock"])
+    provider_row, root_row = lock["modules"]
+    provider = {
+        "language": "1.0",
+        **{key: provider_row[key] for key in ("name", "version", "source_sha256")},
+        "declarations": [{
+            "kind": "enum", "fields": {"name": "Relation", "cases": []},
+            "span": {"start": 125, "end": 155, "line": 5, "column": 1},
+        }],
+    }
+    root = {
+        "language": "1.0",
+        **{key: root_row[key] for key in ("name", "version", "source_sha256")},
+        "declarations": [record_projection()],
+    }
+    files["provider_positioned_ast"] = canonical(provider)
+    files["linked_positioned_ast"] = canonical(root)
+    lock["linked_ast_sha256"] = raw_digest(files["linked_positioned_ast"])
+    _select_fixture_lock(marker, files, lock)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["synthetic-projections"])
+def test_syntax_publication_v2_reopens_both_selected_projections(publication):
+    marker, files = publication
+    with_synthetic_v2_projection(marker, files)
+    result, source, originals = prepare(marker, files)
+    assert result["publication_format"] == ingress.LINKED_PUBLICATION
+    assert result["kernel_checked"] is result["full_module_lock_linking_established"] is False
+    for role in ("provider_positioned_ast", "linked_positioned_ast"):
+        raw = files[role]
+        assert result["roles"][role] == {"bytes": len(raw), "sha256": raw_digest(raw)}
+        assert originals[raw_digest(raw)] == raw
+    v1 = {name: raw for name, raw in files.items() if name not in {
+        "provider_positioned_ast", "linked_positioned_ast",
+    }}
+    v1_result, v1_source, _ = prepare({**marker, "format": ingress.PUBLICATION}, v1)
+    assert "publication_format" not in v1_result
+    assert v1_source == source
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["synthetic-projections"])
+@pytest.mark.parametrize(("change", "diagnostic"), [
+    ("missing_projection", "SCICERT_W39_SYNTAX_ROLES"),
+    ("v1_extra_projection", "SCICERT_W39_SYNTAX_ROLES"),
+    ("foreign_provider", "SCICERT_W39_SYNTAX_PROVIDER_AST"),
+    ("foreign_link_digest", "SCICERT_W39_SYNTAX_LINKED_AST"),
+    ("foreign_link_owner", "SCICERT_W39_SYNTAX_LINKED_AST"),
+    ("noncanonical_link", "SCICERT_W39_SYNTAX_LINKED_AST"),
+])
+def test_syntax_publication_v2_refuses_unbound_projections(publication, change, diagnostic):
+    marker, files = publication
+    with_synthetic_v2_projection(marker, files)
+    if change == "missing_projection":
+        del files["linked_positioned_ast"]
+    elif change == "v1_extra_projection":
+        marker["format"] = ingress.PUBLICATION
+    elif change == "foreign_provider":
+        doc = json.loads(files["provider_positioned_ast"])
+        doc["source_sha256"] = raw_digest(b"foreign provider")
+        files["provider_positioned_ast"] = canonical(doc)
+    else:
+        doc = json.loads(files["linked_positioned_ast"])
+        if change == "foreign_link_owner":
+            doc["name"] = "another.owner"
+        elif change == "foreign_link_digest":
+            doc["declarations"][0]["fields"]["name"] = "ForeignSeparation"
+        raw = canonical(doc)
+        if change == "noncanonical_link":
+            raw += b"\n"
+        files["linked_positioned_ast"] = raw
+        if change != "foreign_link_digest":
+            lock = json.loads(files["module_lock"])
+            lock["linked_ast_sha256"] = raw_digest(raw)
+            _select_fixture_lock(marker, files, lock)
+    with pytest.raises(VerificationError, match=diagnostic):
+        prepare(marker, files)
