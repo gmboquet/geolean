@@ -1,0 +1,609 @@
+{
+  "format": "geolean-task-source-handoff/1",
+  "task_id": "GL-W39-LANG01-CHANGE-25",
+  "status": "SCOPED_EXACT_ORIGINAL_CLAIM_ROLE_TYPES_CHECKED",
+  "previous": {
+    "repository": "geolean",
+    "revision": "bf35c01c6de3b80aedbd490d9bb93a01f365d73a",
+    "path": "provenance/formal-handoffs/GL-W39-LANG01-CHANGE-24.json",
+    "bytes": 27302,
+    "sha256": "sha256:d88bed78f74bc13b4e1f1ea3175ef0d65cf665f7329fc06587e21d92abe8bcc0"
+  },
+  "selected_scicert_request": {
+    "repository": "scicert",
+    "revision": "adbbca023568ccf323a35b139e94b90a230e542c",
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG01.json",
+    "bytes": 6260,
+    "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+  },
+  "implementation_originals": [
+    {
+      "path": "lean/GeoLean/Language/V1/ClaimSource.lean",
+      "bytes": 6090,
+      "sha256": "sha256:a895eef93871580612954ad9c2b2e00651b95e80aeb57cc762dcc7aaa225a903"
+    },
+    {
+      "path": "tools/prepare_scicert_syntax_publication.py",
+      "bytes": 107196,
+      "sha256": "sha256:5399582c2b0d7cfdb94412e80e595d6de72947eec1188c1b312f9edbee487718"
+    },
+    {
+      "path": "tests/test_scicert_syntax_publication.py",
+      "bytes": 76401,
+      "sha256": "sha256:b712212aa584cf4c3585275c7956e5c3ab1f9c328420de04e023154a01fbd62c"
+    }
+  ],
+  "scope": {
+    "method": "GeoLean.Language.V1.ClaimSource.deriveOriginalRelativityClaimRoles",
+    "claim": "The exact original source grammar binds both function signatures, four lexical lets, four evidence declarations and the original invariance block. The evidence declarations admit the ordered nominal roster Certificate, AssumptionSet, AssurancePlan and ValidationProtocol with no shadowing. The mathematical claim selects transformed as its Separation subject, assumptions as AssumptionSet, and checked_evidence as Certificate.",
+    "owner_original": {
+      "repository": "geolean",
+      "revision": "bf35c01c6de3b80aedbd490d9bb93a01f365d73a",
+      "path": "tests/fixtures/language_v1_original_imports/relativity.sci",
+      "bytes": 1356,
+      "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+    },
+    "owner_projection": {
+      "bytes": 15267,
+      "sha256": "sha256:9bd236c84a4cbcc18db123676d9965d8fb80f6abbef91b500f474d31bbc166d5"
+    },
+    "checked_input_types": [
+      {
+        "input": "checked_evidence",
+        "type": "Certificate"
+      },
+      {
+        "input": "assumptions",
+        "type": "AssumptionSet"
+      },
+      {
+        "input": "assurance_plan",
+        "type": "AssurancePlan"
+      },
+      {
+        "input": "protocol",
+        "type": "ValidationProtocol"
+      }
+    ],
+    "checked_claim_roles": [
+      {
+        "property": "subject",
+        "reference": "transformed",
+        "type": "Separation"
+      },
+      {
+        "property": "assumptions",
+        "reference": "assumptions",
+        "type": "AssumptionSet"
+      },
+      {
+        "property": "evidence",
+        "reference": "checked_evidence",
+        "type": "Certificate"
+      }
+    ],
+    "owner_binding_typing_source": {
+      "repository": "geolean",
+      "revision": "bf35c01c6de3b80aedbd490d9bb93a01f365d73a",
+      "path": "lean/GeoLean/Language/V1/ConjunctionLetSource.lean",
+      "bytes": 6635,
+      "sha256": "sha256:9088391fe4451aa7f10c5eafd1183f83fdaf79167a83789542d7ca22ef8d392f"
+    },
+    "boundary": "The host selects and hashes the exact positioned original. Lean checks the source through the claim and derives the nominal roles from the same lexical prefix. The local v2 fixture has no installed authority. Type names alone supply no evidence contents, claim truth, proof, or scientific qualification."
+  },
+  "consumer": {
+    "prepare": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_syntax_publication",
+      "--publication",
+      "<w39-syntax-originals.json>",
+      "--publication-sha256",
+      "<publication-pin>",
+      "--request-sha256",
+      "<selected-request-pin>",
+      "--claim-role-types",
+      "--output",
+      "<output-dir>"
+    ],
+    "outputs": [
+      "ClaimRoleTypesInput.lean",
+      "claim-role-types-preparation.json",
+      "store/attachment"
+    ],
+    "build": [
+      "lake",
+      "build",
+      "+GeoLean.Language.V1.ClaimSource"
+    ],
+    "replay": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "<output-dir>/ClaimRoleTypesInput.lean"
+    ]
+  },
+  "observed_focused_checks": {
+    "compiler": {
+      "path": "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "lean_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "import_search_paths": [
+      "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out",
+      "/Users/grantboquet/git/geolean/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/BibtexQuery/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/Cli/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/MD4Lean/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/Qq/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/UnicodeBasic/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/aesop/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/batteries/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/doc-gen4/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/importGraph/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/mathlib/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/plausible/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+    ],
+    "formal_methods": [
+      {
+        "source": {
+          "path": "lean/GeoLean/Language/V1/ClaimSource.lean",
+          "bytes": 6090,
+          "sha256": "sha256:a895eef93871580612954ad9c2b2e00651b95e80aeb57cc762dcc7aaa225a903"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/ClaimSource.olean",
+          "bytes": 461480,
+          "sha256": "sha256:b427f162af809f349ec418701988c391bce8d6137caa48efcecda57350444f49"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/lean",
+          "-o",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/ClaimSource.olean",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/lean/GeoLean/Language/V1/ClaimSource.lean"
+        ]
+      }
+    ],
+    "method_log": {
+      "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/methods.log",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reused_import_objects": [
+      {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/EvidenceInputSource.olean",
+        "bytes": 251072,
+        "sha256": "sha256:fc7d6ccbfba1d9ad1d0b27d99ab36727acb0313e8e067f03d36db49e9135daf8"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/ConjunctionLetSource.olean",
+        "bytes": 423144,
+        "sha256": "sha256:614fdfb47dc2d132aebd4ecf887b3338e6d80a22916bcdc0970dcbc71b20fdd8"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/FunctionBodySource.olean",
+        "bytes": 405520,
+        "sha256": "sha256:6eba4b6ec83adb238139e5fdc002bf9ccc1b8bf6f19f2c87e3029e58780d73fa"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/CompilerNative.olean",
+        "bytes": 7159936,
+        "sha256": "sha256:e479e1518a04c79e534ebaca6e56a1458b60a4c9e337208dcdcba7856d0f526f"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/RecordSource.olean",
+        "bytes": 210240,
+        "sha256": "sha256:92137bc0e07f5827bbc173f3d48a68a2544e5f64ce33793ee67b716377fdf2da"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/FunctionHeaderSource.olean",
+        "bytes": 320608,
+        "sha256": "sha256:bdab9a94e49c999bd4913df76c8d9b54ee2f0750308a5c293b2839996fbe002e"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/Parser.olean",
+        "bytes": 4363920,
+        "sha256": "sha256:ce4d108e7ef265a06d1cd94e2fd3d00397dcf5d3922f07197116d890c06cf039"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/V1/ParserSoundness.olean",
+        "bytes": 1641416,
+        "sha256": "sha256:6c91412034e77d0206bb902a1320bbe3c0c5b73cf05c6837495938202dd96ca3"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/GeoLean/Language/Types.olean",
+        "bytes": 4319808,
+        "sha256": "sha256:840d3263ccb3ccee064d4104440b2d449fd3b34afb91c3f956de0abd55fe5d66"
+      }
+    ],
+    "python": {
+      "command": [
+        "/private/tmp/geolean-source-check.O2LXPc/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_scicert_syntax_publication.py",
+        "-k",
+        "owner_function_types_preparation"
+      ],
+      "result": "Two focused host checks passed for the exact original claim and evidence declaration roster and refusal of an omitted input.",
+      "log": {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/claim-role-types-preparation.log",
+        "bytes": 113,
+        "sha256": "sha256:ac018897ea5b03166bb3c9393631fa623c456c7f6586d6168cf0ea1d2026cf53"
+      }
+    },
+    "publication_fixture": {
+      "scope": "Reused local v2 positioned AST selection with archived request and exact original owner source. The candidate tuple remains a fixture.",
+      "publication": {
+        "path": "/private/tmp/geolean-w39-composed-link.VCNh4u/local-composed-v2-linked-tree/w39-syntax-originals.json",
+        "bytes": 2608,
+        "sha256": "sha256:f64bfa52d9fa6c9d88a925dcc0fdb9ef4601dd1b082aec4c7b58ad2b7ba79931"
+      },
+      "preparation": {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/prepared/claim-role-types-preparation.json",
+        "bytes": 16272,
+        "sha256": "sha256:75438e92d0035c9615a3c44489ef6f23e9dde0d7a861699d637251ad85c89ab4"
+      },
+      "prepare_command": [
+        "/private/tmp/geolean-source-check.O2LXPc/bin/python",
+        "-m",
+        "tools.prepare_scicert_syntax_publication",
+        "--publication",
+        "/private/tmp/geolean-w39-composed-link.VCNh4u/local-composed-v2-linked-tree/w39-syntax-originals.json",
+        "--publication-sha256",
+        "sha256:f64bfa52d9fa6c9d88a925dcc0fdb9ef4601dd1b082aec4c7b58ad2b7ba79931",
+        "--request-sha256",
+        "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74",
+        "--claim-role-types",
+        "--output",
+        "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/prepared"
+      ],
+      "prepare_log": {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/cli-preparation.log",
+        "bytes": 72,
+        "sha256": "sha256:5920255cf034ac6b7cfe05583e28d502dc337427b692d8dddd0a9ae9ae9d48a8"
+      },
+      "selected_originals": {
+        "acceptance_findings": {
+          "bytes": 11307,
+          "sha256": "sha256:2990bfb13a8a69c0e51948fbeb7b49d3d645301b277338e88b801085cdc61406"
+        },
+        "case_registration": {
+          "bytes": 11709,
+          "sha256": "sha256:658301ed9c4c645375b32a0aa8e30682fc51ffb8fbaf1164afe4d450a2732cae"
+        },
+        "language_grammar": {
+          "bytes": 10467,
+          "sha256": "sha256:a05f8df5be4efe7c24594a288d766f451f8e96ae3ef70ac41228f739957833d3"
+        },
+        "linked_positioned_ast": {
+          "bytes": 23008,
+          "sha256": "sha256:7c484615004355a4d803279ccf315fcbe9fee8ff94dc196920b0f3c82879cfe4"
+        },
+        "logic_source": {
+          "bytes": 616,
+          "sha256": "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb"
+        },
+        "module_lock": {
+          "bytes": 6313,
+          "sha256": "sha256:38f455d886cedd4f8dd038c6bf6f5330dd3602bbca3f515eb15c4bf7039091e1"
+        },
+        "original_source": {
+          "bytes": 1356,
+          "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+        },
+        "positioned_ast": {
+          "bytes": 15267,
+          "sha256": "sha256:9bd236c84a4cbcc18db123676d9965d8fb80f6abbef91b500f474d31bbc166d5"
+        },
+        "proof_request": {
+          "bytes": 6260,
+          "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+        },
+        "provider_grammar": {
+          "bytes": 10583,
+          "sha256": "sha256:342d71ae8d03790cbfd923bad539f2ed658b75160ac97bf825941854b769066d"
+        },
+        "provider_positioned_ast": {
+          "bytes": 6637,
+          "sha256": "sha256:ed34a79b30811867bba40f99e0307a5c4e83b0461a04ec8cdc8ee6b15006823f"
+        },
+        "selection": {
+          "bytes": 895,
+          "sha256": "sha256:983b8b7bd7e019517aa83eb4611be7f0bf7a9d5a9bf0339b503cfb67c19d1435"
+        },
+        "static_admission": {
+          "bytes": 6910,
+          "sha256": "sha256:7a10f0bee42fa2c3d784f1ef45cab177fdf20870d8b15343aa3a8e597b02c6c5"
+        }
+      },
+      "source": {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/prepared/ClaimRoleTypesInput.lean",
+        "bytes": 13350,
+        "sha256": "sha256:b9d4abb9cec73bf0b022f464237c958d1db9a53ecfef7d6ec291eca0fc365f98"
+      },
+      "object": {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/ClaimRoleTypesInput.olean",
+        "bytes": 2278800,
+        "sha256": "sha256:3f9efff78e56ab3c6e89bd7b5286ff0830d28322466f63f033f4c4c50a206f72"
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/claim-role-types-proof.log",
+        "bytes": 124,
+        "sha256": "sha256:dfd6f25edccf67c39f9e0933350759c69a900afc1acf85e8b3460324dc10067a"
+      },
+      "command": [
+        "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/prepared",
+        "-o",
+        "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/ClaimRoleTypesInput.olean",
+        "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/prepared/ClaimRoleTypesInput.lean"
+      ],
+      "axioms": {
+        "GeoLean.W39PublishedClaimRoleTypes.original_claim_role_types": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "controls": [
+      {
+        "result": "Changing checked_evidence from Certificate to AssumptionSet is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/wrongInputType.json",
+          "bytes": 13224,
+          "sha256": "sha256:1c34072291bfc4bbaa2f30a364f6455a996a0281c2c2ad166a9a824148f7877e"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/wrongInputType.lean",
+          "bytes": 13423,
+          "sha256": "sha256:329ce93da57e7ed44acbe90f2c49527ecdc8977784717b59b6300489f750f917"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/wrongInputType.olean",
+          "bytes": 2279304,
+          "sha256": "sha256:92fdee68a96b8d89f7416815cbc2b0efa3eed4e8c010434ca92efb9d30d8b6e6"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/wrongInputType.log",
+          "bytes": 90,
+          "sha256": "sha256:bbe27f3f119f74ded22c0493df81c6a33ca5dfd593bb5a8d446e434ce019c499"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls",
+          "-o",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/wrongInputType.olean",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/wrongInputType.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedClaimRoleTypes.refuses_wrongInputType": []
+        }
+      },
+      {
+        "result": "Referring to an undeclared claim subject is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/unknownSubject.json",
+          "bytes": 13218,
+          "sha256": "sha256:819a50ec1fb0063e59ee2dea25411751990c37a6daabffacba9698c10cccc808"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/unknownSubject.lean",
+          "bytes": 13417,
+          "sha256": "sha256:c26f6039c20092bc7dec08ab052c61b1fed84c75158c118d4c8cbaf0d354fb1c"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/unknownSubject.olean",
+          "bytes": 2278832,
+          "sha256": "sha256:7ec1920663d98a5545a1ea02046dbe23e9cb1d850b9a57de12acc14297653b53"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/unknownSubject.log",
+          "bytes": 90,
+          "sha256": "sha256:15a938fa6d6d5c4ebe38fcb03e81c5c4f9b0a6c9881d82556502db292d179838"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls",
+          "-o",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/unknownSubject.olean",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/unknownSubject.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedClaimRoleTypes.refuses_unknownSubject": []
+        }
+      },
+      {
+        "result": "Selecting the other Separation when the declared scope selects transformed is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/otherSubject.json",
+          "bytes": 13219,
+          "sha256": "sha256:247da7d23d4d31f6f4ac7450cf018a5415eed526615ba56c116d1fe5a26dcf82"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/otherSubject.lean",
+          "bytes": 13414,
+          "sha256": "sha256:db9b0785bdf4315a4b32cd4e1a1172208aa6d244ec4cc7a7d0dfb97cd69851be"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/otherSubject.olean",
+          "bytes": 2278968,
+          "sha256": "sha256:f33f53897ec7e55cb1b5cb78e34b98f6dba74249451b24b7d668a66a9054119f"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/otherSubject.log",
+          "bytes": 88,
+          "sha256": "sha256:f2ea4936d1e93ba6465a9093d2808891cff0b80889556b5bfd636a8fe788d7cf"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls",
+          "-o",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/otherSubject.olean",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/otherSubject.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedClaimRoleTypes.refuses_otherSubject": []
+        }
+      },
+      {
+        "result": "Using checked_evidence as the assumptions property is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/certificateAsAssumptions.json",
+          "bytes": 13227,
+          "sha256": "sha256:a878f113a2dd32d97fb5d66e37b6f5597a5049815912f369f5a5f82f3ab9666b"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/certificateAsAssumptions.lean",
+          "bytes": 13446,
+          "sha256": "sha256:81c7dec13e74a45a7adfc8de6b3c3313039f96707c9af88886ced417618b9265"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/certificateAsAssumptions.olean",
+          "bytes": 2278888,
+          "sha256": "sha256:b4d6c66f4d2d2241b009898a3067fef1a3863d5f0473780640e954e6a7bd5154"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/certificateAsAssumptions.log",
+          "bytes": 100,
+          "sha256": "sha256:feb3fd501b748361f7974f33cdd45c5080c62d289fb0f415fd8d3035001aebec"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls",
+          "-o",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/certificateAsAssumptions.olean",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/certificateAsAssumptions.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedClaimRoleTypes.refuses_certificateAsAssumptions": []
+        }
+      },
+      {
+        "result": "Using assumptions as the evidence property is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/assumptionsAsEvidence.json",
+          "bytes": 13217,
+          "sha256": "sha256:a4b05420428ff886ab6c1ba379865e4462b191c30ae11680621234004b76da1c"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/assumptionsAsEvidence.lean",
+          "bytes": 13430,
+          "sha256": "sha256:60931ab93073ff2f8efd1ca5e04538eec1f352ec3cfa84ce1911176a38b392f5"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/assumptionsAsEvidence.olean",
+          "bytes": 2278520,
+          "sha256": "sha256:d4fa91e40b280add30ab0518dd9a56d7e83ceb7609fa19f9dec0dd4da8e8de9b"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/assumptionsAsEvidence.log",
+          "bytes": 97,
+          "sha256": "sha256:03175aaacddffa0be9cf8858ca080bfc048c3c4d33c9c185b1565c8db6c77b7b"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls",
+          "-o",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/assumptionsAsEvidence.olean",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/assumptionsAsEvidence.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedClaimRoleTypes.refuses_assumptionsAsEvidence": []
+        }
+      },
+      {
+        "result": "A prior lexical binding colliding with the evidence-input roster is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/shadowedInput.json",
+          "bytes": 13248,
+          "sha256": "sha256:310761ca2f11e5b343815845d33b594b858be242dff466857fb4e5d54039f1d6"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/shadowedInput.lean",
+          "bytes": 13447,
+          "sha256": "sha256:92700e0ca5923c2767e95cd11174de32a3bb36f2299f26d0302cb9f22981d2e1"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/shadowedInput.olean",
+          "bytes": 2279096,
+          "sha256": "sha256:e89831ecef1b35a956993ebdd1ec058e7264616c44d89d40afb9ec09bf750b0b"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/shadowedInput.log",
+          "bytes": 89,
+          "sha256": "sha256:258e6b1b0b235a1c9db488cb6aa178cc1b4580494fab3ab1533fd920b672add7"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls",
+          "-o",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/out/shadowedInput.olean",
+          "/private/tmp/geolean-w39-claim-role-typing.WwdZ5s/controls/shadowedInput.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedClaimRoleTypes.refuses_shadowedInput": []
+        }
+      }
+    ]
+  },
+  "remaining": [
+    "Supply the independently selected installed W39-LANG01-PUBLISH-INPUTS after IMPLEMENTATION-READY.",
+    "Verify GL-W06-HANDOFF and GL-W07-A01-HANDOFF against the exact candidate and check the imported statement, study typing and transport of nominal identities through the complete selected link.",
+    "Independently adopted DF01 inputs remain a distinct scientific requirement."
+  ],
+  "continuation": {
+    "task_id": "GL-W39-LANG01-CHANGE-26",
+    "source": "lean/GeoLean/Language/V1/ProviderFunctionSource.lean",
+    "subgoal": "Type the exact original invariance statement against the selected source-bound provider symbols and both checked function environments. Resolve logic.equal and logic.less, check the two interval_value calls and transformed.time, widen the exact integer zero to Rational, and type each Comparison argument to logic.and, whose declared result is Conjunction.",
+    "expected": "Refuse a mismatched provider call target, an incompatible owner value or a non-Comparison conjunction argument. Retain the exact source-bound provider and owner nominal identities. Leave study property typing, linked transport, installed authority and scientific judgment open."
+  }
+}
