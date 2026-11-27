@@ -1,0 +1,96 @@
+{
+  "format": "geolean-scoped-formal-continuation/1",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-CHANGE-12",
+  "parent_task": "GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST",
+  "previous_task": "GL-E2E-STATISTICAL-COVERAGE-CHANGE-11",
+  "previous_revision": "1e75d9ea",
+  "base_revision": "2fb4d6453e2844101b99a7368f7f8f7edb7b0ed8",
+  "status": "SCOPED_PUBLICATION_INGRESS_CHECKED",
+  "sources": [
+    {
+      "path": "tools/replay_scicert_statistical_publication.py",
+      "bytes": 15019,
+      "sha256": "sha256:5cd063e002a4b5c3fd37b32f528ed53f68c2648c07da87609ec955733e1faae2"
+    },
+    {
+      "path": "tools/replay_witnessed_campaign.py",
+      "bytes": 20878,
+      "sha256": "sha256:7ac644dbc746c906125596a4fc4371b761a380a4ce7ddaaa56637e73776b780a"
+    },
+    {
+      "path": "tools/replay_e2e_forward.py",
+      "bytes": 23394,
+      "sha256": "sha256:6cb9dd3276263c99788b959f6a9abc1fccbec3a3a4c298cc19f75e5f54ce8ae1"
+    },
+    {
+      "path": "tools/replay_e2e_affine_modes.py",
+      "bytes": 9261,
+      "sha256": "sha256:d1e8cc3a32112963fb06e7d4c731f91da7c8383e0daa10efccd7dd6a62dfe4c7"
+    },
+    {
+      "path": "tools/replay_e2e_identification.py",
+      "bytes": 4598,
+      "sha256": "sha256:ca46838de4e46c328826472a770cefc0fa2dd056d384da8a2b9de276e44ef699"
+    },
+    {
+      "path": "tools/replay_e2e_registered_posterior.py",
+      "bytes": 6414,
+      "sha256": "sha256:2b579c59edc3ed37b55bb7f24b6efcc6c858cc28e0729ca7404da5fec193ede2"
+    },
+    {
+      "path": "tests/test_scicert_statistical_publication.py",
+      "bytes": 8174,
+      "sha256": "sha256:9051617d6dbc2808f60069546f8a85f719cbbdc975eff09e54fe7f825ee77933"
+    },
+    {
+      "path": "tests/test_shared_study_native.py",
+      "bytes": 22091,
+      "sha256": "sha256:788fbbb9459f1a4dd33bad43f5991ba6a8ae818f06388f063f7b4160c11c0693"
+    },
+    {
+      "path": "docs/proof-environment.md",
+      "bytes": 84048,
+      "sha256": "sha256:0cc0e7c105d8a179fa64b20695df8c4e2a617654fb5a1fd191aaa7ef68aaf83b"
+    }
+  ],
+  "scicert_sources": [
+    {
+      "path": "scicert/evidence/e2e_statistical_publication.py",
+      "bytes": 10178,
+      "sha256": "sha256:01dbb1aa175314038e17d91b8869f2f615372ed4543f09aaa52d19a6e8aea8ee",
+      "revision": "e71a6b0b6"
+    },
+    {
+      "path": "scicert/evidence/e2e_campaign_release.py",
+      "bytes": 14912,
+      "sha256": "sha256:a8ac50a17cd9d50b56c54c99663d4f898a419ddb194c17552502290f27cd2d16",
+      "revision": "f5814f1f3"
+    },
+    {
+      "path": "scicert/evidence/e2e_statistical_geolean.py",
+      "bytes": 21020,
+      "sha256": "sha256:d693ef8b4d8b4db4cd9dbb11bf6d54fba9803290a963cfc27a40c85676640b7c",
+      "revision": "f2ee994ce"
+    }
+  ],
+  "result": "GeoLean reopens an independently selected statistical publication and separately selected formal request. The exact linked forward and inverse inventories, identification, execution, law and W49 release are bound. The reader verifies the detached independent law-review statement before opening campaign originals, then uses the original sealed witness and candidate preflight before reading the recorded statistics and outcomes from the digest store. It compares the original portable document closure and preserves the established coupled proof output wire and separate source lineage marker.",
+  "observed": {
+    "python": "3.14",
+    "command": "python3 -B -m pytest -q -x tests/test_scicert_statistical_publication.py tests/test_witnessed_campaign_custody.py tests/test_witnessed_campaign_replay.py tests/test_shared_study_native.py tests/test_e2e_forward_native.py",
+    "passed": 53,
+    "subtests_passed": 44,
+    "controls": [
+      "exact detached review and sealed campaign",
+      "unavailable outputs after refused native preflight",
+      "unauthenticated acquisition review before protected paths",
+      "foreign selected publication",
+      "legacy replay and retained artifact controls"
+    ],
+    "scope": "Checked the Python original-transport and replay-custody layer with a real signed controlled fixture and the existing proof-adapter test stand-ins. The candidate kernel proof was not run."
+  },
+  "remaining": [
+    "The independently selected installed SciCert publication and matching original forward, inverse and identification inventories must be released under the same candidate.",
+    "Run the new command on the approved candidate and proof environment and retain both audited declarations with their original objects.",
+    "Package the independently signed GeoLean return for GEOLEAN-IN-E2E-STATISTICAL-COVERAGE. The base request binding and handoff remain open."
+  ]
+}

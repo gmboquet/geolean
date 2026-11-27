@@ -405,11 +405,11 @@ def test_coupled_handoff_remeasures_originals_and_replays_fresh(
     original_read = replay_witnessed_campaign.measured
     protected_reads = []
 
-    def observed_read(path, pin, maximum):
+    def observed_read(path, pin, maximum, *, protected=()):
         if path.name in (STATISTICS_FILE, replay_witnessed_campaign.FILES["outcomes"]):
             protected_reads.append(path.name)
             assert observed == ["Preflight.lean"]
-        return original_read(path, pin, maximum)
+        return original_read(path, pin, maximum, protected=protected)
 
     monkeypatch.setattr(replay_witnessed_campaign, "measured", observed_read)
     original_artifacts = coupled_coverage_handoff.verify_files

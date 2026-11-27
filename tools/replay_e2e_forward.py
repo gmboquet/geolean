@@ -8,11 +8,16 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
-from replay_e2e_observations import ROOT, fixture
-from replay_e2e_registered_posterior import FLAGS, compile_proof, trajectory_documents
+ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from tools.replay_e2e_observations import fixture
+from tools.replay_e2e_registered_posterior import FLAGS, compile_proof, trajectory_documents
 from geolean.core import e2e_forward_native
 from geolean.core.budget import Budget, Limits
 from geolean.core.codec import canonical, decode, raw_digest
