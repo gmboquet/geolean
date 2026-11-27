@@ -24,6 +24,8 @@ FUNCTION_RESULT = "geolean-w39-original-function-header-preparation/1"
 FUNCTION_MARKER = "function-header-preparation.json"
 BODY_RESULT = "geolean-w39-original-function-body-preparation/1"
 BODY_MARKER = "function-body-preparation.json"
+SECOND_RESULT = "geolean-w39-original-second-function-preparation/1"
+SECOND_MARKER = "second-function-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -247,6 +249,7 @@ end GeoLean.W39PublishedImports
 _RECORD_CODE = _CODE + "_POSITIONED_RECORD"
 _FUNCTION_CODE = _CODE + "_POSITIONED_FUNCTION_HEADER"
 _BODY_CODE = _CODE + "_POSITIONED_FUNCTION_BODY"
+_SECOND_CODE = _CODE + "_POSITIONED_SECOND_FUNCTION"
 
 
 def _source_span(value, source_bytes, code):
@@ -283,10 +286,8 @@ def _expected_record(record, source_bytes, body_start):
     return {"name": fields["name"], "span": span, "members": members}
 
 
-def _expected_function_header(declarations, source_bytes, record):
-    code = _FUNCTION_CODE
-    require(len(declarations) >= 2, code)
-    function = _fields(declarations[1], ("kind", "fields", "span"), code)
+def _expected_function_header(function, source_bytes, previous_end, code=_FUNCTION_CODE):
+    function = _fields(function, ("kind", "fields", "span"), code)
     fields = _fields(function["fields"], ("name", "generics", "parameters", "result", "effects", "limit", "body"), code)
     require(function["kind"] == "function" and fields["generics"] == []
             and fields["effects"] == ["pure"] and fields["limit"] is None
@@ -294,7 +295,7 @@ def _expected_function_header(declarations, source_bytes, record):
     span = _source_span(function["span"], source_bytes, code)
     parameter = _plain_parameter(fields["parameters"][0], source_bytes, code)
     result = _plain_annotation(fields["result"], source_bytes, code)
-    require(type(fields["body"]) is list and record["span"]["end"] <= span["start"]
+    require(type(fields["body"]) is list and previous_end <= span["start"]
             < result["span"]["end"] < span["end"], code)
     header = {**span, "end": result["span"]["end"]}
     return {"name": fields["name"], "span": header, "parameter": parameter, "result": result}
@@ -426,8 +427,7 @@ def _expression_term(expression, source_bytes):
     return f'(.number {location} {json.dumps(number)})'
 
 
-def _expected_function_body(function, source_bytes):
-    code = _BODY_CODE
+def _expected_function_body(function, source_bytes, value_kind="record_value", code=_BODY_CODE):
     statements = function["fields"]["body"]
     require(len(statements) == 1, code)
     statement = _fields(statements[0], ("kind", "fields", "span"), code)
@@ -435,7 +435,7 @@ def _expected_function_body(function, source_bytes):
     declaration = _source_span(function["span"], source_bytes, code)
     span = _source_span(statement["span"], source_bytes, code)
     value = _fields(statement["fields"], ("value",), code)["value"]
-    require(type(value) is dict and value.get("kind") == "record_value", code)
+    require(type(value) is dict and value.get("kind") == value_kind, code)
     term = f'⟨{_span_term(declaration)}, ⟨{_span_term(span)}, {_expression_term(value, source_bytes)}⟩⟩'
     return {"declaration_span": declaration, "return_statement": statement}, term
 
@@ -473,10 +473,50 @@ end GeoLean.W39PublishedFunctionBody
 '''.encode("utf-8")
 
 
+def _render_second_function(original, record, first_header, first_term, second_header, second_term):
+    return f'''import GeoLean.Language.V1.SecondFunctionSource
+
+namespace GeoLean.W39PublishedSecondFunction
+
+open GeoLean.Language.V1.Parser GeoLean.Language.V1.SecondFunctionSource
+open GeoLean.Language.V1.RecordSource (PositionedRecord)
+open GeoLean.Language.V1.FunctionHeaderSource (PositionedFunctionHeader)
+open GeoLean.Language.V1.FunctionBodySource (PositionedFunctionBody)
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 24000000
+
+private def original : List UInt8 := [{", ".join(map(str, original))}]
+
+private def record : PositionedRecord :=
+  {_record_term(record)}
+
+private def firstHeader : PositionedFunctionHeader :=
+  {_function_header_term(first_header)}
+
+private def firstBody : PositionedFunctionBody :=
+  {first_term}
+
+private def secondHeader : PositionedFunctionHeader :=
+  {_function_header_term(second_header)}
+
+private def secondBody : PositionedFunctionBody :=
+  {second_term}
+
+theorem original_second_function :
+    checkOriginalSecondFunction defaultLimits original record firstHeader firstBody secondHeader secondBody = true := by
+  decide +kernel
+
+#print axioms original_second_function
+
+end GeoLean.W39PublishedSecondFunction
+'''.encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
-                        first_record=False, first_function_header=False, first_function_body=False):
+                        first_record=False, first_function_header=False, first_function_body=False, second_function=False):
     """Select one original publication and prepare a scoped syntax proof."""
-    require(sum((first_record, first_function_header, first_function_body)) <= 1, _CODE + "_PROOF_SELECTION")
+    require(sum((first_record, first_function_header, first_function_body, second_function)) <= 1, _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
             and expected_publication != expected_request, code)
@@ -499,24 +539,34 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    if first_function_body:
+    if first_function_header or first_function_body or second_function:
         owner_source = files["original_source"]
-        record = _expected_record(declarations[0], len(owner_source), body_start)
-        header = _expected_function_header(declarations, len(owner_source), record)
-        body, term = _expected_function_body(declarations[1], len(owner_source))
-        source = _render_function_body(owner_source, record, header, term)
-        scoped = {"format": BODY_RESULT, "status": "PREPARED_FUNCTION_BODY_PROOF",
-                  "preceding_record": record, "expected_following_function_header": header,
-                  "expected_following_function_body": body,
-                  "declarations": ["GeoLean.W39PublishedFunctionBody.original_following_function_body"]}
-    elif first_function_header:
-        owner_source = files["original_source"]
-        record = _expected_record(declarations[0], len(owner_source), body_start)
-        header = _expected_function_header(declarations, len(owner_source), record)
-        source = _render_function_header(owner_source, record, header)
-        scoped = {"format": FUNCTION_RESULT, "status": "PREPARED_FUNCTION_HEADER_PROOF",
-                  "preceding_record": record, "expected_following_function_header": header,
-                  "declarations": ["GeoLean.W39PublishedFunctionHeader.original_following_function_header"]}
+        source_size = len(owner_source)
+        require(len(declarations) >= 2, _FUNCTION_CODE)
+        record = _expected_record(declarations[0], source_size, body_start)
+        header = _expected_function_header(declarations[1], source_size, record["span"]["end"])
+        scoped = {"preceding_record": record, "expected_following_function_header": header}
+        if first_function_header:
+            source = _render_function_header(owner_source, record, header)
+            scoped.update(format=FUNCTION_RESULT, status="PREPARED_FUNCTION_HEADER_PROOF",
+                          declarations=["GeoLean.W39PublishedFunctionHeader.original_following_function_header"])
+        else:
+            body, term = _expected_function_body(declarations[1], source_size)
+            scoped["expected_following_function_body"] = body
+            if second_function:
+                require(len(declarations) >= 3, _SECOND_CODE)
+                second = declarations[2]
+                second_header = _expected_function_header(second, source_size, body["declaration_span"]["end"],
+                                                          _SECOND_CODE)
+                second_body, second_term = _expected_function_body(second, source_size, "binary", _SECOND_CODE)
+                source = _render_second_function(owner_source, record, header, term, second_header, second_term)
+                scoped.update(format=SECOND_RESULT, status="PREPARED_SECOND_FUNCTION_PROOF",
+                              expected_second_function_header=second_header, expected_second_function_body=second_body,
+                              declarations=["GeoLean.W39PublishedSecondFunction.original_second_function"])
+            else:
+                source = _render_function_body(owner_source, record, header, term)
+                scoped.update(format=BODY_RESULT, status="PREPARED_FUNCTION_BODY_PROOF",
+                              declarations=["GeoLean.W39PublishedFunctionBody.original_following_function_body"])
     elif first_record:
         record = _expected_record(declarations[0], len(files["original_source"]), body_start)
         source = _render_record(files["original_source"], record)
@@ -559,6 +609,7 @@ def main(argv=None):
     proof.add_argument("--first-record", action="store_true", help="prepare the original first record proof")
     proof.add_argument("--first-function-header", action="store_true", help="prepare the following function header proof")
     proof.add_argument("--first-function-body", action="store_true", help="prepare the following function return-record proof")
+    proof.add_argument("--second-function", action="store_true", help="prepare the original second function proof")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -572,6 +623,7 @@ def main(argv=None):
             _read_file(publication, _LIMITS.bytes), expected_publication=args.publication_sha256,
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
             first_function_header=args.first_function_header, first_function_body=args.first_function_body,
+            second_function=args.second_function,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -582,7 +634,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.first_function_body:
+            if args.second_function:
+                source_name, marker_name = "SecondFunctionInput.lean", SECOND_MARKER
+            elif args.first_function_body:
                 source_name, marker_name = "FunctionBodyInput.lean", BODY_MARKER
             elif args.first_function_header:
                 source_name, marker_name = "FunctionHeaderInput.lean", FUNCTION_MARKER

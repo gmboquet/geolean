@@ -93,7 +93,7 @@ def publication():
 
 
 def prepare(marker, files, *, override=None, request=None, first_record=False,
-            first_function_header=False, first_function_body=False):
+            first_function_header=False, first_function_body=False, second_function=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -101,6 +101,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         raw, expected_publication=raw_digest(raw), expected_request=request or raw_digest(files["proof_request"]),
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
         first_function_header=first_function_header, first_function_body=first_function_body,
+        second_function=second_function,
     )
 
 
@@ -319,3 +320,69 @@ def test_function_body_refuses_an_extra_statement(publication):
     files["positioned_ast"] = canonical(ast)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_FUNCTION_BODY"):
         prepare(marker, files, first_function_body=True)
+
+
+def second_function_projection():
+    source = _SOURCE.read_bytes()
+
+    def node(kind, start, spelling, **fields):
+        end = start + len(spelling)
+        assert source[start:end] == spelling
+        return {"kind": kind, "fields": fields, "span": {
+            "start": start, "end": end, "line": source.count(b"\n", 0, start) + 1,
+            "column": start - source.rfind(b"\n", 0, start),
+        }}
+
+    def square(start, name):
+        value = node("name", start, b"event", name="event")
+        field = node("field", start, b"event." + name, name=name.decode(), value=value)
+        exponent = node("number", field["span"]["end"] + 3, b"2", text="2")
+        return node("binary", start, b"event." + name + b" ^ 2", op="^", left=field, right=exponent)
+
+    signature = b"fn interval_value(event: Separation) -> Rational"
+    start = source.index(signature)
+    parameter_start = start + signature.index(b"event")
+    annotation = node("type", parameter_start + len(b"event: "), b"Separation", name="Separation", args=[])
+    parameter = node("parameter", parameter_start, b"event: Separation", name="event", type=annotation)
+    result = node("type", start + signature.index(b"Rational"), b"Rational", name="Rational", args=[])
+    return_start = source.index(b"return event.space", start)
+    expression_start = return_start + len(b"return ")
+    expression = b"event.space ^ 2 - event.time ^ 2"
+    value = node("binary", expression_start, expression, op="-", left=square(expression_start, b"space"),
+                 right=square(expression_start + expression.index(b"event.time"), b"time"))
+    body = node("return", return_start, b"return " + expression + b";", value=value)
+    declaration_end = source.index(b"}", body["span"]["end"]) + 1
+    return node("function", start, source[start:declaration_end], name="interval_value", generics=[],
+                parameters=[parameter], result=result, effects=["pure"], limit=None, body=[body])
+
+
+def with_second_function(files):
+    with_function_body(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"].append(second_function_projection())
+    files["positioned_ast"] = canonical(ast)
+
+
+def test_prepares_original_second_function_with_primitive_result(publication):
+    marker, files = publication
+    with_second_function(files)
+    result, lean, originals = prepare(marker, files, second_function=True)
+    assert result["format"] == ingress.SECOND_RESULT
+    second = result["expected_second_function_header"]
+    assert second["name"] == "interval_value"
+    assert second["parameter"]["type"]["name"] == result["preceding_record"]["name"] == "Separation"
+    assert second["result"]["name"] == "Rational"
+    body = result["expected_second_function_body"]
+    assert body["return_statement"] == second_function_projection()["fields"]["body"][0]
+    assert body["declaration_span"] == second_function_projection()["span"]
+    assert b"checkOriginalSecondFunction defaultLimits original record firstHeader firstBody secondHeader secondBody" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_second_function_requires_both_selected_declarations(publication):
+    marker, files = publication
+    with_function_body(files)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_SECOND_FUNCTION"):
+        prepare(marker, files, second_function=True)
