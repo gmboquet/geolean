@@ -2,6 +2,7 @@
   "format": "geolean-scoped-formal-continuation/1",
   "task": "GL-W48-E2E01-CHANGE-09",
   "base_revision": "54db1ae4392789efbe92469e7aab712bc561e225",
+  "source_revision": "ebf938379b709e0c5b118c95949f4c9ce948222a",
   "predecessor": {
     "revision": "54db1ae4392789efbe92469e7aab712bc561e225",
     "path": "provenance/formal-handoffs/GL-W48-E2E01-CHANGE-08.json",
