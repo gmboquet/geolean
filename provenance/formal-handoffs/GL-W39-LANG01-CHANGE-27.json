@@ -317,7 +317,7 @@
         "-q",
         "tests/test_scicert_syntax_publication.py",
         "-k",
-        "owner_function_types_preparation"
+        "study_types_preparation"
       ],
       "result": "Three focused host checks passed for the exact selected schema and excerpt, a changed source pin and a wrong direct annotation.",
       "log": {
