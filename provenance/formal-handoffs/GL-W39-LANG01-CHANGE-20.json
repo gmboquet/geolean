@@ -1,0 +1,584 @@
+{
+  "format": "geolean-task-source-handoff/1",
+  "task_id": "GL-W39-LANG01-CHANGE-20",
+  "status": "SCOPED_SIX_LINKED_PROVIDER_DECLARATIONS_CHECKED_AGAINST_LOCAL_V2_PROJECTION",
+  "previous": {
+    "repository": "geolean",
+    "revision": "bc29aa90a4cff23b7261544d24c7e0d2ac97d0be",
+    "path": "provenance/formal-handoffs/GL-W39-LANG01-CHANGE-19.json",
+    "bytes": 26057,
+    "sha256": "sha256:1a80f4b70ff404108771924b43455a0c53244534a555b39a479570a884b88f65"
+  },
+  "version_2_binding_source": {
+    "repository": "geolean",
+    "revision": "bc29aa90a4cff23b7261544d24c7e0d2ac97d0be",
+    "path": "provenance/formal-handoffs/GL-W39-LANG01-BIND-REQUEST-v2-source-partial.json",
+    "bytes": 4472,
+    "sha256": "sha256:41227ce4ecd31229dfbd42dd0dd2776d463dba7d70b0fb7a8b2cb3c59227f5a8"
+  },
+  "selected_original_source": {
+    "repository": "geolean",
+    "revision": "bc29aa90a4cff23b7261544d24c7e0d2ac97d0be",
+    "path": "tests/fixtures/language_v1_original_imports/relativity.sci",
+    "bytes": 1356,
+    "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+  },
+  "selected_scicert_request": {
+    "repository": "scicert",
+    "revision": "adbbca023568ccf323a35b139e94b90a230e542c",
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG01.json",
+    "bytes": 6260,
+    "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+  },
+  "implementation_originals": [
+    {
+      "path": "lean/GeoLean/Language/V1/ProviderFunctionSource.lean",
+      "bytes": 17343,
+      "sha256": "sha256:630361da8b71714f15e5743136d658038c4cb27e6f53b08ff1fe24d2cb698cd1"
+    },
+    {
+      "path": "tools/prepare_scicert_syntax_publication.py",
+      "bytes": 90325,
+      "sha256": "sha256:c8b4102fc4fd1406a9f51595a55cc82a0f796aeb70a8a68f85ad2726f8bc2b3f"
+    },
+    {
+      "path": "tests/test_scicert_syntax_publication.py",
+      "bytes": 65573,
+      "sha256": "sha256:5d1c67090808cb925578d194e203cf0ceda88f167e503fecbc31df9e35f5b8ec"
+    }
+  ],
+  "scope": {
+    "method": "GeoLean.Language.V1.ProviderFunctionSource.checkOriginalW39LinkedProvider",
+    "claim": "The admitted positioned provider AST matches the archived source bytes. Exactly its six declarations occupy the first six linked slots under the selected lock. The bounded rewrite preserves nullary cases, ordered record fields, typed parameters, pure effects, exact return statements, positional arguments and declaration and expression spans. Selected provider declaration names, named annotations and constructors are rewritten from the checked symbol rows. Qualified Relation selectors preserve their case and the full original qualified span, which also locates the rewritten owner name.",
+    "provider_projection_role": {
+      "bytes": 6637,
+      "sha256": "sha256:ed34a79b30811867bba40f99e0307a5c4e83b0461a04ec8cdc8ee6b15006823f"
+    },
+    "linked_projection_role": {
+      "bytes": 23008,
+      "sha256": "sha256:7c484615004355a4d803279ccf315fcbe9fee8ff94dc196920b0f3c82879cfe4"
+    },
+    "declaration_names": [
+      {
+        "original": "Relation",
+        "linked": "__scl_import_88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb_Relation"
+      },
+      {
+        "original": "Comparison",
+        "linked": "__scl_import_88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb_Comparison"
+      },
+      {
+        "original": "Conjunction",
+        "linked": "__scl_import_88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb_Conjunction"
+      },
+      {
+        "original": "equal",
+        "linked": "__scl_import_88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb_equal"
+      },
+      {
+        "original": "less",
+        "linked": "__scl_import_88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb_less"
+      },
+      {
+        "original": "and",
+        "linked": "__scl_import_88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb_and"
+      }
+    ],
+    "authority_limit": "The host selects and measures both bounded v2 projection documents and the lock. Lean compares their supplied provider projection to the exact original and expected rewrite. The local fixture is test evidence. The complete owner tree, full type judgments and installed authority remain open."
+  },
+  "full_study_dependencies": {
+    "requested_language_grammar": {
+      "repository": "scicert",
+      "revision": "311d6a9ecc272ab5930e81962bd9bd737694bb3a",
+      "path": "specification/scientific-language.ebnf",
+      "bytes": 10467,
+      "sha256": "sha256:a05f8df5be4efe7c24594a288d766f451f8e96ae3ef70ac41228f739957833d3"
+    },
+    "original_logic_provider_source": {
+      "repository": "scicert",
+      "revision": "ea35b58d650fee76fa66dbd97cd64eee10a7f35f",
+      "path": "examples/language_dogfood/target/dependencies/scicert/logic/1.0.sci",
+      "bytes": 616,
+      "sha256": "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb"
+    },
+    "unchanged_exact_provider_fixture": {
+      "repository": "geolean",
+      "revision": "bc29aa90a4cff23b7261544d24c7e0d2ac97d0be",
+      "path": "tests/fixtures/language_v1_original_imports/logic.sci",
+      "bytes": 616,
+      "sha256": "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb"
+    },
+    "native_resolver_source": {
+      "repository": "geolean",
+      "revision": "bc29aa90a4cff23b7261544d24c7e0d2ac97d0be",
+      "path": "lean/GeoLean/Language/V1/ModulesNative.lean",
+      "bytes": 13579,
+      "sha256": "sha256:eabeaaab51ceeeb982b55b5bf956325aaeb8d0c7b8c176b2d2b48c5dd2b63f0a"
+    },
+    "scicert_linker_source": {
+      "repository": "scicert",
+      "revision": "54d8f3b5e44a39ecc0013f13fbc67ea3b8fd552b",
+      "path": "scicert/language/v1/modules.py",
+      "bytes": 35611,
+      "sha256": "sha256:785cd68746d7f8fe9c2d5bcc846309a3aed9727bf0bf4ac43d78853e2d23fb35"
+    },
+    "installed_producer": {
+      "repository": "scicert",
+      "revision": "adbbca023568ccf323a35b139e94b90a230e542c",
+      "path": "scicert/evidence/w39_syntax_publication.py",
+      "bytes": 7040,
+      "sha256": "sha256:596c87e2cb657fc9bd65206101f712c4e3559beb1f7d0ba775375f5ec890c4d5"
+    },
+    "native_prefix_grammar": [
+      {
+        "repository": "geolean",
+        "revision": "bc29aa90a4cff23b7261544d24c7e0d2ac97d0be",
+        "path": "lean/GeoLean/Language/V1/Parser.lean",
+        "bytes": 58324,
+        "sha256": "sha256:78ac5b57e73923250b13cd0a55784599702ccd37fd9960ca640aaa75af4417ba"
+      },
+      {
+        "repository": "geolean",
+        "revision": "bc29aa90a4cff23b7261544d24c7e0d2ac97d0be",
+        "path": "lean/GeoLean/Language/V1/ParserSoundness.lean",
+        "bytes": 31470,
+        "sha256": "sha256:5fed3fa81211c098e7ad1efa575d85c43192ab91627d6e7de3f20bb81b933c50"
+      }
+    ],
+    "full_ast_gap": "The six provider declarations and previously checked root claim correspond under the local v2 fixtures. The actual installed projections, all remaining owner declarations, whole linked-module composition and type semantics remain open.",
+    "installed_selection": {
+      "task": "W39-LANG01-PUBLISH-INPUTS",
+      "command": "scicert-publish-w39-syntax",
+      "selection_format": "scicert-w39-syntax-publication-selection/1",
+      "output_format": "scicert-w39-syntax-original-publication/1",
+      "required_roles": [
+        "acceptance_findings",
+        "case_registration",
+        "language_grammar",
+        "linked_positioned_ast",
+        "logic_source",
+        "module_lock",
+        "original_source",
+        "positioned_ast",
+        "proof_request",
+        "provider_grammar",
+        "provider_positioned_ast",
+        "selection",
+        "static_admission"
+      ],
+      "unobserved": "One selected installed build and registry, matching source commit and digest triple, provider grammar identical to the installed resource, exact lock, positioned AST, and admission. The installed publication was not present in the examined release and provenance roots."
+    }
+  },
+  "consumer": {
+    "prepare": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_syntax_publication",
+      "--publication",
+      "<w39-syntax-originals.json>",
+      "--publication-sha256",
+      "<publication-pin>",
+      "--request-sha256",
+      "<selected-request-pin>",
+      "--linked-provider",
+      "--output",
+      "<output-dir>"
+    ],
+    "outputs": [
+      "LinkedProviderInput.lean",
+      "linked-provider-preparation.json",
+      "store/attachment"
+    ],
+    "build": [
+      "lake",
+      "build",
+      "+GeoLean.Language.V1.ProviderFunctionSource"
+    ],
+    "replay": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "<output-dir>/LinkedProviderInput.lean"
+    ]
+  },
+  "observed_focused_checks": {
+    "compiler": {
+      "path": "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "lean_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "formal_methods": [
+      {
+        "source": {
+          "path": "lean/GeoLean/Language/V1/ProviderFunctionSource.lean",
+          "bytes": 17343,
+          "sha256": "sha256:630361da8b71714f15e5743136d658038c4cb27e6f53b08ff1fe24d2cb698cd1"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/ProviderFunctionSource.olean",
+          "bytes": 1005432,
+          "sha256": "sha256:cc8cc0a05032e2328f076a62493ccb394402459216bad3434b0c8a12d38f4561"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/lean",
+          "-o",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/ProviderFunctionSource.olean",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/lean/GeoLean/Language/V1/ProviderFunctionSource.lean"
+        ]
+      }
+    ],
+    "method_log": {
+      "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/methods.log",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reused_import_objects": [
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/StudySource.olean",
+        "bytes": 147368,
+        "sha256": "sha256:a4cb7a6ee68e6d4b48be175e17162439a0156ecda5bfc423390a9d290f766f86"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/ClaimSource.olean",
+        "bytes": 225728,
+        "sha256": "sha256:e77825f18f1df45ff3e1771733389e09049348df54aef74b7b3cc50548d32fa2"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/EvidenceInputSource.olean",
+        "bytes": 251072,
+        "sha256": "sha256:fc7d6ccbfba1d9ad1d0b27d99ab36727acb0313e8e067f03d36db49e9135daf8"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/ProviderRecordSource.olean",
+        "bytes": 232048,
+        "sha256": "sha256:e60e32bf5334733eb295f1f62ef5333ecace51f380d95effcc173bdf9ad9c280"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/ProviderEnumSource.olean",
+        "bytes": 215936,
+        "sha256": "sha256:7f83f579601a41e944c893f1e4ee9f8aa46f536dbba7f1b3eb23af6bd6e38b1c"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/FunctionBodySource.olean",
+        "bytes": 181320,
+        "sha256": "sha256:3fca6b86ac9a8ab6c36b26b654a1a2802e6e29e3953dd3075ae285462c594d66"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/FunctionHeaderSource.olean",
+        "bytes": 320608,
+        "sha256": "sha256:bdab9a94e49c999bd4913df76c8d9b54ee2f0750308a5c293b2839996fbe002e"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/RecordSource.olean",
+        "bytes": 210240,
+        "sha256": "sha256:92137bc0e07f5827bbc173f3d48a68a2544e5f64ce33793ee67b716377fdf2da"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/ImportSource.olean",
+        "bytes": 568192,
+        "sha256": "sha256:a470a063790d6dadc260cf8613ae7bae798959000c74b7910fe18988ef510346"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/ModulesNative.olean",
+        "bytes": 1323432,
+        "sha256": "sha256:c6ad431f13d439376727e5684cc36a8ad33ab56e9a55e0a279fcce1fceb72663"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/ParserSoundness.olean",
+        "bytes": 1641416,
+        "sha256": "sha256:6c91412034e77d0206bb902a1320bbe3c0c5b73cf05c6837495938202dd96ca3"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/GeoLean/Language/V1/Parser.olean",
+        "bytes": 4363920,
+        "sha256": "sha256:ce4d108e7ef265a06d1cd94e2fd3d00397dcf5d3922f07197116d890c06cf039"
+      }
+    ],
+    "python": {
+      "command": [
+        "/private/tmp/geolean-source-check.O2LXPc/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_scicert_syntax_publication.py",
+        "-k",
+        "linked_provider_preparation"
+      ],
+      "result": "Two focused controls passed. The prior linked-claim proof source matched byte for byte without replay.",
+      "unchanged_original_sources": {
+        "linked_claim": {
+          "path": "/private/tmp/geolean-w39-claim-rewrite.6dRiQ8/prepared/LinkedClaimInput.lean",
+          "bytes": 25215,
+          "sha256": "sha256:8406014858c321d6883bb775c6e755a381eb08582d07640e7619d45a9e804768"
+        }
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/linked-provider-preparation.log",
+        "bytes": 113,
+        "sha256": "sha256:99b1ecd302726b4ad5b3edf2d7e1e9a93a8ef40f49d348c2b5ce0734eda1156d"
+      },
+      "earlier_source_comparison_log": {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/prior-linked-claim-source.log",
+        "bytes": 72,
+        "sha256": "sha256:cc545212ffa24c8ea310e742d9dfab14911fbf91c4be580c99784a5ccfa9781d"
+      }
+    },
+    "publication_fixture": {
+      "scope": "Separately labeled v2 provider fixture with exact request and source originals and locally authored positioned provider and linked ASTs. The complete provider projections are checked. No installed publication was used.",
+      "publication": {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/local-projected-v2-provider/w39-syntax-originals.json",
+        "bytes": 2608,
+        "sha256": "sha256:f64bfa52d9fa6c9d88a925dcc0fdb9ef4601dd1b082aec4c7b58ad2b7ba79931"
+      },
+      "preparation": {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/prepared/linked-provider-preparation.json",
+        "bytes": 17298,
+        "sha256": "sha256:21630a7837fceb3b64ff09912af93c2af1b9a648814f249268922cf671b8dc4c"
+      },
+      "selected_originals": {
+        "original_source": {
+          "bytes": 1356,
+          "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+        },
+        "proof_request": {
+          "bytes": 6260,
+          "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+        },
+        "language_grammar": {
+          "bytes": 10467,
+          "sha256": "sha256:a05f8df5be4efe7c24594a288d766f451f8e96ae3ef70ac41228f739957833d3"
+        },
+        "logic_source": {
+          "bytes": 616,
+          "sha256": "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb"
+        },
+        "positioned_ast": {
+          "bytes": 15267,
+          "sha256": "sha256:9bd236c84a4cbcc18db123676d9965d8fb80f6abbef91b500f474d31bbc166d5"
+        },
+        "module_lock": {
+          "bytes": 6313,
+          "sha256": "sha256:38f455d886cedd4f8dd038c6bf6f5330dd3602bbca3f515eb15c4bf7039091e1"
+        },
+        "provider_positioned_ast": {
+          "bytes": 6637,
+          "sha256": "sha256:ed34a79b30811867bba40f99e0307a5c4e83b0461a04ec8cdc8ee6b15006823f"
+        },
+        "linked_positioned_ast": {
+          "bytes": 23008,
+          "sha256": "sha256:7c484615004355a4d803279ccf315fcbe9fee8ff94dc196920b0f3c82879cfe4"
+        }
+      },
+      "source": {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/prepared/LinkedProviderInput.lean",
+        "bytes": 20177,
+        "sha256": "sha256:4f5f67f6f5ca911f23a35336aa4f87c36b0c7628d0dd3754fcbbcaccd1c07e57"
+      },
+      "object": {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/LinkedProviderInput.olean",
+        "bytes": 2884432,
+        "sha256": "sha256:c2443be9dd2c86e70a61cad7456da8f3cab46eb381373aae942a81615f8a989b"
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/linked-provider-proof.log",
+        "bytes": 91,
+        "sha256": "sha256:b3e6ac7a4889669ae0d711f0de0934b948edd7fe56f179cebc62a4e4434ed20c"
+      },
+      "command": [
+        "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/prepared",
+        "-o",
+        "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/LinkedProviderInput.olean",
+        "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/prepared/LinkedProviderInput.lean"
+      ],
+      "axioms": {
+        "GeoLean.W39PublishedLinkedProvider.original_linked_provider": [
+          "propext"
+        ]
+      }
+    },
+    "controls": [
+      {
+        "result": "Replacing a linked Relation annotation with Rational fails.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/wrongProviderAnnotation.json",
+          "bytes": 22930,
+          "sha256": "sha256:c019f0b33f39b23709c061db08e5766e32ccdc25721c84a433ec425a40447d01"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/wrongProviderAnnotation.lean",
+          "bytes": 20114,
+          "sha256": "sha256:07b6cbb287b16ab84e41effe918dd09171d06a9d6f8006b94e21cfddb0edb014"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/wrongProviderAnnotation.olean",
+          "bytes": 2887480,
+          "sha256": "sha256:2c67a5a5244a2c508fdcb66bb0caefcc319c9c4fe8c37fa50d90ec4f36b152dd"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/wrongProviderAnnotation.log",
+          "bytes": 98,
+          "sha256": "sha256:bb965e87eaadf4e7290aa26831406637e02bed647506a8c78db5759465de6d29"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls",
+          "-o",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/wrongProviderAnnotation.olean",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/wrongProviderAnnotation.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedLinkedProvider.refuses_wrongProviderAnnotation": [
+            "propext"
+          ]
+        }
+      },
+      {
+        "result": "Selecting Less instead of Equal in the linked equal return fails.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/wrongEnumSelector.json",
+          "bytes": 23007,
+          "sha256": "sha256:f01991763c2c9c0a0b95309c763540c2d58f6dcbe54a020d6ff83cc7c058e012"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/wrongEnumSelector.lean",
+          "bytes": 20179,
+          "sha256": "sha256:6ce6ce3a495627a940dbffb0d7c20faae4d482c2590351039a43cdf4fe3f3bf0"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/wrongEnumSelector.olean",
+          "bytes": 2884536,
+          "sha256": "sha256:3e2240f5d54cc068929b10525063914235f9960bdaa7f7db8853e97a9f323694"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/wrongEnumSelector.log",
+          "bytes": 92,
+          "sha256": "sha256:c9a30d389f75e259b2a5807e62c164d7cadaa7a4d2dd084f0046d6e62f031485"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls",
+          "-o",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/wrongEnumSelector.olean",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/wrongEnumSelector.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedLinkedProvider.refuses_wrongEnumSelector": [
+            "propext"
+          ]
+        }
+      },
+      {
+        "result": "Moving a linked constructor's recorded source column fails.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/displacedConstructor.json",
+          "bytes": 23008,
+          "sha256": "sha256:22885948b9a247d81fa25a0d3eddedcb68fade7e393a9bb60cb05fbf2989e6b0"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/displacedConstructor.lean",
+          "bytes": 20186,
+          "sha256": "sha256:9032955277319243f66acb9a5237200d6b9878ab9d19dc836969949154b679f5"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/displacedConstructor.olean",
+          "bytes": 2888648,
+          "sha256": "sha256:5bd23f8165ad58b23a7d5f6760a2198db784eb21c20bb84b042dd4e78275a3cc"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/displacedConstructor.log",
+          "bytes": 95,
+          "sha256": "sha256:1e0a1d269f573504f2f42b99153a62843fa348d0f7e3eb008dad65a7fad7fddb"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls",
+          "-o",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/displacedConstructor.olean",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/displacedConstructor.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedLinkedProvider.refuses_displacedConstructor": [
+            "propext"
+          ]
+        }
+      },
+      {
+        "result": "Replacing the original provider's Rational annotation in its own positioned projection fails.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/foreignOriginalProjection.json",
+          "bytes": 6636,
+          "sha256": "sha256:ce2d80ec7b0067aab1e2345ff3e3069264f66e86cc006a3c98f66f5c9d5311f7"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/foreignOriginalProjection.lean",
+          "bytes": 20195,
+          "sha256": "sha256:6699e51673b2f8c6a147421627cd2e8d3578d9cbff3747bbd1e220beff1a23b3"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/foreignOriginalProjection.olean",
+          "bytes": 2897360,
+          "sha256": "sha256:59bd7b41c1940abbb0c34de306e0b343cd043e09ce49d05278e6ca4edf13acd1"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/foreignOriginalProjection.log",
+          "bytes": 100,
+          "sha256": "sha256:a77ad045ab815e9662f78da37a98258a981be14fe10c431fb3f3394c4de288a0"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls",
+          "-o",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/out/foreignOriginalProjection.olean",
+          "/private/tmp/geolean-w39-provider-rewrite.ssdy1A/controls/foreignOriginalProjection.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedLinkedProvider.refuses_foreignOriginalProjection": [
+            "propext"
+          ]
+        }
+      }
+    ]
+  },
+  "remaining": [
+    "Supply the independently selected installed W39-LANG01-PUBLISH-INPUTS after IMPLEMENTATION-READY.",
+    "Verify GL-W06-HANDOFF and GL-W07-A01-HANDOFF against the exact selected candidate, select the approved native environment, and complete the whole original syntax, link and typing obligation before GL-W39-LANG01-BIND-REQUEST and GL-W39-LANG01-HANDOFF.",
+    "Independently adopted DF01 inputs remain a distinct scientific requirement."
+  ],
+  "continuation": {
+    "task_id": "GL-W39-LANG01-CHANGE-21",
+    "source": "tools/prepare_scicert_syntax_publication.py",
+    "subgoal": "Compare the twelve remaining original owner declarations byte for byte at their linked slots, preserving each exact positioned field tree after the checked leading import is removed. Reuse the already checked provider and invariance rewrites against the same v2 selection to prepare complete bounded linked owner correspondence.",
+    "expected": "Refuse a changed source span, annotation or expression in any retained owner declaration and a substituted claim result. Leave actual installed replay, complete type judgments and scientific evidence open."
+  }
+}

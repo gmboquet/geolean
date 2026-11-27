@@ -53,6 +53,8 @@ SYMBOL_LOCK_RESULT = "geolean-w39-symbol-lock-preparation/1"
 SYMBOL_LOCK_MARKER = "symbol-lock-preparation.json"
 LINKED_CLAIM_RESULT = "geolean-w39-linked-claim-preparation/1"
 LINKED_CLAIM_MARKER = "linked-claim-preparation.json"
+LINKED_PROVIDER_RESULT = "geolean-w39-linked-provider-preparation/1"
+LINKED_PROVIDER_MARKER = "linked-provider-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -203,11 +205,11 @@ def _check_link_projections(files, rows, lock):
     linked = files["linked_positioned_ast"]
     linked_code = _CODE + "_LINKED_AST"
     require(raw_digest(linked) == lock["linked_ast_sha256"], linked_code)
-    _check_positioned_module(files["provider_positioned_ast"], provider, provider["source_bytes"],
-                            _CODE + "_PROVIDER_AST")
+    provider_ast = _check_positioned_module(files["provider_positioned_ast"], provider, provider["source_bytes"],
+                                          _CODE + "_PROVIDER_AST")
     # Linked declarations retain spans from both original modules.
     maximum_span = max(provider["source_bytes"], owner["source_bytes"])
-    return _check_positioned_module(linked, owner, maximum_span, linked_code)
+    return provider_ast, _check_positioned_module(linked, owner, maximum_span, linked_code)
 
 
 def _expected_import(files, owner, identity):
@@ -322,6 +324,7 @@ _PROVIDER_FUNCTIONS_CODE = _CODE + "_POSITIONED_PROVIDER_FUNCTIONS"
 _PROVIDER_LINKS_CODE = _CODE + "_PROVIDER_LINK_TABLE"
 _SYMBOL_LOCK_CODE = _CODE + "_SYMBOL_LOCK"
 _LINKED_CLAIM_CODE = _CODE + "_LINKED_CLAIM"
+_LINKED_PROVIDER_CODE = _CODE + "_LINKED_PROVIDER"
 
 
 def _source_span(value, source_bytes, code):
@@ -1219,17 +1222,111 @@ end GeoLean.W39PublishedLinkedClaim
 ''').encode("utf-8")
 
 
+def _provider_declaration(node, kind, keys, size):
+    code = _LINKED_PROVIDER_CODE
+    _fields(node, ("kind", "fields", "span"), code)
+    require(node["kind"] == kind, code)
+    span = _source_span(node["span"], size, code)
+    return span, _fields(node["fields"], keys, code)
+
+
+def _project_provider_enum(node, size):
+    code = _LINKED_PROVIDER_CODE
+    span, fields = _provider_declaration(node, "enum", ("name", "generics", "cases"), size)
+    require(fields["generics"] == [] and type(fields["cases"]) is list, code)
+    cases = []
+    for case in fields["cases"]:
+        case_span, value = _provider_declaration(case, "case", ("name", "types"), size)
+        require(value["types"] == [], code)
+        cases.append({"name": value["name"], "span": case_span})
+    return {"name": fields["name"], "span": span, "cases": cases}
+
+
+def _project_provider_record(node, size):
+    code = _LINKED_PROVIDER_CODE
+    span, fields = _provider_declaration(node, "record", ("name", "generics", "members"), size)
+    require(fields["generics"] == [] and type(fields["members"]) is list, code)
+    parameters = [_plain_parameter(field, size, code) for field in fields["members"]]
+    return {"name": fields["name"], "span": span, "fields": parameters}
+
+
+def _project_provider_function(node, size):
+    code = _LINKED_PROVIDER_CODE
+    span, fields = _provider_declaration(
+        node, "function", ("name", "generics", "parameters", "result", "effects", "limit", "body"), size,
+    )
+    require(fields["generics"] == [] and fields["effects"] == ["pure"] and fields["limit"] is None
+            and type(fields["parameters"]) is list and type(fields["body"]) is list, code)
+    result = _plain_annotation(fields["result"], size, code)
+    require(span["start"] < result["span"]["end"] < span["end"], code)
+    parameters = [_plain_parameter(parameter, size, code) for parameter in fields["parameters"]]
+    body, _ = _expected_function_body(node, size, "call", code)
+    return {"name": fields["name"], "span": {**span, "end": result["span"]["end"]},
+            "parameters": parameters, "result": result, "body": body}
+
+
+def _project_provider_declarations(declarations, size):
+    require(len(declarations) == 6, _LINKED_PROVIDER_CODE)
+    return {
+        "enum": _project_provider_enum(declarations[0], size),
+        "records": [_project_provider_record(node, size) for node in declarations[1:3]],
+        "functions": [_project_provider_function(node, size) for node in declarations[3:]],
+    }
+
+
+def _provider_projection_term(projection, size):
+    enum = _provider_enum_term(projection["enum"])
+    comparison, conjunction = map(_provider_record_term, projection["records"])
+    functions = [_provider_function_term(function, size) for function in projection["functions"]]
+    return f'⟨{enum}, {comparison}, {conjunction}, [{", ".join(functions)}]⟩'
+
+
+def _render_linked_provider(files, rows, symbols, source, linked):
+    def node(row, selected):
+        return _module_node_term(row, [_symbol_term(symbol, _LINKED_PROVIDER_CODE) for symbol in selected])
+
+    provider, owner = [node(row, selected) for row, selected in zip(rows, symbols, strict=True)]
+    provider_bytes = files["logic_source"]
+    source_term = _provider_projection_term(source, len(provider_bytes))
+    linked_term = _provider_projection_term(linked, len(provider_bytes))
+    return f'''import GeoLean.Language.V1.ProviderFunctionSource
+
+namespace GeoLean.W39PublishedLinkedProvider
+
+open GeoLean.Language.V1.Parser GeoLean.Language.V1.ProviderFunctionSource
+open GeoLean.Language.V1.ModulesNative (ModuleNode)
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 24000000
+
+private def providerBytes : List UInt8 := [{", ".join(map(str, provider_bytes))}]
+private def ownerBytes : List UInt8 := [{", ".join(map(str, files["original_source"]))}]
+
+private def nodes : List ModuleNode := [{provider}, {owner}]
+private def source : PositionedLogicProvider := {source_term}
+private def linked : PositionedLogicProvider := {linked_term}
+
+theorem original_linked_provider :
+    checkOriginalW39LinkedProvider defaultLimits providerBytes ownerBytes nodes source linked = true := by
+  decide +kernel
+
+#print axioms original_linked_provider
+
+end GeoLean.W39PublishedLinkedProvider
+'''.encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
                         conjunction_let=False, evidence_inputs=False, claim=False, study=False,
                         provider_enum=False, provider_records=False, provider_functions=False, provider_links=False,
-                        symbol_lock=False, linked_claim=False):
+                        symbol_lock=False, linked_claim=False, linked_provider=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
                  evidence_inputs, claim, study, provider_enum, provider_records, provider_functions,
-                 provider_links, symbol_lock, linked_claim)) <= 1,
+                 provider_links, symbol_lock, linked_claim, linked_provider)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1253,8 +1350,11 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows, lock = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    linked_ast = _check_link_projections(files, rows, lock) if marker["format"] == LINKED_PUBLICATION else None
+    provider_ast = linked_ast = None
+    if marker["format"] == LINKED_PUBLICATION:
+        provider_ast, linked_ast = _check_link_projections(files, rows, lock)
     require(not linked_claim or linked_ast is not None, _LINKED_CLAIM_CODE)
+    require(not linked_provider or linked_ast is not None, _LINKED_PROVIDER_CODE)
     prepare_symbol_lock = symbol_lock or linked_claim
     prepare_study = study or prepare_symbol_lock
     prepare_claim = claim or prepare_study or provider_links
@@ -1264,7 +1364,21 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     prepare_call = call_let or prepare_equality
     prepare_typed_let = first_typed_let or prepare_call
     prepare_second_function = second_function or prepare_typed_let
-    if provider_enum or provider_records or provider_functions:
+    if linked_provider:
+        symbols = _selected_symbol_lock(lock, *rows)
+        declarations = linked_ast["declarations"]
+        require(len(declarations) == len(lock["symbols"]), _LINKED_PROVIDER_CODE)
+        size = rows[0]["source_bytes"]
+        original_provider = _project_provider_declarations(provider_ast["declarations"], size)
+        selected_provider = _project_provider_declarations(declarations[:len(symbols[0])], size)
+        source = _render_linked_provider(files, rows, symbols, original_provider, selected_provider)
+        scoped = {
+            "format": LINKED_PROVIDER_RESULT, "status": "PREPARED_LINKED_PROVIDER_PROOF",
+            "expected_provider_symbols": symbols[0], "source_provider_projection": original_provider,
+            "expected_linked_provider": selected_provider,
+            "declarations": ["GeoLean.W39PublishedLinkedProvider.original_linked_provider"],
+        }
+    elif provider_enum or provider_records or provider_functions:
         provider_source = files["logic_source"]
         enum = _expected_provider_enum(provider_source)
         scoped = {"provider_owner": 0, "expected_provider_enum": enum}
@@ -1535,6 +1649,7 @@ def main(argv=None):
     proof.add_argument("--provider-links", action="store_true", help="prepare qualified claim links against the selected lock")
     proof.add_argument("--symbol-lock", action="store_true", help="prepare the complete original symbol lock proof")
     proof.add_argument("--linked-claim", action="store_true", help="prepare the original claim rewrite against linked v2 bytes")
+    proof.add_argument("--linked-provider", action="store_true", help="prepare the first six linked v2 provider declarations")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1553,6 +1668,7 @@ def main(argv=None):
             claim=args.claim, study=args.study, provider_enum=args.provider_enum,
             provider_records=args.provider_records, provider_functions=args.provider_functions,
             provider_links=args.provider_links, symbol_lock=args.symbol_lock, linked_claim=args.linked_claim,
+            linked_provider=args.linked_provider,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1563,7 +1679,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.linked_claim:
+            if args.linked_provider:
+                source_name, marker_name = "LinkedProviderInput.lean", LINKED_PROVIDER_MARKER
+            elif args.linked_claim:
                 source_name, marker_name = "LinkedClaimInput.lean", LINKED_CLAIM_MARKER
             elif args.symbol_lock:
                 source_name, marker_name = "SymbolLockInput.lean", SYMBOL_LOCK_MARKER
