@@ -51,6 +51,8 @@ PROVIDER_LINKS_RESULT = "geolean-w39-provider-claim-links-preparation/1"
 PROVIDER_LINKS_MARKER = "provider-claim-links-preparation.json"
 SYMBOL_LOCK_RESULT = "geolean-w39-symbol-lock-preparation/1"
 SYMBOL_LOCK_MARKER = "symbol-lock-preparation.json"
+LINKED_CLAIM_RESULT = "geolean-w39-linked-claim-preparation/1"
+LINKED_CLAIM_MARKER = "linked-claim-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -193,6 +195,7 @@ def _check_positioned_module(raw, module, maximum_span, code):
         require(type(node["kind"]) is str and node["kind"] and node["kind"] != "import"
                 and type(fields) is dict and type(fields.get("name")) is str and fields["name"], code)
         _source_span(node["span"], maximum_span, code)
+    return ast
 
 
 def _check_link_projections(files, rows, lock):
@@ -204,7 +207,7 @@ def _check_link_projections(files, rows, lock):
                             _CODE + "_PROVIDER_AST")
     # Linked declarations retain spans from both original modules.
     maximum_span = max(provider["source_bytes"], owner["source_bytes"])
-    _check_positioned_module(linked, owner, maximum_span, linked_code)
+    return _check_positioned_module(linked, owner, maximum_span, linked_code)
 
 
 def _expected_import(files, owner, identity):
@@ -318,6 +321,7 @@ _PROVIDER_RECORDS_CODE = _CODE + "_POSITIONED_PROVIDER_RECORDS"
 _PROVIDER_FUNCTIONS_CODE = _CODE + "_POSITIONED_PROVIDER_FUNCTIONS"
 _PROVIDER_LINKS_CODE = _CODE + "_PROVIDER_LINK_TABLE"
 _SYMBOL_LOCK_CODE = _CODE + "_SYMBOL_LOCK"
+_LINKED_CLAIM_CODE = _CODE + "_LINKED_CLAIM"
 
 
 def _source_span(value, source_bytes, code):
@@ -1153,19 +1157,28 @@ def _symbol_lock_term(lock, rows, provider_symbols, owner_symbols):
             f'⟨true, .notEstablished⟩, [], [1, 0], [{provider}, {owner}]⟩')
 
 
-def _render_symbol_lock(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+def _render_symbol_lock_prefix(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
                         provider, enum, records, functions, lock, rows, symbols):
     prefix += "open GeoLean.Language.V1.ModulesNative (Packet)\n\n"
     prefix = _render_provider_claim_prefix(
         prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, provider, enum, records, functions,
     )
-    return (prefix + f'''private def study : PositionedScientificBlock :=
+    return prefix + f'''private def study : PositionedScientificBlock :=
   {study}
 
 private def packet : Packet :=
   {_symbol_lock_term(lock, rows, *symbols)}
 
-theorem original_symbol_lock :
+'''
+
+
+def _render_symbol_lock(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+                        provider, enum, records, functions, lock, rows, symbols):
+    prefix = _render_symbol_lock_prefix(
+        prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+        provider, enum, records, functions, lock, rows, symbols,
+    )
+    return (prefix + '''theorem original_symbol_lock :
     checkOriginalW39SymbolLock defaultLimits providerBytes original packet provider earlier inputs claim study = true := by
   decide +kernel
 
@@ -1175,17 +1188,48 @@ end GeoLean.W39PublishedSymbolLock
 ''').encode("utf-8")
 
 
+def _expected_linked_claim(linked_ast, root_symbols, owner_bytes, previous_end):
+    code = _LINKED_CLAIM_CODE
+    declarations = linked_ast["declarations"]
+    require(len(declarations) == 6 + len(root_symbols), code)
+    claim = root_symbols[-2]
+    require(claim["kind"] == "scientific" and claim["original_name"] == "invariance", code)
+    block, term = _expected_scientific_block(declarations[-2], owner_bytes, previous_end, "claim", code)
+    require(block["name"] == claim["linked_name"], code)
+    return block, term
+
+
+def _render_linked_claim(prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+                         provider, enum, records, functions, lock, rows, symbols, linked_claim):
+    prefix = _render_symbol_lock_prefix(
+        prefix, call_binding, equality_binding, conjunction_binding, inputs, claim, study,
+        provider, enum, records, functions, lock, rows, symbols,
+    )
+    return (prefix + f'''private def selectedClaim : PositionedScientificBlock :=
+  {linked_claim}
+
+theorem original_linked_claim :
+    checkOriginalW39LinkedClaim defaultLimits providerBytes original packet provider earlier inputs
+      claim study selectedClaim = true := by
+  decide +kernel
+
+#print axioms original_linked_claim
+
+end GeoLean.W39PublishedLinkedClaim
+''').encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
                         conjunction_let=False, evidence_inputs=False, claim=False, study=False,
                         provider_enum=False, provider_records=False, provider_functions=False, provider_links=False,
-                        symbol_lock=False):
+                        symbol_lock=False, linked_claim=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
                  evidence_inputs, claim, study, provider_enum, provider_records, provider_functions,
-                 provider_links, symbol_lock)) <= 1,
+                 provider_links, symbol_lock, linked_claim)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -1209,9 +1253,10 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows, lock = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    if marker["format"] == LINKED_PUBLICATION:
-        _check_link_projections(files, rows, lock)
-    prepare_study = study or symbol_lock
+    linked_ast = _check_link_projections(files, rows, lock) if marker["format"] == LINKED_PUBLICATION else None
+    require(not linked_claim or linked_ast is not None, _LINKED_CLAIM_CODE)
+    prepare_symbol_lock = symbol_lock or linked_claim
+    prepare_study = study or prepare_symbol_lock
     prepare_claim = claim or prepare_study or provider_links
     prepare_inputs = evidence_inputs or prepare_claim
     prepare_conjunction = conjunction_let or prepare_inputs
@@ -1322,26 +1367,44 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                                 declarations[12], source_size, claim_block["span"]["end"], "study", _STUDY_CODE,
                                             )
                                             scoped["expected_study"] = study_block
-                                            if symbol_lock:
+                                            if prepare_symbol_lock:
                                                 provider = files["logic_source"]
                                                 enum = _expected_provider_enum(provider)
                                                 records = _expected_provider_records(provider, enum["span"]["end"])
                                                 functions = _expected_provider_functions(provider, records[-1]["span"]["end"])
                                                 symbols = _selected_symbol_lock(lock, *rows)
+                                                namespace = (
+                                                    "GeoLean.W39PublishedLinkedClaim" if linked_claim
+                                                    else "GeoLean.W39PublishedSymbolLock"
+                                                )
                                                 prefix = _render_typed_let_prefix(
                                                     owner_source, record, header, term, second_header, second_term, binding_term,
-                                                    method="ProviderFunctionSource", namespace="GeoLean.W39PublishedSymbolLock",
+                                                    method="ProviderFunctionSource", namespace=namespace,
                                                 )
-                                                source = _render_symbol_lock(
+                                                render_inputs = (
                                                     prefix, call_term, equality_term, ordering_term, input_terms,
                                                     claim_term, study_term, provider, enum, records, functions,
                                                     lock, rows, symbols,
                                                 )
                                                 scoped.update(
-                                                    format=SYMBOL_LOCK_RESULT, status="PREPARED_SYMBOL_LOCK_PROOF",
                                                     expected_provider_symbols=symbols[0], expected_root_symbols=symbols[1],
-                                                    declarations=["GeoLean.W39PublishedSymbolLock.original_symbol_lock"],
                                                 )
+                                                if linked_claim:
+                                                    linked_block, linked_term = _expected_linked_claim(
+                                                        linked_ast, symbols[1], source_size, inputs[-1]["span"]["end"],
+                                                    )
+                                                    source = _render_linked_claim(*render_inputs, linked_term)
+                                                    scoped.update(
+                                                        format=LINKED_CLAIM_RESULT, status="PREPARED_LINKED_CLAIM_PROOF",
+                                                        expected_linked_claim=linked_block,
+                                                        declarations=["GeoLean.W39PublishedLinkedClaim.original_linked_claim"],
+                                                    )
+                                                else:
+                                                    source = _render_symbol_lock(*render_inputs)
+                                                    scoped.update(
+                                                        format=SYMBOL_LOCK_RESULT, status="PREPARED_SYMBOL_LOCK_PROOF",
+                                                        declarations=["GeoLean.W39PublishedSymbolLock.original_symbol_lock"],
+                                                    )
                                             else:
                                                 prefix = _render_typed_let_prefix(
                                                     owner_source, record, header, term, second_header, second_term, binding_term,
@@ -1471,6 +1534,7 @@ def main(argv=None):
     proof.add_argument("--provider-functions", action="store_true", help="prepare the original provider functions through EOF")
     proof.add_argument("--provider-links", action="store_true", help="prepare qualified claim links against the selected lock")
     proof.add_argument("--symbol-lock", action="store_true", help="prepare the complete original symbol lock proof")
+    proof.add_argument("--linked-claim", action="store_true", help="prepare the original claim rewrite against linked v2 bytes")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1488,7 +1552,7 @@ def main(argv=None):
             equality_let=args.equality_let, conjunction_let=args.conjunction_let, evidence_inputs=args.evidence_inputs,
             claim=args.claim, study=args.study, provider_enum=args.provider_enum,
             provider_records=args.provider_records, provider_functions=args.provider_functions,
-            provider_links=args.provider_links, symbol_lock=args.symbol_lock,
+            provider_links=args.provider_links, symbol_lock=args.symbol_lock, linked_claim=args.linked_claim,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1499,7 +1563,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.symbol_lock:
+            if args.linked_claim:
+                source_name, marker_name = "LinkedClaimInput.lean", LINKED_CLAIM_MARKER
+            elif args.symbol_lock:
                 source_name, marker_name = "SymbolLockInput.lean", SYMBOL_LOCK_MARKER
             elif args.provider_links:
                 source_name, marker_name = "ProviderLinksInput.lean", PROVIDER_LINKS_MARKER
