@@ -1,0 +1,42 @@
+{
+  "format": "geolean-scoped-formal-continuation/1",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-CHANGE-13",
+  "parent_task": "GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST",
+  "previous_task": "GL-E2E-STATISTICAL-COVERAGE-CHANGE-12",
+  "base_revision": "186f7e60930b4705df93d727a8b73a38f4f7f083",
+  "status": "SCOPED_SAME_RUN_OWNED_IMPORT_EXPORT_CHECKED",
+  "sources": [
+    {
+      "path": "tools/replay_scicert_statistical_publication.py",
+      "bytes": 18120,
+      "sha256": "sha256:587c41081328da748978b625912508d7e0bdea19ac1141e13648d38c690dd120"
+    },
+    {
+      "path": "tests/test_scicert_statistical_publication.py",
+      "bytes": 11824,
+      "sha256": "sha256:595f97f2698634776dcf1e13adf1807e92623774ae4c710734ea2148bd1cc6eb"
+    },
+    {
+      "path": "docs/proof-environment.md",
+      "bytes": 84640,
+      "sha256": "sha256:70b21971b4208994b68456209cc768a162ee4817d2aea4392e55ab9bda4d513f"
+    }
+  ],
+  "scicert_intake_revision": "f2ee994ce3279df579f2959b0e79e2495c81e5de",
+  "result": "The original-publication replay retains the exact owned library in its private replay transaction. The version-two inventory binds the separate base environment and compiler and each captured source and object to the same manifest observed by both native proofs. Publication remains atomic if the captured report, import or base compiler differs.",
+  "observed": {
+    "command": "python3 -B -m pytest -q tests/test_scicert_statistical_publication.py -k retains_exact_owned_imports",
+    "passed": 4,
+    "scope": "Local retained-cohort transport with test bytes. No candidate proof or independent sign-off was credited.",
+    "controls": [
+      "exact owned imports",
+      "different completion cohort",
+      "changed compiled object",
+      "foreign base compiler"
+    ]
+  },
+  "remaining": [
+    "Integrate the version-two owned-import intake in SciCert and prepare detached origin and independent-review signing bodies.",
+    "Obtain the actual installed SciCert original publication after its implementation gate. Run the candidate replay, sign the exact return and complete base request binding and handoff."
+  ]
+}

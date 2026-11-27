@@ -1,8 +1,13 @@
 """Original statistical publication custody tests with a signed local campaign fixture."""
 
+from copy import deepcopy
+
 import pytest
 
+from geolean.core import owned_library
 from geolean.core.codec import canonical, decode, raw_digest
+from geolean.core.errors import VerificationError
+from geolean.core.store import ContentStore
 from tools import replay_scicert_statistical_publication as publication
 from tools.replay_fixed_campaign import ATTESTATION_DOMAIN
 from tools.replay_witnessed_campaign import FILES, STATISTICS_FILE, prepare_originals
@@ -12,6 +17,71 @@ import test_witnessed_campaign_replay as campaign_fixture
 
 def _role_refs(originals):
     return {role: {"bytes": len(raw), "sha256": raw_digest(raw)} for role, raw in originals.items()}
+
+
+@pytest.mark.parametrize("control", ("exact", "changed_cohort", "changed_object", "changed_compiler"))
+def test_statistical_return_retains_exact_owned_imports(tmp_path, control):
+    module = "GeoLean.Statistics.Example"
+    environment, compiler = tmp_path / "manifest.json", tmp_path / "lean"
+    environment_raw, compiler_raw = b"selected environment manifest", b"selected compiler bytes"
+    environment.write_bytes(environment_raw)
+    compiler.write_bytes(compiler_raw)
+    store = ContentStore(tmp_path / "store")
+    source = store.put_attachment(b"namespace Example")
+    object_bytes = b"same-run object"
+    obj = store.put_attachment(object_bytes)
+    binding = {
+        "checker_build": raw_digest(b"checker"), "registry": raw_digest(b"registry"),
+        "base_environment": raw_digest(environment_raw), "compiler_sha256": raw_digest(compiler_raw),
+        "modules": [module], "sources": {module: source},
+        "process_command": ["--threads=1"], "method_audits": [],
+    }
+    cohort = {
+        "format": owned_library.FORMAT, "binding": binding,
+        "objects": {module: {"bytes": len(object_bytes), "sha256": obj}},
+        "compilations": [{
+            "module": module, "compiler": "fixture compiler", "source_sha256": source,
+            "object_sha256": obj, "accepted": True, "exit_code": 0, "diagnostics_b64": "",
+        }],
+    }
+    manifest = store.put_attachment(canonical(cohort, owned_library.METADATA_LIMITS))
+    proof = {
+        "checker_build": binding["checker_build"], "registry": binding["registry"],
+        "proof_environment": {"manifest_sha256": binding["base_environment"]},
+        "input_command": {"compiler_sha256": binding["compiler_sha256"]},
+        "owned_library": {"requested_binding_sha256": raw_digest(canonical(binding)), "manifest_sha256": manifest},
+        "method_sources": {"GeoLean/Statistics/Example.lean": source},
+    }
+    receipt = {"preflight": {"kernel_evidence": proof}, "kernel_evidence": deepcopy(proof)}
+    if control == "changed_cohort":
+        receipt["kernel_evidence"]["owned_library"]["manifest_sha256"] = raw_digest(b"alternate cohort")
+    if control == "changed_object":
+        key = obj.removeprefix("sha256:")
+        (store.root / "attachment" / key[:2] / key[2:]).write_bytes(b"wrong bytes")
+    if control == "changed_compiler":
+        compiler.write_bytes(b"wrong compiler bytes")
+
+    if control != "exact":
+        expected = {
+            "changed_cohort": "SCICERT_STATISTICAL_PUBLICATION_RETAINED_IMPORTS",
+            "changed_object": "STORE_CORRUPTION",
+            "changed_compiler": "differs from the selected bytes",
+        }
+        error_type = ValueError if control == "changed_compiler" else VerificationError
+        with pytest.raises(error_type, match=expected[control]):
+            publication.retain_return_imports(receipt, store, environment, compiler)
+        return
+
+    raw = publication.retain_return_imports(receipt, store, environment, compiler)
+    assert decode(raw) == {
+        "format": "scicert-e2e-statistical-coverage-geolean-imports/2",
+        "proof_environment_sha256": binding["base_environment"],
+        "compiler_sha256": binding["compiler_sha256"],
+        "owned_library_manifest_sha256": manifest,
+        "modules": {module: {"source_sha256": source, "object_sha256": obj}},
+    }
+    assert store.get_attachment(binding["base_environment"]) == environment_raw
+    assert store.get_attachment(binding["compiler_sha256"]) == compiler_raw
 
 
 def _archive(tmp_path, monkeypatch, *, corrupt_review):

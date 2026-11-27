@@ -1098,6 +1098,14 @@ campaign and runs the coupled kernel preflight before opening the original
 statistics and outcomes. The destination retains both proof source and object
 pairs, the ordinary `handoff.json` and `report.json`, and a
 `scicert-statistical-lineage.json` file with the selected SciCert roots.
+It also retains `imports.json` and the corresponding originals under
+`store/attachment`. The command prints the import-inventory digest.
+Use it to select the same compiler, base environment, owned-library manifest,
+and original source and object for each owned import. Both proof phases must
+report the same owned library. The GeoLean modules are captured during replay
+because their temporary compiled objects are outside the selected base
+environment's inventory. This export prepares proof material for the signed
+return. Independent origin and review attestations remain separate inputs.
 
 ### Request-bound coupled coverage root
 
