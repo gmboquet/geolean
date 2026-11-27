@@ -1,0 +1,1021 @@
+{
+  "format": "geolean-conditional-formal-handoff/1",
+  "task": "GL-W46-RSI01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W46-RSI01",
+  "status": "published_scoped_linux",
+  "candidate": {
+    "kind": "standalone-formal-replay",
+    "source_revision": "c1f431e3bfbd8eec7a5e275ac1f01bc6d9c2ca35",
+    "observed_lane": "original-covariance",
+    "status_record_lineage": "fa6b1fd4be97237837a6cda7f85390c2a66417d9"
+  },
+  "depends_on": [
+    "GL-W46-RSI01-AUDIT",
+    "GL-W38-A01-HANDOFF"
+  ],
+  "formal_input_contract": "geolean-quantitative-covariance-witness/1",
+  "formal_target": "Every covariance accepted by the bounded native quantitative validation decoder retains an exact checked factorization and a real semidefinite interpretation.",
+  "named_declarations": {
+    "GeoLean.Validation.QuantitativeValidationSource.CheckedCovariance.math_meaning": {
+      "statement": "GeoLean.Validation.QuantitativeValidationSource.CheckedCovariance.math_meaning {matrix : List (List ℚ)} (certificate : GeoLean.Validation.QuantitativeValidationSource.CheckedCovariance matrix) : certificate.report.MathMeaning",
+      "statement_sha256": "sha256:271a893b19e07aba7729753ea5f1465473b963340ceefb7079b9019b8d0d6e84",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.QuantitativeValidationSource"
+    },
+    "GeoLean.Validation.QuantitativeValidationSource.OriginalCertificate.sound": {
+      "statement": "GeoLean.Validation.QuantitativeValidationSource.OriginalCertificate.sound {packet : List UInt8} {limits : GeoLean.Wire.Limits} {requested : GeoLean.Validation.QuantitativeValidationSource.ReplayResult} (certificate : GeoLean.Validation.QuantitativeValidationSource.OriginalCertificate packet limits requested) : GeoLean.Validation.QuantitativeValidationSource.Meaning packet limits requested",
+      "statement_sha256": "sha256:38768cf1911061a781ecbb19ba5e2677de6672e97274326a90686d0a208e3143",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.QuantitativeValidationSource"
+    },
+    "GeoLean.Validation.QuantitativeValidationSource.covariance_nonnegative": {
+      "statement": "GeoLean.Validation.QuantitativeValidationSource.covariance_nonnegative {n : ℕ} {matrix lower : Fin n → Fin n → ℚ} {diagonal : Fin n → ℚ} (factor : ∀ (i j : Fin n), matrix i j = GeoLean.Validation.QuantitativeValidationSource.factorEntry lower diagonal i j) (nonnegative : ∀ (k : Fin n), 0 ≤ diagonal k) (x : Fin n → ℝ) : 0 ≤ GeoLean.Validation.QuantitativeValidationSource.quadraticForm matrix x",
+      "statement_sha256": "sha256:d6a6996038fa7cd3859844b02c51b5f19cd7f5c40439a2264a5dde447c344958",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.QuantitativeValidationSource"
+    },
+    "GeoLean.Validation.QuantitativeValidationSource.covariance_null_direction": {
+      "statement": "GeoLean.Validation.QuantitativeValidationSource.covariance_null_direction {n : ℕ} {matrix : Fin n → Fin n → ℚ} {direction : Fin n → ℚ} (nonzero : ∃ i, direction i ≠ 0) (annihilated : ∀ (i : Fin n), ∑ j, matrix i j * direction j = 0) : ∃ x, (∃ i, x i ≠ 0) ∧ ∀ (i : Fin n), ∑ j, ↑(matrix i j) * x j = 0",
+      "statement_sha256": "sha256:3298e9ce6d5e248053e29198233c4f967feea720901315078c6ce5552359c608",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.QuantitativeValidationSource"
+    },
+    "GeoLean.Validation.QuantitativeValidationSource.covariance_positive": {
+      "statement": "GeoLean.Validation.QuantitativeValidationSource.covariance_positive {n : ℕ} {matrix lower : Fin n → Fin n → ℚ} {diagonal : Fin n → ℚ} (factor : ∀ (i j : Fin n), matrix i j = GeoLean.Validation.QuantitativeValidationSource.factorEntry lower diagonal i j) (positive : ∀ (k : Fin n), 0 < diagonal k) (unitDiagonal : ∀ (k : Fin n), lower k k = 1) (triangular : ∀ (i k : Fin n), i < k → lower i k = 0) (x : Fin n → ℝ) (nonzero : ∃ i, x i ≠ 0) : 0 < GeoLean.Validation.QuantitativeValidationSource.quadraticForm matrix x",
+      "statement_sha256": "sha256:793573bec84d72e2061709117fabd15e6c1eff2003abba310bd26a74a24d894e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.QuantitativeValidationSource"
+    },
+    "GeoLean.Validation.QuantitativeValidationSource.originalPacket_checkedCovariances": {
+      "statement": "GeoLean.Validation.QuantitativeValidationSource.originalPacket_checkedCovariances {bytes : List UInt8} {limits : GeoLean.Wire.Limits} {packet : GeoLean.Validation.QuantitativeValidationSource.Packet} (accepted : GeoLean.Wire.Fields.decodeBytes GeoLean.Validation.QuantitativeValidationSource.decodeValidPacket bytes limits = some packet) : ∃ source, GeoLean.Wire.Grammar.ByteDocument bytes source ∧ GeoLean.Wire.Grammar.Admissible limits bytes source ∧ GeoLean.Validation.QuantitativeValidationSource.decodeValidPacket source = some packet ∧ packet.CheckedCovariances",
+      "statement_sha256": "sha256:aa95bf88e0e079d18f651b4fd8150ceb666ac4fffdff00adcba5478eff7101f9",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "provider_module": "GeoLean.Validation.QuantitativeValidationSource"
+    }
+  },
+  "statement_digest_preimage": "UTF-8 bytes of the inline statement string without an added newline.",
+  "premises_and_limits": [
+    "Exact rational symmetric matrices admitted by the original-byte decoder at the fixed wire limits.",
+    "A checked LDL factorization with a nonnegative diagonal establishes nonnegative real quadratic forms. A strictly positive diagonal with the stated triangular, unit-diagonal factor hypothesis strengthens the result to positive definiteness for nonzero directions.",
+    "A selected exact nonzero rational null direction with a zero matrix product witnesses singularity without introducing an inverse.",
+    "The two original covariance roles are calibration and validation. Mathematical covariance validity does not establish physical population applicability, operator correctness, or joint-law adequacy."
+  ],
+  "input_scope_records": {
+    "scope": {
+      "path": "release/formal-handoffs/GL-W46-RSI01/local-proof-scope.json",
+      "bytes": 8425,
+      "sha256": "sha256:fa61d1b63e41debcb491d6aba486c31a28b9db50af1322e6da12ae377b6b108f",
+      "transport": "local-evidence-store"
+    },
+    "SCOPE": {
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/W46-RSI01-SCOPE.json",
+      "bytes": 2939,
+      "sha256": "sha256:d36825fef94773bc09f05fd660676e4bca9f65792283186559b8517bb6e69a35",
+      "revision": "f14554579dc19ca7d14cf2baa33c662c9f2dc8db"
+    },
+    "READY": {
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/W46-RSI01-READY.json",
+      "bytes": 2698,
+      "sha256": "sha256:51771a93beeff57d7d3df62e07a2e3279e6874d950ff7651d2df9d35b476fd4a",
+      "revision": "f14554579dc19ca7d14cf2baa33c662c9f2dc8db"
+    }
+  },
+  "formal_environment": {
+    "platform": "Linux aarch64",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "approved_handoff": {
+      "bytes": 17378,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/linux-environment-handoff.json",
+      "revision": "e3123d3a21695d845471cfe728f5b564afc36c39",
+      "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794",
+      "task": "GL-ENV-LINUX-HANDOFF",
+      "transport": "local-evidence-store"
+    }
+  },
+  "upstream_compatibility": {
+    "formal_handoff": {
+      "path": "release/formal-handoffs/GL-W38-A01/linux-statement-fuel-handoff.json",
+      "bytes": 58103,
+      "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e",
+      "task": "GL-W38-A01-HANDOFF",
+      "history_revision": "c6f682468c4ee9fb7f41268279ed53199147d2dd",
+      "transport": "local-evidence-store"
+    },
+    "upstream_environment": "Same approved compiler, compiler commit and environment manifest.",
+    "upstream_resolved_imports": {
+      "transport": {
+        "bytes": 4563194,
+        "path": "release/formal-handoffs/GL-W38-A01/w38-a01-linux-replay.tar.gz",
+        "sha256": "sha256:8455f88ba915472fc14a503ba1b0caaedc6fcfd64b8ac33ee7e3beb70f8e7515",
+        "transport": "local-evidence-store"
+      },
+      "member": {
+        "bytes": 3708490,
+        "path": "output/w38-a01-resolved-imports.json",
+        "sha256": "sha256:af16dc275d90a3bad9d9931cee882bb1595a0b3e6b3e0e05a6fdf64f1adb26fd"
+      }
+    },
+    "selected_resolved_imports": {
+      "bytes": 2526100,
+      "path": "output/resolved-imports.json",
+      "sha256": "sha256:51d88caa7ee28cda3a2d4787166cf4ff1118c8c845336e817618781ce1e13660"
+    },
+    "shared_modules": 4811,
+    "exact_shared_sources_and_objects": 4811,
+    "selected_modules": 4813,
+    "upstream_modules": 5047,
+    "shared_modules_sha256": "sha256:42172883e3ab0ae8e9a1ba1f0bbb2533e024fc45042e423813b2282079d07535",
+    "differences": []
+  },
+  "observed_replay": {
+    "scope": "Retained observed Linux kernel replay. This publication rechecked original byte pins and named audit outputs.",
+    "status_record": {
+      "path": "release/formal-handoffs/GL-W46-RSI01/linux-synthetic-covariance-status.json",
+      "bytes": 266415,
+      "sha256": "sha256:30f18e2a83d7d1060e6e50a04f669cb95cb365e63dc3dd9c1a5a7e2116b5575a",
+      "transport": "local-evidence-store"
+    },
+    "audit_record": {
+      "bytes": 33969,
+      "path": "release/formal-handoffs/GL-W46-RSI01/local-quantitative-covariance-audit.json",
+      "revision": "dd72fd3368829df5f340859700522119fd379499",
+      "sha256": "sha256:9e5980b8059bdfeea3abf56d1feda388b8ce9a84dd8883c185b74e00df28e352",
+      "task": "GL-W46-RSI01-AUDIT",
+      "transport": "local-evidence-store"
+    },
+    "proof_and_originals_transport": {
+      "bytes": 7862650,
+      "path": "release/formal-handoffs/GL-W46-RSI01/linux-synthetic-covariance-evidence.tar.gz",
+      "sha256": "sha256:252b73c1ee9f6b4ad950ef4c5addbf862f622fa822bca3178cf61504b5206ec9",
+      "transport": "local-evidence-store"
+    },
+    "transport_requires_retained_local_archive": true,
+    "verified_archive_member_count": 83,
+    "exact_observed_receipt": {
+      "bytes": 231453,
+      "path": "output/receipt.json",
+      "sha256": "sha256:a4d739939cbd9b9f9a9a7160f691f55beccf0d37ddc67485f9d3130dbfbb284c"
+    },
+    "compiled_owners": {
+      "GeoLean.Validation.CovarianceFactorReplay": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-rsi01.xxKVd7Ys/source/lean",
+          "-o",
+          "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/source/.lake/build/lib/lean/GeoLean/Validation/CovarianceFactorReplay.olean",
+          "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/source/lean/GeoLean/Validation/CovarianceFactorReplay.lean"
+        ],
+        "diagnostics": {
+          "bytes": 655,
+          "path": "output/CovarianceFactorReplay-build.log",
+          "sha256": "sha256:68a679f9b751569de52dda986c89305f2fabc4db01bb6a67fb1b18b256f0da8f"
+        },
+        "object": {
+          "bytes": 405152,
+          "path": "output/CovarianceFactorReplay-owner.olean",
+          "sha256": "sha256:6d9f0c0c5611a0c6c52c1d554cd7b99f8c2edd5574eab02e8da311febe8b9b25"
+        },
+        "source": {
+          "bytes": 2282,
+          "path": "source/lean/GeoLean/Validation/CovarianceFactorReplay.lean",
+          "sha256": "sha256:6a1c1983db89defe74c9e9c2af2c259488ca5e5367003000947ea6cc1f05898d"
+        },
+        "exit_code": 0,
+        "source_origin": {
+          "repository_path": "lean/GeoLean/Validation/CovarianceFactorReplay.lean",
+          "source_revision": "c1f431e3bfbd8eec7a5e275ac1f01bc6d9c2ca35",
+          "bundle_member": {
+            "bytes": 2282,
+            "path": "source/lean/GeoLean/Validation/CovarianceFactorReplay.lean",
+            "sha256": "sha256:6a1c1983db89defe74c9e9c2af2c259488ca5e5367003000947ea6cc1f05898d"
+          },
+          "bytes": 2282,
+          "sha256": "sha256:6a1c1983db89defe74c9e9c2af2c259488ca5e5367003000947ea6cc1f05898d"
+        }
+      },
+      "GeoLean.Validation.QuantitativeValidationSource": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-rsi01.xxKVd7Ys/source/lean",
+          "-o",
+          "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/source/.lake/build/lib/lean/GeoLean/Validation/QuantitativeValidationSource.olean",
+          "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/source/lean/GeoLean/Validation/QuantitativeValidationSource.lean"
+        ],
+        "diagnostics": {
+          "bytes": 1913,
+          "path": "output/QuantitativeValidationSource-build.log",
+          "sha256": "sha256:eefd9306356a45e3b62e30b9a4e5a50f087e773f7c619a1613b6f8c2a0191638"
+        },
+        "object": {
+          "bytes": 1908760,
+          "path": "output/QuantitativeValidationSource-owner.olean",
+          "sha256": "sha256:2dd5f3e0ec1289b69699bee03f2d54c79d6c08a05beab7be30d6f40346af1eff"
+        },
+        "source": {
+          "bytes": 27513,
+          "path": "source/lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+          "sha256": "sha256:8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1"
+        },
+        "exit_code": 0,
+        "source_origin": {
+          "repository_path": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+          "source_revision": "c1f431e3bfbd8eec7a5e275ac1f01bc6d9c2ca35",
+          "bundle_member": {
+            "bytes": 27513,
+            "path": "source/lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+            "sha256": "sha256:8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1"
+          },
+          "bytes": 27513,
+          "sha256": "sha256:8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1"
+        }
+      }
+    },
+    "named_audit": {
+      "command": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w46-rsi01.xxKVd7Ys/output",
+        "-o",
+        "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/output/CovarianceMeasuredAudit.olean",
+        "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/output/CovarianceMeasuredAudit.lean"
+      ],
+      "diagnostics": {
+        "bytes": 983809,
+        "path": "output/named-source.log",
+        "sha256": "sha256:744fd4a733aee126c45f2894f70e0a1cc6098f140aa0a686e6d42e6a68d6ad34"
+      },
+      "object": {
+        "bytes": 189336,
+        "path": "output/CovarianceMeasuredAudit.olean",
+        "sha256": "sha256:b20bbb7d40973ed4fcffe24051deb5b6023a8f7f7f29e321d6e170fea29e2b08"
+      },
+      "source": {
+        "bytes": 4813,
+        "path": "output/CovarianceMeasuredAudit.lean",
+        "sha256": "sha256:fe4e5a112fab6a5a82035a778369aea10406b3aaf58cfffb732ca581a05ce15b"
+      },
+      "exit_code": 0
+    },
+    "fixtures": {
+      "negative": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-rsi01.xxKVd7Ys/negative",
+          "-o",
+          "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/output/negative.olean",
+          "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/negative/tests/lean/accept/QuantitativeCovariance.lean"
+        ],
+        "diagnostics": {
+          "bytes": 148,
+          "path": "output/negative.log",
+          "sha256": "sha256:d22f4da090e05b221d01690e1d3904d538283b8a3ee0382e4251e8721c8aaa23"
+        },
+        "object": {
+          "bytes": 170656,
+          "path": "output/negative.olean",
+          "sha256": "sha256:3fb0335c2cb0473469ce38ab5ec58d385fa4bc3b551a5c481610a53e8e5bf945"
+        },
+        "source": {
+          "bytes": 5827,
+          "path": "negative/tests/lean/accept/QuantitativeCovariance.lean",
+          "sha256": "sha256:6ab0e49f99f0e59219f59b9492cffab4f67cab0364c8d910e54d791f9f7f9c4b"
+        },
+        "exit_code": 0
+      },
+      "positive": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-rsi01.xxKVd7Ys/positive",
+          "-o",
+          "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/output/positive.olean",
+          "/var/tmp/geolean-w46-rsi01.xxKVd7Ys/positive/tests/lean/accept/QuantitativeCovariance.lean"
+        ],
+        "diagnostics": {
+          "bytes": 148,
+          "path": "output/positive.log",
+          "sha256": "sha256:d22f4da090e05b221d01690e1d3904d538283b8a3ee0382e4251e8721c8aaa23"
+        },
+        "object": {
+          "bytes": 161904,
+          "path": "output/positive.olean",
+          "sha256": "sha256:4023196a82137fba8ca1fed17a7b89a25d71d9bb2ef18319d9c6f96f41b53fb5"
+        },
+        "source": {
+          "bytes": 2993,
+          "path": "positive/tests/lean/accept/QuantitativeCovariance.lean",
+          "sha256": "sha256:eb40cc8e32db3053e4d96329e4489c7970a62d73022a59f2e606169e8f7f214e"
+        },
+        "exit_code": 0
+      }
+    },
+    "original_fixture_members": {
+      "negative/tests/fixtures/quantitative_covariance/assessment.json": {
+        "bytes": 2057,
+        "path": "negative/tests/fixtures/quantitative_covariance/assessment.json",
+        "sha256": "sha256:73fe90773374d10a1a401b8ff199d2afed51104fdec579f625a5d30fcb9d6b94"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/above-dimension-limit.json": {
+        "bytes": 1770,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/above-dimension-limit.json",
+        "sha256": "sha256:040dcffa82dbb7060122da018f89039e41bdb5040cde4e5365fbbcfbf60ddbeb"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/asymmetric.json": {
+        "bytes": 30,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/asymmetric.json",
+        "sha256": "sha256:db0375bff1361982e0dc2458462bbdf98db4ad38ecd8d46b9f72054cbf444a0b"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/contradictory-assessment.json": {
+        "bytes": 2060,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/contradictory-assessment.json",
+        "sha256": "sha256:cb5882e37333d95a52769d0f6a5fbfdbe35a74a5de2618d3bbfe4e0a28794c38"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/coupled-later-zero.json": {
+        "bytes": 62,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/coupled-later-zero.json",
+        "sha256": "sha256:0d69bf32a2efe35cc2bf9532a97bb2e268055e20770f70dbb3ca2fb08ecd3c74"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/coupled-leading-zero.json": {
+        "bytes": 30,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/coupled-leading-zero.json",
+        "sha256": "sha256:6afeee30011f78f9467e55897946de97f9ec771bca70d9cc021b35309aff4497"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/division-by-zero-text.json": {
+        "bytes": 10,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/division-by-zero-text.json",
+        "sha256": "sha256:ffd0dc03e7caca20ac2ccacfee3b4d6fce1ba16fe734403af81f3f44c86dc1a3"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/empty.json": {
+        "bytes": 3,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/empty.json",
+        "sha256": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/invalid-calibration.json": {
+        "bytes": 2057,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/invalid-calibration.json",
+        "sha256": "sha256:5933707cd2d6b8313e422f2b3f03318ca0b51c652ff4d6cb9d67398106b95815"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/invalid-held-out.json": {
+        "bytes": 2022,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/invalid-held-out.json",
+        "sha256": "sha256:45e2ae6b3b4d4fe52786eec08f7b3fad05737329774c511cbd14a56221495274"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/negative-held-out-variance.json": {
+        "bytes": 2023,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/negative-held-out-variance.json",
+        "sha256": "sha256:26e77261f569b6d79992a3f90029f50df628ff9221d3473c33a63589c07c8a68"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/negative-variance.json": {
+        "bytes": 31,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/negative-variance.json",
+        "sha256": "sha256:372f4170a2fda2393e05681c6ab23b7d658ae1572416424dd4baac14fa74bac3"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/ragged.json": {
+        "bytes": 24,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/ragged.json",
+        "sha256": "sha256:cf84ab4e17821fdeb05c2ddfab9f5c19555098f5008d074fa6769ba302c3ba06"
+      },
+      "negative/tests/fixtures/quantitative_covariance/controls/symmetric-indefinite.json": {
+        "bytes": 30,
+        "path": "negative/tests/fixtures/quantitative_covariance/controls/symmetric-indefinite.json",
+        "sha256": "sha256:3fa75b86f859d5062869087e0eee9749c0ca751314e4bd1d33cbc00ba3bd68a7"
+      },
+      "negative/tests/fixtures/quantitative_covariance/correlated-positive.json": {
+        "bytes": 30,
+        "path": "negative/tests/fixtures/quantitative_covariance/correlated-positive.json",
+        "sha256": "sha256:9bce662d440602575f359a818cd2cbeae83cf2b4ad2ed434306eddfb996b76cf"
+      },
+      "negative/tests/fixtures/quantitative_covariance/correlated-rank-one.json": {
+        "bytes": 30,
+        "path": "negative/tests/fixtures/quantitative_covariance/correlated-rank-one.json",
+        "sha256": "sha256:28e31474bd6e249ba71e515cad9becb7709ae56185cce5bde369088ec6d7ce50"
+      },
+      "negative/tests/fixtures/quantitative_covariance/dense-singular.json": {
+        "bytes": 65,
+        "path": "negative/tests/fixtures/quantitative_covariance/dense-singular.json",
+        "sha256": "sha256:61075f952a81ffda59b5357ba915dca636ab507d466420f6db3163524f34f0be"
+      },
+      "negative/tests/fixtures/quantitative_covariance/dimension-limit.json": {
+        "bytes": 1570,
+        "path": "negative/tests/fixtures/quantitative_covariance/dimension-limit.json",
+        "sha256": "sha256:fc3a707b45fb789633f8f683ca02e187b43cf15c922844424711e23e8fb3c7b4"
+      },
+      "negative/tests/fixtures/quantitative_covariance/interior-zero.json": {
+        "bytes": 62,
+        "path": "negative/tests/fixtures/quantitative_covariance/interior-zero.json",
+        "sha256": "sha256:89e559f22db2e3224f848f8a51d982cf97e52da4bd121d07cdb1566ca07fff5d"
+      },
+      "negative/tests/fixtures/quantitative_covariance/leading-zero.json": {
+        "bytes": 30,
+        "path": "negative/tests/fixtures/quantitative_covariance/leading-zero.json",
+        "sha256": "sha256:39e15b6b9571ebb5bdd1ebeaa92359a0ea7b4e819b54123932e0060e21b108d8"
+      },
+      "negative/tests/fixtures/quantitative_covariance/scalar-zero.json": {
+        "bytes": 10,
+        "path": "negative/tests/fixtures/quantitative_covariance/scalar-zero.json",
+        "sha256": "sha256:063bdcbb165b7df31f850321b8088525a1bd89ce590c21f49ed9fedb89142db0"
+      },
+      "positive/tests/fixtures/quantitative_covariance/assessment.json": {
+        "bytes": 2057,
+        "path": "positive/tests/fixtures/quantitative_covariance/assessment.json",
+        "sha256": "sha256:73fe90773374d10a1a401b8ff199d2afed51104fdec579f625a5d30fcb9d6b94"
+      },
+      "positive/tests/fixtures/quantitative_covariance/correlated-positive.json": {
+        "bytes": 30,
+        "path": "positive/tests/fixtures/quantitative_covariance/correlated-positive.json",
+        "sha256": "sha256:9bce662d440602575f359a818cd2cbeae83cf2b4ad2ed434306eddfb996b76cf"
+      },
+      "positive/tests/fixtures/quantitative_covariance/correlated-rank-one.json": {
+        "bytes": 30,
+        "path": "positive/tests/fixtures/quantitative_covariance/correlated-rank-one.json",
+        "sha256": "sha256:28e31474bd6e249ba71e515cad9becb7709ae56185cce5bde369088ec6d7ce50"
+      },
+      "positive/tests/fixtures/quantitative_covariance/dense-singular.json": {
+        "bytes": 65,
+        "path": "positive/tests/fixtures/quantitative_covariance/dense-singular.json",
+        "sha256": "sha256:61075f952a81ffda59b5357ba915dca636ab507d466420f6db3163524f34f0be"
+      },
+      "positive/tests/fixtures/quantitative_covariance/dimension-limit.json": {
+        "bytes": 1570,
+        "path": "positive/tests/fixtures/quantitative_covariance/dimension-limit.json",
+        "sha256": "sha256:fc3a707b45fb789633f8f683ca02e187b43cf15c922844424711e23e8fb3c7b4"
+      },
+      "positive/tests/fixtures/quantitative_covariance/interior-zero.json": {
+        "bytes": 62,
+        "path": "positive/tests/fixtures/quantitative_covariance/interior-zero.json",
+        "sha256": "sha256:89e559f22db2e3224f848f8a51d982cf97e52da4bd121d07cdb1566ca07fff5d"
+      },
+      "positive/tests/fixtures/quantitative_covariance/leading-zero.json": {
+        "bytes": 30,
+        "path": "positive/tests/fixtures/quantitative_covariance/leading-zero.json",
+        "sha256": "sha256:39e15b6b9571ebb5bdd1ebeaa92359a0ea7b4e819b54123932e0060e21b108d8"
+      },
+      "positive/tests/fixtures/quantitative_covariance/scalar-zero.json": {
+        "bytes": 10,
+        "path": "positive/tests/fixtures/quantitative_covariance/scalar-zero.json",
+        "sha256": "sha256:063bdcbb165b7df31f850321b8088525a1bd89ce590c21f49ed9fedb89142db0"
+      }
+    },
+    "observed_results": {
+      "matrix_checks": {
+        "correlated-positive": {
+          "classification": "positive-definite",
+          "diagonal": [
+            "2",
+            "3/2"
+          ],
+          "direction": null,
+          "lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1/2",
+              "1"
+            ]
+          ]
+        },
+        "correlated-rank-one": {
+          "classification": "singular",
+          "diagonal": [
+            "4",
+            "0"
+          ],
+          "direction": [
+            "-1/2",
+            "1"
+          ],
+          "lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1/2",
+              "1"
+            ]
+          ]
+        },
+        "dense-singular": {
+          "classification": "singular",
+          "diagonal": [
+            "2",
+            "1/2",
+            "0"
+          ],
+          "direction": [
+            "-3",
+            "4",
+            "1"
+          ],
+          "lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "-4",
+              "1"
+            ]
+          ]
+        },
+        "dimension-limit": {
+          "classification": "positive-definite",
+          "diagonal": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "direction": null,
+          "lower": [
+            [
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "interior-zero": {
+          "classification": "singular",
+          "diagonal": [
+            "1",
+            "0",
+            "3"
+          ],
+          "direction": [
+            "0",
+            "1",
+            "0"
+          ],
+          "lower": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "leading-zero": {
+          "classification": "singular",
+          "diagonal": [
+            "0",
+            "1"
+          ],
+          "direction": [
+            "1",
+            "0"
+          ],
+          "lower": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "scalar-zero": {
+          "classification": "singular",
+          "diagonal": [
+            "0"
+          ],
+          "direction": [
+            "1"
+          ],
+          "lower": [
+            [
+              "1"
+            ]
+          ]
+        }
+      },
+      "adverse_world_status": {
+        "adverse": {
+          "bytes": 2060,
+          "sha256": "sha256:cb5882e37333d95a52769d0f6a5fbfdbe35a74a5de2618d3bbfe4e0a28794c38"
+        },
+        "baseline": {
+          "bytes": 2057,
+          "sha256": "sha256:73fe90773374d10a1a401b8ff199d2afed51104fdec579f625a5d30fcb9d6b94"
+        },
+        "baseline_decision": "open",
+        "baseline_value": "compatible",
+        "changed_decision": "rejected",
+        "changed_field": "world_analysis.status",
+        "changed_value": "contradictory"
+      },
+      "native_controls": {
+        "original_refusals": 19,
+        "scientifically_adverse_assessments": 1
+      }
+    }
+  },
+  "later_application_lane": {
+    "status_record": {
+      "path": "release/formal-handoffs/GL-W46-RSI01/linux-covariance-application-status.json",
+      "bytes": 9240,
+      "sha256": "sha256:0599aad55188c0c3a18dd47898bd28fa641a0a6a514f3c7acfb0b36a4226cc0e",
+      "transport": "local-evidence-store"
+    },
+    "disposition": "Separate scoped evidence. The Analysis import changed from the selected upstream handoff; the later lane is outside this publication.",
+    "shared_import_differences": {
+      "GeoLean.Analysis": {
+        "observed": {
+          "object": {
+            "bytes": 221680,
+            "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+          },
+          "source": {
+            "bytes": 5512,
+            "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+          }
+        },
+        "published": {
+          "object": {
+            "bytes": 237856,
+            "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+          },
+          "source": {
+            "bytes": 6132,
+            "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+          }
+        }
+      }
+    }
+  },
+  "consumer_selection": {
+    "state": "open",
+    "consumer_gate": "IMPLEMENTATION-READY",
+    "authority": "Exact scoped formal result for the original fixture and observed proof candidate. The installed SciCert request, current trust and external scientific applicability remain independently selected.",
+    "required_originals": [
+      "An independently selected original measurement covariance and its intended operator and physical population.",
+      "Adopted empirical evidence that the declared covariance describes those measurements under the selected joint law."
+    ],
+    "next": "Retrieve and verify the retained exact bundle under its approved environment. Select the same candidate-compatible W38 handoff and independently adopted request and input roles before installed replay and acceptance."
+  }
+}
