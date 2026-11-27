@@ -1,0 +1,51 @@
+{
+  "format": "geolean-scoped-formal-continuation/1",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-CHANGE-14",
+  "parent_task": "GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST",
+  "previous_task": "GL-E2E-STATISTICAL-COVERAGE-CHANGE-13",
+  "base_revision": "bc9e0f71e23029ac15b8897521e4612a60edf018",
+  "status": "SCOPED_NATIVE_RETURN_SIGNING_BODIES_CHECKED",
+  "sources": [
+    {
+      "path": "tools/prepare_scicert_statistical_return.py",
+      "bytes": 12156,
+      "sha256": "sha256:e71b8a89b591b3c51c45eead654e5e98cc94c6594fdce7f21c390c3b0ebccc64"
+    },
+    {
+      "path": "tests/test_prepare_scicert_statistical_return.py",
+      "bytes": 11034,
+      "sha256": "sha256:6c63fd3f47ee1696ad2ebd26272a9be34fddd6ec5ec6214a360b9dbbf0bf75df"
+    },
+    {
+      "path": "docs/proof-environment.md",
+      "bytes": 86517,
+      "sha256": "sha256:279d2a57685f537a297abd05933694620d5e67788330d2f0f4e24b6603d10cde"
+    }
+  ],
+  "scicert_intake": {
+    "path": "scicert/evidence/e2e_statistical_geolean.py",
+    "bytes": 21772,
+    "sha256": "sha256:8303f88aa35b4141a7ca0a8219580a3b4e5ee959215d568cd283055f6e0e1dea",
+    "revision": "f2a8943208b24cbd1299dd417f4779a0cb2977b3"
+  },
+  "result": "The origin preparer binds independently selected publication, formal request, exact replay, both original declarations, proof files and same-run import inventory. It preserves the conditional scope and premises. The reviewer preparer derives the exact second signing body from the selected return and an original detached origin signature under an independently selected public key. Both outputs await real issuer signatures.",
+  "observed": {
+    "command": "python3 -B -m pytest -q tests/test_prepare_scicert_statistical_return.py",
+    "passed": 8,
+    "scope": "Source-level transport checks on a synthetic retained replay and locally generated Ed25519 fixture keys.",
+    "controls": [
+      "exact return",
+      "changed lineage",
+      "changed native object",
+      "changed import inventory",
+      "repinned changed proposition",
+      "matching origin signature",
+      "foreign key",
+      "premature origin"
+    ]
+  },
+  "remaining": [
+    "Release actual installed SciCert originals after the implementation gate and repeat candidate replay under the independently selected GeoLean environment.",
+    "Obtain detached origin and separate review attestations for that exact replay. Select signed originals in SciCert under current trust. The parent request binding and handoff remain open."
+  ]
+}
