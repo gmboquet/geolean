@@ -30,6 +30,8 @@ TYPED_LET_RESULT = "geolean-w39-original-first-typed-let-preparation/1"
 TYPED_LET_MARKER = "first-typed-let-preparation.json"
 CALL_LET_RESULT = "geolean-w39-original-call-let-preparation/1"
 CALL_LET_MARKER = "call-let-preparation.json"
+EQUALITY_LET_RESULT = "geolean-w39-original-equality-let-preparation/1"
+EQUALITY_LET_MARKER = "equality-let-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -256,6 +258,7 @@ _BODY_CODE = _CODE + "_POSITIONED_FUNCTION_BODY"
 _SECOND_CODE = _CODE + "_POSITIONED_SECOND_FUNCTION"
 _TYPED_LET_CODE = _CODE + "_POSITIONED_FIRST_TYPED_LET"
 _CALL_LET_CODE = _CODE + "_POSITIONED_CALL_LET"
+_EQUALITY_LET_CODE = _CODE + "_POSITIONED_EQUALITY_LET"
 
 
 def _source_span(value, source_bytes, code):
@@ -413,7 +416,7 @@ def _expression_term(expression, source_bytes, code=_BODY_CODE):
         return f'(.record {location} [{", ".join(spans)}] [{", ".join(names)}] [{", ".join(values)}])'
     if kind == "binary":
         binary = _fields(fields, ("op", "left", "right"), code)
-        require(binary["op"] in ("+", "-", "*", "/", "^"), code)
+        require(binary["op"] in ("+", "-", "*", "/", "^", "==", "!=", "<", "<=", ">", ">="), code)
         left = _expression_term(binary["left"], source_bytes, code)
         right = _expression_term(binary["right"], source_bytes, code)
         return f'(.binary {location} {json.dumps(binary["op"])} {left} {right})'
@@ -584,25 +587,28 @@ end GeoLean.W39PublishedFirstTypedLet
 ''').encode("utf-8")
 
 
-def _expected_call_let(declaration, source_bytes, previous_end):
-    code = _CALL_LET_CODE
+def _expected_untyped_let(declaration, source_bytes, previous_end, value_kind, code):
     node = _fields(declaration, ("kind", "fields", "span"), code)
     fields = _fields(node["fields"], ("name", "type", "value"), code)
     require(node["kind"] == "let" and fields["type"] is None, code)
     span = _source_span(node["span"], source_bytes, code)
     require(previous_end <= span["start"], code)
     value = fields["value"]
-    require(type(value) is dict and value.get("kind") == "call", code)
+    require(type(value) is dict and value.get("kind") == value_kind, code)
     name = _name_term(fields["name"], code)
     term = f'⟨{_span_term(span)}, {name}, {_expression_term(value, source_bytes, code)}⟩'
     return {"name": fields["name"], "span": span, "type": None, "value": value}, term
 
 
-def _render_call_let(prefix, binding):
-    return (prefix + f'''private def transformed : PositionedUntypedLet :=
+def _render_call_let_prefix(prefix, binding):
+    return prefix + f'''private def transformed : PositionedUntypedLet :=
   {binding}
 
-theorem original_call_let :
+'''
+
+
+def _render_call_let(prefix, binding):
+    return (_render_call_let_prefix(prefix, binding) + '''theorem original_call_let :
     checkOriginalCallLet defaultLimits original record firstHeader firstBody secondHeader secondBody binding
       transformed = true := by
   decide +kernel
@@ -613,12 +619,29 @@ end GeoLean.W39PublishedCallLet
 ''').encode("utf-8")
 
 
+def _render_equality_let(prefix, call_binding, equality_binding):
+    prefix += "open GeoLean.Language.V1.CallLetSource (PositionedUntypedLet)\n\n"
+    prefix = _render_call_let_prefix(prefix, call_binding)
+    return (prefix + f'''private def invariant : PositionedUntypedLet :=
+  {equality_binding}
+
+theorem original_equality_let :
+    checkOriginalEqualityLet defaultLimits original record firstHeader firstBody secondHeader secondBody binding
+      transformed invariant = true := by
+  decide +kernel
+
+#print axioms original_equality_let
+
+end GeoLean.W39PublishedEqualityLet
+''').encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
-                        second_function=False, first_typed_let=False, call_let=False):
+                        second_function=False, first_typed_let=False, call_let=False, equality_let=False):
     """Select one original publication and prepare a scoped syntax proof."""
-    require(sum((first_record, first_function_header, first_function_body, second_function, first_typed_let, call_let)) <= 1,
-            _CODE + "_PROOF_SELECTION")
+    require(sum((first_record, first_function_header, first_function_body,
+                 second_function, first_typed_let, call_let, equality_let)) <= 1, _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
             and expected_publication != expected_request, code)
@@ -641,7 +664,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    if first_function_header or first_function_body or second_function or first_typed_let or call_let:
+    if first_function_header or first_function_body or second_function or first_typed_let or call_let or equality_let:
         owner_source = files["original_source"]
         source_size = len(owner_source)
         require(len(declarations) >= 2, _FUNCTION_CODE)
@@ -655,29 +678,45 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
         else:
             body, term = _expected_function_body(declarations[1], source_size)
             scoped["expected_following_function_body"] = body
-            if second_function or first_typed_let or call_let:
+            if second_function or first_typed_let or call_let or equality_let:
                 require(len(declarations) >= 3, _SECOND_CODE)
                 second = declarations[2]
                 second_header = _expected_function_header(second, source_size, body["declaration_span"]["end"],
                                                           _SECOND_CODE)
                 second_body, second_term = _expected_function_body(second, source_size, "binary", _SECOND_CODE)
                 scoped.update(expected_second_function_header=second_header, expected_second_function_body=second_body)
-                if first_typed_let or call_let:
+                if first_typed_let or call_let or equality_let:
                     require(len(declarations) >= 4, _TYPED_LET_CODE)
                     binding, binding_term = _expected_typed_let(declarations[3], source_size,
                                                                second_body["declaration_span"]["end"])
                     scoped["expected_first_typed_let"] = binding
-                    if call_let:
+                    if call_let or equality_let:
                         require(len(declarations) >= 5, _CALL_LET_CODE)
-                        call_binding, call_term = _expected_call_let(declarations[4], source_size, binding["span"]["end"])
-                        prefix = _render_typed_let_prefix(
-                            owner_source, record, header, term, second_header, second_term, binding_term,
-                            method="CallLetSource", namespace="GeoLean.W39PublishedCallLet",
+                        call_binding, call_term = _expected_untyped_let(
+                            declarations[4], source_size, binding["span"]["end"], "call", _CALL_LET_CODE,
                         )
-                        source = _render_call_let(prefix, call_term)
-                        scoped.update(format=CALL_LET_RESULT, status="PREPARED_CALL_LET_PROOF",
-                                      expected_call_let=call_binding,
-                                      declarations=["GeoLean.W39PublishedCallLet.original_call_let"])
+                        scoped["expected_call_let"] = call_binding
+                        if equality_let:
+                            require(len(declarations) >= 6, _EQUALITY_LET_CODE)
+                            equality_binding, equality_term = _expected_untyped_let(
+                                declarations[5], source_size, call_binding["span"]["end"], "binary", _EQUALITY_LET_CODE,
+                            )
+                            prefix = _render_typed_let_prefix(
+                                owner_source, record, header, term, second_header, second_term, binding_term,
+                                method="EqualityLetSource", namespace="GeoLean.W39PublishedEqualityLet",
+                            )
+                            source = _render_equality_let(prefix, call_term, equality_term)
+                            scoped.update(format=EQUALITY_LET_RESULT, status="PREPARED_EQUALITY_LET_PROOF",
+                                          expected_equality_let=equality_binding,
+                                          declarations=["GeoLean.W39PublishedEqualityLet.original_equality_let"])
+                        else:
+                            prefix = _render_typed_let_prefix(
+                                owner_source, record, header, term, second_header, second_term, binding_term,
+                                method="CallLetSource", namespace="GeoLean.W39PublishedCallLet",
+                            )
+                            source = _render_call_let(prefix, call_term)
+                            scoped.update(format=CALL_LET_RESULT, status="PREPARED_CALL_LET_PROOF",
+                                          declarations=["GeoLean.W39PublishedCallLet.original_call_let"])
                     else:
                         source = _render_first_typed_let(owner_source, record, header, term, second_header, second_term,
                                                          binding_term)
@@ -736,6 +775,7 @@ def main(argv=None):
     proof.add_argument("--second-function", action="store_true", help="prepare the original second function proof")
     proof.add_argument("--first-typed-let", action="store_true", help="prepare the original first typed binding proof")
     proof.add_argument("--call-let", action="store_true", help="prepare the original unannotated call binding proof")
+    proof.add_argument("--equality-let", action="store_true", help="prepare the original invariant equality binding proof")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -750,6 +790,7 @@ def main(argv=None):
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
             first_function_header=args.first_function_header, first_function_body=args.first_function_body,
             second_function=args.second_function, first_typed_let=args.first_typed_let, call_let=args.call_let,
+            equality_let=args.equality_let,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -760,7 +801,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.call_let:
+            if args.equality_let:
+                source_name, marker_name = "EqualityLetInput.lean", EQUALITY_LET_MARKER
+            elif args.call_let:
                 source_name, marker_name = "CallLetInput.lean", CALL_LET_MARKER
             elif args.first_typed_let:
                 source_name, marker_name = "FirstTypedLetInput.lean", TYPED_LET_MARKER
