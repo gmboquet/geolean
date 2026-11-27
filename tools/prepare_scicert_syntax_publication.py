@@ -34,6 +34,8 @@ EQUALITY_LET_RESULT = "geolean-w39-original-equality-let-preparation/1"
 EQUALITY_LET_MARKER = "equality-let-preparation.json"
 CONJUNCTION_LET_RESULT = "geolean-w39-original-conjunction-let-preparation/1"
 CONJUNCTION_LET_MARKER = "conjunction-let-preparation.json"
+EVIDENCE_INPUTS_RESULT = "geolean-w39-original-evidence-inputs-preparation/1"
+EVIDENCE_INPUTS_MARKER = "evidence-inputs-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -262,6 +264,7 @@ _TYPED_LET_CODE = _CODE + "_POSITIONED_FIRST_TYPED_LET"
 _CALL_LET_CODE = _CODE + "_POSITIONED_CALL_LET"
 _EQUALITY_LET_CODE = _CODE + "_POSITIONED_EQUALITY_LET"
 _CONJUNCTION_LET_CODE = _CODE + "_POSITIONED_CONJUNCTION_LET"
+_EVIDENCE_INPUTS_CODE = _CODE + "_POSITIONED_EVIDENCE_INPUTS"
 
 
 def _source_span(value, source_bytes, code):
@@ -643,12 +646,17 @@ end GeoLean.W39PublishedEqualityLet
 ''').encode("utf-8")
 
 
-def _render_conjunction_let(prefix, call_binding, equality_binding, conjunction_binding):
+def _render_conjunction_let_prefix(prefix, call_binding, equality_binding, conjunction_binding):
     prefix = _render_equality_let_prefix(prefix, call_binding, equality_binding)
-    return (prefix + f'''private def ordering : PositionedUntypedLet :=
+    return prefix + f'''private def ordering : PositionedUntypedLet :=
   {conjunction_binding}
 
-theorem original_conjunction_let :
+'''
+
+
+def _render_conjunction_let(prefix, call_binding, equality_binding, conjunction_binding):
+    prefix = _render_conjunction_let_prefix(prefix, call_binding, equality_binding, conjunction_binding)
+    return (prefix + '''theorem original_conjunction_let :
     checkOriginalConjunctionLet defaultLimits original record firstHeader firstBody secondHeader secondBody binding
       transformed invariant ordering = true := by
   decide +kernel
@@ -659,13 +667,51 @@ end GeoLean.W39PublishedConjunctionLet
 ''').encode("utf-8")
 
 
+def _expected_evidence_inputs(declarations, source_bytes, previous_end):
+    code = _EVIDENCE_INPUTS_CODE
+    require(len(declarations) == 4, code)
+    inputs, terms = [], []
+    for declaration in declarations:
+        node = _fields(declaration, ("kind", "fields", "span"), code)
+        fields = _fields(node["fields"], ("name", "type"), code)
+        require(node["kind"] == "input", code)
+        span = _source_span(node["span"], source_bytes, code)
+        require(previous_end <= span["start"], code)
+        annotation = _plain_annotation(fields["type"], source_bytes, code)
+        name = _name_term(fields["name"], code)
+        annotation_name = _name_term(annotation["name"], code)
+        annotation_term = f'⟨{_span_term(annotation["span"])}, {annotation_name}⟩'
+        terms.append(f'⟨{_span_term(span)}, {name}, {annotation_term}⟩')
+        inputs.append({"name": fields["name"], "span": span, "type": annotation})
+        previous_end = span["end"]
+    return inputs, terms
+
+
+def _render_evidence_inputs(prefix, call_binding, equality_binding, conjunction_binding, inputs):
+    prefix = _render_conjunction_let_prefix(prefix, call_binding, equality_binding, conjunction_binding)
+    return (prefix + f'''private def earlier : PositionedRelativityPrefix :=
+  ⟨record, firstHeader, firstBody, secondHeader, secondBody, binding, transformed, invariant, ordering⟩
+
+private def inputs : List PositionedEvidenceInput :=
+  [{", ".join(inputs)}]
+
+theorem original_evidence_inputs :
+    checkOriginalEvidenceInputs defaultLimits original earlier inputs = true := by
+  decide +kernel
+
+#print axioms original_evidence_inputs
+
+end GeoLean.W39PublishedEvidenceInputs
+''').encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
-                        conjunction_let=False):
+                        conjunction_let=False, evidence_inputs=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
-                 second_function, first_typed_let, call_let, equality_let, conjunction_let)) <= 1,
+                 second_function, first_typed_let, call_let, equality_let, conjunction_let, evidence_inputs)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -689,7 +735,8 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
-    prepare_equality = equality_let or conjunction_let
+    prepare_conjunction = conjunction_let or evidence_inputs
+    prepare_equality = equality_let or prepare_conjunction
     prepare_call = call_let or prepare_equality
     prepare_typed_let = first_typed_let or prepare_call
     prepare_second_function = second_function or prepare_typed_let
@@ -731,22 +778,39 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
                                 declarations[5], source_size, call_binding["span"]["end"], "binary", _EQUALITY_LET_CODE,
                             )
                             scoped["expected_equality_let"] = equality_binding
-                            if conjunction_let:
+                            if prepare_conjunction:
                                 require(len(declarations) >= 7, _CONJUNCTION_LET_CODE)
                                 ordering, ordering_term = _expected_untyped_let(
                                     declarations[6], source_size, equality_binding["span"]["end"], "binary",
                                     _CONJUNCTION_LET_CODE,
                                 )
-                                prefix = _render_typed_let_prefix(
-                                    owner_source, record, header, term, second_header, second_term, binding_term,
-                                    method="ConjunctionLetSource", namespace="GeoLean.W39PublishedConjunctionLet",
-                                )
-                                source = _render_conjunction_let(prefix, call_term, equality_term, ordering_term)
-                                scoped.update(
-                                    format=CONJUNCTION_LET_RESULT, status="PREPARED_CONJUNCTION_LET_PROOF",
-                                    expected_conjunction_let=ordering,
-                                    declarations=["GeoLean.W39PublishedConjunctionLet.original_conjunction_let"],
-                                )
+                                scoped["expected_conjunction_let"] = ordering
+                                if evidence_inputs:
+                                    inputs, input_terms = _expected_evidence_inputs(
+                                        declarations[7:11], source_size, ordering["span"]["end"],
+                                    )
+                                    prefix = _render_typed_let_prefix(
+                                        owner_source, record, header, term, second_header, second_term, binding_term,
+                                        method="EvidenceInputSource", namespace="GeoLean.W39PublishedEvidenceInputs",
+                                    )
+                                    source = _render_evidence_inputs(
+                                        prefix, call_term, equality_term, ordering_term, input_terms,
+                                    )
+                                    scoped.update(
+                                        format=EVIDENCE_INPUTS_RESULT, status="PREPARED_EVIDENCE_INPUTS_PROOF",
+                                        expected_evidence_inputs=inputs,
+                                        declarations=["GeoLean.W39PublishedEvidenceInputs.original_evidence_inputs"],
+                                    )
+                                else:
+                                    prefix = _render_typed_let_prefix(
+                                        owner_source, record, header, term, second_header, second_term, binding_term,
+                                        method="ConjunctionLetSource", namespace="GeoLean.W39PublishedConjunctionLet",
+                                    )
+                                    source = _render_conjunction_let(prefix, call_term, equality_term, ordering_term)
+                                    scoped.update(
+                                        format=CONJUNCTION_LET_RESULT, status="PREPARED_CONJUNCTION_LET_PROOF",
+                                        declarations=["GeoLean.W39PublishedConjunctionLet.original_conjunction_let"],
+                                    )
                             else:
                                 prefix = _render_typed_let_prefix(
                                     owner_source, record, header, term, second_header, second_term, binding_term,
@@ -823,6 +887,7 @@ def main(argv=None):
     proof.add_argument("--call-let", action="store_true", help="prepare the original unannotated call binding proof")
     proof.add_argument("--equality-let", action="store_true", help="prepare the original invariant equality binding proof")
     proof.add_argument("--conjunction-let", action="store_true", help="prepare the original ordering conjunction proof")
+    proof.add_argument("--evidence-inputs", action="store_true", help="prepare the original ordered evidence inputs proof")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -837,7 +902,7 @@ def main(argv=None):
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
             first_function_header=args.first_function_header, first_function_body=args.first_function_body,
             second_function=args.second_function, first_typed_let=args.first_typed_let, call_let=args.call_let,
-            equality_let=args.equality_let, conjunction_let=args.conjunction_let,
+            equality_let=args.equality_let, conjunction_let=args.conjunction_let, evidence_inputs=args.evidence_inputs,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -848,7 +913,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.conjunction_let:
+            if args.evidence_inputs:
+                source_name, marker_name = "EvidenceInputsInput.lean", EVIDENCE_INPUTS_MARKER
+            elif args.conjunction_let:
                 source_name, marker_name = "ConjunctionLetInput.lean", CONJUNCTION_LET_MARKER
             elif args.equality_let:
                 source_name, marker_name = "EqualityLetInput.lean", EQUALITY_LET_MARKER

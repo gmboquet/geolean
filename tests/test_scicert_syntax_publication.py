@@ -94,7 +94,7 @@ def publication():
 
 def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
-            first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False):
+            first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False, evidence_inputs=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -103,7 +103,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
         first_function_header=first_function_header, first_function_body=first_function_body,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
-        equality_let=equality_let, conjunction_let=conjunction_let,
+        equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
     )
 
 
@@ -611,3 +611,65 @@ def test_conjunction_let_requires_its_adjacent_binding(publication):
     with_equality_let(files)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_CONJUNCTION_LET"):
         prepare(marker, files, conjunction_let=True)
+
+
+def evidence_inputs_projection():
+    source = _SOURCE.read_bytes()
+
+    def span(start, text):
+        assert source[start:start + len(text)] == text
+        return {
+            "start": start, "end": start + len(text), "line": source.count(b"\n", 0, start) + 1,
+            "column": start - source.rfind(b"\n", 0, start),
+        }
+
+    def declaration(name, type_name):
+        text = b"input " + name + b": " + type_name + b";"
+        start = source.index(text)
+        annotation = {
+            "kind": "type", "fields": {"name": type_name.decode(), "args": []},
+            "span": span(start + text.index(type_name), type_name),
+        }
+        return {"kind": "input", "fields": {"name": name.decode(), "type": annotation}, "span": span(start, text)}
+
+    return [
+        declaration(b"checked_evidence", b"Certificate"),
+        declaration(b"assumptions", b"AssumptionSet"),
+        declaration(b"assurance_plan", b"AssurancePlan"),
+        declaration(b"protocol", b"ValidationProtocol"),
+    ]
+
+
+def with_evidence_inputs(files):
+    with_conjunction_let(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"].extend(evidence_inputs_projection())
+    files["positioned_ast"] = canonical(ast)
+
+
+def test_prepares_original_ordered_evidence_inputs(publication):
+    marker, files = publication
+    with_evidence_inputs(files)
+    result, lean, originals = prepare(marker, files, evidence_inputs=True)
+    assert result["format"] == ingress.EVIDENCE_INPUTS_RESULT
+    inputs = result["expected_evidence_inputs"]
+    original = evidence_inputs_projection()
+    assert inputs == [
+        {"name": item["fields"]["name"], "span": item["span"],
+         "type": {"name": item["fields"]["type"]["fields"]["name"], "span": item["fields"]["type"]["span"]}}
+        for item in original
+    ]
+    assert b"checkOriginalEvidenceInputs defaultLimits original earlier inputs" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_evidence_inputs_rejects_an_incomplete_roster(publication):
+    marker, files = publication
+    with_evidence_inputs(files)
+    ast = json.loads(files["positioned_ast"])
+    del ast["declarations"][-1]
+    files["positioned_ast"] = canonical(ast)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_EVIDENCE_INPUTS"):
+        prepare(marker, files, evidence_inputs=True)
