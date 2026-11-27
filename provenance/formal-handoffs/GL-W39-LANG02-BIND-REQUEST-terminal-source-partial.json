@@ -1,0 +1,49 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-W39-LANG02-BIND-REQUEST",
+  "status": "OPEN_INSTALLED_INPUTS_AND_FORMAL_REPLAY",
+  "published_wire_source": {
+    "path": "scicert/evidence/w39_compiler_publication.py",
+    "bytes": 15485,
+    "sha256": "sha256:147d02b8eab08f0e45d679986ef01ca445dd8bb2cc1b7f83c45a4aef79b7881a",
+    "repository": "scicert",
+    "revision": "b99578534ef303808ad8379f4adfa5171025981b"
+  },
+  "selected_scicert_request": {
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG02.json",
+    "bytes": 7789,
+    "sha256": "sha256:ee24c6d2d2530fa7121e78953472676d31c5598bcaeb10eaa5930bcbb74614a1",
+    "repository": "scicert",
+    "revision": "b99578534ef303808ad8379f4adfa5171025981b"
+  },
+  "scicert_producer_handoff": {
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG02-CHANGE-02.json",
+    "bytes": 4219,
+    "sha256": "sha256:eb1e4662d11bc512f770f5dcb78000e44b7d9a18e1d6ce3ab5bdb87b078aa95a",
+    "repository": "scicert",
+    "revision": "b99578534ef303808ad8379f4adfa5171025981b"
+  },
+  "implementation_originals": [
+    {
+      "path": "tools/prepare_scicert_compiler_publication.py",
+      "bytes": 20580,
+      "sha256": "sha256:e8b4c1009c7d78c1e5cef46899930ec59e0f8b26cb37af57bf11edde59af3364"
+    },
+    {
+      "path": "tests/test_scicert_compiler_publication.py",
+      "bytes": 15031,
+      "sha256": "sha256:5a68dc8b060bb38dd9e655025bbb5388d1afb4a0a29d2da500603c2b6236c0c3"
+    }
+  ],
+  "prepare_command": "python3 -m tools.prepare_scicert_compiler_publication --terminal-traces --publication <w39-terminal-originals.json> --publication-sha256 <approved-publication> --request-sha256 <independently-selected-request>",
+  "scope": "Reopen the exact independently selected source and request for all three scenarios. Check the receipt, compilation and positioned projections and preserve the completed, attempted, failed and never-started rosters. Each failed trace must match the request-selected digest.",
+  "observed_checks": {
+    "command": "python3 -B -m pytest -q tests/test_scicert_compiler_publication.py",
+    "outcome": "Six GeoLean host checks passed. The terminal controls admit the synthetic three-case structure and decline a repinned, reordered terminal trace. The existing compiler projection controls passed after sharing the selection and receipt reader. No SciCert execution or proof replay ran."
+  },
+  "remaining": [
+    "Receive W39-LANG02-PUBLISH-INPUTS from the approved installed SciCert candidate after IMPLEMENTATION-READY.",
+    "Reconcile GL-W39-LANG02-AUDIT, GL-W06-HANDOFF and GL-W07-A01-HANDOFF against the same selected exact originals and proof objects.",
+    "Run the distinct original-source and lowered execution proofs with complete terminal outcomes, named axiom audit and approved import and object identities."
+  ]
+}
