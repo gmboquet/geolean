@@ -92,13 +92,14 @@ def publication():
     return marker, files
 
 
-def prepare(marker, files, *, override=None, request=None, first_record=False):
+def prepare(marker, files, *, override=None, request=None, first_record=False, first_function_header=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
     return ingress.prepare_publication(
         raw, expected_publication=raw_digest(raw), expected_request=request or raw_digest(files["proof_request"]),
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
+        first_function_header=first_function_header,
     )
 
 
@@ -189,3 +190,50 @@ def test_record_scope_rejects_an_unadmitted_type_argument(publication):
     files["positioned_ast"] = canonical(ast)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_RECORD"):
         prepare(marker, files, first_record=True)
+
+
+def function_projection():
+    def span(start, end, line, column):
+        return {"start": start, "end": end, "line": line, "column": column}
+
+    def annotation(start, end, column):
+        return {"kind": "type", "fields": {"name": "Separation", "args": []},
+                "span": span(start, end, 8, column)}
+
+    parameter = {"kind": "parameter", "fields": {"name": "event", "type": annotation(246, 256, 17)},
+                 "span": span(239, 256, 8, 10)}
+    return {
+        "kind": "function",
+        "fields": {"name": "boost", "generics": [], "parameters": [parameter], "result": annotation(261, 271, 32),
+                   "effects": ["pure"], "limit": None,
+                   "body": []},
+        "span": span(230, 409, 8, 1),
+    }
+
+
+def test_prepares_following_function_but_excludes_body(publication):
+    marker, files = publication
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"][1:] = [record_projection(), function_projection()]
+    files["positioned_ast"] = canonical(ast)
+    result, lean, _ = prepare(marker, files, first_function_header=True)
+    assert result["format"] == ingress.FUNCTION_RESULT
+    header = result["expected_following_function_header"]
+    assert header["name"] == "boost" and header["span"]["end"] == 271
+    assert header["parameter"]["name"] == "event"
+    assert header["parameter"]["type"]["name"] == header["result"]["name"] == result["preceding_record"]["name"]
+    assert "body" not in header
+    assert b"checkOriginalFollowingFunctionHeader defaultLimits original record expected" in lean
+    assert b"theorem original_first_record" not in lean and b"theorem original_owner_import" not in lean
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_function_scope_rejects_an_extra_parameter(publication):
+    marker, files = publication
+    ast = json.loads(files["positioned_ast"])
+    function = function_projection()
+    function["fields"]["parameters"].append(function["fields"]["parameters"][0])
+    ast["declarations"][1:] = [record_projection(), function]
+    files["positioned_ast"] = canonical(ast)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_FUNCTION_HEADER"):
+        prepare(marker, files, first_function_header=True)

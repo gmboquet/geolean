@@ -20,6 +20,8 @@ RESULT = "geolean-w39-original-import-preparation/1"
 MARKER = "import-source-preparation.json"
 RECORD_RESULT = "geolean-w39-original-record-preparation/1"
 RECORD_MARKER = "record-source-preparation.json"
+FUNCTION_RESULT = "geolean-w39-original-function-header-preparation/1"
+FUNCTION_MARKER = "function-header-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -171,7 +173,7 @@ def _expected_import(files, owner, identity):
     require(following.get("kind") == "record" and type(following.get("span")) is dict
             and type(following["span"].get("start")) is int
             and following["span"]["start"] == offsets["record Separation"], code)
-    return span, offsets["record Separation"], following
+    return span, offsets["record Separation"], ast["declarations"][1:]
 
 
 def _literal(value):
@@ -241,50 +243,82 @@ end GeoLean.W39PublishedImports
 
 
 _RECORD_CODE = _CODE + "_POSITIONED_RECORD"
+_FUNCTION_CODE = _CODE + "_POSITIONED_FUNCTION_HEADER"
 
 
-def _record_span(value, source_bytes):
-    span = _fields(value, ("start", "end", "line", "column"), _RECORD_CODE)
+def _source_span(value, source_bytes, code):
+    span = _fields(value, ("start", "end", "line", "column"), code)
     require(all(type(item) is int for item in span.values())
             and 0 <= span["start"] < span["end"] <= source_bytes
-            and span["line"] > 0 and span["column"] > 0, _RECORD_CODE)
+            and span["line"] > 0 and span["column"] > 0, code)
     return span
 
 
+def _plain_annotation(raw_type, source_bytes, code):
+    _fields(raw_type, ("kind", "fields", "span"), code)
+    annotation = _fields(raw_type["fields"], ("name", "args"), code)
+    require(raw_type["kind"] == "type" and annotation["args"] == [], code)
+    return {"name": annotation["name"], "span": _source_span(raw_type["span"], source_bytes, code)}
+
+
+def _plain_parameter(parameter, source_bytes, code):
+    _fields(parameter, ("kind", "fields", "span"), code)
+    fields = _fields(parameter["fields"], ("name", "type"), code)
+    require(parameter["kind"] == "parameter", code)
+    return {"name": fields["name"], "span": _source_span(parameter["span"], source_bytes, code),
+            "type": _plain_annotation(fields["type"], source_bytes, code)}
+
+
 def _expected_record(record, source_bytes, body_start):
-    fields = _fields(record.get("fields"), ("name", "generics", "members"), _RECORD_CODE)
+    code = _RECORD_CODE
+    fields = _fields(record.get("fields"), ("name", "generics", "members"), code)
     require(record.get("kind") == "record" and fields["generics"] == []
-            and type(fields["members"]) is list, _RECORD_CODE)
-    span = _record_span(record.get("span"), source_bytes)
-    require(span["start"] == body_start, _RECORD_CODE)
-    members = []
-    for member in fields["members"]:
-        _fields(member, ("kind", "fields", "span"), _RECORD_CODE)
-        raw_field = _fields(member["fields"], ("name", "type"), _RECORD_CODE)
-        raw_type = _fields(raw_field["type"], ("kind", "fields", "span"), _RECORD_CODE)
-        annotation = _fields(raw_type["fields"], ("name", "args"), _RECORD_CODE)
-        require(member["kind"] == "parameter" and raw_type["kind"] == "type" and annotation["args"] == [],
-                _RECORD_CODE)
-        members.append({
-            "name": raw_field["name"], "span": _record_span(member["span"], source_bytes),
-            "type": {"name": annotation["name"], "span": _record_span(raw_type["span"], source_bytes)},
-        })
+            and type(fields["members"]) is list, code)
+    span = _source_span(record.get("span"), source_bytes, code)
+    require(span["start"] == body_start, code)
+    members = [_plain_parameter(member, source_bytes, code) for member in fields["members"]]
     return {"name": fields["name"], "span": span, "members": members}
 
 
-def _render_record(original, record):
-    def name(value):
-        require(type(value) is str and _QUALIFIED.fullmatch(value) and "." not in value, _RECORD_CODE)
-        return json.dumps(value)
+def _expected_function_header(declarations, source_bytes, record):
+    code = _FUNCTION_CODE
+    require(len(declarations) >= 2, code)
+    function = _fields(declarations[1], ("kind", "fields", "span"), code)
+    fields = _fields(function["fields"], ("name", "generics", "parameters", "result", "effects", "limit", "body"), code)
+    require(function["kind"] == "function" and fields["generics"] == []
+            and fields["effects"] == ["pure"] and fields["limit"] is None
+            and type(fields["parameters"]) is list and len(fields["parameters"]) == 1, code)
+    span = _source_span(function["span"], source_bytes, code)
+    parameter = _plain_parameter(fields["parameters"][0], source_bytes, code)
+    result = _plain_annotation(fields["result"], source_bytes, code)
+    require(type(fields["body"]) is list and record["span"]["end"] <= span["start"]
+            < result["span"]["end"] < span["end"], code)
+    header = {**span, "end": result["span"]["end"]}
+    return {"name": fields["name"], "span": header, "parameter": parameter, "result": result}
 
-    def span(view):
-        return "⟨" + ", ".join(str(view[key]) for key in ("start", "end", "line", "column")) + "⟩"
+
+def _name_term(value, code):
+    require(type(value) is str and _QUALIFIED.fullmatch(value) and "." not in value, code)
+    return json.dumps(value)
+
+
+def _span_term(view):
+    return "⟨" + ", ".join(str(view[key]) for key in ("start", "end", "line", "column")) + "⟩"
+
+
+def _record_term(record):
+    def name(value):
+        return _name_term(value, _RECORD_CODE)
 
     fields = []
     for field in record["members"]:
         annotation = field["type"]
-        fields.append(f'⟨{span(field["span"])}, {name(field["name"])}, '
-                      f'.primitive {span(annotation["span"])} {name(annotation["name"])}⟩')
+        fields.append(f'⟨{_span_term(field["span"])}, {name(field["name"])}, '
+                      f'.primitive {_span_term(annotation["span"])} {name(annotation["name"])}⟩')
+    return f'⟨{_span_term(record["span"])}, {name(record["name"])}, [{", ".join(fields)}]⟩'
+
+
+def _render_record(original, record):
     return f'''import GeoLean.Language.V1.RecordSource
 
 namespace GeoLean.W39PublishedRecord
@@ -297,7 +331,7 @@ set_option maxHeartbeats 24000000
 private def original : List UInt8 := [{", ".join(map(str, original))}]
 
 private def expected : PositionedRecord :=
-  ⟨{span(record["span"])}, {name(record["name"])}, [{", ".join(fields)}]⟩
+  {_record_term(record)}
 
 theorem original_first_record : checkOriginalFirstRecord defaultLimits original expected = true := by
   decide +kernel
@@ -308,8 +342,48 @@ end GeoLean.W39PublishedRecord
 '''.encode("utf-8")
 
 
-def prepare_publication(raw, *, expected_publication, expected_request, original, first_record=False):
-    """Select the original publication and prepare its import or first-record proof."""
+def _render_function_header(original, record, header):
+    def name(value):
+        return _name_term(value, _FUNCTION_CODE)
+
+    def annotation(view):
+        return f'⟨{_span_term(view["span"])}, {name(view["name"])}⟩'
+
+    parameter = header["parameter"]
+    return f'''import GeoLean.Language.V1.FunctionHeaderSource
+
+namespace GeoLean.W39PublishedFunctionHeader
+
+open GeoLean.Language.V1.Parser GeoLean.Language.V1.FunctionHeaderSource
+open GeoLean.Language.V1.RecordSource (PositionedRecord)
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 24000000
+
+private def original : List UInt8 := [{", ".join(map(str, original))}]
+
+private def record : PositionedRecord :=
+  {_record_term(record)}
+
+private def expected : PositionedFunctionHeader :=
+  ⟨{_span_term(header["span"])}, {name(header["name"])},
+    ⟨{_span_term(parameter["span"])}, {name(parameter["name"])}, {annotation(parameter["type"])}⟩,
+    {annotation(header["result"])}⟩
+
+theorem original_following_function_header :
+    checkOriginalFollowingFunctionHeader defaultLimits original record expected = true := by
+  decide +kernel
+
+#print axioms original_following_function_header
+
+end GeoLean.W39PublishedFunctionHeader
+'''.encode("utf-8")
+
+
+def prepare_publication(raw, *, expected_publication, expected_request, original,
+                        first_record=False, first_function_header=False):
+    """Select one original publication and prepare a scoped syntax proof."""
+    require(not (first_record and first_function_header), _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
             and expected_publication != expected_request, code)
@@ -331,9 +405,17 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     identity = _request_scope(marker, files)
     _selection_scope(marker, files)
     rows = _module_material(marker, files, identity)
-    span, body_start, first = _expected_import(files, rows[1], identity)
-    if first_record:
-        record = _expected_record(first, len(files["original_source"]), body_start)
+    span, body_start, declarations = _expected_import(files, rows[1], identity)
+    if first_function_header:
+        owner_source = files["original_source"]
+        record = _expected_record(declarations[0], len(owner_source), body_start)
+        header = _expected_function_header(declarations, len(owner_source), record)
+        source = _render_function_header(owner_source, record, header)
+        scoped = {"format": FUNCTION_RESULT, "status": "PREPARED_FUNCTION_HEADER_PROOF",
+                  "preceding_record": record, "expected_following_function_header": header,
+                  "declarations": ["GeoLean.W39PublishedFunctionHeader.original_following_function_header"]}
+    elif first_record:
+        record = _expected_record(declarations[0], len(files["original_source"]), body_start)
         source = _render_record(files["original_source"], record)
         scoped = {"format": RECORD_RESULT, "status": "PREPARED_RECORD_SOURCE_PROOF",
                   "expected_first_record": record,
@@ -370,7 +452,9 @@ def main(argv=None):
     parser.add_argument("--publication-sha256", required=True)
     parser.add_argument("--request-sha256", required=True)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--first-record", action="store_true", help="prepare the original first record proof")
+    proof = parser.add_mutually_exclusive_group()
+    proof.add_argument("--first-record", action="store_true", help="prepare the original first record proof")
+    proof.add_argument("--first-function-header", action="store_true", help="prepare the following function header proof")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -383,6 +467,7 @@ def main(argv=None):
         result, source, originals = prepare_publication(
             _read_file(publication, _LIMITS.bytes), expected_publication=args.publication_sha256,
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
+            first_function_header=args.first_function_header,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -393,8 +478,14 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            (staged / ("RecordInput.lean" if args.first_record else "Input.lean")).write_bytes(source)
-            (staged / (RECORD_MARKER if args.first_record else MARKER)).write_bytes(marker)
+            if args.first_function_header:
+                source_name, marker_name = "FunctionHeaderInput.lean", FUNCTION_MARKER
+            elif args.first_record:
+                source_name, marker_name = "RecordInput.lean", RECORD_MARKER
+            else:
+                source_name, marker_name = "Input.lean", MARKER
+            (staged / source_name).write_bytes(source)
+            (staged / marker_name).write_bytes(marker)
             require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT_EXISTS")
             staged.rename(output)
     except (OSError, VerificationError, ValueError, TypeError, KeyError) as exc:
