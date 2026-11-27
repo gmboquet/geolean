@@ -94,7 +94,7 @@ def publication():
 
 def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
-            first_typed_let=False, call_let=False, equality_let=False):
+            first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -103,7 +103,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         original=lambda pin, size: originals[pin][:size + 1], first_record=first_record,
         first_function_header=first_function_header, first_function_body=first_function_body,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
-        equality_let=equality_let,
+        equality_let=equality_let, conjunction_let=conjunction_let,
     )
 
 
@@ -553,3 +553,61 @@ def test_equality_let_requires_original_adjacent_comparison(publication):
     with_call_let(files)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_EQUALITY_LET"):
         prepare(marker, files, equality_let=True)
+
+
+def conjunction_let_projection():
+    source = _SOURCE.read_bytes()
+    expression = b"original.time > 0 and transformed.time < 0"
+    spelling = b"let spacelike_order_changes = " + expression + b";"
+    start = source.index(spelling)
+
+    def node(kind, fragment, search_start=0, **fields):
+        offset = start + spelling.index(fragment, search_start)
+        return {"kind": kind, "fields": fields, "span": {
+            "start": offset, "end": offset + len(fragment), "line": source.count(b"\n", 0, offset) + 1,
+            "column": offset - source.rfind(b"\n", 0, offset),
+        }}
+
+    def comparison(owner, operator):
+        field = owner + b".time"
+        source_comparison = field + b" " + operator + b" 0"
+        cursor = spelling.index(source_comparison)
+        target = node("name", owner, cursor, name=owner.decode())
+        projection = node("field", field, cursor, name="time", value=target)
+        zero = node("number", b"0", cursor, text="0")
+        return node("binary", source_comparison, cursor, op=operator.decode(), left=projection, right=zero)
+
+    value = node("binary", expression, op="and",
+                 left=comparison(b"original", b">"), right=comparison(b"transformed", b"<"))
+    return node("let", spelling, name="spacelike_order_changes", type=None, value=value)
+
+
+def with_conjunction_let(files):
+    with_equality_let(files)
+    ast = json.loads(files["positioned_ast"])
+    ast["declarations"].append(conjunction_let_projection())
+    files["positioned_ast"] = canonical(ast)
+
+
+def test_prepares_original_conjunction_let_with_ordered_comparisons(publication):
+    marker, files = publication
+    with_conjunction_let(files)
+    result, lean, originals = prepare(marker, files, conjunction_let=True)
+    assert result["format"] == ingress.CONJUNCTION_LET_RESULT
+    binding = result["expected_conjunction_let"]
+    original = conjunction_let_projection()
+    assert binding == {**original["fields"], "span": original["span"]}
+    expression = binding["value"]["fields"]
+    assert expression["op"] == "and"
+    assert [expression[side]["fields"]["op"] for side in ("left", "right")] == [">", "<"]
+    assert b"checkOriginalConjunctionLet defaultLimits original record firstHeader" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+def test_conjunction_let_requires_its_adjacent_binding(publication):
+    marker, files = publication
+    with_equality_let(files)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_CONJUNCTION_LET"):
+        prepare(marker, files, conjunction_let=True)
