@@ -11,14 +11,15 @@ from tools import prepare_scicert_syntax_publication as ingress
 
 
 _SOURCE = (Path(__file__).resolve().parent / "fixtures/language_v1_original_imports/relativity.sci")
+_PROVIDER = _SOURCE.with_name("logic.sci")
 _REQUEST_ROLES = ("original_source", "case_registration", "language_grammar", "acceptance_findings")
 _SCOPE = "SOURCE_BOUND_STATIC_TYPING"
 
 
 @pytest.fixture
-def publication():
+def publication(request):
     root = _SOURCE.read_bytes()
-    provider = b'language "1.0";\nmodule scicert.logic version "1.0";\n'
+    provider = getattr(request, "param", b'language "1.0";\nmodule scicert.logic version "1.0";\n')
     files = {
         "original_source": root,
         "logic_source": provider,
@@ -95,7 +96,7 @@ def publication():
 def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
-            evidence_inputs=False, claim=False, study=False):
+            evidence_inputs=False, claim=False, study=False, provider_enum=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -105,7 +106,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         first_function_header=first_function_header, first_function_body=first_function_body,
         second_function=second_function, first_typed_let=first_typed_let, call_let=call_let,
         equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
-        claim=claim, study=study,
+        claim=claim, study=study, provider_enum=provider_enum,
     )
 
 
@@ -862,3 +863,31 @@ def test_study_requires_the_final_positioned_declaration(publication):
     files["positioned_ast"] = canonical(ast)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_STUDY"):
         prepare(marker, files, study=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["original-logic-provider"])
+def test_prepares_original_provider_enum_from_exact_bytes(publication):
+    marker, files = publication
+    result, lean, originals = prepare(marker, files, provider_enum=True)
+    enum = result["expected_provider_enum"]
+    assert result["format"] == ingress.PROVIDER_ENUM_RESULT
+    assert result["provider_owner"] == 0
+    assert enum == {
+        "name": "Relation", "span": {"start": 125, "end": 155, "line": 5, "column": 1},
+        "cases": [
+            {"name": "Equal", "span": {"start": 141, "end": 147, "line": 5, "column": 17}},
+            {"name": "Less", "span": {"start": 148, "end": 153, "line": 5, "column": 24}},
+        ],
+    }
+    assert b"checkOriginalProviderEnum defaultLimits providerBytes expected" in lean
+    assert result["generated_source"]["sha256"] == raw_digest(lean)
+    provider_pin = "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb"
+    assert result["roles"]["logic_source"]["sha256"] == provider_pin
+    assert originals[provider_pin] == _PROVIDER.read_bytes()
+    assert result["kernel_checked"] is result["full_module_lock_linking_established"] is False
+
+
+def test_provider_enum_requires_the_original_declaration(publication):
+    marker, files = publication
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_PROVIDER_ENUM"):
+        prepare(marker, files, provider_enum=True)

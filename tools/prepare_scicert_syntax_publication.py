@@ -40,6 +40,8 @@ CLAIM_RESULT = "geolean-w39-original-claim-preparation/1"
 CLAIM_MARKER = "claim-preparation.json"
 STUDY_RESULT = "geolean-w39-original-study-preparation/1"
 STUDY_MARKER = "study-preparation.json"
+PROVIDER_ENUM_RESULT = "geolean-w39-original-provider-enum-preparation/1"
+PROVIDER_ENUM_MARKER = "provider-enum-preparation.json"
 _CODE = "SCICERT_W39_SYNTAX"
 _LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 _PARSER_LIMITS = {
@@ -271,6 +273,7 @@ _CONJUNCTION_LET_CODE = _CODE + "_POSITIONED_CONJUNCTION_LET"
 _EVIDENCE_INPUTS_CODE = _CODE + "_POSITIONED_EVIDENCE_INPUTS"
 _CLAIM_CODE = _CODE + "_POSITIONED_CLAIM"
 _STUDY_CODE = _CODE + "_POSITIONED_STUDY"
+_PROVIDER_ENUM_CODE = _CODE + "_POSITIONED_PROVIDER_ENUM"
 
 
 def _source_span(value, source_bytes, code):
@@ -782,14 +785,63 @@ end GeoLean.W39PublishedStudy
 ''').encode("utf-8")
 
 
+def _expected_provider_enum(source):
+    # The producer publishes a positioned root AST. The provider's witness
+    # instead comes from the original bytes and is checked at the native cursor.
+    text = b"enum Relation { Equal; Less; }"
+    start = source.find(text)
+    require(start >= 0 and source.find(text, start + 1) == -1, _PROVIDER_ENUM_CODE)
+
+    def span(position, finish):
+        return {
+            "start": position, "end": finish, "line": source.count(b"\n", 0, position) + 1,
+            "column": position - source.rfind(b"\n", 0, position),
+        }
+
+    cases = []
+    for token in (b"Equal;", b"Less;"):
+        position = start + text.index(token)
+        cases.append({"name": token[:-1].decode("ascii"), "span": span(position, position + len(token))})
+    return {"name": "Relation", "span": span(start, start + len(text)), "cases": cases}
+
+
+def _render_provider_enum(source, enum):
+    case_terms = [
+        f'⟨{_span_term(case["span"])}, {_name_term(case["name"], _PROVIDER_ENUM_CODE)}⟩'
+        for case in enum["cases"]
+    ]
+    name = _name_term(enum["name"], _PROVIDER_ENUM_CODE)
+    return f'''import GeoLean.Language.V1.ProviderEnumSource
+
+namespace GeoLean.W39PublishedProviderEnum
+
+open GeoLean.Language.V1.Parser GeoLean.Language.V1.ProviderEnumSource
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 24000000
+
+private def providerBytes : List UInt8 := [{", ".join(map(str, source))}]
+
+private def expected : PositionedProviderEnum :=
+  ⟨{_span_term(enum["span"])}, {name}, [{", ".join(case_terms)}]⟩
+
+theorem original_provider_enum : checkOriginalProviderEnum defaultLimits providerBytes expected = true := by
+  decide +kernel
+
+#print axioms original_provider_enum
+
+end GeoLean.W39PublishedProviderEnum
+'''.encode("utf-8")
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, original,
                         first_record=False, first_function_header=False, first_function_body=False,
                         second_function=False, first_typed_let=False, call_let=False, equality_let=False,
-                        conjunction_let=False, evidence_inputs=False, claim=False, study=False):
+                        conjunction_let=False, evidence_inputs=False, claim=False, study=False, provider_enum=False):
     """Select one original publication and prepare a scoped syntax proof."""
     require(sum((first_record, first_function_header, first_function_body,
                  second_function, first_typed_let, call_let, equality_let, conjunction_let,
-                 evidence_inputs, claim, study)) <= 1,
+                 evidence_inputs, claim, study, provider_enum)) <= 1,
             _CODE + "_PROOF_SELECTION")
     code = _CODE + "_PUBLICATION"
     require(type(raw) is bytes and raw_digest(raw) == expected_publication and _pin(expected_request)
@@ -820,7 +872,14 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     prepare_call = call_let or prepare_equality
     prepare_typed_let = first_typed_let or prepare_call
     prepare_second_function = second_function or prepare_typed_let
-    if first_function_header or first_function_body or prepare_second_function:
+    if provider_enum:
+        provider_source = files["logic_source"]
+        enum = _expected_provider_enum(provider_source)
+        source = _render_provider_enum(provider_source, enum)
+        scoped = {"format": PROVIDER_ENUM_RESULT, "status": "PREPARED_PROVIDER_ENUM_PROOF",
+                  "provider_owner": 0, "expected_provider_enum": enum,
+                  "declarations": ["GeoLean.W39PublishedProviderEnum.original_provider_enum"]}
+    elif first_function_header or first_function_body or prepare_second_function:
         owner_source = files["original_source"]
         source_size = len(owner_source)
         require(len(declarations) >= 2, _FUNCTION_CODE)
@@ -1003,6 +1062,7 @@ def main(argv=None):
     proof.add_argument("--evidence-inputs", action="store_true", help="prepare the original ordered evidence inputs proof")
     proof.add_argument("--claim", action="store_true", help="prepare the original invariance claim proof")
     proof.add_argument("--study", action="store_true", help="prepare the original relativity study through EOF")
+    proof.add_argument("--provider-enum", action="store_true", help="prepare the original logic provider enum")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
@@ -1017,7 +1077,7 @@ def main(argv=None):
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
             first_function_header=args.first_function_header, first_function_body=args.first_function_body,
             second_function=args.second_function, first_typed_let=args.first_typed_let, call_let=args.call_let,
-            equality_let=args.equality_let, conjunction_let=args.conjunction_let, evidence_inputs=args.evidence_inputs, claim=args.claim, study=args.study,
+            equality_let=args.equality_let, conjunction_let=args.conjunction_let, evidence_inputs=args.evidence_inputs, claim=args.claim, study=args.study, provider_enum=args.provider_enum,
         )
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
@@ -1028,7 +1088,9 @@ def main(argv=None):
             store = ContentStore(staged / "store")
             for content in originals.values():
                 store.put_attachment(content)
-            if args.study:
+            if args.provider_enum:
+                source_name, marker_name = "ProviderEnumInput.lean", PROVIDER_ENUM_MARKER
+            elif args.study:
                 source_name, marker_name = "StudyInput.lean", STUDY_MARKER
             elif args.claim:
                 source_name, marker_name = "ClaimInput.lean", CLAIM_MARKER
