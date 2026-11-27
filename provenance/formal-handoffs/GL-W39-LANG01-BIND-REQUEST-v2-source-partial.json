@@ -1,0 +1,77 @@
+{
+  "format": "geolean-task-source-handoff/1",
+  "task_id": "GL-W39-LANG01-BIND-REQUEST",
+  "status": "PARTIAL_V2_SOURCE_ADMISSION_PREPARED",
+  "base_revision": "c4e07b3887697819106e1f5e395476fb450b738c",
+  "producer_source": {
+    "repository": "scicert",
+    "path": "scicert/evidence/w39_syntax_publication.py",
+    "revision": "bb4172596e07ff825fd58c6f260f6c7064d65cba",
+    "bytes": 8310,
+    "sha256": "sha256:8e2f23b2e7713da1ac980bff09e3795f573dcce8dcedd01be542a8a4d8eeede9"
+  },
+  "producer_handoff": {
+    "repository": "scicert",
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG01-CHANGE-03.json",
+    "revision": "bb4172596e07ff825fd58c6f260f6c7064d65cba",
+    "bytes": 4375,
+    "sha256": "sha256:1906da2c595b121b073f1bea6312087bd6af4cd18f6911a97f78ef5b41d4672d"
+  },
+  "source_prerequisite": {
+    "repository": "geolean",
+    "path": "provenance/formal-handoffs/GL-W39-LANG01-CHANGE-17.json",
+    "revision": "c4e07b3887697819106e1f5e395476fb450b738c",
+    "bytes": 29959,
+    "sha256": "sha256:189806ed9e0a676221b2c813842ed6c0ad310ac9b7fa55aec0770dcf0cacf3e3"
+  },
+  "implementation_originals": [
+    {
+      "path": "tools/prepare_scicert_syntax_publication.py",
+      "bytes": 75880,
+      "sha256": "sha256:2c1e61f5768ea249a14e04b1b51cec20c25d44174852f182b2fc4d8b161ea0d7"
+    },
+    {
+      "path": "tests/test_scicert_syntax_publication.py",
+      "bytes": 54502,
+      "sha256": "sha256:3ba7e15db0e0573f05d69e9beddce9880733f2a74edec974e65d0f98ea4734b6"
+    }
+  ],
+  "prepared_scope": {
+    "publication_formats": [
+      "scicert-w39-syntax-original-publication/1",
+      "scicert-w39-syntax-original-publication/2"
+    ],
+    "role_set": "Version 2 requires the exact existing roles and the provider_positioned_ast and linked_positioned_ast originals. Both are reopened by independently selected digest and byte length.",
+    "provider_projection": "The bounded canonical positioned module matches the selected scicert.logic original identity. Top-level declarations have named AST nodes, source positions within the provider and no import declarations.",
+    "linked_projection": "The raw digest matches the reconstructed selected lock's linked_ast_sha256. The bounded canonical AST carries the root identity, no import declarations and positioned named nodes. Linked indices may refer to either original module.",
+    "compatibility": "Version 1 keeps its original role set, preparation result and rendered sources. Version 2 retains the new originals for later candidate binding.",
+    "limits": "The existing ASCII semantic wire applies to the selected ASCII originals. Checks cover bytes, identity and outer positioned shape. Parser equivalence, nested node semantics, the linked transformation, static typing and scientific claims remain open."
+  },
+  "observed_controls": {
+    "fixture_authority": "Synthetic projection/lock documents around the archived test source fixtures. No installed SciCert publication, candidate or linked AST was observed.",
+    "argv": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_scicert_syntax_publication.py",
+      "-k",
+      "syntax_publication_v2"
+    ],
+    "result": "Seven passed. Retain exact projection bytes, preserve version 1 rendering, and reject missing and surplus roles, a foreign provider, linked digest or owner mismatch, and noncanonical linked bytes.",
+    "log": {
+      "bytes": 113,
+      "sha256": "sha256:d191e28b690ec3681e8874bcc90777d2cc26e5a122c4b223170facd4359e59f0",
+      "stdout": ".......                                                                  [100%]\n7 passed, 33 deselected in 0.05s\n"
+    },
+    "lean_replay_observed": false,
+    "scicert_execution_observed": false
+  },
+  "candidate": null,
+  "unmet_binding_exit": [
+    "Select the actual installed W39-LANG01-PUBLISH-INPUTS version 2 publication under PROOF-REQUEST-W39-LANG01 and its independently measured candidate, root, provider, full module lock and exact projection digests.",
+    "Match GL-W39-LANG01-AUDIT and the compatible GL-W06-HANDOFF and GL-W07-A01-HANDOFF to that candidate and replay the original source, full link and type obligations in the approved environment.",
+    "Publish a candidate-specific request-to-proof binding and retain all remaining DF01 evidence premises."
+  ],
+  "separate_continuation": "GL-W39-LANG01-CHANGE-18 retains its registered thirteen-root-row obligation. This record completes no task or formal handoff."
+}

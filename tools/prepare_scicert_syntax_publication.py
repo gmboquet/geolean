@@ -15,6 +15,7 @@ from geolean.core.store import ContentStore
 
 
 PUBLICATION = "scicert-w39-syntax-original-publication/1"
+LINKED_PUBLICATION = "scicert-w39-syntax-original-publication/2"
 SELECTION = "scicert-w39-syntax-publication-selection/1"
 RESULT = "geolean-w39-original-import-preparation/1"
 MARKER = "import-source-preparation.json"
@@ -57,6 +58,7 @@ _PARSER_LIMITS = {
 _REQUEST_ROLES = ("original_source", "case_registration", "language_grammar", "acceptance_findings")
 _SELECTED = ("proof_request", "logic_source", "module_lock", "provider_grammar")
 _ROLES = {*_REQUEST_ROLES, *_SELECTED, "selection", "positioned_ast", "static_admission"}
+_LINK_PROJECTION_ROLES = {"provider_positioned_ast", "linked_positioned_ast"}
 _AUTHORITY = {"scientific_execution_established", "native_proof_established", "evidence_roles_authenticated",
               "empirical_qualification_established", "intended_use_approved"}
 _DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
@@ -79,7 +81,8 @@ def _index(raw):
 
 def _role_refs(marker):
     code = _CODE + "_ROLES"
-    roles = _fields(marker["roles"], _ROLES, code)
+    expected = _ROLES | _LINK_PROJECTION_ROLES if marker["format"] == LINKED_PUBLICATION else _ROLES
+    roles = _fields(marker["roles"], expected, code)
     for name, ref in roles.items():
         _fields(ref, ("sha256", "bytes"), code)
         limit = _PARSER_LIMITS["max_source_bytes"] if name in ("original_source", "logic_source") else _LIMITS.bytes
@@ -171,7 +174,35 @@ def _module_material(marker, files, identity):
             and admission.get("required_originals") == marker["required_originals"]
             and admission.get("module_lock") == {"reconstructed": lock, "resolved_sha256": resolved,
                   "selected_original_sha256": raw_digest(files["module_lock"]), "supplied_original_matches": True}, code)
-    return rows
+    return rows, lock
+
+
+def _check_positioned_module(raw, module, maximum_span, code):
+    ast = _fields(decode(raw, _LIMITS), (
+        "language", "name", "version", "source_sha256", "declarations",
+    ), code)
+    declarations = ast["declarations"]
+    require(raw == canonical(ast, _LIMITS) and ast["language"] == "1.0"
+            and all(ast[key] == module[key] for key in ("name", "version", "source_sha256"))
+            and type(declarations) is list and declarations, code)
+    for node in declarations:
+        _fields(node, ("kind", "fields", "span"), code)
+        fields = node["fields"]
+        require(type(node["kind"]) is str and node["kind"] and node["kind"] != "import"
+                and type(fields) is dict and type(fields.get("name")) is str and fields["name"], code)
+        _source_span(node["span"], maximum_span, code)
+
+
+def _check_link_projections(files, rows, lock):
+    provider, owner = rows
+    linked = files["linked_positioned_ast"]
+    linked_code = _CODE + "_LINKED_AST"
+    require(raw_digest(linked) == lock["linked_ast_sha256"], linked_code)
+    _check_positioned_module(files["provider_positioned_ast"], provider, provider["source_bytes"],
+                            _CODE + "_PROVIDER_AST")
+    # Linked declarations retain spans from both original modules.
+    maximum_span = max(provider["source_bytes"], owner["source_bytes"])
+    _check_positioned_module(linked, owner, maximum_span, linked_code)
 
 
 def _expected_import(files, owner, identity):
@@ -1110,7 +1141,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     ), code)
     candidate = _fields(marker["candidate"], ("source_digest", "build_digest", "registry_digest"), code)
     authority = _fields(marker["authority"], _AUTHORITY, code)
-    require(raw == canonical(marker, _LIMITS) and marker["format"] == PUBLICATION
+    require(raw == canonical(marker, _LIMITS) and marker["format"] in (PUBLICATION, LINKED_PUBLICATION)
             and marker["status"] == "SCOPED_FRONT_END_ORIGINALS_PREPARED"
             and marker["request_task"] == "PROOF-REQUEST-W39-LANG01" and marker["formal_handoff"] == "GL-W39-LANG01-HANDOFF"
             and marker["scope"] == "SOURCE_BOUND_STATIC_TYPING" and all(value is False for value in authority.values())
@@ -1121,8 +1152,10 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     files, stored = _read_roles(roles, original)
     identity = _request_scope(marker, files)
     _selection_scope(marker, files)
-    rows = _module_material(marker, files, identity)
+    rows, lock = _module_material(marker, files, identity)
     span, body_start, declarations = _expected_import(files, rows[1], identity)
+    if marker["format"] == LINKED_PUBLICATION:
+        _check_link_projections(files, rows, lock)
     prepare_claim = claim or study or provider_links
     prepare_inputs = evidence_inputs or prepare_claim
     prepare_conjunction = conjunction_let or prepare_inputs
@@ -1325,6 +1358,8 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
         "host_sha256_measurement_premise": True, "kernel_checked": False, "full_syntax_and_type_proof_established": False,
         "full_module_lock_linking_established": False, "scientific_qualification_established": False,
     }
+    if marker["format"] == LINKED_PUBLICATION:
+        result["publication_format"] = LINKED_PUBLICATION
     return result, source, {**stored, expected_publication: raw}
 
 
