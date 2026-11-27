@@ -98,7 +98,8 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
             provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False,
-            linked_provider=False, linked_tree=False, provider_types=False, owner_function_types=False):
+            linked_provider=False, linked_tree=False, provider_types=False, owner_function_types=False,
+            owner_binding_types=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -112,6 +113,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         provider_functions=provider_functions, provider_links=provider_links, symbol_lock=symbol_lock,
         linked_claim=linked_claim, linked_provider=linked_provider, linked_tree=linked_tree,
         provider_types=provider_types, owner_function_types=owner_function_types,
+        owner_binding_types=owner_binding_types,
     )
 
 
@@ -1407,3 +1409,37 @@ def test_owner_function_types_preparation_refuses_replaced_positioned_return(pub
     assert changed != original and len(changed) == len(original)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_ORIGINAL"):
         prepare(marker, files, override={raw_digest(original): changed}, owner_function_types=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-binding-types"])
+def test_owner_binding_types_preparation_selects_all_four_lexical_bindings(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    result, lean, originals = prepare(marker, files, owner_binding_types=True)
+
+    assert result["format"] == ingress.OWNER_BINDING_TYPES_RESULT
+    assert result["expected_owner_binding_types"] == [
+        {"binding": "original", "type": "Separation"},
+        {"binding": "transformed", "type": "Separation"},
+        {"binding": "invariant_preserved", "type": "Bool"},
+        {"binding": "spacelike_order_changes", "type": "Bool"},
+    ]
+    positioned = json.loads(files["positioned_ast"])["declarations"]
+    roles = ("expected_first_typed_let", "expected_call_let", "expected_equality_let", "expected_conjunction_let")
+    for role, declaration in zip(roles, positioned[4:8], strict=True):
+        assert result[role]["name"] == declaration["fields"]["name"]
+        assert result[role]["value"] == declaration["fields"]["value"]
+    assert originals[raw_digest(files["positioned_ast"])] == files["positioned_ast"]
+    assert b"deriveOriginalOwnerBindingTypes defaultLimits original record firstHeader firstBody" in lean
+    assert result["kernel_checked"] is result["full_syntax_and_type_proof_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-binding-types"])
+def test_owner_binding_types_preparation_refuses_an_omitted_binding(publication):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    positioned = json.loads(files["positioned_ast"])
+    del positioned["declarations"][7]
+    files["positioned_ast"] = canonical(positioned)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_POSITIONED_CONJUNCTION_LET"):
+        prepare(marker, files, owner_binding_types=True)

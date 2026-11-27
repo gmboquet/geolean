@@ -1,0 +1,607 @@
+{
+  "format": "geolean-task-source-handoff/1",
+  "task_id": "GL-W39-LANG01-CHANGE-24",
+  "status": "SCOPED_EXACT_ORIGINAL_OWNER_BINDING_TYPES_CHECKED",
+  "previous": {
+    "repository": "geolean",
+    "revision": "0dbd143e7fa46c8cd58848fad466aa5863472606",
+    "path": "provenance/formal-handoffs/GL-W39-LANG01-CHANGE-23.json",
+    "bytes": 26100,
+    "sha256": "sha256:9bc61cd9a54238da67f016691e54f53c4453bbb595f31f2f6211313369b31a39"
+  },
+  "selected_scicert_request": {
+    "repository": "scicert",
+    "revision": "adbbca023568ccf323a35b139e94b90a230e542c",
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG01.json",
+    "bytes": 6260,
+    "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+  },
+  "implementation_originals": [
+    {
+      "path": "lean/GeoLean/Language/V1/FunctionBodySource.lean",
+      "bytes": 6443,
+      "sha256": "sha256:e06d4af9f5665a97516573178ff657be3121fe4a0a45f07bba1000c2db11e4dd"
+    },
+    {
+      "path": "lean/GeoLean/Language/V1/ConjunctionLetSource.lean",
+      "bytes": 6635,
+      "sha256": "sha256:9088391fe4451aa7f10c5eafd1183f83fdaf79167a83789542d7ca22ef8d392f"
+    },
+    {
+      "path": "tools/prepare_scicert_syntax_publication.py",
+      "bytes": 103809,
+      "sha256": "sha256:d680992f321daf30bf01102e67070df6c94a4a10485ff923ac123a7549d098ce"
+    },
+    {
+      "path": "tests/test_scicert_syntax_publication.py",
+      "bytes": 74017,
+      "sha256": "sha256:486e19458f6b1f787fba05231a6eec89d07924b36588176bd173dc7b20e3b094"
+    }
+  ],
+  "scope": {
+    "method": "GeoLean.Language.V1.ConjunctionLetSource.deriveOriginalOwnerBindingTypes",
+    "claim": "The exact original source grammar binds the Separation schema, both function signatures and the following four positioned lets. Integer record elements widen to the two declared Rational fields. The lexical environment resolves boost and both interval_value occurrences against the checked signatures and exact bound arguments, then checks the numeric comparisons and Boolean conjunction. The four derived types are Separation, Separation, Bool and Bool in source order.",
+    "owner_original": {
+      "repository": "geolean",
+      "revision": "0dbd143e7fa46c8cd58848fad466aa5863472606",
+      "path": "tests/fixtures/language_v1_original_imports/relativity.sci",
+      "bytes": 1356,
+      "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+    },
+    "owner_projection": {
+      "bytes": 15267,
+      "sha256": "sha256:9bd236c84a4cbcc18db123676d9965d8fb80f6abbef91b500f474d31bbc166d5"
+    },
+    "checked_judgments": [
+      {
+        "binding": "original",
+        "type": "Separation"
+      },
+      {
+        "binding": "transformed",
+        "type": "Separation"
+      },
+      {
+        "binding": "invariant_preserved",
+        "type": "Bool"
+      },
+      {
+        "binding": "spacelike_order_changes",
+        "type": "Bool"
+      }
+    ],
+    "native_scalar_typing_source": {
+      "repository": "geolean",
+      "revision": "0dbd143e7fa46c8cd58848fad466aa5863472606",
+      "path": "lean/GeoLean/Language/V1/CompilerNative.lean",
+      "bytes": 60094,
+      "sha256": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f"
+    },
+    "boundary": "The host selects and hashes the exact positioned original. Lean checks the source prefix and derives both function judgments and all four binding types from the same projected terms. The local v2 fixture has no installed authority. This typing result leaves evaluation, evidence branches, imported calls and scientific qualification open."
+  },
+  "consumer": {
+    "prepare": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_syntax_publication",
+      "--publication",
+      "<w39-syntax-originals.json>",
+      "--publication-sha256",
+      "<publication-pin>",
+      "--request-sha256",
+      "<selected-request-pin>",
+      "--owner-binding-types",
+      "--output",
+      "<output-dir>"
+    ],
+    "outputs": [
+      "OwnerBindingTypesInput.lean",
+      "owner-binding-types-preparation.json",
+      "store/attachment"
+    ],
+    "build": [
+      "lake",
+      "build",
+      "+GeoLean.Language.V1.ConjunctionLetSource"
+    ],
+    "replay": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "<output-dir>/OwnerBindingTypesInput.lean"
+    ]
+  },
+  "observed_focused_checks": {
+    "compiler": {
+      "path": "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "lean_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "import_search_paths": [
+      "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out",
+      "/Users/grantboquet/git/geolean/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/BibtexQuery/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/Cli/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/MD4Lean/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/Qq/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/UnicodeBasic/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/aesop/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/batteries/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/doc-gen4/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/importGraph/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/mathlib/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/plausible/.lake/build/lib/lean",
+      "/Users/grantboquet/git/geolean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+    ],
+    "formal_methods": [
+      {
+        "source": {
+          "path": "lean/GeoLean/Language/V1/FunctionBodySource.lean",
+          "bytes": 6443,
+          "sha256": "sha256:e06d4af9f5665a97516573178ff657be3121fe4a0a45f07bba1000c2db11e4dd"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/FunctionBodySource.olean",
+          "bytes": 405520,
+          "sha256": "sha256:6eba4b6ec83adb238139e5fdc002bf9ccc1b8bf6f19f2c87e3029e58780d73fa"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/lean",
+          "-o",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/FunctionBodySource.olean",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/lean/GeoLean/Language/V1/FunctionBodySource.lean"
+        ]
+      },
+      {
+        "source": {
+          "path": "lean/GeoLean/Language/V1/ConjunctionLetSource.lean",
+          "bytes": 6635,
+          "sha256": "sha256:9088391fe4451aa7f10c5eafd1183f83fdaf79167a83789542d7ca22ef8d392f"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/ConjunctionLetSource.olean",
+          "bytes": 423144,
+          "sha256": "sha256:614fdfb47dc2d132aebd4ecf887b3338e6d80a22916bcdc0970dcbc71b20fdd8"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/lean",
+          "-o",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/ConjunctionLetSource.olean",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/lean/GeoLean/Language/V1/ConjunctionLetSource.lean"
+        ]
+      }
+    ],
+    "method_log": {
+      "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/methods.log",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reused_import_objects": [
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/CompilerNative.olean",
+        "bytes": 7159936,
+        "sha256": "sha256:e479e1518a04c79e534ebaca6e56a1458b60a4c9e337208dcdcba7856d0f526f"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/RecordSource.olean",
+        "bytes": 210240,
+        "sha256": "sha256:92137bc0e07f5827bbc173f3d48a68a2544e5f64ce33793ee67b716377fdf2da"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/FunctionHeaderSource.olean",
+        "bytes": 320608,
+        "sha256": "sha256:bdab9a94e49c999bd4913df76c8d9b54ee2f0750308a5c293b2839996fbe002e"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/SecondFunctionSource.olean",
+        "bytes": 117232,
+        "sha256": "sha256:b79b0a18502cf4aa11e0be3b839fc45827612699e365f43cbd988f0bc28f8ce3"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/TypedLetSource.olean",
+        "bytes": 179008,
+        "sha256": "sha256:1f4a0541435b2e182c9ce4d16303626d06d4f670ef7a51ce8c8613324c847a4f"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/CallLetSource.olean",
+        "bytes": 200952,
+        "sha256": "sha256:55460435217fb7023492755a023edda9fb0a01677b2ac6d33e86b50b29337c8c"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/EqualityLetSource.olean",
+        "bytes": 128960,
+        "sha256": "sha256:e027393ccbd11b2d2480b0069bb5be9197db126104452d3f3265642e02d13be6"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/Parser.olean",
+        "bytes": 4363920,
+        "sha256": "sha256:ce4d108e7ef265a06d1cd94e2fd3d00397dcf5d3922f07197116d890c06cf039"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/V1/ParserSoundness.olean",
+        "bytes": 1641416,
+        "sha256": "sha256:6c91412034e77d0206bb902a1320bbe3c0c5b73cf05c6837495938202dd96ca3"
+      },
+      {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/GeoLean/Language/Types.olean",
+        "bytes": 4319808,
+        "sha256": "sha256:840d3263ccb3ccee064d4104440b2d449fd3b34afb91c3f956de0abd55fe5d66"
+      }
+    ],
+    "python": {
+      "command": [
+        "/private/tmp/geolean-source-check.O2LXPc/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_scicert_syntax_publication.py",
+        "-k",
+        "owner_function_types_preparation"
+      ],
+      "result": "Two focused host checks passed for the four original binding terms and refusal of an omitted binding.",
+      "log": {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/owner-binding-types-preparation.log",
+        "bytes": 113,
+        "sha256": "sha256:467325af4fa3e86bec98b020c591811dd59f61354a2e8a92e16a24a80ed1383f"
+      }
+    },
+    "publication_fixture": {
+      "scope": "Reused local v2 positioned AST selection with archived request and exact original owner source. The candidate tuple remains a fixture.",
+      "publication": {
+        "path": "/private/tmp/geolean-w39-composed-link.VCNh4u/local-composed-v2-linked-tree/w39-syntax-originals.json",
+        "bytes": 2608,
+        "sha256": "sha256:f64bfa52d9fa6c9d88a925dcc0fdb9ef4601dd1b082aec4c7b58ad2b7ba79931"
+      },
+      "preparation": {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/prepared/owner-binding-types-preparation.json",
+        "bytes": 11583,
+        "sha256": "sha256:1d5352cbebc6af6a4cea0a269f682376a40e9aea262b3d6278b7b53d8cb0afab"
+      },
+      "prepare_command": [
+        "/private/tmp/geolean-source-check.O2LXPc/bin/python",
+        "-m",
+        "tools.prepare_scicert_syntax_publication",
+        "--publication",
+        "/private/tmp/geolean-w39-composed-link.VCNh4u/local-composed-v2-linked-tree/w39-syntax-originals.json",
+        "--publication-sha256",
+        "sha256:f64bfa52d9fa6c9d88a925dcc0fdb9ef4601dd1b082aec4c7b58ad2b7ba79931",
+        "--request-sha256",
+        "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74",
+        "--owner-binding-types",
+        "--output",
+        "/private/tmp/geolean-w39-binding-typing.YT7ZRy/prepared"
+      ],
+      "prepare_log": {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/cli-preparation.log",
+        "bytes": 72,
+        "sha256": "sha256:8dc03f23e08ed7533aa8f88d932ad6635cbbed80cf4546961aec94cbdf9f7ab0"
+      },
+      "selected_originals": {
+        "acceptance_findings": {
+          "bytes": 11307,
+          "sha256": "sha256:2990bfb13a8a69c0e51948fbeb7b49d3d645301b277338e88b801085cdc61406"
+        },
+        "case_registration": {
+          "bytes": 11709,
+          "sha256": "sha256:658301ed9c4c645375b32a0aa8e30682fc51ffb8fbaf1164afe4d450a2732cae"
+        },
+        "language_grammar": {
+          "bytes": 10467,
+          "sha256": "sha256:a05f8df5be4efe7c24594a288d766f451f8e96ae3ef70ac41228f739957833d3"
+        },
+        "linked_positioned_ast": {
+          "bytes": 23008,
+          "sha256": "sha256:7c484615004355a4d803279ccf315fcbe9fee8ff94dc196920b0f3c82879cfe4"
+        },
+        "logic_source": {
+          "bytes": 616,
+          "sha256": "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb"
+        },
+        "module_lock": {
+          "bytes": 6313,
+          "sha256": "sha256:38f455d886cedd4f8dd038c6bf6f5330dd3602bbca3f515eb15c4bf7039091e1"
+        },
+        "original_source": {
+          "bytes": 1356,
+          "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+        },
+        "positioned_ast": {
+          "bytes": 15267,
+          "sha256": "sha256:9bd236c84a4cbcc18db123676d9965d8fb80f6abbef91b500f474d31bbc166d5"
+        },
+        "proof_request": {
+          "bytes": 6260,
+          "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+        },
+        "provider_grammar": {
+          "bytes": 10583,
+          "sha256": "sha256:342d71ae8d03790cbfd923bad539f2ed658b75160ac97bf825941854b769066d"
+        },
+        "provider_positioned_ast": {
+          "bytes": 6637,
+          "sha256": "sha256:ed34a79b30811867bba40f99e0307a5c4e83b0461a04ec8cdc8ee6b15006823f"
+        },
+        "selection": {
+          "bytes": 895,
+          "sha256": "sha256:983b8b7bd7e019517aa83eb4611be7f0bf7a9d5a9bf0339b503cfb67c19d1435"
+        },
+        "static_admission": {
+          "bytes": 6910,
+          "sha256": "sha256:7a10f0bee42fa2c3d784f1ef45cab177fdf20870d8b15343aa3a8e597b02c6c5"
+        }
+      },
+      "source": {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/prepared/OwnerBindingTypesInput.lean",
+        "bytes": 11103,
+        "sha256": "sha256:361e77d54f8d5dac324742f9e602ac43377b1ffa1732c58cbb202f0de6b16627"
+      },
+      "object": {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/OwnerBindingTypesInput.olean",
+        "bytes": 2124104,
+        "sha256": "sha256:ab7a89902bdc8cc826b6215b99ee421c4b079b03b2a2dade6338fa3594c74314"
+      },
+      "log": {
+        "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/owner-binding-types-proof.log",
+        "bytes": 130,
+        "sha256": "sha256:27076c7de15a6b792e08a26fa9f00d29e5b6b8c13ae0075a19211da5559deb24"
+      },
+      "command": [
+        "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-R",
+        "/private/tmp/geolean-w39-binding-typing.YT7ZRy/prepared",
+        "-o",
+        "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/OwnerBindingTypesInput.olean",
+        "/private/tmp/geolean-w39-binding-typing.YT7ZRy/prepared/OwnerBindingTypesInput.lean"
+      ],
+      "axioms": {
+        "GeoLean.W39PublishedOwnerBindingTypes.original_owner_binding_types": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "controls": [
+      {
+        "result": "Passing the wrong in-scope Separation to the left interval call is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/wrongBoundArgument.json",
+          "bytes": 8731,
+          "sha256": "sha256:c591df200aa41162615b5e58debbe58786c392844ead89970c73367412fb9d0e"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/wrongBoundArgument.lean",
+          "bytes": 11110,
+          "sha256": "sha256:7d030351a6a6fca707df22e83c3faaf56ecc9a6f0f73622479000e4b6dbef628"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/wrongBoundArgument.olean",
+          "bytes": 2124240,
+          "sha256": "sha256:b3764e4764569b0d4a4c6c8ea49948a0e92aacb583ccac9c965df08f85bf7795"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/wrongBoundArgument.log",
+          "bytes": 128,
+          "sha256": "sha256:b9d922ae5818dcf9bb0678bf28e9261477d6fd8a701264d320b938f85f2a5397"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls",
+          "-o",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/wrongBoundArgument.olean",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/wrongBoundArgument.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedOwnerBindingTypes.refuses_wrongBoundArgument": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "result": "Calling interval_value in the transformed binding is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/wrongCallee.json",
+          "bytes": 8737,
+          "sha256": "sha256:0ce208ca42e7811a1ca34bf11ee001b5e0e4af3ded652251516a8817ed884433"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/wrongCallee.lean",
+          "bytes": 11102,
+          "sha256": "sha256:0c34db983f02529d67685911657ae02e043ad9b1fe4f940d28b03aeb31fc4395"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/wrongCallee.olean",
+          "bytes": 2124192,
+          "sha256": "sha256:8251ae95eae225fd5b7631c82875270bf0f71b2f64c7b736d4c42e1e2a5023d3"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/wrongCallee.log",
+          "bytes": 119,
+          "sha256": "sha256:c22aa6ff9f1e16cace0c81a7d064904db66782097434c0dde6a2ff8b2f71181e"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls",
+          "-o",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/wrongCallee.olean",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/wrongCallee.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedOwnerBindingTypes.refuses_wrongCallee": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "result": "Comparing a Rational time field to a string is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/nonnumericComparison.json",
+          "bytes": 8734,
+          "sha256": "sha256:15932247bc370dd7c0c06ecf818fbe1e50c3df999ff33901dbb92c1693048c42"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/nonnumericComparison.lean",
+          "bytes": 11116,
+          "sha256": "sha256:57fc7fca403429ac143c3a62f2d97423d380d18ea5e9edb31490338c460647e1"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/nonnumericComparison.olean",
+          "bytes": 2125208,
+          "sha256": "sha256:9e82372a717953703986aee938c9ae7c375d5d20ebe0860efd4a5835d36914af"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/nonnumericComparison.log",
+          "bytes": 130,
+          "sha256": "sha256:ea099a163fbd173f1589590ee4d2ed7d310d9257d4245eb3025de4cc3cdf6017"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls",
+          "-o",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/nonnumericComparison.olean",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/nonnumericComparison.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedOwnerBindingTypes.refuses_nonnumericComparison": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "result": "Referencing transformed in its own initializer is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/forwardReference.json",
+          "bytes": 8731,
+          "sha256": "sha256:786afed76e2acd59e05b326c61e4513369b0908753deae2d7b39a9c625423e50"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/forwardReference.lean",
+          "bytes": 11106,
+          "sha256": "sha256:4dadac811c61a91b1e6bd3bf1362fd365d770fba61d702e3d61d96e3993fac04"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/forwardReference.olean",
+          "bytes": 2124008,
+          "sha256": "sha256:5cafa79291db314c691fa6b2d26bfee97232d5e6c89bf94a0860e06634c220c7"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/forwardReference.log",
+          "bytes": 126,
+          "sha256": "sha256:d52544b0a2876f0c01c7be24abcc1ff14a48c3f79d56f58a76637816341330e5"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls",
+          "-o",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/forwardReference.olean",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/forwardReference.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedOwnerBindingTypes.refuses_forwardReference": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "result": "An incompatible Bool parameter for boost is refused.",
+        "boundary": "This synthetic change reaches the type derivation independently of the original source grammar.",
+        "changed_projection": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/incompatibleSignature.json",
+          "bytes": 8722,
+          "sha256": "sha256:9b4f8fd4c406e67cfbde47ae35956e2d74b7600e2e7ba6284cecd40af4f9b568"
+        },
+        "source": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/incompatibleSignature.lean",
+          "bytes": 11107,
+          "sha256": "sha256:c17fbf80e1373ed773374368e97855ddbda14537741d62ce737d966fac3b96e6"
+        },
+        "object": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/incompatibleSignature.olean",
+          "bytes": 2124208,
+          "sha256": "sha256:f35b0b25d305c51fbf5f4813bf147c61d386c17ca5bae5f224c0ea545440082e"
+        },
+        "log": {
+          "path": "/private/tmp/geolean-w39-binding-typing.YT7ZRy/incompatibleSignature.log",
+          "bytes": 131,
+          "sha256": "sha256:c185325c9032af3d9683e1cb40f15d763eaaa9c844266097bff1168fcc1a7377"
+        },
+        "command": [
+          "/Users/grantboquet/.cache/scicert-proof-environments/macos-symbolic-902ec948e1/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-R",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls",
+          "-o",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/out/incompatibleSignature.olean",
+          "/private/tmp/geolean-w39-binding-typing.YT7ZRy/controls/incompatibleSignature.lean"
+        ],
+        "axioms": {
+          "GeoLean.W39PublishedOwnerBindingTypes.refuses_incompatibleSignature": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    ]
+  },
+  "remaining": [
+    "Supply the independently selected installed W39-LANG01-PUBLISH-INPUTS after IMPLEMENTATION-READY.",
+    "Verify GL-W06-HANDOFF and GL-W07-A01-HANDOFF against the exact candidate and check evidence and claim typing, imported calls and transport through the complete selected link.",
+    "Independently adopted DF01 inputs remain a distinct scientific requirement."
+  ],
+  "continuation": {
+    "task_id": "GL-W39-LANG01-CHANGE-25",
+    "source": "lean/GeoLean/Language/V1/ClaimSource.lean",
+    "subgoal": "Extend the checked lexical binding environment with the source-bound four original nominal evidence inputs. Check that the ordered invariance claim properties resolve its subject to transformed of type Separation, assumptions to AssumptionSet and evidence to Certificate. Preserve AssurancePlan and ValidationProtocol as separately typed inputs for the study.",
+    "expected": "Refuse a substituted nominal role, undeclared reference or cross-use of Certificate and AssumptionSet. Leave the imported statement judgment, study properties, linked nominal identity and installed authority open."
+  }
+}
