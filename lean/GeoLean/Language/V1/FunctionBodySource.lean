@@ -1,4 +1,5 @@
 import GeoLean.Language.V1.FunctionHeaderSource
+import GeoLean.Language.V1.CompilerNative
 
 /-! Match the original return record of the function after the first record.
 The independent grammar checks the original bytes, including parentheses and
@@ -58,5 +59,67 @@ def checkOriginalFollowingFunctionBody (limits : Limits) (bytes : List UInt8)
     (record : PositionedRecord) (header : PositionedFunctionHeader)
     (expected : PositionedFunctionBody) : Bool :=
   (grammarFollowingFunctionBody limits bytes record header expected).isSome
+
+structure OwnerFunctionTyping where
+  functionName : String
+  parameterType : String
+  returnType : String
+  deriving DecidableEq
+
+private def arithmeticOperator : String → Option CompilerNative.BinaryOp
+  | "+" => some .add
+  | "-" => some .sub
+  | "*" => some .mul
+  | "/" => some .div
+  | "^" => some .power
+  | _ => none
+
+/-- Lower only the exact scalar arithmetic used by the owner return bodies.
+The admitted field references are flattened to the source schema's names
+after checking the receiver. The native scalar checker supplies the types. -/
+private def lowerOwnerArithmetic (limits : Limits) (parameter : String) :
+    Nat → Expr → Option CompilerNative.Expr
+  | fuel + 1, .binary _ spelling left right => do
+    let operator ← arithmeticOperator spelling
+    let left ← lowerOwnerArithmetic limits parameter fuel left
+    let right ← lowerOwnerArithmetic limits parameter fuel right
+    return .binary operator left right
+  | _ + 1, .number _ text => do
+    let digits := utf8Bytes text
+    ensure (validUnsigned digits && digits.length ≤ limits.maxNumericDigits)
+    return .number digits
+  | _ + 1, .field _ (.name _ owner) member => do
+    ensure (owner == parameter)
+    return .name (utf8Bytes member)
+  | _, _ => none
+
+private def separationField (field : Parameter) : String × String :=
+  let .primitive _ annotation := field.annotation
+  (field.name, annotation)
+
+/-- Derive the result of a named-record or scalar return under the original
+owner schema. Numeric literals retain their exact source digits. The
+arithmetic check is a typing judgment with no evaluation premise. -/
+def deriveOwnerFunctionReturn (limits : Limits) (record : PositionedRecord)
+    (header : PositionedFunctionHeader) (body : PositionedFunctionBody) : Option OwnerFunctionTyping := do
+  let schema := record.members.map separationField
+  ensure (record.name == "Separation" && schema == [("time", "Rational"), ("space", "Rational")])
+  ensure (header.parameter.annotation.name == record.name)
+  let fields : List (List UInt8 × CompilerNative.Ty) :=
+    schema.map (fun entry => (utf8Bytes entry.1, .rational))
+  let infer (expression : Expr) := do
+    let scalar ← lowerOwnerArithmetic limits header.parameter.name limits.maxDepth expression
+    CompilerNative.inferIn fields scalar
+  let result ← match body.statement.value with
+    | .record _ locations names values => do
+      ensure (names == schema.map Prod.fst && locations.length == names.length)
+      let inferred ← values.mapM infer
+      ensure (inferred == [.rational, .rational])
+      pure record.name
+    | expression => do
+      let .rational ← infer expression | none
+      pure "Rational"
+  ensure (result == header.result.name)
+  return ⟨header.name, header.parameter.annotation.name, result⟩
 
 end GeoLean.Language.V1.FunctionBodySource
