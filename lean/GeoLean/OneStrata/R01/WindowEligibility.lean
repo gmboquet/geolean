@@ -1,4 +1,4 @@
-import GeoLean.Wire.Fields
+import Mathlib.Algebra.Order.Field.Rat
 
 /-! Applicability of the full-window likelihood comparison to the source branch
 that admits sequence positions to the age-depth blocks. An authenticated trace

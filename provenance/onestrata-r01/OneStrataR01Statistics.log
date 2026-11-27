@@ -1,0 +1,34 @@
+'GeoLean.OneStrata.R01.GaussianScore.gaussianPDFReal_from_standard_deviation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.GaussianScore.density_integral_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.GaussianScore.density_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.GaussianScore.shifted_exponential_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.GaussianScore.expected_log_gain_against_truth_nonpositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.GaussianScore.paired_gain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.StudyDecision.minimumVerdict_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.StudyDecision.minimumVerdict_straddles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.StudyDecision.failure_rate_with_unresolved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.StudyDecision.zero_failure_design_5_percent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.Richness.differenceContribution_eq_indicator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.Richness.closed_singleton_and_half_open_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.Richness.overlapsStage_iff_common_age' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.Richness.stageRichness_same_taxon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStrataStatisticsControls.confidence_bound_crossing_cutoff_is_inconclusive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneStrataStatisticsControls.stage_keeps_boundary_and_counts_each_taxon_once' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

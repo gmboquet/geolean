@@ -1,0 +1,40 @@
+{
+  "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+  "supplemental_local_mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "supplemental_cache_approved_environment": false,
+  "modules": 10,
+  "results": [
+    {
+      "fixture": "tests/lean/accept/OneStrataR01ProducerReadout.lean",
+      "named_audits": 17,
+      "log_sha256": "sha256:42f31d34e9e29772cefd11cb50ee96d664f110ff7ad6f6d6ef24f79df37bd0a4",
+      "log_path": "provenance/onestrata-r01/OneStrataR01ProducerReadout.log",
+      "fixture_sha256": "sha256:15724ed1d6b4cee763227181f6dfdcaf82357d7e7b3c0105c4c24f8f37073c0d"
+    },
+    {
+      "fixture": "tests/lean/accept/OneStrataR01Statistics.lean",
+      "named_audits": 16,
+      "log_sha256": "sha256:94309f182a7aa105e081fa152f51565df912bb082228ecafa2beaba6284040a6",
+      "log_path": "provenance/onestrata-r01/OneStrataR01Statistics.log",
+      "fixture_sha256": "sha256:c3b5da230ca892ac13540703b0520b796166f6e12c7f26322ffec2b91916423c"
+    }
+  ],
+  "task_id": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "source_revision": "a18fad384db96cc501fbea6d2e6cde0c1f2d8579",
+  "parent_revision": "6909e3a45359769857a472cf36fffdb0b375e85c",
+  "status": "SCOPED_SOURCE_INTEGRATION_CHECKED",
+  "candidate_request_bound": false,
+  "source_files": {
+    "lean/GeoLean/OneStrata/Richness.lean": "sha256:a5fd8fd5744fe910c959f7f0adc97a307b8cc01fb04d2578b65a21cfec113e75",
+    "lean/GeoLean/OneStrata/R01/StudyDecision.lean": "sha256:8884764d1ec7bf6c2c1c0b4de9e395942fc335dac25352399aa898da01e941eb",
+    "lean/GeoLean/OneStrata/R01/GaussianScore.lean": "sha256:24efacb9d41d952019cc89238bd81ca2c42b5a772ed0c84c8da5ed041d58c40a",
+    "lean/GeoLean/OneStrata/R01/MonotonePath.lean": "sha256:f489db248fb602fba917e32998afe97ff5a32d9ffa374d42a7520ae6f0400f8d",
+    "lean/GeoLean/OneStrata/R01/ProducerReadout.lean": "sha256:f73c2a51f65dd45a2d2b5d1522dd5e5d8f9fbe0bb97f27cc59229a0a041b0996",
+    "lean/GeoLean/OneStrata/R01/TransitionPath.lean": "sha256:046aadaa4a9b5c93839d9814285e46cb6f5941aa4155e4af00c5b4571726baab",
+    "lean/GeoLean/OneStrata/R01/ScoreFusion.lean": "sha256:c2891397ba12fb20e24b2801b90b6bc898f8ba14a441b5b4d1b39bd5679d1c31",
+    "lean/GeoLean/OneStrata/R01/WindowEligibility.lean": "sha256:5a629564c6a1e8c6bc05f7766590893544d7480d9bd0a86b9529ca0f53001e86",
+    "lean/GeoLean/OneStrata/R01/IntervalReadout.lean": "sha256:c1dc04bc4cb7d89bf360fe6b90b76687c9dea979388d1e38007d3ce52df151b1",
+    "lean/GeoLean/OneStrata/R01/LinearAgePrior.lean": "sha256:081dd7586ef92da44fed6ef87babc124a060c63e16f0f33a0185b3898ef199c1"
+  }
+}

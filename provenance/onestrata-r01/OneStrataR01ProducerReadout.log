@@ -1,0 +1,39 @@
+'GeoLean.OneStrata.R01.ScoreFusion.weight_eq_exp_of_fused_logit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.ScoreFusion.sum_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.ScoreFusion.probability_no_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.TransitionPath.partition_eq_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.TransitionPath.forward_orderKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.TransitionPath.rateBandKernel_eq_zero_of_elapsed_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.LinearAgePrior.referenceAge_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.LinearAgePrior.clampedReferenceAge_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.LinearAgePrior.centered_gaussian_log_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.LinearAgePrior.stale_prior_can_change_bin_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.ProducerReadout.anchoredBand_mass_of_selected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.ProducerReadout.anchoredBand_mass_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.ProducerReadout.anchoredBand_below_nominal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.ProducerReadout.anchoredBand_inside_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneStrataProducerReadoutControls.equal_weight_cut_changes_reported_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneStrataProducerReadoutControls.center_requires_separate_anchor_check' depends on axioms: [propext]
+'OneStrataProducerReadoutControls.hard_anchor_can_reduce_reported_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
