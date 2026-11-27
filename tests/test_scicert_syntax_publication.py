@@ -97,7 +97,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
             first_function_header=False, first_function_body=False, second_function=False,
             first_typed_let=False, call_let=False, equality_let=False, conjunction_let=False,
             evidence_inputs=False, claim=False, study=False, provider_enum=False, provider_records=False,
-            provider_functions=False, provider_links=False, symbol_lock=False):
+            provider_functions=False, provider_links=False, symbol_lock=False, linked_claim=False):
     raw = canonical({**marker, "roles": {name: ingress._index(data) for name, data in files.items()}})
     originals = {raw_digest(content): content for content in files.values()}
     originals.update(override or {})
@@ -109,6 +109,7 @@ def prepare(marker, files, *, override=None, request=None, first_record=False,
         equality_let=equality_let, conjunction_let=conjunction_let, evidence_inputs=evidence_inputs,
         claim=claim, study=study, provider_enum=provider_enum, provider_records=provider_records,
         provider_functions=provider_functions, provider_links=provider_links, symbol_lock=symbol_lock,
+        linked_claim=linked_claim,
     )
 
 
@@ -1154,3 +1155,60 @@ def test_symbol_lock_refuses_a_missing_owner_row(publication):
     _select_fixture_lock(marker, files, lock)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_SYMBOL_LOCK"):
         prepare(marker, files, symbol_lock=True)
+
+
+def with_local_projected_linked_claim(marker, files):
+    """Project only the three linked claim call sites in a synthetic v2 fixture."""
+    with_local_complete_symbol_lock(marker, files)
+    marker["format"] = ingress.LINKED_PUBLICATION
+    lock = json.loads(files["module_lock"])
+    provider_row, _owner_row = lock["modules"]
+    provider_symbols = lock["symbols"][:6]
+    provider = {
+        "language": "1.0",
+        **{key: provider_row[key] for key in ("name", "version", "source_sha256")},
+        "declarations": [
+            {"kind": row["kind"], "fields": {"name": row["original_name"]}, "span": row["span"]}
+            for row in provider_symbols
+        ],
+    }
+    files["provider_positioned_ast"] = canonical(provider)
+    linked = json.loads(files["positioned_ast"])
+    linked["declarations"] = [
+        {"kind": row["kind"], "fields": {"name": row["linked_name"]}, "span": row["span"]}
+        for row in provider_symbols
+    ] + linked["declarations"][1:]
+    statement = linked["declarations"][-2]["fields"]["members"][2]["fields"]["value"]
+    calls = [statement, *(entry["fields"]["value"] for entry in statement["fields"]["arguments"])]
+    targets = {row["original_name"]: row["linked_name"] for row in provider_symbols}
+    for call, exported in zip(calls, ("and", "equal", "less"), strict=True):
+        original = call["fields"]["callee"]
+        call["fields"]["callee"] = {
+            "kind": "name", "fields": {"name": targets[exported]}, "span": original["span"],
+        }
+    files["linked_positioned_ast"] = canonical(linked)
+    lock["linked_ast_sha256"] = raw_digest(files["linked_positioned_ast"])
+    _select_fixture_lock(marker, files, lock)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2-linked-claim"])
+def test_linked_claim_preparation_uses_the_exact_selected_v2_bytes(publication):
+    marker, files = publication
+    with_local_projected_linked_claim(marker, files)
+    result, lean, originals = prepare(marker, files, linked_claim=True)
+    assert result["format"] == ingress.LINKED_CLAIM_RESULT
+    assert result["publication_format"] == ingress.LINKED_PUBLICATION
+    linked = json.loads(files["linked_positioned_ast"])["declarations"][-2]
+    assert result["expected_linked_claim"] == {**linked["fields"], "span": linked["span"]}
+    assert result["roles"]["linked_positioned_ast"]["sha256"] == json.loads(files["module_lock"])["linked_ast_sha256"]
+    assert originals[raw_digest(files["linked_positioned_ast"])] == files["linked_positioned_ast"]
+    assert b"checkOriginalW39LinkedClaim defaultLimits providerBytes original packet" in lean
+    assert result["kernel_checked"] is result["full_module_lock_linking_established"] is False
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v1-only"])
+def test_linked_claim_preparation_requires_a_v2_projection(publication):
+    marker, files = publication
+    with_local_complete_symbol_lock(marker, files)
+    with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_LINKED_CLAIM"):
+        prepare(marker, files, linked_claim=True)

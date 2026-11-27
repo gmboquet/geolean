@@ -86,7 +86,7 @@ the existing module resolver for the three source-qualified claim calls. -/
 open ModulesNative (ModuleNode Packet Symbol Valid baseLinkedName graphNodesValid resolveExport)
 open ImportSource (checkOriginalImports)
 open EvidenceInputSource (PositionedEvidenceInput PositionedRelativityPrefix)
-open ClaimSource (PositionedScientificBlock grammarOriginalClaim)
+open ClaimSource (PositionedScientificBlock PositionedScientificProperty grammarOriginalClaim)
 open StudySource (grammarOriginalStudy)
 
 structure PositionedLogicProvider where
@@ -174,6 +174,50 @@ def checkOriginalW39SymbolLock (limits : Limits) (providerBytes ownerBytes : Lis
     let occupied := (ownerTokens ++ providerTokens).filterMap sourceWord
     ensure (packet.namingOrder == [1, 0])
     ensure (Valid { packet with initialOccupied := occupied })
+  checked.isSome
+
+private def linkedClaimCallee (nodes : List ModuleNode) (name : String) : Expr → Option Expr
+  | .field location (.name _ "logic") exported => do
+      ensure (exported == name)
+      let target ← resolveExport nodes 1 "logic" name
+      pure (.name location target)
+  | _ => none
+
+private def linkedClaimComparison (nodes : List ModuleNode) (name : String) : Expr → Option Expr
+  | .call location callee [leftSpan, rightSpan] [none, none] [left, right] => do
+      let target ← linkedClaimCallee nodes name callee
+      pure (.call location target [leftSpan, rightSpan] [none, none] [left, right])
+  | _ => none
+
+private def linkedClaimStatement (nodes : List ModuleNode) : Expr → Option Expr
+  | .call location callee [leftSpan, rightSpan] [none, none] [left, right] => do
+      let target ← linkedClaimCallee nodes "and" callee
+      let equal ← linkedClaimComparison nodes "equal" left
+      let less ← linkedClaimComparison nodes "less" right
+      pure (.call location target [leftSpan, rightSpan] [none, none] [equal, less])
+  | _ => none
+
+private def sameScientificProperty (pair : PositionedScientificProperty × PositionedScientificProperty) : Bool :=
+  let (expected, supplied) := pair
+  expected.name == supplied.name && expected.location == supplied.location &&
+    decide (expected.value = supplied.value)
+
+/-- The projected claim preserves its declaration and property positions,
+every argument and all nested expression structure except the three selected
+qualified callee rewrites. The host admits the linked bytes under the lock
+digest before supplying the positioned projection. -/
+def checkOriginalW39LinkedClaim (limits : Limits) (providerBytes ownerBytes : List UInt8)
+    (packet : Packet) (provider : PositionedLogicProvider)
+    (earlier : PositionedRelativityPrefix) (inputs : List PositionedEvidenceInput)
+    (claim study linkedClaim : PositionedScientificBlock) : Bool :=
+  let checked := do
+    ensure (checkOriginalW39SymbolLock limits providerBytes ownerBytes packet provider earlier inputs claim study)
+    let [kind, subject, statement, assumptions, evidence] := claim.members | none
+    let linked ← linkedClaimStatement packet.nodes statement.value
+    ensure (linkedClaim.name == claim.name && linkedClaim.location == claim.location)
+    let expected := [kind, subject, { statement with value := linked }, assumptions, evidence]
+    ensure (expected.length == linkedClaim.members.length)
+    ensure ((expected.zip linkedClaim.members).all sameScientificProperty)
   checked.isSome
 
 end GeoLean.Language.V1.ProviderFunctionSource
