@@ -1,0 +1,754 @@
+{
+  "format": "geolean-scoped-formal-handoff/1",
+  "task": "GL-W46-A02-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W46-A02",
+  "status": "SCOPED_CONDITIONAL_FORMAL_ARTIFACT",
+  "candidate_revision": "a6dabcf4497b4d8111fe34a93e6288fd86b49447",
+  "wire_contracts": [
+    "geolean-shared-systematic-consistency/1",
+    "geolean-shared-systematic-consistency-result/1"
+  ],
+  "subject": "Exact required-world family and original readings under one selected common instrument-bias interval per world. Preserve the registered world and reading order, decisive endpoint sources, and absent originals. One strictly contradictory world determines the family. A favorable result requires every world and reading to be available and compatible.",
+  "prepared_scicert_input": {
+    "ready": {
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/W46-A02-READY.json",
+      "bytes": 2909,
+      "sha256": "sha256:379c49c9f58955e7e22a3871628661a2da0e6d1e3e4ec188fa948418319f63e0",
+      "revision": "59063707684810c18c4858e52233fc90f9439978"
+    },
+    "archive": {
+      "revision": "02815a53fa4cdabddd93d66a5fd4542e50c0b35b",
+      "path": "tests/fixtures/w46_shared_systematic_originals.zip",
+      "bytes": 27225,
+      "sha256": "sha256:7a2bbd54f0434451a3033edf32c69a476448e161f367de51ace8047bbcdf730e"
+    },
+    "cases": {
+      "compatible": {
+        "request": {
+          "path": "compatible/request.json",
+          "bytes": 996,
+          "sha256": "sha256:c8fdfef3704b0f350c45ce2e9ebbea67b80baa660bd2ce54401a0d74e7477ee1"
+        },
+        "report": {
+          "path": "compatible/report.json",
+          "bytes": 640,
+          "sha256": "sha256:9e306888493f0d5eed739602742bd260913ee4e858275540daf7b00d8bfbb458"
+        }
+      },
+      "contradiction": {
+        "request": {
+          "path": "contradiction/request.json",
+          "bytes": 2860,
+          "sha256": "sha256:54a3da57f33b28c2998cacba359f7a719cdb36a22a299c3317572b6482dc3f8b"
+        },
+        "report": {
+          "path": "contradiction/report.json",
+          "bytes": 1391,
+          "sha256": "sha256:71b90bd9e85750fbdc2a5a3c7a818ee3ca8619b3feb971085ca07d3dfaa2189d"
+        }
+      },
+      "open": {
+        "request": {
+          "path": "open/request.json",
+          "bytes": 1705,
+          "sha256": "sha256:85d98d9745617c1b7ad0d7c6cfc1b284c894f63dcf2d428fbf00fa119e7eec0e"
+        },
+        "report": {
+          "path": "open/report.json",
+          "bytes": 869,
+          "sha256": "sha256:664c3675becfd052f68beb426dc346edd383906e356ec9606a8bad1f5bc167a2"
+        }
+      }
+    },
+    "matched_positive_replay_member_root": "historical-positive/tests/fixtures/shared_systematic_consistency/",
+    "matched_positive_replay_members": 24,
+    "matched_negative_replay_member_root": "historical-negative/tests/fixtures/shared_systematic_consistency/",
+    "matched_negative_replay_members": 46,
+    "availability_policy": "Keep the original registered absent observations and world absent from the available replay set. The archived bytes are retained for controls."
+  },
+  "formal_statements": {
+    "original_documents": {
+      "declaration": "GeoLean.Validation.SharedBiasSource.Certificate.original_documents",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "kernel_statement": "GeoLean.Validation.SharedBiasSource.Certificate.original_documents\n  {originals : GeoLean.Validation.SharedBiasSource.Originals} {pins : GeoLean.Validation.SharedBiasSource.Pins}\n  {approved : GeoLean.Validation.SharedBiasSource.Request} {limits : GeoLean.Wire.Limits} {bits : ℕ}\n  (checked : GeoLean.Validation.SharedBiasSource.Certificate originals pins approved limits bits) :\n  GeoLean.Validation.SharedBiasOriginals.OriginalDocument (GeoLean.Validation.SharedBiasSource.decodeRequest bits)\n      originals.request limits approved ∧\n    GeoLean.Validation.SharedBiasOriginals.OriginalDocument (GeoLean.Validation.SharedBiasSource.decodeReport bits)\n      originals.report limits ↑checked.report",
+      "origin": "GeoLean.Validation.SharedBiasSource"
+    },
+    "contradictory_original": {
+      "declaration": "GeoLean.Validation.SharedBiasSource.Certificate.contradictory_original",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "kernel_statement": "GeoLean.Validation.SharedBiasSource.Certificate.contradictory_original\n  {originals : GeoLean.Validation.SharedBiasSource.Originals} {pins : GeoLean.Validation.SharedBiasSource.Pins}\n  {approved : GeoLean.Validation.SharedBiasSource.Request} {limits : GeoLean.Wire.Limits} {bits : ℕ}\n  (checked : GeoLean.Validation.SharedBiasSource.Certificate originals pins approved limits bits)\n  (rejected : (↑checked.report).decision = GeoLean.Validation.SharedBiasWorld.Outcome.contradictory) :\n  ∃ result ∈ (↑checked.report).worlds, result.outcome = GeoLean.Validation.SharedBiasWorld.Outcome.contradictory",
+      "origin": "GeoLean.Validation.SharedBiasSource"
+    },
+    "complete_roster_compatible": {
+      "declaration": "GeoLean.Validation.SharedBiasPortfolio.decision_compatible_iff",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "kernel_statement": "GeoLean.Validation.SharedBiasPortfolio.decision_compatible_iff\n  (worlds : List GeoLean.Validation.SharedBiasPortfolio.World) :\n  GeoLean.Validation.SharedBiasPortfolio.decision worlds =\n      GeoLean.Validation.SharedBiasWorld.Outcome.conditionalCompatible ↔\n    0 < worlds.length ∧\n      ∀ world ∈ worlds, world.outcome = GeoLean.Validation.SharedBiasWorld.Outcome.conditionalCompatible",
+      "origin": "GeoLean.Validation.SharedBiasPortfolio"
+    },
+    "conditional_common_bias": {
+      "declaration": "GeoLean.Validation.SharedBiasWorld.Certificate.compatible",
+      "axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "kernel_statement": "GeoLean.Validation.SharedBiasWorld.Certificate.compatible {registered : GeoLean.Validation.SharedBiasWorld.Registration}\n  {slots : List GeoLean.Validation.SharedBiasWorld.Slot}\n  (checked : GeoLean.Validation.SharedBiasWorld.Certificate registered slots)\n  (verified :\n    (GeoLean.Validation.SharedBiasWorld.report registered slots).outcome =\n      GeoLean.Validation.SharedBiasWorld.Outcome.conditionalCompatible) :\n  GeoLean.Validation.SharedBiasWorld.missing slots = [] ∧\n    ∃ bias ∈ GeoLean.Validation.SharedSystematicConsistency.realBand registered.calibration.band,\n      ∀ row ∈ List.map Prod.snd (GeoLean.Validation.SharedBiasWorld.known slots), row.Supports bias",
+      "origin": "GeoLean.Validation.SharedBiasWorld"
+    }
+  },
+  "real_use_premises": [
+    "Independently selected and adopted candidate, required world roster and exact world, physical support and calibration/validation partition.",
+    "Authenticated original calibration limits, common instrument group and unit identity. Adopted original signed measurements and commensurate original predictions per registered reading slot, independent residual bounds and explicit missingness.",
+    "Independently approved field scope and custody evidence. A current compatible replay must consume the exact adopted original packets and preserve their conditional scientific premises."
+  ],
+  "observed_linux_replay": {
+    "archive": {
+      "bytes": 2730277,
+      "path": "release/formal-handoffs/GL-W46-A02/linux-synthetic-shared-bias-evidence.tar.gz",
+      "sha256": "sha256:014e98aac6a6baf6580e2eb77b439d2cedc9859ee1a28fdcbf6e7029605f7777"
+    },
+    "verified_archive_members": 174,
+    "archive_member_inventory": {
+      "path": "release/formal-handoffs/GL-W46-A02/linux-synthetic-shared-bias-status.json",
+      "bytes": 151523,
+      "sha256": "sha256:cd638e55a703a0cccfd679563d26f2a1196c5b7a9228872b179cbdc2cecc10f4",
+      "metadata_revision": "cd379696a93272e1effe4ea0937b00742bec9f04"
+    },
+    "receipt": {
+      "bytes": 69436,
+      "path": "output/receipt.json",
+      "sha256": "sha256:2dbe8e9b1851dce474bf754ad303f230b219768d12de52e89070103d25c2589d"
+    },
+    "environment": {
+      "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+      "machine": "aarch64",
+      "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+      "offline": {
+        "interfaces": [
+          "lo"
+        ],
+        "namespace": "net:[4026532350]",
+        "route_tables": {
+          "-4": "",
+          "-6": ""
+        }
+      },
+      "system": "Linux"
+    },
+    "approved_environment_handoff": {
+      "artifact_revision": "e3123d3a21695d845471cfe728f5b564afc36c39",
+      "bytes": 17378,
+      "completion_revision": "e3123d3a21695d845471cfe728f5b564afc36c39",
+      "path": "release/formal-handoffs/GL-ENV-LINUX/linux-environment-handoff.json",
+      "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794",
+      "task": "GL-ENV-LINUX-HANDOFF"
+    },
+    "source_and_object": {
+      "object": {
+        "bytes": 1255432,
+        "path": "output/SharedBiasSource-owned.olean",
+        "sha256": "sha256:1105058970881b283a14112d4c896637a85c2cd540ca67ee71440226e47119ca"
+      },
+      "run": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-a02.Z74FQQCc/source/lean",
+          "-o",
+          "/var/tmp/geolean-w46-a02.Z74FQQCc/source/.lake/build/lib/lean/GeoLean/Validation/SharedBiasSource.olean",
+          "/var/tmp/geolean-w46-a02.Z74FQQCc/source/lean/GeoLean/Validation/SharedBiasSource.lean"
+        ],
+        "cwd": "source",
+        "exit_code": 0,
+        "log": {
+          "bytes": 264,
+          "path": "output/SharedBiasSource-build.log",
+          "sha256": "sha256:ccc3f66dc92e746687b31e23573541d262574b446afd187c59e5a11a24570ea4"
+        }
+      },
+      "source": {
+        "bytes": 11135,
+        "path": "source/lean/GeoLean/Validation/SharedBiasSource.lean",
+        "sha256": "sha256:c550f8603cba588b020319b3cff09ba3d7d8fafa1470c0c80fd158cff1094f72"
+      }
+    },
+    "original_fixture_pair": {
+      "negative": {
+        "source": {
+          "bytes": 18492,
+          "path": "historical-negative/tests/lean/accept/SharedBiasSource.lean",
+          "sha256": "sha256:8593ff4dc8d803ad972367187a92af573a2daa33d5574e503410fc8cdd66c947"
+        },
+        "object": {
+          "bytes": 438496,
+          "path": "output/SharedBiasNegative.olean",
+          "sha256": "sha256:5ec6ce81c0a3ec8130152d216d894f00d1dd9955cb9e6ea5522adf6bf36199aa"
+        },
+        "run": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "--root=/var/tmp/geolean-w46-a02.Z74FQQCc/historical-negative",
+            "-o",
+            "/var/tmp/geolean-w46-a02.Z74FQQCc/output/SharedBiasNegative.olean",
+            "/var/tmp/geolean-w46-a02.Z74FQQCc/historical-negative/tests/lean/accept/SharedBiasSource.lean"
+          ],
+          "cwd": "source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 130,
+            "path": "output/negative-fixture.log",
+            "sha256": "sha256:8f996bfc23557078e8c1a7797d2f9dd94f7a37322fcfd404c002953f3e25c218"
+          }
+        },
+        "axioms": {
+          "GeoLean.SharedBiasSourceFixture.touching_readings_force_exact_bias": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "positive_guards": [
+          "#guard accepts contradictionInput contradictionSelection .contradictory [.contradictory, .conditionalCompatible, .openOutcome]",
+          "#guard accepts compatibleInput compatibleSelection .conditionalCompatible [.conditionalCompatible]",
+          "#guard accepts unresolvedInput unresolvedSelection .openOutcome [.conditionalCompatible, .openOutcome]",
+          "#guard exactProjection"
+        ]
+      },
+      "positive": {
+        "source": {
+          "bytes": 9737,
+          "path": "historical-positive/tests/lean/accept/SharedBiasSource.lean",
+          "sha256": "sha256:11e26f942c8fbefa12621ca95c95d8a6d8ff1eba160296c5eae6f122d5e80151"
+        },
+        "object": {
+          "bytes": 391344,
+          "path": "output/SharedBiasPositive.olean",
+          "sha256": "sha256:60b13fe039cc9b4d77ab10d485de4f02ff2f9eb429e7970bf32222ffbc3b0151"
+        },
+        "run": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "--root=/var/tmp/geolean-w46-a02.Z74FQQCc/historical-positive",
+            "-o",
+            "/var/tmp/geolean-w46-a02.Z74FQQCc/output/SharedBiasPositive.olean",
+            "/var/tmp/geolean-w46-a02.Z74FQQCc/historical-positive/tests/lean/accept/SharedBiasSource.lean"
+          ],
+          "cwd": "source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 130,
+            "path": "output/positive-fixture.log",
+            "sha256": "sha256:8f996bfc23557078e8c1a7797d2f9dd94f7a37322fcfd404c002953f3e25c218"
+          }
+        },
+        "axioms": {
+          "GeoLean.SharedBiasSourceFixture.touching_readings_force_exact_bias": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "positive_guards": [
+          "#guard accepts contradictionInput contradictionSelection .contradictory [.contradictory, .conditionalCompatible, .openOutcome]",
+          "#guard accepts compatibleInput compatibleSelection .conditionalCompatible [.conditionalCompatible]",
+          "#guard accepts unresolvedInput unresolvedSelection .openOutcome [.conditionalCompatible, .openOutcome]",
+          "#guard exactProjection"
+        ]
+      }
+    },
+    "typed_refusals": {
+      "dropped-absent-reading": ".worldReportMismatch",
+      "dropped-world-report": ".worldReportMismatch",
+      "duplicate-world": "(.portfolioRejected .duplicateWorld)",
+      "foreign-calibration": "(.worldRejected (.readingRejected .dependenceMismatch))",
+      "foreign-unit": "(.worldRejected (.readingRejected .scopeMismatch))",
+      "foreign-world-original": "(.worldRejected .contextMismatch)",
+      "forged-compatible-family": ".decisionMismatch",
+      "inverted-residual": "(.worldRejected (.readingRejected .invertedInterval))",
+      "late-prediction-substitution": "(.worldRejected (.readingRejected .originalMismatch))",
+      "malformed-report": ".reportRejected",
+      "new-bias-with-old-calibration": "(.portfolioRejected .rosterMismatch)",
+      "omitted-reading-slot": "(.worldRejected .readingCountMismatch)",
+      "omitted-world-slot": ".worldCountMismatch",
+      "retargeted-report": ".requestReferenceMismatch",
+      "vacuous-family": "(.portfolioRejected .emptyRoster)",
+      "wrong-decisive-reading": ".worldReportMismatch"
+    },
+    "method_audit": {
+      "source": {
+        "bytes": 5375,
+        "path": "output/shared-bias-originsOrigin.lean",
+        "sha256": "sha256:655d40d02d876c124af4457666942810158aece5fbef4ef290caff6e9f85fcc0"
+      },
+      "object": {
+        "bytes": 189184,
+        "path": "output/shared-bias-originsOrigin.olean",
+        "sha256": "sha256:1ebca204e3823603456a0a5df6a22579df704712442e9d7b37bce42d8972b6a9"
+      },
+      "run": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w46-a02.Z74FQQCc/output",
+          "-o",
+          "/var/tmp/geolean-w46-a02.Z74FQQCc/output/shared-bias-originsOrigin.olean",
+          "/var/tmp/geolean-w46-a02.Z74FQQCc/output/shared-bias-originsOrigin.lean"
+        ],
+        "cwd": "source",
+        "exit_code": 0,
+        "log": {
+          "bytes": 1034136,
+          "path": "output/shared-bias-origins.log",
+          "sha256": "sha256:2d99fa7f7d53d6e38918a5b3263d41c575605428c3dec4e57c25d16e3b5d9abf"
+        }
+      },
+      "resolved_imports": {
+        "bytes": 2636144,
+        "path": "output/shared-bias-origins-imports.json",
+        "sha256": "sha256:55d5629db0d856f98a3fafc1637073ab06d2d9e65026d05ee941b4421d291871"
+      }
+    },
+    "method_audit_declarations": [
+      "GeoLean.Validation.SharedBiasIntersection.commonBias_iff",
+      "GeoLean.Validation.SharedBiasIntersection.contradiction_iff",
+      "GeoLean.Validation.SharedBiasIntersection.feasible_iff",
+      "GeoLean.Validation.SharedBiasIntersection.mem_intersect",
+      "GeoLean.Validation.SharedBiasOriginals.CalibrationCertificate.original_document",
+      "GeoLean.Validation.SharedBiasOriginals.ReadingCertificate.original_documents",
+      "GeoLean.Validation.SharedBiasPortfolio.Certificate.selected_world",
+      "GeoLean.Validation.SharedBiasPortfolio.decision_compatible_iff",
+      "GeoLean.Validation.SharedBiasPortfolio.decision_contradictory_iff",
+      "GeoLean.Validation.SharedBiasSource.Certificate.contradictory_original",
+      "GeoLean.Validation.SharedBiasSource.Certificate.original_documents",
+      "GeoLean.Validation.SharedBiasWitness.conflicting_pair",
+      "GeoLean.Validation.SharedBiasWitness.selected_band",
+      "GeoLean.Validation.SharedBiasWitness.selected_originals",
+      "GeoLean.Validation.SharedBiasWorld.Certificate.compatible",
+      "GeoLean.Validation.SharedBiasWorld.Certificate.contradiction",
+      "GeoLean.Validation.SharedBiasWorld.outcome_open_iff",
+      "GeoLean.Validation.SharedBiasWorldSource.Certificate.retained_reading",
+      "GeoLean.Validation.SharedSystematicConsistency.Reading.permitted_iff",
+      "GeoLean.Validation.SharedSystematicConsistency.Reading.permitted_ordered"
+    ],
+    "checked_original_findings": {
+      "compatible": {
+        "decision": "conditional-compatible",
+        "independent_worlds": [
+          {
+            "decision": "conditional-compatible",
+            "missing": [],
+            "projected_bias": {
+              "band": {
+                "lower": "1/1",
+                "upper": "1/1"
+              },
+              "lower_source": {
+                "bytes": 669,
+                "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+              },
+              "upper_source": {
+                "bytes": 669,
+                "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+              }
+            },
+            "reading_intervals": [
+              {
+                "band": [
+                  "1/1",
+                  "2/1"
+                ],
+                "reading": {
+                  "bytes": 669,
+                  "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+                }
+              },
+              {
+                "band": [
+                  "0/1",
+                  "1/1"
+                ],
+                "reading": {
+                  "bytes": 669,
+                  "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+                }
+              }
+            ],
+            "world": {
+              "bytes": 89,
+              "sha256": "sha256:509709b4bcbe1d282ea08c24f256353dd58da889d298125331167d613e4ba3f8"
+            }
+          }
+        ]
+      },
+      "contradiction": {
+        "decision": "contradictory",
+        "independent_worlds": [
+          {
+            "decision": "contradictory",
+            "missing": [
+              {
+                "bytes": 668,
+                "sha256": "sha256:a56bf26cbb1af0d4589b0eed2aaf76cae84be1bb152c52fd678dd2d7a6f72462"
+              }
+            ],
+            "projected_bias": {
+              "band": {
+                "lower": "1/1",
+                "upper": "0/1"
+              },
+              "lower_source": {
+                "bytes": 669,
+                "sha256": "sha256:4c421ab52d355b0507028df3893b51c2794bcb375820586b4ae302f8d35a659e"
+              },
+              "upper_source": {
+                "bytes": 668,
+                "sha256": "sha256:4e64dcf7a31377090df43a78d0d64dfe373c242b76eed3718855d3e8425c7135"
+              }
+            },
+            "reading_intervals": [
+              {
+                "band": [
+                  "1/1",
+                  "3/1"
+                ],
+                "reading": {
+                  "bytes": 669,
+                  "sha256": "sha256:4c421ab52d355b0507028df3893b51c2794bcb375820586b4ae302f8d35a659e"
+                }
+              },
+              {
+                "band": [
+                  "-2/1",
+                  "0/1"
+                ],
+                "reading": {
+                  "bytes": 668,
+                  "sha256": "sha256:4e64dcf7a31377090df43a78d0d64dfe373c242b76eed3718855d3e8425c7135"
+                }
+              }
+            ],
+            "world": {
+              "bytes": 89,
+              "sha256": "sha256:a6c901b9411083e209d7560e25d3c489c0e3fc19f509618da6fa782c81436d64"
+            }
+          },
+          {
+            "decision": "conditional-compatible",
+            "missing": [],
+            "projected_bias": {
+              "band": {
+                "lower": "1/1",
+                "upper": "1/1"
+              },
+              "lower_source": {
+                "bytes": 669,
+                "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+              },
+              "upper_source": {
+                "bytes": 669,
+                "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+              }
+            },
+            "reading_intervals": [
+              {
+                "band": [
+                  "1/1",
+                  "2/1"
+                ],
+                "reading": {
+                  "bytes": 669,
+                  "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+                }
+              },
+              {
+                "band": [
+                  "0/1",
+                  "1/1"
+                ],
+                "reading": {
+                  "bytes": 669,
+                  "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+                }
+              }
+            ],
+            "world": {
+              "bytes": 89,
+              "sha256": "sha256:509709b4bcbe1d282ea08c24f256353dd58da889d298125331167d613e4ba3f8"
+            }
+          },
+          {
+            "decision": "open",
+            "missing": [
+              {
+                "bytes": 669,
+                "sha256": "sha256:5fd6fb2d4a6d800dd7578cfdd0510a600c3129f6a7fccd10ef1429a702402263"
+              }
+            ],
+            "projected_bias": null,
+            "reading_intervals": [],
+            "world": {
+              "bytes": 92,
+              "sha256": "sha256:f895a397c259fc41e445b88e61396bd58776e2bd6c9387e1662c3cbb492964c6"
+            }
+          }
+        ]
+      },
+      "open": {
+        "decision": "open",
+        "independent_worlds": [
+          {
+            "decision": "conditional-compatible",
+            "missing": [],
+            "projected_bias": {
+              "band": {
+                "lower": "1/1",
+                "upper": "1/1"
+              },
+              "lower_source": {
+                "bytes": 669,
+                "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+              },
+              "upper_source": {
+                "bytes": 669,
+                "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+              }
+            },
+            "reading_intervals": [
+              {
+                "band": [
+                  "1/1",
+                  "2/1"
+                ],
+                "reading": {
+                  "bytes": 669,
+                  "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+                }
+              },
+              {
+                "band": [
+                  "0/1",
+                  "1/1"
+                ],
+                "reading": {
+                  "bytes": 669,
+                  "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+                }
+              }
+            ],
+            "world": {
+              "bytes": 89,
+              "sha256": "sha256:509709b4bcbe1d282ea08c24f256353dd58da889d298125331167d613e4ba3f8"
+            }
+          },
+          {
+            "decision": "open",
+            "missing": [
+              {
+                "bytes": 669,
+                "sha256": "sha256:5fd6fb2d4a6d800dd7578cfdd0510a600c3129f6a7fccd10ef1429a702402263"
+              }
+            ],
+            "projected_bias": null,
+            "reading_intervals": [],
+            "world": {
+              "bytes": 92,
+              "sha256": "sha256:f895a397c259fc41e445b88e61396bd58776e2bd6c9387e1662c3cbb492964c6"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "candidate_compatibility": {
+    "task": "GL-W38-A01-HANDOFF",
+    "candidate": "76def5dc150150f8ae5871ace576e88ff592a2bd",
+    "handoff": {
+      "path": "release/formal-handoffs/GL-W38-A01/linux-statement-fuel-handoff.json",
+      "bytes": 58103,
+      "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e",
+      "metadata_revision": "c6f682468c4ee9fb7f41268279ed53199147d2dd"
+    },
+    "embedded_handoff": {
+      "path": "input/w38-handoff.json",
+      "bytes": 58103,
+      "sha256": "sha256:7977b94de0938e30911a74eee20aebc52293fcb5b7be9cd6efa6b5ebc6083c8e"
+    },
+    "upstream_replay_archive": {
+      "bytes": 4563194,
+      "path": "release/formal-handoffs/GL-W38-A01/w38-a01-linux-replay.tar.gz",
+      "sha256": "sha256:8455f88ba915472fc14a503ba1b0caaedc6fcfd64b8ac33ee7e3beb70f8e7515"
+    },
+    "embedded_replay_receipt": {
+      "path": "input/w38-linux-receipt.json",
+      "bytes": 24513,
+      "sha256": "sha256:6a84a15979495310df8a1dbec3416b9079df7527f23c6f2a54852d5e6e5b96c0"
+    },
+    "embedded_resolved_import_inventory": {
+      "path": "input/w38-linux-imports.json",
+      "bytes": 3708490,
+      "sha256": "sha256:af16dc275d90a3bad9d9931cee882bb1595a0b3e6b3e0e05a6fdf64f1adb26fd"
+    },
+    "matching_source_and_object_pairs": 4981,
+    "required_decoder_source_and_object_pairs": {
+      "GeoLean.Wire.Fields": {
+        "kind": "owned",
+        "object": {
+          "bytes": 263752,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Fields.olean",
+          "sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9"
+        },
+        "source": {
+          "bytes": 3511,
+          "path": "lean/GeoLean/Wire/Fields.lean",
+          "sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+        }
+      },
+      "GeoLean.Wire.FormalGrammar": {
+        "kind": "owned",
+        "object": {
+          "bytes": 543728,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/FormalGrammar.olean",
+          "sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629"
+        },
+        "source": {
+          "bytes": 7394,
+          "path": "lean/GeoLean/Wire/FormalGrammar.lean",
+          "sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+        }
+      },
+      "GeoLean.Wire.ParserSoundness": {
+        "kind": "owned",
+        "object": {
+          "bytes": 1254776,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/ParserSoundness.olean",
+          "sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b"
+        },
+        "source": {
+          "bytes": 10667,
+          "path": "lean/GeoLean/Wire/ParserSoundness.lean",
+          "sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+        }
+      },
+      "GeoLean.Wire.RationalText": {
+        "kind": "owned",
+        "object": {
+          "bytes": 470280,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/RationalText.olean",
+          "sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b"
+        },
+        "source": {
+          "bytes": 10001,
+          "path": "lean/GeoLean/Wire/RationalText.lean",
+          "sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+        }
+      }
+    },
+    "recorded_other_closure_difference": {
+      "GeoLean.Analysis": {
+        "this_replay": {
+          "kind": "owned",
+          "object": {
+            "bytes": 221680,
+            "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+            "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+          },
+          "source": {
+            "bytes": 5512,
+            "path": "lean/GeoLean/Analysis.lean",
+            "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+          }
+        },
+        "upstream": {
+          "kind": "owned",
+          "object": {
+            "bytes": 237856,
+            "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+            "sha256": "sha256:54aea203c8eb9c3f9eca9c68e7ec18309623e9775400ef86067376761bbcb39f"
+          },
+          "source": {
+            "bytes": 6132,
+            "path": "lean/GeoLean/Analysis.lean",
+            "sha256": "sha256:07ab0dddb52b7c93e21c19377053114c13edbdbf548f14cf989d795cc0cc3e4c"
+          }
+        }
+      }
+    },
+    "composition_scope": "The required Fields, FormalGrammar, ParserSoundness and RationalText source/object pairs are identical. The separate Analysis objects differ by an added W38 exponential lower-bound declaration outside the shared-bias fixture and its audited method. Keep both historical object identities. A combined installed application remains an independently checked premise."
+  },
+  "audits": {
+    "registered": {
+      "artifact_revision": "c454afcf38ed97c64513552da0868abcb413efa7",
+      "bytes": 55475,
+      "completion_revision": "c454afcf38ed97c64513552da0868abcb413efa7",
+      "path": "release/formal-handoffs/GL-W46-A02/local-shared-systematic-audit.json",
+      "sha256": "sha256:accf7acb730acaeca94fe3f27e6e1446da38f5162937784241e508407250e882",
+      "task": "GL-W46-A02-AUDIT"
+    },
+    "scoped_linux_originals": {
+      "path": "release/formal-handoffs/GL-W46-A02/linux-shared-bias-standalone-audit.json",
+      "bytes": 28571,
+      "sha256": "sha256:4910f77ffe4c77b4510b6258433e588776ed04df78c71a0da4fd176133953b37",
+      "metadata_revision": "6841995c2c12579d7b7ba4adb498842616823211"
+    }
+  },
+  "retrieval": "Read the exact archive in the shared GeoLean checkout and verify digest and named members before replay. A fresh clone needs the retained archive and referenced evidence transport. The observed Linux commands and source/import closure are in the indexed receipt.",
+  "scientific_adoption_established": false,
+  "field_qualification_established": false,
+  "scicert_installed_replay_observed": false,
+  "scicert_validation_gate": "IMPLEMENTATION-READY"
+}
