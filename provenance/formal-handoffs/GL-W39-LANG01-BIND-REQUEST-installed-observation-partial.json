@@ -1,0 +1,80 @@
+{
+  "format": "geolean-task-source-handoff/1",
+  "task_id": "GL-W39-LANG01-BIND-REQUEST",
+  "status": "PARTIAL_INSTALLED_CHECK_OBSERVATION_INGRESS_PREPARED",
+  "base_revision": "7c0e6f3990e7e9b1402e320a1255fa75a796d062",
+  "producer_originals": [
+    {
+      "repository": "scicert",
+      "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG01.json",
+      "bytes": 6260,
+      "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74",
+      "revision": "ba29e8bb996a76629725c403cc06abfc6a34a355"
+    },
+    {
+      "repository": "scicert",
+      "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG01-READY-partial-public-check-observation.json",
+      "bytes": 5227,
+      "sha256": "sha256:ddd65e79696ae05ffa3fa2bc15b6b5cab6a29c5587fe152e6f6393bfc907aacd",
+      "revision": "ba29e8bb996a76629725c403cc06abfc6a34a355"
+    },
+    {
+      "repository": "scicert",
+      "path": "scicert/evidence/w39_syntax_publication.py",
+      "bytes": 18778,
+      "sha256": "sha256:416906be15a9db842a9bf28d171df9416db3baab1af761b05153dc0fbaa81d05",
+      "revision": "ba29e8bb996a76629725c403cc06abfc6a34a355"
+    }
+  ],
+  "implementation_originals": [
+    {
+      "path": "tools/prepare_scicert_syntax_publication.py",
+      "bytes": 130706,
+      "sha256": "sha256:f427c5dd5ab14c228d4f3b30eb7b1091a8f6efbc6e69ac6e4bf5358ca5935c41"
+    },
+    {
+      "path": "tests/test_scicert_syntax_publication.py",
+      "bytes": 88597,
+      "sha256": "sha256:2b0b69281796f2409027055ff189f80c8feedb619d77b4d755d3023259cc62da"
+    }
+  ],
+  "prepared_scope": {
+    "syntax": "scicert-w39-syntax-original-publication/2",
+    "companion": "scicert-w39-protocol-schema-publication/2",
+    "use": "Reopen the exact raw schema, installed build, checker streams and selected syntax originals from separately pinned publications. Preserve the scoped checker result and generate original-linked typing proof source from the same received schema and syntax.",
+    "declaration": "GeoLean.W39PublishedLinkedTypes.original_linked_types",
+    "argv": [
+      "python3",
+      "tools/prepare_scicert_syntax_publication.py",
+      "--publication",
+      "<syntax marker>",
+      "--publication-sha256",
+      "<syntax digest>",
+      "--request-sha256",
+      "<request digest>",
+      "--linked-types",
+      "--protocol-schema-publication",
+      "<installed observation marker>",
+      "--protocol-schema-publication-sha256",
+      "<observation digest>",
+      "--output",
+      "<new preparation directory>"
+    ]
+  },
+  "local_verification": {
+    "argv": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_scicert_syntax_publication.py",
+      "-k",
+      "selected_installed_schema_observation or separately_selected_schema"
+    ],
+    "observed": "5 passed. Both scoped checker outcomes preserve exact originals, including the empty unused stream. Crossed provider bytes and a substituted diagnostic span are rejected. These local controls generate proof input source and do not invoke the SciCert producer or a kernel."
+  },
+  "remaining": [
+    "Obtain the original candidate-scoped W39-LANG01-PUBLISH-INPUTS and installed checker observation selected by the host after SciCert IMPLEMENTATION-READY.",
+    "Use matching GL-W06-HANDOFF and GL-W07-A01-HANDOFF and verify the original-input GeoLean proof and named audit for the exact published source."
+  ]
+}
