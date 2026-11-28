@@ -17,6 +17,7 @@ from geolean.core.store import ContentStore
 
 PUBLICATION = "scicert-w39-syntax-original-publication/1"
 LINKED_PUBLICATION = "scicert-w39-syntax-original-publication/2"
+OBSERVED_SCHEMA_PUBLICATION = "scicert-w39-protocol-schema-publication/2"
 SELECTION = "scicert-w39-syntax-publication-selection/1"
 RESULT = "geolean-w39-original-import-preparation/1"
 MARKER = "import-source-preparation.json"
@@ -1387,6 +1388,88 @@ def _protocol_schema_material(raw, expected):
     }
 
 
+def _read_observed_protocol_schema(syntax_raw, raw, expected, original):
+    """Bind a selected installed checker observation to the same syntax publication."""
+    code = _PROTOCOL_SCHEMA_CODE + "_OBSERVATION"
+    require(_pin(expected) and raw_digest(raw) == expected, code + "_PIN")
+    syntax = decode(syntax_raw, _LIMITS)
+    marker = _fields(decode(raw, _LIMITS), (
+        "format", "status", "candidate", "source_commit", "installed_wheel_sha256", "syntax_proof_request",
+        "schema_path", "roles", "native_replay_established", "scientific_qualification_established",
+        "language_check",
+    ), code)
+    require(type(syntax) is dict and syntax.get("format") == LINKED_PUBLICATION
+            and raw == canonical(marker, _LIMITS) and marker["format"] == OBSERVED_SCHEMA_PUBLICATION
+            and marker["status"] == "ORIGINAL_SCHEMA_PUBLISHED"
+            and marker["candidate"] == syntax.get("candidate") and marker["source_commit"] == syntax.get("source_commit")
+            and marker["schema_path"] == "scicert/language/v1/observations.py"
+            and marker["native_replay_established"] is marker["scientific_qualification_established"] is False
+            and _pin(marker["installed_wheel_sha256"]), code)
+    syntax_refs = _role_refs(syntax)
+    shared = ("original_source", "logic_source", "module_lock", "positioned_ast")
+    roles = _fields(marker["roles"], (
+        "syntax_publication", "installed_build", "protocol_schema", *shared,
+        "language_check_launcher", "language_check_stdout", "language_check_stderr",
+    ), code + "_ROLES")
+    require(marker["syntax_proof_request"] == syntax_refs["proof_request"]
+            and roles["syntax_publication"] == _index(syntax_raw)
+            and all(roles[role] == syntax_refs[role] for role in shared), code + "_SYNTAX")
+    streams = ("language_check_stdout", "language_check_stderr")
+    for role, ref in roles.items():
+        _fields(ref, ("sha256", "bytes"), code + "_ROLES")
+        minimum = 0 if role in streams else 1
+        maximum = _PROTOCOL_SCHEMA_BYTES if role == "protocol_schema" else _LIMITS.bytes
+        require(_pin(ref["sha256"]) and type(ref["bytes"]) is int and minimum <= ref["bytes"] <= maximum,
+                code + "_ROLES", role)
+    files, stored = _read_roles(roles, original)
+    build = decode(files["installed_build"], _LIMITS)
+    inventory = build.get("source_inventory") if type(build) is dict else None
+    schema_pin = roles["protocol_schema"]["sha256"]
+    require(type(inventory) is dict and build.get("wheel_sha256") == marker["installed_wheel_sha256"]
+            and build.get("source_commit") == marker["source_commit"]
+            and inventory.get(marker["schema_path"]) == schema_pin, code + "_BUILD")
+    check = _fields(marker["language_check"], ("entry_point", "isolated_python_flags", "argv", "exit_code", "status"),
+                    code + "_CHECK")
+    argv = ["language", "check", "relativity.sci", "--dependency", "logic.sci", "--module-lock",
+            "module-lock.json", "--module-lock-sha256", roles["module_lock"]["sha256"]]
+    require(check["entry_point"] == "scicert.cli:main" and check["isolated_python_flags"] == ["-I", "-B", "-c"]
+            and check["argv"] == argv and type(check["exit_code"]) is int, code + "_CHECK")
+    stdout, stderr = (files[role] for role in streams)
+    positioned = decode(files["positioned_ast"], _LIMITS)
+    if check["status"] == "CHECKED":
+        require(check["exit_code"] == 0 and stdout and not stderr, code + "_CHECK")
+        output = decode(stdout, _LIMITS)
+        front_end = output.get("front_end") if type(output) is dict else None
+        authority = output.get("authority") if type(output) is dict else None
+        require(type(front_end) is dict and output.get("status") == "CHECKED" and type(authority) is dict
+                and authority.get("static_checking") is True and all(authority.get(key) is False for key in (
+                    "verified_compilation", "general_semantic_preservation", "scientific_qualification",
+                ))
+                and front_end.get("source_sha256") == roles["original_source"]["sha256"]
+                and front_end.get("original_syntax") == positioned
+                and front_end.get("original_lock_sha256") == roles["module_lock"]["sha256"]
+                and front_end.get("resolved_lock_sha256") == syntax.get("module_lock_sha256")
+                and front_end.get("resolved_lock") == decode(files["module_lock"], _LIMITS), code + "_CHECK")
+    else:
+        require(check["status"] == "SCIENTIFIC_EXTERNAL_INPUT" and check["exit_code"] == 2 and stderr and not stdout,
+                code + "_CHECK")
+        output = decode(stderr, _LIMITS)
+        diagnostic = output.get("diagnostic") if type(output) is dict else None
+        declarations = positioned.get("declarations") if type(positioned) is dict else None
+        require(type(declarations) is list, code + "_CHECK")
+        first = next((row for row in declarations if type(row) is dict and row.get("kind") == "input"), {})
+        span = _fields(first.get("span"), ("start", "end", "line", "column"), code + "_CHECK")
+        source = files["original_source"]
+        require(type(span["start"]) is int and type(span["end"]) is int and 0 <= span["start"] < span["end"] <= len(source)
+                and source[span["start"]:span["end"]].startswith(b"input checked_evidence: Certificate")
+                and type(diagnostic) is dict and output.get("status") == "ERROR"
+                and diagnostic.get("source_sha256", roles["original_source"]["sha256"]) == roles["original_source"]["sha256"]
+                and diagnostic.get("code") == check["status"] and diagnostic.get("span") == span, code + "_CHECK")
+    return files["protocol_schema"], {"publication": _index(raw), "roles": roles, "language_check": check}, {
+        **stored, expected: raw,
+    }
+
+
 _STUDY_PROPERTY_TYPES = {
     "assurance": {"reference": "assurance_plan", "type": "AssurancePlan"},
     "execute": {"execution_count": 0},
@@ -2174,12 +2257,22 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
     return result, source, {**stored, expected_publication: raw}
 
 
-def _read_file(path, size):
+def _read_file(path, size, *, allow_empty=False):
     require(path.is_file() and path.resolve(strict=True) == path, _CODE + "_PATH", str(path))
     with path.open("rb") as stream:
         raw = stream.read(size + 1)
-    require(0 < len(raw) <= size, _CODE + "_ORIGINAL_LIMIT", path.name)
+    require((allow_empty or len(raw) > 0) and len(raw) <= size, _CODE + "_ORIGINAL_LIMIT", path.name)
     return raw
+
+
+def _attachment_reader(publication):
+    directory = publication.parent / "store/attachment"
+    require(directory.is_dir() and directory.resolve(strict=True) == directory, _CODE + "_STORE")
+
+    def read(pin, size):
+        return _read_file(directory / pin[7:9] / pin[9:], size, allow_empty=size == 0)
+
+    return read
 
 
 def main(argv=None):
@@ -2214,22 +2307,36 @@ def main(argv=None):
     proof.add_argument("--claim-role-types", action="store_true", help="prepare original evidence and claim-role typing")
     proof.add_argument("--statement-types", action="store_true", help="prepare original imported claim statement typing")
     proof.add_argument("--study-types", action="store_true", help="prepare original study property typing")
-    parser.add_argument("--protocol-schema-source", type=Path, help="host-selected original ValidationProtocol source")
+    schema = parser.add_mutually_exclusive_group()
+    schema.add_argument("--protocol-schema-source", type=Path, help="host-selected original ValidationProtocol source")
+    schema.add_argument("--protocol-schema-publication", type=Path, help="host-selected installed schema and checker observation")
     parser.add_argument("--protocol-schema-sha256", help="independent SHA-256 pin for the original schema source")
+    parser.add_argument("--protocol-schema-publication-sha256", help="independent SHA-256 pin for the observation")
     proof.add_argument("--linked-types", action="store_true", help="prepare the complete selected v2 linked typing")
     args = parser.parse_args(argv)
     try:
         publication = args.publication.absolute()
-        directory = publication.parent / "store/attachment"
-        require(directory.is_dir() and directory.resolve(strict=True) == directory, _CODE + "_STORE")
-
-        def original(pin, size):
-            return _read_file(directory / pin[7:9] / pin[9:], size)
-
-        protocol_source = (_read_file(args.protocol_schema_source.absolute(), _PROTOCOL_SCHEMA_BYTES)
-                           if args.protocol_schema_source is not None else None)
+        original = _attachment_reader(publication)
+        publication_raw = _read_file(publication, _LIMITS.bytes)
+        selection_code = _PROTOCOL_SCHEMA_CODE + "_SELECTION"
+        require(raw_digest(publication_raw) == args.publication_sha256, _CODE + "_PUBLICATION")
+        companion = args.protocol_schema_publication
+        companion_pin = args.protocol_schema_publication_sha256
+        protocol_pin = args.protocol_schema_sha256
+        protocol_source = None
+        if companion is not None:
+            require(protocol_pin is None and _pin(companion_pin) and (args.linked_types or args.study_types), selection_code)
+            companion = companion.absolute()
+            protocol_source, schema_observation, schema_originals = _read_observed_protocol_schema(
+                publication_raw, _read_file(companion, _LIMITS.bytes), companion_pin, _attachment_reader(companion),
+            )
+            protocol_pin = schema_observation["roles"]["protocol_schema"]["sha256"]
+        else:
+            require(companion_pin is None, selection_code)
+            if args.protocol_schema_source is not None:
+                protocol_source = _read_file(args.protocol_schema_source.absolute(), _PROTOCOL_SCHEMA_BYTES)
         result, source, originals = prepare_publication(
-            _read_file(publication, _LIMITS.bytes), expected_publication=args.publication_sha256,
+            publication_raw, expected_publication=args.publication_sha256,
             expected_request=args.request_sha256, original=original, first_record=args.first_record,
             first_function_header=args.first_function_header, first_function_body=args.first_function_body,
             second_function=args.second_function, first_typed_let=args.first_typed_let, call_let=args.call_let,
@@ -2241,8 +2348,11 @@ def main(argv=None):
             provider_types=args.provider_types, owner_function_types=args.owner_function_types,
             owner_binding_types=args.owner_binding_types, claim_role_types=args.claim_role_types,
             statement_types=args.statement_types, study_types=args.study_types, linked_types=args.linked_types,
-            protocol_schema_source=protocol_source, expected_protocol_schema=args.protocol_schema_sha256,
+            protocol_schema_source=protocol_source, expected_protocol_schema=protocol_pin,
         )
+        if companion is not None:
+            result["protocol_schema"]["installed_observation"] = schema_observation
+            originals.update(schema_originals)
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
         require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT_EXISTS")

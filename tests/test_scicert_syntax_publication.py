@@ -7,6 +7,7 @@ import pytest
 
 from geolean.core.codec import canonical, raw_digest
 from geolean.core.errors import VerificationError
+from geolean.core.store import ContentStore
 from tools import prepare_scicert_syntax_publication as ingress
 
 
@@ -1600,3 +1601,88 @@ def test_linked_types_preparation_requires_the_separately_selected_schema(public
     with_local_projected_linked_provider(marker, files)
     with pytest.raises(VerificationError, match="SCICERT_W39_SYNTAX_PROTOCOL_SCHEMA_SELECTION"):
         prepare(marker, files, linked_types=True)
+
+
+@pytest.mark.parametrize("publication", [_PROVIDER.read_bytes()], indirect=True, ids=["local-v2"])
+@pytest.mark.parametrize("case", ["observed-check", "observed-refusal", "foreign-syntax", "wrong-span"])
+def test_linked_types_ingests_a_selected_installed_schema_observation(publication, case, tmp_path, capsys):
+    marker, files = publication
+    with_local_projected_linked_provider(marker, files)
+    syntax = {**marker, "roles": {role: ingress._index(raw) for role, raw in files.items()}}
+    syntax_raw = canonical(syntax)
+    wheel_pin = raw_digest(b"local test wheel")
+    observation = {role: files[role] for role in ("original_source", "logic_source", "module_lock", "positioned_ast")}
+    observation.update(
+        syntax_publication=syntax_raw, protocol_schema=_PROTOCOL_SOURCE,
+        installed_build=canonical({
+            "source_commit": marker["source_commit"], "wheel_sha256": wheel_pin,
+            "source_inventory": {"scicert/language/v1/observations.py": raw_digest(_PROTOCOL_SOURCE)},
+        }),
+        language_check_launcher=b"local observer launcher\n",
+        language_check_stdout=b"", language_check_stderr=b"",
+    )
+    positioned = json.loads(observation["positioned_ast"])
+    lock_pin = raw_digest(observation["module_lock"])
+    check = {
+        "entry_point": "scicert.cli:main", "isolated_python_flags": ["-I", "-B", "-c"],
+        "argv": ["language", "check", "relativity.sci", "--dependency", "logic.sci", "--module-lock",
+                 "module-lock.json", "--module-lock-sha256", lock_pin],
+    }
+    if case in ("observed-refusal", "wrong-span"):
+        span = next(row["span"] for row in positioned["declarations"] if row["kind"] == "input")
+        check.update(exit_code=2, status="SCIENTIFIC_EXTERNAL_INPUT")
+        diagnostic_span = {**span, "start": span["start"] + 1} if case == "wrong-span" else span
+        observation["language_check_stderr"] = canonical({
+            "status": "ERROR", "diagnostic": {"code": check["status"], "span": diagnostic_span},
+        })
+    else:
+        check.update(exit_code=0, status="CHECKED")
+        observation["language_check_stdout"] = canonical({
+            "status": "CHECKED",
+            "authority": {"static_checking": True, "verified_compilation": False,
+                          "general_semantic_preservation": False, "scientific_qualification": False},
+            "front_end": {"source_sha256": raw_digest(files["original_source"]), "original_syntax": positioned,
+                          "original_lock_sha256": lock_pin, "resolved_lock_sha256": marker["module_lock_sha256"],
+                          "resolved_lock": json.loads(files["module_lock"])},
+        })
+    if case == "foreign-syntax":
+        observation["logic_source"] = b"different selected provider"
+    observed_raw = canonical({
+        "format": ingress.OBSERVED_SCHEMA_PUBLICATION, "status": "ORIGINAL_SCHEMA_PUBLISHED",
+        "source_commit": marker["source_commit"], "candidate": marker["candidate"],
+        "installed_wheel_sha256": wheel_pin, "schema_path": "scicert/language/v1/observations.py",
+        "syntax_proof_request": syntax["roles"]["proof_request"],
+        "roles": {role: ingress._index(raw) for role, raw in observation.items()},
+        "native_replay_established": False, "scientific_qualification_established": False, "language_check": check,
+    })
+
+    def publish(directory, filename, raw, originals):
+        store = ContentStore(directory / "store")
+        for content in originals.values():
+            store.put_attachment(content)
+        path = directory / filename
+        path.write_bytes(raw)
+        return str(path)
+
+    root = tmp_path.resolve()
+    syntax_path = publish(root / "syntax", "w39-syntax-originals.json", syntax_raw, files)
+    observation_path = publish(root / "observation", "w39-protocol-schema-originals.json", observed_raw, observation)
+    output = root / "prepared"
+    exit_code = ingress.main([
+        "--publication", syntax_path, "--publication-sha256", raw_digest(syntax_raw),
+        "--request-sha256", raw_digest(files["proof_request"]), "--linked-types",
+        "--protocol-schema-publication", observation_path, "--protocol-schema-publication-sha256",
+        raw_digest(observed_raw), "--output", str(output),
+    ])
+    if case in ("foreign-syntax", "wrong-span"):
+        assert exit_code == 2 and not output.exists()
+        suffix = "SYNTAX" if case == "foreign-syntax" else "CHECK"
+        assert f"SCICERT_W39_SYNTAX_PROTOCOL_SCHEMA_OBSERVATION_{suffix}" in capsys.readouterr().err
+        return
+    assert exit_code == 0
+    result = json.loads((output / ingress.LINKED_TYPES_MARKER).read_bytes())
+    scope = result["protocol_schema"]["installed_observation"]
+    assert scope["publication"] == ingress._index(observed_raw) and scope["language_check"] == check
+    store = ContentStore(output / "store")
+    assert all(store.get_attachment(ref["sha256"]) == observation[role] for role, ref in scope["roles"].items())
+    assert result["kernel_checked"] is result["scientific_qualification_established"] is False
