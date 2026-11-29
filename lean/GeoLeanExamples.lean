@@ -1,6 +1,7 @@
 import GeoLeanExamples.Statistical
 import GeoLeanExamples.Physical
 import GeoLeanExamples.Bernoulli
+import GeoLeanExamples.HeldoutFamilyRisk
 import GeoLeanExamples.RecordedRun
 import GeoLeanExamples.Wire.Graph.GenerationTests
 import GeoLeanExamples.Wire.Scientific.TermFixtures

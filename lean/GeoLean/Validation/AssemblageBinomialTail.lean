@@ -171,6 +171,59 @@ theorem upperTail_monotone_success (trials cutoff total : ℕ) (positiveTotal : 
             upperTail_antitone_cutoff trials high (total - high) (Nat.le_succ cutoff)
           nlinarith [mul_nonneg (sub_nonneg.mpr successOrdered) (sub_nonneg.mpr adjacent)]
 
+private theorem upperTailNumerator_scale (trials cutoff success failure factor : ℕ) :
+    upperTailNumerator trials cutoff (success * factor) (failure * factor) =
+      factor ^ trials * upperTailNumerator trials cutoff success failure := by
+  unfold upperTailNumerator
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro successes member
+  have within : successes ≤ trials := Nat.lt_succ_iff.mp (Finset.mem_range.mp (Finset.mem_filter.mp member).1)
+  calc
+    _ = (factor ^ successes * factor ^ (trials - successes)) *
+        binomialMass trials successes success failure := by
+      simp only [binomialMass, mul_pow]
+      ac_rfl
+    _ = _ := by rw [← pow_add, Nat.add_sub_of_le within]
+
+theorem upperTail_scale (trials cutoff success failure : ℕ) {factor : ℕ}
+    (factorPositive : 0 < factor) :
+    upperTail trials cutoff (success * factor) (failure * factor) =
+      upperTail trials cutoff success failure := by
+  simp only [upperTail, upperTailNumerator_scale, ← Nat.add_mul, mul_pow, Rat.divInt_eq_div,
+    Int.cast_mul, Int.cast_pow, Int.cast_natCast, Nat.cast_mul, Nat.cast_pow]
+  have factorNonzero : (factor : ℚ) ^ trials ≠ 0 := by positivity
+  rw [mul_comm ((factor : ℚ) ^ trials)]
+  exact mul_div_mul_right _ _ factorNonzero
+
+/-- Monotonicity for rational success probabilities that may have different
+    denominators. Each pair of weights represents one positive-total law. -/
+theorem upperTail_monotone_probability (trials cutoff : ℕ) {lowSuccess lowFailure highSuccess highFailure : ℕ}
+    (lowPositive : 0 < lowSuccess + lowFailure) (highPositive : 0 < highSuccess + highFailure)
+    (ordered : (lowSuccess : ℚ) / (lowSuccess + lowFailure : ℕ) ≤
+      (highSuccess : ℚ) / (highSuccess + highFailure : ℕ)) :
+    upperTail trials cutoff lowSuccess lowFailure ≤ upperTail trials cutoff highSuccess highFailure := by
+  let lowTotal := lowSuccess + lowFailure
+  let highTotal := highSuccess + highFailure
+  let common := lowTotal * highTotal
+  have cross : lowSuccess * highTotal ≤ highSuccess * lowTotal := by
+    have lowQ : (0 : ℚ) < (lowTotal : ℚ) := by exact_mod_cast lowPositive
+    have highQ : (0 : ℚ) < (highTotal : ℚ) := by exact_mod_cast highPositive
+    exact_mod_cast (div_le_div_iff₀ lowQ highQ).mp ordered
+  have lowSum : lowSuccess * highTotal + lowFailure * highTotal = common := by
+    rw [← Nat.add_mul]
+  have highSum : highSuccess * lowTotal + highFailure * lowTotal = common := by
+    rw [← Nat.add_mul]
+    exact Nat.mul_comm highTotal lowTotal
+  have positive : 0 < common := Nat.mul_pos lowPositive highPositive
+  have highWithin : highSuccess * lowTotal ≤ common := by omega
+  have lowComplement : common - lowSuccess * highTotal = lowFailure * highTotal := by omega
+  have highComplement : common - highSuccess * lowTotal = highFailure * lowTotal := by omega
+  have monotone := upperTail_monotone_success trials cutoff common positive cross highWithin
+  rw [lowComplement, highComplement, upperTail_scale _ _ _ _ highPositive,
+    upperTail_scale _ _ _ _ lowPositive] at monotone
+  exact monotone
+
 #print axioms upperTailNumerator_zeroCutoff
 #print axioms upperTailNumerator_le_total
 #print axioms upperTailAtMost_exact
@@ -179,5 +232,7 @@ theorem upperTail_monotone_success (trials cutoff total : ℕ) (positiveTotal : 
 #print axioms upperTail_antitone_cutoff
 #print axioms upperTail_zeroCutoff
 #print axioms upperTail_monotone_success
+#print axioms upperTail_scale
+#print axioms upperTail_monotone_probability
 
 end GeoLean.Validation.AssemblageObservation
