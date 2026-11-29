@@ -1,0 +1,137 @@
+{
+  "format": "geolean-formal-development-handoff/1",
+  "task_id": "GL-W49-A04-HANDOFF",
+  "phase": "implement",
+  "state": "PARTIAL_ORIGINAL_DECLARED_CHARGE_SOURCE_PREPARED",
+  "source_parent": "b1aece463662b63ace28dc41dc7ecaa9761095a2",
+  "upstream": {
+    "repository": "SciCert",
+    "selection_revision": "fecc88279f3a086a9347fe7cf556c95823075235",
+    "publication_revision": "57f92b318b8b8b0fde5c44a94203cc7b283376f7",
+    "publication_source": "scicert/evidence/checkpoint_charge_publication.py",
+    "legacy_signed_intake_revision": "bf0468b15",
+    "legacy_signed_intake_source": "scicert/evidence/checkpoint_charge_geolean_intake.py"
+  },
+  "source": [
+    {
+      "path": "lean/GeoLean/Statistics/CheckpointChargePublication.lean",
+      "bytes": 2856,
+      "sha256": "sha256:fe216df22ecf2367fb42341eb3dc3663e98103726849a48bcd41988c1015b2f4"
+    },
+    {
+      "path": "tools/prepare_scicert_checkpoint_charge.py",
+      "bytes": 18077,
+      "sha256": "sha256:16f5cbd092cc10de90c643966e84e7368608f69ef64c0651b584216578553c94"
+    },
+    {
+      "path": "tests/test_checkpoint_charge_publication.py",
+      "bytes": 10415,
+      "sha256": "sha256:e3ba124c844879041320788fb53c1a39674138838b30544ba2868d3d288dfe29"
+    }
+  ],
+  "input": {
+    "manifest": "scicert-w49-checkpoint-charge-proof-inputs/1",
+    "preparation": "geolean-w49-checkpoint-charge-preparation/1",
+    "status": "OWNED_PROOF_SOURCE_PREPARED",
+    "scope": "DECLARED_SCOPE_ONLY",
+    "selection": "Independently select the publication, original checkpoint selection and exact candidate source, build, and registry. Stage the immutable manifest and its exact eight digest-named members.",
+    "approval": "Host-selected hexadecimal source identities, both captured risk heads and ordered worker lineage and first-exposure originals are cross-bound to the common journal and host preparation. Live signed recorder, cross-store, and population premises remain with the consuming host."
+  },
+  "native_claims": [
+    "GeoLean.SciCertCheckpointCharge.selected_originals",
+    "GeoLean.SciCertCheckpointCharge.exact_original_charge_projection",
+    "GeoLean.SciCertCheckpointCharge.original_replays_preserve_declared_charge"
+  ],
+  "method": "GeoLean.Statistics.CheckpointChargePublication",
+  "upstream_theorem": "GeoLean.RecordedRun.checkpoint_replays_preserve_declared_charge",
+  "compiler_context": {
+    "required_source_modules": [
+      "GeoLean.Statistics.CheckpointChargePublication",
+      "GeoLean.RecordedRun",
+      "GeoLean.Statistics.CheckpointCampaignSource",
+      "GeoLean.Language.V1.Parser"
+    ],
+    "legacy_binding": "The existing SciCert signed intake requires the original publisher proof-source digest and reviews the legacy wrapper declaration. The owned preparation preserves that published digest and separately declares the regenerated source digest and three audited declarations for independent selection."
+  },
+  "controlled_fixture": {
+    "proof_scope": "The checked journal retains failed, completed, withheld and completed reservations with total charge 1/15 and family limit 1/10. The identified completed reservation is issued by the first report and declined by the second.",
+    "custody_scope": "The controlled fixture reconstructs that journal and two original report documents. Its capture and trust identities are authored controls for preparing and compiling the new owned wrapper.",
+    "preparation_sha256": "sha256:c3e12fffd8c085900a296e0cd53f6678b03f179e32ec9a923bd4031b8460423f",
+    "owned_proof_source_sha256": "sha256:3ea8a8cb8dc23d495fcdb1c8f6fb86bf9cf1fcfd0ebeac76d8fb999119504a71",
+    "changes_refused": [
+      "replaced original bytes",
+      "foreign shared risk head",
+      "repinned incorrect exposure sequence",
+      "issued report substituted for declining report",
+      "omitted charged withheld reservation"
+    ],
+    "compact_preparation_sha256": "sha256:fd29cad65280a4883bed5c928e7c8923d2f6c4880ed132517c7b31375647a0fd",
+    "compact_owned_proof_source_sha256": "sha256:d1f6b1eebd7989ab243199ba7f3785147879c3a2f95848b916f73350c0abb979"
+  },
+  "commands": {
+    "stage": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_checkpoint_charge",
+      "--publication",
+      "<exact-publication>",
+      "--publication-sha256",
+      "<publication-pin>",
+      "--selection-sha256",
+      "<checkpoint-selection-pin>",
+      "--candidate-source-sha256",
+      "<candidate-source-pin>",
+      "--checker-sha256",
+      "<checker-pin>",
+      "--registry-sha256",
+      "<registry-pin>",
+      "--output",
+      "<new-stage>"
+    ],
+    "replay": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "CheckpointCharge.olean",
+      "./CheckpointCharge.lean"
+    ],
+    "host_control": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_checkpoint_charge_publication.py",
+      "-v"
+    ]
+  },
+  "remaining": [
+    "Acquire the exact current independently approved SciCert publication and underlying authenticated recorder and risk originals.",
+    "Choose the matching GeoLean revision, approved proof environment and independently signed verifier-owned return route. Retain both report-pair admission declarations, proof object, command original and named axiom audit.",
+    "Keep declared-scope completeness, cross-store chronology and use authorization as separate premises for consumption."
+  ],
+  "observed_validation": {
+    "state": "METHOD_KERNEL_CHECKED_AND_STAGED_CASE_EVALUATED",
+    "compiler": "Lean 4.24.0 archived Darwin arm64 compiler",
+    "host_controls_passed": 4,
+    "method_declaration": "GeoLean.Statistics.CheckpointChargePublication.Checked.preserves_declared_charge",
+    "method_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compact_staged_replay_evaluation": {
+      "dispositions": [
+        "completed"
+      ],
+      "charged_risk": "1/8",
+      "family_limit": "1/4"
+    },
+    "generated_wrapper_audit": "Open. The optimized closed kernel reductions were cancelled after more than four minutes for the four-reservation fixture and more than three minutes for the compact fixture. Staged original replay evaluated separately and the generic method declaration compiled."
+  }
+}
