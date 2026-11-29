@@ -8,9 +8,9 @@
     "sha256": "sha256:aa5314458f1ba3e427e9e3b528762b692b58fa47713b7ab59c702fe286d08304"
   },
   "registered_request": {
-    "path": "release/parallel-runs/PP03/2026-11-23-task-register/PROOF-REQUEST-E2E-SOLVER-FEM.json",
-    "bytes": 1680,
-    "sha256": "sha256:bb85b8f08473ea28391cc6770f7d7cb9f59b688235f585eea0fc07d6f7620792",
+    "path": "release/parallel-runs/PP03/2026-11-23-task-register/scicert-solver-fem-proof-request.json",
+    "bytes": 7085,
+    "sha256": "sha256:693e7d4f82fa8406427b2334eb402c64f580e5b80d82c3d84cfab8ed68df984c",
     "repository": "SciCert",
     "revision": "9e45875c1cd56783869359fbd97dca14f2d68a05"
   },
@@ -49,7 +49,7 @@
     "--publication-sha256",
     "<publication-digest>",
     "--request-sha256",
-    "<registered-request-digest>",
+    "<raw-registered-proof-request-digest>",
     "--candidate-sha256",
     "<current-candidate-digest>",
     "--selection-sha256",
@@ -76,5 +76,19 @@
     "Obtain the current original SciCert publication after IMPLEMENTATION-READY and the independent parent producer evidence required by E2E-SOLVER-FEM-PUBLISH-INPUTS.",
     "Select the approved native environment, bind the current GL-W42-A03 and GL-W41-A01 upstream handoffs to this registered case, execute the exact proof and retain the independent signed formal return.",
     "Deliver the claim and original proof objects to GEOLEAN-IN-E2E-SOLVER-FEM. Scientific qualification and downstream affine and trajectory coverage retain their own evidence."
-  ]
+  ],
+  "task_registration_record": {
+    "path": "release/parallel-runs/PP03/2026-11-23-task-register/PROOF-REQUEST-E2E-SOLVER-FEM.json",
+    "bytes": 1680,
+    "sha256": "sha256:bb85b8f08473ea28391cc6770f7d7cb9f59b688235f585eea0fc07d6f7620792",
+    "repository": "SciCert",
+    "revision": "9e45875c1cd56783869359fbd97dca14f2d68a05"
+  },
+  "scicert_ingress_source": {
+    "path": "release/parallel-runs/PP03/2026-11-23-task-register/GEOLEAN-IN-E2E-SOLVER-FEM-publication-ingress-partial.json",
+    "bytes": 3093,
+    "sha256": "sha256:a53401abe13915c56c112acae94b52edd1d69931e03763a7007a124541353a17",
+    "repository": "SciCert",
+    "revision": "4a340a1705c11f8a4fc1e85e0143a7ce60fde10b"
+  }
 }
