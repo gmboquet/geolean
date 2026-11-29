@@ -1,0 +1,121 @@
+{
+  "format": "geolean-scicert-formal-work-evidence/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-09",
+  "status": "COMPLETE_SIGNED_MIGRATION_ORIGINAL_STORE_TRANSPORT",
+  "parent_task": "GL-PILOT-RIVER_FORMATION-R03-BIND-REQUEST",
+  "source_parent": "e0df7237f8a8ced5f04d0dfb827dbf424ee74c4a",
+  "depends_on": [
+    "GL-PILOT-RIVER_FORMATION-R03-CHANGE-08"
+  ],
+  "previous": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-08-detached-review-return.json",
+    "bytes": 6853,
+    "sha256": "sha256:d9106646e9826f136ec38cc1afc748625737347984cd4d43bb9990fe21278a22"
+  },
+  "scicert_intake_source": {
+    "revision": "09d7d4b70d3aa117faf7ebfd2bdb4a86172a039a",
+    "path": "scicert/evidence/pilot_river_r03_geolean.py",
+    "entry": "scicert-river-r03-geolean-intake"
+  },
+  "source_and_fixture": [
+    {
+      "path": "tools/prepare_scicert_river_r03_intake.py",
+      "bytes": 11162,
+      "sha256": "sha256:a07d9efe5b37ca617a134ccc20ca92081243152b223ec375c2cd0e3e8b054c8f"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_intake.py",
+      "bytes": 10653,
+      "sha256": "sha256:e8b3cf77635b79939d7e4225a807174c9b3a91b6a221caf16a3d8b1fce665023"
+    }
+  ],
+  "scope": [
+    "Use the independent exact selection digest and the three detached original envelopes, payloads and signatures from the signed return package. Check the original request, proof source, proof object, named audit and recorded open verdict against the measured replay.",
+    "Copy every exact original of the selected SciCert publication, plus the approved original compiler and measured GeoLean module sources and objects, into the exact SciCert ContentStore attachment layout. Complete the output only after all the selected bytes, sizes and roster agree.",
+    "Signatures are retained against their exact detached bytes. Signer and current-trust authority and the actual field outcome remain separate from transport."
+  ],
+  "prepare_argv": [
+    "python3",
+    "-m",
+    "tools.prepare_scicert_river_r03_intake",
+    "<assembled-return-directory>",
+    "--selection-sha256",
+    "<return-selection-sha256>",
+    "--replay",
+    "<approved-replay-directory>",
+    "--publication",
+    "<original-publication-directory>",
+    "--environment",
+    "<measured-environment-data>",
+    "--runner-original",
+    "<original-selected-runner-file>",
+    "--output",
+    "<new-intake-directory>"
+  ],
+  "observed": {
+    "test_argv": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_scicert_river_r03_intake.py",
+      "tests/test_scicert_river_r03_signed_return.py"
+    ],
+    "test_result": "26 passed with the retained measured replay and environment selected",
+    "scope": "The actual retained controlled OPEN replay and independently signed fixture keys for transport only.",
+    "transport": {
+      "path": "transport.json",
+      "bytes": 9532,
+      "sha256": "sha256:201ebb89eb341d976c98cf9db0b3d65665d5740e737d10c43a65ac4a1af3fb2d"
+    },
+    "return_selection": {
+      "path": "return-selection.json",
+      "bytes": 900,
+      "sha256": "sha256:e03d4c8bc59d772d6ffdc2daadf95a2271c45871b765cf41ae42232f5d5b2431"
+    },
+    "replay_report": {
+      "path": "report.json",
+      "bytes": 2944,
+      "sha256": "sha256:c63255946d8f5f92938eafaa5983794d978e314697a73d2142f5af41c644e375"
+    },
+    "proof_environment": {
+      "path": "proof-environment.json",
+      "bytes": 9409408,
+      "sha256": "sha256:eedd6cff5cce0163a4e0977f91711ecd8625118c06ae4e78e31c15df625d924c"
+    },
+    "attachment_count": 102,
+    "attachment_bytes": 28579642,
+    "import_module_count": 29,
+    "comparison_status": "OPEN"
+  },
+  "deferred_scicert_intake": {
+    "task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+    "gate": "IMPLEMENTATION-READY",
+    "state": "NOT_RUN",
+    "argv": [
+      "scicert-river-r03-geolean-intake",
+      "--selection",
+      "<new-intake-directory>/return-selection.json",
+      "--selection-sha256",
+      "<return-selection-sha256>",
+      "--trust",
+      "<current-trust-original>",
+      "--trust-sha256",
+      "<current-trust-original-sha256>",
+      "--original-store",
+      "<new-intake-directory>/store",
+      "--evaluation-time",
+      "<host-evaluation-time>",
+      "--max-age",
+      "<host-max-age>",
+      "--output",
+      "<new-scoped-receipt>"
+    ]
+  },
+  "remaining": [
+    "Use the actual adopted Clay Banks field originals, the candidate-bound publication and the distinct enrolled signers for the released measured replay.",
+    "Complete the separate original topology proof and the production binding and handoff. The transported controlled archive conveys no field or intake authority."
+  ]
+}
