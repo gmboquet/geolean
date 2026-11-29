@@ -127,13 +127,13 @@ def workAt (rate : ℝ → ℝ) (initial start time : ℝ) : ℝ := initial + �
 theorem workAt_enclosed {rate : ℝ → ℝ} {start time initial initialLower initialUpper lower upper : ℝ}
     (ordered : start ≤ time) (integrable : IntervalIntegrable rate volume start time)
     (initialLo : initialLower ≤ initial) (initialHi : initial ≤ initialUpper)
-    (bounds : ∀ instant ∈ Icc start time, lower ≤ rate instant ∧ rate instant ≤ upper) :
+    (bounds : ∀ instant ∈ Ioo start time, lower ≤ rate instant ∧ rate instant ≤ upper) :
     initialLower + lower * (time - start) ≤ workAt rate initial start time ∧
       workAt rate initial start time ≤ initialUpper + upper * (time - start) := by
-  have lowerIntegral := intervalIntegral.integral_mono_on (μ := volume) ordered
+  have lowerIntegral := intervalIntegral.integral_mono_on_of_le_Ioo (μ := volume) ordered
     ((continuous_const (y := lower)).intervalIntegrable start time) integrable
     (fun instant member => (bounds instant member).1)
-  have upperIntegral := intervalIntegral.integral_mono_on (μ := volume) ordered
+  have upperIntegral := intervalIntegral.integral_mono_on_of_le_Ioo (μ := volume) ordered
     integrable ((continuous_const (y := upper)).intervalIntegrable start time)
     (fun instant member => (bounds instant member).2)
   simp only [intervalIntegral.integral_const, smul_eq_mul, mul_comm (time - start)] at lowerIntegral upperIntegral

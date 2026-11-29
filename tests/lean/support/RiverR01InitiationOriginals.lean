@@ -1,4 +1,4 @@
-import GeoLean.RiverFormation.R01.InitiationEnclosure
+import GeoLean.RiverFormation.R01.InitiationHorizon
 
 open GeoLean.RiverFormation.R01.InitiationOriginals
 
@@ -67,6 +67,17 @@ private def firstWindowHead : Option (Band × Band) := do
 theorem riverR01_exactFirstWindow : firstWindowHead = some (⟨3, 6⟩, ⟨4, 8⟩) := by
   decide +kernel
 
+private def higherThresholdHead : Option TargetReport := do
+  let checked ← (check selection.pins selection {}).toOption
+  let prepared ← prepare checked.inputs
+  let head ← checked.inputs.targets.find? (fun target => target.cell.name == "head")
+  let alternative : Target := { head with threshold := 8, thresholdPositive := by decide }
+  return (← prepared.targetRow alternative).2
+
+theorem riverR01_preservesUnresolvedContact : higherThresholdHead =
+    some ⟨⟨6, 9⟩, some (5 / 2), none, .unresolved, .initiation, .unresolved⟩ := by
+  decide +kernel
+
 theorem riverR01_rejectsForeignReport : observe selection.pins optimistic = .error .originalMismatch := by
   decide +kernel
 
@@ -88,8 +99,11 @@ theorem riverR01_rejectsPostIssueTerrain : observe late.pins late = .error .inpu
 #print axioms CheckedSegment.rateEnclosed
 #print axioms CheckedSegment.workEnclosed
 #print axioms Clock.firstInWindow
+#print axioms Prepared.targetSound
+#print axioms Checked.reportedTargetSound
 #print axioms riverR01_exactReport
 #print axioms riverR01_exactFirstWindow
+#print axioms riverR01_preservesUnresolvedContact
 #print axioms riverR01_rejectsForeignReport
 #print axioms riverR01_rejectsWrongTimeBound
 #print axioms riverR01_rejectsPhysicalPromotion
