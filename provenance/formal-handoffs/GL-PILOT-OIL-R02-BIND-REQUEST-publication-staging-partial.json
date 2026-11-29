@@ -1,0 +1,176 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-PILOT-OIL-R02-BIND-REQUEST",
+  "status": "PARTIAL_SELECTED_PUBLICATION_PROOF_SOURCE_AND_CHECKS",
+  "source_parent": "ec05c8ceaf53cfb85ddc398a39aed7b55ff72aaf",
+  "previous_handoff": {
+    "path": "provenance/formal-handoffs/GL-PILOT-OIL-R02-BIND-REQUEST-ideal-conductance-partial.json",
+    "bytes": 6122,
+    "sha256": "sha256:fefca3586ddce1e73758560be963d01d933e44dcb69ce55dcc553ece7e96e53d"
+  },
+  "source": [
+    {
+      "path": "tools/prepare_scicert_oil_r02_publication.py",
+      "bytes": 22048,
+      "sha256": "sha256:dce9f34f4196716fd50e72da3eb219261601c9fd095e4d282e1603345d2ed7a8"
+    },
+    {
+      "path": "tests/test_prepare_scicert_oil_r02_publication.py",
+      "bytes": 9353,
+      "sha256": "sha256:ca5026caa95d28240aa6e2a34825245806aa1cc307757c1916b3d5147de1f52f"
+    }
+  ],
+  "scicert_sources": [
+    {
+      "repository": "SciCert",
+      "revision": "83a44a7c0be8618db5c3a809adff0780792b4634",
+      "path": "scicert/evidence/pilot_oil_r02_publication.py",
+      "bytes": 9749,
+      "sha256": "sha256:ccace472532040d5a4534eb9714dc397adba326a6c3d5d7a7fe4652cfd659442"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "83a44a7c0be8618db5c3a809adff0780792b4634",
+      "path": "scicert/evidence/pilot_oil_r02_projection.py",
+      "bytes": 6067,
+      "sha256": "sha256:76444946640570ec6306ad8d6e1e1b4a837a4f1019c98e0233845c6c47996b66"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "83a44a7c0be8618db5c3a809adff0780792b4634",
+      "path": "release/pilot-runs/oil/delivery/PROOF-REQUEST-PILOT-OIL-R02.json",
+      "bytes": 6894,
+      "sha256": "sha256:1f1db1682e11a3bfaaaa06210daab11060e6dff5ddcf120c9fbde956087143eb"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "41d14bf9332b458a51eb6c5afc58256c79046121",
+      "path": "examples/pilots/oil/delivery/fracture_conductance_r02.py",
+      "bytes": 6067,
+      "sha256": "sha256:76444946640570ec6306ad8d6e1e1b4a837a4f1019c98e0233845c6c47996b66"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "83a44a7c0be8618db5c3a809adff0780792b4634",
+      "path": "release/parallel-runs/PP10/2026-11-25-controlled-study/W52-PIL02-READY-oil-r02-original-publication-partial.json",
+      "bytes": 6331,
+      "sha256": "sha256:342f475d5ed8f6d2cb1ccf8d8133cc6a2f6b99a591286cf737e67c6a5641f987"
+    }
+  ],
+  "interface": {
+    "publication": "scicert-oil-r02-fracture-conductance-originals-publication/1",
+    "selection": "scicert-oil-r02-fracture-conductance-publication-selection/1",
+    "preparation": "geolean-oil-r02-original-proof-preparation/1",
+    "manifest": "oil-r02-originals.json",
+    "source": "OilR02Original.lean",
+    "audit_declarations": [
+      "GeoLean.SciCertOilR02.exact_original_projection",
+      "GeoLean.Oil.R02.FractureConductanceSource.replay_original_projection",
+      "GeoLean.Oil.R02.FractureConductanceSource.replay_original_stage_enclosure",
+      "GeoLean.Oil.R02.FractureConductanceSource.replay_original_stage_tolerance"
+    ],
+    "scope": "The staged proof recomputes the exact typed Oil R02 result from original registration and trace bytes under the ideal positive-aperture horizontal smooth parallel-plate law. Stage-wise adverse decisions are retained. The host-authenticated context supplies the request, candidate, source and original-role pins. Kernel computation checks numerical correspondence and does not establish those institutional or physical premises."
+  },
+  "stage_command": [
+    "python3",
+    "-B",
+    "-m",
+    "tools.prepare_scicert_oil_r02_publication",
+    "--publication",
+    "<selected-manifest>",
+    "--publication-sha256",
+    "<selected-publication-pin>",
+    "--request-sha256",
+    "<selected-proof-request-pin>",
+    "--candidate-sha256",
+    "<selected-candidate-pin>",
+    "--selection-sha256",
+    "<selected-producer-selection-pin>",
+    "--output",
+    "<fresh-proof-directory>"
+  ],
+  "observed_checks": {
+    "host_command": [
+      "python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_prepare_scicert_oil_r02_publication.py"
+    ],
+    "kernel_command": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "OilR02Original.olean",
+      "./OilR02Original.lean"
+    ],
+    "host_controls_passed": 11,
+    "compiler": "Lean 4.24.0 archived Darwin arm64 compiler",
+    "axioms_per_successful_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "controlled_scope": "The proof request and registered 6,067-byte evaluator are exact committed SciCert originals. The model, calibration, registration, trace, candidate and projection are controlled values and carry no installed or field authority. The adverse projection retains an original trailing newline.",
+    "controlled_compile_seconds": 4.58,
+    "controlled_compilation": {
+      "case": "adverse",
+      "status": "KERNEL_CHECKED_CONTROLLED_INPUT",
+      "publication_sha256": "sha256:9804ba594d2ab49ee3e261d00896e69b2f7291c3c5b8ab3d39745be2246e2c81",
+      "candidate_sha256": "sha256:83970609889e8daed5793529d9060b91d8fe80b9fa451477c0ce1c58fdb6b330",
+      "selection_sha256": "sha256:b229d1070723f8346ceefe6e418bcf884a89e9d439bcabd252ff17a749c4e51a",
+      "proof_request_sha256": "sha256:1f1db1682e11a3bfaaaa06210daab11060e6dff5ddcf120c9fbde956087143eb",
+      "projection_sha256": "sha256:3e003b8121408137d13c23d95e09350c90b765b912b108cefa1c646aa1ef5e71",
+      "preparation": {
+        "bytes": 2747,
+        "sha256": "sha256:8a73f3d87cf2a03a961e9a86c6d40ce2088d2c7236b625c34e8923d84631c87a"
+      },
+      "owned_source": {
+        "bytes": 4002,
+        "path": "OilR02Original.lean",
+        "sha256": "sha256:a4a2e076c55f1460017eac0c01cf95088e66aedd47f804b45526173a7f063530"
+      },
+      "proof_object": {
+        "bytes": 170880,
+        "sha256": "sha256:601bf60334ded557a207f24b0e91fc5abd01d7aeec58777c17a578a9352b8dff"
+      },
+      "stage_decisions": {
+        "changed": "OUTSIDE_TOLERANCE",
+        "reference": "WITHIN_TOLERANCE"
+      }
+    },
+    "forged_projection": {
+      "case": "forged",
+      "status": "KERNEL_REFUSED_PROJECTION",
+      "publication_sha256": "sha256:2e61863a7ff048ab01cf872da9ce5c69b2dc8b0d26193b311e32026c97b13601",
+      "candidate_sha256": "sha256:83970609889e8daed5793529d9060b91d8fe80b9fa451477c0ce1c58fdb6b330",
+      "selection_sha256": "sha256:c24b1df37501ef44bffa2fff52d4dac7c610652d75516b82338d311d7f08e99f",
+      "proof_request_sha256": "sha256:1f1db1682e11a3bfaaaa06210daab11060e6dff5ddcf120c9fbde956087143eb",
+      "projection_sha256": "sha256:fd3f8b611e68dae2bf2ee2fa4c46acfc63c1613885050d11beb1d1ccbd711f84",
+      "preparation": {
+        "bytes": 2745,
+        "sha256": "sha256:64dfaa89ef02af82b2f4d0e82ead09b167967bce7ef751ad99718fd0b029bf41"
+      },
+      "owned_source": {
+        "bytes": 4000,
+        "path": "OilR02Original.lean",
+        "sha256": "sha256:042cbca0d4d46c3f2006058b59dcc581041b915d32da0ac86dd26481c844d578"
+      },
+      "proof_object": null,
+      "stage_decisions": {
+        "changed": "WITHIN_TOLERANCE",
+        "reference": "WITHIN_TOLERANCE"
+      }
+    }
+  },
+  "remaining": [
+    "Select the official signed and installed Oil R02 publication, without opening reserved evidence outside its release.",
+    "Bind authenticated model, calibration, independent reference and the same candidate's GL-W38-PIL01, GL-W48-PIL01 and GL-W51-PIL01 handoffs.",
+    "Execute the exact staged proof in the approved environment and retain the independently signed GL-PILOT-OIL-R02-HANDOFF for SciCert intake."
+  ]
+}
