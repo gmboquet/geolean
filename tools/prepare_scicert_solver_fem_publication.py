@@ -20,8 +20,11 @@ from geolean.core.store import ContentStore
 
 FORMAT = "scicert-e2e-solver-fem-original-publication/1"
 SELECTION = "scicert-e2e-solver-fem-publication-selection/1"
-CAPTURE_SELECTION = "scicert-e2e-solver-fem-capture-selection/1"
+LEGACY_CAPTURE_SELECTION = "scicert-e2e-solver-fem-capture-selection/1"
+CAPTURE_SELECTION = "scicert-e2e-solver-fem-capture-selection/2"
 CAPTURE = "scicert-w48-controlled-study-pre-native-capture/1"
+CAPTURE_RESULT = "solver_fem_numerical_result"
+_CAPTURE_RESULT_PATH = "report/numerical_result.json"
 INVERSE_PUBLICATION = "scicert-e2e-inverse-original-inputs/1"
 TASK = "E2E-SOLVER-FEM-PUBLISH-INPUTS"
 REQUEST_TASK = "PROOF-REQUEST-E2E-SOLVER-FEM"
@@ -184,6 +187,12 @@ def _check_capture(roles, selection, files, limits):
             and capture.get("source_protocol_sha256") == roles["source_protocol"]["sha256"]
             and capture.get("native_replay_established") is capture.get("demonstration_established") is False
             and capture.get("qualification_status") == "NOT_QUALIFIED", code)
+    current = selection["format"] == CAPTURE_SELECTION
+    numerical = None
+    if current or CAPTURE_RESULT in capture:
+        numerical = _fields(capture.get(CAPTURE_RESULT), ("path", "sha256", "bytes"), code)
+        require(type(numerical["bytes"]) is int
+                and numerical == {"path": _CAPTURE_RESULT_PATH, **roles["numerical_result"]}, code, CAPTURE_RESULT)
     ref = _fields(capture.get("inverse_inputs"), ("path", "sha256", "bytes"), code)
     require(ref == {"path": "inverse-inputs/original-inputs.json", **roles["captured_inverse_manifest"]}, code)
     require(inverse.get("format") == INVERSE_PUBLICATION and inverse.get("status") == "ORIGINALS_PUBLISHED"
@@ -195,11 +204,12 @@ def _check_capture(roles, selection, files, limits):
     originals = _object(inverse.get("originals"), code)
     for role, name in (("execution_protocol", "protocol"), ("fem_request", "request")):
         require(_matches(originals.get(name), roles[role]), code, role)
+    return numerical if current else None
 
 
 def prepare_publication(raw, *, expected_publication, expected_request, expected_candidate,
-                        expected_selection, original, budget=None):
-    """Bind the four independent pins and stage the owned proof without running Lean."""
+                        expected_selection, original, budget=None, require_current_capture=False):
+    """Stage pinned originals without running Lean. Historical captures support preparation only."""
     budget = budget or Budget()
     limits = budget.limits
     code = _CODE + "_SELECTION"
@@ -239,21 +249,24 @@ def prepare_publication(raw, *, expected_publication, expected_request, expected
     selection = _fields(decode(files["producer_selection"], limits),
                         (*keys, "capture_sha256", "source_commit") if captured else keys, code)
     selected_roles = (*_INPUTS, *_CAPTURE_ORIGINALS, "numerical_result") if captured else _INPUTS
-    require(selection["format"] == (CAPTURE_SELECTION if captured else SELECTION)
-            and selection["candidate_sha256"] == expected_candidate
+    formats = (CAPTURE_SELECTION, LEGACY_CAPTURE_SELECTION) if captured else (SELECTION,)
+    require(selection["format"] in formats and selection["candidate_sha256"] == expected_candidate
             and selection["roles"] == {role: roles[role] for role in selected_roles}, code)
+    require(not (require_current_capture and selection["format"] == LEGACY_CAPTURE_SELECTION),
+            _CODE + "_CAPTURE_AUTHORITY")
     reopen("proof_request")
     request = _object(decode(files["proof_request"], limits), _CODE + "_REQUEST")
     require(request.get("format") == "scicert-formal-proof-request/1" and request.get("task_id") == REQUEST_TASK
             and request.get("requested_handoff") == "GL-E2E-SOLVER-FEM-HANDOFF"
             and request.get("original_publication_task") == TASK and request.get("expected_theorem") == THEOREM,
             _CODE + "_REQUEST")
+    numerical_capture = None
     if captured:
         require(type(selection["source_commit"]) is str and _COMMIT.fullmatch(selection["source_commit"])
                 and selection["capture_sha256"] == roles["pre_native_capture"]["sha256"], _CODE + "_CAPTURE")
         for role in _CAPTURE_ORIGINALS:
             reopen(role)
-        _check_capture(roles, selection, files, limits)
+        numerical_capture = _check_capture(roles, selection, files, limits)
     for role in _INPUTS:
         if role not in files:
             reopen(role)
@@ -283,7 +296,10 @@ def prepare_publication(raw, *, expected_publication, expected_request, expected
         "scientific_qualification_established": False,
     }
     if captured:
+        result["capture_selection_format"] = selection["format"]
         result["capture_source_commit"] = selection["source_commit"]
+    if numerical_capture is not None:
+        result[CAPTURE_RESULT] = numerical_capture
     return result, lean, {expected_publication: raw, **{roles[role]["sha256"]: value for role, value in files.items()}}
 
 
@@ -349,6 +365,7 @@ def main(argv=None):
             _read_file(manifest, budget.limits.bytes), expected_publication=args.publication_sha256,
             expected_request=args.request_sha256, expected_candidate=args.candidate_sha256,
             expected_selection=args.selection_sha256, original=original, budget=budget,
+            require_current_capture=args.proof_bundle is not None,
         )
         output = args.output.absolute()
         require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT")
