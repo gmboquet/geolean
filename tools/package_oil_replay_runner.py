@@ -17,7 +17,7 @@ _SOURCES = (
         "__init__", "budget", "codec", "errors", "lean_audit", "lean_bridge", "lean_imports", "proof_environment",
     )),
     *(f"tools/{module}.py" for module in (
-        "formal_review", "oil_publication_archive", "prepare_scicert_oil_r01_publication",
+        "approved_publication_replay", "formal_review", "oil_publication_archive", "prepare_scicert_oil_r01_publication",
         "prepare_scicert_oil_r02_publication", "prepare_scicert_oil_r03_publication",
         "prepare_scicert_oil_r04_publication", "replay_scicert_oil_publication",
     )),

@@ -1,0 +1,147 @@
+{
+  "format": "geolean-formal-task-progress/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R04-BIND-REQUEST",
+  "handoff_task": "GL-PILOT-RIVER_FORMATION-R04-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R04",
+  "state": "PARTIAL_APPROVED_ENVIRONMENT_RUNNER_CHECKED",
+  "predecessor": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04-publication-staging-partial.json",
+    "bytes": 5454,
+    "sha256": "sha256:0d7aad7072a3a129164118baa977ed766579652a8c8ba9a5ee37d57cfd009dd5"
+  },
+  "source": [
+    {
+      "path": "tools/approved_publication_replay.py",
+      "bytes": 8657,
+      "sha256": "sha256:74e649f1ca25fc7d1ad44b6599da46bc350a56cc6703f76a94f69312a8210132"
+    },
+    {
+      "path": "tools/replay_scicert_river_r04_publication.py",
+      "bytes": 6536,
+      "sha256": "sha256:6a389d0984f2320f8bda4c781d682c16c667e7ed36791e1bc6224c571d41c7b6"
+    },
+    {
+      "path": "tools/replay_scicert_oil_publication.py",
+      "bytes": 6595,
+      "sha256": "sha256:3faca6cb9a4ec15a36f3f6ed7bdec7f7210a3962778019c5a3cb53260dbd9521"
+    },
+    {
+      "path": "tools/package_oil_replay_runner.py",
+      "bytes": 2698,
+      "sha256": "sha256:4f67e68f8abb2c8f2f88e6e824cb557fbb0ca3f3f4bf15d061640dc21103c3c3"
+    },
+    {
+      "path": "tests/test_scicert_river_r04_replay_runner.py",
+      "bytes": 5345,
+      "sha256": "sha256:0296f645423be3e2303ab0a6463fce5d3bf9a45837021480c6a0fe8da9287113"
+    }
+  ],
+  "scicert_continuation": {
+    "repository": "SciCert",
+    "revision": "89d27bb0a94e3897bbc7231533d0e720ba450256",
+    "path": "release/parallel-runs/PP10/2026-11-25-task-register/W51-PIL01-READY-river-r04-observed-pair-partial.json",
+    "bytes": 7296,
+    "sha256": "sha256:df62b4c44e2c80e9bbae1e961a0e17ccb0b5efca988551628150c57b719c5c35"
+  },
+  "request_format": "scicert-river-r04-geolean-replay-request/1",
+  "return_format": "geolean-river-r04-original-consumer-replay/1",
+  "cli": [
+    "python3",
+    "-m",
+    "tools.replay_scicert_river_r04_publication",
+    "--request",
+    "<selected canonical replay request>",
+    "--request-sha256",
+    "<approved exact request digest>",
+    "--output-directory",
+    "<fresh original output>",
+    "--proof-environment",
+    "<independent measured root>"
+  ],
+  "observed": {
+    "scope": "GeoLean controlled replay in a locally assembled complete measured Darwin ARM64 bundle.",
+    "proof_environment": {
+      "inventory_entries": 46466,
+      "bytes": 9407208,
+      "sha256": "sha256:cd088cd16c55a4ecce15d80db6fd788bdaf68f2543f271ba5454e07fad8b231a"
+    },
+    "project_imports": {
+      "count": 29,
+      "bytes": 6516,
+      "sha256": "sha256:a6ad2fcd84f566812a852b5d75909420232ec4d77c25635094d5b7d74f3dc485"
+    },
+    "receipt": {
+      "approval_sha256": "sha256:f9ecd326bdc00c936f79f02c6f6944cb5f35891ccee58272d96615aa839ee4da",
+      "axiom_log_sha256": "sha256:a48aad1c7e84f241eca3e59741d3873f98c9fc6257344dc6265adce6a34555a8",
+      "candidate": {
+        "build_digest": "sha256:335d05e1a4e12bd821f70b016b8069b0b0fa16cc8aef058baa8c3bcbde6a01eb",
+        "registry_digest": "sha256:d80c75563dc80a930b2d892a78e795811b95f01efb7676235cfce0336e5e9b02",
+        "source_digest": "sha256:b8472884b68989889c86c899466fffbe89ad514ef0f6d857ba87d76083ff7376"
+      },
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "exit_code": 0,
+      "field_qualification_established": false,
+      "format": "geolean-river-r04-original-consumer-replay/1",
+      "import_inventory_sha256": "sha256:a6ad2fcd84f566812a852b5d75909420232ec4d77c25635094d5b7d74f3dc485",
+      "kernel_checked": true,
+      "preparation_sha256": "sha256:7f7bc333d5652a12e40b634e02330fe51a4b26dc632c84836ce253c144dff754",
+      "proof_environment_sha256": "sha256:cd088cd16c55a4ecce15d80db6fd788bdaf68f2543f271ba5454e07fad8b231a",
+      "proof_object_sha256": "sha256:96126196d15ef33394857953db011cafcf4d91fed0779dc0341b12f58b245ef4",
+      "proof_source_sha256": "sha256:1c0219cf42634093437bc5e23915e86847dfd35aac12d25220849d1e8a59e19e",
+      "publication_sha256": "sha256:7b0b435a2f3bccc674d4ce49b633bb985176cc981e7f3bdf71b4da84d30b3f49",
+      "relief_accuracy_status": "OPEN",
+      "request_sha256": "sha256:c0c766a9527620aaec445ee4108ff143dbe340e550c9efa9ec39ec9b611efab9",
+      "status": "COMPLETED",
+      "task_id": "GL-PILOT-RIVER_FORMATION-R04-HANDOFF",
+      "trust_snapshot": "sha256:13d383234f9b5ed08bd965313fa89ed281e05cc9a4f3639ae70712028a113540",
+      "witness_authority_established": false
+    },
+    "receipt_original": {
+      "bytes": 1600,
+      "sha256": "sha256:d579aa44056ffc4720d6f13a4a7e0b4a121594001c4366b3665a4ff5d78b0d45"
+    },
+    "axioms": {
+      "GeoLean.RiverFormation.R04.ReliefPublication.Checked.manifestByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R04.ReliefPublication.Checked.formalRequestByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R04.ReliefOriginals.Checked.encloses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R04.SelectedRelief.checkedRelief": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "controls": [
+      "Reject a changed selected request and a differently pinned regenerated driver before the compiler.",
+      "Reject a repinned foreign project import object before launching Lean.",
+      "Reproduce the original input bytes and the named audit, retaining the OPEN disposition.",
+      "Re-run the packaged Oil runner's original positive and adverse controls with the shared runtime checker."
+    ],
+    "pytest": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "selected_suites": [
+        "tests/test_scicert_river_r04_publication.py",
+        "tests/test_scicert_river_r04_replay_runner.py",
+        "tests/test_scicert_oil_replay_runner.py"
+      ]
+    }
+  },
+  "remaining": [
+    "Use the actual adopted field original publication with independent operator and observer evidence. Select the matching upstream proof returns and verified current candidate.",
+    "Obtain independently approved field replay environment and authority, then bind the resulting signed return and exact original lineage for SciCert intake.",
+    "This controlled replay leaves field, witness and independent authority open."
+  ]
+}
