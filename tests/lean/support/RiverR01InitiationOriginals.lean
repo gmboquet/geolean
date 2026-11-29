@@ -1,4 +1,4 @@
-import GeoLean.RiverFormation.R01.InitiationOriginals
+import GeoLean.RiverFormation.R01.InitiationEnclosure
 
 open GeoLean.RiverFormation.R01.InitiationOriginals
 
@@ -56,6 +56,17 @@ private def late : Documents := { selection with
 theorem riverR01_exactReport : observe selection.pins selection = .ok expected := by
   decide +kernel
 
+private def firstWindowHead : Option (Band × Band) := do
+  let checked ← (check selection.pins selection {}).toOption
+  let prepared ← prepare checked.inputs
+  if supported : 0 < checked.inputs.segments.length ∧ 1 < checked.inputs.chart.cells.length then
+    let window := prepared.windows.get ⟨0, supported.1⟩
+    some (window.discharge ⟨1, supported.2⟩, window.exported)
+  else none
+
+theorem riverR01_exactFirstWindow : firstWindowHead = some (⟨3, 6⟩, ⟨4, 8⟩) := by
+  decide +kernel
+
 theorem riverR01_rejectsForeignReport : observe selection.pins optimistic = .error .originalMismatch := by
   decide +kernel
 
@@ -71,7 +82,14 @@ theorem riverR01_rejectsPostIssueTerrain : observe late.pins late = .error .inpu
 #print axioms Checked.inputByteMeaning
 #print axioms Checked.reportByteMeaning
 #print axioms Checked.recomputedOriginal
+#print axioms Checked.preparedReplay
+#print axioms CheckedSegment.dischargeEnclosed
+#print axioms CheckedSegment.exportEnclosed
+#print axioms CheckedSegment.rateEnclosed
+#print axioms CheckedSegment.workEnclosed
+#print axioms Clock.firstInWindow
 #print axioms riverR01_exactReport
+#print axioms riverR01_exactFirstWindow
 #print axioms riverR01_rejectsForeignReport
 #print axioms riverR01_rejectsWrongTimeBound
 #print axioms riverR01_rejectsPhysicalPromotion
