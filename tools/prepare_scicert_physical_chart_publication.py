@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay a host-selected W38 publication and stage its unsigned GeoLean return."""
+"""Replay a host-selected W38 chart or target-world publication and stage its unsigned GeoLean return."""
 
 import argparse
 from collections import Counter
@@ -23,6 +23,22 @@ _PUBLICATION = "scicert-w38-physical-chart"
 _RETURN = _PUBLICATION + "-geolean"
 _TASK = "GL-W38-A05-HANDOFF"
 _INTAKE = "GEOLEAN-IN-W38-A05"
+_WORLD_PUBLICATION = "scicert-w38-target-world"
+_WORLD_RETURN = _WORLD_PUBLICATION + "-geolean"
+_WORLD_TASK = "GL-W38-A02-HANDOFF"
+_WORLD_INTAKE = "GEOLEAN-IN-W38-A02"
+_WORLD_ROLES = {"model": "Model", "target": "Target", "qoi": "Qoi", "world": "World"}
+_WORLD_THEOREM = "GeoLean.SciCertTargetWorld.selected_observed_target"
+_WORLD_MODULES = (
+    "GeoLean.Scientific.VariationalObservedTarget", "GeoLean.Scientific.VariationalTargetSource",
+    "GeoLean.General.ScientificTypes", "GeoLean.General.ScientificTypeSource",
+    "GeoLean.Scientific.VariationalTransport",
+)
+_WORLD_SCOPE = (
+    "candidate", "trust_snapshot", "target_world_selection_sha256", "context", "target_binding", "records",
+    "functional", "output_unit", "world_authority", "request_assumptions", "remaining_premises",
+    "host_preparation_sha256", "statement_sha256", "statements", "required_theorems",
+)
 _METHOD_MODULES = (
     "GeoLean.Scientific.PhysicalChartReplay", "GeoLean.General.PhysicalChartSource",
     "GeoLean.General.PhysicalChart", "GeoLean.General.ScientificTypes",
@@ -79,21 +95,58 @@ def _checked_scope(manifest, variational):
     require(manifest["required_theorems"] == expected_methods, _CODE + "_STATEMENTS")
 
 
+def _check_target_world_scope(manifest):
+    method = "GeoLean.General.ScientificTypeSource.Original"
+    expected_methods = [f"{method}{kind}Certificate.source_meaning" for kind in _WORLD_ROLES.values()]
+    expected_methods.append(
+        method + "WorldCertificate.RealizesSelectedObservation.distinctObservedValues_force_setValued",
+    )
+    _fields(manifest["statements"], (_WORLD_THEOREM,), _CODE + "_STATEMENTS")
+    require(manifest["required_theorems"] == expected_methods
+            and manifest["functional"] in ("state-integral/v1", "state-l2-squared/v1")
+            and manifest["world_authority"] in ("mathematical", "empirical", "review", "operational"),
+            _CODE + "_STATEMENTS")
+
+
+def _check_target_world_originals(manifest, contents, source_raw):
+    records = _fields(manifest["records"], _WORLD_ROLES, _CODE + "_ORIGINALS")
+    for role, row in records.items():
+        fields = _fields(row, ("identifier", "source", "request", "requested_target", "request_authority"),
+                         _CODE + "_ORIGINALS")
+        require(fields["request_authority"] == "mathematical" and _pin(fields["requested_target"]),
+                _CODE + "_ORIGINALS", role)
+        for name in ("source", "request"):
+            reference = _fields(fields[name], ("sha256", "bytes"), _CODE + "_ORIGINALS")
+            pin = reference["sha256"]
+            require(_pin(pin) and type(reference["bytes"]) is int and len(contents[pin]) == reference["bytes"]
+                    and f'include_str "objects/{pin[7:]}"'.encode() in source_raw, _CODE + "_ORIGINALS", role)
+
+
 def _stage_publication(path, selected, workspace):
     raw = _read(path, _LIMITS.bytes)
     require(_pin(selected) and raw_digest(raw) == selected, _CODE + "_PUBLICATION_PIN")
     manifest = decode(raw, _LIMITS)
     require(type(manifest) is dict and canonical(manifest, _LIMITS) == raw, _CODE + "_PUBLICATION")
+    target_world = manifest["format"] == _WORLD_PUBLICATION + "-proof-inputs/1"
     variational = manifest["format"] == _PUBLICATION + "-variational-proof-inputs/1"
     kind = "-variational" if variational else ""
-    source_name = "SelectedPhysicalChartVariational.lean" if variational else "SelectedPhysicalCharts.lean"
-    require(manifest["format"] == _PUBLICATION + kind + "-proof-inputs/1"
-            and path.name == "w38-physical-chart" + kind + "-proof-inputs.json"
-            and manifest["proof_file"] == source_name and manifest["producer"] == _TASK
-            and manifest["formal_intake"] == _INTAKE and manifest["status"] == "OPEN"
-            and manifest["kernel_checked"] is manifest["empirical_calibration_established"] is False,
+    if target_world:
+        family, task, intake = _WORLD_PUBLICATION, _WORLD_TASK, _WORLD_INTAKE
+        source_name, methods = "SelectedTargetWorld.lean", _WORLD_MODULES
+        _check_target_world_scope(manifest)
+        qualification = "empirical_applicability_established"
+    else:
+        family, task, intake = _PUBLICATION, _TASK, _INTAKE
+        source_name = "SelectedPhysicalChartVariational.lean" if variational else "SelectedPhysicalCharts.lean"
+        methods = _VARIATIONAL_MODULES if variational else _METHOD_MODULES
+        _checked_scope(manifest, variational)
+        qualification = "empirical_calibration_established"
+    require(manifest["format"] == family + kind + "-proof-inputs/1"
+            and path.name == family.removeprefix("scicert-") + kind + "-proof-inputs.json"
+            and manifest["proof_file"] == source_name and manifest["producer"] == task
+            and manifest["formal_intake"] == intake and manifest["status"] == "OPEN"
+            and manifest["kernel_checked"] is manifest[qualification] is False,
             _CODE + "_PUBLICATION")
-    _checked_scope(manifest, variational)
     files = manifest["files"]
     require(type(files) is dict and 0 < len(files) <= 256, _CODE + "_INVENTORY")
     contents = {}
@@ -116,23 +169,25 @@ def _stage_publication(path, selected, workspace):
     require({item.name for item in received.iterdir()} == {pin[7:] for pin in files}, _CODE + "_INVENTORY")
     source = workspace / source_name
     source_raw = contents[manifest["proof_source_sha256"]]
-    methods = _VARIATIONAL_MODULES if variational else _METHOD_MODULES
     require(source_raw.startswith(f"import {methods[0]}\n".encode()), _CODE + "_SOURCE")
     statements = manifest["statements"]
-    roster = {"format": _PUBLICATION + "-statements/1", "statements": statements}
+    roster = {"format": family + "-statements/1", "statements": statements}
     require(contents[manifest["statement_sha256"]] == canonical(roster, _LIMITS), _CODE + "_STATEMENTS")
     for name, pin in statements.items():
         require(contents[pin] + b" :=" in source_raw, _CODE + "_STATEMENTS", name)
     source.write_bytes(source_raw)
-    known = {manifest[role] for role in ("reference_selection_sha256", "proof_source_sha256", "statement_sha256")}
-    known.update(statements.values())
-    for case in _fields(manifest["cases"], _CASES, _CODE + "_CASES").values():
-        references = _fields(case["references"], ("measure", "gradient", "diffusion"), _CODE + "_REFERENCES")
-        for role, reference in references.items():
-            ref = _fields(reference, ("sha256", "bytes"), _CODE + "_REFERENCES")
-            require(type(ref["bytes"]) is int and len(contents[ref["sha256"]]) == ref["bytes"],
-                    _CODE + "_REFERENCES", role)
-            known.add(ref["sha256"])
+    known = {manifest["proof_source_sha256"], manifest["statement_sha256"], *statements.values()}
+    if target_world:
+        _check_target_world_originals(manifest, contents, source_raw)
+    else:
+        known.add(manifest["reference_selection_sha256"])
+        for case in _fields(manifest["cases"], _CASES, _CODE + "_CASES").values():
+            references = _fields(case["references"], ("measure", "gradient", "diffusion"), _CODE + "_REFERENCES")
+            for role, reference in references.items():
+                ref = _fields(reference, ("sha256", "bytes"), _CODE + "_REFERENCES")
+                require(type(ref["bytes"]) is int and len(contents[ref["sha256"]]) == ref["bytes"],
+                        _CODE + "_REFERENCES", role)
+                known.add(ref["sha256"])
     return manifest, raw, source, methods, kind, {pin: contents[pin] for pin in known}
 
 
@@ -157,7 +212,7 @@ def _environment_file(root, inventory, relative, retain):
     return entry
 
 
-def _checked_proof(environment, source, methods, manifest, retain, budget):
+def _checked_proof(environment, source, methods, manifest, retain, budget, *, wire_format):
     root = environment.root
     approved = environment.manifest
     require(approved["format"] == ENVIRONMENT, _CODE + "_ENVIRONMENT")
@@ -193,7 +248,7 @@ def _checked_proof(environment, source, methods, manifest, retain, budget):
         modules[module] = {"path": relative, "bytes": entry["bytes"], "sha256": entry["sha256"]}
     require(set(methods) <= modules.keys(), _CODE + "_IMPORT_METHOD")
     imports_raw = canonical({
-        "format": _RETURN + "-imports/1", "proof_environment_sha256": environment.identity, "modules": modules,
+        "format": wire_format + "-imports/1", "proof_environment_sha256": environment.identity, "modules": modules,
     }, _LIMITS)
     output = source.with_suffix(".olean")
     started = int(time())
@@ -253,19 +308,22 @@ def prepare(publication, publication_pin, bundle, environment_pin, revision, ori
         environment_path = bundle / "manifest.json"
         require(retain(_read(environment_path, MAX_MANIFEST)) == environment_pin, _CODE + "_ENVIRONMENT")
         environment = ProofEnvironment(bundle / "data", environment_path, environment_pin)
-        proof = _checked_proof(environment, source, methods, manifest, retain, budget)
+        target_world = manifest["producer"] == _WORLD_TASK
+        wire_format, scope_fields = (_WORLD_RETURN, _WORLD_SCOPE) if target_world else (_RETURN, _SCOPE)
+        proof = _checked_proof(environment, source, methods, manifest, retain, budget, wire_format=wire_format)
         scope = {"publication_sha256": publication_pin, "geolean_revision": revision,
-                 "proof_environment_sha256": environment_pin, **{role: manifest[role] for role in _SCOPE}}
+                 "proof_environment_sha256": environment_pin, **{role: manifest[role] for role in scope_fields}}
         handoff = canonical({
-            "format": _RETURN + "-handoff/1", "task_id": _TASK, "scope": scope,
+            "format": wire_format + "-handoff/1", "task_id": manifest["producer"], "scope": scope,
             "origin_issuer": origin, "review_issuer": reviewer, "proof": proof,
         }, _LIMITS)
         handoff_pin = retain(handoff)
-        selection = {"format": _RETURN + kind + "-selection/1", "geolean_revision": revision,
-                     "reference_selection_sha256": manifest["reference_selection_sha256"],
+        selection = {"format": wire_format + kind + "-selection/1", "geolean_revision": revision,
                      "publication_sha256": publication_pin, "proof_environment_sha256": environment_pin,
                      "handoff_sha256": handoff_pin}
-        statement = {"format": _RETURN + "-origin/1", "handoff_sha256": handoff_pin,
+        if not target_world:
+            selection["reference_selection_sha256"] = manifest["reference_selection_sha256"]
+        statement = {"format": wire_format + "-origin/1", "handoff_sha256": handoff_pin,
                      "publication_sha256": publication_pin}
         (staged / "selection-fields.json").write_bytes(canonical(selection, _LIMITS))
         (staged / "origin-statement.json").write_bytes(canonical(statement, _LIMITS))
