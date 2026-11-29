@@ -1,6 +1,7 @@
 import GeoLean.Validation.AssemblageBinomialTail
 import GeoLean.Scientific.Measures
 import GeoLean.Wire.Fields
+import Mathlib.Data.List.Chain
 
 /-! Exact conditional risk on a frozen family roster.
 
@@ -44,6 +45,45 @@ def Request.Valid (request : Request) : Prop :=
 instance (request : Request) : Decidable request.Valid := by
   unfold Request.Valid
   infer_instance
+
+def orderedDigests : List String → Bool
+  | first :: second :: rest => decide (first.toList < second.toList) && orderedDigests (second :: rest)
+  | _ => true
+
+private theorem orderedDigests_chain {digests : List String} (ordered : orderedDigests digests = true) :
+    digests.IsChain (fun first second => first.toList < second.toList) := by
+  induction digests with
+  | nil => simp
+  | cons first rest ih =>
+    cases rest with
+    | nil => simp
+    | cons second rest =>
+      rw [orderedDigests, Bool.and_eq_true] at ordered
+      exact .cons_cons (of_decide_eq_true ordered.1) (ih ordered.2)
+
+/-- The published roster is in digest order. Adjacent comparisons suffice for
+    uniqueness and preserve the original `Request.Valid` contract. -/
+theorem Request.valid_of_orderedDigests (request : Request)
+    (count : 0 < request.law.fixedFamilyCount ∧ request.law.fixedFamilyCount ≤ maxFamilies ∧
+      request.families.length = request.law.fixedFamilyCount)
+    (law : 0 < request.law.maximumFailureProbability ∧ request.law.maximumFailureProbability < 1 ∧
+      0 < request.law.typeIError ∧ request.law.typeIError < 1)
+    (ordered : orderedDigests (request.families.map Family.sha256) = true) : request.Valid := by
+  let before : String → String → Prop := fun first second => first.toList < second.toList
+  letI : Trans before before before := by
+    constructor
+    intro first second third firstBefore secondBefore
+    show first.toList < third.toList
+    exact List.lt_trans (show first.toList < second.toList from firstBefore)
+      (show second.toList < third.toList from secondBefore)
+  have chain : (request.families.map Family.sha256).IsChain before := orderedDigests_chain ordered
+  have pairwise := chain.pairwise
+  have distinctBefore : ∀ {first second : String}, before first second → first ≠ second := by
+    intro first second ordered same
+    subst second
+    exact (List.lt_irrefl first.toList) ordered
+  have distinct : (request.families.map Family.sha256).Nodup := pairwise.imp distinctBefore
+  exact ⟨count.1, count.2.1, count.2.2, distinct, law⟩
 
 def Request.enclosedFamilies (request : Request) : List String :=
   (request.families.filter Family.candidateEnclosed).map Family.sha256
