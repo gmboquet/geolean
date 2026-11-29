@@ -1,0 +1,1 @@
+{"edges":[{"downstream":"old","id":"left","upstream":"source"},{"downstream":"new","id":"right","upstream":"source"}],"format":"scicert-river-r03-network-chart/1","horizontal_datum":"common-chart","nodes":["source","old","new"],"outlet_nodes":["old","new"],"reach_id":"test-reach","time_epoch":"survey-clock","vertical_datum":"survey-datum"}
