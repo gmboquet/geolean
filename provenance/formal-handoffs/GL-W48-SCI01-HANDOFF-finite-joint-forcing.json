@@ -1,0 +1,114 @@
+{
+  "format": "geolean-task-continuation/1",
+  "task": "GL-W48-SCI01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W48-SCI01",
+  "status": "PARTIAL_CHECKED_FINITE_JOINT_FORCING",
+  "base_revision": "d3c9559ee979d2c9fa7b4cfafd2182e7e3edfc18",
+  "prior": [
+    {
+      "path": "provenance/formal-handoffs/GL-W48-SCI01-HANDOFF-affine-forcing-window.json",
+      "bytes": 3982,
+      "sha256": "sha256:7091f88de3314eaf220d0ccb78561dc6ac9c334552a7e669bd7b8aec4578787e"
+    },
+    {
+      "path": "provenance/formal-handoffs/GL-W48-SCI01-HANDOFF-variable-affine-schedule.json",
+      "bytes": 3238,
+      "sha256": "sha256:9ed0e91489e7fb0e1fa3fd660e9b8244dc57e0610578f500192eacb6bb755b76"
+    }
+  ],
+  "sources": [
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+      "bytes": 106186,
+      "sha256": "sha256:7d4ea13f64c6d45693fb56f8479a0f62be5ff88787c015ab1ea53a58a7e2a333"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainMeasurements.lean",
+      "bytes": 15808,
+      "sha256": "sha256:9dd3c7ff4fffab61285a47d9cd9f103ce39cee0fd66fb1c633b9abe701c9841f"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainPropagation.lean",
+      "bytes": 8998,
+      "sha256": "sha256:3c864545bf299a80e062a8e33a38887c52f95d83f23b9a151f260aa4b378b16e"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainReplay.lean",
+      "bytes": 10823,
+      "sha256": "sha256:58c9783c58ddfa97df1f5c90b66a759a65ad3cc6ed02a04f6de7911802ef1ff0"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainReplayFacts.lean",
+      "bytes": 3607,
+      "sha256": "sha256:2c02c48cbecc555ec6c5d9c1a84c00b329c10e9ff89e590dc16664b4141f10ce"
+    },
+    {
+      "path": "geolean/core/scientific_chain_native.py",
+      "bytes": 12275,
+      "sha256": "sha256:32be6f78c83301bed8800d7a36f7a40fc122d7d5d9c5dee78106e0eb0a2f4401"
+    },
+    {
+      "path": "tests/test_scientific_chain_native.py",
+      "bytes": 7240,
+      "sha256": "sha256:6a9d1a201795a2012c95812b1645b00e76c41a3d748ea771dc12a7a6dbe479f3"
+    },
+    {
+      "path": "tests/test_scientific_chain_propagation.py",
+      "bytes": 10220,
+      "sha256": "sha256:782ae7e1571d94702635265e0a6d0abf98e8d860631e3b43065f0773b82960f2"
+    }
+  ],
+  "checked_scope": [
+    "The exact finite v2 request selects the bounded stage trace, both forcing microstate anchors, the affine target and its original dimension. A point or a closed original measured age window supplies the held-out comparison.",
+    "Project each world with one shared chronology state and one inverse parameter in both observations. Use the signed forcing interval for a measured window and carry the normalized union and separate hull. Retain unchecked nominal discriminator exclusions as open scientific obligations.",
+    "Report exact branch, acquisition, stage-window and world rows. Legacy input without a target map retains the original report format. The scope is model-conditional and supplies no training eligibility."
+  ],
+  "focused_check": {
+    "compiler": "Lean 4.24.0",
+    "selector": "tests/test_scientific_chain_propagation.py::test_original_joint_affine_target_retains_only_the_rapid_history",
+    "outcome": "PASS",
+    "originals": {
+      "source": {
+        "bytes": 21527,
+        "sha256": "sha256:a86f079360f677a3ee1e70f83adc739ef83c79396ac8e66d21ea3302c11ae4ec"
+      },
+      "request": {
+        "bytes": 648,
+        "sha256": "sha256:8629eb8273a9ba0e3cc943ea362eb1c2988ac5edfb3db8badf72e3dd735a2944"
+      },
+      "physics": {
+        "bytes": 917,
+        "sha256": "sha256:5c4ae4eb17713b313eebb955c15bb3f63a088bec49b84160948e976dd2027f22"
+      },
+      "observation": {
+        "bytes": 591,
+        "sha256": "sha256:591402b1568020af5bf4192065a1901128c30f568f2150afa1419bd72d999886"
+      },
+      "report": {
+        "bytes": 21511,
+        "sha256": "sha256:aa79317d65931141b2977fd86c26ff1f121f50d333bf91952897ce8548d58877"
+      }
+    },
+    "age_seconds": [
+      "1/4",
+      "1/4"
+    ],
+    "retained_worlds": [
+      "preservation-shift"
+    ],
+    "target_enclosure": {
+      "lower": "-501881812532934794292639923098032375916192745807543682711066437922721661441197038434085055288479842865201622972732474548646052851234057259553700019271554584153655397226197462094500290659339/1479116807130969127065444494548716183868232474526426780581575895464994885915432064997712223184637273735810599988550932674122324954481045609733159341324927810036820989446193152000000000000000",
+      "upper": "169080530928466740702914911824571234545840439039097657080211861443097812110224823809599805071936456274644237975308514696968529736475821997363739167473445826895370674600804002894500290659339/1479116807130969127065444494548716183868232474526426780581575895464994885915432064997712223184637273735810599988550932674122324954481045609733159341324927810036820989446193152000000000000000"
+    },
+    "negative": "Rebind the original request after changing the inverse target dimension. The exact report is refused.",
+    "legacy_regression": {
+      "selector": "tests/test_scientific_chain_native.py -k checked_point or refuses_windows or explicit_proxy",
+      "passed": 3
+    }
+  },
+  "remaining_blockers": [
+    "Extend checked original transport to continuous age components and affine discriminator maps, including per-component support and the preserved interval gaps. Keep nominal point and finite joint alternatives under their own exact bindings.",
+    "Complete the combined real-trajectory window soundness and selected report handoff in the approved proof environment. The current window arithmetic and historical parameter soundness are separately audited components.",
+    "Select genuine independent acquisition, custody, calibration, execution and review evidence for the adopted case. Sign and publish the exact release-bound proof archive, then run the SciCert intake at its implementation gate."
+  ]
+}

@@ -72,7 +72,7 @@ open ScientificChainInput GeoLean.Proof.ScientificChainMeasurements in
 #eval IO.println ("GEOLEAN_ACQUISITIONS=" ++ toString
   ((replay? hashBytes wireLimits 4096 attachments
     ⟨false, "withheld-physical-proxy", "physical-proxy/v1", "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-     1/4, 15/2, 1/10⟩ sourceValue).isSome))
+     1/4, 15/2, 1/10, 0, 1/2, false⟩ sourceValue).isSome))
 """
         generated = tmp_path / "Point.lean"
         generated.write_text(rendered)

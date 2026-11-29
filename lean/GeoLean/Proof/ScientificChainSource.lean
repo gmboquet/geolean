@@ -1,4 +1,4 @@
-import GeoLean.Dynamics.AffineMultirateSource
+import GeoLean.Dynamics.ScientificChainAffineSchedule
 import GeoLean.General.TemporalTargetSource
 import GeoLean.Historical.IdentificationSource
 import GeoLean.Proof.ControlledStudyOriginals
@@ -69,18 +69,26 @@ structure Claim where
   maximumUsefulWidth : ℚ
   allMeasurements : Bool
   climateProxy : Bool
+  jointTransport : Bool
   deriving DecidableEq
 
 def claim? (bits : Nat) (value : Value) : Option Claim := do
-  let (fields, measurements, climateProxy) ← withMeasurements?
-    ["request_id", "source_digest", "study_sampling", "target_id", "target_horizon", "maximum_useful_width"] value
+  let keys := ["request_id", "source_digest", "study_sampling", "target_id", "target_horizon", "maximum_useful_width"]
+  let (fields, measurements, climateProxy, jointTransport) ←
+    match withMeasurements? keys value with
+    | some (fields, measurements, climateProxy) => some (fields, measurements, climateProxy, false)
+    | none => do
+      let (fields, measurements, climateProxy) ← withMeasurements? ("forcing_propagation" :: keys) value
+      literal? "verified-stage-error-through-joint-affine-history/v2" (← field? fields "forcing_propagation")
+      some (fields, measurements, climateProxy, true)
   let id ← text? (← field? fields "request_id")
   let source ← digest? (← field? fields "source_digest")
   let sampling ← sampling? (← field? fields "study_sampling")
   let target ← text? (← field? fields "target_id")
   let horizon ← horizon? bits (← field? fields "target_horizon")
   let width ← rational? bits (← field? fields "maximum_useful_width")
-  if 0 ≤ width then some ⟨id, source, sampling, target, horizon, width, measurements, climateProxy⟩ else none
+  if 0 ≤ width then some ⟨id, source, sampling, target, horizon, width, measurements, climateProxy, jointTransport⟩
+  else none
 
 private def sourceFields? (value : Value) : Option (List (String × Value)) := do
   let keys := ["format", "request", "coupled_physics", "chronology_observations", "fossil_observations",
@@ -91,6 +99,11 @@ private def sourceFields? (value : Value) : Option (List (String × Value)) := d
 
 def sourceClaim? (value : Value) : Option Value := do
   field? (← sourceFields? value) "request"
+
+def scaleMaps? (value : Value) : Option (List (String × Value)) := do
+  let maps ← field? (← sourceFields? value) "scale_maps"
+  let keys := ["chronology", "forcing", "fossil"]
+  (object? keys maps).orElse fun _ => object? ("inverse_target" :: keys) maps
 
 structure Request where
   source : String
@@ -300,7 +313,7 @@ def uncertaintyProjection? (hash : Hasher) (limits : Limits) (value : Value) :
   let rows ← uncertainties? (← field? fields "uncertainties")
   let documents ← supportDocuments? fields
   let digests ← documents.measure hash limits
-  let maps ← object? ["forcing", "chronology", "fossil"] (← field? fields "scale_maps")
+  let maps ← scaleMaps? value
   let chronology ← chronologySource? hash limits (← field? maps "chronology") documents.chronology
   let fossilMap ← field? maps "fossil"
   let fossilId ← text? (← lookup? fossilMap "fossil_observation_id")
@@ -509,7 +522,7 @@ def forcingProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value : V
   unless originals.length > 0 && originals.length ≤ 512 do none
   let stages ← originals.mapM (forcingStage? bits)
   let finish ← forcingHorizon? start stages
-  let maps ← object? ["chronology", "forcing", "fossil"] (← field? fields "scale_maps")
+  let maps ← scaleMaps? value
   let map ← field? maps "forcing"
   let parts ← object? ["scale", "offset", "source_digest", "inverse_state", "held_out_state"] map
   let scale ← rational? bits (← field? parts "scale")
@@ -685,7 +698,7 @@ def chronologyProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value 
   let dated ← canonicalDigest? hash limits documents.chronology
   let identification ← canonicalDigest? hash limits documents.identification
   literal? "scicert-chronology-observations/0.1" (← lookup? documents.chronology "format")
-  let maps ← object? ["chronology", "forcing", "fossil"] (← field? fields "scale_maps")
+  let maps ← scaleMaps? value
   let map ← field? maps "chronology"
   let (parts, rawControl) ← chronologySelection? map documents.chronology
   let remapSource ← chronologySource? hash limits map documents.chronology
@@ -993,7 +1006,7 @@ def fossilProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value : Va
   let document ← canonicalDigest? hash limits supports.fossils
   let identification ← canonicalDigest? hash limits supports.identification
   let fossilFields ← FossilObservationSource.documentFields? supports.fossils
-  let maps ← object? ["chronology", "forcing", "fossil"] (← field? fields "scale_maps")
+  let maps ← scaleMaps? value
   let map ← field? maps "fossil"
   let parts ← object? ["fossil_observation_id", "identification_observation_id", "scale", "offset",
     "structural_error", "likelihood_digest", "source_digest"] map
@@ -1330,6 +1343,7 @@ structure TargetUnits where
   scale : ℚ
   offset : ℚ
   source : String
+  dimension : Option (List Int)
 
 def TargetUnits.canonical (units : TargetUnits) (value : ℚ) : ℚ :=
   units.scale * value + units.offset
@@ -1337,13 +1351,38 @@ def TargetUnits.canonical (units : TargetUnits) (value : ℚ) : ℚ :=
 def TargetUnits.canonicalInterval (units : TargetUnits) (interval : HistoricalUQ.Interval) : HistoricalUQ.Interval :=
   ⟨units.canonical interval.lower, units.canonical interval.upper⟩
 
+private def targetDimension? (value : Value) : Option (List Int) := do
+  let entries ← array? (fun wire => match wire with
+    | .integer n => if -127 ≤ n ∧ n ≤ 127 then some n else none
+    | _ => none) value
+  guard (entries.length = 7)
+  return entries
+
 private def targetUnits? (bits : Nat) (value : Value) : Option TargetUnits := do
-  let fields ← object? ["target_id", "canonical_meaning", "display_unit", "unit_scale", "unit_offset", "source_digest"] value
+  let keys := ["target_id", "canonical_meaning", "display_unit", "unit_scale", "unit_offset", "source_digest"]
+  let fields ← (object? keys value).orElse fun _ => object? ("dimension" :: keys) value
   let scale ← rational? bits (← field? fields "unit_scale")
   unless 0 < scale do none
   some ⟨← text? (← field? fields "target_id"), ← text? (← field? fields "canonical_meaning"),
     ← text? (← field? fields "display_unit"), scale, ← rational? bits (← field? fields "unit_offset"),
-    ← digest? (← field? fields "source_digest")⟩
+    ← digest? (← field? fields "source_digest"), ← (field? fields "dimension").mapM targetDimension?⟩
+
+structure InverseTarget where
+  scale : ℚ
+  offset : ℚ
+
+def inverseTarget? (bits : Nat) (units : TargetUnits) (value : Value) : Option (Option InverseTarget) := do
+  let maps ← scaleMaps? value
+  let raw ← (field? maps "inverse_target").mapM fun original => do
+    let row ← object? ["target_id", "dimension", "scale", "offset"] original
+    literal? units.id (← field? row "target_id")
+    let dimension ← targetDimension? (← field? row "dimension")
+    guard (units.dimension = some dimension)
+    let scale ← rational? bits (← field? row "scale")
+    let offset ← rational? bits (← field? row "offset")
+    guard (scale ≠ 0)
+    return ⟨scale, offset⟩
+  return raw
 
 structure WorldObservation where
   id : String

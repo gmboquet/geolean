@@ -18,6 +18,9 @@ _METHODS = (
     MODULE + ".Replayed.report_premises",
     "GeoLean.Proof.ScientificChainSource.CheckedAffinePhysics.source_meaning",
     "GeoLean.Dynamics.ScientificChainAffineSchedule.Checked.encloses",
+    "GeoLean.Dynamics.AffineForcingWindow.encloseWindow_contains_actual",
+    "GeoLean.Proof.ScientificChainTargetTransport.transportJoint_sound",
+    "GeoLean.Statistics.AffineProjection.covers_normalize",
     "GeoLean.Proof.ScientificChainSource.CheckedFossilStudy.source_meaning",
     "GeoLean.Proof.ScientificChainMeasurements.CheckedAcquisitions.source_meaning",
 )

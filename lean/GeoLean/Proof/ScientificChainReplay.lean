@@ -1,4 +1,4 @@
-import GeoLean.Proof.ScientificChainMeasurements
+import GeoLean.Proof.ScientificChainPropagation
 import Lean.Data.Json
 
 /-! Original-input replay and its report projection. The supplied digest
@@ -16,6 +16,7 @@ structure Replayed (hash : Hasher) (selected : String) (source request physics :
   assessment : CheckedInvestigation checked physics
   physicsPin : Pinned hash physics assessment.dependencies.measured.physics
   acquisitions : CheckedAcquisitions assessment originals
+  propagated : Option ScientificChainPropagation.Result
 
 def replay (hash : Hasher) (selected : String) (source request physics : List UInt8)
     (originals : Originals) (limits : Limits) (bits : Nat) :
@@ -25,7 +26,8 @@ def replay (hash : Hasher) (selected : String) (source request physics : List UI
   let .isTrue pinned := inferInstanceAs
     (Decidable (Pinned hash physics assessment.dependencies.measured.physics)) | none
   let acquisitions ← bindAcquisitions assessment originals
-  some ⟨checked, assessment, pinned, acquisitions⟩
+  let propagated ← ScientificChainPropagation.bind assessment acquisitions
+  some ⟨checked, assessment, pinned, acquisitions, propagated⟩
 
 private def rational (value : ℚ) : Json :=
   .str (toString value.num ++ "/" ++ toString value.den)
@@ -67,7 +69,7 @@ private def climateRow (proxy : ClimateProxy) : Json :=
   Json.mkObj [("record_id", .str proxy.row.id), ("partition", .str proxy.row.partition),
     ("content_digests", toJson ((proxy.row.content.map Content.identities).getD [])),
     ("support", .str proxy.support), ("time_unit", .str "s"), ("time_datum", .str proxy.timeDatum),
-    ("age", .arr #[rational proxy.age, rational proxy.age]),
+    ("age", .arr #[rational proxy.age.lower, rational proxy.age.upper]),
     ("observed_model_interval", interval proxy.observedModelInterval)]
 
 private def recoveredRow (entry : GeoLean.Proof.FossilObservationSource.Observation) : Json :=
@@ -90,6 +92,26 @@ private def usefulness : Usefulness → (Json × Json)
   | .tooWide width => (.str "OVER_WIDE", rational width)
   | .withinLimit width => (.str "WITHIN_LIMIT", rational width)
 
+private def Replayed.unmet {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) : List String :=
+  let nominal := measuredObligations result.assessment result.acquisitions
+  match result.propagated with
+  | none => nominal.map obligation
+  | some target =>
+    let scientific := (nominal.filter (fun item => item != .emptyIdentifiedWorldClass &&
+      item != .taskUsefulAccuracyThreshold && item != .originalMeasurementBinding)).map obligation
+    let exclusions := if target.uncheckedExclusions.isEmpty then [] else ["discriminator_bounds_over_propagated_forcing_domain"]
+    let targetLimits := match target.usefulness result.checked.claim.maximumUsefulWidth with
+      | .emptyWorldClass => [obligation .emptyIdentifiedWorldClass]
+      | .tooWide _ => [obligation .taskUsefulAccuracyThreshold]
+      | .withinLimit _ => []
+    scientific ++ exclusions ++ targetLimits ++
+      ((nominal.filter (. == .originalMeasurementBinding)).map obligation)
+
+private def Replayed.reportEligible {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) (scope : RewardScope) : Bool :=
+  scope == .conditionalFeedback && result.unmet.isEmpty
+
 /-- Report the checked conditional result and retained adverse evidence. -/
 def Replayed.report {hash selected source request physics originals limits bits}
     (result : Replayed hash selected source request physics originals limits bits) : Json :=
@@ -98,11 +120,18 @@ def Replayed.report {hash selected source request physics originals limits bits}
   let forcing := assessment.forcing.projection
   let fossil := assessment.fossilStudy.projection.report
   let decision := assessment.worlds.projection.decision
-  let (useful, width) := usefulness assessment.useful.decision
+  let (retained, enclosure, decision) := match result.propagated with
+    | none => (decision.retained, decision.targetEnclosure, assessment.useful.decision)
+    | some transported => (transported.retained, transported.targetEnclosure, transported.usefulness target.maximumUsefulWidth)
+  let (useful, width) := usefulness decision
   let requested := assessment.useful.requested
   let scopes := [RewardScope.conditionalFeedback, .empiricalDiscovery, .productionDecision, .trainingReward]
-  let unmet := (measuredObligations assessment result.acquisitions).map obligation
+  let unmet := result.unmet
   let accuratePhysics := assessment.physics.filter (fun proof => proof.schedule.accuracyMet)
+  let transported := result.propagated.toList.flatMap fun projection =>
+    assessment.physics.toList.flatMap fun proof => [
+      ("forcing_transport", projection.forcingReport forcing proof.schedule.last.next.totalError proof.schedule.accuracyMet),
+      ("propagated_target", projection.targetReport target)]
   Json.mkObj ([
     ("status", .str "OPEN"),
     ("resolution", .str (if unmet.isEmpty then "SOURCE_PREMISES_REQUIRED" else "UNMET_SCIENTIFIC_OBLIGATIONS")),
@@ -118,16 +147,16 @@ def Replayed.report {hash selected source request physics originals limits bits}
     ("dated_controls_compatible", .bool assessment.calibration.projection.compatible),
     ("calibration_supports_inference", .bool assessment.calibration.supportsInference),
     ("fossil_observations", toJson (fossil.observations.map recoveredRow)),
-    ("baseline_worlds", toJson decision.baseline), ("retained_worlds", toJson decision.retained),
-    ("target_enclosure", (decision.targetEnclosure.map interval).getD .null),
+    ("baseline_worlds", toJson assessment.worlds.projection.decision.baseline), ("retained_worlds", toJson retained),
+    ("target_enclosure", (enclosure.map interval).getD .null),
     ("target_width", width), ("maximum_useful_width", rational target.maximumUsefulWidth),
     ("target_usefulness", useful), ("acquisitions", toJson (result.acquisitions.rows.map roleRow)),
     ("unmet_obligations", toJson unmet),
     ("requested_scope", .str (purpose requested.scope)),
-    ("requested_eligible", .bool (measuredEligible assessment result.acquisitions requested.scope)),
+    ("requested_eligible", .bool (result.reportEligible requested.scope)),
     ("eligible_scopes", Json.mkObj (scopes.map fun scope =>
-      (purpose scope, .bool (measuredEligible assessment result.acquisitions scope))))] ++
-    result.acquisitions.projection.climateProxy.toList.map (fun proxy => ("climate_proxy", climateRow proxy)))
+      (purpose scope, .bool (result.reportEligible scope))))] ++
+    result.acquisitions.projection.climateProxy.toList.map (fun proxy => ("climate_proxy", climateRow proxy)) ++ transported)
 
 theorem Replayed.original_identity {hash selected source request physics originals limits bits}
     (result : Replayed hash selected source request physics originals limits bits) :
@@ -139,11 +168,12 @@ theorem Replayed.report_premises {hash selected source request physics originals
     (result : Replayed hash selected source request physics originals limits bits) :
     (result.checked.requiresMeasurements = true →
       ∀ row ∈ result.acquisitions.rows, row.measurement = true) ∧
-    (∀ scope, measuredEligible result.assessment result.acquisitions scope = true →
+    (∀ scope, result.reportEligible scope = true →
       scope = .conditionalFeedback) := by
   refine ⟨result.acquisitions.source_meaning.2.2, ?_⟩
   intro scope accepted
-  exact ((measuredEligible_iff result.assessment result.acquisitions scope).mp accepted).1
+  simp [Replayed.reportEligible] at accepted
+  exact accepted.1
 
 #print axioms Replayed.original_identity
 #print axioms Replayed.report_premises

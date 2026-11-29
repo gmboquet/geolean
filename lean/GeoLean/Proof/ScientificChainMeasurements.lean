@@ -148,6 +148,9 @@ structure ClimateContext where
   age : ℚ
   observedValue : ℚ
   observationError : ℚ
+  horizonStart : ℚ
+  horizonFinish : ℚ
+  jointTransport : Bool
 
 def climateContext {hash selected source request limits bits physics}
     {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physics) :
@@ -155,13 +158,15 @@ def climateContext {hash selected source request limits bits physics}
   let history := result.history.projection
   ⟨checked.requiresClimateProxy, history.heldOutId, history.heldOutProxy, checked.claim.horizon.source,
     result.forcing.projection.heldOut.time, history.heldOutObservation.observedValue,
-    history.heldOutObservation.observationError⟩
+    history.heldOutObservation.observationError, checked.claim.horizon.start,
+    checked.claim.horizon.finish, checked.claim.jointTransport⟩
 
 structure ClimateProxy where
   row : Row
   support : String
   timeDatum : String
-  age : ℚ
+  age : GeoLean.UQ.HistoricalUQ.Interval
+  ageWindow : Bool
   observedModelInterval : GeoLean.UQ.HistoricalUQ.Interval
 
 structure Projection where
@@ -178,8 +183,9 @@ private def boundarySpace (char : Char) : Bool :=
     (0x2000 ≤ n && n ≤ 0x200A) || n == 0x2028 || n == 0x2029 || n == 0x202F || n == 0x205F || n == 0x3000
 
 private def climateObservation? (bits : Nat) (context : ClimateContext) (wire : Value) :
-    Option (String × Observation) := do
-  let fields ← object? ["support", "time_unit", "reading_unit", "model_unit", "acquisition_attachment"] wire
+    Option (String × GeoLean.UQ.HistoricalUQ.Interval × Bool × Observation) := do
+  let keys := ["support", "time_unit", "reading_unit", "model_unit", "acquisition_attachment"]
+  let fields ← (object? keys wire).orElse fun _ => object? ("age_window" :: keys) wire
   let .string support ← field? fields "support" | none
   unless !support.isEmpty && support.length ≤ 160 &&
       support.toList.head?.all (fun c => !boundarySpace c) &&
@@ -188,6 +194,14 @@ private def climateObservation? (bits : Nat) (context : ClimateContext) (wire : 
   let rawReading ← field? fields "reading_unit"
   let reading ← GeoLean.Scientific.MeasureSource.unit? bits rawReading
   let model ← GeoLean.Scientific.MeasureSource.unit? bits (← field? fields "model_unit")
+  let selectedAge : Option (GeoLean.UQ.HistoricalUQ.Interval × Bool) := match field? fields "age_window" with
+    | none => some (⟨context.age, context.age⟩, false)
+    | some dates => do
+      guard context.jointTransport
+      let [lower, upper] ← array? (rational? bits) dates | none
+      guard (context.horizonStart ≤ lower ∧ lower ≤ upper ∧ upper ≤ context.horizonFinish)
+      return (⟨lower, upper⟩, true)
+  let (age, window) ← selectedAge
   if same : model.type = reading.type then
     unless 0 ≤ context.observationError do none
     let value := (GeoLean.Scientific.Measures.convertQ model reading same ⟨context.observedValue⟩).value
@@ -196,11 +210,11 @@ private def climateObservation? (bits : Nat) (context : ClimateContext) (wire : 
       ("format", .string "scicert-bounded-channel-observation/4"), ("channel", .string context.id),
       ("quantity", .string context.quantity), ("support", .string support), ("time_unit", .string "s"),
       ("time_datum", .string context.timeDatum),
-      ("age", .array [canonicalRational context.age, canonicalRational context.age]), ("unit", rawReading),
+      ("age", .array [canonicalRational age.lower, canonicalRational age.upper]), ("unit", rawReading),
       ("value", canonicalRational value), ("absolute_error", canonicalRational radius)]
     let attachment ← attachment? (← field? fields "acquisition_attachment")
     unless attachment.representation == .measurement do none
-    some (support, ⟨.climateProxy, context.id, "withheld", expected, some attachment⟩)
+    some (support, age, window, ⟨.climateProxy, context.id, "withheld", expected, some attachment⟩)
   else none
 
 /-- Decode one point observation at the selected forcing time. The exact raw and
@@ -214,7 +228,7 @@ def replay? (hash : Hasher) (limits : Limits) (bits : Nat) (originals : Original
     if context.required then none
     else return ⟨← checkRows? hash limits originals base, none⟩
   | some wire => do
-    let (support, observation) ← climateObservation? bits context wire
+    let (support, age, window, observation) ← climateObservation? bits context wire
     let rows ← checkRows? hash limits originals (base ++ [observation])
     let row ← rows.getLast?
     let previous := rows.dropLast.flatMap Row.identities
@@ -222,7 +236,7 @@ def replay? (hash : Hasher) (limits : Limits) (bits : Nat) (originals : Original
         row.identities.all (fun identity => !previous.contains identity) do none
     let interval := ⟨context.observedValue - context.observationError,
       context.observedValue + context.observationError⟩
-    return ⟨rows, some ⟨row, support, context.timeDatum, context.age, interval⟩⟩
+    return ⟨rows, some ⟨row, support, context.timeDatum, age, window, interval⟩⟩
 
 theorem complete_iff (rows : List Row) :
     rows.all Row.measurement = true ↔ ∀ row ∈ rows, row.measurement = true :=
