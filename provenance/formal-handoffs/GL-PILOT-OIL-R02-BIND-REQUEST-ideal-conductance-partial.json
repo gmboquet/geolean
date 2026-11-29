@@ -1,0 +1,129 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-PILOT-OIL-R02-BIND-REQUEST",
+  "status": "PARTIAL_ORIGINAL_IDEAL_FRACTURE_CONDUCTANCE_KERNEL_CHECKED",
+  "source_parent": "81793439f229d7860c8798290d3661cab294bbcd",
+  "scicert_sources": [
+    {
+      "repository": "SciCert",
+      "revision": "48c3791964fc3652924072372f7c1e603e917459",
+      "path": "release/pilot-runs/oil/delivery/PROOF-REQUEST-PILOT-OIL-R02.json",
+      "bytes": 6894,
+      "sha256": "sha256:1f1db1682e11a3bfaaaa06210daab11060e6dff5ddcf120c9fbde956087143eb"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "48c3791964fc3652924072372f7c1e603e917459",
+      "path": "examples/pilots/oil/delivery/fracture_conductance_r02.py",
+      "bytes": 6067,
+      "sha256": "sha256:76444946640570ec6306ad8d6e1e1b4a837a4f1019c98e0233845c6c47996b66"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "48c3791964fc3652924072372f7c1e603e917459",
+      "path": "examples/pilots/oil/producer/fracture_jobs.py",
+      "bytes": 6261,
+      "sha256": "sha256:0322a4186ff887c4cd7864c34bf92a618e4b201ddfe0b634591540c4243a2f40"
+    }
+  ],
+  "source": [
+    {
+      "path": "lean/GeoLean/Oil/R02/FractureConductance.lean",
+      "bytes": 11396,
+      "sha256": "sha256:8d9d29c5deb7e289078cd5aef24218cac50d0fd076d3db0b8ad00c861c7c5d44"
+    },
+    {
+      "path": "lean/GeoLean/Oil/R02/FractureConductanceSource.lean",
+      "bytes": 15199,
+      "sha256": "sha256:da1e3b78858e22dbd4f4c00d23d9d9072e0f52d00c389e389a435be4675a74c1"
+    },
+    {
+      "path": "tests/lean/support/OilR02FractureConductance.lean",
+      "bytes": 5581,
+      "sha256": "sha256:17d0254ac42226d5aad5a8e8643769a63b57c6745ec9bbc02f09d7dc0c8ebf8a"
+    }
+  ],
+  "controlled_originals": [
+    {
+      "path": "tests/fixtures/oil_r02_fracture_conductance/closed-aperture-trace.json",
+      "bytes": 798,
+      "sha256": "sha256:d4a2dcb73420b69610870d48f2aeab8e53ed5d680d870ee7eb242d1e69f70594"
+    },
+    {
+      "path": "tests/fixtures/oil_r02_fracture_conductance/foreign-datum-trace.json",
+      "bytes": 797,
+      "sha256": "sha256:818c5b95a0b6ab0086e1d40a22db8fee8de19cf70e27062e8a401d628615776e"
+    },
+    {
+      "path": "tests/fixtures/oil_r02_fracture_conductance/optimistic-result.json",
+      "bytes": 1768,
+      "sha256": "sha256:fd3f8b611e68dae2bf2ee2fa4c46acfc63c1613885050d11beb1d1ccbd711f84"
+    },
+    {
+      "path": "tests/fixtures/oil_r02_fracture_conductance/registration.json",
+      "bytes": 974,
+      "sha256": "sha256:39138299f21f944f2dff0a48d5cb9bbb0368dfe2848d70274b13605d3e6a251a"
+    },
+    {
+      "path": "tests/fixtures/oil_r02_fracture_conductance/result.json",
+      "bytes": 1770,
+      "sha256": "sha256:b66f1049d90b81efa4cdfacb43abf3572474197135a0c6fec699508a32b1bbd9"
+    },
+    {
+      "path": "tests/fixtures/oil_r02_fracture_conductance/trace.json",
+      "bytes": 798,
+      "sha256": "sha256:9b80800e8e5cc8073e26ef440cc01b2d8aac50ff9e9298f2b72e3d3bd1757d11"
+    }
+  ],
+  "binding": {
+    "entry": "GeoLean.Oil.R02.FractureConductanceSource.replay",
+    "byte_roles": [
+      "selected_registration",
+      "original_trace",
+      "candidate_result"
+    ],
+    "formats": [
+      "scicert-oil-r02-fracture-conductance-registration/1",
+      "scicert-oil-r02-fracture-conductance-trace/1",
+      "scicert-oil-r02-fracture-conductance-result/1"
+    ],
+    "input_pins": "The host authenticates SHA-256 and byte custody for the registration, trace, constitutive model, calibration and candidate result, then passes the exact originals and selected pins. The kernel checks the registered and reported pin identities and reconstructs the three original typed documents.",
+    "model_scope": "The ideal positive-aperture single-phase smooth horizontal parallel-plate lane on one selected fracture segment. Signed port pressures, normal opening and reported flow must share each original plateau and its exact support.",
+    "method_scope": "Both stage projections preserve the cubic conductance band, four signed corners, signed reported-minus-ideal residual, magnitude bound and separate tolerance decisions. The finite proof is conditional on the adopted law and supplied rational input bands. An adverse stage survives aggregate review."
+  },
+  "observed": {
+    "compiler": "Lean 4.24.0 from the archived Darwin arm64 toolchain",
+    "approved_axioms_observed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method_audits": [
+      "GeoLean.Oil.R02.FractureConductanceSource.replay_original_projection",
+      "GeoLean.Oil.R02.FractureConductanceSource.replay_original_stage_enclosure",
+      "GeoLean.Oil.R02.FractureConductanceSource.replay_original_stage_tolerance"
+    ],
+    "controlled_audits": [
+      "GeoLean.OilR02ConductanceFixture.exact_original_adverse_projection",
+      "GeoLean.OilR02ConductanceFixture.optimistic_result_is_refused",
+      "GeoLean.OilR02ConductanceFixture.substituted_pressure_datum_is_refused",
+      "GeoLean.OilR02ConductanceFixture.closed_aperture_is_refused",
+      "GeoLean.OilR02ConductanceFixture.sign_indeterminate_drop_uses_all_corners"
+    ],
+    "control_compile_seconds": 4.66,
+    "control_olean": {
+      "bytes": 195256,
+      "sha256": "sha256:e5beb6762e2801a374007b71b8870b159107669d88925d00b4ca71738ef549cf"
+    },
+    "changed_aperture_m": "1/2000",
+    "changed_expected_flow_m3_s": "1/80000000",
+    "changed_flow_residual_m3_s": "7/80000000",
+    "changed_verdict": "OUTSIDE_TOLERANCE",
+    "scope": "The fixtures are controlled source inputs. No official capture, SciCert validation, held-out observations or signed proof handoff was used."
+  },
+  "remaining": [
+    "Obtain the signed charter and authorized same-segment registration, calibration, original trace and observed installed output from PILOT-OIL-R02-WITNESS.",
+    "Bind the elected GL-W38-PIL01, GL-W48-PIL01 and GL-W51-PIL01 handoffs, original executable and independent reference to the same candidate and support.",
+    "Replay the exact selected official originals in the approved proof environment and deliver the separately signed GL-PILOT-OIL-R02-HANDOFF."
+  ]
+}
