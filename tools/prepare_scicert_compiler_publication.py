@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 
+from geolean.core import w39_worker_source
 from geolean.core.budget import Limits
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError, require
@@ -285,8 +287,8 @@ def _validated_marker(raw, expected_publication, expected_request, *, terminal):
     return marker
 
 
-def prepare_publication(raw, *, expected_publication, expected_request, original, terminal=False,
-                        include_return_context=False):
+def _prepare_publication(raw, *, expected_publication, expected_request, original, terminal,
+                         include_return_context):
     marker = _validated_marker(raw, expected_publication, expected_request, terminal=terminal)
     try:
         if terminal:
@@ -327,7 +329,41 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
             "original_inventory_sha256": raw_digest(canonical(marker["roles"], LIMITS)),
             "execution_sha256": raw_digest(canonical(execution, LIMITS)),
         }
-    return prepared
+    return prepared, files
+
+
+def prepare_publication(raw, *, expected_publication, expected_request, original, terminal=False,
+                        include_return_context=False):
+    report, _ = _prepare_publication(raw, expected_publication=expected_publication,
+                                     expected_request=expected_request, original=original, terminal=terminal,
+                                     include_return_context=include_return_context)
+    return report
+
+
+def prepare_proof_publication(raw, *, expected_publication, expected_request, original, terminal=False):
+    """Render one owned Lean proof input on top of the exact original admission."""
+    report, files = _prepare_publication(raw, expected_publication=expected_publication,
+                                         expected_request=expected_request, original=original, terminal=terminal,
+                                         include_return_context=True)
+    if terminal:
+        captures = {}
+        for case, (source_role, input_role, _) in TERMINAL_CASES.items():
+            source, request = files[source_role], files[input_role]
+            captures[case] = source, request, _worker(files[case + ".worker_preparation"], source, request)
+        proof = w39_worker_source.render_terminal(captures)
+        namespace, declarations = w39_worker_source.TERMINAL_NAMESPACE, w39_worker_source.TERMINAL_DECLARATIONS
+        path = "WorkerTerminalInput.lean"
+    else:
+        source, request = files[SOURCE], files[INPUT]
+        proof = w39_worker_source.render_compiler(source, request, _worker(files["worker_preparation"], source, request))
+        namespace, declarations = w39_worker_source.COMPILER_NAMESPACE, w39_worker_source.COMPILER_DECLARATIONS
+        path = "WorkerCompilationInput.lean"
+    report["owned_proof_source"] = {
+        "path": path, "bytes": len(proof), "sha256": raw_digest(proof),
+        "imports": [w39_worker_source.MODULE],
+        "declarations": [namespace + "." + declaration for declaration in declarations],
+    }
+    return report, proof
 
 
 def main(argv=None):
@@ -338,6 +374,7 @@ def main(argv=None):
     parser.add_argument("--terminal-traces", action="store_true", help="admit the three-case W39-LANG02 publication")
     parser.add_argument("--scicert-return-context", action="store_true",
                         help="print the publication and execution digests for the SciCert handoff")
+    parser.add_argument("--proof-output", type=Path, help="write owned Lean input and its marker to a new directory")
     args = parser.parse_args(argv)
     try:
         path = args.publication.absolute()
@@ -348,11 +385,24 @@ def main(argv=None):
             with path.open("rb") as stream:
                 return stream.read(size + 1)
 
-        report = prepare_publication(
-            read(path, LIMITS.bytes), expected_publication=args.publication_sha256,
-            expected_request=args.request_sha256, original=lambda pin, size: read(store / pin[7:9] / pin[9:], size),
-            terminal=args.terminal_traces, include_return_context=args.scicert_return_context,
-        )
+        raw = read(path, LIMITS.bytes)
+        options = {
+            "expected_publication": args.publication_sha256, "expected_request": args.request_sha256,
+            "original": lambda pin, size: read(store / pin[7:9] / pin[9:], size), "terminal": args.terminal_traces,
+        }
+        if args.proof_output is None:
+            report = prepare_publication(raw, **options, include_return_context=args.scicert_return_context)
+        else:
+            output = args.proof_output.absolute()
+            require(not output.exists() and not output.is_symlink(), CODE + "_OUTPUT_EXISTS")
+            report, proof = prepare_proof_publication(raw, **options)
+            with TemporaryDirectory(dir=output.parent, prefix=".worker-proof-") as temp:
+                staged = Path(temp) / "preparation"
+                staged.mkdir()
+                (staged / report["owned_proof_source"]["path"]).write_bytes(proof)
+                (staged / "worker-proof-preparation.json").write_bytes(canonical(report, LIMITS))
+                require(not output.exists() and not output.is_symlink(), CODE + "_OUTPUT_EXISTS")
+                staged.rename(output)
         sys.stdout.buffer.write(canonical(report, LIMITS) + b"\n")
     except (VerificationError, OSError) as error:
         print(error, file=sys.stderr)

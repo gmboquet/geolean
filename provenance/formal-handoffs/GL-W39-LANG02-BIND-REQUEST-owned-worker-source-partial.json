@@ -1,0 +1,81 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-W39-LANG02-BIND-REQUEST",
+  "shared_source_consumer": "GL-W39-LANG03-BIND-REQUEST",
+  "status": "OPEN_CURRENT_SCICERT_PUBLICATIONS_AND_SIGNED_REPLAY",
+  "prior_handoff": "provenance/formal-handoffs/GL-W39-LANG02-BIND-REQUEST-return-context-partial.json",
+  "sources": [
+    {
+      "path": "geolean/core/w39_worker_source.py",
+      "selector": "render_terminal and render_compiler",
+      "bytes": 13850,
+      "sha256": "sha256:b5f1bdab4738e44f7ca0be25fc8d548c456c1b6556b4497614df6ba344bc116a"
+    },
+    {
+      "path": "tools/prepare_scicert_compiler_publication.py",
+      "selector": "prepare_proof_publication and --proof-output",
+      "bytes": 24614,
+      "sha256": "sha256:3a41447928bdeadcde505ef35be2c77bd79c0c56b9c8a6d9ede56df2ba6c3bd0"
+    },
+    {
+      "path": "tests/test_scicert_compiler_publication.py",
+      "selector": "controlled original-roster and malformed repinned row tests",
+      "bytes": 19244,
+      "sha256": "sha256:49a66ca08d8b863bca8e0c63c03626299f5e2c063299be2f160397d85016c2ab"
+    }
+  ],
+  "preparation": {
+    "command": "python3 tools/prepare_scicert_compiler_publication.py --publication <manifest> --publication-sha256 <manifest-pin> --request-sha256 <request-pin> --proof-output <new-directory>",
+    "terminal_option": "--terminal-traces",
+    "marker": "worker-proof-preparation.json",
+    "proof_inputs": [
+      {
+        "task": "GL-W39-LANG02-BIND-REQUEST",
+        "file": "WorkerTerminalInput.lean",
+        "namespace": "GeoLean.LoopFailureEvidence",
+        "declarations": [
+          "division_failure_trace",
+          "while_limit_failure_trace",
+          "changed_request_succeeds",
+          "parallel_failures_do_not_project_to_legacy_results",
+          "profile_rejection_has_no_runtime_diagnostic"
+        ]
+      },
+      {
+        "task": "GL-W39-LANG03-BIND-REQUEST",
+        "file": "WorkerCompilationInput.lean",
+        "namespace": "GeoLean.CoupledTrajectoryEvidence",
+        "declarations": [
+          "original_source",
+          "original_request",
+          "original_full_detailed_replay",
+          "original_translation_preserves_execution",
+          "original_steps_and_events"
+        ]
+      }
+    ],
+    "scope": "Exact worker source and request bytes, admitted source and typed rows, previously checked execution result and ordered positioned trace."
+  },
+  "observed_checks": [
+    {
+      "scope": "GeoLean host test",
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_scicert_compiler_publication.py",
+      "result": "9 passed"
+    },
+    {
+      "scope": "GeoLean owned terminal proof source over archived example bytes",
+      "fixture": "SciCert release/parallel-runs/PP02/2026-11-20-geolean-loop-failure-traces",
+      "generated_input": {
+        "bytes": 18703,
+        "sha256": "sha256:104bde983113f7e5186ffc5e594301fd9105e3b895b3431c0fab7398c77cae21"
+      },
+      "result": "Lean accepted all five named audits. Each audit reported only propext, Classical.choice and Quot.sound."
+    }
+  ],
+  "remaining": [
+    "Obtain the current exact installed W39-LANG02 and W39-LANG03 original publications after SciCert IMPLEMENTATION-READY.",
+    "Generate and check each current proof input with the selected GeoLean environment. The compiler publication still needs kernel execution.",
+    "Bind the current GL-W06-HANDOFF and GL-W07-A01-HANDOFF premises, all requested import and audit originals, and the independent signatures.",
+    "Return each completed proof to its SciCert GEOLEAN-IN task."
+  ]
+}
