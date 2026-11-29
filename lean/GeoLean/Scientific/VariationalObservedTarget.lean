@@ -58,8 +58,11 @@ structure OriginalVariationalObservation
   target_exact : targetSource.digest = targetDigest ∧ targetSource.bytes = targetBytes.length
   qoi_exact : qoiSource.digest = qoiDigest ∧ qoiSource.bytes = qoiBytes.length
   requests_exact : modelRequest.rootKind = "scientific-declaration" ∧ modelRequest.target = modelRoot ∧
+    modelRequest.authority = "mathematical" ∧
     targetRequest.rootKind = "scientific-declaration" ∧ targetRequest.target = targetRoot ∧
-    qoiRequest.rootKind = "scientific-declaration" ∧ qoiRequest.target = qoiRoot
+    targetRequest.authority = "mathematical" ∧
+    qoiRequest.rootKind = "scientific-declaration" ∧ qoiRequest.target = qoiRoot ∧
+    qoiRequest.authority = "mathematical"
   links_exact : targetDeclaration.model = modelDeclaration.identifier ∧
     qoiDeclaration.model = modelDeclaration.identifier ∧ qoiDeclaration.target = targetDeclaration.identifier
   observable_exact : qoiDeclaration.functional = observation.kind.wireName
@@ -69,16 +72,33 @@ structure OriginalVariationalObservation
   original_interpretation : interpreted modelSource qoiSource model observation
   integrable : ∀ state ∈ model.solutionSet, Integrable (observation.integrand state) observation.measure
 
+/-- SciCert's scientific-declaration request checks syntax with mathematical
+authority. The original world separately declares the authority of its
+realization, whose assumptions and nonemptiness require independent evidence. -/
+structure OriginalWorldCertificate.RealizesSelectedObservation
+    {bytes requestBytes limits sourceDigest declaration request}
+    (_original : OriginalWorldCertificate bytes requestBytes limits sourceDigest declaration request)
+    (source : SourceIndex) (requestedTarget : String) (assumptionMeaning : String → Prop)
+    {model : VariationalModel V} {world : World}
+    (realization : VariationalRealization model world)
+    (independentlyChecked : SourceIndex → String → VariationalRealization model world → Prop) : Prop where
+  source_exact : source.digest = sourceDigest ∧ source.bytes = bytes.length
+  request_exact : request.rootKind = "scientific-declaration" ∧ request.target = requestedTarget ∧
+    request.authority = "mathematical"
+  assumptions_exact : world.assumptions = declaration.assumptions.map assumptionMeaning
+  authority_exact : declaration.authority = authorityName world.authority
+  witness_checked : independentlyChecked source declaration.nonemptyWitness realization
+
 /-- Two distinct values reached by a checked original world belong to the full
 output image and force the original target declaration to be set valued. -/
-theorem OriginalWorldCertificate.RealizesVariational.distinctObservedValues_force_setValued
+theorem OriginalWorldCertificate.RealizesSelectedObservation.distinctObservedValues_force_setValued
     {worldBytes worldRequestBytes worldLimits worldDigest worldDeclaration worldRequest worldSource worldRoot
       assumptionMeaning}
     {originalWorld : OriginalWorldCertificate worldBytes worldRequestBytes worldLimits
       worldDigest worldDeclaration worldRequest}
     {model : VariationalModel V} {world : World} {realization : VariationalRealization model world}
     {independentlyChecked : SourceIndex → String → VariationalRealization model world → Prop}
-    (checkedWorld : originalWorld.RealizesVariational worldSource worldRoot assumptionMeaning
+    (checkedWorld : originalWorld.RealizesSelectedObservation worldSource worldRoot assumptionMeaning
       realization independentlyChecked)
     {modelBytes modelRequestBytes modelLimits modelDigest modelDeclaration modelRequest
       targetBytes targetRequestBytes targetLimits targetDigest targetDeclaration targetRequest
@@ -113,10 +133,14 @@ theorem OriginalWorldCertificate.RealizesVariational.distinctObservedValues_forc
       obtain ⟨_, _, unique⟩ := valid
       exact False.elim (distinct ((unique _ (member first)).trans (unique _ (member second)).symm))
     | setValued => rfl
-  exact ⟨checked.mode_exact.trans (congrArg targetModeName setValued), checkedWorld.assumptions_nonempty,
+  have assumptionsNonempty : world.assumptions ≠ [] := by
+    rw [checkedWorld.assumptions_exact]
+    intro empty
+    exact worldDeclaration.assumptions_nonempty (List.map_eq_nil_iff.mp empty)
+  exact ⟨checked.mode_exact.trans (congrArg targetModeName setValued), assumptionsNonempty,
     checkedWorld.witness_checked, checked.original_interpretation, member first, member second,
     checked.integrable _ (realization.solves first), checked.integrable _ (realization.solves second)⟩
 
-#print axioms OriginalWorldCertificate.RealizesVariational.distinctObservedValues_force_setValued
+#print axioms OriginalWorldCertificate.RealizesSelectedObservation.distinctObservedValues_force_setValued
 
 end GeoLean.General.ScientificTypeSource
