@@ -1,0 +1,223 @@
+{
+  "format": "geolean-scicert-formal-work-evidence/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R03-BIND-REQUEST",
+  "status": "PARTIAL_MEASURED_ORIGINAL_MIGRATION_REPLAY_CHECKED",
+  "source_parent": "42b18f875e1074aceb6f1dad1061e445c7f13aee",
+  "previous": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-05-publication-scope.json",
+    "bytes": 6030,
+    "sha256": "sha256:bbd02e8271a70d8ce96b51ad09652361ab565e7de45e72681e93dc8fa5dedf3e"
+  },
+  "scicert_publisher": {
+    "revision": "79beea82f909411a4465fb24835421526e34f000",
+    "path": "scicert/evidence/pilot_river_r03_migration_publication.py",
+    "sha256": "sha256:a7a123a082aadf919baa4f907b1e79a56c4f5306724427e496a9ee5fc093bbea",
+    "bytes": 6374
+  },
+  "source": [
+    {
+      "path": "tools/replay_scicert_river_r03_publication.py",
+      "bytes": 7812,
+      "sha256": "sha256:2b0a3f9c9226fbc34b833e46bfa4cacb702671fc684cdc6c88fbf6d59659eed3"
+    },
+    {
+      "path": "tools/approved_publication_replay.py",
+      "bytes": 8657,
+      "sha256": "sha256:74e649f1ca25fc7d1ad44b6599da46bc350a56cc6703f76a94f69312a8210132"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_publication.py",
+      "bytes": 16572,
+      "sha256": "sha256:b9bd7d2d5c479fd68f9ecb215a495f46a5c15e64554ce397db260520acd04679"
+    }
+  ],
+  "controlled_fixture": [
+    {
+      "path": "tests/test_scicert_river_r03_publication.py",
+      "bytes": 7970,
+      "sha256": "sha256:4ee90ce6d4ab82fca6fc610091749878c3b4cf646c7a7d00d344af09baa433e0"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_replay_runner.py",
+      "bytes": 7190,
+      "sha256": "sha256:38c1baa7d99537aa2debd4a3e525922e51bbca5430875b68687ed21efb55fe94"
+    }
+  ],
+  "formats": {
+    "request": "scicert-river-r03-geolean-migration-replay-request/1",
+    "imports": "scicert-river-r03-geolean-migration-imports/1",
+    "report": "geolean-river-r03-original-migration-replay/1"
+  },
+  "command": [
+    "python3",
+    "-m",
+    "tools.replay_scicert_river_r03_publication",
+    "--request",
+    "<independently selected replay request>",
+    "--request-sha256",
+    "<request original sha256>",
+    "--proof-environment",
+    "<selected measured data tree>",
+    "--output-directory",
+    "<new return directory>"
+  ],
+  "result": [
+    "A canonical replay request pins the publisher manifest, independent approval, preparation, proof environment, import roster, compiler and generated Lean source.",
+    "The runner regenerates the stage, checks exact proof inputs, compiles the candidate theorem in the measured environment, observes the full loaded GeoLean import closure, and retains the issued review, original inputs, request, environment, import inventory, proof source, compiled object and named axiom audit.",
+    "The candidate-bound controlled publication remains OPEN with the unresolved upstream gate. Controls refuse a changed selected request or driver, a substituted preparation, an altered import inventory, a foreign compiled import object and a changed staged original."
+  ],
+  "observed": {
+    "test_cases_passed": 17,
+    "kernel_exit_code": 0,
+    "environment_inventory_entries": 46478,
+    "observed_geolean_imports": 29,
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "controlled_replay": {
+      "approval_sha256": "sha256:1fd92cbb84569b8ba31e76eb94ce83480070c00680931850a5b1986c9e171b8d",
+      "audit_declarations": [
+        "GeoLean.RiverFormation.R03.MigrationReceipt.receipt_exact",
+        "GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement_contains",
+        "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_enclose",
+        "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_within_sound",
+        "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_adverse_sound",
+        "GeoLean.RiverFormation.R03.MigrationPublication.Checked.reviewByteMeaning",
+        "GeoLean.RiverFormation.R03.SelectedMigration.checkedMigrationReview"
+      ],
+      "authenticated_review_sha256": "sha256:fd47824d91b7041ec60222020e8cf48f6e37c6333fc545d704000a12305598eb",
+      "axiom_log_sha256": "sha256:092ca54eb1f0157c5c053f68a2c06e9dca59387e59565053b5a2bd1d2b27721d",
+      "candidate": {
+        "build_digest": "sha256:99d279cb6a1dd9052e7a5865e8d4afa3236372dd82b4024ff4094845bc1d327a",
+        "registry_digest": "sha256:44aea68ec48cb2e0ff828667bb6ae594244b8ce2e8ef876e349b8117f42b6264",
+        "source_digest": "sha256:c124697417a7182e9f6f14029e611cacda853da9a29277219e40d6ac121af2e0"
+      },
+      "comparison_status": "OPEN",
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "custody_reauthenticated": false,
+      "embedded_originals": [
+        "sha256:ad30cf385f602b3afd5fe6368c41f80213bb63f9db0755db96751a2ba2c1184f",
+        "sha256:7007f21ffa262574b4787fb2d0ae5162e74e88574e85b98ca9b78e622b8e6f95",
+        "sha256:3d2f7194b7c34cdab873640ee9d98a1378a85241d4e0d51c310c7aa2446d34f5",
+        "sha256:6c9007b4da7629bb06dbd838cd13609215aa5ac48be285f5f848cf850adcc99c",
+        "sha256:37f2ed26c7de0bff68735e3d652f9736ec5458087a93b770cf8f73588fdaa7a9",
+        "sha256:fd47824d91b7041ec60222020e8cf48f6e37c6333fc545d704000a12305598eb"
+      ],
+      "exit_code": 0,
+      "field_qualification_established": false,
+      "formal_request_candidate_bound": true,
+      "formal_request_sha256": "sha256:a8da021ec9d025a5d38f341b26c077096b17bd8095c149467fdafb20700ba46a",
+      "format": "geolean-river-r03-original-migration-replay/1",
+      "import_inventory_sha256": "sha256:fd5a7fcec2b58acc09cc86876fd9b7145697abb82591f7976950e2fc0f1b1b92",
+      "kernel_checked": true,
+      "preparation_sha256": "sha256:ceeb52632ac037aeec044d91b1ebb05259b70f3a2d93318a456c1cb7be20aa65",
+      "proof_environment_sha256": "sha256:eedd6cff5cce0163a4e0977f91711ecd8625118c06ae4e78e31c15df625d924c",
+      "proof_object_sha256": "sha256:6d357432ef26cdc692ddc01f88e4f7b524bcdca32dbc334c39ce1d9b7f9b7af0",
+      "proof_source_sha256": "sha256:1bcbef1a4ac0305f6b20b5e42c0ff5f6d3b913013f6aaf0bee1c02b157e20455",
+      "publication_sha256": "sha256:208a14f6b2aadfdc962634708a8156f61415bd17be01c2308ade2e16c71ec504",
+      "request_sha256": "sha256:8af6488243b3a7cb383b25554bd1f9f11eec6f68f5b8c9f224de0385ab86c069",
+      "review_selection_sha256": "sha256:c9c62ed748185590590a3ed066b6fae5deb0311f7110824738507be349a9f04a",
+      "status": "COMPLETED",
+      "task_id": "GL-PILOT-RIVER_FORMATION-R03-HANDOFF",
+      "topology_qualification_established": false,
+      "trust_snapshot": "sha256:536a631e14253e2ed44e6b015b28a3f4d09f56bdffb28edced0556f351bba611"
+    },
+    "replay_report": {
+      "path": "report.json",
+      "bytes": 2944,
+      "sha256": "sha256:c63255946d8f5f92938eafaa5983794d978e314697a73d2142f5af41c644e375"
+    },
+    "replay_originals": {
+      "request": {
+        "path": "replay-request.json",
+        "bytes": 1483,
+        "sha256": "sha256:8af6488243b3a7cb383b25554bd1f9f11eec6f68f5b8c9f224de0385ab86c069"
+      },
+      "publication": {
+        "path": "river-r03-migration-proof-inputs.json",
+        "bytes": 9884,
+        "sha256": "sha256:208a14f6b2aadfdc962634708a8156f61415bd17be01c2308ade2e16c71ec504"
+      },
+      "approval": {
+        "path": "approval.json",
+        "bytes": 820,
+        "sha256": "sha256:1fd92cbb84569b8ba31e76eb94ce83480070c00680931850a5b1986c9e171b8d"
+      },
+      "preparation": {
+        "path": "preparation.json",
+        "bytes": 9686,
+        "sha256": "sha256:ceeb52632ac037aeec044d91b1ebb05259b70f3a2d93318a456c1cb7be20aa65"
+      },
+      "proof_environment": {
+        "path": "proof-environment.json",
+        "bytes": 9409408,
+        "sha256": "sha256:eedd6cff5cce0163a4e0977f91711ecd8625118c06ae4e78e31c15df625d924c"
+      },
+      "import_inventory": {
+        "path": "import-inventory.json",
+        "bytes": 6534,
+        "sha256": "sha256:fd5a7fcec2b58acc09cc86876fd9b7145697abb82591f7976950e2fc0f1b1b92"
+      },
+      "proof_source": {
+        "path": "RiverR03PublishedMigration.lean",
+        "bytes": 3752,
+        "sha256": "sha256:1bcbef1a4ac0305f6b20b5e42c0ff5f6d3b913013f6aaf0bee1c02b157e20455"
+      },
+      "proof_object": {
+        "path": "RiverR03PublishedMigration.olean",
+        "bytes": 124800,
+        "sha256": "sha256:6d357432ef26cdc692ddc01f88e4f7b524bcdca32dbc334c39ce1d9b7f9b7af0"
+      },
+      "axiom_log": {
+        "path": "axioms.log",
+        "bytes": 904,
+        "sha256": "sha256:092ca54eb1f0157c5c053f68a2c06e9dca59387e59565053b5a2bd1d2b27721d"
+      }
+    },
+    "axiom_audit": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-approved-migration-replay-axioms.txt",
+      "bytes": 904,
+      "sha256": "sha256:092ca54eb1f0157c5c053f68a2c06e9dca59387e59565053b5a2bd1d2b27721d"
+    },
+    "axioms": {
+      "GeoLean.RiverFormation.R03.MigrationReceipt.receipt_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_enclose": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_within_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_adverse_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationPublication.Checked.reviewByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SelectedMigration.checkedMigrationReview": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "open_premises": [
+    "The measured replay was performed against a controlled independently selected publication. Obtain the actual adopted Clay Banks field original, original signed custody, charter, installed candidate and independent authority.",
+    "Bind the exact original measured replay evidence into a signed SciCert return under current trust and required upstream receipts. The separate outlet topology proof and wider River Formation requirements remain open."
+  ]
+}
