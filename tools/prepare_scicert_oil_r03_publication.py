@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
 """Stage the exact paired Oil R03 publication for GeoLean replay."""
 
-import argparse
-from contextlib import ExitStack, contextmanager
 import json
-import os
-from pathlib import Path
 import re
-from tempfile import TemporaryDirectory
 
 from geolean.core.budget import Limits
 from geolean.core.codec import canonical, decode, raw_digest
-from geolean.core.errors import VerificationError, require
-from tools.prepare_scicert_oil_r02_publication import _fields, _index, _object_path, _original_ref, _pin, _read_file
+from geolean.core.errors import require
+from tools.oil_publication_archive import stage_cli
+from tools.prepare_scicert_oil_r02_publication import _fields, _index, _object_path, _original_ref, _pin
 
 
 MANIFEST = "oil-r03-originals.json"
@@ -236,70 +232,9 @@ def prepare(raw, *, expected_publication, expected_request, expected_candidate, 
     return report, source, {roles[role]["sha256"]: payload for role, payload in files.items()}
 
 
-@contextmanager
-def _package(path, pins):
-    require(path.name == MANIFEST, _CODE + "_PATH")
-    roster = {}
-    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_DIRECTORY
-    with ExitStack() as descriptors:
-        def opened(name, parent=None):
-            fd = os.open(name, flags, dir_fd=parent)
-            descriptors.callback(os.close, fd)
-            return fd
-
-        package = opened(path.parent)
-        raw = _read_file(package, MANIFEST, _META.bytes)
-        manifest = _manifest(raw, *pins)
-        store = opened("store", package)
-        attachments = opened("attachment", store)
-        for entry in manifest["roles"].values():
-            pin = entry["sha256"]
-            roster.setdefault(pin[7:9], set()).add(pin[9:])
-        shards = {prefix: opened(prefix, attachments) for prefix in roster}
-
-        def verify_inventory():
-            require(set(os.listdir(package)) == {MANIFEST, "store"} and set(os.listdir(store)) == {"attachment"}
-                    and set(os.listdir(attachments)) == set(shards)
-                    and all(set(os.listdir(fd)) == roster[prefix] for prefix, fd in shards.items()),
-                    _CODE + "_INVENTORY")
-
-        verify_inventory()
-        yield raw, lambda pin, size: _read_file(shards[pin[7:9]], pin[9:], size)
-        verify_inventory()
-
-
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--publication", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
-    for role in ("publication", "request", "candidate", "selection"):
-        parser.add_argument(f"--{role}-sha256", required=True)
-    args = parser.parse_args(argv)
-    names = ("publication", "request", "candidate", "selection")
-    pins = {name: getattr(args, f"{name}_sha256") for name in names}
-    try:
-        with _package(args.publication, tuple(pins.values())) as (raw, original):
-            report, source, originals = prepare(raw, original=original, **{"expected_" + k: v for k, v in pins.items()})
-        output = args.output.absolute()
-        require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT")
-        output.parent.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(prefix=".geolean-oil-r03-", dir=output.parent) as scratch:
-            stage = Path(scratch) / "prepared"
-            stage.mkdir()
-            for pin, payload in originals.items():
-                destination = stage / _object_path(pin)
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                destination.write_bytes(payload)
-            (stage / MANIFEST).write_bytes(raw)
-            (stage / PROOF_SOURCE).write_bytes(source)
-            prepared = canonical(report, _META)
-            (stage / "preparation.json").write_bytes(prepared)
-            require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT")
-            stage.rename(output)
-        print(raw_digest(prepared))
-    except (OSError, ValueError, VerificationError) as error:
-        parser.exit(2, f"{error}\n")
-    return 0
+    return stage_cli(argv, description=__doc__, manifest_name=MANIFEST, read_manifest=_manifest, prepare=prepare,
+                     proof_name=PROOF_SOURCE, limits=_META, diagnostic=_CODE)
 
 
 if __name__ == "__main__":

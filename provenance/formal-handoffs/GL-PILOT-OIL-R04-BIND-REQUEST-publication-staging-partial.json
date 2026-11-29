@@ -1,0 +1,182 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-PILOT-OIL-R04-BIND-REQUEST",
+  "status": "PARTIAL_SELECTED_VESSEL_PUBLICATION_STAGED_AND_CHECKED",
+  "source_parent": "df3cce2e6ea59c4c1fc90b205613a3297c99637f",
+  "scope": "One selected produced-water vessel, one exact window, two stocks and four directed carbon lanes. The receiver projection keeps the discharge port, throughput, composition support, volume and DIC load together.",
+  "source": [
+    {
+      "path": "tools/prepare_scicert_oil_r04_publication.py",
+      "bytes": 12452,
+      "sha256": "sha256:0f1c34e89c2b5435693df3c945c687c77b9a4ffec89d8342c6d5a62e756308e2"
+    },
+    {
+      "path": "tools/oil_publication_archive.py",
+      "bytes": 3761,
+      "sha256": "sha256:0c44ec365d38b406393c2110e92fd655ae14bbf1b6f7cc992e24a55295d0dc19"
+    },
+    {
+      "path": "tools/prepare_scicert_oil_r03_publication.py",
+      "bytes": 12867,
+      "sha256": "sha256:d04d491af7b0e065be0529d43bdf77543d58d8a95da2052997b30549be8eeb22"
+    },
+    {
+      "path": "lean/GeoLean/Oil/R04/ProducedWaterCarbon.lean",
+      "bytes": 7139,
+      "sha256": "sha256:e1ba178ab093090d1f7eed9ef4cc34fa9b017ae7c7ecfab579d59ed475fd57b9"
+    },
+    {
+      "path": "lean/GeoLean/Oil/R04/ProducedWaterCarbonSource.lean",
+      "bytes": 15160,
+      "sha256": "sha256:421f9b9ee705f1f54938b3e8bb8f8974fa84fbf24611592e30e681016c7e2c5d"
+    },
+    {
+      "path": "tests/test_scicert_oil_r04_publication.py",
+      "bytes": 6743,
+      "sha256": "sha256:41f4a5553766b4542c13619eb4a52f5e392a93e99a739ff58800dd889908f299"
+    },
+    {
+      "path": "provenance/formal-handoffs/GL-PILOT-OIL-R04-BIND-REQUEST-original-wire-partial.json",
+      "bytes": 6733,
+      "sha256": "sha256:4cce06a602eb29ad23d1816a46e6cf4a7faf248ef32e80be153c4760f8e4bd23"
+    }
+  ],
+  "scicert_sources": [
+    {
+      "repository": "SciCert",
+      "revision": "0a769c72aa0f1a6fa5a0ce43f737d49990a03fb0",
+      "path": "release/pilot-runs/oil/delivery/PROOF-REQUEST-PILOT-OIL-R04.json",
+      "bytes": 7144,
+      "sha256": "sha256:9b0b3f04699d94918ca3fd9cc541715ffd245bcea9085de072871f322dad8eb0"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "0a769c72aa0f1a6fa5a0ce43f737d49990a03fb0",
+      "path": "scicert/evidence/pilot_oil_r04_capture.py",
+      "bytes": 9166,
+      "sha256": "sha256:847afed43cf05b95cddf4faf38b7b1e0ad0778ceaf754770a64c45cb72f55bec"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "0a769c72aa0f1a6fa5a0ce43f737d49990a03fb0",
+      "path": "scicert/evidence/pilot_oil_r04_publication.py",
+      "bytes": 10247,
+      "sha256": "sha256:70f7ec8f5cf34e12c25cc01fa44ab76930cff86d24ea746fe36ccd2f491682dd"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "0a769c72aa0f1a6fa5a0ce43f737d49990a03fb0",
+      "path": "scicert/evidence/pilot_oil_r04_projection.py",
+      "bytes": 7919,
+      "sha256": "sha256:02e2442e38e175a0b690ac3bd59f142a5136f0d9346ec0be2c7c265de7342ff5"
+    }
+  ],
+  "command": [
+    "python3",
+    "-m",
+    "tools.prepare_scicert_oil_r04_publication",
+    "--publication",
+    "PACKAGE/oil-r04-originals.json",
+    "--publication-sha256",
+    "PUBLICATION_PIN",
+    "--request-sha256",
+    "REQUEST_PIN",
+    "--candidate-sha256",
+    "CANDIDATE_PIN",
+    "--selection-sha256",
+    "SELECTION_PIN",
+    "--output",
+    "STAGED"
+  ],
+  "preparation_format": "geolean-oil-r04-original-proof-preparation/1",
+  "replay_command": {
+    "cwd": "STAGED",
+    "argv": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "OilR04Original.olean",
+      "./OilR04Original.lean"
+    ]
+  },
+  "observed": {
+    "argv": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_scicert_oil_r04_publication.py",
+      "tests/test_scicert_oil_r03_publication.py"
+    ],
+    "compiler": "Lean 4.24.0 on archived Darwin arm64 with same selected compiled method imports",
+    "runner_selection": "GEOLEAN_TEST_OIL_R04_LEAN",
+    "outcome": "7 passed and the unchanged R03 kernel replay was skipped.",
+    "audit_names": [
+      "GeoLean.SciCertOilR04.exact_original_projection",
+      "GeoLean.Oil.R04.ProducedWaterCarbonSource.replay_eq_some",
+      "GeoLean.Oil.R04.ProducedWaterCarbonSource.receiver_projection_on_discharge",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.positive_carrier_recovers_load",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.zero_carrier_zero_load",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.lane_load_enclosed",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.residual_enclosed",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.internal_exchange_cancels",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.within_maximum_sound",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.outside_maximum_sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "controlled_adverse_vent": {
+      "preparation": {
+        "bytes": 3105,
+        "sha256": "sha256:ec57dbb641a9e33ce2e92547b18919f7ff45b9abba5a19992fba425b9476bc65"
+      },
+      "publication_sha256": "sha256:8735bf97208ca92a4fae2836f6a5a109435e78cd9776230eb963eee4a9bb879c",
+      "proof_source": {
+        "bytes": 2652,
+        "path": "OilR04Original.lean",
+        "sha256": "sha256:cf9e4210013e7e978de074b950065113088d26149495cfc2fa3bf6ca5770fd12"
+      },
+      "proof_object": {
+        "bytes": 65648,
+        "sha256": "sha256:3fdf8323cbd4c3520e88f416a54d5e929cd0ad34b577d1d73e9d9ee89546c41f"
+      },
+      "checks": {
+        "balance": {
+          "absolute_tolerance_kg_c": "0/1",
+          "decision": "WITHIN_TOLERANCE",
+          "residual_kg_c": [
+            "0/1",
+            "0/1"
+          ]
+        },
+        "discharged": {
+          "decision": "WITHIN_TOLERANCE",
+          "maximum_kg_c": "5/1"
+        },
+        "vented": {
+          "decision": "OUTSIDE_TOLERANCE",
+          "maximum_kg_c": "1/1"
+        }
+      }
+    },
+    "relabelled_vent": {
+      "publication_sha256": "sha256:d3d77c224436d5291fcf590ed9382678e85aa9daa1dc39af60773c716a2fbf75",
+      "proof_source": {
+        "bytes": 2650,
+        "path": "OilR04Original.lean",
+        "sha256": "sha256:ae2ef626f86e3cef4ffff9b7d2c859023027777bdb3e8015f0147956020cc6fe"
+      },
+      "observed": "Fresh replay exited nonzero and emitted no proof object after the vent was relabelled within tolerance."
+    }
+  },
+  "remaining": [
+    "PILOT-OIL-R04-WITNESS with adopted vessel, complete original field and calibration inputs, current installed capture, and an independent signed observer and reference.",
+    "The W38, W48, and W51 upstream original receipts selected for the same vessel, metering, trial window and receiver support.",
+    "A signed GeoLean handoff after independent review of the selected environment, command, source, import objects and actual replay. Mechanical, field and broader emissions authority remain separate."
+  ]
+}
