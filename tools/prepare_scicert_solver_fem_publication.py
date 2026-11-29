@@ -18,6 +18,9 @@ from geolean.core.store import ContentStore
 
 FORMAT = "scicert-e2e-solver-fem-original-publication/1"
 SELECTION = "scicert-e2e-solver-fem-publication-selection/1"
+CAPTURE_SELECTION = "scicert-e2e-solver-fem-capture-selection/1"
+CAPTURE = "scicert-w48-controlled-study-pre-native-capture/1"
+INVERSE_PUBLICATION = "scicert-e2e-inverse-original-inputs/1"
 TASK = "E2E-SOLVER-FEM-PUBLISH-INPUTS"
 REQUEST_TASK = "PROOF-REQUEST-E2E-SOLVER-FEM"
 THEOREM = "SciCert.E2ETwoCellInput.originalContinuumQoIBound"
@@ -30,6 +33,7 @@ _REPORT_ROLES = {
     "independent_reference": "independent_continuum_reference", "refinement_control": "refinement_control",
 }
 _ROLES = {*_INPUTS, "producer_selection", "numerical_result", "formal_preparation", *_REPORT_ROLES}
+_CAPTURE_ORIGINALS = ("pre_native_capture", "captured_inverse_manifest")
 _REQUEST_PROTOCOL = {
     "source_protocol": "source_registration", "registration": "forcing_registration", "affine_source": "affine_model",
 }
@@ -39,6 +43,7 @@ _PREPARATION_ROLES = {"source_protocol": "source_protocol", "execution_protocol"
                       "affine_source": "affine_source", "registration": "registration",
                       "fem_request": "fem_request", "numerical": "numerical_result"}
 _SHA256 = re.compile(r"sha256:[0-9a-f]{64}")
+_COMMIT = re.compile(r"[0-9a-f]{40}")
 _RATIONAL = re.compile(r"(?:0|-?[1-9][0-9]*)/[1-9][0-9]*")
 
 
@@ -167,6 +172,29 @@ def _check_report(manifest, request, files, case_id, limits):
     }
 
 
+def _check_capture(roles, selection, files, limits):
+    code = _CODE + "_CAPTURE"
+    capture = _object(decode(files["pre_native_capture"], limits), code)
+    inverse = _object(decode(files["captured_inverse_manifest"], limits), code)
+    source_commit = selection["source_commit"]
+    require(capture.get("format") == CAPTURE and capture.get("status") == "ORIGINALS_CAPTURED"
+            and capture.get("source_commit") == source_commit
+            and capture.get("source_protocol_sha256") == roles["source_protocol"]["sha256"]
+            and capture.get("native_replay_established") is capture.get("demonstration_established") is False
+            and capture.get("qualification_status") == "NOT_QUALIFIED", code)
+    ref = _fields(capture.get("inverse_inputs"), ("path", "sha256", "bytes"), code)
+    require(ref == {"path": "inverse-inputs/original-inputs.json", **roles["captured_inverse_manifest"]}, code)
+    require(inverse.get("format") == INVERSE_PUBLICATION and inverse.get("status") == "ORIGINALS_PUBLISHED"
+            and inverse.get("source_commit") == source_commit
+            and inverse.get("proof_request_task") == "PROOF-REQUEST-E2E-INVERSE-UQ"
+            and inverse.get("entrypoint_sha256") == roles["harness_source"]["sha256"]
+            and inverse.get("qualification_status") == "NOT_QUALIFIED"
+            and inverse.get("native_replay_established") is False, code)
+    originals = _object(inverse.get("originals"), code)
+    for role, name in (("execution_protocol", "protocol"), ("fem_request", "request")):
+        require(_matches(originals.get(name), roles[role]), code, role)
+
+
 def prepare_publication(raw, *, expected_publication, expected_request, expected_candidate,
                         expected_selection, original, budget=None):
     """Bind the four independent pins and stage the owned proof without running Lean."""
@@ -187,7 +215,9 @@ def prepare_publication(raw, *, expected_publication, expected_request, expected
             and manifest["required_theorem"] == THEOREM and _pin(manifest["execution_protocol_identity"])
             and manifest["native_replay_established"] is manifest["scientific_qualification_established"] is False,
             code)
-    roles = _fields(manifest["roles"], _ROLES, code)
+    roles = _object(manifest["roles"], code)
+    captured = roles.keys() == _ROLES.union(_CAPTURE_ORIGINALS)
+    require(captured or roles.keys() == _ROLES, code)
     for role, ref in roles.items():
         _fields(ref, ("bytes", "sha256"), code)
         require(_pin(ref["sha256"]) and type(ref["bytes"]) is int and 0 < ref["bytes"] <= limits.bytes, code, role)
@@ -203,20 +233,30 @@ def prepare_publication(raw, *, expected_publication, expected_request, expected
         files[role] = value
 
     reopen("producer_selection")
-    selection = _fields(decode(files["producer_selection"], limits), ("format", "candidate_sha256", "roles"), code)
-    require(selection == {"format": SELECTION, "candidate_sha256": expected_candidate,
-                          "roles": {role: roles[role] for role in _INPUTS}}, code)
+    keys = ("format", "candidate_sha256", "roles")
+    selection = _fields(decode(files["producer_selection"], limits),
+                        (*keys, "capture_sha256", "source_commit") if captured else keys, code)
+    selected_roles = (*_INPUTS, *_CAPTURE_ORIGINALS, "numerical_result") if captured else _INPUTS
+    require(selection["format"] == (CAPTURE_SELECTION if captured else SELECTION)
+            and selection["candidate_sha256"] == expected_candidate
+            and selection["roles"] == {role: roles[role] for role in selected_roles}, code)
     reopen("proof_request")
     request = _object(decode(files["proof_request"], limits), _CODE + "_REQUEST")
     require(request.get("format") == "scicert-formal-proof-request/1" and request.get("task_id") == REQUEST_TASK
             and request.get("requested_handoff") == "GL-E2E-SOLVER-FEM-HANDOFF"
             and request.get("original_publication_task") == TASK and request.get("expected_theorem") == THEOREM,
             _CODE + "_REQUEST")
+    if captured:
+        require(type(selection["source_commit"]) is str and _COMMIT.fullmatch(selection["source_commit"])
+                and selection["capture_sha256"] == roles["pre_native_capture"]["sha256"], _CODE + "_CAPTURE")
+        for role in _CAPTURE_ORIGINALS:
+            reopen(role)
+        _check_capture(roles, selection, files, limits)
     for role in _INPUTS:
         if role not in files:
             reopen(role)
     case_id = _check_protocols(manifest, request, files, limits)
-    for role in sorted(_ROLES - files.keys()):
+    for role in sorted(roles.keys() - files.keys()):
         reopen(role)
     bounds = _check_report(manifest, request, files, case_id, limits)
     lean = mixed_square_native.render_source(files["numerical_result"], files["fem_request"],
@@ -240,6 +280,8 @@ def prepare_publication(raw, *, expected_publication, expected_request, expected
         "kernel_checked": False,
         "scientific_qualification_established": False,
     }
+    if captured:
+        result["capture_source_commit"] = selection["source_commit"]
     return result, lean, {expected_publication: raw, **{roles[role]["sha256"]: value for role, value in files.items()}}
 
 

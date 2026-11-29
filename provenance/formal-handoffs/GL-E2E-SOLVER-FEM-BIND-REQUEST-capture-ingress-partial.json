@@ -1,0 +1,56 @@
+{
+  "format": "geolean-task-source-handoff/1",
+  "task_id": "GL-E2E-SOLVER-FEM-BIND-REQUEST",
+  "status": "PARTIAL_INSTALLED_CAPTURE_PUBLICATION_INGRESS_PREPARED",
+  "base_revision": "6317b46965508f4b54f744852b6fef4acd9067eb",
+  "prior": {
+    "path": "provenance/formal-handoffs/GL-E2E-SOLVER-FEM-BIND-REQUEST-publication-source-partial.json",
+    "bytes": 7117,
+    "sha256": "sha256:8a1006d43e05eb3c166f1abfa84a8701204b98f2fef01c8f070176f31590537d",
+    "revision": "6317b46965508f4b54f744852b6fef4acd9067eb"
+  },
+  "scicert_sources": [
+    {
+      "repository": "SciCert",
+      "path": "scicert/evidence/e2e_fem_publication.py",
+      "bytes": 16213,
+      "sha256": "sha256:b0d26d3feadbf0223f0bf9ab1ce10dd17ed73e85ff58bac2210b81d1f8e113e3",
+      "revision": "be9e054d9b4982c1728d6e7d1379e0f1b9bdf99b"
+    },
+    {
+      "repository": "SciCert",
+      "path": "scicert/evidence/e2e_registered_capture.py",
+      "bytes": 4804,
+      "sha256": "sha256:6de5057e0d7b2317382c187c6da93771bac1ae805dd9d0de30b9563a479c50ff",
+      "revision": "be9e054d9b4982c1728d6e7d1379e0f1b9bdf99b"
+    }
+  ],
+  "geolean_sources": [
+    {
+      "path": "tools/prepare_scicert_solver_fem_publication.py",
+      "bytes": 18451,
+      "sha256": "sha256:4563868872a3b2ea672a637557bf98ff74b964481126b5a60b2e805862c7c4ed"
+    },
+    {
+      "path": "tests/test_scicert_solver_fem_publication.py",
+      "bytes": 10404,
+      "sha256": "sha256:797b6db3b826f2df6838e60c845e74ef17da20203082f6dff60d27bd2b6ea06e"
+    }
+  ],
+  "result": "The GeoLean reader accepts the exact installed-capture role set. It checks the selected source revision, raw report, capture pin, captured inverse manifest and the original execution protocol and FEM request before generating the original-input proof source. The legacy publication route is preserved. The pinned SciCert capture retains the installed graph and archive references for producer-side review.",
+  "local_verification": {
+    "scope": "GeoLean host transport only, using the recorded local transport fixture.",
+    "argv": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_scicert_solver_fem_publication.py"
+    ],
+    "result": "7 passed. Capture roles and distinct request/report originals are retained; foreign source, foreign inverse request and unselected report are rejected. No Lean or SciCert execution ran."
+  },
+  "remaining": [
+    "Obtain E2E-SOLVER-FEM-PUBLISH-INPUTS from the exact selected installed SciCert study after IMPLEMENTATION-READY.",
+    "Bind the current upstream solver and refinement handoffs and audit the exact original-input Lean result."
+  ]
+}
