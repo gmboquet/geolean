@@ -132,7 +132,8 @@ def test_repinned_manifest_cannot_change_selected_request_or_span(alter, diagnos
     assert exc.value.code == prep.CODE + diagnostic
 
 
-def _terminal_bundle(*, reorder_failure=False, include_return_context=False):
+def _terminal_bundle(*, reorder_failure=False, include_return_context=False, render_proof=False,
+                     out_of_scope_constructor=False):
     sources = {'division_original': b'division\n', 'while_limit_original': b'while limit\n'}
     requests = {'failure_request': b'{"threshold":{"kind":"number","value":"1/1"}}\n',
                 'success_request': b'{"threshold":{"kind":"number","value":"4/1"}}\n'}
@@ -150,6 +151,8 @@ def _terminal_bundle(*, reorder_failure=False, include_return_context=False):
         lock = {'format': 'scicert-v1-local-module-lock/1', 'root': root,
                 'modules': [{**root, 'source_bytes': len(source), 'imports': []}]}
         plan, ir, limits = {'binding': 'result'}, [], {'max_steps': 4096}
+        if render_proof:
+            limits.update(max_depth=64, max_bits=16384, max_trace_events=4096, max_calls=4096, max_elements=4096)
         compiled = {'format': 'scicert-typed-source/1', 'source_sha256': pin, 'module': root['name'], 'version': '1',
                     'lock': lock, 'typed_ir': ir, 'execution_plan': plan}
         compiled['identity'] = raw_digest(_encode(compiled))
@@ -188,19 +191,35 @@ def _terminal_bundle(*, reorder_failure=False, include_return_context=False):
                    'outcome': outcome, 'value': value, 'diagnostic': diagnostic, 'steps': target['steps'], 'trace': trace}
         receipt['identity'] = raw_digest(_encode(receipt))
         typed_rows = [{'op': 'parallelCollect', 'span': [0, 1]}]
+        syntax_rows = []
+        if render_proof:
+            typed_rows = [
+                {'op': 'inputRational', 'args': ['threshold'], 'children': [], 'span': [1, 2], 'type': 'stmt'},
+                {'op': 'recordDecl', 'args': ['State', ['value']], 'children': [], 'span': [2, 3], 'type': 'stmt'},
+                {'op': 'parallelCollect', 'args': ['i', 'samples', '4'], 'children': [],
+                 'span': [0, 1], 'type': 'stmt'},
+                {'op': 'call', 'args': ['collect'], 'children': [], 'span': [3, 4],
+                 'type': ['recordArray', 'State']},
+                {'op': 'binding', 'args': [], 'children': [3], 'span': [4, 5], 'type': 'stmt'},
+                {'op': 'program', 'args': ['review.failed_workers', '1'], 'children': [0, 1, 2, 4],
+                 'span': [0, len(source)], 'type': 'stmt'},
+            ]
+            if out_of_scope_constructor:
+                typed_rows[1]['args'][0] = 'State"; untrusted'
+            syntax_rows = [{key: row[key] for key in ('op', 'args', 'children')} for row in typed_rows]
         worker = {'format': 'scicert-v1-native-translation-evidence/1', 'profile': prep.PROFILE,
                   'source_bytes': source.decode(), 'input_request_bytes': input_raw.decode(), 'source_sha256': pin,
                   'source_map': prep.SOURCE_MAP, 'input_request_bytes_sha256': input_pin,
                   'inputs': rationals, 'input_request_sha256': raw_digest(_encode(rationals)), 'limits': limits,
                   'compilation': compiled, 'compilation_identity': compiled['identity'],
                   'module_lock_sha256': raw_digest(_encode(lock)), 'typed_ir_sha256': raw_digest(_encode(ir)),
-                  'execution_plan_sha256': raw_digest(_encode(plan)), 'native_source': [], 'native_typed_ir': typed_rows,
+                  'execution_plan_sha256': raw_digest(_encode(plan)), 'native_source': syntax_rows, 'native_typed_ir': typed_rows,
                   'execution': {'status': outcome, 'code': reason, 'value': value, 'steps': target['steps'],
                                 'failure_span': span, 'trace': positioned}}
         originals.update({case + '.' + role: _encode(item) for role, item in {
             'compilation': compiled, 'module_lock': lock, 'typed_ir': ir, 'execution_plan': plan,
             'execution_receipt': receipt, 'source_trace': trace, 'positioned_trace': positioned,
-            'worker_source_rows': [], 'worker_lowered_rows': typed_rows, 'worker_preparation': worker,
+            'worker_source_rows': syntax_rows, 'worker_lowered_rows': typed_rows, 'worker_preparation': worker,
             'expected_result': target,
         }.items()})
         targets[case] = target
@@ -224,6 +243,9 @@ def _terminal_bundle(*, reorder_failure=False, include_return_context=False):
                       'authority': {'host_source_and_compiled_agreement': True, 'native_proof_established': False,
                                     'scientific_qualification_established': False}})
     stored = {raw_digest(raw): raw for raw in originals.values()}
+    if render_proof:
+        return prep.prepare_proof_publication(marker, expected_publication=raw_digest(marker), expected_request=request_pin,
+                                              original=lambda pin, size: stored[pin], terminal=True)
     return prep.prepare_publication(marker, expected_publication=raw_digest(marker), expected_request=request_pin,
                                     original=lambda pin, size: stored[pin], terminal=True,
                                     include_return_context=include_return_context)
@@ -242,6 +264,29 @@ def test_terminal_bundle_reports_attempted_failed_and_never_started_workers():
     assert context['check_id'] == 'W39-LANG02'
     assert all(context[key] == report[key] for key in ('candidate', 'publication_sha256', 'proof_request_sha256'))
     assert context['original_inventory_sha256'] == raw_digest(canonical(report['roles']))
+
+
+def test_terminal_proof_input_retains_all_case_rows_and_exact_named_scope():
+    report, proof = _terminal_bundle(render_proof=True)
+    scope = report['owned_proof_source']
+    assert scope['sha256'] == raw_digest(proof) and scope['bytes'] == len(proof)
+    assert scope['path'] == 'WorkerTerminalInput.lean'
+    assert scope['declarations'] == [
+        'GeoLean.LoopFailureEvidence.division_failure_trace',
+        'GeoLean.LoopFailureEvidence.while_limit_failure_trace',
+        'GeoLean.LoopFailureEvidence.changed_request_succeeds',
+        'GeoLean.LoopFailureEvidence.parallel_failures_do_not_project_to_legacy_results',
+        'GeoLean.LoopFailureEvidence.profile_rejection_has_no_runtime_diagnostic',
+    ]
+    assert b'namespace while_exhaustion' in proof and b'.parallelAborted' in proof
+    assert b'.recordArray "State" [[("value", ((2 : Rat) / 1))]' in proof
+    assert report['native_proof_established'] is False
+
+
+def test_repinned_worker_packet_cannot_emit_an_out_of_profile_source_token():
+    with pytest.raises(VerificationError) as exc:
+        _terminal_bundle(render_proof=True, out_of_scope_constructor=True)
+    assert exc.value.code == 'W39_WORKER_PROOF_SOURCE_STRING'
 
 
 def test_terminal_bundle_refuses_a_reordered_failure_trace_with_new_receipt_identity():
