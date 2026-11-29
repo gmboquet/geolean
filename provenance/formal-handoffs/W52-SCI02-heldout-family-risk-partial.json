@@ -1,0 +1,128 @@
+{
+  "format": "geolean-formal-development-handoff/1",
+  "task_id": "W52-SCI02-READY",
+  "phase": "implement",
+  "state": "PARTIAL_CONDITIONAL_FAMILY_RISK_METHOD_KERNEL_CHECKED",
+  "source_parent": "a929b73e9ada3c1daf24d778c92ff7e962fd4c4b",
+  "upstream": {
+    "repository": "SciCert",
+    "risk_projection_revision": "3accb2807",
+    "risk_input_publication_revision": "da5da8180",
+    "risk_projection_source": "scicert/evidence/earth_heldout_comparison.py",
+    "risk_publication_source": "scicert/evidence/earth_study_release.py"
+  },
+  "formal_input": {
+    "manifest": "w52-heldout-family-risk-proof-inputs.json",
+    "claim_format": "geolean-w52-heldout-family-risk-request/1",
+    "request_fields": [
+      "format",
+      "case",
+      "comparison_sha256",
+      "candidate_model_sha256",
+      "law_sha256",
+      "fixed_family_count",
+      "failure_event",
+      "maximum_failure_probability",
+      "type_i_error",
+      "families"
+    ],
+    "failure_event": "any-registered-candidate-observation-not-enclosed",
+    "family_fields": [
+      "family_sha256",
+      "candidate_enclosed"
+    ],
+    "limits": "One to 256 families. Each admitted probability is an exact canonical rational with numerator and denominator bounded to 32 bits and lies strictly between zero and one.",
+    "original_identity": "The host selects the authorized manifest and exact content-addressed request. The Lean certificate binds the request and roster to those original request bytes under selected wire limits."
+  },
+  "method": {
+    "name": "GeoLean.Validation.HeldoutFamilyRisk.replay",
+    "projection": "GeoLean.Validation.HeldoutFamilyRisk.Request.project",
+    "projection_fields": [
+      "fixedFamilyCount",
+      "candidateSuccessCount",
+      "enclosedFamilies",
+      "conservativeFailureFamilies",
+      "boundaryUpperTail",
+      "thresholdSupported"
+    ],
+    "claims": [
+      "GeoLean.Validation.HeldoutFamilyRisk.replay_original_projection",
+      "GeoLean.Validation.HeldoutFamilyRisk.replay_original_conditional_tail_bound"
+    ],
+    "law_scope": "The conditional implication concerns the chance of at least the observed count under a fixed-size binomial law for arbitrary rational common failure probabilities at or above the registered bound.",
+    "host_scope": "The SciCert host establishes case and candidate authorization, law adoption, independence and family correspondence, and derives each flag from all selected raw candidate observations. Population qualification remains open."
+  },
+  "source": [
+    {
+      "path": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+      "bytes": 13235,
+      "sha256": "sha256:8dd2efb5476b2e6492df7413a82ae2cc423bca2daaccbc7142cbb5c9500a3d7f"
+    },
+    {
+      "path": "lean/GeoLean/Validation/HeldoutFamilyRisk.lean",
+      "bytes": 10049,
+      "sha256": "sha256:a4ead38abe54fb4df486d719557784257e9f5c3095d488594b5781ce65fae288"
+    },
+    {
+      "path": "lean/GeoLeanExamples/HeldoutFamilyRisk.lean",
+      "bytes": 2913,
+      "sha256": "sha256:a54d3c834ddbaf9751563afbf72b8de7ca42f0b1ed0a7d172ed491cd707a5474"
+    },
+    {
+      "path": "lean/GeoLean.lean",
+      "bytes": 6129,
+      "sha256": "sha256:4b893667e83b62a776fb42caf706f266b4b76618f3065426f927a85035dc2a58"
+    },
+    {
+      "path": "lean/GeoLeanExamples.lean",
+      "bytes": 547,
+      "sha256": "sha256:6f0af1cb4b4b443245251afa4ff418ca606a7358d8bb4188f1ff7f019dcb265e"
+    }
+  ],
+  "observed_validation": {
+    "compiler": "Lean 4.24.0 archived Darwin arm64 compiler",
+    "command_template": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "--root=lean",
+      "-o",
+      "<object>",
+      "<source>"
+    ],
+    "audited_method_declarations": [
+      "GeoLean.Validation.HeldoutFamilyRisk.replay_original_projection",
+      "GeoLean.Validation.HeldoutFamilyRisk.replay_original_conditional_tail_bound"
+    ],
+    "audited_support_declarations": [
+      "GeoLean.Validation.AssemblageObservation.upperTail_scale",
+      "GeoLean.Validation.AssemblageObservation.upperTail_monotone_probability",
+      "GeoLean.Validation.HeldoutFamilyRisk.replay_eq_some"
+    ],
+    "axioms_per_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "controlled_cases": {
+      "both_enclosed": {
+        "tail": "1/4",
+        "threshold_supported": true
+      },
+      "one_enclosed": {
+        "tail": "3/4",
+        "threshold_supported": false
+      },
+      "duplicate_family": "rejected",
+      "wrong_roster_size": "rejected",
+      "actual_null_failure_three_fourths": "conditional bound applies with a different denominator"
+    },
+    "example_olean_sha256": "sha256:b4241a946c36904616ed596cc9ccc42f601da3513b6cf2c3709390951f60c54e"
+  },
+  "remaining": [
+    "Select an independently authorized original production claim and verify it on the approved installed GeoLean environment.",
+    "Retain named audits and the candidate-bound return through the SciCert acceptance contract.",
+    "Obtain independent scientific observations, sampling support and criteria evidence required by W52-SCI02."
+  ]
+}
