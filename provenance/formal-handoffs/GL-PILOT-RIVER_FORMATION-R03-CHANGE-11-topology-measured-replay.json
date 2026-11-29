@@ -1,0 +1,256 @@
+{
+  "format": "geolean-formal-handoff-progress/1",
+  "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-11",
+  "status": "COMPLETE_SCOPED_MEASURED_TOPOLOGY_REPLAY",
+  "source_parent": "6402846e464d2ef4fb57daae1fafc1776cbf4ee5",
+  "depends_on": {
+    "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-10",
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-10-topology-publication.json",
+    "bytes": 21125,
+    "sha256": "sha256:4a8d2725b4684a72433cde90692c960f1cadd62e0577fbc47e022da2dd18a587"
+  },
+  "source": [
+    {
+      "path": "tools/replay_scicert_river_r03_topology_publication.py",
+      "bytes": 9373,
+      "sha256": "sha256:d6c9080cc190e836eb581e62692c7336c460bdce144827334b6c094d3e345514"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_topology_replay_runner.py",
+      "bytes": 9742,
+      "sha256": "sha256:9204838af4dbf4f189eb8f5312fe93ffd4739d7b8b1a5be5996e2a12456ebd54"
+    }
+  ],
+  "scicert_publisher": {
+    "revision": "142336049bddae90b660cbb9da8b41e33ee097fe",
+    "path": "scicert/evidence/pilot_river_r03_topology_publication.py",
+    "bytes": 17429,
+    "sha256": "sha256:3a4cc2011786de51cea52d4472667ecb29bd1b3bf8607ec1d270bcbc5a4b444c",
+    "publication_task": "PILOT-RIVER_FORMATION-R03-WITNESS",
+    "intake_task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+    "gate": "IMPLEMENTATION-READY"
+  },
+  "wire": {
+    "request": "scicert-river-r03-geolean-topology-replay-request/1",
+    "imports": "scicert-river-r03-geolean-topology-imports/1",
+    "report": "geolean-river-r03-original-topology-replay/1",
+    "scope": "Exact staged dated topology on an approved replay request. The report preserves selected geometry and support order, binary encoding pins and original scoped comparison. It establishes a passing kernel replay while custody authentication and field qualification remain external."
+  },
+  "command": [
+    "python3",
+    "-m",
+    "tools.replay_scicert_river_r03_topology_publication",
+    "--request",
+    "<exact selected request>",
+    "--request-sha256",
+    "<independent request digest>",
+    "--output-directory",
+    "<new replay directory>",
+    "--proof-environment",
+    "<selected bundle data root>"
+  ],
+  "control": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_scicert_river_r03_topology_replay_runner.py"
+    ],
+    "bundle_selection": {
+      "key": "GEOLEAN_TEST_RIVER_R03_TOPOLOGY_REPLAY_ENVIRONMENT",
+      "value": "/private/tmp/geolean-r03-topology-bundle"
+    },
+    "passing_cases": 8,
+    "elapsed_milliseconds": 17220,
+    "scicert_execution": false,
+    "adverse": [
+      "Reject unrelated request and source pins, an independently repinned but wrong preparation sidecar, and changed original or changed staged binary bytes before the compiler.",
+      "Refuse to return materials with changed original or hex bytes after the compile step.",
+      "Refuse a repinned foreign RouteOriginals object in the actual measured import selection."
+    ],
+    "selected_environment": {
+      "compiler": {
+        "path": "/private/tmp/geolean-r03-topology-bundle/data/toolchain/bin/lean",
+        "bytes": 49968,
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "inventory_entries": 46504,
+      "loaded_project_modules": 42,
+      "base_manifest": {
+        "path": "/private/tmp/geolean-r03-measured.nzTVhG/manifest.json",
+        "bytes": 9409408,
+        "sha256": "sha256:eedd6cff5cce0163a4e0977f91711ecd8625118c06ae4e78e31c15df625d924c"
+      },
+      "manifest": {
+        "path": "/private/tmp/geolean-r03-topology-bundle/manifest.json",
+        "bytes": 9414128,
+        "sha256": "sha256:be8f4cd0a0dfc830b314032b40eccc48de93089a8f0a5bad221cc30603e6fd67"
+      },
+      "measurement": "Clone the measured base on the same filesystem. Bind the 42 exact topology source and object pairs from the preceding task. Refresh the inventory, verify its complete tree before and after compilation, and compare every loaded project import against the independently selected roster."
+    },
+    "result": {
+      "approval_sha256": "sha256:c6ea193ec1a191f06f9dff702dbe766de1160a0c9b881d4c27ccd3ae65fa57c2",
+      "audit_declarations": [
+        "GeoLean.RiverFormation.R03.RouteOriginals.Checked.inputByteMeaning",
+        "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportByteMeaning",
+        "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportedIssueSound",
+        "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportedOutletBounds",
+        "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportedOutcomeSound",
+        "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportedBracketSound",
+        "GeoLean.RiverFormation.R03.SelectedTopology.checkedDatedTopology"
+      ],
+      "axiom_log_sha256": "sha256:8dc4d4af8a3d1a54f8942c3775310b8826592ace615b2b15fd6f70160fddbd29",
+      "binary_encodings": {
+        "sha256:398e28851d81ab115e30bc73eecc2d32fff92b969ae75ab2d1573238de182803": {
+          "bytes": 82,
+          "path": "hex/398e28851d81ab115e30bc73eecc2d32fff92b969ae75ab2d1573238de182803",
+          "sha256": "sha256:b55e1a3668c70859486a36cdb9570c0e9d4f174dc14ee2e7b89d641763cf8253"
+        }
+      },
+      "candidate": {
+        "build_digest": "sha256:03a9fea21f9a55fd96c68c314f2525b3f0fac61c70df8b306ad1ff23b631b90c",
+        "registry_digest": "sha256:05bffb4c3f08efdc5af75002ce88e10e6bafb31f391c704360009dc139f4bca0",
+        "source_digest": "sha256:03a9fea21f9a55fd96c68c314f2525b3f0fac61c70df8b306ad1ff23b631b90c"
+      },
+      "comparison_status": "SUPPORTED",
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "custody_reauthenticated": false,
+      "exit_code": 0,
+      "field_qualification_established": false,
+      "formal_request_candidate_bound": true,
+      "formal_request_sha256": "sha256:48b1a70499083c5ea6a16644ffb99ba5f292aaf80fe1409ab4c5ae6d94428833",
+      "format": "geolean-river-r03-original-topology-replay/1",
+      "import_inventory_sha256": "sha256:6cee1d91f0eebdbe5de0150f8098b1f2c42cffa2da07e1647041f539ea6b3abb",
+      "kernel_checked": true,
+      "ordered_geometry": [
+        "sha256:3fc56227093cad492a81dc74b186d0514c7aa0ac8b6f0c2ca8d7da79e0f6b9d6",
+        "sha256:6914a12b1c80fd3541bfecbebe19cf63d7fc9ceb78aa56e1884985803be20ccc",
+        "sha256:1eca799912bd1d7573a9a3ed5fea3cb43997f122a6303d61b12275578486f2e0",
+        "sha256:4f50e6bb98f59584e61ed5db622a4fa9cd8785a0382c9b17d5da2f738531c064",
+        "sha256:9e6ea215263729d33a1c75a67b4ec18063f9865687d8bb8f60502392fe1a182f",
+        "sha256:8f622953edba9e30412817312144d13c89034e377460aeee9a57c39e5c20b21e"
+      ],
+      "preparation_sha256": "sha256:5c575a4e5ff48fa5c8477fee8901d10150a1bf008d0cfa09e6dc33f8a3adff2e",
+      "proof_environment_sha256": "sha256:be8f4cd0a0dfc830b314032b40eccc48de93089a8f0a5bad221cc30603e6fd67",
+      "proof_object_sha256": "sha256:4482310b82f07a879881f8ae2bb92e5498bea3ed42cfce6023efaa8b57e90f88",
+      "proof_source_sha256": "sha256:bc293368345d9a67984acd5c876d6256801ecff310d42b6bb994d12cb716f7c6",
+      "publication_selection_sha256": "sha256:31e178cb8ed8e139fd24d6c2e5d6fb576a86ec9f654436cf21653fcf8d217d07",
+      "publication_sha256": "sha256:8a46390700b869acad04bf55794f27d51bb476e957ed4c433609dde5c0bde8e8",
+      "request_sha256": "sha256:c6c163bb21a1a90220b9a8c7ad2edddf90916c67bf85d8bdeb5e0ef990e360aa",
+      "status": "COMPLETED",
+      "supporting": [
+        "sha256:02808681dc1e980f4c926922a0f41b82ee52f3dacc37042a5d3ce15f6a319194",
+        "sha256:398e28851d81ab115e30bc73eecc2d32fff92b969ae75ab2d1573238de182803",
+        "sha256:8e10de530a1ae61da6c5f46a543414d7df35d7ed7564a681c55dfac10ff0b562",
+        "sha256:904aaa39c49883750e538caabf21d038e19a2b7980ebbfd4198bde68987a7c8a",
+        "sha256:c298c660bf16cc9bd6d4755f14cd50458abc9bad72f4e55b260d6b4b13500140"
+      ],
+      "task_id": "GL-PILOT-RIVER_FORMATION-R03-HANDOFF",
+      "trust_snapshot": "sha256:b0822a4da203cd2a8273365914170b2ef3eca1836c324cda631441977d597929"
+    },
+    "originals": [
+      {
+        "path": "report.json",
+        "bytes": 3473,
+        "sha256": "sha256:1dd69d21755acb149bc83ce249354361231d77c1eaa3199791786cd398cd2742"
+      },
+      {
+        "path": "replay-request.json",
+        "bytes": 1487,
+        "sha256": "sha256:c6c163bb21a1a90220b9a8c7ad2edddf90916c67bf85d8bdeb5e0ef990e360aa"
+      },
+      {
+        "path": "river-r03-topology-proof-inputs.json",
+        "bytes": 11140,
+        "sha256": "sha256:8a46390700b869acad04bf55794f27d51bb476e957ed4c433609dde5c0bde8e8"
+      },
+      {
+        "path": "approval.json",
+        "bytes": 727,
+        "sha256": "sha256:c6ea193ec1a191f06f9dff702dbe766de1160a0c9b881d4c27ccd3ae65fa57c2"
+      },
+      {
+        "path": "preparation.json",
+        "bytes": 12708,
+        "sha256": "sha256:5c575a4e5ff48fa5c8477fee8901d10150a1bf008d0cfa09e6dc33f8a3adff2e"
+      },
+      {
+        "path": "proof-environment.json",
+        "bytes": 9414128,
+        "sha256": "sha256:be8f4cd0a0dfc830b314032b40eccc48de93089a8f0a5bad221cc30603e6fd67"
+      },
+      {
+        "path": "import-inventory.json",
+        "bytes": 9301,
+        "sha256": "sha256:6cee1d91f0eebdbe5de0150f8098b1f2c42cffa2da07e1647041f539ea6b3abb"
+      },
+      {
+        "path": "RiverR03PublishedTopology.lean",
+        "bytes": 4669,
+        "sha256": "sha256:bc293368345d9a67984acd5c876d6256801ecff310d42b6bb994d12cb716f7c6"
+      },
+      {
+        "path": "RiverR03PublishedTopology.olean",
+        "bytes": 210304,
+        "sha256": "sha256:4482310b82f07a879881f8ae2bb92e5498bea3ed42cfce6023efaa8b57e90f88"
+      },
+      {
+        "path": "axioms.log",
+        "bytes": 923,
+        "sha256": "sha256:8dc4d4af8a3d1a54f8942c3775310b8826592ace615b2b15fd6f70160fddbd29"
+      }
+    ],
+    "axiom_log": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-11-topology-measured-replay-axioms.txt",
+      "bytes": 923,
+      "sha256": "sha256:8dc4d4af8a3d1a54f8942c3775310b8826592ace615b2b15fd6f70160fddbd29"
+    },
+    "named_axioms": {
+      "GeoLean.RiverFormation.R03.RouteOriginals.Checked.inputByteMeaning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportByteMeaning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportedIssueSound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportedOutletBounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportedOutcomeSound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R03.RouteOriginals.Checked.reportedBracketSound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R03.SelectedTopology.checkedDatedTopology": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "remaining": [
+    "Publish the actual adopted candidate and full topology originals and enroll independent approver, observer and reviewer originals for the selected measured replay.",
+    "Package the complete real publication, compiler and loaded import objects for the separately authorized SciCert intake.",
+    "Keep the parent candidate binding, field authority and handoff open until their original evidence and separate validations are available."
+  ]
+}
