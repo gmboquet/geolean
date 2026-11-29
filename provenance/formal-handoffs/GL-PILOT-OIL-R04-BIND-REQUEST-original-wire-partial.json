@@ -1,0 +1,136 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-PILOT-OIL-R04-BIND-REQUEST",
+  "status": "PARTIAL_ORIGINAL_PRODUCED_WATER_WIRE_KERNEL_CHECKED",
+  "source_parent": "f565fd4ee068ee9a3876120fe5d10b905995bfc7",
+  "scicert_sources": [
+    {
+      "repository": "SciCert",
+      "revision": "0a769c72aa0f1a6fa5a0ce43f737d49990a03fb0",
+      "path": "release/pilot-runs/oil/delivery/PROOF-REQUEST-PILOT-OIL-R04.json",
+      "bytes": 7144,
+      "sha256": "sha256:9b0b3f04699d94918ca3fd9cc541715ffd245bcea9085de072871f322dad8eb0"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "0a769c72aa0f1a6fa5a0ce43f737d49990a03fb0",
+      "path": "release/pilot-runs/oil/delivery/PILOT-OIL-R04-DESIGN.json",
+      "bytes": 6527,
+      "sha256": "sha256:132e710ca4cba41f0d8b391544496eb53d1f734a7a7f6a9a22b516731a7790dc"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "0a769c72aa0f1a6fa5a0ce43f737d49990a03fb0",
+      "path": "scicert/evidence/pilot_oil_r04_projection.py",
+      "bytes": 7919,
+      "sha256": "sha256:02e2442e38e175a0b690ac3bd59f142a5136f0d9346ec0be2c7c265de7342ff5"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "0a769c72aa0f1a6fa5a0ce43f737d49990a03fb0",
+      "path": "scicert/evidence/pilot_oil_r04_publication.py",
+      "bytes": 10247,
+      "sha256": "sha256:70f7ec8f5cf34e12c25cc01fa44ab76930cff86d24ea746fe36ccd2f491682dd"
+    }
+  ],
+  "source": [
+    {
+      "path": "lean/GeoLean/Oil/R04/ProducedWaterCarbon.lean",
+      "bytes": 7139,
+      "sha256": "sha256:e1ba178ab093090d1f7eed9ef4cc34fa9b017ae7c7ecfab579d59ed475fd57b9"
+    },
+    {
+      "path": "lean/GeoLean/Oil/R04/ProducedWaterCarbonSource.lean",
+      "bytes": 15160,
+      "sha256": "sha256:421f9b9ee705f1f54938b3e8bb8f8974fa84fbf24611592e30e681016c7e2c5d"
+    },
+    {
+      "path": "tests/lean/support/OilR04ProducedWaterOriginals.lean",
+      "bytes": 6540,
+      "sha256": "sha256:f4b15ed5307ee8ce1b8d82c7e48b842e07360ac32bd86ed3e9e70c32bc775ace"
+    }
+  ],
+  "controlled_originals": [
+    {
+      "path": "tests/fixtures/oil_r04_produced_water/nominal-projection.json",
+      "bytes": 1415,
+      "sha256": "sha256:11e7a46ad3c8fc6e300a5b9a3baf44363d93ced3719103ec2e97ec558faa25ae"
+    },
+    {
+      "path": "tests/fixtures/oil_r04_produced_water/nominal-registration.json",
+      "bytes": 1256,
+      "sha256": "sha256:a06646d499bb1d20056f0f7cd1debb2e50a45729e12db9380af93fc4acc08725"
+    },
+    {
+      "path": "tests/fixtures/oil_r04_produced_water/nominal-trace.json",
+      "bytes": 1580,
+      "sha256": "sha256:282507e0e9bb792b22424a156d973ee4aa721776e390edf91a6c188865694b04"
+    },
+    {
+      "path": "tests/fixtures/oil_r04_produced_water/swapped-projection.json",
+      "bytes": 1417,
+      "sha256": "sha256:8fd75fee554b9c47e0024221791aadbd9c341200406f4acdfbad6f79f8a42294"
+    },
+    {
+      "path": "tests/fixtures/oil_r04_produced_water/swapped-registration.json",
+      "bytes": 1256,
+      "sha256": "sha256:cd135bc31aeea30a5e56987e2b31a9f4700d188a062ba740cc6961f726b1f77c"
+    },
+    {
+      "path": "tests/fixtures/oil_r04_produced_water/swapped-trace.json",
+      "bytes": 1580,
+      "sha256": "sha256:22a7a2d12ddbe3fa2cab9a77a5caa16b16c8a03b2ab6bcea13fa2d6cc4bbb74d"
+    }
+  ],
+  "original_wire": {
+    "registration": "scicert-oil-r04-produced-water-registration/1",
+    "trace": "scicert-oil-r04-produced-water-trace/1",
+    "projection": "scicert-oil-r04-produced-water-carbon/1",
+    "selected_digest_roles": [
+      "registration",
+      "model",
+      "calibration",
+      "trace"
+    ],
+    "decoded_original_roles": [
+      "registration",
+      "trace",
+      "projection"
+    ],
+    "kernel": "Reopen the exact vessel window, elemental carbon basis, stock supports, four distinct original ports, throughput and composition supports, signed residual, separate balance and discharge/vent decisions, and matched receiver projection.",
+    "host": "Select and hash the original publication, request, registration, model, calibration, trace, projection and upstream receipts. The decoded model/calibration digests are lineage; measurement calibration, routing and signed custody are external premises."
+  },
+  "controlled_scope": {
+    "kind": "MANUFACTURED",
+    "result": "The nominal trace yields a 5 kg C discharge and passes the registered limits. Swapping the gas quantities preserves zero shared residual and the discharge decision while the separate vent criterion is outside. Refuse changed originals under the stale selection. Allow a missing assay only on exactly zero admitted carrier and preserve a straddled vent limit as unresolved.",
+    "method_audits": [
+      "GeoLean.Oil.R04.ProducedWaterCarbon.positive_carrier_recovers_load",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.zero_carrier_zero_load",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.lane_load_enclosed",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.residual_enclosed",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.internal_exchange_cancels",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.within_maximum_sound",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.outside_maximum_sound",
+      "GeoLean.Oil.R04.ProducedWaterCarbonSource.replay_eq_some",
+      "GeoLean.Oil.R04.ProducedWaterCarbonSource.receiver_projection_on_discharge"
+    ],
+    "original_audits": [
+      "GeoLean.OilR04OriginalControls.original_nominal_projection",
+      "GeoLean.OilR04OriginalControls.original_swapped_vent_is_adverse",
+      "GeoLean.OilR04OriginalControls.stale_registration_does_not_bind_new_trace",
+      "GeoLean.OilR04OriginalControls.only_quantified_zero_allows_missing_assay",
+      "GeoLean.OilR04OriginalControls.straddled_vent_limit_remains_unresolved"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "remaining": [
+    "PILOT-OIL-R04-WITNESS and signed case adoption with fixed vessel geometry, epoch and carbon basis, the observed producer run and complete same-window phase-preserving carrier, analyte and inventory originals, distinct allowed-use calibration and independent confirmatory partitions.",
+    "Exact GL-W38-PIL01-HANDOFF binding vessel and port supports, molar conversion and quantity bases; GL-W48-PIL01-HANDOFF binding adopted model, calibration, original trace, time support and independent partitions; GL-W51-PIL01-HANDOFF independently matching actual process routes and receiver support.",
+    "Reopen the official producer publication, check candidate-specific upstream selection and retain independently observed proof and audit artifacts for GL-PILOT-OIL-R04-HANDOFF. Field deformation, omitted paths, non-inorganic species, contaminants and life-cycle emissions remain separate premises."
+  ],
+  "scicert_validation": "NOT_RUN"
+}
