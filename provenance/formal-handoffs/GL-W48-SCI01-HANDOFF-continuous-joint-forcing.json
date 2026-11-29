@@ -1,0 +1,176 @@
+{
+  "format": "geolean-task-continuation/1",
+  "task": "GL-W48-SCI01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W48-SCI01",
+  "status": "PARTIAL_CHECKED_CONTINUOUS_JOINT_FORCING",
+  "base_revision": "e865930c985c31c7722de9718ca767ca529b5f68",
+  "prior": [
+    {
+      "path": "provenance/formal-handoffs/GL-W48-SCI01-HANDOFF-finite-joint-forcing.json",
+      "bytes": 5879,
+      "sha256": "sha256:7f5a058bb02d9993bc893dbebab1fa2f49a1c8d3b597ea18c9b32f76637fcdd9"
+    },
+    {
+      "path": "provenance/formal-handoffs/GL-W48-SCI01-HANDOFF-original-continuous-age.json",
+      "bytes": 3872,
+      "sha256": "sha256:34d05dff87aa674e788133bafda865d87f99e10630fe82a425cc015de9e6430f"
+    }
+  ],
+  "sources": [
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+      "bytes": 107753,
+      "sha256": "sha256:b2c19375386776ff302db5d5205b9be167e633d28cc9a421a7b18fd7b56cd11d"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainMeasurements.lean",
+      "bytes": 15818,
+      "sha256": "sha256:623985a615a44e7c6276d1b9869eb326b7e0ae0a33aec5d91d68104d60ed2363"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainContinuousAge.lean",
+      "bytes": 12168,
+      "sha256": "sha256:80e226e7594d7dc8b150f76ee465a2c54543123d6caf28ecc0e4b7696ce30477"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainDiscriminators.lean",
+      "bytes": 18996,
+      "sha256": "sha256:8c80856909f97429c98365290410b7d0b27718145d61b0121139d03617ff8286"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainPropagation.lean",
+      "bytes": 16860,
+      "sha256": "sha256:ee769b2e6004086aaf26f6b4b005684c73462ef037f9d1e1499dd8616ff7fef4"
+    },
+    {
+      "path": "geolean/core/scientific_chain_native.py",
+      "bytes": 12664,
+      "sha256": "sha256:f03d6ae75fb5644cf415ab5d40a7c3d7cc33793a60c96fee781cdfddad148371"
+    },
+    {
+      "path": "tests/test_scientific_chain_continuous_propagation.py",
+      "bytes": 14179,
+      "sha256": "sha256:16ff38a20e634865130fc1f06a2938ffbfe3b45e156fe81222ffb739245826ac"
+    }
+  ],
+  "checked_scope": [
+    "The selected original joint v3 request binds its complete affine continuous-age roster and exact material moments. Each separate state interval is passed to the common historical target transport. The exact component mass, posterior weight, support and target range remain visible.",
+    "The original law roster uses the world and its actual observation and prediction identities. The error commitment binds the statement, and the uniform residual premise remains conditional. Each support must cover the full fitted parameter domain. Compose signed-slope preimages on that same domain before normalizing the target intervals.",
+    "Compute separate per-world and global interval unions and the hull. A wrong mass or age enclosure refuses after rebinding the original bytes. An incompatible joint discriminator returns an empty scientific class without turning it into a parser failure."
+  ],
+  "focused_check": {
+    "compiler": "Lean 4.24.0",
+    "selector": "tests/test_scientific_chain_continuous_propagation.py",
+    "passed": 4,
+    "outcomes": {
+      "separated": {
+        "originals": {
+          "source": {
+            "bytes": 24152,
+            "sha256": "sha256:3c245ab869dd2fcd9318eae4be66803793541330376d55ecacc3cdbf1c9ce1de"
+          },
+          "request": {
+            "bytes": 652,
+            "sha256": "sha256:a1ee8d87ed5fd392831e797c12409383de9739e9a698651ba2ec00f88dcd2095"
+          },
+          "physics": {
+            "bytes": 917,
+            "sha256": "sha256:5c4ae4eb17713b313eebb955c15bb3f63a088bec49b84160948e976dd2027f22"
+          },
+          "observation": {
+            "bytes": 591,
+            "sha256": "sha256:591402b1568020af5bf4192065a1901128c30f568f2150afa1419bd72d999886"
+          },
+          "report": {
+            "bytes": 41289,
+            "sha256": "sha256:004094c64021c94718868071fe6b922da1176a0bd6c9d49b918bac5d36b612d3"
+          }
+        },
+        "retained_worlds": [
+          "preservation-shift"
+        ],
+        "target_intervals": [
+          [
+            "-178325010973035297747073939915500710695016892004887824458846710789754030147196274215835506466840439235493054225236958026181794267441328532424571413356726625708100805784842710094500290659339/1479116807130969127065444494548716183868232474526426780581575895464994885915432064997712223184637273735810599988550932674122324954481045609733159341324927810036820989446193152000000000000000",
+            "11924370170801270952211434278770140009840738620664811643419422549942105481710166903592881358568745940214361726524978100343032710062210901329590987457672247078958444472145980494500290659339/1479116807130969127065444494548716183868232474526426780581575895464994885915432064997712223184637273735810599988550932674122324954481045609733159341324927810036820989446193152000000000000000"
+          ],
+          [
+            "561233392592449265785648307358857381239099345258325565831941236942743412810519758283020605125478197632412245769038508310879368209799194272442008257305737279310309688938253865905499709340661/1479116807130969127065444494548716183868232474526426780581575895464994885915432064997712223184637273735810599988550932674122324954481045609733159341324927810036820989446193152000000000000000",
+            "751482773736285834484933681553128231943956975883878201934207370282439548439426199402448992950887382808119661720800444437404195187302733706196170658120136152097368939195242556494500290659339/1479116807130969127065444494548716183868232474526426780581575895464994885915432064997712223184637273735810599988550932674122324954481045609733159341324927810036820989446193152000000000000000"
+          ]
+        ]
+      },
+      "conditioned": {
+        "originals": {
+          "source": {
+            "bytes": 25555,
+            "sha256": "sha256:18c6cdaa08ac4e1cc30c0243937676b16968bca2edabd5e501a13b37b19abf1b"
+          },
+          "request": {
+            "bytes": 716,
+            "sha256": "sha256:5907ceae98aaa95b57c22621d8366720a57a07c34306211278e24fbb2fbb95a3"
+          },
+          "physics": {
+            "bytes": 917,
+            "sha256": "sha256:5c4ae4eb17713b313eebb955c15bb3f63a088bec49b84160948e976dd2027f22"
+          },
+          "observation": {
+            "bytes": 591,
+            "sha256": "sha256:591402b1568020af5bf4192065a1901128c30f568f2150afa1419bd72d999886"
+          },
+          "report": {
+            "bytes": 39117,
+            "sha256": "sha256:59a58699d81f672722afc27b9fc060ec4d2d42ec4500ad9f6906e14fb0193be6"
+          }
+        },
+        "retained_worlds": [
+          "preservation-shift"
+        ],
+        "target_intervals": [
+          [
+            "-3/40",
+            "-1/20"
+          ]
+        ]
+      },
+      "conflicting": {
+        "originals": {
+          "source": {
+            "bytes": 25556,
+            "sha256": "sha256:1b2e4f1d196ff1c8cea480c682bd8f24df845bdf4d435f0b96a4d2e067fe9177"
+          },
+          "request": {
+            "bytes": 716,
+            "sha256": "sha256:448cf5f9d5ca78d3ab8f3ee1826a5c8d38848c192a40b3ddac664829a676a494"
+          },
+          "physics": {
+            "bytes": 917,
+            "sha256": "sha256:5c4ae4eb17713b313eebb955c15bb3f63a088bec49b84160948e976dd2027f22"
+          },
+          "observation": {
+            "bytes": 591,
+            "sha256": "sha256:591402b1568020af5bf4192065a1901128c30f568f2150afa1419bd72d999886"
+          },
+          "report": {
+            "bytes": 38525,
+            "sha256": "sha256:9bf1592e7141d84231fb15418844c530b08d07403208228f7e3d87adebbd4dfe"
+          }
+        },
+        "retained_worlds": [],
+        "target_intervals": []
+      }
+    },
+    "negative_originals": [
+      "independently rebound changed posterior weight",
+      "independently rebound changed age enclosure"
+    ],
+    "finite_regression": {
+      "passed": 1,
+      "unchanged_report_sha256": "sha256:aa79317d65931141b2977fd86c26ff1f121f50d333bf91952897ce8548d58877"
+    }
+  },
+  "remaining_blockers": [
+    "Complete the original marginal propagation profile and the combined real-valued forcing window theorem.",
+    "Retain the approved exact release archive and the selected independent acquisition and comparator evidence. Execution of the SciCert consumer remains on the registered implementation gate."
+  ]
+}
