@@ -1,0 +1,168 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-13",
+  "status": "COMPLETE_SCOPED_CONDITIONAL_SURVEY_CORRIDOR_AND_PROJECTION_INGRESS",
+  "source_parent": "89f7fcb07ac83f8b4a8457002d90761ab50ffd02",
+  "depends_on": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-12-topology-signed-intake.json",
+    "bytes": 7439,
+    "sha256": "sha256:999d8963562d2256aa02370576313423ebe6d7bb3ae603ccce6aa3880799058f"
+  },
+  "source": [
+    {
+      "path": "lean/GeoLean/RiverFormation/R03/SurveyCorridor.lean",
+      "bytes": 14030,
+      "sha256": "sha256:1a5e2e067f047872d94d68c05e6052a64b6e8634375b23d06d41324d4283759a"
+    },
+    {
+      "path": "tests/fixtures/river_r03_survey_corridor.lean",
+      "bytes": 3603,
+      "sha256": "sha256:9b709414c3436f4fc997221b45ce862b401665c8b6e562f3bd3ebc5c8746c3c4"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_topology_publication.py",
+      "bytes": 19138,
+      "sha256": "sha256:4a440d9e8237933b62e8c3430aca18b3f08668f9007a12b288bf3220b379043a"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_topology_publication.py",
+      "bytes": 14676,
+      "sha256": "sha256:edbfc9100292e51b1aa32548d97e2a8fa6b8b636f40efbd7881a1d11250df83e"
+    }
+  ],
+  "scicert_sources": [
+    {
+      "path": "scicert/evidence/pilot_river_r03_survey_projection.py",
+      "bytes": 7454,
+      "sha256": "sha256:b1225a63a5487edf318f38fa17577ede9d5f978ccf255842c42bbdccd7bcf391",
+      "repository": "SciCert",
+      "revision": "b46d14b250e1d35e76620aedfc7fb4d9a780e047"
+    },
+    {
+      "path": "scicert/evidence/pilot_river_r03_topology_publication.py",
+      "bytes": 21006,
+      "sha256": "sha256:de22096f2671ebb20b83f8f77be1c1c60b359e9b792a2dde1425d7612b5fc1bb",
+      "repository": "SciCert",
+      "revision": "b46d14b250e1d35e76620aedfc7fb4d9a780e047"
+    },
+    {
+      "path": "release/parallel-runs/PP10/2026-11-25-controlled-study/W52-PIL05-READY-r03-survey-projection-partial.json",
+      "bytes": 6491,
+      "sha256": "sha256:50ad48b71562b485a8510ff5968845dd87843fc1cdd7a15afaf6a333f429a327",
+      "repository": "SciCert",
+      "revision": "b46d14b250e1d35e76620aedfc7fb4d9a780e047"
+    }
+  ],
+  "checked_scope": [
+    "Cartesian pointwise error projects to both coordinates within the exact L1 axis margin.",
+    "Consecutive segment interpolation stays inside the expanded endpoint hull. A gate cannot intersect the segment if its station or transverse band is disjoint from that hull.",
+    "The strict margins along one uninterrupted polyline imply an ordered rational crossing of both gates while staying in the transverse strip. Backtracking in the line geometry is admitted.",
+    "The projected custody variant requires the same original survey design in the signed protocol, formal request, exact chart, two registration originals and issued forecast roster."
+  ],
+  "formal_observation": {
+    "proof_environment": {
+      "path": "/private/tmp/geolean-r03-topology-bundle/manifest.json",
+      "bytes": 9414128,
+      "sha256": "sha256:be8f4cd0a0dfc830b314032b40eccc48de93089a8f0a5bad221cc30603e6fd67"
+    },
+    "compiler": {
+      "path": "/private/tmp/geolean-r03-topology-bundle/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiled_original": {
+      "path": "/private/tmp/geolean-corridor-check.pPYgK0U2/GeoLean/RiverFormation/R03/SurveyCorridor.olean",
+      "bytes": 543416,
+      "sha256": "sha256:fbd13080e8ae3cb6ab6b930a157359acb23e73beefbc72357539bc1a03a73ad8"
+    },
+    "audit_original": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-13-survey-corridor-axioms.txt",
+      "bytes": 1209,
+      "sha256": "sha256:af75198fec905a2f1f93a2251d80b26f272746bcb271e8e3932e1832da4f1bce"
+    },
+    "declarations": {
+      "GeoLean.RiverFormation.R03.SurveyCorridor.project_vertex_error": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SurveyCorridor.segment_hulls": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SurveyCorridor.excluded_gate_intersection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SurveyCorridor.polyline_ordered_stations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SurveyCorridor.robust_same_polyline_crosses_gates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SurveyCorridor.Controls.shifted_backtracking_route": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SurveyCorridor.Controls.closed_gate_missed_above": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SurveyCorridor.Controls.closed_gate_missed_by_station": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SurveyCorridor.Controls.projected_corner_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "fixture_cases": [
+      "ordered gates with backtracking",
+      "transverse exclusion",
+      "station exclusion",
+      "Cartesian corner attaining the projected error bound"
+    ],
+    "reproduction": {
+      "environment_selection": "Use the selected measured compiler and inventory. Set LEAN_PATH to a fresh compiled directory, the matching measured project import tree and its selected dependencies.",
+      "compile_argv": [
+        "/private/tmp/geolean-r03-topology-bundle/data/toolchain/bin/lean",
+        "-o",
+        "<fresh-directory>/GeoLean/RiverFormation/R03/SurveyCorridor.olean",
+        "lean/GeoLean/RiverFormation/R03/SurveyCorridor.lean"
+      ],
+      "audit_argv": [
+        "/private/tmp/geolean-r03-topology-bundle/data/toolchain/bin/lean",
+        "tests/fixtures/river_r03_survey_corridor.lean"
+      ]
+    }
+  },
+  "observed_staging": {
+    "result": "Three focused controls passed. The projected stage retains the exact selected corridor design and refuses a roster without it. The existing non-projected stage retains its original behavior.",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_scicert_river_r03_topology_publication.py::test_projected_topology_stage_requires_the_adopted_design_in_the_issue_roster",
+      "tests/test_scicert_river_r03_topology_publication.py::test_stage_topology_preserves_exact_binary_and_issue_geometry"
+    ]
+  },
+  "remaining": [
+    "Raw GeoPackage decoding and the derived corridor inputs are SciCert host premises for the Lean geometry. Bind the original projected survey result to the production topology proof story if the selected approval requires native reconstruction.",
+    "Ground correspondence of chart edges, survey capture completeness, the accuracy of the selected radius and physical flow direction require independent field evidence. The conditional classification does not establish those premises.",
+    "Obtain the frozen signed River charter, unused reach selection and genuinely prospective forecast and custody originals. The mixed-year public historical data cannot replace a pre-acquisition signed history. Keep the parent candidate binding and handoff open.",
+    "SciCert execution remains deferred under IMPLEMENTATION-READY. No reserved planform or comparison raster was opened."
+  ]
+}
