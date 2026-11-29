@@ -1,0 +1,175 @@
+{
+  "format": "geolean-formal-handoff-progress/1",
+  "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-08",
+  "status": "COMPLETE_SCOPED_DETACHED_REVIEW_AND_RETURN_ASSEMBLY",
+  "source_parent": "de0c4d48704bdd020232221e581d8caa92deb4d5",
+  "depends_on": [
+    {
+      "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-07",
+      "revision": "de0c4d48704bdd020232221e581d8caa92deb4d5",
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-07-distribution-candidate.json",
+      "bytes": 6179,
+      "sha256": "sha256:0e8e5070aa70e365248dd98aafc5ec403499b40656279c7c6af02b1d984cfe53"
+    },
+    {
+      "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-06",
+      "revision": "d0bda8da2a1b477cb40e0d361492a879feded224",
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-06-unsigned-migration-signing.json",
+      "bytes": 5676,
+      "sha256": "sha256:f949e6d56c7079566355f17a069e4504c96ed78a5949c6ff33b4e1d65debda7e"
+    }
+  ],
+  "source": [
+    {
+      "path": "tools/prepare_scicert_river_r03_signed_return.py",
+      "bytes": 22578,
+      "sha256": "sha256:fdaea7c8128ad93ba939ac94941edf44c95d9cf34d7f5de8b32975cad4df4144"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_signed_return.py",
+      "bytes": 15500,
+      "sha256": "sha256:91c624a98bc681e07ab1d48a7ddbb53347de2636314ce853867807abd4d4daa2"
+    }
+  ],
+  "scicert_receiving_wire": {
+    "repository": "SciCert",
+    "revision": "09d7d4b70d3aa117faf7ebfd2bdb4a86172a039a",
+    "path": "scicert/evidence/pilot_river_r03_geolean.py",
+    "bytes": 22102,
+    "sha256": "sha256:19ea8d112fd71ee8b010364b51de2707962fa86f94850b9df3a7a5ca2b4bbfbb",
+    "selectors": [
+      "observation_statement",
+      "review_statement",
+      "_authorize",
+      "review_return"
+    ],
+    "intake_task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+    "validation_gate": "IMPLEMENTATION-READY"
+  },
+  "commands": {
+    "prepare_review": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_river_r03_signed_return",
+      "prepare-review",
+      "--observation-directory",
+      "<prepared observation directory>",
+      "--registration-sha256",
+      "<registration digest>",
+      "--observation-payload-sha256",
+      "<prepared observation body digest>",
+      "--observation",
+      "<returned observation envelope>",
+      "--observation-sha256",
+      "<selected observer envelope digest>",
+      "--observation-signature",
+      "<returned observer signature>",
+      "--approver-public-key",
+      "<selected approver key hex>",
+      "--observer-public-key",
+      "<selected observer key hex>",
+      "--reviewed-at",
+      "<reviewer signing time>",
+      "--output",
+      "<new unsigned review directory>"
+    ],
+    "assemble_return": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_river_r03_signed_return",
+      "assemble-return",
+      "--observation-directory",
+      "<prepared observation directory>",
+      "--registration-sha256",
+      "<registration digest>",
+      "--observation-payload-sha256",
+      "<prepared observation body digest>",
+      "--observation",
+      "<returned observation envelope>",
+      "--observation-sha256",
+      "<selected observer envelope digest>",
+      "--observation-signature",
+      "<returned observer signature>",
+      "--approver-public-key",
+      "<selected approver key hex>",
+      "--observer-public-key",
+      "<selected observer key hex>",
+      "--review-directory",
+      "<unsigned review directory>",
+      "--review-payload-sha256",
+      "<exact reviewer body digest>",
+      "--review",
+      "<returned review envelope>",
+      "--review-sha256",
+      "<selected reviewer envelope digest>",
+      "--review-signature",
+      "<returned reviewer signature>",
+      "--reviewer-public-key",
+      "<selected reviewer key hex>",
+      "--evaluation-time",
+      "<selected evaluation time>",
+      "--output",
+      "<new signed return directory>"
+    ]
+  },
+  "output_boundary": {
+    "unsigned": [
+      "review-payload.json",
+      "review-envelope-fields.json"
+    ],
+    "return": {
+      "format": "scicert-river-r03-geolean-migration-return-selection/1",
+      "selection": "return-selection.json",
+      "replay_report": "report.json",
+      "registration": "registration.json",
+      "signing_originals": [
+        "commitment-attestation.json",
+        "commitment-payload.json",
+        "commitment-signature",
+        "observation-attestation.json",
+        "observation-payload.json",
+        "observation-signature",
+        "review-attestation.json",
+        "review-payload.json",
+        "review-signature"
+      ]
+    },
+    "authority": "The tool checks the signature bytes against the separately selected keys and exact independent signing bodies. It enforces the registered role and chronological order and preserves the original completed replay report. Enrollment, freshness and current trust restrictions remain SciCert intake premises.",
+    "external_originals": "Deliver the candidate publication and full original files, measured compiler and imported sources and objects, replay request, preparation and actual proof evidence separately. The signing packet preserves only the listed files."
+  },
+  "standalone_controls": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_scicert_river_r03_signed_return.py",
+      "-k",
+      "prepare_review or assemble_return"
+    ],
+    "selected_fixture": {
+      "env": "GEOLEAN_TEST_RIVER_R03_SIGNING_REPLAY",
+      "value": "/private/tmp/geolean-r03-runner.XS5FEJ/pytest/test_river_r03_runner_preserve0/replayed",
+      "report_sha256": "sha256:c63255946d8f5f92938eafaa5983794d978e314697a73d2142f5af41c644e375",
+      "request_sha256": "sha256:8af6488243b3a7cb383b25554bd1f9f11eec6f68f5b8c9f224de0385ab86c069"
+    },
+    "controlled_return_sha256": "sha256:e03d4c8bc59d772d6ffdc2daadf95a2271c45871b765cf41ae42232f5d5b2431",
+    "passed": 9,
+    "expectations": [
+      "Verify exact byte-preserving return assembly and SciCert wire on a retained measured OPEN replay.",
+      "Reject the foreign observation statement and a changed observer draft time.",
+      "Reject detached signatures preceding the end of their selected evidence and shared keys across roles.",
+      "Reject a reviewer signature for a different observation and a corrupt detached reviewer signature."
+    ],
+    "compiled_during_control": false,
+    "scicert_execution": false
+  },
+  "remaining": [
+    "Obtain independently enrolled real signatures for a genuinely adopted and released field candidate.",
+    "Deliver and independently verify the complete original publication and loaded proof artifacts after the SciCert implementation gate.",
+    "Keep candidate binding, final handoff, topology and field qualification open."
+  ]
+}
