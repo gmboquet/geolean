@@ -285,7 +285,8 @@ def _validated_marker(raw, expected_publication, expected_request, *, terminal):
     return marker
 
 
-def prepare_publication(raw, *, expected_publication, expected_request, original, terminal=False):
+def prepare_publication(raw, *, expected_publication, expected_request, original, terminal=False,
+                        include_return_context=False):
     marker = _validated_marker(raw, expected_publication, expected_request, terminal=terminal)
     try:
         if terminal:
@@ -307,7 +308,7 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
             executions = {"execution_receipt_identity": _check_compiler_case(marker, files, request["candidate"]["target"])}
     except (KeyError, AttributeError, TypeError, ValueError, RecursionError) as error:
         raise VerificationError(CODE + "_STRUCTURE") from error
-    return {
+    prepared = {
         "format": "geolean-w39-terminal-input-preparation/1" if terminal else "geolean-w39-compiler-input-preparation/1",
         "status": "FORMAL_REPLAY_OPEN",
         "publication_sha256": expected_publication, "proof_request_sha256": expected_request,
@@ -315,6 +316,18 @@ def prepare_publication(raw, *, expected_publication, expected_request, original
         **executions, "target": request["candidate"]["target"], "proposition": request["proposition"],
         "receipt_roles": request["receipt_roles"], "native_proof_established": False,
     }
+    if include_return_context:
+        execution = (marker["cases"] if terminal else {
+            key: marker[key] for key in ("compiler_identities", "limits", "source_map")
+        })
+        prepared["scicert_return_context"] = {
+            "check_id": "W39-LANG02" if terminal else "W39-LANG03",
+            "candidate": marker["candidate"], "source_commit": marker["source_commit"], "profile": marker["scope"],
+            "publication_sha256": expected_publication, "proof_request_sha256": expected_request,
+            "original_inventory_sha256": raw_digest(canonical(marker["roles"], LIMITS)),
+            "execution_sha256": raw_digest(canonical(execution, LIMITS)),
+        }
+    return prepared
 
 
 def main(argv=None):
@@ -323,6 +336,8 @@ def main(argv=None):
     parser.add_argument("--publication-sha256", required=True)
     parser.add_argument("--request-sha256", required=True)
     parser.add_argument("--terminal-traces", action="store_true", help="admit the three-case W39-LANG02 publication")
+    parser.add_argument("--scicert-return-context", action="store_true",
+                        help="print the publication and execution digests for the SciCert handoff")
     args = parser.parse_args(argv)
     try:
         path = args.publication.absolute()
@@ -336,7 +351,7 @@ def main(argv=None):
         report = prepare_publication(
             read(path, LIMITS.bytes), expected_publication=args.publication_sha256,
             expected_request=args.request_sha256, original=lambda pin, size: read(store / pin[7:9] / pin[9:], size),
-            terminal=args.terminal_traces,
+            terminal=args.terminal_traces, include_return_context=args.scicert_return_context,
         )
         sys.stdout.buffer.write(canonical(report, LIMITS) + b"\n")
     except (VerificationError, OSError) as error:
