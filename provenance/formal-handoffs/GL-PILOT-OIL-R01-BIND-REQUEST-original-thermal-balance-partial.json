@@ -1,0 +1,137 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-PILOT-OIL-R01-BIND-REQUEST",
+  "status": "PARTIAL_ORIGINAL_THERMAL_MASS_AND_ENERGY_REPORT_CHECKED",
+  "source": [
+    {
+      "path": "lean/GeoLean/Oil/R01/OriginalThermalBalance.lean",
+      "bytes": 19342,
+      "sha256": "sha256:d4cfa82c9dd298c3e8560644084ae5d82c88c4fd65dae4e005d7c43f70e98780"
+    },
+    {
+      "path": "tests/lean/accept/OilR01OriginalThermalBalance.lean",
+      "bytes": 3901,
+      "sha256": "sha256:c5425d4413722d7632cf522ec2d5de70ab39d7e30dfb42b04f1f6bbe71922622"
+    }
+  ],
+  "selected_sci_contract": [
+    {
+      "repository": "SciCert",
+      "revision": "ef542ec2e25da362441966fb3af6ef1e8cdddc04",
+      "path": "release/pilot-runs/oil/delivery/PROOF-REQUEST-PILOT-OIL-R01.json",
+      "bytes": 6866,
+      "sha256": "sha256:1881dabba84538c8a80eb22f0bb327c0ae3976a56394ee04cc58c2ca9689618e"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "ef542ec2e25da362441966fb3af6ef1e8cdddc04",
+      "path": "scicert/evidence/pilot_oil_r01_publication.py",
+      "bytes": 9301,
+      "sha256": "sha256:b1bdee7646cac0cab455a838680bb1359a183c6d37e4b54de0a8ccf980c57b72"
+    }
+  ],
+  "controlled_originals": [
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/adverse-registration.json",
+      "bytes": 823,
+      "sha256": "sha256:176b46c93b6216a44ceb206a83284005ffd560c4fbf04e093d0c54063d44b7ee"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/adverse-trace.json",
+      "bytes": 970,
+      "sha256": "sha256:c1e8610b554312049ca828ddf21680777f9ef775646a5f2b1aea344b350b3588"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/foreign-registration.json",
+      "bytes": 823,
+      "sha256": "sha256:722bb047e253100dc0673bd7682fc4ac0182ead43a5a2254f0d5a39cb4a13a55"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/foreign-trace.json",
+      "bytes": 976,
+      "sha256": "sha256:39c508f4d4c345987987fa8b1bdf2faf1f1c3fe431ca8dba5de3fcf2433fe5d3"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/heat-mass-registration.json",
+      "bytes": 823,
+      "sha256": "sha256:d7c35907a81ef0051cf315873bc5e9164f93721f86e384cf44555bf1b9d8c38d"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/heat-mass-trace.json",
+      "bytes": 1104,
+      "sha256": "sha256:7905ae5edb6c8eac2568254ad82b04a1b1d866aedb30cb42258030bdfc2fe01c"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/model.json",
+      "bytes": 63,
+      "sha256": "sha256:84e6665b55e31a64868b80d8a255436c7ae9355b1ea806a1620d84c72921004e"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/nominal-balance.json",
+      "bytes": 1155,
+      "sha256": "sha256:8d74ed415d5eb343177712891fe5026fd99e0370db780fa8ad16f89363af74c0"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/nominal-registration.json",
+      "bytes": 823,
+      "sha256": "sha256:f089fbfc8cc61ea6814072142ee10848a4938008a61390d81d32c17dc38d760a"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/nominal-trace.json",
+      "bytes": 970,
+      "sha256": "sha256:b73da831c5038ddfcbb56937f3ff94b9fe51fbeade8067115d0cd2c1a4016b0e"
+    },
+    {
+      "path": "tests/lean/accept/fixtures/oil-r01-thermal/well-controls.json",
+      "bytes": 64,
+      "sha256": "sha256:4eaff9da33523b68e2a2d7a332a70795a78d45b548ab3292ec4c599b6544fc7f"
+    }
+  ],
+  "boundary": "The kernel decodes the registered original scope, physical support and outward convention, complete phase and component rosters, lane participation, selected original pins, trace and host report. Reported kilogram component bands and joule energy bands must match the independent computation, including their bounds and adverse or unresolved decisions. Scope and digest-to-file custody require the independently selected host originals.",
+  "conditional_theorems": "Each admitted band contains its corresponding physical reading only under the stated field calibration premises. The signed band sum and difference enclose the resulting component or energy residual. The larger magnitude endpoint bounds the absolute residual and a within-tolerance decision bounds it by the selected tolerance.",
+  "observed": {
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "formal_module_object": {
+      "bytes": 2213848,
+      "sha256": "sha256:798e9a4926ad15d380d2ec98f4da079952d0d5542ba37ba04ed5cbc09586fada"
+    },
+    "controlled_object": {
+      "bytes": 108232,
+      "sha256": "sha256:0ef74eb7b796920092f45fcb72df0dfc418af9f31a9cf92f8aae5fd9479e5c16"
+    },
+    "method_log": {
+      "bytes": 615,
+      "sha256": "sha256:2a051fe47168851b3860c72625f584f71de8b28fb401e3bd3ea1b752e49580bb"
+    },
+    "input_log": {
+      "bytes": 132,
+      "sha256": "sha256:709072538f7d839371f20910c4e4d0c6361f4a46969c90092c38a808a676f7d4"
+    },
+    "audited_declarations": [
+      "GeoLean.Oil.R01.OriginalThermalBalance.residual_encloses",
+      "GeoLean.Oil.R01.OriginalThermalBalance.absolute_upper_sound",
+      "GeoLean.Oil.R01.OriginalThermalBalance.within_tolerance_sound",
+      "GeoLean.Oil.R01.OriginalThermalBalance.Checked.original_projection",
+      "GeoLean.Oil.R01.OriginalThermalBalance.matches_report_sound",
+      "GeoLean.Oil.R01.OriginalThermalBalance.Fixture.exact_original_report"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_seconds": 2.89,
+    "peak_sampled_rss_bytes": 3160768512,
+    "expected_nominal": "Oil [-1,0] kg, gas [0,0] kg, total energy [-1,1] J, all within tolerance.",
+    "controls": "Gas [-2,-2] kg remains adverse when energy [-1,2] J is unresolved. A foreign thermodynamic datum, mass in a heat-only lane, and an energy result with the wrong unit are refused."
+  },
+  "remaining": [
+    "Use the actual installed publisher and selected compartment, well controls, model, original measurements and independent field premises after SciCert IMPLEMENTATION-READY.",
+    "Bind the approved GeoLean proof environment and exact applicable GL-W38-PIL01, GL-W48-PIL01 and GL-W51-PIL01 handoffs. Run and independently sign the per-publication result.",
+    "The current finite conservation scope does not establish model or measurement correspondence, predictive skill or an independent field reference."
+  ]
+}
