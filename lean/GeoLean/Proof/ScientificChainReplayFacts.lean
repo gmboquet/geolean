@@ -45,7 +45,7 @@ theorem replay_eq_some_of_checks {hash selected source request physics originals
     (result : Replayed hash selected source request physics originals limits bits)
     (sourceOk : bind hash selected source request limits bits = some result.checked)
     (investigationOk : result.checked.replayInvestigation physics = some result.assessment)
-    (acquisitionsOk : bindAcquisitions result.checked originals = some result.acquisitions) :
+    (acquisitionsOk : bindAcquisitions result.assessment originals = some result.acquisitions) :
     replay hash selected source request physics originals limits bits = some result := by
   cases result with
   | mk checked assessment physicsPin acquisitions =>

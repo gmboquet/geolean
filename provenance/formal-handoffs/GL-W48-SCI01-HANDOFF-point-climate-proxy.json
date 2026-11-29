@@ -1,0 +1,143 @@
+{
+  "format": "geolean-scoped-formal-continuation/1",
+  "task": "GL-W48-SCI01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W48-SCI01",
+  "base_revision": "04967b28938170fc9b80ac6bb4538b79e2135dcb",
+  "status": "PARTIAL_CHECKED_POINT_TIME_CLIMATE_PROXY",
+  "consumer_source": {
+    "revision": "682d6de3531fc5a575ebbd9bdfa247544a9c6213",
+    "path": "scicert/evidence/scientific_chain_formal_report.py"
+  },
+  "sources": [
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+      "bytes": 103990,
+      "sha256": "sha256:2bac6f9cb55cb9f4481615a34829e8a9391b2ff6861b7294cf437e9207406dda"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainMeasurements.lean",
+      "bytes": 14990,
+      "sha256": "sha256:eabf3494cb5f69e422ed4b714913d88dcb82c8a97ffdd07923417798be34f25b"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainReplay.lean",
+      "bytes": 8827,
+      "sha256": "sha256:7f9e2a367b08d31af9d0df633d20527a817aa99ec9fbeec480b798cabdbafc63"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainReplayFacts.lean",
+      "bytes": 3464,
+      "sha256": "sha256:04b4ca9857ddd061a17872e3f1a17473637495302598fa573e8c3e96d33f8e6f"
+    },
+    {
+      "path": "geolean/core/scientific_chain_native.py",
+      "bytes": 11145,
+      "sha256": "sha256:8acff17405a7188fe22cd53a494e0be4883c2148b3302310e1b0207774360e46"
+    },
+    {
+      "path": "tests/test_scientific_chain_native.py",
+      "bytes": 7225,
+      "sha256": "sha256:f0d56a80d7ee27ec377c12df4510f927398052d74d4e7df9ba15b6a2007d75e6"
+    }
+  ],
+  "controlled_originals": [
+    {
+      "path": "tests/fixtures/w48_scientific_chain/source.json",
+      "bytes": 28210,
+      "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+    },
+    {
+      "path": "tests/fixtures/w48_scientific_chain/request.json",
+      "bytes": 572,
+      "sha256": "sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2"
+    },
+    {
+      "path": "tests/fixtures/w48_scientific_chain/physics.json",
+      "bytes": 913,
+      "sha256": "sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b"
+    },
+    {
+      "path": "tests/fixtures/w48_scientific_chain/climate-point-observation.json",
+      "bytes": 591,
+      "sha256": "sha256:591402b1568020af5bf4192065a1901128c30f568f2150afa1419bd72d999886"
+    }
+  ],
+  "contract": {
+    "source_format": "scicert-scientific-chain/0.1",
+    "request_format": "scicert-w48-scientific-chain-semantic-request/0.1",
+    "measurement_binding": "all-dated-fossil-and-climate-proxy-records/v1",
+    "measurement_format": "scicert-bounded-channel-observation/4",
+    "proof_entrypoint": "GeoLean.Proof.ScientificChainReplay.replay",
+    "original_correspondence": "GeoLean.Proof.ScientificChainMeasurements.CheckedAcquisitions.source_meaning",
+    "report_premises": "GeoLean.Proof.ScientificChainReplay.Replayed.report_premises",
+    "scoped_report": {
+      "climate_proxy": [
+        "record_id",
+        "partition",
+        "content_digests",
+        "support",
+        "time_unit",
+        "time_datum",
+        "age",
+        "observed_model_interval"
+      ],
+      "point": [
+        "1/4",
+        "1/4"
+      ],
+      "model_interval": {
+        "lower": "37/5",
+        "upper": "38/5"
+      },
+      "partition": "withheld",
+      "role_order": [
+        "dated-chronology",
+        "fossil-observations",
+        "climate-proxy"
+      ]
+    }
+  },
+  "exact_scope": [
+    "Replay exact byte length, raw hash and canonical measurement content. The channel and quantity come from the chosen historical held-out observation. Its selected forcing micro-point supplies both age coordinates and its original horizon supplies the time datum in seconds.",
+    "Match the original support label and reading unit from the selected proxy. Decode both positive-scale typed units and require equal dimension and point origin. Convert the center through the two affine charts and scale the radius separately without offset.",
+    "Require the exact attachment roster and distinct raw and canonical proxy identities from every dated or fossil acquisition. Only the explicit climate-covered measurement binding requires a proxy when absent.",
+    "Retain the previous report shape in the absence of a proxy. A present point appends its acquisition row and the conditional climate projection."
+  ],
+  "observed_focused_checks": {
+    "compiler": {
+      "version": "Lean 4.24.0 arm64-apple-darwin23.6.0",
+      "revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "modules": [
+      "lean/GeoLean/Proof/ScientificChainSource.lean",
+      "lean/GeoLean/Proof/ScientificChainMeasurements.lean",
+      "lean/GeoLean/Proof/ScientificChainReplay.lean",
+      "lean/GeoLean/Proof/ScientificChainReplayFacts.lean"
+    ],
+    "test_command": "GEOLEAN_SCIENTIFIC_CHAIN_TEST_LEAN=<lean> LEAN_PATH=<compiled-modules-and-dependencies> python3 -m pytest -q tests/test_scientific_chain_native.py",
+    "generated_proof": "ScientificChainInput.originalsAndReplaySoundness",
+    "observed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "legacy_canonical_report_sha256": "sha256:945591def2b089e546c6aa4d90ebb9dac0d0dd4af8e73b423ba07d122b2286f8",
+    "prior_compiler_comparison": "The legacy report bytes matched exactly on the base and patched replay sources.",
+    "tests": {
+      "passed": 12,
+      "controls": [
+        "exact original and canonical hash preimages",
+        "legacy and point-time whole replay",
+        "rebound channel, quantity, support, datum, age, radius and center",
+        "extra original, unsupported explicit age window and missing requested proxy",
+        "raw calibration alias and canonical withheld alias"
+      ]
+    }
+  },
+  "remaining_blockers": [
+    "The supported theorem covers one exact held-out forcing micro-point. Propagated forcing and age-window contracts require original-byte forcing enclosure and timed window correspondence proofs.",
+    "The adopted independent acquisition, custody, physical measurement calibration and scientific-qualification premises remain open.",
+    "A release-bound proof archive in the approved environment and its installed SciCert consumer replay still require the exact candidate and upstream formal roots."
+  ]
+}

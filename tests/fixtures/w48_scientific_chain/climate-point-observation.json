@@ -1,0 +1,20 @@
+{
+  "format": "scicert-bounded-channel-observation/4",
+  "channel": "withheld-physical-proxy",
+  "quantity": "physical-proxy/v1",
+  "support": "controlled-observation-site",
+  "time_unit": "s",
+  "time_datum": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "age": ["1/4", "1/4"],
+  "unit": {
+    "type": {
+      "kind": "point",
+      "dimension": [0, 0, 0, 0, 1, 0, 0],
+      "origin": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "scale": "1/1",
+    "offset": "-1/1"
+  },
+  "value": "17/1",
+  "absolute_error": "1/5"
+}

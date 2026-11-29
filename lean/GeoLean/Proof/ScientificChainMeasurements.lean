@@ -1,4 +1,5 @@
 import GeoLean.Proof.ScientificChainSource
+import GeoLean.Scientific.MeasureSource
 import GeoLean.Wire.CanonicalEncoding
 
 /-! Exact measurement records for the original scientific-chain profile.
@@ -32,20 +33,27 @@ private def attachment? (value : Value) : Option Attachment := do
     ← representation? (← field? fields "representation")⟩
 
 inductive Role where
-  | dated | fossil
+  | dated | fossil | climateProxy
   deriving DecidableEq
 
-private def requiredKeys : Role → List String
+private inductive RecordRole where
+  | dated | fossil
+
+private def RecordRole.output : RecordRole → Role
+  | .dated => .dated
+  | .fossil => .fossil
+
+private def requiredKeys : RecordRole → List String
   | .dated => ["control_id", "depth", "age_interval", "calibration_group"]
   | .fossil => ["observation_id", "process_id", "specimen_group", "site_group", "deposit", "laboratory",
     "instrument", "preservation_regime", "recovered", "observed_count_interval",
     "observed_class_distribution", "source_family"]
 
-private def idKey : Role → String
+private def idKey : RecordRole → String
   | .dated => "control_id"
   | .fossil => "observation_id"
 
-private def measurementFormat : Role → String
+private def measurementFormat : RecordRole → String
   | .dated => "scicert-dated-control-measurement/1"
   | .fossil => "scicert-fossil-observation-measurement/1"
 
@@ -56,7 +64,7 @@ structure Observation where
   expected : Value
   attachment : Option Attachment
 
-private def observation? (role : Role) (axis : Option Value) (value : Value) : Option Observation := do
+private def observation? (role : RecordRole) (axis : Option Value) (value : Value) : Option Observation := do
   let .object fields := value | none
   let .string id ← field? fields (idKey role) | none
   let .string partition ← field? fields "partition" | none
@@ -67,7 +75,7 @@ private def observation? (role : Role) (axis : Option Value) (value : Value) : O
     | .dated, some frame => header ++ [("time_axis", frame)]
     | _, _ => header
   let descriptor ← (field? fields "acquisition_attachment").mapM attachment?
-  some ⟨role, id, partition, .object (header ++ expected), descriptor⟩
+  some ⟨role.output, id, partition, .object (header ++ expected), descriptor⟩
 
 def observations? (value : Value) : Option (List Observation) := do
   let documents ← supportingDocuments? value
@@ -101,6 +109,9 @@ structure Row where
 def Row.measurement (row : Row) : Bool :=
   row.content.any Content.measurement
 
+private def Row.identities (row : Row) : List String :=
+  (row.content.map Content.identities).getD []
+
 private def compareAttachment? (hash : Hasher) (limits : Limits) (originals : Originals)
     (expected : Value) (selected : Attachment) : Option Content := do
   let bytes ← originals.lookup selected.digest
@@ -124,38 +135,126 @@ private def checkRows? (hash : Hasher) (limits : Limits) (originals : Originals)
   let rows ← observations.mapM fun observation => do
     let content ← observation.attachment.mapM (compareAttachment? hash limits originals observation.expected)
     some (Row.mk observation.role observation.id observation.partition content)
-  let identities := rows.flatMap fun row =>
-    ((row.content.map Content.identities).getD []).map fun identity => (identity, row.partition)
+  let identities := rows.flatMap fun row => row.identities.map fun identity => (identity, row.partition)
   let calibration := (identities.filter fun (_, split) => split == "calibration").map Prod.fst
   let withheld := (identities.filter fun (_, split) => split == "withheld").map Prod.fst
   if withheld.all (fun identity => !calibration.contains identity) then some rows else none
 
-def replay? (hash : Hasher) (limits : Limits) (originals : Originals) (value : Value) : Option (List Row) :=
-  (observations? value).bind (checkRows? hash limits originals)
+structure ClimateContext where
+  required : Bool
+  id : String
+  quantity : String
+  timeDatum : String
+  age : ℚ
+  observedValue : ℚ
+  observationError : ℚ
+
+def climateContext {hash selected source request limits bits physics}
+    {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physics) :
+    ClimateContext :=
+  let history := result.history.projection
+  ⟨checked.requiresClimateProxy, history.heldOutId, history.heldOutProxy, checked.claim.horizon.source,
+    result.forcing.projection.heldOut.time, history.heldOutObservation.observedValue,
+    history.heldOutObservation.observationError⟩
+
+structure ClimateProxy where
+  row : Row
+  support : String
+  timeDatum : String
+  age : ℚ
+  observedModelInterval : GeoLean.UQ.HistoricalUQ.Interval
+
+structure Projection where
+  rows : List Row
+  climateProxy : Option ClimateProxy
+
+private def canonicalRational (value : ℚ) : Value :=
+  .string (toString value.num ++ "/" ++ toString value.den)
+
+/-- Match the producer's stripped Unicode support label, including record separators. -/
+private def boundarySpace (char : Char) : Bool :=
+  let n := char.toNat
+  (0x09 ≤ n && n ≤ 0x0D) || (0x1C ≤ n && n ≤ 0x20) || n == 0x85 || n == 0xA0 || n == 0x1680 ||
+    (0x2000 ≤ n && n ≤ 0x200A) || n == 0x2028 || n == 0x2029 || n == 0x202F || n == 0x205F || n == 0x3000
+
+private def climateObservation? (bits : Nat) (context : ClimateContext) (wire : Value) :
+    Option (String × Observation) := do
+  let fields ← object? ["support", "time_unit", "reading_unit", "model_unit", "acquisition_attachment"] wire
+  let .string support ← field? fields "support" | none
+  unless !support.isEmpty && support.length ≤ 160 &&
+      support.toList.head?.all (fun c => !boundarySpace c) &&
+      support.toList.getLast?.all (fun c => !boundarySpace c) do none
+  literal? "s" (← field? fields "time_unit")
+  let rawReading ← field? fields "reading_unit"
+  let reading ← GeoLean.Scientific.MeasureSource.unit? bits rawReading
+  let model ← GeoLean.Scientific.MeasureSource.unit? bits (← field? fields "model_unit")
+  if same : model.type = reading.type then
+    unless 0 ≤ context.observationError do none
+    let value := (GeoLean.Scientific.Measures.convertQ model reading same ⟨context.observedValue⟩).value
+    let radius := context.observationError * model.scale / reading.scale
+    let expected : Value := .object [
+      ("format", .string "scicert-bounded-channel-observation/4"), ("channel", .string context.id),
+      ("quantity", .string context.quantity), ("support", .string support), ("time_unit", .string "s"),
+      ("time_datum", .string context.timeDatum),
+      ("age", .array [canonicalRational context.age, canonicalRational context.age]), ("unit", rawReading),
+      ("value", canonicalRational value), ("absolute_error", canonicalRational radius)]
+    let attachment ← attachment? (← field? fields "acquisition_attachment")
+    unless attachment.representation == .measurement do none
+    some (support, ⟨.climateProxy, context.id, "withheld", expected, some attachment⟩)
+  else none
+
+/-- Decode one point observation at the selected forcing time. The exact raw and
+    canonical identities must be disjoint from every other acquisition. -/
+def replay? (hash : Hasher) (limits : Limits) (bits : Nat) (originals : Originals)
+    (context : ClimateContext) (value : Value) : Option Projection := do
+  let base ← observations? value
+  let .object fields := value | none
+  match field? fields "climate_proxy" with
+  | none =>
+    if context.required then none
+    else return ⟨← checkRows? hash limits originals base, none⟩
+  | some wire => do
+    let (support, observation) ← climateObservation? bits context wire
+    let rows ← checkRows? hash limits originals (base ++ [observation])
+    let row ← rows.getLast?
+    let previous := rows.dropLast.flatMap Row.identities
+    unless row.role == .climateProxy && row.measurement &&
+        row.identities.all (fun identity => !previous.contains identity) do none
+    let interval := ⟨context.observedValue - context.observationError,
+      context.observedValue + context.observationError⟩
+    return ⟨rows, some ⟨row, support, context.timeDatum, context.age, interval⟩⟩
 
 theorem complete_iff (rows : List Row) :
     rows.all Row.measurement = true ↔ ∀ row ∈ rows, row.measurement = true :=
   List.all_eq_true
 
-structure CheckedAcquisitions {hash selected source request limits bits}
-    (checked : Checked hash selected source request limits bits) (originals : Originals) where
-  rows : List Row
-  original : decodeBytes (replay? hash limits originals) source limits = some rows
-  requiredCoverage : checked.requiresMeasurements = true → rows.all Row.measurement = true
+structure CheckedAcquisitions {hash selected source request limits bits physics}
+    {checked : Checked hash selected source request limits bits}
+    (result : CheckedInvestigation checked physics) (originals : Originals) where
+  projection : Projection
+  original : decodeBytes (replay? hash limits bits originals (climateContext result)) source limits = some projection
+  requiredCoverage : checked.requiresMeasurements = true → projection.rows.all Row.measurement = true
 
-def bindAcquisitions {hash selected source request limits bits}
-    (checked : Checked hash selected source request limits bits) (originals : Originals) :
-    Option (CheckedAcquisitions checked originals) := do
-  let ⟨rows, original⟩ ← (decodeBytes (replay? hash limits originals) source limits).attach
-  if required : checked.requiresMeasurements = true → rows.all Row.measurement = true then
-    some ⟨rows, original, required⟩
+def CheckedAcquisitions.rows {hash selected source request limits bits physics originals}
+    {checked : Checked hash selected source request limits bits} {result : CheckedInvestigation checked physics}
+    (acquisitions : CheckedAcquisitions result originals) : List Row :=
+  acquisitions.projection.rows
+
+def bindAcquisitions {hash selected source request limits bits physics}
+    {checked : Checked hash selected source request limits bits}
+    (result : CheckedInvestigation checked physics) (originals : Originals) :
+    Option (CheckedAcquisitions result originals) := do
+  let ⟨projection, original⟩ ← (decodeBytes (replay? hash limits bits originals (climateContext result)) source limits).attach
+  if required : checked.requiresMeasurements = true → projection.rows.all Row.measurement = true then
+    some ⟨projection, original, required⟩
   else none
 
-theorem CheckedAcquisitions.source_meaning {hash selected source request limits bits originals}
-    {checked : Checked hash selected source request limits bits} (acquisitions : CheckedAcquisitions checked originals) :
+theorem CheckedAcquisitions.source_meaning {hash selected source request limits bits physics originals}
+    {checked : Checked hash selected source request limits bits} {result : CheckedInvestigation checked physics}
+    (acquisitions : CheckedAcquisitions result originals) :
     Pinned hash source checked.declared.source ∧
     (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
-      replay? hash limits originals document = some acquisitions.rows) ∧
+      replay? hash limits bits originals (climateContext result) document = some acquisitions.projection) ∧
     (checked.requiresMeasurements = true → ∀ row ∈ acquisitions.rows, row.measurement = true) :=
   ⟨checked.sourcePinned, decodeBytes_sound acquisitions.original,
     fun required => (complete_iff _).mp (acquisitions.requiredCoverage required)⟩
@@ -164,23 +263,23 @@ theorem CheckedAcquisitions.source_meaning {hash selected source request limits 
     premise of the same request. All other scientific checks remain in force. -/
 def measuredChecks {hash selected source request limits bits physicsOriginal originals}
     {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physicsOriginal)
-    (acquisitions : CheckedAcquisitions checked originals) : List (ScientificObligation × Bool) :=
+    (acquisitions : CheckedAcquisitions result originals) : List (ScientificObligation × Bool) :=
   result.checks.map fun (name, satisfied) =>
     (name, if name = .originalMeasurementBinding then satisfied || acquisitions.rows.all Row.measurement else satisfied)
 
 def measuredObligations {hash selected source request limits bits physicsOriginal originals}
     {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physicsOriginal)
-    (acquisitions : CheckedAcquisitions checked originals) : List ScientificObligation :=
+    (acquisitions : CheckedAcquisitions result originals) : List ScientificObligation :=
   (measuredChecks result acquisitions).filterMap fun (name, satisfied) => if satisfied then none else some name
 
 def measuredEligible {hash selected source request limits bits physicsOriginal originals}
     {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physicsOriginal)
-    (acquisitions : CheckedAcquisitions checked originals) (purpose : RewardScope) : Bool :=
+    (acquisitions : CheckedAcquisitions result originals) (purpose : RewardScope) : Bool :=
   purpose == .conditionalFeedback && (measuredChecks result acquisitions).all Prod.snd
 
 theorem measuredEligible_iff {hash selected source request limits bits physicsOriginal originals}
     {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physicsOriginal)
-    (acquisitions : CheckedAcquisitions checked originals) (purpose : RewardScope) :
+    (acquisitions : CheckedAcquisitions result originals) (purpose : RewardScope) :
     measuredEligible result acquisitions purpose = true ↔
       purpose = .conditionalFeedback ∧ (∀ row ∈ measuredChecks result acquisitions, row.2 = true) := by
   simp [measuredEligible, List.all_eq_true]
