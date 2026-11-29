@@ -1,0 +1,177 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-PILOT-OIL-R03-BIND-REQUEST",
+  "status": "PARTIAL_ORIGINAL_WELL_CONTROL_WIRE_KERNEL_CHECKED",
+  "source_parent": "70b48643576e4c898c885f38f77cb080df2e07a6",
+  "scicert_sources": [
+    {
+      "repository": "SciCert",
+      "revision": "8b61af35b47499d09762e81ad954efdb3521d2f6",
+      "path": "release/pilot-runs/oil/delivery/PROOF-REQUEST-PILOT-OIL-R03.json",
+      "bytes": 7028,
+      "sha256": "sha256:cc9213782e5f19bf3e1a34c243c10dcc2006860bad87a42a9b6bcdea9679308c"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "9dfa6419ddd5fece723e61a6b7656ea6a2b36f3b",
+      "path": "examples/pilots/oil/delivery/well_controls_r03.py",
+      "bytes": 8565,
+      "sha256": "sha256:280505a3c8d98834ecbb76e09b8c134fad74c7b9ed7fe16490d7d4b6aa02f4f5"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "8b61af35b47499d09762e81ad954efdb3521d2f6",
+      "path": "scicert/evidence/pilot_oil_r03_projection.py",
+      "bytes": 8565,
+      "sha256": "sha256:280505a3c8d98834ecbb76e09b8c134fad74c7b9ed7fe16490d7d4b6aa02f4f5"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "8b61af35b47499d09762e81ad954efdb3521d2f6",
+      "path": "scicert/evidence/pilot_oil_r03_publication.py",
+      "bytes": 9736,
+      "sha256": "sha256:ef849b1a7278d2f0427d4546f3e2319ca8456846147d8837c8ecd629bddcd900"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "8b61af35b47499d09762e81ad954efdb3521d2f6",
+      "path": "release/parallel-runs/PP10/2026-11-25-controlled-study/W52-PIL02-READY-oil-r03-original-publication-partial.json",
+      "bytes": 6431,
+      "sha256": "sha256:296d5fb1b6778456901a247b940204d169728ddf8b382bce64d7622ee93a4b29"
+    }
+  ],
+  "source": [
+    {
+      "path": "lean/GeoLean/Oil/R03/WellControlVolumes.lean",
+      "bytes": 9940,
+      "sha256": "sha256:e1ce12f7273c670b5069c23c7bdbfcd8f2b88cca7921a4fb103180ccaeff38c7"
+    },
+    {
+      "path": "lean/GeoLean/Oil/R03/WellControlSource.lean",
+      "bytes": 20790,
+      "sha256": "sha256:7b653b827a33f9123437b4575c564fc0343e666dfc6f3f9fb1ab918b15f831f6"
+    },
+    {
+      "path": "tests/lean/support/OilR03WellControlOriginals.lean",
+      "bytes": 5278,
+      "sha256": "sha256:d6dc999ab144c96e3b80e541395cbd8e34359ae652db174e92f0995aeb69a86f"
+    }
+  ],
+  "controlled_originals": [
+    {
+      "path": "tests/fixtures/oil_r03_well_controls/baseline.json",
+      "bytes": 808,
+      "sha256": "sha256:e0583527750ad935f094645a58427f35cc2c6c38568bf7697bafd0d4057bada5"
+    },
+    {
+      "path": "tests/fixtures/oil_r03_well_controls/changed.json",
+      "bytes": 936,
+      "sha256": "sha256:eabb3d6a9d2f56d68c7482853678cf3e12e7faa3b60bb2e3827ac699e694dbae"
+    },
+    {
+      "path": "tests/fixtures/oil_r03_well_controls/pressure-override.json",
+      "bytes": 940,
+      "sha256": "sha256:06f722cd15edc061ee22008fb8b8fee948e0103a7d30615f01e6e0efe4b1aeb3"
+    },
+    {
+      "path": "tests/fixtures/oil_r03_well_controls/registration.json",
+      "bytes": 802,
+      "sha256": "sha256:4b4188c100dcf589c7b8585ce7a9bd58de190a76d9674411d8e5f4aee56639a4"
+    },
+    {
+      "path": "tests/fixtures/oil_r03_well_controls/result.json",
+      "bytes": 2358,
+      "sha256": "sha256:3d388038f0447278f964584d2d9a877cc5e3599a3651ea2dc66e92005fab0d1a"
+    },
+    {
+      "path": "tests/fixtures/oil_r03_well_controls/schedule.json",
+      "bytes": 490,
+      "sha256": "sha256:efc18dea165ea565f157e6d82b7a91e2476728c9182e725d03cba464c288f0a9"
+    }
+  ],
+  "binding": {
+    "entry": "GeoLean.Oil.R03.WellControlSource.replay",
+    "publication": "scicert-oil-r03-well-controls-originals-publication/1",
+    "role_formats": {
+      "registration": "scicert-oil-r03-well-controls-registration/1",
+      "schedule": "scicert-oil-r03-well-controls-schedule/1",
+      "baseline": "scicert-oil-r03-well-controls-trace/1",
+      "changed": "scicert-oil-r03-well-controls-trace/1",
+      "projection": "scicert-oil-r03-well-controls-result/1"
+    },
+    "custody": "The host authenticates the exact registered request, selected candidate, original digests, model and calibration. The kernel independently decodes five exact byte objects and checks registered identities, exact basis, ordered covered stages and bins, and original surface control mode.",
+    "scope": "The conditional interval proofs use actual bin means separately supplied within each original phase band. They prove stage volume, oil mean and scheduled residual bounds, then full interval subtraction for changed-minus-baseline phase volumes. Causality, instantaneous behavior, field applicability and independent observation remain external."
+  },
+  "observed_checks": {
+    "compiler": "Lean 4.24.0 from the archived Darwin arm64 toolchain",
+    "command_template": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "--root=tests/lean/support",
+      "-o",
+      "<proof-object>",
+      "./tests/lean/support/OilR03WellControlOriginals.lean"
+    ],
+    "approved_axioms_observed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "public_audits": [
+      "GeoLean.Oil.R03.WellControlSource.replay_original_projection",
+      "GeoLean.Oil.R03.WellControlSource.replay_original_phase_effect",
+      "GeoLean.Oil.R03.WellControlSource.replay_original_stage_residual"
+    ],
+    "support_audits": [
+      "GeoLean.Oil.R03.WellControlVolumes.covers_duration",
+      "GeoLean.Oil.R03.WellControlVolumes.within_tolerance_sound",
+      "GeoLean.Oil.R03.WellControlVolumes.phase_volume_enclosed",
+      "GeoLean.Oil.R03.WellControlVolumes.stage_oil_residual_enclosed",
+      "GeoLean.Oil.R03.WellControlVolumes.phase_effect_enclosed"
+    ],
+    "controlled_audits": [
+      "GeoLean.OilR03OriginalControls.original_equal_oil_total_preserves_adverse_stages",
+      "GeoLean.OilR03OriginalControls.original_pressure_override_is_refused",
+      "GeoLean.OilR03OriginalControls.uncertain_bin_is_weighted_by_exact_duration"
+    ],
+    "control_compile_seconds": 3.99,
+    "proof_object": {
+      "bytes": 198512,
+      "sha256": "sha256:2e3bdd5b242b77d07c2b2944028d9e19fcdae88e74c8cb074a3eb02164f4e6fa"
+    },
+    "controlled_projection": {
+      "oil_horizon_difference_m3": [
+        "0/1",
+        "0/1"
+      ],
+      "water_horizon_difference_m3": [
+        "30/1",
+        "30/1"
+      ],
+      "changed_stage_oil_mean_residual_m3_s": [
+        [
+          "-1/2",
+          "-1/2"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ],
+      "decision": "OUTSIDE_TOLERANCE"
+    },
+    "pressure_override": "The altered original trace is rejected before projection.",
+    "uncertain_mean_m3_s": [
+      "39/40",
+      "41/40"
+    ],
+    "scope": "Only controlled GeoLean originals and committed contract/source text were accessed. No SciCert commands that validate, installed originals, or protected data were opened."
+  },
+  "remaining": [
+    "Integrate the current publication into the candidate-bound proof stager.",
+    "Select and authenticate the exact installed Oil R03 original package and related GL-W38-PIL01, GL-W48-PIL01 and GL-W51-PIL01 evidence.",
+    "Retain the approved environment, proof and independent signed handoff, and preserve the separate field and causal premises."
+  ]
+}
