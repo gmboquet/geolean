@@ -24,13 +24,18 @@ def controlled_publication(root, *, change=None):
         return pin
 
     report = decode((_FIXTURE / "publication.json").read_bytes())
+    if change == "shared-candidate-source":
+        report["candidate"]["source_digest"] = report["candidate"]["build_digest"]
+    if change == "aliased-registry":
+        report["candidate"]["registry_digest"] = report["candidate"]["build_digest"]
     roles = {role: original((_FIXTURE / (role + ".json")).read_bytes()) for role in ("chart", "baseline", "forecast")}
     for role in ("review_selection", "trust_original", "protocol"):
         roles[role] = original(canonical({"controlled_original_role": role}))
     selected_candidate = dict(report["candidate"])
     if change == "foreign-formal-candidate":
         selected_candidate["source_digest"] = raw_digest(b"another formal request candidate")
-    original_candidate = selected_candidate if change in ("bound-formal-candidate", "foreign-formal-candidate") else None
+    bound = ("bound-formal-candidate", "foreign-formal-candidate", "shared-candidate-source")
+    original_candidate = selected_candidate if change in bound else None
     formal = {
         "format": "scicert-formal-proof-request/1", "case": "RIVER_FORMATION", "interface": "PILOT-RIVER_FORMATION-R03",
         "task_id": "PROOF-REQUEST-PILOT-RIVER_FORMATION-R03", "regime_cell": "bank_migration_avulsion_capture",
@@ -97,14 +102,16 @@ def controlled_publication(root, *, change=None):
     return path, approval_path, raw_digest(approval_raw), manifest
 
 
-@pytest.mark.parametrize("change", (None, "bound-formal-candidate"))
+@pytest.mark.parametrize("change", (None, "bound-formal-candidate", "shared-candidate-source"))
 def test_stage_river_migration_keeps_exact_selected_review_and_original_order(tmp_path, change):
     path, approval, pin, manifest = controlled_publication(tmp_path, change=change)
     output = tmp_path / "prepared"
     receipt = river.stage_publication(path, approval, pin, output)
     assert receipt["embedded_originals"] == manifest["ordered_geometry"] + [manifest["roles"]["authenticated_review"]]
     assert receipt["comparison_status"] == "OPEN" and receipt["kernel_checked"] is False
-    assert receipt["formal_request_candidate_bound"] is (change == "bound-formal-candidate")
+    assert receipt["formal_request_candidate_bound"] is (change is not None)
+    if change == "shared-candidate-source":
+        assert receipt["candidate"]["source_digest"] == receipt["candidate"]["build_digest"]
     assert receipt["custody_reauthenticated"] is receipt["topology_qualification_established"] is False
     assert receipt["originals"] == manifest["files"]
     assert receipt["staged_originals"].keys() == set(receipt["embedded_originals"])
@@ -123,6 +130,7 @@ def test_stage_river_migration_keeps_exact_selected_review_and_original_order(tm
     ("status", "REVIEW"), ("withdrawn", "MANIFEST_ROLES"),
     ("foreign-formal-task", "FORMAL_REQUEST"), ("false-bound-flag", "FORMAL_CANDIDATE"),
     ("foreign-formal-candidate", "FORMAL_CANDIDATE"), ("foreign-centerlines", "CENTERLINES"),
+    ("aliased-registry", "APPROVAL"),
 ))
 def test_stage_river_migration_rejects_changed_material_and_scope(tmp_path, change, diagnostic):
     path, approval, pin, _ = controlled_publication(tmp_path, change=change)
