@@ -4,15 +4,17 @@
 import argparse
 from copy import deepcopy
 from fractions import Fraction
+import json
 from pathlib import Path
 import re
 import sys
 from tempfile import TemporaryDirectory
 
 from geolean.core import mixed_square_native
-from geolean.core.budget import Budget
+from geolean.core.budget import Budget, Limits
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError, require
+from geolean.core.lean_bridge import LeanInstallation
 from geolean.core.store import ContentStore
 
 
@@ -293,15 +295,49 @@ def _read_file(path, maximum):
     return value
 
 
+def _replay_prepared(result, lean, originals, installation, proof_source, *, budget):
+    """Run the owned proof on the same selected report, request and bounds."""
+    code = _CODE + "_REPLAY"
+    report_pin = result["roles"]["numerical_result"]["sha256"]
+    request_pin = result["roles"]["fem_request"]["sha256"]
+    bounds = {name: Fraction(value) for name, value in result["bounds"].items()}
+    replay = mixed_square_native.replay(originals[report_pin], originals[request_pin], installation,
+                                         proof_source, budget=budget, **bounds)
+    require(type(replay) is dict and replay.get("format") == "geolean-mixed-square-fem-replay/1"
+            and replay.get("report_sha256") == report_pin and replay.get("request_sha256") == request_pin
+            and replay.get("coordinate_radius") == str(bounds["coordinate_radius"])
+            and replay.get("exact_discrete_output") == str(bounds["discrete_output"])
+            and replay.get("continuum_qoi") == {name: str(bounds[name]) for name in ("lower", "upper")}
+            and replay.get("theorem") == "MixedSquareInput.certified", code)
+    evidence = _object(replay.get("kernel_evidence"), code)
+    audits = _fields(evidence.get("input_audits"), mixed_square_native._INPUT_AUDITS, code)
+    environment = _object(evidence.get("proof_environment"), code)
+    require(all(evidence.get(flag) is True for flag in ("accepted", "kernel_checked", "per_input_kernel_proof"))
+            and all(type(audit) is dict and audit.get("printed") is audit.get("passed") is True
+                    for audit in audits.values())
+            and environment.get("manifest_sha256") == installation.proof_environment.identity
+            and evidence.get("proof_source_sha256") == result["generated_source"]["sha256"], code)
+    require(_read_file(proof_source, budget.limits.bytes) == lean
+            and raw_digest(_read_file(proof_source.with_suffix(".olean"), budget.limits.bytes))
+            == evidence.get("proof_object_sha256"), code)
+    return replay
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publication", type=Path, required=True)
     for name in ("publication", "request", "candidate", "selection"):
         parser.add_argument(f"--{name}-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--proof-bundle", type=Path, help="Replay with the selected restored GeoLean environment")
+    parser.add_argument("--proof-environment-sha256", help="Independent digest of the bundle's original manifest")
+    parser.add_argument("--seconds", type=int, help="Budget for preparation and any requested replay")
     args = parser.parse_args(argv)
-    budget = Budget()
     try:
+        require((args.proof_bundle is None and args.proof_environment_sha256 is None)
+                or (args.proof_bundle is not None and _pin(args.proof_environment_sha256)), _CODE + "_ENVIRONMENT")
+        seconds = args.seconds if args.seconds is not None else (60 if args.proof_bundle is None else 1200)
+        budget = Budget(Limits(seconds=seconds))
         manifest = args.publication.absolute()
         attachment = manifest.parent / "store/attachment"
         require(attachment.is_dir() and attachment.resolve(strict=True) == attachment, _CODE + "_STORE")
@@ -318,12 +354,46 @@ def main(argv=None):
         require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT")
         output.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix=".geolean-solver-fem-", dir=output.parent) as scratch:
-            staged = Path(scratch) / "prepared"
+            staged = Path(scratch).resolve(strict=True) / "prepared"
             store = ContentStore(staged / "store")
             for value in originals.values():
                 store.put_attachment(value)
-            (staged / "SolverFEMInput.lean").write_bytes(lean)
+            proof_path = staged / "SolverFEMInput.lean"
+            if args.proof_bundle is None:
+                proof_path.write_bytes(lean)
+            else:
+                bundle = args.proof_bundle.resolve(strict=True)
+                environment_manifest = bundle / "manifest.json"
+                installation = LeanInstallation(
+                    bundle / "data/toolchain/bin/lean", bundle / "data/project/.lake/packages",
+                    environment_root=bundle / "data", environment_manifest=environment_manifest,
+                    expected_environment=args.proof_environment_sha256, artifact_directory=store.root,
+                    timeout=seconds, measure_compiler=True,
+                )
+                replay = _replay_prepared(result, lean, originals, installation, proof_path, budget=budget)
+                evidence = replay["kernel_evidence"]
+                attachments = {
+                    "proof_environment": _read_file(environment_manifest, budget.limits.bytes),
+                    "compiler": _read_file(installation.compiler, budget.limits.bytes),
+                    "axiom_log": evidence["input_diagnostics"].encode("utf-8"),
+                    "compiler_executions": json.dumps(installation.compiler_measurements, sort_keys=True,
+                                                      separators=(",", ":"), allow_nan=False).encode("ascii"),
+                    "kernel_receipt": (json.dumps(replay, indent=2, sort_keys=True, allow_nan=False) + "\n").encode(),
+                }
+                require(raw_digest(attachments["proof_environment"]) == args.proof_environment_sha256
+                        and raw_digest(attachments["compiler"]) == evidence["input_command"]["compiler_sha256"],
+                        _CODE + "_ENVIRONMENT")
+                for value in attachments.values():
+                    store.put_attachment(value)
+                result.update(status="CHECKED_ORIGINAL_INPUT_REPLAY", kernel_checked=True, native_replay={
+                    **{role: _index(raw) for role, raw in attachments.items()},
+                    "proof_source_sha256": evidence["proof_source_sha256"],
+                    "proof_object_sha256": evidence["proof_object_sha256"],
+                    "owned_library_sha256": evidence["owned_library"]["manifest_sha256"],
+                    "named_axiom_audits": evidence["input_audits"],
+                })
             (staged / MARKER).write_bytes(canonical(result, budget.limits))
+            budget.tick()
             require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT")
             staged.rename(output)
         print(result["generated_source"]["sha256"])

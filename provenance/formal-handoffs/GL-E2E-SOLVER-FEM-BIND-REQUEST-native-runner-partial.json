@@ -1,0 +1,80 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-E2E-SOLVER-FEM-BIND-REQUEST",
+  "status": "OPEN_NATIVE_RUNNER_PREPARED_AWAITING_CURRENT_PUBLICATION",
+  "prior": {
+    "path": "provenance/formal-handoffs/GL-E2E-SOLVER-FEM-BIND-REQUEST-capture-ingress-partial.json",
+    "bytes": 2628,
+    "sha256": "sha256:aa5314458f1ba3e427e9e3b528762b692b58fa47713b7ab59c702fe286d08304"
+  },
+  "registered_request": {
+    "path": "release/parallel-runs/PP03/2026-11-23-task-register/PROOF-REQUEST-E2E-SOLVER-FEM.json",
+    "bytes": 1680,
+    "sha256": "sha256:bb85b8f08473ea28391cc6770f7d7cb9f59b688235f585eea0fc07d6f7620792",
+    "repository": "SciCert",
+    "revision": "9e45875c1cd56783869359fbd97dca14f2d68a05"
+  },
+  "source": [
+    {
+      "path": "tools/prepare_scicert_solver_fem_publication.py",
+      "bytes": 23623,
+      "sha256": "sha256:35418cf2f6944c15a33e0726d2401a3d4a4c81a0209570e0bd0c99fc9f6a8010",
+      "selector": "_replay_prepared and --proof-bundle"
+    },
+    {
+      "path": "geolean/core/mixed_square_native.py",
+      "bytes": 6247,
+      "sha256": "sha256:061d000e102a0f3f0f9c047459a546cf91fcad4bd659a4920a6dc098ced0c313",
+      "selector": "replay and render_source"
+    },
+    {
+      "path": "geolean/core/owned_library.py",
+      "bytes": 21972,
+      "sha256": "sha256:84176a70d3f1acbbef7f51779834ec25e7d824f28bc318aadac6ebfa1869c195",
+      "selector": "retain_library"
+    },
+    {
+      "path": "tests/test_scicert_solver_fem_publication.py",
+      "bytes": 18861,
+      "sha256": "sha256:dbaa2df223f4684dbc3124dfe98fbae0773116b9f52c4094cd05f23ee498691b",
+      "selector": "test_solver_fem_fresh_replay_binds_selected_inputs_and_artifacts and test_solver_fem_proof_cli_publishes_only_matching_replays"
+    }
+  ],
+  "replay_command": [
+    "python3",
+    "-m",
+    "tools.prepare_scicert_solver_fem_publication",
+    "--publication",
+    "<solver-fem-originals>",
+    "--publication-sha256",
+    "<publication-digest>",
+    "--request-sha256",
+    "<registered-request-digest>",
+    "--candidate-sha256",
+    "<current-candidate-digest>",
+    "--selection-sha256",
+    "<producer-selection-digest>",
+    "--proof-bundle",
+    "<approved-restored-environment>",
+    "--proof-environment-sha256",
+    "<approved-environment-manifest-digest>",
+    "--seconds",
+    "<budget>",
+    "--output",
+    "<new-result-directory>"
+  ],
+  "binding": {
+    "registered_case": "Preserve the exact free coordinate 1/3, discrete quantity 1/12, squared residual 1/1 and continuum enclosure [-47/24, 49/24].",
+    "native_claim": "Check the original report and separately requested quantity with MixedSquareInput.resolved and MixedSquareInput.certified. This is the corresponding GeoLean proposition for the registered SciCert two-cell enclosure.",
+    "retention": "After initial original publication preparation, run the owned proof over exactly the same numerical report, request, and dependent claim bounds. Check the generated proof against the prepared original source and actual object bytes. Retain input audits, the original compiler and selected environment manifest, compilation records and the owned import cohort in the output content store. Publish the checked marker only after successful replay and artifact capture."
+  },
+  "observed_checks": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/test_scicert_solver_fem_publication.py",
+    "result": "16 GeoLean host tests passed. The native runner seam uses controlled proof artifacts. The CLI retains their exact digests and leaves no output for a substituted theorem."
+  },
+  "remaining": [
+    "Obtain the current original SciCert publication after IMPLEMENTATION-READY and the independent parent producer evidence required by E2E-SOLVER-FEM-PUBLISH-INPUTS.",
+    "Select the approved native environment, bind the current GL-W42-A03 and GL-W41-A01 upstream handoffs to this registered case, execute the exact proof and retain the independent signed formal return.",
+    "Deliver the claim and original proof objects to GEOLEAN-IN-E2E-SOLVER-FEM. Scientific qualification and downstream affine and trajectory coverage retain their own evidence."
+  ]
+}

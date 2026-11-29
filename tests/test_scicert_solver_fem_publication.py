@@ -1,13 +1,18 @@
 """Transport controls using archived mathematics and deliberately local publication metadata."""
 
 import json
+from fractions import Fraction
 from pathlib import Path
 import tarfile
+from types import SimpleNamespace
 
 import pytest
 
+from geolean.core import mixed_square_native
+from geolean.core.budget import Budget
 from geolean.core.codec import canonical, raw_digest
 from geolean.core.errors import VerificationError
+from geolean.core.store import ContentStore
 from tools import prepare_scicert_solver_fem_publication as ingress
 
 
@@ -201,3 +206,143 @@ def test_solver_fem_capture_selection_pins_the_exact_numerical_report(originals)
     marker, approval = selected(originals, capture=source_commit, selected_result=b"another result")
     with pytest.raises(VerificationError, match="SCICERT_SOLVER_FEM_SELECTION"):
         ingress.prepare_publication(marker, **approval)
+
+
+def _fixture_replay_receipt(originals, lean, object_bytes, environment):
+    return {
+        "format": "geolean-mixed-square-fem-replay/1",
+        "report_sha256": raw_digest(originals["numerical_result"]),
+        "request_sha256": raw_digest(originals["fem_request"]),
+        "coordinate_radius": "1/6", "exact_discrete_output": "1/12",
+        "continuum_qoi": {"lower": "-47/24", "upper": "49/24"},
+        "theorem": "MixedSquareInput.certified",
+        "kernel_evidence": {
+            "accepted": True, "kernel_checked": True, "per_input_kernel_proof": True,
+            "proof_environment": {"manifest_sha256": environment},
+            "proof_source_sha256": raw_digest(lean), "proof_object_sha256": raw_digest(object_bytes),
+            "input_audits": {name: {"printed": True, "passed": True, "axioms": []}
+                             for name in mixed_square_native._INPUT_AUDITS},
+        },
+    }
+
+
+@pytest.mark.parametrize("change", [None, "report", "request", "theorem", "source-bytes", "object-bytes", "audit"])
+def test_solver_fem_fresh_replay_binds_selected_inputs_and_artifacts(originals, tmp_path, monkeypatch, change):
+    marker, approval = selected(originals)
+    budget = Budget()
+    prepared, lean, retained = ingress.prepare_publication(marker, **approval, budget=budget)
+    environment = raw_digest(b"selected GeoLean environment for the transport fixture")
+    installation = SimpleNamespace(proof_environment=SimpleNamespace(identity=environment))
+    proof_source = tmp_path / "SolverFEMInput.lean"
+    object_bytes = b"controlled transport fixture proof object"
+    expected = _fixture_replay_receipt(originals, lean, object_bytes, environment)
+
+    def controlled_replay(report, request, selected_installation, selected_source, **options):
+        # Only replace the execution seam. The preparation and all checks reopen actual fixture bytes.
+        assert report == originals["numerical_result"] and request == originals["fem_request"]
+        assert selected_installation is installation and selected_source == proof_source
+        assert options == {"coordinate_radius": Fraction(1, 6), "discrete_output": Fraction(1, 12),
+                           "lower": Fraction(-47, 24), "upper": Fraction(49, 24), "budget": budget}
+        proof_source.write_bytes(lean if change != "source-bytes" else lean + b"\n")
+        proof_source.with_suffix(".olean").write_bytes(object_bytes if change != "object-bytes" else b"foreign")
+        receipt = json.loads(canonical(expected))
+        if change in {"report", "request"}:
+            receipt[change + "_sha256"] = raw_digest(b"foreign original")
+        elif change == "theorem":
+            receipt["theorem"] = "MixedSquareInput.resolved"
+        elif change == "audit":
+            del receipt["kernel_evidence"]["input_audits"]["MixedSquareInput.certified"]
+        return receipt
+
+    monkeypatch.setattr(mixed_square_native, "replay", controlled_replay)
+    if change is None:
+        receipt = ingress._replay_prepared(prepared, lean, retained, installation, proof_source, budget=budget)
+        assert receipt == expected
+        assert proof_source.read_bytes() == lean
+        assert proof_source.with_suffix(".olean").read_bytes() == object_bytes
+        assert prepared["kernel_checked"] is prepared["scientific_qualification_established"] is False
+    else:
+        with pytest.raises(VerificationError, match="SCICERT_SOLVER_FEM_REPLAY"):
+            ingress._replay_prepared(prepared, lean, retained, installation, proof_source, budget=budget)
+
+
+@pytest.mark.parametrize("substituted_theorem", [False, True], ids=["accepted", "foreign-theorem"])
+def test_solver_fem_proof_cli_publishes_only_matching_replays(
+        originals, tmp_path, monkeypatch, capsys, substituted_theorem):
+    root = tmp_path.resolve()
+    marker, approval = selected(originals)
+    _, lean, _ = ingress.prepare_publication(marker, **approval)
+    source = root / "originals" / "solver-fem-originals.json"
+    source_store = ContentStore(source.parent / "store")
+    for raw in originals.values():
+        source_store.put_attachment(raw)
+    source.write_bytes(marker)
+
+    bundle = root / "fixture-bundle"
+    compiler = bundle / "data/toolchain/bin/lean"
+    compiler.parent.mkdir(parents=True)
+    compiler.write_bytes(b"controlled compiler fixture, never executed")
+    manifest_raw = canonical({"fixture": "solver-fem transport only"})
+    (bundle / "manifest.json").write_bytes(manifest_raw)
+    environment = raw_digest(manifest_raw)
+    commands = [{"sequence": 1, "kind": "input", "scope": "controlled transport fixture"}]
+    object_bytes = b"controlled transport fixture proof object"
+    receipt = _fixture_replay_receipt(originals, lean, object_bytes, environment)
+    receipt["kernel_evidence"].update(
+        input_diagnostics="Controlled named-axiom log fixture\n",
+        input_command={"compiler_sha256": raw_digest(compiler.read_bytes())},
+        owned_library={"manifest_sha256": raw_digest(b"controlled owned library fixture")},
+    )
+    if substituted_theorem:
+        receipt["theorem"] = "MixedSquareInput.resolved"
+
+    def controlled_installation(executable, dependencies, **options):
+        assert executable == compiler and dependencies == bundle / "data/project/.lake/packages"
+        assert options["environment_root"] == bundle / "data"
+        assert options["environment_manifest"] == bundle / "manifest.json"
+        assert options["expected_environment"] == environment
+        assert options["measure_compiler"] is True and options["timeout"] == 30
+        return SimpleNamespace(compiler=executable, proof_environment=SimpleNamespace(identity=environment),
+                               compiler_measurements=commands, artifact_directory=options["artifact_directory"])
+
+    def controlled_replay(report, request, installation, proof_path, **options):
+        assert report == originals["numerical_result"] and request == originals["fem_request"]
+        proof_path.write_bytes(lean)
+        proof_path.with_suffix(".olean").write_bytes(object_bytes)
+        proof_store = ContentStore(installation.artifact_directory)
+        proof_store.put_attachment(lean)
+        proof_store.put_attachment(object_bytes)
+        return receipt
+
+    monkeypatch.setattr(ingress, "LeanInstallation", controlled_installation)
+    monkeypatch.setattr(mixed_square_native, "replay", controlled_replay)
+    output = root / "checked"
+    arguments = ["--publication", str(source), "--proof-bundle", str(bundle),
+                 "--proof-environment-sha256", environment, "--seconds", "30", "--output", str(output)]
+    for role in ("publication", "request", "candidate", "selection"):
+        arguments.extend((f"--{role}-sha256", approval[f"expected_{role}"]))
+    exit_code = ingress.main(arguments)
+    observed = capsys.readouterr()
+    assert not list(root.glob(".geolean-solver-fem-*"))
+    if substituted_theorem:
+        assert exit_code == 2 and "SCICERT_SOLVER_FEM_REPLAY" in observed.err and not output.exists()
+        return
+
+    assert exit_code == 0 and observed.err == "", observed.err
+    checked = json.loads((output / ingress.MARKER).read_bytes())
+    assert observed.out.strip() == checked["generated_source"]["sha256"] == raw_digest(lean)
+    assert checked["status"] == "CHECKED_ORIGINAL_INPUT_REPLAY" and checked["kernel_checked"] is True
+    assert checked["scientific_qualification_established"] is False
+    archive = ContentStore(output / "store")
+    native = checked["native_replay"]
+    expected_originals = {
+        "proof_environment": manifest_raw, "compiler": compiler.read_bytes(),
+        "axiom_log": receipt["kernel_evidence"]["input_diagnostics"].encode(),
+        "compiler_executions": canonical(commands),
+        "kernel_receipt": (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode(),
+    }
+    for role, raw in expected_originals.items():
+        assert native[role] == index(raw)
+        assert archive.get_attachment(native[role]["sha256"]) == raw
+    assert archive.get_attachment(native["proof_source_sha256"]) == (output / "SolverFEMInput.lean").read_bytes() == lean
+    assert archive.get_attachment(native["proof_object_sha256"]) == (output / "SolverFEMInput.olean").read_bytes() == object_bytes
