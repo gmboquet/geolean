@@ -1,0 +1,159 @@
+{
+  "format": "scicert-formal-proof-request/1",
+  "task_id": "PROOF-REQUEST-PILOT-RIVER_FORMATION-R04",
+  "phase": "prepare",
+  "owner": "CASE-RIVER_FORMATION-DELIVERY",
+  "status": "PENDING_ORIGINALS",
+  "case": "RIVER_FORMATION",
+  "regime_cell": "tectonic_climate_baselevel_and_engineered_changes",
+  "endpoint": [
+    "change_timing",
+    "dated_landforms"
+  ],
+  "interface": "PILOT-RIVER_FORMATION-R04",
+  "formal_contract": {
+    "revision": "d9aa85dbb91dc2d19fdd79b73d750fb11cab7060",
+    "path": "contracts/formal-task-handoffs.json",
+    "bytes": 90486,
+    "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+  },
+  "scope": {
+    "target": "Conditional physical-time relief enclosure at original dated pre/post-action states and terminal observation support. The relief enclosure is input to later event and dated-landform comparison.",
+    "model": "Relative bed relief satisfies x' = uplift - base_level_rate - incision_coefficient * max(x,0) between exact dated additive engineering jumps, with separate measurably varying drivers in adopted bands. The candidate uses selected explicit steps with acceleration applied to incision.",
+    "adopted_model_sha256": null,
+    "signed_charter_sha256": null,
+    "installed_candidate": null
+  },
+  "prerequisite_handoffs": {
+    "design": {
+      "revision": "d9aa85dbb91dc2d19fdd79b73d750fb11cab7060",
+      "path": "release/pilot-runs/river_formation/delivery/PILOT-RIVER_FORMATION-R04-DESIGN.json",
+      "bytes": 6291,
+      "sha256": "sha256:823005109a2d98e7a0d2bc0fb261209d9bef152f7c0ce855448ddcee47df5349"
+    },
+    "charter": {
+      "revision": "d9aa85dbb91dc2d19fdd79b73d750fb11cab7060",
+      "path": "release/pilot-runs/river_formation/data/PILOT-RIVER_FORMATION-CHARTER.pending-decision.json",
+      "bytes": 9540,
+      "sha256": "sha256:699ec2f84143168916554045433c92a651709e884c0271d69662e902354734e0"
+    },
+    "input": {
+      "revision": "d9aa85dbb91dc2d19fdd79b73d750fb11cab7060",
+      "path": "release/pilot-runs/river_formation/data/PILOT-RIVER_FORMATION-R04-INPUT.json",
+      "bytes": 5109,
+      "sha256": "sha256:30bf0302f454348925672366e45e395e8891a33804cb8d11db724f89e202a88e"
+    }
+  },
+  "source_preconditions": [
+    "PILOT-RIVER_FORMATION-R04-DESIGN",
+    "PILOT-RIVER_FORMATION-CHARTER",
+    "PILOT-RIVER_FORMATION-R04-INPUT"
+  ],
+  "scicert_task_inputs": [
+    "PILOT-RIVER_FORMATION-R04-BIND",
+    "PILOT-RIVER_FORMATION-R04-NATIVE"
+  ],
+  "geolean_source_root": "lean/GeoLean",
+  "requested_handoff": "GL-PILOT-RIVER_FORMATION-R04-HANDOFF",
+  "scicert_intake_task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R04",
+  "upstream_receipts": [
+    {
+      "producer": "GL-W38-PIL01",
+      "role": "Original common vertical datum, physical and numerical clocks, rates and relief, signed event jump identities and distinct source histories."
+    },
+    {
+      "producer": "GL-W48-PIL01",
+      "role": "Original-byte reconstruction and native composition of the exact time-step/forcing error ledger, selected observation and candidate receipts."
+    },
+    {
+      "producer": "GL-W51-PIL01",
+      "role": "Actual measured producer, exact signed stage observations, registered sources and horizon and current installed candidate/runtime."
+    }
+  ],
+  "wire_formats": {
+    "request": "scicert-river-r04-acceleration-request/1",
+    "clock": "scicert-river-r04-relief-clock/1",
+    "forcing": "scicert-river-r04-forcing-history/1",
+    "candidate": "scicert-river-r04-accelerated-trajectory/1",
+    "result": "scicert-river-r04-physical-relief-enclosure/1"
+  },
+  "proposition": [
+    "Decode the exact chart and physical clock, ordered forcing bands and bounded jumps and original candidate. Verify the whole physical horizon and applies-once jump times, stage state chaining, named factors at least one and observed morphology duration equal to factor times physical duration.",
+    "For the scalar unaccelerated drift, prove the one-sided contraction bound from the monotonicity of positive relief and nonnegative allowed incision coefficient. Propagate the difference between the affine candidate interpolant and the unaccelerated physical solution on the same dates.",
+    "Bound each stage defect by the independently exact accelerated Euler solver residual, the original acceleration contribution, within-segment relief variation, and separate radius terms for tectonic uplift, base level and climate-conditioned incision. Add each independent engineering jump radius at its physical time; preserve conditional pre-action, post-action and terminal endpoint enclosures."
+  ],
+  "registered_sources_and_open_premises": [
+    {
+      "owner": "CASE-RIVER_FORMATION-DATA/PP07/PP08",
+      "task": "PILOT-RIVER_FORMATION-CHARTER",
+      "missing": "Adopted reach, model, original support and epochs, useful error/region/horizon, access and disjoint original partitions."
+    },
+    {
+      "owner": "Terrain, basin, engineering and tectonic source owners with CASE-RIVER_FORMATION-DATA",
+      "task": "PILOT-RIVER_FORMATION-R04-INPUT",
+      "missing": "Original dated bed and base-level records, separate climate and uplift and incision calibration, original action and physical chronology, and independently justified uncertainties."
+    },
+    {
+      "owner": "Independent survey and chronology providers with PP07/PP08",
+      "task": "PILOT-RIVER_FORMATION-R04-REFERENCE",
+      "missing": "Same-support unaccelerated independent reference and held-out dated landforms or geometry, registered error and access/reveal control."
+    },
+    {
+      "owner": "CASE-RIVER_FORMATION-PRODUCER",
+      "task": "PILOT-RIVER_FORMATION-R04-WITNESS",
+      "missing": "Actual original closure and measured run, complete raw candidate chronology and relief, original observer and native witness roles."
+    }
+  ],
+  "publication": {
+    "task": "PILOT-RIVER_FORMATION-R04-WITNESS",
+    "status": "OPEN",
+    "required_roles": {
+      "adoption": [
+        "signed_charter",
+        "model_calibration_and_independent_partition",
+        "relief_request"
+      ],
+      "original_drivers": [
+        "physical_clock",
+        "opening_relief",
+        "uplift_history",
+        "base_level_history",
+        "climate_incision_history",
+        "engineering_action_log",
+        "exact_selected_forcing_history"
+      ],
+      "producer": [
+        "producer_source",
+        "environment",
+        "measured_workload",
+        "independent_execution_attestation",
+        "original_accelerated_candidate",
+        "physical_relief_enclosure"
+      ],
+      "reference": [
+        "independent_unaccelerated_method",
+        "original_dated_landform_or_repeat_geometry",
+        "sample_support_and_error",
+        "observation_release",
+        "native_witness"
+      ]
+    }
+  },
+  "continuations": [
+    "Bind separate network, material/Exner, empirical dating and calibration effects for actual engineered and tectonic or climate histories. Preserve alternative forcing histories within each adopted proof scope."
+  ],
+  "source_builder": {
+    "source": {
+      "revision": "d9aa85dbb91dc2d19fdd79b73d750fb11cab7060",
+      "path": "examples/pilots/river_formation/delivery/acceleration_r04.py",
+      "bytes": 9692,
+      "sha256": "sha256:96c7ff3536718aa9b67fbdf379c7fcd05468b13caff6a7c09d21231859a80792"
+    },
+    "declaration": "examples.pilots.river_formation.delivery.acceleration_r04.prepare_relief_enclosure",
+    "result_state": "CONDITIONAL_PHYSICAL_RELIEF_ENCLOSURE"
+  },
+  "deferred_validation": {
+    "gate": "IMPLEMENTATION-READY",
+    "status": "NOT_RUN"
+  }
+}
