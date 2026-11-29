@@ -1,0 +1,1 @@
+{"chart_sha256":"sha256:3a7fbf42d47429abecbda4d859d7a8f393289d469ee1f4ae3a07474965128d61","format":"scicert-river-r01-stream-power-criterion/1","gravity_m_s2":"1/1","targets":{"head":{"critical_power_w_m2":"1/1","trigger_work_j_m2":"4/1"},"quiet":{"critical_power_w_m2":"1/1","trigger_work_j_m2":"1/1"}},"water_density_kg_m3":"1/1"}
