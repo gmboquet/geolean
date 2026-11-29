@@ -26,12 +26,12 @@ structure Documents where
 def Documents.inputs (documents : Documents) : List Original :=
   [documents.request, documents.chart, documents.forecast, documents.before, documents.after]
 
-private def Documents.all (documents : Documents) : List Original :=
+def Documents.all (documents : Documents) : List Original :=
   documents.inputs ++ [documents.report] ++ documents.supporting
 
 def Documents.pins (documents : Documents) : List String := documents.all.map Original.measuredDigest
 
-private def Documents.original? (documents : Documents) (pin : String) : Option Original :=
+def Documents.original? (documents : Documents) (pin : String) : Option Original :=
   ([documents.chart, documents.forecast, documents.before, documents.after] ++ documents.supporting).find?
     (fun original => original.measuredDigest == pin)
 
@@ -106,7 +106,7 @@ structure Report where
   bracket : Option Window
   deriving DecidableEq
 
-private def require (condition : Prop) [Decidable condition] : Option Unit :=
+def require (condition : Prop) [Decidable condition] : Option Unit :=
   if condition then some () else none
 
 private theorem require_sound {condition : Prop} [Decidable condition] {witness : Unit}
@@ -116,7 +116,7 @@ private theorem require_sound {condition : Prop} [Decidable condition] {witness 
   · assumption
   · contradiction
 
-private def label? : Value → Option String
+def label? : Value → Option String
   | .string name => do
     let first ← name.toList.head?
     let last ← name.toList.getLast?
@@ -124,11 +124,11 @@ private def label? : Value → Option String
     return name
   | _ => none
 
-private def digest? : Value → Option String
+def digest? : Value → Option String
   | .string digest => if Graph.digestSyntax digest then some digest else none
   | _ => none
 
-private def exact (fields : List (String × Value)) (name value : String) : Option Unit :=
+def exact (fields : List (String × Value)) (name value : String) : Option Unit :=
   field? fields name >>= literal? value
 
 private def window? (bits : Nat) : Value → Option Window
@@ -138,9 +138,9 @@ private def window? (bits : Nat) : Value → Option Window
     if ordered : lower ≤ upper then some ⟨lower, upper, ordered⟩ else none
   | _ => none
 
-private def scopeKeys := ["reach_id", "horizontal_datum", "vertical_datum", "time_epoch"]
+def scopeKeys := ["reach_id", "horizontal_datum", "vertical_datum", "time_epoch"]
 
-private def scope? (fields : List (String × Value)) : Option Scope := do
+def scope? (fields : List (String × Value)) : Option Scope := do
   return ⟨← field? fields "reach_id" >>= label?, ← field? fields "horizontal_datum" >>= label?,
     ← field? fields "vertical_datum" >>= label?, ← field? fields "time_epoch" >>= label?⟩
 
@@ -316,7 +316,16 @@ private theorem provenance_issued {documents : Documents} {bits : Nat} {wire : W
       (List.mem_insertionSort _).mpr (List.mem_map.mpr ⟨row, member, rfl⟩)
     exact ⟨(timed row member).1, (timed row member).2, List.all_eq_true.mp (require_sound presentRows) row.1 listed⟩
 
-def reopen (documents : Documents) (limits : Limits) : Option Prepared :=
+structure BaselineContext where
+  scope : Scope
+  before : SurveyPins
+  availability : ℚ
+  issue : ℚ
+  dated : Bool
+
+/-- Apply a fit-only gate before decoding the protected follow-up snapshot. -/
+def reopenWith {α β : Type} (documents : Documents) (limits : Limits)
+    (beforeFollowup : BaselineContext → Option α) (emit : Prepared → α → β) : Option β :=
   (require (documents.all.all (fun original => !original.bytes.isEmpty) = true ∧
     (documents.all.map (·.bytes.length)).sum ≤ limits.wire.bytes)).bind fun _ =>
   (decodeBytes (request? documents) documents.request.bytes limits.wire).bind fun dated =>
@@ -324,10 +333,25 @@ def reopen (documents : Documents) (limits : Limits) : Option Prepared :=
   (decodeBytes (forecast? limits.timeBits documents registered.chart dated) documents.forecast.bytes limits.wire).bind fun forecast =>
   let readObservation := observation? limits.timeBits documents.chart.measuredDigest registered.chart
   (decodeBytes readObservation documents.before.bytes limits.wire).bind fun before =>
+  (beforeFollowup ⟨registered.scope, before.original, before.observed.available, forecast.forecast.issued, dated⟩).bind fun gate =>
   (decodeBytes readObservation documents.after.bytes limits.wire).bind fun after =>
   (Comparison.check forecast.forecast before.observed after.observed).bind fun comparison =>
   (provenance? documents limits.timeBits limits.wire forecast before.original after.original).bind fun information =>
-  some ⟨registered.scope, registered.chart, comparison, forecast.model, before.original, after.original, information⟩
+  some (emit ⟨registered.scope, registered.chart, comparison, forecast.model, before.original, after.original, information⟩ gate)
+
+def reopen (documents : Documents) (limits : Limits) : Option Prepared :=
+  reopenWith documents limits (fun _ => some ()) (fun prepared _ => prepared)
+
+theorem reopenWith_gate {α : Type} {documents : Documents} {limits : Limits}
+    {gate : BaselineContext → Option α} {prepared : Prepared} {witness : α}
+    (accepted : reopenWith documents limits gate Prod.mk = some (prepared, witness)) :
+    ∃ context, gate context = some witness := by
+  simp only [reopenWith, Option.bind_eq_some_iff] at accepted
+  obtain ⟨_, _, dated, _, chart, _, forecast, _, before, _, checked, exactGate,
+    _, _, _, _, _, _, equal⟩ := accepted
+  have same : checked = witness := congrArg Prod.snd (Option.some.inj equal)
+  rw [same] at exactGate
+  exact ⟨⟨chart.scope, before.original, before.observed.available, forecast.forecast.issued, dated⟩, exactGate⟩
 
 private def surveyRow {chart : Chart} (pins : SurveyPins) (observation : Observation chart) (source expected : String) : SurveyRow :=
   ⟨pins, observation.acquired, observation.available, observation.snapshot.definiteOutlets source,
@@ -369,12 +393,14 @@ private def bracket? (bits : Nat) : Value → Option (Option Window)
   | .null => some none
   | value => (window? bits value).map some
 
-private def report? (documents : Documents) (prepared : Prepared) (bits : Nat) (value : Value) : Option Report := do
+def readReport? (documents : Documents) (prepared : Prepared) (bits : Nat) (calibrated : Bool) (value : Value) :
+    Option (Report × Option Value) := do
   let closed := ["survey_origin_authenticated", "forecast_issue_authenticated", "exner_balance_established", "field_qualification_established"]
   let extra := if prepared.issuedInformation.isSome then ["issued_information"] else []
+  let calibration := if calibrated then ["survey_registration_covariance"] else []
   let fields ← object? (["format", "status", "request_sha256", "originals", "scope", "model_sha256", "source_node",
-    "forecast", "before", "after", "comparison", "net_switch_observation_bracket_s"] ++ extra ++ closed) value
-  exact fields "format" "scicert-river-r03-route-comparison/1"
+    "forecast", "before", "after", "comparison", "net_switch_observation_bracket_s"] ++ extra ++ calibration ++ closed) value
+  exact fields "format" (if calibrated then "scicert-river-r03-route-comparison/2" else "scicert-river-r03-route-comparison/1")
   exact fields "status" "CONDITIONAL_TOPOLOGY_COMPARISON"
   exact fields "request_sha256" documents.request.measuredDigest
   let pins ← field? fields "originals" >>= object? roleKeys
@@ -387,8 +413,12 @@ private def report? (documents : Documents) (prepared : Prepared) (bits : Nat) (
   let before ← field? fields "before" >>= surveyRow? bits
   let after ← field? fields "after" >>= surveyRow? bits
   let issued ← if prepared.issuedInformation.isSome then (field? fields "issued_information" >>= issueRow?).map some else some none
-  return ⟨scope, source, model, forecast, before, after, issued,
-    ← field? fields "comparison" >>= result?, ← field? fields "net_switch_observation_bracket_s" >>= bracket? bits⟩
+  let result ← field? fields "comparison" >>= result?
+  let bracket ← field? fields "net_switch_observation_bracket_s" >>= bracket? bits
+  return (⟨scope, source, model, forecast, before, after, issued, result, bracket⟩, field? fields "survey_registration_covariance")
+
+private def report? (documents : Documents) (prepared : Prepared) (bits : Nat) (value : Value) : Option Report :=
+  (readReport? documents prepared bits false value).map Prod.fst
 
 structure Checked (selected : List String) (documents : Documents) (limits : Limits) where
   prepared : Prepared
@@ -427,7 +457,7 @@ theorem Checked.inputByteMeaning {selected documents limits} (checked : Checked 
     ∀ original ∈ documents.inputs,
       ∃ value, Grammar.ByteDocument original.bytes value ∧ Grammar.Admissible limits.wire original.bytes value := by
   have accepted := checked.inputsExact
-  simp only [reopen, Option.bind_eq_some_iff] at accepted
+  simp only [reopen, reopenWith, Option.bind_some, Option.bind_eq_some_iff] at accepted
   obtain ⟨_, _, dated, requestExact, registered, chartExact, forecast, forecastExact, before, beforeExact,
     after, afterExact, _, _, _, _, _⟩ := accepted
   obtain ⟨requestValue, requestBytes, requestLimits, _⟩ := decodeBytes_sound requestExact
@@ -458,7 +488,7 @@ theorem Checked.reportedIssueSound {selected documents limits} (checked : Checke
         row.1 ∉ restrictedIssueInputs documents checked.report.before.originals checked.report.after.originals information.manifest ∧
         row.2 ≤ checked.report.forecast.issue ∧ (documents.original? row.1).isSome = true) := by
   have accepted := checked.inputsExact
-  simp only [reopen, Option.bind_eq_some_iff] at accepted
+  simp only [reopen, reopenWith, Option.bind_some, Option.bind_eq_some_iff] at accepted
   obtain ⟨_, _, _, _, _, _, forecast, _, before, _, after, _, compared, clockExact, issue, presence, equal⟩ := accepted
   have preparedExact := Option.some.inj equal
   have timeExact : compared.forecast.issued = forecast.forecast.issued := by
