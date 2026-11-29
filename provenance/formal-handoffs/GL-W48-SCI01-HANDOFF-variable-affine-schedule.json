@@ -1,0 +1,70 @@
+{
+  "format": "geolean-task-continuation/1",
+  "task": "GL-W48-SCI01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W48-SCI01",
+  "status": "PARTIAL_CHECKED_VARIABLE_AFFINE_SCHEDULE",
+  "base_revision": "9dddef59ce572144d0b7bf130102023b4104d89a",
+  "sources": [
+    {
+      "path": "lean/GeoLean/Dynamics/ScientificChainAffineSchedule.lean",
+      "sha256": "sha256:484f631dce69762e287edb9d648a558f8d731b217a89789e2bdcd0b28d50985d",
+      "bytes": 8194
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+      "sha256": "sha256:15d224743ced7064f3660d76d5ca121ab1d3734981a97835284d4cde46a25120",
+      "bytes": 104555
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainReplay.lean",
+      "sha256": "sha256:7d14e971b71a7fca348c1bd93cba89708cb5f49e1756fc9b69a89d4efb22972a",
+      "bytes": 8922
+    },
+    {
+      "path": "geolean/core/scientific_chain_native.py",
+      "sha256": "sha256:5505967b2463ae7a43e7e39d7db70e8e51d8bb5294af49110f74092c26ec91f3",
+      "bytes": 12068
+    },
+    {
+      "path": "tests/test_scientific_chain_affine_schedule.py",
+      "sha256": "sha256:315a689a5c37f20b0169c4c46daf8d8ba2581f75efbe95d14beee2c931589bc8",
+      "bytes": 6985
+    }
+  ],
+  "exact_scope": [
+    "Decode the original affine model, stages, events and budget from the separately pinned physics bytes. Recompute the model, state and stage identities using the original SciCert wire digest domain.",
+    "Check exact variable-ratio micro and macro equations, domain, synchronized affine defects, time continuity, and cumulative Gronwall recurrence. The stage trace and selected forcing anchors must match the full originally selected chain.",
+    "Under the exact original initial error and differential equation, each trace radius bounds the corresponding continuous stage and terminal state. Preserve an adverse accuracy ceiling without granting scientific qualification."
+  ],
+  "observed_focused_checks": {
+    "compiler": "Lean 4.24.0",
+    "modules": [
+      "GeoLean.Dynamics.ScientificChainAffineSchedule",
+      "GeoLean.Proof.ScientificChainSource",
+      "GeoLean.Proof.ScientificChainMeasurements",
+      "GeoLean.Proof.ScientificChainReplay",
+      "GeoLean.Proof.ScientificChainReplayFacts"
+    ],
+    "passed": 4,
+    "selectors": [
+      "tests/test_scientific_chain_affine_schedule.py",
+      "tests/test_scientific_chain_native.py -k checked_point or preimage_roster"
+    ],
+    "controls": [
+      "independent exact tight affine recurrence and growth",
+      "stale original model, stage and state hashes",
+      "correctly rehashed bytes with an invalid recurrence",
+      "previous nominal and point-time report projections"
+    ],
+    "new_theorem": "GeoLean.Dynamics.ScientificChainAffineSchedule.Checked.encloses",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "remaining_blockers": [
+    "Connect checked trace stages to the original climate window and shared-state target transports. Add the continuous component and discriminator comparisons under exact original roles.",
+    "Prepare the release-bound archive and replay on the approved host with the genuine signed current inputs. The SciCert plan defers installed verification."
+  ]
+}

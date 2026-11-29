@@ -102,6 +102,7 @@ def Replayed.report {hash selected source request physics originals limits bits}
   let requested := assessment.useful.requested
   let scopes := [RewardScope.conditionalFeedback, .empiricalDiscovery, .productionDecision, .trainingReward]
   let unmet := (measuredObligations assessment result.acquisitions).map obligation
+  let accuratePhysics := assessment.physics.filter (fun proof => proof.schedule.accuracyMet)
   Json.mkObj ([
     ("status", .str "OPEN"),
     ("resolution", .str (if unmet.isEmpty then "SOURCE_PREMISES_REQUIRED" else "UNMET_SCIENTIFIC_OBLIGATIONS")),
@@ -112,8 +113,8 @@ def Replayed.report {hash selected source request physics originals limits bits}
       (role.name, .str (assessment.dependencies.measured.get role)))),
     ("shared_error_groups", toJson assessment.uncertainties.rows.groups),
     ("inverse_forcing", forcingRow forcing.inverse), ("held_out_forcing", forcingRow forcing.heldOut),
-    ("affine_accuracy_checked", .bool assessment.physics.isSome),
-    ("trajectory_error", (assessment.physics.map (fun proof => rational proof.claim.trajectoryError)).getD .null),
+    ("affine_accuracy_checked", .bool accuratePhysics.isSome),
+    ("trajectory_error", (accuratePhysics.map (fun proof => rational proof.schedule.last.next.totalError)).getD .null),
     ("dated_controls_compatible", .bool assessment.calibration.projection.compatible),
     ("calibration_supports_inference", .bool assessment.calibration.supportsInference),
     ("fossil_observations", toJson (fossil.observations.map recoveredRow)),
