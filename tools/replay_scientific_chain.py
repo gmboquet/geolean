@@ -67,14 +67,15 @@ def replay_candidate(args):
         attachments[pin] = raw
 
     bundle = args.bundle.resolve()
-    installation = LeanInstallation(
-        bundle / "data/toolchain/bin/lean", bundle / "data/project/.lake/packages",
-        environment_root=bundle / "data", environment_manifest=bundle / "manifest.json",
-        expected_environment=args.environment_sha256, timeout=args.seconds, measure_compiler=True,
-    )
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".geolean-scientific-chain-", dir=destination.parent) as scratch:
         stage = Path(scratch)
+        installation = LeanInstallation(
+            bundle / "data/toolchain/bin/lean", bundle / "data/project/.lake/packages",
+            environment_root=bundle / "data", environment_manifest=bundle / "manifest.json",
+            expected_environment=args.environment_sha256, timeout=args.seconds, measure_compiler=True,
+            artifact_directory=stage / "imports" if args.retain_imports else None,
+        )
         proof = stage / "Proof.lean"
         receipt = native.replay(
             originals["source"], originals["request"], originals["physics"], attachments, expected,
@@ -105,6 +106,8 @@ def main():
     parser.add_argument("--destination", required=True, type=Path)
     parser.add_argument("--seconds", type=int, default=1200)
     parser.add_argument("--expect-refusal", action="store_true")
+    parser.add_argument("--retain-imports", action="store_true",
+                        help="Publish the owned import sources, objects and manifest under imports/")
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds must be positive")
