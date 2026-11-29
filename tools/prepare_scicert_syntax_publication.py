@@ -2313,8 +2313,13 @@ def main(argv=None):
     parser.add_argument("--protocol-schema-sha256", help="independent SHA-256 pin for the original schema source")
     parser.add_argument("--protocol-schema-publication-sha256", help="independent SHA-256 pin for the observation")
     proof.add_argument("--linked-types", action="store_true", help="prepare the complete selected v2 linked typing")
+    parser.add_argument("--scicert-return-context", action="store_true",
+                        help="retain the exact SciCert return context for a selected linked typing observation")
     args = parser.parse_args(argv)
     try:
+        if args.scicert_return_context:
+            require(args.linked_types and args.protocol_schema_publication is not None
+                    and _pin(args.protocol_schema_publication_sha256), _CODE + "_RETURN_CONTEXT_SELECTION")
         publication = args.publication.absolute()
         original = _attachment_reader(publication)
         publication_raw = _read_file(publication, _LIMITS.bytes)
@@ -2353,6 +2358,17 @@ def main(argv=None):
         if companion is not None:
             result["protocol_schema"]["installed_observation"] = schema_observation
             originals.update(schema_originals)
+        if args.scicert_return_context:
+            syntax = decode(publication_raw, _LIMITS)
+            execution = {key: syntax[key] for key in ("parser_limits", "module_lock_sha256")}
+            execution["language_check"] = schema_observation["language_check"]
+            result["scicert_return_context"] = {
+                "check_id": "W39-LANG01", "candidate": syntax["candidate"], "source_commit": syntax["source_commit"],
+                "profile": syntax["scope"], "publication_sha256": args.publication_sha256,
+                "proof_request_sha256": args.request_sha256,
+                "original_inventory_sha256": raw_digest(canonical(syntax["roles"], _LIMITS)),
+                "execution_sha256": raw_digest(canonical(execution, _LIMITS)), "public_check_sha256": companion_pin,
+            }
         marker = canonical(result, _LIMITS)
         output = args.output.absolute()
         require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT_EXISTS")

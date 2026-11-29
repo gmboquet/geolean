@@ -1672,7 +1672,7 @@ def test_linked_types_ingests_a_selected_installed_schema_observation(publicatio
         "--publication", syntax_path, "--publication-sha256", raw_digest(syntax_raw),
         "--request-sha256", raw_digest(files["proof_request"]), "--linked-types",
         "--protocol-schema-publication", observation_path, "--protocol-schema-publication-sha256",
-        raw_digest(observed_raw), "--output", str(output),
+        raw_digest(observed_raw), "--scicert-return-context", "--output", str(output),
     ])
     if case in ("foreign-syntax", "wrong-span"):
         assert exit_code == 2 and not output.exists()
@@ -1683,6 +1683,16 @@ def test_linked_types_ingests_a_selected_installed_schema_observation(publicatio
     result = json.loads((output / ingress.LINKED_TYPES_MARKER).read_bytes())
     scope = result["protocol_schema"]["installed_observation"]
     assert scope["publication"] == ingress._index(observed_raw) and scope["language_check"] == check
+    assert result["scicert_return_context"] == {
+        "check_id": "W39-LANG01", "candidate": syntax["candidate"], "source_commit": syntax["source_commit"],
+        "profile": syntax["scope"], "publication_sha256": raw_digest(syntax_raw),
+        "proof_request_sha256": raw_digest(files["proof_request"]), "public_check_sha256": raw_digest(observed_raw),
+        "original_inventory_sha256": raw_digest(canonical(syntax["roles"])),
+        "execution_sha256": raw_digest(canonical({
+            "parser_limits": syntax["parser_limits"], "module_lock_sha256": syntax["module_lock_sha256"],
+            "language_check": check,
+        })),
+    }
     store = ContentStore(output / "store")
     assert all(store.get_attachment(ref["sha256"]) == observation[role] for role, ref in scope["roles"].items())
     assert result["kernel_checked"] is result["scientific_qualification_established"] is False
