@@ -1,0 +1,140 @@
+{
+  "format": "geolean-scicert-formal-work-evidence/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R03-BIND-REQUEST",
+  "status": "PARTIAL_MIGRATION_ORIGINAL_PUBLICATION_STAGING_READY",
+  "source_parent": "8015b1a31582c3e99246fbd5673af40f4de61b4d",
+  "previous": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-04-migration-comparison-receipt.json",
+    "bytes": 12184,
+    "sha256": "sha256:c4ccfbd35b2b9ab8e89d056925037e7c148dc210620ccae447cd95ed86703002"
+  },
+  "scicert_publisher": {
+    "revision": "543af9fc1962649feb93f503b28cb5fc0f0c2102",
+    "path": "scicert/evidence/pilot_river_r03_migration_publication.py",
+    "manifest_format": "scicert-river-r03-migration-proof-inputs/1",
+    "manifest": "river-r03-migration-proof-inputs.json"
+  },
+  "source": {
+    "path": "tools/prepare_scicert_river_r03_publication.py",
+    "bytes": 14481,
+    "sha256": "sha256:cc5f0c52688e5536316ef371ffb98b39a2590ecaa43ceb73d8d954f66f0a3450"
+  },
+  "controlled_fixture": {
+    "path": "tests/test_scicert_river_r03_publication.py",
+    "bytes": 6221,
+    "sha256": "sha256:2e1b99887330f28d070ba117b98e0f6b224002c8adf72762216a3a60bc311e9e"
+  },
+  "result": [
+    "Verify the independently selected publication, candidate, trust, original review and formal request role identities. Stream and check exact raw archive and signed material digests. Stage only the six original JSON documents read by the kernel driver and preserve the original publication manifest and host approval.",
+    "The generated theorem checks the published archive review with the exact original migration request, chart, baseline, forecast and released follow-up. It proves that the typed comparison reports the selected combined status.",
+    "A controlled publication proves OPEN for the bend and its unresolved upstream gate. Six validation-only GeoLean staging checks pass, including exact repeatability and refusal of an altered archive, an extra object, a foreign candidate, a substituted status, and a withdrawn archive."
+  ],
+  "canonical_stage_command": [
+    "python3",
+    "-m",
+    "tools.prepare_scicert_river_r03_publication",
+    "--publication",
+    "<approved-SciCert-manifest>",
+    "--approval",
+    "<independent-approval>",
+    "--approval-sha256",
+    "<approval-original-sha256>",
+    "--output",
+    "<new-stage>"
+  ],
+  "observed": {
+    "staging_checks": 6,
+    "kernel_exit_code": 0,
+    "controlled_status": "OPEN",
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "compiler_command": [
+      "<measured-Lean>",
+      "--root=<stage>",
+      "-o",
+      "<stage>/RiverR03PublishedMigration.olean",
+      "<stage>/RiverR03PublishedMigration.lean"
+    ],
+    "library_object": {
+      "path": "GeoLean/RiverFormation/R03/MigrationPublication.olean",
+      "bytes": 481000,
+      "sha256": "sha256:a0f34f431fb2586e9ea186d7e7a89c48943fb2b11ccbbba59786efc1f40fb060"
+    },
+    "preparation": {
+      "path": "preparation.json",
+      "bytes": 8032,
+      "sha256": "sha256:3fe0a3b6f421ea2415ae5fe687b603a62d52eb3b37a493bfac2316fd796c3159"
+    },
+    "approval": {
+      "path": "approval.json",
+      "bytes": 820,
+      "sha256": "sha256:ea76abb7593b5670e99090941a239cdaca91772fdf502ba1f87eefb4ceb88b08"
+    },
+    "original_publication_manifest": {
+      "path": "river-r03-migration-proof-inputs.json",
+      "bytes": 9884,
+      "sha256": "sha256:59af21d34ef722187857dbea9429682ef8b613d748fe8db213adf1d1150015aa"
+    },
+    "proof_source": {
+      "bytes": 3752,
+      "path": "RiverR03PublishedMigration.lean",
+      "sha256": "sha256:1bcbef1a4ac0305f6b20b5e42c0ff5f6d3b913013f6aaf0bee1c02b157e20455"
+    },
+    "proof_object": {
+      "path": "RiverR03PublishedMigration.olean",
+      "bytes": 124800,
+      "sha256": "sha256:6d357432ef26cdc692ddc01f88e4f7b524bcdca32dbc334c39ce1d9b7f9b7af0"
+    },
+    "audit": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-publication-staging-axioms.txt",
+      "bytes": 904,
+      "sha256": "sha256:092ca54eb1f0157c5c053f68a2c06e9dca59387e59565053b5a2bd1d2b27721d"
+    },
+    "axioms": {
+      "GeoLean.RiverFormation.R03.MigrationReceipt.receipt_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_enclose": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_within_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_adverse_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationPublication.Checked.reviewByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SelectedMigration.checkedMigrationReview": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "open_premises": [
+    "The control represents independently authenticated custody and source approval. Actual Clay Banks adoption, authority, exact forecast, signed release and authorized field originals remain pending.",
+    "Complete the measured-environment replay runner and signed SciCert intake for the candidate-specific publication. Retain topology method premises and separate acceptance for the wider River Formation case."
+  ]
+}
