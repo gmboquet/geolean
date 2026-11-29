@@ -1,0 +1,56 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-W39-LANG01-BIND-REQUEST",
+  "status": "OPEN_CURRENT_INSTALLED_LINKED_SYNTAX_AND_SIGNED_REPLAY",
+  "sources": [
+    {
+      "path": "tools/prepare_scicert_syntax_publication.py",
+      "bytes": 131938,
+      "sha256": "sha256:7b4c6a5e0fdb9cd77771b2d513f1c2ca849450cfe0bd06324c3516d8d91c3929",
+      "selector": "--scicert-return-context"
+    },
+    {
+      "path": "tests/test_scicert_syntax_publication.py",
+      "bytes": 89273,
+      "sha256": "sha256:13e5ce007ba7e3247b0499a78e4806108856bc56667ddbc80b5b4b76644ebdfe",
+      "selector": "test_linked_types_ingests_a_selected_installed_schema_observation"
+    },
+    {
+      "path": "scicert/evidence/w39_compiler_geolean.py",
+      "bytes": 15136,
+      "sha256": "sha256:f4da43b9f638975df7baf71d83418ae0d012524fe6b4c7956329d7cac8502bbf",
+      "selector": "W39-LANG01 scoped intake",
+      "repository": "SciCert",
+      "revision": "d67e7f5a9d6f4217675bdc8e2060dab79edb8512"
+    }
+  ],
+  "prepared_command": [
+    "python3",
+    "-m",
+    "tools.prepare_scicert_syntax_publication",
+    "--publication",
+    "<linked-original-publication>",
+    "--publication-sha256",
+    "<publication-digest>",
+    "--request-sha256",
+    "<registered-request-digest>",
+    "--linked-types",
+    "--protocol-schema-publication",
+    "<installed-check-companion>",
+    "--protocol-schema-publication-sha256",
+    "<companion-digest>",
+    "--scicert-return-context",
+    "--output",
+    "<new-preparation-directory>"
+  ],
+  "scope": "The new context binds the approved case and candidate, exact original role inventory, parser limits, module lock and public-check status and arguments. Preserve the observed success or refusal under the selected companion. The preparation carries the linked-types statement and original attachments while the proof remains open.",
+  "observed_checks": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/test_scicert_syntax_publication.py -k linked_types_ingests_a_selected_installed_schema_observation",
+    "result": "Four GeoLean host cases passed. Both selected checker dispositions produce exact scoped context. Foreign originals and a wrong diagnostic span are refused."
+  },
+  "remaining": [
+    "Reopen the frozen SciCert linked publication and its exact installed check after IMPLEMENTATION-READY.",
+    "Match current GL-W06 and GL-W07-A01 applicability and the independent W39 audit. Produce the exact original linked-types proof, command, environment, import objects, named axiom audit and signed return.",
+    "Deliver the completed candidate-specific output to GEOLEAN-IN-W39-LANG01."
+  ]
+}
