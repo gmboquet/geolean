@@ -142,6 +142,32 @@ theorem current_authority_does_not_admit_a_foreign_request :
         originalProof).isNone = true := by
   decide +kernel
 
+private def familyBinding (family : PilotMethodFamily) : ProofConsumerBinding (PilotMethodTarget CellTransfer) :=
+  {original with target := {original.target with scope := {scope with family := family}}}
+
+/-- Isolate the authenticated family field from applicability and scientific obligations. -/
+private def checkFamily (authorized expected supplied : PilotMethodFamily) : Bool :=
+  let current (candidate : ProfileContract) (method : PilotMethodScope) :=
+    decide (candidate = contract ∧ method = (familyBinding authorized).target.scope)
+  ((ProfileAdmission.check hostAuthenticates verifier application approval).bind fun admitted =>
+    admitted.admitPilotMethod (fun _ => True) (fun _ => True) current
+      (familyBinding expected) (familyBinding supplied) ⟨trivial, trivial⟩).isSome
+
+theorem selected_chronology_and_climate_scopes_admit :
+    checkFamily .stratigraphicChronology .stratigraphicChronology .stratigraphicChronology = true ∧
+      checkFamily .climateEnergyBalance .climateEnergyBalance .climateEnergyBalance = true := by
+  decide +kernel
+
+theorem cross_family_proofs_rejected :
+    checkFamily .stratigraphicChronology .stratigraphicChronology .climateEnergyBalance = false ∧
+      checkFamily .climateEnergyBalance .climateEnergyBalance .stratigraphicChronology = false := by
+  decide +kernel
+
+theorem cross_family_approval_rejected :
+    checkFamily .stratigraphicChronology .climateEnergyBalance .climateEnergyBalance = false ∧
+      checkFamily .climateEnergyBalance .stratigraphicChronology .stratigraphicChronology = false := by
+  decide +kernel
+
 private def invalidTransfer : PilotMethodTarget CellTransfer :=
   {original.target with claim := {original.target.claim with transferred := 3}}
 
@@ -160,6 +186,9 @@ theorem excessive_flux_has_no_checked_applicability :
 #print axioms changed_closure_refused
 #print axioms reordered_assumption_roster_refused
 #print axioms current_authority_does_not_admit_a_foreign_request
+#print axioms selected_chronology_and_climate_scopes_admit
+#print axioms cross_family_proofs_rejected
+#print axioms cross_family_approval_rejected
 #print axioms excessive_flux_has_no_checked_applicability
 
 end GeoLean.PilotMethodAdmissionFixture
