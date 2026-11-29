@@ -87,6 +87,8 @@ import GeoLean.Statistics.JointProxyStudySource
 import GeoLean.Statistics.DependentRiskSource
 import GeoLean.Statistics.AdaptiveRiskUseSource
 import GeoLean.Statistics.CheckpointCampaignSource
+import GeoLean.Statistics.CheckpointChargePublication
+import GeoLean.Statistics.MovingBoxFiniteLaw
 import GeoLean.Statistics.ImportanceMomentSource
 import GeoLean.Statistics.PredictableSequenceSource
 import GeoLean.Statistics.SplitConformalSource
