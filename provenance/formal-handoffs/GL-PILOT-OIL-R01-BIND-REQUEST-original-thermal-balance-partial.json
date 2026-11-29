@@ -133,5 +133,111 @@
     "Use the actual installed publisher and selected compartment, well controls, model, original measurements and independent field premises after SciCert IMPLEMENTATION-READY.",
     "Bind the approved GeoLean proof environment and exact applicable GL-W38-PIL01, GL-W48-PIL01 and GL-W51-PIL01 handoffs. Run and independently sign the per-publication result.",
     "The current finite conservation scope does not establish model or measurement correspondence, predictive skill or an independent field reference."
-  ]
+  ],
+  "publication_staging": {
+    "source": [
+      {
+        "path": "tools/prepare_scicert_oil_r01_publication.py",
+        "revision": "635647c7ffc118ea34ec927580a217fd131dd731",
+        "bytes": 16298,
+        "sha256": "sha256:925187f5ce8b13caf680480ec5b2698d6909bad6e02154106cea820ea1a200d0"
+      },
+      {
+        "path": "tests/test_prepare_scicert_oil_r01_publication.py",
+        "revision": "635647c7ffc118ea34ec927580a217fd131dd731",
+        "bytes": 9277,
+        "sha256": "sha256:50e682d21950b7f4018ba644ffc22ad4172810a850d92c6db2919e105177549f"
+      }
+    ],
+    "host_controlled_fixture": "write_fixture in tests/test_prepare_scicert_oil_r01_publication.py",
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "tools.prepare_scicert_oil_r01_publication",
+      "--publication",
+      "<selected original manifest>",
+      "--publication-sha256",
+      "<manifest pin>",
+      "--request-sha256",
+      "<request pin>",
+      "--candidate-sha256",
+      "<candidate pin>",
+      "--selection-sha256",
+      "<host selection pin>",
+      "--output",
+      "<fresh output>"
+    ],
+    "observed_geo_lean_controls": 5,
+    "observed_kernel_checks": {
+      "publication": {
+        "bytes": 1930,
+        "sha256": "sha256:2f492d8584bc11b946eb7af3c80b5650b18426078f2d51c2e181960794961cdd"
+      },
+      "preparation": {
+        "bytes": 2120,
+        "sha256": "sha256:0b0691aa4582019e56becfceec8c038b01a3b1ed00295c69e4e895fc9a66e615"
+      },
+      "owned_source": {
+        "bytes": 1739,
+        "sha256": "sha256:3fa9d24b1dff4b869afd87ec2dcf545a9f7da75acc7001551f1ac53e8f563abe"
+      },
+      "proof_object": {
+        "bytes": 65760,
+        "sha256": "sha256:9ec3f7b99f615cf1a44cdcf14b08ac9f807fa568b2462de8a89eb87047bf3115"
+      },
+      "diagnostics": {
+        "bytes": 720,
+        "sha256": "sha256:47d0a49caab9537769491106d27723d949762a03121a1b94b225bceadb3d164c"
+      },
+      "audited_declarations": [
+        "GeoLean.SciCertOilR01.exact_original_report",
+        "GeoLean.Oil.R01.OriginalThermalBalance.matches_report_sound",
+        "GeoLean.Oil.R01.OriginalThermalBalance.Checked.original_projection",
+        "GeoLean.Oil.R01.OriginalThermalBalance.residual_encloses",
+        "GeoLean.Oil.R01.OriginalThermalBalance.absolute_upper_sound",
+        "GeoLean.Oil.R01.OriginalThermalBalance.within_tolerance_sound"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "controlled_original_roles": {
+        "balance": {
+          "bytes": 1143,
+          "sha256": "sha256:46a8f5afa587ed6cc86ec90277a66a2086ed59bb4ab0398b9a52a6b8949e7e99"
+        },
+        "balance_source": {
+          "bytes": 33,
+          "sha256": "sha256:6d85be72d842a30c0f998360e524c926857021b22469165fb1780ce86d18018f"
+        },
+        "model": {
+          "bytes": 26,
+          "sha256": "sha256:5a0e29db1f7b4a17c1227dc705aed38241d71cd353f13c5ec6278293a2ff031a"
+        },
+        "producer_selection": {
+          "bytes": 811,
+          "sha256": "sha256:4ddf74167f90da29d8a5b6fb1fbb672ccc5fc23a9c26588f3c4814f21faa7176"
+        },
+        "proof_request": {
+          "bytes": 1198,
+          "sha256": "sha256:40aaf18a7016b0194427f6d7fb8731d1b1d79407b762e955611aaa12aaac752e"
+        },
+        "registration": {
+          "bytes": 816,
+          "sha256": "sha256:a8a344a023f48ec84c97ee1c5306e7abbb877c00d10b6d7820f8c807f57e9bad"
+        },
+        "trace": {
+          "bytes": 942,
+          "sha256": "sha256:57391054f550d26776444e8a0c31b965eb8fd6e52c57183c9366f5f7c1dc98c5"
+        },
+        "well_controls": {
+          "bytes": 34,
+          "sha256": "sha256:695dad9bee8f9ca2c870fe8cd127d278990742b393885db63f7359c58d491729"
+        }
+      },
+      "outcome": "KERNEL_CHECKED_CONTROLLED_PUBLICATION"
+    }
+  }
 }
