@@ -1,0 +1,1 @@
+{"chart_sha256":"sha256:3a7fbf42d47429abecbda4d859d7a8f393289d469ee1f4ae3a07474965128d61","format":"scicert-river-r01-runoff-enclosure/1","segments":[{"local_runoff_m_s":{"head":["0/1","0/1"],"quiet":["0/1","0/1"],"ridge":["1/1","2/1"]},"window_s":["0/1","1/1"]},{"local_runoff_m_s":{"head":["0/1","0/1"],"quiet":["0/1","0/1"],"ridge":["1/1","1/1"]},"window_s":["1/1","3/1"]}]}
