@@ -1,0 +1,95 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-PILOT-OIL-R04-HANDOFF",
+  "related_tasks": [
+    "GL-PILOT-OIL-R01-BIND-REQUEST",
+    "GL-PILOT-OIL-R01-HANDOFF",
+    "GL-PILOT-OIL-R02-BIND-REQUEST",
+    "GL-PILOT-OIL-R02-HANDOFF",
+    "GL-PILOT-OIL-R03-BIND-REQUEST",
+    "GL-PILOT-OIL-R03-HANDOFF",
+    "GL-PILOT-OIL-R04-BIND-REQUEST"
+  ],
+  "status": "PARTIAL_CONTROLLED_ORIGINAL_REPLAY_RUNNER_CHECKED",
+  "source_parent": "f58f7302c977e77db59b20e3c4303905ff512568",
+  "source": [
+    {
+      "path": "tools/replay_scicert_oil_publication.py",
+      "bytes": 13835,
+      "sha256": "sha256:4db9eee66eb6a44d81a6290c4304f3c14489e2683737e2d79100e267db64bfbf"
+    },
+    {
+      "path": "tools/package_oil_replay_runner.py",
+      "bytes": 2667,
+      "sha256": "sha256:d50e7f622724cc21339eb4c2f813129a221469287c7b4016d40b7d7e2f10c087"
+    },
+    {
+      "path": "tests/test_scicert_oil_replay_runner.py",
+      "bytes": 6066,
+      "sha256": "sha256:463a06cd6ca5fd5ac7a207ab72222fcc5001923092557f12621f2004e39cbe6e"
+    }
+  ],
+  "execution": {
+    "package": "python3 -m tools.package_oil_replay_runner --output <new executable> --python <absolute Python 3 executable>",
+    "runner": "<approved executable> --request <selected request> --output-directory <empty directory> --proof-environment <verified bundle data>",
+    "request_format": "scicert-oil-geolean-original-replay-request/1",
+    "report_format": "geolean-oil-original-consumer-replay/1",
+    "compiler": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "OilRxxOriginal.olean",
+      "./OilRxxOriginal.lean"
+    ],
+    "inputs": "Pin the exact SciCert publication, preparation, proof request, candidate, producer selection, source SHA, named audit order, environment manifest, compiler and complete GeoLean import roster. The runner re-stages from registered original attachments.",
+    "imports": "For every GeoLean import select the exact .lean and .olean under the measured project roots. A separate probe opens the fresh proof object and observes its actual GeoLean import closure. The measured tree also covers the observed Lean and package binary imports.",
+    "outputs": "Retain report.json, proof.lean, proof.olean and axioms.log from the current run. The input includes the authorized preparation but carries no historical proof output bytes.",
+    "trust_scope": "The selected executable contains its Python source closure and uses the approved host interpreter and operating system. The measured Lean binaries and external objects remain in the trusted computing base. The runner does not establish original field custody or produce attestations."
+  },
+  "controlled_check": {
+    "classification": "MANUFACTURED_R04",
+    "tests": [
+      "test_runner_package_is_executable_and_reproducible",
+      "test_runner_repackages_exact_original_lean_outputs"
+    ],
+    "result": "2 passed. Rejected re-pinned wrong source and compiled import without publishing output, then compiled the original swapped-route publication and retained one approved named observation per declaration.",
+    "sample_report": {
+      "axiom_log_sha256": "sha256:77958738ec79a359df03095cfb7dec264a073063c52568e86d42320e29fb0bf7",
+      "exit_code": 0,
+      "format": "geolean-oil-original-consumer-replay/1",
+      "proof_object_sha256": "sha256:3fdf8323cbd4c3520e88f416a54d5e929cd0ad34b577d1d73e9d9ee89546c41f",
+      "proof_source_sha256": "sha256:cf9e4210013e7e978de074b950065113088d26149495cfc2fa3bf6ca5770fd12",
+      "request_sha256": "sha256:f6f4a2818bc0c071265fadc14b461c0dae764a0d370f15a1900d508c41377976",
+      "status": "COMPLETED",
+      "task_id": "GL-PILOT-OIL-R04-HANDOFF"
+    },
+    "bundle_manifest_sha256": "sha256:31d25577aefa41663b28c2078fb84ce9b477dfb7776d54cd1823cd221374c795",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "import_inventory_sha256": "sha256:6db4c5fc9584665fa0a4e83be8ed4ab36bdb1a81eedadf77ca5daeb30d192525",
+    "import_modules": 21,
+    "audit_declarations": [
+      "GeoLean.SciCertOilR04.exact_original_projection",
+      "GeoLean.Oil.R04.ProducedWaterCarbonSource.replay_eq_some",
+      "GeoLean.Oil.R04.ProducedWaterCarbonSource.receiver_projection_on_discharge",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.positive_carrier_recovers_load",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.zero_carrier_zero_load",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.lane_load_enclosed",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.residual_enclosed",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.internal_exchange_cancels",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.within_maximum_sound",
+      "GeoLean.Oil.R04.ProducedWaterCarbon.outside_maximum_sound"
+    ],
+    "sample_executable": {
+      "path": "oil-original-replay",
+      "bytes": 133531,
+      "sha256": "sha256:019ce7ee00a52415a2b2bc70dee097427e2cff4f54b34e0fd3aa346fde5519e0"
+    }
+  },
+  "remaining": [
+    "For each regime select the official PILOT-OIL-Rxx-WITNESS, actual adopted field scope and separately compatible GL-W38-PIL01, GL-W48-PIL01 and GL-W51-PIL01 handoffs.",
+    "Enroll the executable, exact interpreter and measured project environment, perform the independent actual proof run, and obtain the separately authorized original author and reviewer attestations."
+  ],
+  "scicert_validation": "NOT_RUN"
+}
