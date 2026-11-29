@@ -150,7 +150,7 @@ structure ClimateContext where
   observationError : ℚ
   horizonStart : ℚ
   horizonFinish : ℚ
-  jointTransport : Bool
+  propagatesForcing : Bool
 
 def climateContext {hash selected source request limits bits physics}
     {checked : Checked hash selected source request limits bits} (result : CheckedInvestigation checked physics) :
@@ -159,7 +159,7 @@ def climateContext {hash selected source request limits bits physics}
   ⟨checked.requiresClimateProxy, history.heldOutId, history.heldOutProxy, checked.claim.horizon.source,
     result.forcing.projection.heldOut.time, history.heldOutObservation.observedValue,
     history.heldOutObservation.observationError, checked.claim.horizon.start,
-    checked.claim.horizon.finish, checked.claim.jointTransport⟩
+    checked.claim.horizon.finish, checked.claim.propagation.isSome⟩
 
 structure ClimateProxy where
   row : Row
@@ -197,7 +197,7 @@ private def climateObservation? (bits : Nat) (context : ClimateContext) (wire : 
   let selectedAge : Option (GeoLean.UQ.HistoricalUQ.Interval × Bool) := match field? fields "age_window" with
     | none => some (⟨context.age, context.age⟩, false)
     | some dates => do
-      guard context.jointTransport
+      guard context.propagatesForcing
       let [lower, upper] ← array? (rational? bits) dates | none
       guard (context.horizonStart ≤ lower ∧ lower ≤ upper ∧ upper ≤ context.horizonFinish)
       return (⟨lower, upper⟩, true)

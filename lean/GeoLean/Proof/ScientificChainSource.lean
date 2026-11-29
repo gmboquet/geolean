@@ -3,6 +3,7 @@ import GeoLean.General.TemporalTargetSource
 import GeoLean.Historical.IdentificationSource
 import GeoLean.Proof.ControlledStudyOriginals
 import GeoLean.Proof.FossilObservationSource
+import GeoLean.Proof.ScientificChainContinuousAge
 import GeoLean.UQ.HistoricalUQ
 import GeoLean.Validation.SharedBiasIntersection
 import GeoLean.Wire.CanonicalEncoding
@@ -60,6 +61,21 @@ private def horizon? (bits : Nat) (value : Value) : Option Horizon := do
   let source ← digest? (← field? fields "source_digest")
   if start < finish then some ⟨id, start, finish, source⟩ else none
 
+inductive PropagationMethod where
+  | joint | continuous
+  deriving DecidableEq
+
+def PropagationMethod.name : PropagationMethod → String
+  | .joint => "verified-stage-error-through-joint-affine-history/v2"
+  | .continuous => "verified-stage-error-through-continuous-joint-history/v3"
+
+private def propagationMethod? : Value → Option PropagationMethod
+  | .string name =>
+    if name == PropagationMethod.name .joint then some .joint
+    else if name == PropagationMethod.name .continuous then some .continuous
+    else none
+  | _ => none
+
 structure Claim where
   id : String
   source : String
@@ -69,25 +85,31 @@ structure Claim where
   maximumUsefulWidth : ℚ
   allMeasurements : Bool
   climateProxy : Bool
-  jointTransport : Bool
+  propagation : Option PropagationMethod
+  discriminatorTransport : Bool
   deriving DecidableEq
 
 def claim? (bits : Nat) (value : Value) : Option Claim := do
   let keys := ["request_id", "source_digest", "study_sampling", "target_id", "target_horizon", "maximum_useful_width"]
-  let (fields, measurements, climateProxy, jointTransport) ←
+  let selection : Option (List (String × Value) × Bool × Bool × Option PropagationMethod × Bool) :=
     match withMeasurements? keys value with
-    | some (fields, measurements, climateProxy) => some (fields, measurements, climateProxy, false)
+    | some (fields, measurements, climateProxy) => some (fields, measurements, climateProxy, none, false)
     | none => do
-      let (fields, measurements, climateProxy) ← withMeasurements? ("forcing_propagation" :: keys) value
-      literal? "verified-stage-error-through-joint-affine-history/v2" (← field? fields "forcing_propagation")
-      some (fields, measurements, climateProxy, true)
+      let transportKeys := "forcing_propagation" :: keys
+      let (fields, measurements, climateProxy) ← (withMeasurements? transportKeys value).orElse fun _ =>
+        withMeasurements? ("discriminator_propagation" :: transportKeys) value
+      let method ← propagationMethod? (← field? fields "forcing_propagation")
+      let discriminator ← (field? fields "discriminator_propagation").mapM
+        (literal? "affine-inverse-parameter-bands/v1")
+      some (fields, measurements, climateProxy, some method, discriminator.isSome)
+  let (fields, measurements, climateProxy, method, discriminator) ← selection
   let id ← text? (← field? fields "request_id")
   let source ← digest? (← field? fields "source_digest")
   let sampling ← sampling? (← field? fields "study_sampling")
   let target ← text? (← field? fields "target_id")
   let horizon ← horizon? bits (← field? fields "target_horizon")
   let width ← rational? bits (← field? fields "maximum_useful_width")
-  if 0 ≤ width then some ⟨id, source, sampling, target, horizon, width, measurements, climateProxy, jointTransport⟩
+  if 0 ≤ width then some ⟨id, source, sampling, target, horizon, width, measurements, climateProxy, method, discriminator⟩
   else none
 
 private def sourceFields? (value : Value) : Option (List (String × Value)) := do
@@ -103,7 +125,8 @@ def sourceClaim? (value : Value) : Option Value := do
 def scaleMaps? (value : Value) : Option (List (String × Value)) := do
   let maps ← field? (← sourceFields? value) "scale_maps"
   let keys := ["chronology", "forcing", "fossil"]
-  (object? keys maps).orElse fun _ => object? ("inverse_target" :: keys) maps
+  (object? keys maps).orElse fun _ =>
+    (object? ("inverse_target" :: keys) maps).orElse fun _ => object? ("discriminators" :: "inverse_target" :: keys) maps
 
 structure Request where
   source : String
@@ -326,9 +349,10 @@ def uncertaintyProjection? (hash : Hasher) (limits : Limits) (value : Value) :
     ("supporting_document_digests", supporting)])
   let worlds ← lookup? documents.identification "worlds"
   let claim ← lookup? documents.identification "claim"
-  let structural ← canonicalDigest? hash limits (.object [
+  let structural ← canonicalDigest? hash limits (.object ([
     ("format", .string "scicert-structural-uncertainty-source/0.1"), ("worlds", worlds),
-    ("claim", claim), ("fossil_remap", fossilMap)])
+    ("claim", claim), ("fossil_remap", fossilMap)] ++
+      ((field? maps "discriminators").map fun laws => ("discriminators", laws)).toList))
   some (rows, ⟨digests.physics, chronology, measurement, sampling, structural⟩)
 
 structure CheckedUncertainties {hash selected source request limits bits}
@@ -1242,6 +1266,7 @@ structure HistoricalProjection where
   results : List HistoricalUQ.HistoryResult
   globalInverse : HistoricalUQ.Interval
   globalPrediction : HistoricalUQ.Interval
+  continuous : Option ScientificChainContinuousAge.Replay
 
 /-- Reconstruct a finite chronology state and all conditional inverse and
     held-out envelopes from the original bounded competing-history document. -/
@@ -1251,7 +1276,8 @@ def historicalProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value 
   let identification ← canonicalDigest? hash limits documents.identification
   let original ← lookup? documents.identification "historical_uq"
   let originalUQ ← canonicalDigest? hash limits original
-  let fields ← object? ["format", "model", "chronology", "histories", "inverse_observation", "held_out", "claim"] original
+  let keys := ["format", "model", "chronology", "histories", "inverse_observation", "held_out", "claim"]
+  let fields ← (object? keys original).orElse fun _ => object? ("continuous_reference" :: "continuous_claim" :: keys) original
   literal? "scicert-historical-uq/0.1" (← field? fields "format")
   let model ← object? ["identity", "source_digest", "study_sampling", "inference_authority", "sampler_kind"]
     (← field? fields "model")
@@ -1289,8 +1315,10 @@ def historicalProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value 
   let declaredInverse ← historicalInterval? bits (← field? claim "global_inverse_enclosure")
   let declaredPrediction ← historicalInterval? bits (← field? claim "global_prediction_enclosure")
   unless ids.mergeSort == retained && declaredInverse == globalInverse && declaredPrediction == globalPrediction do none
+  let continuous ← (field? fields "continuous_reference").mapM fun _ =>
+    ScientificChainContinuousAge.replay? bits original (histories.map Prod.fst) inverse heldOut
   some ⟨identification, originalUQ, state, inverse, heldOut, heldOutId, heldOutProxy, histories, results,
-    globalInverse, globalPrediction⟩
+    globalInverse, globalPrediction, continuous⟩
 
 def HistoricalProjection.agrees (result : HistoricalProjection) (forcing : ForcingProjection)
     (chronology : ChronologyProjection) : Prop :=
