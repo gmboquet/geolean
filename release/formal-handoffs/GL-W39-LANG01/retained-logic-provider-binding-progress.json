@@ -1,0 +1,157 @@
+{
+  "format": "geolean-w39-lang01-request-binding-progress/1",
+  "task": "GL-W39-LANG01-BIND-REQUEST",
+  "status": "open_awaiting_frozen_installed_publication",
+  "supersedes_missing_input_summary": [
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG01/linux-w39-lang01-binding-open.json",
+      "bytes": 4280,
+      "sha256": "sha256:58d9e04bccc5641578b3457b6c191b3a278d984543fffd69db78b060d9d9e65d"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG01/linux-original-import-source-progress.json",
+      "bytes": 309879,
+      "sha256": "sha256:9181d0809415adee110e077651124e07100b08fb2a1d15919c7b648931db0471"
+    }
+  ],
+  "scicert_implementation_readiness": {
+    "repository": "SciCert",
+    "revision": "cafcfcf36293fd97c2cfd9464e1e7aa319b7871b",
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG01-READY.json",
+    "bytes": 12641,
+    "sha256": "sha256:02ada9f5eec7899d3fdc954577af8c77726f61f8231ab1afce893ccae511eea0"
+  },
+  "present_source_inputs": {
+    "request": {
+      "repository": "SciCert",
+      "revision": "cafcfcf36293fd97c2cfd9464e1e7aa319b7871b",
+      "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG01.json",
+      "bytes": 6260,
+      "sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+    },
+    "logic_source": {
+      "repository": "SciCert",
+      "revision": "cafcfcf36293fd97c2cfd9464e1e7aa319b7871b",
+      "path": "examples/language_dogfood/target/dependencies/scicert/logic/1.0.sci",
+      "bytes": 616,
+      "sha256": "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb"
+    },
+    "module_lock": {
+      "repository": "SciCert",
+      "revision": "cafcfcf36293fd97c2cfd9464e1e7aa319b7871b",
+      "path": "tests/fixtures/w39-lang01-logic-provider/retained-linked-module-lock.json",
+      "bytes": 6313,
+      "sha256": "sha256:38f455d886cedd4f8dd038c6bf6f5330dd3602bbca3f515eb15c4bf7039091e1"
+    },
+    "packaged_grammar": {
+      "repository": "SciCert",
+      "revision": "cafcfcf36293fd97c2cfd9464e1e7aa319b7871b",
+      "path": "scicert/spec/scientific-language.ebnf",
+      "bytes": 10583,
+      "sha256": "sha256:342d71ae8d03790cbfd923bad539f2ed658b75160ac97bf825941854b769066d"
+    },
+    "original_source": {
+      "repository": "SciCert",
+      "revision": "311d6a9ecc272ab5930e81962bd9bd737694bb3a",
+      "path": "examples/language_dogfood/target/relativity.sci",
+      "bytes": 1356,
+      "sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0"
+    }
+  },
+  "retained_local_lock": {
+    "scope": "Static comparison of the registered digest, two source originals, one namespace edge and six declared provider spans.",
+    "root": {
+      "name": "dogfood.relativity",
+      "source_sha256": "sha256:d4487373e8cad988c963790820e10068b0ec0964cdd65bffae523c3e558d92d0",
+      "version": "1.0"
+    },
+    "import_edge": {
+      "name": "scicert.logic",
+      "namespace": "logic",
+      "source_sha256": "sha256:88973fd9598e87a65c7a4b31078e6d13a6010f6d5e61615c589b6252127fa5eb",
+      "version": "1.0"
+    },
+    "provider_spans": [
+      {
+        "kind": "enum",
+        "name": "Relation",
+        "span": {
+          "column": 1,
+          "end": 155,
+          "line": 5,
+          "start": 125
+        }
+      },
+      {
+        "kind": "record",
+        "name": "Comparison",
+        "span": {
+          "column": 1,
+          "end": 230,
+          "line": 6,
+          "start": 156
+        }
+      },
+      {
+        "kind": "record",
+        "name": "Conjunction",
+        "span": {
+          "column": 1,
+          "end": 290,
+          "line": 7,
+          "start": 231
+        }
+      },
+      {
+        "kind": "function",
+        "name": "equal",
+        "span": {
+          "column": 1,
+          "end": 403,
+          "line": 9,
+          "start": 292
+        }
+      },
+      {
+        "kind": "function",
+        "name": "less",
+        "span": {
+          "column": 1,
+          "end": 514,
+          "line": 13,
+          "start": 405
+        }
+      },
+      {
+        "kind": "function",
+        "name": "and",
+        "span": {
+          "column": 1,
+          "end": 615,
+          "line": 17,
+          "start": 516
+        }
+      }
+    ],
+    "linked_ast_sha256": "sha256:7c484615004355a4d803279ccf315fcbe9fee8ff94dc196920b0f3c82879cfe4",
+    "proof_for_frozen_candidate_established": false
+  },
+  "remaining": [
+    {
+      "task": "W39-LANG01-PUBLISH-INPUTS",
+      "owner": "SciCert PP02",
+      "requires": "Publish the frozen installed syntax and protocol-schema companions under the registered gate, independently selecting the exact provider, root, grammar and module lock now present. Retain the installed check command and its original positioned result or exact external-input diagnostic."
+    },
+    {
+      "task": "GL-W39-LANG01-BIND-REQUEST",
+      "owner": "GeoLean PP02",
+      "requires": "Compare the current published AST, lock, package ABI and diagnostic against the proven original declaration/import correspondence. Reopen the exact selected W06 and W07 roots and retain any remaining apparatus custody or unsupported constructs."
+    },
+    {
+      "task": "GL-W39-LANG01-HANDOFF",
+      "owner": "GeoLean PP02",
+      "requires": "Publish the exact candidate-bound proof inputs, observed standalone replay and named axiom audit after the binding is complete."
+    }
+  ],
+  "validation": "Source and retained lock identities only. SciCert installation, front-end command, Lean replay and candidate qualification remain deferred under IMPLEMENTATION-READY."
+}
