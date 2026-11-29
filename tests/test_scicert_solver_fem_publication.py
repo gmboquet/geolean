@@ -93,14 +93,15 @@ def originals():
     return files
 
 
-def selected(files, *, capture=None, selected_result=None):
+def selected(files, *, capture=None, selected_result=None, legacy=False):
     candidate = raw_digest(b"uninstalled transport fixture")
     selection = {
         "format": ingress.SELECTION, "candidate_sha256": candidate,
         "roles": {role: index(files[role]) for role in ingress._INPUTS},
     }
     if capture is not None:
-        selection.update(format=ingress.CAPTURE_SELECTION, capture_sha256=raw_digest(files["pre_native_capture"]),
+        format_name = ingress.LEGACY_CAPTURE_SELECTION if legacy else ingress.CAPTURE_SELECTION
+        selection.update(format=format_name, capture_sha256=raw_digest(files["pre_native_capture"]),
                          source_commit=capture)
         selection["roles"].update({role: index(files[role]) for role in ingress._CAPTURE_ORIGINALS})
         report = files["numerical_result"] if selected_result is None else selected_result
@@ -151,7 +152,7 @@ def test_solver_fem_rejects_rebound_packet_with_the_wrong_report_original(origin
         ingress.prepare_publication(marker, **approval)
 
 
-def installed_capture(files, *, inverse_source=None, fem_request=None):
+def installed_capture(files, *, inverse_source=None, fem_request=None, include_result=True):
     source_commit = "b" * 40
     files["captured_inverse_manifest"] = canonical({
         "format": ingress.INVERSE_PUBLICATION, "status": "ORIGINALS_PUBLISHED",
@@ -168,6 +169,8 @@ def installed_capture(files, *, inverse_source=None, fem_request=None):
         "format": ingress.CAPTURE, "status": "ORIGINALS_CAPTURED", "source_commit": source_commit,
         "source_protocol_sha256": raw_digest(files["source_protocol"]),
         "inverse_inputs": {"path": "inverse-inputs/original-inputs.json", **index(files["captured_inverse_manifest"])},
+        **({ingress.CAPTURE_RESULT: {"path": "report/numerical_result.json", **index(files["numerical_result"])}}
+           if include_result else {}),
         "qualification_status": "NOT_QUALIFIED", "native_replay_established": False,
         "demonstration_established": False,
     })
@@ -177,13 +180,82 @@ def installed_capture(files, *, inverse_source=None, fem_request=None):
 def test_solver_fem_accepts_the_exact_capture_pair(originals):
     source_commit = installed_capture(originals)
     marker, approval = selected(originals, capture=source_commit)
-    result, _, retained = ingress.prepare_publication(marker, **approval)
+    result, _, retained = ingress.prepare_publication(marker, **approval, require_current_capture=True)
     assert result["capture_source_commit"] == source_commit
+    assert result["capture_selection_format"] == ingress.CAPTURE_SELECTION
+    assert result[ingress.CAPTURE_RESULT] == {"path": "report/numerical_result.json",
+                                             **index(originals["numerical_result"])}
     assert result["kernel_checked"] is False
     for role in (*ingress._CAPTURE_ORIGINALS, "numerical_result"):
         raw = originals[role]
         assert result["roles"][role] == index(raw)
         assert retained[raw_digest(raw)] == raw
+
+
+@pytest.mark.parametrize("include_result", [False, True], ids=["missing", "present"])
+def test_solver_fem_legacy_capture_retains_historical_scope(originals, include_result):
+    source_commit = installed_capture(originals, include_result=include_result)
+    marker, approval = selected(originals, capture=source_commit, legacy=True)
+    result, _, retained = ingress.prepare_publication(marker, **approval)
+    assert result["capture_selection_format"] == ingress.LEGACY_CAPTURE_SELECTION
+    assert result["capture_source_commit"] == source_commit
+    assert ingress.CAPTURE_RESULT not in result
+    assert retained[raw_digest(originals["numerical_result"])] == originals["numerical_result"]
+    with pytest.raises(VerificationError, match="SCICERT_SOLVER_FEM_CAPTURE_AUTHORITY"):
+        ingress.prepare_publication(marker, **approval, require_current_capture=True)
+
+
+def test_solver_fem_legacy_capture_cannot_start_proof_bundle(originals, tmp_path, monkeypatch, capsys):
+    source_commit = installed_capture(originals, include_result=False)
+    marker, approval = selected(originals, capture=source_commit, legacy=True)
+    source = tmp_path.resolve() / "solver-fem-originals.json"
+    store = ContentStore(source.parent / "store")
+    for raw in originals.values():
+        store.put_attachment(raw)
+    source.write_bytes(marker)
+
+    monkeypatch.setattr(ingress, "LeanInstallation",
+                        lambda *args, **kwargs: pytest.fail("historical capture opened a proof environment"))
+    output = tmp_path / "checked"
+    args = ["--publication", str(source), "--output", str(output), "--proof-bundle", str(tmp_path / "unused"),
+            "--proof-environment-sha256", raw_digest(b"unused proof environment")]
+    for role in ("publication", "request", "candidate", "selection"):
+        args.extend((f"--{role}-sha256", approval[f"expected_{role}"]))
+    assert ingress.main(args) == 2
+    assert "SCICERT_SOLVER_FEM_CAPTURE_AUTHORITY" in capsys.readouterr().err
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("change", ["missing", "null", "path", "digest", "size", "bool-size", "extra-field"])
+def test_solver_fem_rejects_rebound_direct_marker_before_reading_result(originals, change):
+    source_commit = installed_capture(originals)
+    capture = json.loads(originals["pre_native_capture"])
+    direct = capture[ingress.CAPTURE_RESULT]
+    if change == "missing":
+        del capture[ingress.CAPTURE_RESULT]
+    elif change == "null":
+        capture[ingress.CAPTURE_RESULT] = None
+    elif change == "path":
+        direct["path"] = "other/numerical_result.json"
+    elif change == "digest":
+        direct["sha256"] = raw_digest(b"another result")
+    elif change == "size":
+        direct["bytes"] += 1
+    elif change == "bool-size":
+        direct["bytes"] = True
+    elif change == "extra-field":
+        direct["authority"] = "unrecognized"
+    originals["pre_native_capture"] = canonical(capture)
+    marker, approval = selected(originals, capture=source_commit)
+    reopen = approval["original"]
+
+    def open_metadata(pin, size):
+        assert pin != raw_digest(originals["numerical_result"])
+        return reopen(pin, size)
+
+    approval["original"] = open_metadata
+    with pytest.raises(VerificationError, match="SCICERT_SOLVER_FEM_CAPTURE"):
+        ingress.prepare_publication(marker, **approval)
 
 
 @pytest.mark.parametrize("changes", [{"inverse_source": "a" * 40}, {"fem_request": b"foreign request"}])

@@ -1,0 +1,88 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-E2E-SOLVER-FEM-BIND-REQUEST",
+  "status": "PARTIAL_CURRENT_CAPTURE_NUMERICAL_PIN_BOUND",
+  "source_parent": "e22bb723bb58731b7b9f679d5cbe3f0a2b5142c6",
+  "prior": {
+    "path": "provenance/formal-handoffs/GL-E2E-SOLVER-FEM-BIND-REQUEST-native-runner-partial.json",
+    "bytes": 4861,
+    "sha256": "sha256:80b434a40d4f1a1de7ff6197084131d151f0dcb3ac8b03ec27c5e14b57df5c32"
+  },
+  "source": [
+    {
+      "path": "tools/prepare_scicert_solver_fem_publication.py",
+      "bytes": 24704,
+      "sha256": "sha256:306ba9aff5735e9e4b90aca9e58738bdf7d97f04174e939f714ce882a0503692",
+      "selector": "_check_capture, prepare_publication and main"
+    },
+    {
+      "path": "tests/test_scicert_solver_fem_publication.py",
+      "bytes": 22756,
+      "sha256": "sha256:b9f06d439d112b7f559d0c3ad3919c5b2b2681a652d383febe2a12fca91589c7",
+      "selector": "current and historical capture controls"
+    }
+  ],
+  "scicert_sources": [
+    {
+      "repository": "SciCert",
+      "revision": "9bc5d896f25cd2d24961d718127d11a5a78be0fe",
+      "path": "examples/e2e_geoscience/run.py",
+      "bytes": 242941,
+      "sha256": "sha256:3be92fc589ca62ce993d64a24dcc4e8c12f3fd4f778beb873f610e803c12a0b5"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "9bc5d896f25cd2d24961d718127d11a5a78be0fe",
+      "path": "scicert/evidence/e2e_pipeline.py",
+      "bytes": 160030,
+      "sha256": "sha256:fb0c0181762b50c07ab41fad132a9671abc0b4b1e8afcf76d066874a23764c3d"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "9bc5d896f25cd2d24961d718127d11a5a78be0fe",
+      "path": "scicert/evidence/e2e_fem_publication.py",
+      "bytes": 26249,
+      "sha256": "sha256:313d36c7f0d9e262174c9dcb0e4b8d9e531552bcbac6bf13a9e95ee47017cd2c"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "9bc5d896f25cd2d24961d718127d11a5a78be0fe",
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/E2E-SOLVER-FEM-PUBLISH-INPUTS-captured-numerical-original-partial.json",
+      "bytes": 5845,
+      "sha256": "sha256:a46c17136b881bd35603f87a4e980fc1b35a33cf98937ab186f5da9ed0bedb0e"
+    }
+  ],
+  "binding": {
+    "pre_native_capture_format": "scicert-w48-controlled-study-pre-native-capture/1",
+    "current_selection_format": "scicert-e2e-solver-fem-capture-selection/2",
+    "historical_selection_format": "scicert-e2e-solver-fem-capture-selection/1",
+    "publication_format": "scicert-e2e-solver-fem-original-publication/1",
+    "capture_marker_field": "solver_fem_numerical_result",
+    "captured_member_path": "report/numerical_result.json",
+    "scope": [
+      "Require the exact direct path, integer byte count, and digest from the selected capture to match the publication numerical_result role before reopening that role.",
+      "Preserve the selected capture format and source commit in captured preparations. Retain the exact direct marker in the current result after checking capture, inverse originals, and the selected report.",
+      "Allow the archived selector to stage historical evidence. Check any direct marker it carries and omit direct provenance credit for the historical selector.",
+      "Reject a historical capture selection when requesting bundled proof replay before opening the proof environment. Keep standalone original publications scoped to their existing independent route."
+    ]
+  },
+  "observed_checks": {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_scicert_solver_fem_publication.py"
+    ],
+    "result": "26 GeoLean transport controls passed.",
+    "controlled_scope": "Archived numerical fixtures and locally constructed capture metadata only. The controls exercise the exact current marker, missing and changed roles, legacy staging, and the legacy proof-bundle gate. Compiler execution seams in existing runner controls are replaced by controlled artifacts."
+  },
+  "remaining": [
+    "Obtain the current independently selected installed SciCert publication and the direct original capture after IMPLEMENTATION-READY.",
+    "Bind the approved GeoLean environment and applicable GL-W41-A01 and GL-W42-A03 handoffs, run the exact proof, and retain the independent signed result.",
+    "Deliver the dated claim and proof originals to GEOLEAN-IN-E2E-SOLVER-FEM. Scientific qualification remains a separate evidence obligation."
+  ]
+}
