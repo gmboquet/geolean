@@ -1,0 +1,17 @@
+{
+  "format": "scicert-moving-box-exchange-schedule-request/1",
+  "source_grid": "sha256:5a9fa1d77d388c4250245c4f0829f63b34fb6e310dd617c0245375a887f74b33",
+  "destination_grid": "sha256:b5dcd664f115205e481051414c7b4f35bc793b4a2a13774e44d2e9dc3e47d3f2",
+  "macro_knots_s": [
+    "0/1",
+    "1/2",
+    "1/1"
+  ],
+  "exchange_knots_s": [
+    "0/1",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1/1"
+  ]
+}

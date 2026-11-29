@@ -1,0 +1,54 @@
+{
+  "format": "scicert-moving-cartesian-grid/1",
+  "axes": [
+    "x",
+    "y"
+  ],
+  "frame": "sha256:0d764f010c9623b7db6f47d62fd799c613c042284e8ef5a274cbb1e0e662ee12",
+  "time_datum": "sha256:efa965d2291a5318b62c17dab52f20cba933b5fb0989698647c8b86360121682",
+  "space_unit": "m",
+  "time_unit": "s",
+  "motion": "piecewise-affine-cartesian-edges",
+  "cells": [
+    [
+      "left",
+      "right"
+    ]
+  ],
+  "times": [
+    "0/1",
+    "1/2",
+    "1/1"
+  ],
+  "x_edges": [
+    [
+      "0/1",
+      "1/2",
+      "1/1"
+    ],
+    [
+      "0/1",
+      "1/2",
+      "1/1"
+    ],
+    [
+      "0/1",
+      "1/2",
+      "1/1"
+    ]
+  ],
+  "y_edges": [
+    [
+      "0/1",
+      "1/1"
+    ],
+    [
+      "0/1",
+      "1/1"
+    ],
+    [
+      "0/1",
+      "1/1"
+    ]
+  ]
+}

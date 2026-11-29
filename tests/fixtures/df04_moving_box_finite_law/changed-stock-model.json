@@ -1,0 +1,19 @@
+{
+  "format": "scicert-moving-box-stock-model/1",
+  "opening_stocks_kg": {
+    "left": "4/1",
+    "right": "6/1"
+  },
+  "opening_error_radii_kg": {
+    "left": "1/10",
+    "right": "1/10"
+  },
+  "exchange_error_radius_kg": "1/100",
+  "events": [
+    {
+      "time_s": "1/2",
+      "signed_left_to_right_kg": "1/4",
+      "error_radius_kg": "1/20"
+    }
+  ]
+}
