@@ -70,11 +70,20 @@
         "sha256": "sha256:104bde983113f7e5186ffc5e594301fd9105e3b895b3431c0fab7398c77cae21"
       },
       "result": "Lean accepted all five named audits. Each audit reported only propext, Classical.choice and Quot.sound."
+    },
+    {
+      "scope": "GeoLean owned compiler proof source over archived example bytes",
+      "fixture": "SciCert release/parallel-runs/PP02/2026-11-20-geolean-coupled-solver-replay",
+      "generated_input": {
+        "bytes": 26027,
+        "sha256": "sha256:b554fba62a637137be738c03bbea4d8e24d15d53a783bb9a68b4ac8b4063c62f"
+      },
+      "result": "Lean accepted all five named audits and checked the full 1,323-step execution with 54 positioned events. Each audit used only the allowed axiom set propext, Classical.choice and Quot.sound."
     }
   ],
   "remaining": [
     "Obtain the current exact installed W39-LANG02 and W39-LANG03 original publications after SciCert IMPLEMENTATION-READY.",
-    "Generate and check each current proof input with the selected GeoLean environment. The compiler publication still needs kernel execution.",
+    "Generate and check each current proof input with the selected GeoLean environment and exact installed publication.",
     "Bind the current GL-W06-HANDOFF and GL-W07-A01-HANDOFF premises, all requested import and audit originals, and the independent signatures.",
     "Return each completed proof to its SciCert GEOLEAN-IN task."
   ]
