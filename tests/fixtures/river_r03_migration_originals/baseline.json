@@ -1,0 +1,1 @@
+{"acquired_s":[1,2],"available_s":8,"chart_sha256":"sha256:7007f21ffa262574b4787fb2d0ae5162e74e88574e85b98ca9b78e622b8e6f95","format":"scicert-river-r03-migration-survey/1","gate_station_radius_m":{"bend":"1/4","upstream":null},"lines_m":[[["2/1","-1/1"],["2/1","1/1"]]],"origin_sha256s":["sha256:76f50fef4b000594ffda41d1b04c9dcb21cad7d97539c6cedf77e63cbf48eddf"]}

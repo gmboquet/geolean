@@ -1,0 +1,32 @@
+'GeoLean.RiverFormation.R03.MigrationPolyline.segment_crossing_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationPolyline.segment_crossing_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationPolyline.collinear_segment_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationPolyline.nontransverse_vertex_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationPolyline.segment_in_roster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationPolyline.vertex_in_roster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationPolyline.station_exact' depends on axioms: [propext, Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationPolyline.selected_segment_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationOriginals.original_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'riverR03_migrationReplaysEveryOriginalGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_migrationDoesNotSelectOneOfTwoOriginalStations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_migrationRejectsReservedForecastMaterialAndForeignOriginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'riverR03_migrationBlocksCollinearityTangencyAndOpenLineEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_migrationIgnoresContactsOutsideTheFiniteGate' depends on axioms: [propext, Classical.choice, Quot.sound]
