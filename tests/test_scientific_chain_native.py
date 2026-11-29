@@ -7,10 +7,18 @@ import pytest
 
 from geolean.core.budget import Budget
 from geolean.core.codec import canonical, raw_digest
+from geolean.core.lean_audit import audit
 from geolean.core import scientific_chain_native as native
 
 
 FIXTURES = Path(__file__).parent / "fixtures" / "w48_scientific_chain"
+INPUT_THEOREMS = (
+    "ScientificChainInput.originalsAndReplaySoundness",
+    "ScientificChainInput.coupledPhysicsFromOriginals",
+    "ScientificChainInput.datedChronologyFromOriginals",
+    "ScientificChainInput.fossilObservationsFromOriginals",
+    "ScientificChainInput.historicalIdentificationFromOriginals",
+)
 
 
 def descriptor(original):
@@ -78,6 +86,8 @@ open ScientificChainInput GeoLean.Proof.ScientificChainMeasurements in
         generated.write_text(rendered)
         completed = subprocess.run([compiler, generated], capture_output=True, text=True, timeout=90)
         assert completed.returncode == 0, completed.stdout + completed.stderr
+        audits = audit(completed.stdout, INPUT_THEOREMS)
+        assert all(check["passed"] for check in audits.values()), audits
         if acquisitions_only:
             receipt = next(line for line in completed.stdout.splitlines() if line.startswith("GEOLEAN_ACQUISITIONS="))
             return receipt == "GEOLEAN_ACQUISITIONS=true"

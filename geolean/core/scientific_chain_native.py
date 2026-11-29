@@ -13,9 +13,17 @@ from .owned_kernel import check_owned_source
 MODULE = "GeoLean.Proof.ScientificChainReplay"
 _NAMESPACE = "ScientificChainInput"
 _THEOREM = _NAMESPACE + ".originalsAndReplaySoundness"
+_ROLE_THEOREMS = (
+    ("coupledPhysicsFromOriginals", "CoupledPhysicsFromOriginals"),
+    ("datedChronologyFromOriginals", "DatedChronologyFromOriginals"),
+    ("fossilObservationsFromOriginals", "FossilObservationsFromOriginals"),
+    ("historicalIdentificationFromOriginals", "HistoricalIdentificationFromOriginals"),
+)
+_INPUT_THEOREMS = (_THEOREM, *(_NAMESPACE + "." + theorem for theorem, _ in _ROLE_THEOREMS))
 _METHODS = (
     MODULE + ".Replayed.original_identity",
     MODULE + ".Replayed.report_premises",
+    "GeoLean.Proof.ScientificChainSource.CheckedForcing.source_meaning",
     "GeoLean.Proof.ScientificChainSource.CheckedAffinePhysics.source_meaning",
     "GeoLean.Dynamics.ScientificChainAffineSchedule.Checked.encloses",
     "GeoLean.Dynamics.AffineForcingWindow.encloseWindow_contains_actual",
@@ -27,7 +35,12 @@ _METHODS = (
     "GeoLean.Proof.ScientificChainContinuousAge.affine_density_mass_integral",
     "GeoLean.Proof.ScientificChainDiscriminators.readRoster_matches",
     "GeoLean.Proof.ScientificChainDiscriminators.condition_preserves",
+    "GeoLean.Proof.ScientificChainSource.CheckedChronology.source_meaning",
+    "GeoLean.Proof.ScientificChainSource.CheckedCalibration.source_meaning",
+    "GeoLean.Proof.ScientificChainSource.CheckedFossil.source_meaning",
     "GeoLean.Proof.ScientificChainSource.CheckedFossilStudy.source_meaning",
+    "GeoLean.Proof.ScientificChainSource.CheckedHistorical.source_meaning",
+    "GeoLean.Proof.ScientificChainSource.CheckedWorlds.source_meaning",
     "GeoLean.Proof.ScientificChainMeasurements.CheckedAcquisitions.source_meaning",
 )
 _ROLES = ("source", "request", "physics")
@@ -187,9 +200,16 @@ theorem originalsAndReplaySoundness :
   intro result exactResult
   exact ⟨by simp only [projection, exactResult, Option.map_some], result.original_identity⟩
 #print axioms originalsAndReplaySoundness
-#eval IO.println ("{_REPORT_PREFIX}" ++ (projection.getD Json.null).compress)
 """)
-    parts.append(f"end {_NAMESPACE}\n")
+    for theorem, predicate in _ROLE_THEOREMS:
+        parts.append(f"""
+theorem {theorem} :
+    ∀ result, replayed = some result → projection = some result.report ∧ result.{predicate} := by
+  intro result exactResult
+  exact ⟨by simp only [projection, exactResult, Option.map_some], result.{theorem}⟩
+#print axioms {theorem}
+""")
+    parts.append(f'#eval IO.println ("{_REPORT_PREFIX}" ++ (projection.getD Json.null).compress)\nend {_NAMESPACE}\n')
     generated = "".join(parts)
     require(len(generated.encode("utf-8")) <= min(_SOURCE_LIMIT, limits.bytes), "KERNEL_SOURCE_BYTE_LIMIT")
     budget.tick()
@@ -201,7 +221,7 @@ def replay(source, request, physics, attachments, expected, installation, proof_
     budget = budget or Budget()
     generated, measured = render_source(source, request, physics, attachments, expected, budget=budget, refusal=refusal)
     evidence = check_owned_source(
-        installation, [MODULE, wire_document_native.MODULE], _METHODS, [_THEOREM],
+        installation, [MODULE, wire_document_native.MODULE], _METHODS, _INPUT_THEOREMS,
         generated, proof_source, budget, helpers=(Path(__file__), Path(wire_document_native.__file__)),
         source_limit=min(_SOURCE_LIMIT, budget.limits.bytes),
     )
