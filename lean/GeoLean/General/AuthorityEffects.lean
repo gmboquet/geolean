@@ -774,7 +774,7 @@ inductive PilotMethodFamily where
   | reactiveTransport | mechanicsFractureExcavation | basinEvolution | geophysical
   | learnedModel | combustionFront | spotting | speciesToxinEcology
   | morphodynamics | networkEvolution | petroleumGeneration | petroleumMigration
-  | petroleumFormation
+  | petroleumFormation | stratigraphicChronology | climateEnergyBalance
   deriving DecidableEq
 
 /-- The approved regime, domain, closures and assumptions are original-source identities. -/
