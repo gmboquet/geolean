@@ -1,0 +1,150 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-12",
+  "status": "COMPLETE_SCOPED_TOPOLOGY_SIGNING_AND_TRANSPORT",
+  "source_parent": "24c19a97d8ee216023566aebd1f516b999b42cbc",
+  "depends_on": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-11-topology-measured-replay.json",
+    "bytes": 11856,
+    "sha256": "sha256:8be26e1120e6212ddf93b2ce0b5b303d850eb5a5d0664587a033fc985e5dc451",
+    "revision": "24c19a97d8ee216023566aebd1f516b999b42cbc"
+  },
+  "scope": [
+    "Before accepting a signed observation, verify the independently selected replay request, concrete report, compiler/import selection, deterministic proof preparation, exact dated closure and named audits.",
+    "Require a distinct enrollment choice for each commitment, observation and review signature. Enforce the chronological order and preserve the original detached bytes and SciCert selection.",
+    "The transport reopens the completed controlled replay and copies the selected original publication, exact proof, binary encoding sidecar, compiler and loaded GeoLean sources and objects to the content-addressed intake store."
+  ],
+  "source": [
+    {
+      "path": "tools/prepare_scicert_river_r03_signed_return.py",
+      "bytes": 23677,
+      "sha256": "sha256:25d0f68f7869b0d4332786a3123aa47770c657b2d84740a102cd2613d29f399c"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_topology_signed_return.py",
+      "bytes": 9607,
+      "sha256": "sha256:bba285f1098e3db9d3e3437ce8ec9cfa3cad02f62c28b312ac27ebbaa6741628"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_intake.py",
+      "bytes": 11359,
+      "sha256": "sha256:5aaffd1539d94f42ee93048b1bfbdc1c3f10c6db84b3466c75f188caad933837"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_topology_intake.py",
+      "bytes": 7033,
+      "sha256": "sha256:19ce28310be7db25aba8006c7298e9910923402747e3997ea8c6e85796417f09"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_topology_signed_return.py",
+      "bytes": 9297,
+      "sha256": "sha256:74eab3ac617f6dbb5a61650f64bddbcabb2de12b2b846f38873ff6915d440abb"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_topology_intake.py",
+      "bytes": 10921,
+      "sha256": "sha256:1038d49d319c1d292a347ba8b06b35ef2cf11cceac7c6a4e2236be0239b8524e"
+    }
+  ],
+  "scicert_consumer": {
+    "path": "scicert/evidence/pilot_river_r03_topology_geolean.py",
+    "bytes": 12103,
+    "sha256": "sha256:95b70ffc9053b1924c15b4c993f5eadd435b1d9710551a32a7a78160a2ce11f5",
+    "repository": "SciCert",
+    "revision": "7ca1d08c92b41e7fc8e629092e85c602386756d5",
+    "selector": "review_return"
+  },
+  "controlled_signing": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-12-topology-signing-partial.json",
+    "bytes": 4943,
+    "sha256": "sha256:61ef69c08af46b3e74ec87a8cd7527f05908c40819f118d42f76558ea66d6f4c",
+    "source_checkpoint": "fdf334b88be82f7aa02f34d95b82519476bab80d"
+  },
+  "controlled_transport": {
+    "receipt": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-12-topology-controlled-transport.json",
+      "bytes": 12746,
+      "sha256": "sha256:1cae05be8d9a4e1a61cd8eb12f8e4e5abbb489c9dd128be6a4964d421dbacf34"
+    },
+    "local_original_store": "/private/tmp/geolean-r03-topology-signed-transport.bxNBFw/intake/store",
+    "source_selection": {
+      "path": "/private/tmp/geolean-r03-topology-signed-transport.bxNBFw/intake/return-selection.json",
+      "bytes": 905,
+      "sha256": "sha256:7466a64cee8573ebc633ce8ce490d13535b4b3c2d25adcd3476c9a305b5f35da"
+    },
+    "report_sha256": "sha256:1dd69d21755acb149bc83ce249354361231d77c1eaa3199791786cd398cd2742",
+    "publication_sha256": "sha256:8a46390700b869acad04bf55794f27d51bb476e957ed4c433609dde5c0bde8e8",
+    "comparison_status": "SUPPORTED",
+    "attachment_count": 134,
+    "attachment_bytes": 46634780,
+    "loaded_geolean_imports": 42,
+    "retained_binary_sidecars": 1,
+    "verified": "Reopened every stored attachment and confirmed its selected length and SHA-256. The GeoLean and SciCert store implementations agree on digest-keyed attachment paths.",
+    "authority": "The replay used the retained measured environment and controlled dated topology fixture. Detached signature controls use distinct fixture keys. No field approval or SciCert intake authority is credited."
+  },
+  "commands": {
+    "transport_argv": [
+      "python3",
+      "-B",
+      "-m",
+      "tools.prepare_scicert_river_r03_topology_intake",
+      "/private/tmp/geolean-river-r03-topology-signing-controls/test_topology_signed_return_us0/signed-return",
+      "--selection-sha256",
+      "sha256:7466a64cee8573ebc633ce8ce490d13535b4b3c2d25adcd3476c9a305b5f35da",
+      "--replay",
+      "/private/tmp/geolean-river-r03-topology-measured-controls/test_topology_runner_measures_0/replayed",
+      "--publication",
+      "/private/tmp/geolean-river-r03-topology-measured-controls/test_topology_runner_measures_0/publication",
+      "--environment",
+      "/private/tmp/geolean-r03-topology-bundle/data",
+      "--runner-original",
+      "tools/replay_scicert_river_r03_topology_publication.py",
+      "--output",
+      "/private/tmp/geolean-r03-topology-signed-transport.bxNBFw/intake"
+    ],
+    "signing_checks": "Eight topology controls and 17 migration regression controls passed.",
+    "transport_checks": "Eight topology controls, including the retained measured replay, and eight existing migration transport controls passed.",
+    "transport_fixture_argv": [
+      "python3",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_scicert_river_r03_topology_intake.py",
+      "tests/test_scicert_river_r03_intake.py::test_river_r03_transport_retains_only_exact_intake_closure"
+    ],
+    "transport_fixture_environment": {
+      "GEOLEAN_TEST_RIVER_R03_TOPOLOGY_SIGNING_REPLAY": "/private/tmp/geolean-river-r03-topology-measured-controls/test_topology_runner_measures_0/replayed",
+      "GEOLEAN_TEST_RIVER_R03_TOPOLOGY_REPLAY_ENVIRONMENT": "/private/tmp/geolean-r03-topology-bundle"
+    }
+  },
+  "deferred_scicert_intake": {
+    "state": "NOT_RUN",
+    "gate": "IMPLEMENTATION-READY",
+    "task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+    "argv": [
+      "scicert-river-r03-geolean-topology-intake",
+      "--selection",
+      "<independently-signed-return-selection>",
+      "--selection-sha256",
+      "<selection-pin>",
+      "--trust",
+      "<current-trust-original>",
+      "--trust-sha256",
+      "<trust-pin>",
+      "--original-store",
+      "<original-store>",
+      "--evaluation-time",
+      "<unix-seconds>",
+      "--max-age",
+      "<seconds>",
+      "--output",
+      "<new-scoped-receipt>"
+    ]
+  },
+  "remaining": [
+    "Obtain the actual adopted candidate, real prospective issue and independently released repeat survey, and corresponding upstream GL-W38-PIL01, GL-W48-PIL01 and GL-W51-PIL01 proofs. Build or select the auditable transformation from raw survey geometry to the original edge-state measurements.",
+    "Select the actual formal request and obtain independently enrolled approvals for that measured replay. The controlled package supplies neither real custody nor field qualification.",
+    "Run actual authorized SciCert intake and its remaining candidate validation behind IMPLEMENTATION-READY. Keep the base request binding and handoff open until that evidence exists."
+  ]
+}
