@@ -47,6 +47,7 @@ import GeoLean.General.TemporalAverageSource
 import GeoLean.Scientific.TemporalSupport
 import GeoLean.Scientific.ChronologyTargetReplay
 import GeoLean.Scientific.VariationalTargetSource
+import GeoLean.Scientific.VariationalObservedTarget
 import GeoLean.Scientific.VariationalTransportSource
 import GeoLean.Scientific.NormSource
 import GeoLean.General.SolverCertificates
