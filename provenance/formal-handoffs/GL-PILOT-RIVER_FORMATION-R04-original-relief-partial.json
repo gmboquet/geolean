@@ -1,0 +1,244 @@
+{
+  "format": "geolean-formal-task-progress/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R04-BIND-REQUEST",
+  "status": "PARTIAL_ORIGINAL_BYTE_RELIEF_REPLAY_CHECKED",
+  "handoff_task": "GL-PILOT-RIVER_FORMATION-R04-HANDOFF",
+  "scicert_request_task": "PROOF-REQUEST-PILOT-RIVER_FORMATION-R04",
+  "scicert_witness_task": "PILOT-RIVER_FORMATION-R04-WITNESS",
+  "scicert_intake_task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R04",
+  "scicert_inputs": [
+    {
+      "repository": "SciCert",
+      "revision": "2e569b897d61e2a802ff75e296661fda4d209b35",
+      "path": "release/pilot-runs/river_formation/delivery/PROOF-REQUEST-PILOT-RIVER_FORMATION-R04.json",
+      "bytes": 7593,
+      "sha256": "sha256:622c5908cd2a5f616810bea16c8f867a7b4017d189773d7ab59b6402e500b921"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "2e569b897d61e2a802ff75e296661fda4d209b35",
+      "path": "scicert/evidence/pilot_river_r04_publication.py",
+      "bytes": 8908,
+      "sha256": "sha256:f9ec708133495a07f419fe6b5794f8edb864b95d0279b1bb73872a9f423233a8"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "2e569b897d61e2a802ff75e296661fda4d209b35",
+      "path": "scicert/evidence/pilot_river_r04_relief.py",
+      "bytes": 9692,
+      "sha256": "sha256:96c7ff3536718aa9b67fbdf379c7fcd05468b13caff6a7c09d21231859a80792"
+    }
+  ],
+  "original_roles": [
+    "relief_request",
+    "clock",
+    "history",
+    "accelerated_candidate",
+    "relief_report"
+  ],
+  "source": [
+    {
+      "path": "lean/GeoLean/RiverFormation/R04/IntegralContraction.lean",
+      "bytes": 7941,
+      "sha256": "sha256:9f44d1c39e6f44d82e80c57c38fb9084fe9892f639a7e3ca25dfca209b542f2e"
+    },
+    {
+      "path": "lean/GeoLean/RiverFormation/R04/ReliefStages.lean",
+      "bytes": 15261,
+      "sha256": "sha256:9dbd0463bbcf4b907aabdcd78fae3c68d57b5f46a11e9d6a9bad08d5756a8beb"
+    },
+    {
+      "path": "lean/GeoLean/RiverFormation/R04/ReliefHistory.lean",
+      "bytes": 9039,
+      "sha256": "sha256:140aaa1d8ba826631bc59a64af1c77b53895c9f39cc78dd204f6bb003abf2e8c"
+    },
+    {
+      "path": "lean/GeoLean/RiverFormation/R04/ReliefOriginals.lean",
+      "bytes": 16224,
+      "sha256": "sha256:c7a5efdd15955711a25dd0e668f341ce2d21dbe31115841f5bf5854d71b72dc8"
+    }
+  ],
+  "fixture": {
+    "driver": {
+      "path": "tests/lean/support/RiverR04ReliefOriginals.lean",
+      "bytes": 3896,
+      "sha256": "sha256:f942c6720a9a73065d8a6509e5d3324f30c3ed7b896c144911a45ae5d0514bbd"
+    },
+    "original_files": [
+      {
+        "path": "tests/fixtures/river_formation_r04_relief/candidate.json",
+        "bytes": 587,
+        "sha256": "sha256:0e6fcc9cfbb38ad1f1e5830434f60194dbe0a136d3ad349593102451a3b17c53"
+      },
+      {
+        "path": "tests/fixtures/river_formation_r04_relief/clock.json",
+        "bytes": 177,
+        "sha256": "sha256:73a19ef1bde7ceca9fd4d358c8851c0317ce411245df909b5c6b04839bcd24c5"
+      },
+      {
+        "path": "tests/fixtures/river_formation_r04_relief/history.json",
+        "bytes": 898,
+        "sha256": "sha256:11070fa3eacb491a987993cb999f55c2a547d07e0d6d64f5ecee63f052983691"
+      },
+      {
+        "path": "tests/fixtures/river_formation_r04_relief/invented-radius.json",
+        "bytes": 1770,
+        "sha256": "sha256:b8b3de7cc4ed7e55b690ef73ec40faa4008304e5438eabe379fa19aff49d9a58"
+      },
+      {
+        "path": "tests/fixtures/river_formation_r04_relief/promoted-report.json",
+        "bytes": 1760,
+        "sha256": "sha256:cd760c64992ae995eb834f720191d5346c388f4cd1814891057b9882b98ff111"
+      },
+      {
+        "path": "tests/fixtures/river_formation_r04_relief/report.json",
+        "bytes": 1761,
+        "sha256": "sha256:c62f5b6448ce2de0a10ddfcee78da5ff106b556ecddbb7b8a80b997c5f550e26"
+      },
+      {
+        "path": "tests/fixtures/river_formation_r04_relief/request.json",
+        "bytes": 357,
+        "sha256": "sha256:2d86e5f4ce7adf4281ebf195439d31fe3fd1158db8a391f3eb325c464235d1f4"
+      },
+      {
+        "path": "tests/fixtures/river_formation_r04_relief/wrong-morphology-candidate.json",
+        "bytes": 587,
+        "sha256": "sha256:345848db9c03179e291d086e7eddb691e6ee0cfc1b2dd4f68a7fd61cdad88e87"
+      },
+      {
+        "path": "tests/fixtures/river_formation_r04_relief/wrong-morphology-request.json",
+        "bytes": 357,
+        "sha256": "sha256:df59451aff76c6ebd635f411a78517a7853e15060e799000e5c6b2c5e5791359"
+      }
+    ]
+  },
+  "observation": {
+    "scope": "Standalone controlled original JSON fixtures on Darwin arm64. The host digest measurement and approved artifact selection remain premises.",
+    "lean": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "version": "4.24.0",
+      "platform": "darwin-arm64"
+    },
+    "mathlib_locked_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "exit_status": 0,
+    "commands": [
+      [
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "<build>/GeoLean/RiverFormation/R04/IntegralContraction.olean",
+        "lean/GeoLean/RiverFormation/R04/IntegralContraction.lean"
+      ],
+      [
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "<build>/GeoLean/RiverFormation/R04/ReliefStages.olean",
+        "lean/GeoLean/RiverFormation/R04/ReliefStages.lean"
+      ],
+      [
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "<build>/GeoLean/RiverFormation/R04/ReliefHistory.olean",
+        "lean/GeoLean/RiverFormation/R04/ReliefHistory.lean"
+      ],
+      [
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "<build>/GeoLean/RiverFormation/R04/ReliefOriginals.olean",
+        "lean/GeoLean/RiverFormation/R04/ReliefOriginals.lean"
+      ],
+      [
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "tests/lean/support/RiverR04ReliefOriginals.lean"
+      ]
+    ],
+    "objects": {
+      "IntegralContraction": {
+        "bytes": 252704,
+        "sha256": "sha256:e4aa624a1679bf56e45cc953fa0ae70b448275fb7479140d2fcd0f363e7b1777"
+      },
+      "ReliefStages": {
+        "bytes": 1090392,
+        "sha256": "sha256:7b2016449f8d0b67cc58e4da3b675a6637481a77a21341f2bab5720f15308e94"
+      },
+      "ReliefHistory": {
+        "bytes": 1069120,
+        "sha256": "sha256:935f08837ca98c0bbdd3102dd60d6f0dd6acd16b0188d948ed916d3e6178fbd1"
+      },
+      "ReliefOriginals": {
+        "bytes": 1433528,
+        "sha256": "sha256:f480d9eb3f3621715235932f1c544d37f489b62a2930e9711f73020c3f802d0a"
+      }
+    },
+    "wire_objects": {
+      "Fields": {
+        "bytes": 263752,
+        "sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9"
+      },
+      "Graph/EnvelopeTypes": {
+        "bytes": 734984,
+        "sha256": "sha256:324f14f85156250a38ba172e0378646e5b496e42240381826271e93213c1b038"
+      }
+    },
+    "axiom_stdout": {
+      "bytes": 710,
+      "sha256": "sha256:23e99ca2ec1f8c70d9b14eb79c29ea0c1ba3408a7b17050d24b38226b095e5da"
+    },
+    "named_axioms": {
+      "GeoLean.RiverFormation.R04.ReliefOriginals.Checked.inputByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R04.ReliefOriginals.Checked.reportByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R04.ReliefOriginals.Checked.encloses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR04_matches_original_radius_and_adverse_decision": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR04_matches_original_dated_action": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR04_refuses_reselected_morphology_and_claims": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "expected_controls": [
+      "The selected original uncertainty report retains terminal radius 103/40 m, an OPEN accuracy decision, the dated action, and separate uplift, base level, climate and engineering terms.",
+      "The reselected wrong morphology duration rejects during input decoding. A reselected narrowed report rejects on calculation. A fabricated field qualification rejects during report decoding. An unselected replacement rejects on original identity."
+    ]
+  },
+  "remaining": [
+    "Obtain the actual adopted and witnessed SciCert publication, authenticated independently measured digest and candidate inventory, and matching formal upstream handoffs GL-W38-PIL01, GL-W48-PIL01 and GL-W51-PIL01.",
+    "Bind that publication to the exact declared field model and target, approved runtime and detached authorities. Execute its original documents, preserve the scoped replay result and provide the signed return.",
+    "The theorem requires an admitted initial state and physical trace satisfying the adopted forcing bands and jumps. Field coverage and model applicability require original independent evidence."
+  ]
+}
