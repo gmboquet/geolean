@@ -6,7 +6,7 @@
   "scicert_sources": [
     {
       "repository": "SciCert",
-      "revision": "8b61af35b47499d09762e81ad954efdb3521d2f6",
+      "revision": "54d639ba2ffdd58fa96eabbde3da8925e9043efb",
       "path": "release/pilot-runs/oil/delivery/PROOF-REQUEST-PILOT-OIL-R03.json",
       "bytes": 7028,
       "sha256": "sha256:cc9213782e5f19bf3e1a34c243c10dcc2006860bad87a42a9b6bcdea9679308c"
@@ -20,21 +20,28 @@
     },
     {
       "repository": "SciCert",
-      "revision": "8b61af35b47499d09762e81ad954efdb3521d2f6",
+      "revision": "54d639ba2ffdd58fa96eabbde3da8925e9043efb",
+      "path": "examples/pilots/oil/delivery/well_controls_r03.py",
+      "bytes": 327,
+      "sha256": "sha256:5cd84d0d750863ed635e0273dd59be9c53069fc3a8b7675665b73765a58a8fa3"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "54d639ba2ffdd58fa96eabbde3da8925e9043efb",
       "path": "scicert/evidence/pilot_oil_r03_projection.py",
       "bytes": 8565,
       "sha256": "sha256:280505a3c8d98834ecbb76e09b8c134fad74c7b9ed7fe16490d7d4b6aa02f4f5"
     },
     {
       "repository": "SciCert",
-      "revision": "8b61af35b47499d09762e81ad954efdb3521d2f6",
+      "revision": "54d639ba2ffdd58fa96eabbde3da8925e9043efb",
       "path": "scicert/evidence/pilot_oil_r03_publication.py",
       "bytes": 9736,
       "sha256": "sha256:ef849b1a7278d2f0427d4546f3e2319ca8456846147d8837c8ecd629bddcd900"
     },
     {
       "repository": "SciCert",
-      "revision": "8b61af35b47499d09762e81ad954efdb3521d2f6",
+      "revision": "54d639ba2ffdd58fa96eabbde3da8925e9043efb",
       "path": "release/parallel-runs/PP10/2026-11-25-controlled-study/W52-PIL02-READY-oil-r03-original-publication-partial.json",
       "bytes": 6431,
       "sha256": "sha256:296d5fb1b6778456901a247b940204d169728ddf8b382bce64d7622ee93a4b29"
@@ -100,7 +107,8 @@
       "projection": "scicert-oil-r03-well-controls-result/1"
     },
     "custody": "The host authenticates the exact registered request, selected candidate, original digests, model and calibration. The kernel independently decodes five exact byte objects and checks registered identities, exact basis, ordered covered stages and bins, and original surface control mode.",
-    "scope": "The conditional interval proofs use actual bin means separately supplied within each original phase band. They prove stage volume, oil mean and scheduled residual bounds, then full interval subtraction for changed-minus-baseline phase volumes. Causality, instantaneous behavior, field applicability and independent observation remain external."
+    "scope": "The conditional interval proofs use actual bin means separately supplied within each original phase band. They prove stage volume, oil mean and scheduled residual bounds, then full interval subtraction for changed-minus-baseline phase volumes. Causality, instantaneous behavior, field applicability and independent observation remain external.",
+    "registered_evaluator": "The request pins the historical evaluator bytes under examples/pilots/oil/delivery/well_controls_r03.py. The integrated evaluator preserves those exact bytes under scicert/evidence/pilot_oil_r03_projection.py. The example path at the integrated revision contains the forwarding entry point."
   },
   "observed_checks": {
     "compiler": "Lean 4.24.0 from the archived Darwin arm64 toolchain",
