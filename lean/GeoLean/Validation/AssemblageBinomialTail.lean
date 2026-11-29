@@ -224,6 +224,21 @@ theorem upperTail_monotone_probability (trials cutoff : ℕ) {lowSuccess lowFail
     upperTail_scale _ _ _ _ lowPositive] at monotone
   exact monotone
 
+/-- Compute the audited numerator from factorials, avoiding the branching
+    Pascal recursion when the kernel evaluates a concrete retained roster. -/
+def upperTailNumeratorFactorial (trials cutoff success failure : ℕ) : ℕ :=
+  let numerator := trials.factorial
+  ∑ k ∈ (Finset.range (trials + 1)).filter (cutoff ≤ ·),
+    success ^ k * failure ^ (trials - k) * (numerator / (k.factorial * (trials - k).factorial))
+
+theorem upperTailNumeratorFactorial_eq (trials cutoff success failure : ℕ) :
+    upperTailNumeratorFactorial trials cutoff success failure = upperTailNumerator trials cutoff success failure := by
+  unfold upperTailNumeratorFactorial upperTailNumerator
+  apply Finset.sum_congr rfl
+  intro k present
+  have within : k ≤ trials := Nat.lt_succ_iff.mp (Finset.mem_range.mp (Finset.mem_filter.mp present).1)
+  rw [binomialMass, Nat.choose_eq_factorial_div_factorial within]
+
 #print axioms upperTailNumerator_zeroCutoff
 #print axioms upperTailNumerator_le_total
 #print axioms upperTailAtMost_exact
@@ -234,5 +249,6 @@ theorem upperTail_monotone_probability (trials cutoff : ℕ) {lowSuccess lowFail
 #print axioms upperTail_monotone_success
 #print axioms upperTail_scale
 #print axioms upperTail_monotone_probability
+#print axioms upperTailNumeratorFactorial_eq
 
 end GeoLean.Validation.AssemblageObservation

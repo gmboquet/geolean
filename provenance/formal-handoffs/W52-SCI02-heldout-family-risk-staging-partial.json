@@ -1,0 +1,169 @@
+{
+  "format": "geolean-formal-development-handoff/1",
+  "task_id": "W52-SCI02-READY",
+  "phase": "implement",
+  "state": "PARTIAL_OWNED_ORIGINAL_FAMILY_RISK_SOURCE_AND_CONTROLS",
+  "source_parent": "8cde52cb5f9da739bed9a43dd6c7c75c6719199d",
+  "upstream": {
+    "repository": "SciCert",
+    "publication_revision": "da5da8180",
+    "supporting_intake": "GEOLEAN-IN-W44-SCI01",
+    "publication_source": "scicert/evidence/earth_study_release.py",
+    "claim_source": "scicert/evidence/earth_heldout_comparison.py"
+  },
+  "source": [
+    {
+      "path": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+      "bytes": 14182,
+      "sha256": "sha256:5615cfc9e8b542de4de24170bd5a1fa425857ca504c45d5955233de6a156a503"
+    },
+    {
+      "path": "tools/prepare_scicert_heldout_family_risk.py",
+      "bytes": 13184,
+      "sha256": "sha256:2ef30bc424ed192e285cc2e928e52927fe83503720e6376c6181f7cbfdc50a5b"
+    },
+    {
+      "path": "tests/test_heldout_family_risk_publication.py",
+      "bytes": 6998,
+      "sha256": "sha256:6dbda9adaa93e436258b880e49bdbb73ada2cc25fc684ca2fa907cafd9122bc2"
+    }
+  ],
+  "manifest": "w52-heldout-family-risk-proof-inputs.json",
+  "proof_request_format": "geolean-w52-heldout-family-risk-request/1",
+  "preparation_format": "geolean-w52-heldout-family-risk-preparation/1",
+  "scope": "CONDITIONAL_FIXED_SIZE_BINOMIAL_LAW",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "tools.prepare_scicert_heldout_family_risk",
+    "--publication",
+    "<selected-manifest>",
+    "--publication-sha256",
+    "<selected-publication-pin>",
+    "--request-sha256",
+    "<selected-request-pin>",
+    "--case",
+    "<selected-case>",
+    "--candidate-source-sha256",
+    "<selected-source-pin>",
+    "--checker-sha256",
+    "<selected-checker-pin>",
+    "--registry-sha256",
+    "<selected-registry-pin>",
+    "--output",
+    "<fresh-owned-stage>"
+  ],
+  "kernel_command": [
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "HeldoutFamilyRisk.olean",
+    "./HeldoutFamilyRisk.lean"
+  ],
+  "wire_limits": {
+    "bytes": 32768,
+    "depth": 8,
+    "nodes": 2048,
+    "stringChars": 128
+  },
+  "native_claims": [
+    "GeoLean.Validation.HeldoutFamilyRisk.replay_original_projection",
+    "GeoLean.Validation.HeldoutFamilyRisk.replay_original_conditional_tail_bound",
+    "GeoLean.SciCertHeldoutFamilyRisk.exact_original_projection"
+  ],
+  "projection_material": "The wrapper proves original-byte decoding and finite roster validity separately, identifies the witness with replay, and confirms the exact projection. The factorial evaluation is proved equal to the audited binomial numerator.",
+  "limitations": [
+    "Preparation has kernel_checked and population_risk_established set to false. Proof compilation and independent signing have their own evidence.",
+    "The selected roster flags and sampling law come from SciCert admission. Observation decoding, case criteria, individual evidence custody, common independent sampling, and population qualification remain external.",
+    "The controlled full 256-family original staged successfully. Its kernel process was interrupted after 118.12 seconds at a reported maximum resident set of 60,884,123,648 bytes. No proof object was produced for that case."
+  ],
+  "observed_validation": {
+    "compiler": "Lean 4.24.0 archived Darwin arm64 compiler",
+    "host_controls_passed": 5,
+    "axioms_per_successful_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "factorial_audit": "GeoLean.Validation.AssemblageObservation.upperTailNumeratorFactorial_eq",
+    "controlled_compilations": [
+      {
+        "case": "support",
+        "publication_sha256": "sha256:1939a23cc375e304f67ea54d51aeae337d438bd8d875426614da34f0dc90f72f",
+        "proof_request_sha256": "sha256:efb497b21b611d8e8b580f759542b2491a64778e1b90b36419fd03d5500127b2",
+        "proof_request_bytes": 746,
+        "preparation_sha256": "sha256:92aefb27b7ba54015da4bcba65cccff322dd04e3ac51ef4e0d4cdc7ff25c8173",
+        "owned_proof_source_sha256": "sha256:940559ff27a514500a13a9e955102c993779ce5a127c7f4dab27771d7cb9eabf",
+        "proof_object_sha256": "sha256:983c461932fde584c9c8a46d4eed304e0a67c85e7b0f4c0687eae9ca439c2b4a",
+        "fixed_family_count": 2,
+        "candidate_success_count": 2,
+        "boundary_upper_tail": "1/4",
+        "threshold_supported": true,
+        "observed_compile_seconds": 2.48,
+        "maximum_resident_set_bytes": 2917515264,
+        "status": "KERNEL_CHECKED_CONTROLLED_INPUT"
+      },
+      {
+        "case": "unresolved",
+        "publication_sha256": "sha256:1093fe9e0727b25aa05145db39287c2f90430d6631c74b044cbcaa518d2d98af",
+        "proof_request_sha256": "sha256:9f0d948445bf2aef31ad1bb0f45a1e8938abe36bfa6243caf34cb094fd476ded",
+        "proof_request_bytes": 747,
+        "preparation_sha256": "sha256:da21c21fb04d0feac5b4cb2983260676ed8041d608960229f15034f91a4b64e3",
+        "owned_proof_source_sha256": "sha256:9e9e1ec3378265e0f63adf716ce3ff8bfde7496bd3a925a8eef1b13bb2d3a965",
+        "proof_object_sha256": "sha256:e2ded18d03e7d505595b8cb41c58286aa321dd4bef8c8853edd839dae240f4fa",
+        "fixed_family_count": 2,
+        "candidate_success_count": 1,
+        "boundary_upper_tail": "3/4",
+        "threshold_supported": false,
+        "observed_compile_seconds": 2.48,
+        "maximum_resident_set_bytes": 2918416384,
+        "status": "KERNEL_CHECKED_CONTROLLED_INPUT"
+      },
+      {
+        "case": "mixed-64",
+        "publication_sha256": "sha256:a084659cf4afaf3429e413f8c9a8ca792019e698c5968df61b8538274720f3d7",
+        "proof_request_sha256": "sha256:2e39af51495a32f01952f350d0d9887851efdfaff50edfd0e916276dd5c2aa00",
+        "proof_request_bytes": 8095,
+        "preparation_sha256": "sha256:6f605e9ac471b3efed0fad6a5244072182c2cda45c3108265f6f871b3b8e68d9",
+        "owned_proof_source_sha256": "sha256:7631eec3098090bbb3152f3eb41a5476ec30d813ae99d3ce138e7be1dce6b13f",
+        "proof_object_sha256": "sha256:4ffef3bbbc71c52ebf226689ea1e5df0dea79c6688d79f47d4a616ee60c6d406",
+        "fixed_family_count": 64,
+        "candidate_success_count": 32,
+        "boundary_upper_tail": "10139684107326071075/18446744073709551616",
+        "threshold_supported": false,
+        "observed_compile_seconds": 14.76,
+        "maximum_resident_set_bytes": 7049052160,
+        "status": "KERNEL_CHECKED_CONTROLLED_INPUT"
+      },
+      {
+        "case": "mixed-max",
+        "publication_sha256": "sha256:e7b513fd2fba5382685fc3a828ebd4700c6d76e1fbb811171b8c10116562ee80",
+        "proof_request_sha256": "sha256:bc049188aa5244d277ab35858066736d7f602e454b083b2bd8b4bd51b0f548a8",
+        "proof_request_bytes": 30848,
+        "preparation_sha256": "sha256:fe74c57c7b82df02d626d118951e595e63dec59e384eb10fd9d38fffaab0bce7",
+        "owned_proof_source_sha256": "sha256:0741ec88bec0b112f43142c11466243985013ca5612dfa43b3d5ed0a14af1ce9",
+        "proof_object_sha256": null,
+        "fixed_family_count": 256,
+        "candidate_success_count": 128,
+        "boundary_upper_tail": "60780374030382700880830366683275097370505098183807863036033010287588824195363/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "threshold_supported": false,
+        "observed_compile_seconds": 118.12,
+        "maximum_resident_set_bytes": 60884123648,
+        "status": "HOST_STAGED_KERNEL_RUN_INTERRUPTED"
+      }
+    ],
+    "controlled_forgery": {
+      "change": "Keep the original supported request and substitute 1/8 for the projected exact 1/4 tail.",
+      "status": "KERNEL_REFUSED_PROJECTION",
+      "owned_proof_source_sha256": "sha256:5289968e50f0e1d6069f81508844aab7701786168cb62d32c5df0fbaabb7e287"
+    }
+  },
+  "remaining": [
+    "Select an authorized original production publication with the current case and candidate.",
+    "Bind the exact GeoLean preparation and proof object to an independently signed SciCert return.",
+    "Confirm the resources needed for full-size original replay in the selected production environment."
+  ]
+}
