@@ -1,0 +1,146 @@
+{
+  "format": "geolean-formal-task-progress/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R04-BIND-REQUEST",
+  "handoff_task": "GL-PILOT-RIVER_FORMATION-R04-HANDOFF",
+  "scicert_publication_task": "PILOT-RIVER_FORMATION-R04-WITNESS",
+  "state": "PARTIAL_PUBLICATION_STAGER_AND_GENERATED_REPLAY_CHECKED",
+  "predecessor": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04-original-relief-partial.json",
+    "bytes": 9093,
+    "sha256": "sha256:1ed94a337892a130ac4f2bc54da7dba83bd077d4c425c4965fc85400ef93b5cd"
+  },
+  "source": [
+    {
+      "path": "tools/prepare_scicert_river_r04_publication.py",
+      "bytes": 10885,
+      "sha256": "sha256:42d89237113988f8db93c2ca0fe390541992e28635ea55fb147534e18cd0fde5"
+    },
+    {
+      "path": "lean/GeoLean/RiverFormation/R04/ReliefPublication.lean",
+      "bytes": 11095,
+      "sha256": "sha256:4aa04cd72f02bccfe45af66a10d53ef93a12de0639b5807e249e6abe241c7390"
+    },
+    {
+      "path": "tests/test_scicert_river_r04_publication.py",
+      "bytes": 3994,
+      "sha256": "sha256:c5a624be71d2ae5557448fcaa3e1910ed9013f8fd6d3a9d6f944e4f64783d80c"
+    }
+  ],
+  "controlled_originals": [
+    {
+      "path": "tests/fixtures/river_formation_r04_publication/publication.json",
+      "bytes": 3593,
+      "sha256": "sha256:7b0b435a2f3bccc674d4ce49b633bb985176cc981e7f3bdf71b4da84d30b3f49"
+    },
+    {
+      "path": "tests/fixtures/river_formation_r04_publication/registered-proof-request.json",
+      "bytes": 7593,
+      "sha256": "sha256:622c5908cd2a5f616810bea16c8f867a7b4017d189773d7ab59b6402e500b921"
+    },
+    {
+      "path": "tests/fixtures/river_formation_r04_publication/publication-selection.json",
+      "bytes": 1147,
+      "sha256": "sha256:ee6f7b2373bbcb48b90685fc6ff450f36e191487eb2cb57ef4411cecf6169528"
+    },
+    {
+      "path": "tests/fixtures/river_formation_r04_publication/signed-report.json",
+      "bytes": 1761,
+      "sha256": "sha256:c62f5b6448ce2de0a10ddfcee78da5ff106b556ecddbb7b8a80b997c5f550e26"
+    }
+  ],
+  "observed": {
+    "scope": "Controlled GeoLean staging and local standalone replay. No SciCert executable or field source was executed.",
+    "preparation": {
+      "bytes": 3503,
+      "sha256": "sha256:7f7bc333d5652a12e40b634e02330fe51a4b26dc632c84836ce253c144dff754"
+    },
+    "approval": {
+      "bytes": 726,
+      "sha256": "sha256:f9ecd326bdc00c936f79f02c6f6944cb5f35891ccee58272d96615aa839ee4da"
+    },
+    "proof_source": {
+      "bytes": 3573,
+      "sha256": "sha256:1c0219cf42634093437bc5e23915e86847dfd35aac12d25220849d1e8a59e19e"
+    },
+    "proof_object": {
+      "bytes": 117160,
+      "sha256": "sha256:96126196d15ef33394857953db011cafcf4d91fed0779dc0341b12f58b245ef4"
+    },
+    "diagnostics": {
+      "bytes": 557,
+      "sha256": "sha256:a48aad1c7e84f241eca3e59741d3873f98c9fc6257344dc6265adce6a34555a8"
+    },
+    "manifest_observation": "River R04 exact publication matched: OPEN",
+    "compiler": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "version": "4.24.0",
+      "platform": "darwin-arm64"
+    },
+    "publication_module": {
+      "bytes": 899168,
+      "sha256": "sha256:4497efb562dd01917eda71b67009a56f69411201c13e86517f4ec9484100f17d"
+    },
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_scicert_river_r04_publication.py"
+      ],
+      [
+        "python3",
+        "-B",
+        "-m",
+        "tools.prepare_scicert_river_r04_publication",
+        "--publication",
+        "<approved manifest>",
+        "--approval",
+        "<approved host file>",
+        "--approval-sha256",
+        "<host-selected file digest>",
+        "--output",
+        "<fresh stage>"
+      ],
+      [
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "RiverR04PublishedRelief.olean",
+        "./RiverR04PublishedRelief.lean"
+      ]
+    ],
+    "python_controls": "All four passed, including deterministic exact copies, a withdrawn pin, extra files and a byte mutation.",
+    "named_axioms": {
+      "GeoLean.RiverFormation.R04.ReliefPublication.Checked.manifestByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R04.ReliefPublication.Checked.formalRequestByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R04.ReliefOriginals.Checked.encloses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R04.SelectedRelief.checkedRelief": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "method": "The full archive contract runs as a Lean evaluation. The original scientific report calculation is separately checked by kernel reduction. This split bounds the compilation stack while preserving the exact approved file identities and reporting both kinds of checking."
+  },
+  "remaining": [
+    "Select the genuine field witness and independently approved release and trust with original enrolled execution and required upstream outcomes.",
+    "Run the exact publication under the approved complete import/compiler environment and return the separately signed and independently reviewed replay.",
+    "The controlled approval and result support no physical applicability, field qualification or task completion claim."
+  ]
+}
