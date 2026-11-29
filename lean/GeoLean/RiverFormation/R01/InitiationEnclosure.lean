@@ -99,7 +99,7 @@ theorem CheckedSegment.workEnclosed (flow : CheckedSegment chart segment) (netwo
     {initial time : ℝ} {initialBand : Band}
     (inWindow : time ∈ Icc (segment.window.lower : ℝ) (segment.window.upper : ℝ))
     (initialBounds : initialBand.Encloses initial)
-    (runtime : ∀ instant ∈ Icc (segment.window.lower : ℝ) time,
+    (runtime : ∀ instant ∈ Ioo (segment.window.lower : ℝ) time,
       (∀ cell, (segment.supplied chart cell).Encloses (runoff instant cell)) ∧
       network.real.Routes (runoff instant) (actual instant) ∧ target.cell.slope.Encloses (slope instant))
     (integrable : IntervalIntegrable (fun instant =>

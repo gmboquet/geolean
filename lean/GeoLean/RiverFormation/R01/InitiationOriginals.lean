@@ -76,6 +76,7 @@ structure Target where
   factor : ℚ
   factorNonnegative : 0 ≤ factor
   slopeNonnegative : 0 ≤ cell.slope.lower
+  thresholdPositive : 0 < threshold
 
 def Target.rates (target : Target) (discharge : Band) : Band :=
   ⟨max 0 ((target.factor * target.cell.slope.lower) * discharge.lower - target.critical),
@@ -210,10 +211,10 @@ private def target? (chart : Chart) (modelScale : ℚ) (fields : List (String ×
   let specification ← field? fields choice.1 >>= object? ["critical_power_w_m2", "trigger_work_j_m2"]
   let critical ← field? specification "critical_power_w_m2" >>= rational? 4096
   let threshold ← field? specification "trigger_work_j_m2" >>= rational? 4096
-  ensure (0 ≤ critical ∧ 0 < threshold)
+  ensure (0 ≤ critical)
   let factor := modelScale / cell.width
-  if nonnegative : 0 ≤ factor ∧ 0 ≤ cell.slope.lower then
-    some ⟨cell, choice.2, critical, threshold, factor, nonnegative.1, nonnegative.2⟩ else none
+  if admitted : 0 ≤ factor ∧ 0 ≤ cell.slope.lower ∧ 0 < threshold then
+    some ⟨cell, choice.2, critical, threshold, factor, admitted.1, admitted.2.1, admitted.2.2⟩ else none
 
 private def targets? (documents : Documents) (request : Request) (chart : Chart) (value : Value) : Option (List Target) := do
   let fields ← object? ["format", "chart_sha256", "water_density_kg_m3", "gravity_m_s2", "targets"] value
@@ -236,7 +237,7 @@ private def segment? (chart : Chart) (value : Value) : Option Segment := do
     return band
   return ⟨window, rates⟩
 
-private def covers (start finish : ℚ) : List Segment → Bool
+def covers (start finish : ℚ) : List Segment → Bool
   | [] => start == finish
   | segment :: rest => (segment.window.lower == start) && covers segment.window.upper finish rest
 
@@ -346,9 +347,12 @@ def CheckedWindows.get {chart : Chart} : {segments : List Segment} → CheckedWi
 structure Prepared (inputs : Inputs) where
   chart : CheckedChart inputs.chart
   windows : CheckedWindows inputs.chart inputs.segments
+  coverage : covers inputs.request.window.lower inputs.request.window.upper inputs.segments = true
 
-def prepare (inputs : Inputs) : Option (Prepared inputs) := do
-  return ⟨← certifyChart inputs.chart, ← certifyWindows inputs.chart inputs.segments⟩
+def prepare (inputs : Inputs) : Option (Prepared inputs) :=
+  if coverage : covers inputs.request.window.lower inputs.request.window.upper inputs.segments = true then do
+    return ⟨← certifyChart inputs.chart, ← certifyWindows inputs.chart inputs.segments, coverage⟩
+  else none
 
 structure Clock where
   work : ℚ
@@ -360,42 +364,48 @@ def Clock.advance (clock : Clock) (window : Band) (threshold rate : ℚ) : Clock
     some (window.lower + (threshold - clock.work) / rate) else clock.hit
   ⟨next, hit⟩
 
-private structure TargetState where
-  target : Target
+structure TargetClock where
   low : Clock
   high : Clock
 
-private def TargetState.advance (state : TargetState) {chart : Chart} {segment : Segment}
-    (flow : CheckedSegment chart segment) : Option TargetState := do
-  let node ← (List.finRange chart.cells.length).find? (fun node => (chart.cells.get node).name == state.target.cell.name)
-  let target := state.target
-  let rates := target.rates (flow.discharge node)
-  return ⟨target, state.low.advance segment.window target.threshold rates.lower,
-    state.high.advance segment.window target.threshold rates.upper⟩
+def TargetClock.zero : TargetClock := ⟨⟨0, none⟩, ⟨0, none⟩⟩
 
-private def TargetState.result (state : TargetState) : TargetReport :=
+def TargetClock.advance (state : TargetClock) (target : Target) {chart : Chart} {segment : Segment}
+    (flow : CheckedSegment chart segment) (node : Fin chart.cells.length) : TargetClock :=
+  let rates := target.rates (flow.discharge node)
+  ⟨state.low.advance segment.window target.threshold rates.lower,
+   state.high.advance segment.window target.threshold rates.upper⟩
+
+def TargetClock.result (state : TargetClock) (expected : Outcome) : TargetReport :=
   let outcome := if state.low.hit.isSome then Outcome.initiation
     else if state.high.hit.isNone then .noInitiation else .unresolved
   let decision := if outcome = .unresolved then Decision.unresolved
-    else if outcome = state.target.expected then .within else .outside
-  ⟨⟨state.low.work, state.high.work⟩, state.high.hit, state.low.hit, outcome, state.target.expected, decision⟩
+    else if outcome = expected then .within else .outside
+  ⟨⟨state.low.work, state.high.work⟩, state.high.hit, state.low.hit, outcome, expected, decision⟩
 
-private def applyWindows {chart : Chart} {segments : List Segment} (windows : CheckedWindows chart segments)
-    (volume : Band) (states : List TargetState) : Option (Band × List TargetState) :=
-  match windows with
-  | .nil => some (volume, states)
-  | @CheckedWindows.cons _ segment _ flow rest => do
-    let next ← states.mapM (fun state => state.advance flow)
-    let amount := flow.exported.scale (segment.window.upper - segment.window.lower)
-    applyWindows rest (volume.add amount) next
+def CheckedWindows.run {chart : Chart} (target : Target) (node : Fin chart.cells.length) :
+    {segments : List Segment} → CheckedWindows chart segments → TargetClock → TargetClock
+  | _, .nil, clock => clock
+  | _, .cons flow rest, clock => run target node rest (clock.advance target flow node)
 
-def Prepared.result {inputs : Inputs} (prepared : Prepared inputs) : Option Report := do
-  let initial : List TargetState := inputs.targets.map (fun target => ⟨target, ⟨0, none⟩, ⟨0, none⟩⟩)
-  let (volume, states) ← applyWindows prepared.windows Band.zero initial
-  let targets := states.map (fun state => (state.target.cell.name, state.result))
-  let decision := if targets.any (fun row => row.2.decision == .outside) then Decision.outside
-    else if targets.all (fun row => row.2.decision == .within) then .within else .unresolved
-  return ⟨inputs.chart.scope, inputs.request.window, volume, targets, decision⟩
+def CheckedWindows.exportVolume {chart : Chart} : {segments : List Segment} → CheckedWindows chart segments → Band
+  | _, .nil => .zero
+  | _, @CheckedWindows.cons _ segment _ flow rest =>
+    (flow.exported.scale (segment.window.upper - segment.window.lower)).add rest.exportVolume
+
+def Prepared.targetNode (chart : Chart) (target : Target) : Option (Fin chart.cells.length) :=
+  (List.finRange chart.cells.length).find? (fun node => (chart.cells.get node).name == target.cell.name)
+
+def Prepared.targetRow {inputs : Inputs} (prepared : Prepared inputs) (target : Target) :
+    Option (String × TargetReport) :=
+  (Prepared.targetNode inputs.chart target).map fun node =>
+    (target.cell.name, (prepared.windows.run target node .zero).result target.expected)
+
+def Prepared.result {inputs : Inputs} (prepared : Prepared inputs) : Option Report :=
+  (inputs.targets.mapM prepared.targetRow).map fun targets =>
+    let decision := if targets.any (fun row => row.2.decision == .outside) then Decision.outside
+      else if targets.all (fun row => row.2.decision == .within) then .within else .unresolved
+    ⟨inputs.chart.scope, inputs.request.window, prepared.windows.exportVolume, targets, decision⟩
 
 def recompute (inputs : Inputs) : Option Report := (prepare inputs).bind Prepared.result
 
