@@ -126,7 +126,7 @@ open GeoLean.Validation.AssemblageObservation
 set_option maxRecDepth 65536
 set_option maxHeartbeats 30000000
 
-private def original := GeoLean.Language.V1.Parser.utf8Bytes (include_str "objects/{pin[7:]}")
+private def original := (include_str "objects/{pin[7:]}").toUTF8.data.toList
 private def limits : Wire.Limits := {{ {fields} }}
 private def request : Request :=
   ⟨{string(request["case"])}, {comparison}, {candidate}, {law},
@@ -137,7 +137,8 @@ private def request : Request :=
 private theorem decoded : Wire.Fields.decodeBytes decodeRequest original limits = some request := by
   decide +kernel
 
-private theorem valid : request.Valid := by decide +kernel
+private theorem valid : request.Valid :=
+  request.valid_of_orderedDigests (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 private def checked : Checked original limits := ⟨request, decoded, valid⟩
 

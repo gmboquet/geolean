@@ -1,0 +1,113 @@
+{
+  "format": "geolean-formal-development-handoff/1",
+  "task_id": "W52-SCI02-READY",
+  "phase": "implement",
+  "state": "PARTIAL_ORIGINAL_CONDITIONAL_RISK_MAXIMUM_ROSTER_CHECKED",
+  "previous": {
+    "path": "provenance/formal-handoffs/W52-SCI02-heldout-family-risk-staging-partial.json",
+    "bytes": 8011,
+    "sha256": "sha256:670ba9b2bd8eb508c0264032936105513cc4d4b4d9d16236222f46f2fa24921d",
+    "revision": "e22bb723bb58731b7b9f679d5cbe3f0a2b5142c6"
+  },
+  "sources": [
+    {
+      "path": "lean/GeoLean/Validation/HeldoutFamilyRisk.lean",
+      "bytes": 12178,
+      "sha256": "sha256:7425544850a49613de2086742410471a41188064dceb36a37aa02ae937332375",
+      "selector": "Request.valid_of_orderedDigests and replay_original_projection"
+    },
+    {
+      "path": "tools/prepare_scicert_heldout_family_risk.py",
+      "bytes": 13242,
+      "sha256": "sha256:e3c14a7d258508e05b92f3e06236f6ec369c745fcb7eb18dd91f9632c7850a9a",
+      "selector": "_source"
+    },
+    {
+      "path": "tests/test_heldout_family_risk_publication.py",
+      "bytes": 6998,
+      "sha256": "sha256:6dbda9adaa93e436258b880e49bdbb73ada2cc25fc684ca2fa907cafd9122bc2",
+      "selector": "controlled_publication"
+    }
+  ],
+  "change": "Read the same retained file with Lean's standard UTF-8 byte conversion. The sorted roster supplies an adjacent lexicographic chain, whose transitivity proves the original uniqueness requirement without checking every pair independently. Original replay and the exact binomial law and tail stay in the proved statement.",
+  "controlled_replay": {
+    "fixture": "controlled_publication(tuple(index % 2 == 1 for index in range(1, 257)))",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "command": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "HeldoutFamilyRisk.olean",
+      "./HeldoutFamilyRisk.lean"
+    ],
+    "owned_object": {
+      "bytes": 1302760,
+      "sha256": "sha256:f3d9682c4e90a775890a12821d5e28dbfa306d26eafcc94991e0201c5ee07b29"
+    },
+    "compiled_method": {
+      "bytes": 713328,
+      "sha256": "sha256:501153b922657a9a81187d23b832c7e7fbf8fd7f35ac6afa57739ba722ee6af9"
+    },
+    "publication": {
+      "bytes": 1201,
+      "sha256": "sha256:e7b513fd2fba5382685fc3a828ebd4700c6d76e1fbb811171b8c10116562ee80"
+    },
+    "request": {
+      "bytes": 30848,
+      "sha256": "sha256:bc049188aa5244d277ab35858066736d7f602e454b083b2bd8b4bd51b0f548a8"
+    },
+    "preparation": {
+      "bytes": 21075,
+      "sha256": "sha256:2a0dba51c84c7eda065da1adafc9e80151ad4ee1dd483d1cd7fa4cb1425bb9f0"
+    },
+    "owned_source": {
+      "bytes": 45240,
+      "sha256": "sha256:38b3d6ca8b40ae59d897e805beb6425c151835a60cf80e099bdda713a1d663ff"
+    },
+    "audit_log": {
+      "bytes": 386,
+      "sha256": "sha256:704ceb5d91bdcceea4b37b8591eb75eafeffd2a4ed8e8b8ff96c59da5b58d774"
+    },
+    "named_declarations": [
+      "GeoLean.Validation.HeldoutFamilyRisk.replay_original_projection",
+      "GeoLean.Validation.HeldoutFamilyRisk.replay_original_conditional_tail_bound",
+      "GeoLean.SciCertHeldoutFamilyRisk.exact_original_projection"
+    ],
+    "axioms_per_declaration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "fixed_family_count": 256,
+    "candidate_success_count": 128,
+    "boundary_upper_tail": "60780374030382700880830366683275097370505098183807863036033010287588824195363/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "threshold_supported": false,
+    "observed_seconds": 16.91,
+    "peak_sampled_rss_bytes": 7709786112,
+    "result": "KERNEL_CHECKED_CONTROLLED_INPUT"
+  },
+  "host_controls": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_heldout_family_risk_publication.py"
+    ],
+    "result": "5 passed"
+  },
+  "remaining": [
+    "Use the authorized actual case and exact current publication in the independently selected production proof environment.",
+    "Return the proof object, declaration audits and independent signatures for the exact production publication. The controlled proof advances the formal resource question while independent observation, field premises and scientific acceptance are open."
+  ]
+}
