@@ -15,7 +15,7 @@ structure Replayed (hash : Hasher) (selected : String) (source request physics :
   checked : Checked hash selected source request limits bits
   assessment : CheckedInvestigation checked physics
   physicsPin : Pinned hash physics assessment.dependencies.measured.physics
-  acquisitions : CheckedAcquisitions checked originals
+  acquisitions : CheckedAcquisitions assessment originals
 
 def replay (hash : Hasher) (selected : String) (source request physics : List UInt8)
     (originals : Originals) (limits : Limits) (bits : Nat) :
@@ -24,7 +24,7 @@ def replay (hash : Hasher) (selected : String) (source request physics : List UI
   let assessment ← checked.replayInvestigation physics
   let .isTrue pinned := inferInstanceAs
     (Decidable (Pinned hash physics assessment.dependencies.measured.physics)) | none
-  let acquisitions ← bindAcquisitions checked originals
+  let acquisitions ← bindAcquisitions assessment originals
   some ⟨checked, assessment, pinned, acquisitions⟩
 
 private def rational (value : ℚ) : Json :=
@@ -56,11 +56,19 @@ private def obligation : ScientificObligation → String
 private def measuredRole : Role → String
   | .dated => "dated-chronology"
   | .fossil => "fossil-observations"
+  | .climateProxy => "climate-proxy"
 
 private def roleRow (entry : Row) : Json :=
   Json.mkObj [("role", .str (measuredRole entry.role)), ("record_id", .str entry.id),
     ("partition", .str entry.partition), ("measurement_replayed", .bool entry.measurement),
     ("content_digests", toJson ((entry.content.map Content.identities).getD []))]
+
+private def climateRow (proxy : ClimateProxy) : Json :=
+  Json.mkObj [("record_id", .str proxy.row.id), ("partition", .str proxy.row.partition),
+    ("content_digests", toJson ((proxy.row.content.map Content.identities).getD [])),
+    ("support", .str proxy.support), ("time_unit", .str "s"), ("time_datum", .str proxy.timeDatum),
+    ("age", .arr #[rational proxy.age, rational proxy.age]),
+    ("observed_model_interval", interval proxy.observedModelInterval)]
 
 private def recoveredRow (entry : GeoLean.Proof.FossilObservationSource.Observation) : Json :=
   let content := match entry.recovery with
@@ -94,7 +102,7 @@ def Replayed.report {hash selected source request physics originals limits bits}
   let requested := assessment.useful.requested
   let scopes := [RewardScope.conditionalFeedback, .empiricalDiscovery, .productionDecision, .trainingReward]
   let unmet := (measuredObligations assessment result.acquisitions).map obligation
-  Json.mkObj [
+  Json.mkObj ([
     ("status", .str "OPEN"),
     ("resolution", .str (if unmet.isEmpty then "SOURCE_PREMISES_REQUIRED" else "UNMET_SCIENTIFIC_OBLIGATIONS")),
     ("request_id", .str target.id), ("study_sampling", sampling target.sampling),
@@ -117,7 +125,8 @@ def Replayed.report {hash selected source request physics originals limits bits}
     ("requested_scope", .str (purpose requested.scope)),
     ("requested_eligible", .bool (measuredEligible assessment result.acquisitions requested.scope)),
     ("eligible_scopes", Json.mkObj (scopes.map fun scope =>
-      (purpose scope, .bool (measuredEligible assessment result.acquisitions scope))))]
+      (purpose scope, .bool (measuredEligible assessment result.acquisitions scope))))] ++
+    result.acquisitions.projection.climateProxy.toList.map (fun proxy => ("climate_proxy", climateRow proxy)))
 
 theorem Replayed.original_identity {hash selected source request physics originals limits bits}
     (result : Replayed hash selected source request physics originals limits bits) :

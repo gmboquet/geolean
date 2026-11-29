@@ -25,13 +25,15 @@ private def digest? (value : Value) : Option String := do
   if digestSyntax digest then some digest else none
 
 private def withMeasurements? (keys : List String) (value : Value) :
-    Option (List (String × Value) × Bool) :=
+    Option (List (String × Value) × Bool × Bool) :=
   match object? keys value with
-  | some fields => some (fields, false)
+  | some fields => some (fields, false, false)
   | none => do
     let fields ← object? ("measurement_binding" :: keys) value
-    literal? "all-dated-and-fossil-records/v1" (← field? fields "measurement_binding")
-    some (fields, true)
+    match ← field? fields "measurement_binding" with
+    | .string "all-dated-and-fossil-records/v1" => some (fields, true, false)
+    | .string "all-dated-fossil-and-climate-proxy-records/v1" => some (fields, true, true)
+    | _ => none
 
 inductive Sampling where
   | actual | hypothetical | synthetic
@@ -66,10 +68,11 @@ structure Claim where
   horizon : Horizon
   maximumUsefulWidth : ℚ
   allMeasurements : Bool
+  climateProxy : Bool
   deriving DecidableEq
 
 def claim? (bits : Nat) (value : Value) : Option Claim := do
-  let (fields, measurements) ← withMeasurements?
+  let (fields, measurements, climateProxy) ← withMeasurements?
     ["request_id", "source_digest", "study_sampling", "target_id", "target_horizon", "maximum_useful_width"] value
   let id ← text? (← field? fields "request_id")
   let source ← digest? (← field? fields "source_digest")
@@ -77,11 +80,12 @@ def claim? (bits : Nat) (value : Value) : Option Claim := do
   let target ← text? (← field? fields "target_id")
   let horizon ← horizon? bits (← field? fields "target_horizon")
   let width ← rational? bits (← field? fields "maximum_useful_width")
-  if 0 ≤ width then some ⟨id, source, sampling, target, horizon, width, measurements⟩ else none
+  if 0 ≤ width then some ⟨id, source, sampling, target, horizon, width, measurements, climateProxy⟩ else none
 
 private def sourceFields? (value : Value) : Option (List (String × Value)) := do
-  let fields ← object? ["format", "request", "coupled_physics", "chronology_observations",
-    "fossil_observations", "historical_identification", "dependency_edges", "scale_maps", "uncertainties", "reward"] value
+  let keys := ["format", "request", "coupled_physics", "chronology_observations", "fossil_observations",
+    "historical_identification", "dependency_edges", "scale_maps", "uncertainties", "reward"]
+  let fields ← (object? keys value).orElse fun _ => object? ("climate_proxy" :: keys) value
   literal? "scicert-scientific-chain/0.1" (← field? fields "format")
   some fields
 
@@ -92,11 +96,12 @@ structure Request where
   source : String
   claim : Value
   allMeasurements : Bool
+  climateProxy : Bool
 
 def request? (value : Value) : Option Request := do
-  let (fields, measurements) ← withMeasurements? ["format", "source", "claim"] value
+  let (fields, measurements, climateProxy) ← withMeasurements? ["format", "source", "claim"] value
   literal? "scicert-w48-scientific-chain-semantic-request/0.1" (← field? fields "format")
-  some ⟨← digest? (← field? fields "source"), ← field? fields "claim", measurements⟩
+  some ⟨← digest? (← field? fields "source"), ← field? fields "claim", measurements, climateProxy⟩
 
 structure Checked (hash : Hasher) (selectedRequest : String) (source request : List UInt8)
     (limits : Limits) (bits : Nat) where
@@ -132,6 +137,10 @@ def bind (hash : Hasher) (selectedRequest : String) (source request : List UInt8
 def Checked.requiresMeasurements {hash selected source request limits bits}
     (checked : Checked hash selected source request limits bits) : Bool :=
   checked.declared.allMeasurements || checked.claim.allMeasurements
+
+def Checked.requiresClimateProxy {hash selected source request limits bits}
+    (checked : Checked hash selected source request limits bits) : Bool :=
+  checked.declared.climateProxy || checked.claim.climateProxy
 
 theorem Checked.source_meaning {hash selected source request limits bits}
     (checked : Checked hash selected source request limits bits) :

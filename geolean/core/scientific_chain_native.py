@@ -74,7 +74,10 @@ def _preimages(document, attachments, limits):
             preimages.append({"format": "scicert-forcing-observation-source/0.1", "role": role,
                               "physics_stage": physics["stages"][index], "state_reference": reference,
                               "remap": forcing_map})
-        for row in (*dated["dated_controls"], *fossil["observations"]):
+        acquisition_rows = [*dated["dated_controls"], *fossil["observations"]]
+        if "climate_proxy" in document:
+            acquisition_rows.append(document["climate_proxy"])
+        for row in acquisition_rows:
             descriptor = row.get("acquisition_attachment")
             if descriptor is not None and descriptor["representation"] in (
                     "canonical-json/v1", "measurement-record-json/v1"):
