@@ -40,11 +40,32 @@ def controlled_topology(root, *, change=None):
     # Little-endian OGC LineString with two exact planar points.
     survey_raw = pack("<BIIdddd", 1, 2, 2, 4, -1, 4, 1)
     survey = retain(survey_raw)
+    before = document("before.json")
     after = document("after.json")
     after["survey_sha256"] = survey
+    information = document("dated-information.json")
+    design = None
+    registration_pins = {registration}
+    if change in ("projected", "unissued-design"):
+        design = retain({
+            "format": "scicert-river-r03-survey-corridors/1", "chart_sha256": roots["chart"],
+            "projected_crs": document("chart.json")["horizontal_datum"], "corridors": [],
+        })
+        for snapshot in (before, after):
+            snapshot["survey_to_chart_sha256"] = retain({
+                "format": "scicert-river-r03-survey-corridor-registration/1", "survey_design_sha256": design,
+                **{key: snapshot[key] for key in ("survey_sha256", "acquired_s", "available_s")},
+                "layer": "selected_controlled_geometry", "coordinate_radius_m": "1/8", "complete_edge_ids": [],
+            })
+        registration_pins = {before["survey_to_chart_sha256"], after["survey_to_chart_sha256"]}
+        contents.pop(registration)
+        contents.pop(roots["before"])
+        roots["before"] = retain(before)
+        information["inputs"] = [row for row in information["inputs"] if row["sha256"] != registration]
+        if change == "projected":
+            information["inputs"].append({"sha256": design, "available_s": "1/1"})
     roots["after"] = retain(after)
 
-    information = document("dated-information.json")
     # Chart and baseline snapshot are issue inputs already present as typed roles.
     information["inputs"].extend([{"sha256": roots[key], "available_s": "3/2"} for key in ("chart", "before")])
     if change == "admin-issue-input":
@@ -52,12 +73,15 @@ def controlled_topology(root, *, change=None):
     issue = retain(information)
     forecast = document("dated-forecast.json")
     forecast["information_sha256"] = issue
+    forecast["baseline_sha256"] = roots["before"]
     roots["forecast"] = retain(forecast)
     geometry = {name + "_sha256": roots[name] for name in ("chart", "forecast", "before", "after")}
     roots["route_request"] = retain({"format": "scicert-river-r03-route-comparison-request/2", **geometry})
     report = document("dated-report.json")
     report.update(request_sha256=roots["route_request"], originals=geometry)
     report["after"]["survey_sha256"] = survey
+    for name, snapshot in (("before", before), ("after", after)):
+        report[name]["survey_to_chart_sha256"] = snapshot["survey_to_chart_sha256"]
     report["issued_information"] = {"manifest_sha256": issue,
                                     "input_sha256s": sorted(row["sha256"] for row in information["inputs"])}
     if change == "narrow-bracket":
@@ -67,6 +91,8 @@ def controlled_topology(root, *, change=None):
     source = raw_digest(b"controlled shared source/build")
     candidate = {"source_digest": source, "build_digest": source, "registry_digest": raw_digest(b"controlled registry")}
     scope = {"installed_candidate": candidate, "adopted_model_sha256": model, "signed_charter_sha256": roots["charter"]}
+    if design is not None:
+        scope["survey_design_sha256"] = design
     if change == "wrong-formal-model":
         scope["adopted_model_sha256"] = raw_digest(b"other model")
     roots["formal_request"] = retain({
@@ -76,12 +102,13 @@ def controlled_topology(root, *, change=None):
         "endpoint": ["channel_path_topology", "change_timing"], "scope": scope,
     })
     roots["protocol"] = retain({
-        "format": "scicert-river-r03-topology-custody-protocol/1", "candidate": candidate,
+        "format": f"scicert-river-r03-topology-custody-protocol/{1 if design is None else 2}", "candidate": candidate,
         **{role + "_sha256": roots[role] for role in ("formal_request", "charter", "chart", "before")},
         "model_sha256": model, "time_epoch": document("chart.json")["time_epoch"],
         "epoch_unix_s": 10, "issue_s": forecast["issued_at_s"], "horizon_s": forecast["valid_through_s"],
         "followup_window_s": ["4/1", "6/1"], "adopter": "controlled-signer-1",
         "forecaster": "controlled-signer-2", "custodian": "controlled-signer-3",
+        **({"survey_design_sha256": design} if design is not None else {}),
     })
     detached = {}
     for i, role in enumerate(("protocol_commitment", "forecast_origin", "forecast_receipt", "survey_release"), 1):
@@ -104,7 +131,9 @@ def controlled_topology(root, *, change=None):
     })
     ordered = [roots[role] for role in ("route_request", "chart", "forecast", "before", "after", "report")]
     trust = raw_digest(b"controlled trust snapshot identity")
-    supporting = {model, baseline, survey, registration, issue}
+    supporting = {model, baseline, survey, issue, *registration_pins}
+    if design is not None:
+        supporting.add(design)
     if change == "extra-support":
         supporting.add(retain(b"unreferenced extra supporting object"))
     manifest = {
@@ -135,6 +164,23 @@ def controlled_topology(root, *, change=None):
     approval_raw = canonical(approved)
     approval.write_bytes(approval_raw)
     return original, approval, raw_digest(approval_raw), manifest, survey
+
+
+@pytest.mark.parametrize("change", ["projected", "unissued-design"])
+def test_projected_topology_stage_requires_the_adopted_design_in_the_issue_roster(tmp_path, change):
+    publication, approval, pin, manifest, _ = controlled_topology(tmp_path, change=change)
+    output = tmp_path / "prepared"
+    if change == "unissued-design":
+        with pytest.raises(VerificationError, match="RIVER_R03_TOPOLOGY_PUBLICATION_ROUTE_SURVEY_DESIGN"):
+            topology.stage_publication(publication, approval, pin, output)
+        assert not output.exists()
+        return
+    result = topology.stage_publication(publication, approval, pin, output)
+    protocol = decode((publication.parent / manifest["files"][manifest["roles"]["protocol"]]["path"]).read_bytes())
+    design = protocol["survey_design_sha256"]
+    original = manifest["files"][design]["path"]
+    assert design in result["supporting"]
+    assert (output / original).read_bytes() == (publication.parent / original).read_bytes()
 
 
 def test_stage_topology_preserves_exact_binary_and_issue_geometry(tmp_path, capsys):

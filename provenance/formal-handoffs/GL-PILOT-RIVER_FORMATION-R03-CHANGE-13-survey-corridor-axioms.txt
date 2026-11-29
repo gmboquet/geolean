@@ -1,0 +1,25 @@
+'GeoLean.RiverFormation.R03.SurveyCorridor.project_vertex_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridor.segment_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridor.excluded_gate_intersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridor.polyline_ordered_stations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridor.robust_same_polyline_crosses_gates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridor.Controls.shifted_backtracking_route' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridor.Controls.closed_gate_missed_above' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridor.Controls.closed_gate_missed_by_station' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridor.Controls.projected_corner_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

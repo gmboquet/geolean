@@ -114,7 +114,7 @@ def _check_route(manifest, contents, formal, protocol, selection):
     roles = manifest["roles"]
     require(formal.get("endpoint") == ["channel_path_topology", "change_timing"], _CODE + "_FORMAL_SCOPE")
     expected_protocol = {
-        "format": "scicert-river-r03-topology-custody-protocol/1", "candidate": manifest["candidate"],
+        "candidate": manifest["candidate"],
         **{role + "_sha256": roles[role] for role in ("formal_request", "charter", "chart", "before")},
     }
     expected_selection = {
@@ -123,8 +123,19 @@ def _check_route(manifest, contents, formal, protocol, selection):
         **{name: row["attestation_sha256"] for name, row in manifest["attestations"].items()},
     }
     require(type(protocol) is dict and all(protocol.get(key) == value for key, value in expected_protocol.items())
+            and protocol.get("format") in (
+                "scicert-river-r03-topology-custody-protocol/1", "scicert-river-r03-topology-custody-protocol/2",
+            )
             and type(selection) is dict and all(selection.get(key) == value for key, value in expected_selection.items()),
             code + "_CUSTODY_PINS")
+    projected = protocol["format"] == "scicert-river-r03-topology-custody-protocol/2"
+    design_pin = protocol.get("survey_design_sha256")
+    if projected:
+        require(_pin(design_pin) and formal["scope"].get("survey_design_sha256") == design_pin,
+                _CODE + "_FORMAL_SCOPE")
+    else:
+        require("survey_design_sha256" not in protocol and formal["scope"].get("survey_design_sha256") is None,
+                _CODE + "_FORMAL_SCOPE")
     geometry = {name + "_sha256": roles[name] for name in ("chart", "forecast", "before", "after")}
     request = _document(contents[roles["route_request"]], "scicert-river-r03-route-comparison-request/2", code)
     require(all(request.get(key) == geometry[key] for key in _REQUEST_PINS), code)
@@ -146,6 +157,12 @@ def _check_route(manifest, contents, formal, protocol, selection):
     input_pins = {row["sha256"] for row in issue_inputs}
     require(len(input_pins) == len(issue_inputs) and model in input_pins
             and input_pins <= supporting | {roles["chart"], roles["before"]}, code + "_ISSUE")
+    if projected:
+        require(design_pin in supporting and design_pin in input_pins and design_pin not in (model, information),
+                code + "_SURVEY_DESIGN")
+        design = _document(contents[design_pin], "scicert-river-r03-survey-corridors/1", code)
+        require(design.get("chart_sha256") == roles["chart"]
+                and design.get("projected_crs") == chart.get("horizontal_datum"), code + "_SURVEY_DESIGN")
 
     dependencies = {information, model, *input_pins}
     for name in ("before", "after"):
@@ -154,6 +171,12 @@ def _check_route(manifest, contents, formal, protocol, selection):
             pin = survey.get(key)
             require(_pin(pin) and pin in supporting, code + "_SUPPORT")
             dependencies.add(pin)
+        if projected:
+            registration = _document(contents[survey["survey_to_chart_sha256"]],
+                                     "scicert-river-r03-survey-corridor-registration/1", code)
+            require(registration.get("survey_design_sha256") == design_pin
+                    and all(registration.get(key) == survey.get(key)
+                            for key in ("survey_sha256", "acquired_s", "available_s")), code + "_SURVEY_REGISTRATION")
         if name == "after":
             release = {"snapshot_sha256": roles["after"], **{key: survey.get(key) for key in (
                 "acquired_s", "available_s", "survey_sha256", "survey_to_chart_sha256",
