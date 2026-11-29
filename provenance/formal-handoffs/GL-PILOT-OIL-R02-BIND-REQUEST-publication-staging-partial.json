@@ -23,21 +23,21 @@
   "scicert_sources": [
     {
       "repository": "SciCert",
-      "revision": "83a44a7c0be8618db5c3a809adff0780792b4634",
+      "revision": "10a6405d7a8e2d0be2c470114ed3150c27888300",
       "path": "scicert/evidence/pilot_oil_r02_publication.py",
       "bytes": 9749,
       "sha256": "sha256:ccace472532040d5a4534eb9714dc397adba326a6c3d5d7a7fe4652cfd659442"
     },
     {
       "repository": "SciCert",
-      "revision": "83a44a7c0be8618db5c3a809adff0780792b4634",
+      "revision": "10a6405d7a8e2d0be2c470114ed3150c27888300",
       "path": "scicert/evidence/pilot_oil_r02_projection.py",
       "bytes": 6067,
       "sha256": "sha256:76444946640570ec6306ad8d6e1e1b4a837a4f1019c98e0233845c6c47996b66"
     },
     {
       "repository": "SciCert",
-      "revision": "83a44a7c0be8618db5c3a809adff0780792b4634",
+      "revision": "10a6405d7a8e2d0be2c470114ed3150c27888300",
       "path": "release/pilot-runs/oil/delivery/PROOF-REQUEST-PILOT-OIL-R02.json",
       "bytes": 6894,
       "sha256": "sha256:1f1db1682e11a3bfaaaa06210daab11060e6dff5ddcf120c9fbde956087143eb"
@@ -51,7 +51,7 @@
     },
     {
       "repository": "SciCert",
-      "revision": "83a44a7c0be8618db5c3a809adff0780792b4634",
+      "revision": "10a6405d7a8e2d0be2c470114ed3150c27888300",
       "path": "release/parallel-runs/PP10/2026-11-25-controlled-study/W52-PIL02-READY-oil-r02-original-publication-partial.json",
       "bytes": 6331,
       "sha256": "sha256:342f475d5ed8f6d2cb1ccf8d8133cc6a2f6b99a591286cf737e67c6a5641f987"
