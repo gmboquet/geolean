@@ -42,6 +42,7 @@ import GeoLean.RecordedRun
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Scientific.PhysicalChartReplay
+import GeoLean.Scientific.PhysicalChartVariational
 import GeoLean.General.TemporalAverageSource
 import GeoLean.Scientific.TemporalSupport
 import GeoLean.Scientific.ChronologyTargetReplay
