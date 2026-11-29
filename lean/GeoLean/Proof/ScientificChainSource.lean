@@ -1629,18 +1629,30 @@ theorem WorldDecision.withinLimit_iff (decision : WorldDecision) (maximum width 
 
 open GeoLean.Dynamics
 
-private def affineEndpointAgrees (claim : AffineMultirateSource.Claim) (endpoint : ForcingEndpoint) : Prop :=
-  let samples : List ℚ := [0, claim.fastMidpoint, claim.fastFinal]
-  endpoint.coordinate.stage = 0 ∧ samples[endpoint.coordinate.microState]? = some endpoint.fastState ∧
-  endpoint.time = (endpoint.coordinate.microState : ℚ) / 4
+private def affineEndpointAgrees (rows : List ForcedMultirateHistory.TraceStep) (endpoint : ForcingEndpoint) : Prop :=
+  match rows[endpoint.coordinate.stage]? with
+  | none => False
+  | some row =>
+    let stage := row.stage
+    let index := endpoint.coordinate.microState
+    stage.fastPoints[index]? = some endpoint.fastState ∧
+      endpoint.time = stage.start + (stage.finish - stage.start) * (index : ℚ) / (stage.ratio : ℚ)
 
-def affineForcingAgrees (claim : AffineMultirateSource.Claim) (forcing : ForcingProjection) : Prop :=
-  forcing.start = 0 ∧ forcing.finish = 1 / 2 ∧ forcing.initialError = 0 ∧ forcing.stageErrors = [⟨5, 0⟩] ∧
-  affineEndpointAgrees claim forcing.inverse ∧ affineEndpointAgrees claim forcing.heldOut
+private instance (rows : List ForcedMultirateHistory.TraceStep) (endpoint : ForcingEndpoint) :
+    Decidable (affineEndpointAgrees rows endpoint) := by
+  unfold affineEndpointAgrees
+  split <;> infer_instance
 
-instance (claim : AffineMultirateSource.Claim) (forcing : ForcingProjection) :
-    Decidable (affineForcingAgrees claim forcing) := by
-  unfold affineForcingAgrees affineEndpointAgrees
+def affineForcingAgrees {hash limits bits original}
+    (schedule : ScientificChainAffineSchedule.Checked hash limits bits original) (forcing : ForcingProjection) : Prop :=
+  forcing.start = schedule.source.initial.time ∧ forcing.finish = schedule.last.next.time ∧
+    forcing.initialError = schedule.source.initial.totalError ∧
+    forcing.stageErrors = schedule.trace.map (fun row => ⟨row.stage.defect, row.stage.roundoff⟩) ∧
+    affineEndpointAgrees schedule.trace forcing.inverse ∧ affineEndpointAgrees schedule.trace forcing.heldOut
+
+instance {hash limits bits original} (schedule : ScientificChainAffineSchedule.Checked hash limits bits original)
+    (forcing : ForcingProjection) : Decidable (affineForcingAgrees schedule forcing) := by
+  unfold affineForcingAgrees
   infer_instance
 
 /-- Stage accuracy from the separately retained branch bytes. The affine
@@ -1648,29 +1660,27 @@ instance (claim : AffineMultirateSource.Claim) (forcing : ForcingProjection) :
 structure CheckedAffinePhysics {hash selected source request limits bits}
     {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
     (forcing : CheckedForcing dependencies) (original : List UInt8) where
-  claim : AffineMultirateSource.Claim
   pinned : Pinned hash original forcing.projection.physics
-  certificate : AffineMultirateSource.OriginalCertificate original limits claim
-  forcingAgrees : affineForcingAgrees claim forcing.projection
+  schedule : ScientificChainAffineSchedule.Checked hash limits bits original
+  forcingAgrees : affineForcingAgrees schedule forcing.projection
 
 def CheckedForcing.bindAffinePhysics {hash selected source request limits bits}
     {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
     (forcing : CheckedForcing dependencies) (original : List UInt8) : Option (CheckedAffinePhysics forcing original) := do
   let .isTrue pinned := inferInstanceAs (Decidable (Pinned hash original forcing.projection.physics)) | none
-  let ⟨claim, decoded⟩ ← (decodeBytes AffineMultirateSource.decodePacket original limits).attach
-  if valid : AffineMultirateSource.Valid claim then
-    if agrees : affineForcingAgrees claim forcing.projection then
-      some ⟨claim, pinned, ⟨claim, decoded, rfl, valid⟩, agrees⟩
-    else none
+  let schedule ← ScientificChainAffineSchedule.check hash limits bits original
+  if agrees : affineForcingAgrees schedule forcing.projection then
+    some ⟨pinned, schedule, agrees⟩
   else none
 
 theorem CheckedAffinePhysics.source_meaning {hash selected source request limits bits}
     {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
     {forcing : CheckedForcing dependencies} {original} (physics : CheckedAffinePhysics forcing original) :
     Pinned hash source checked.declared.source ∧ Pinned hash original forcing.projection.physics ∧
-    AffineMultirateSource.Meaning original limits physics.claim ∧ physics.claim.correct ∧
-    affineForcingAgrees physics.claim forcing.projection :=
-  ⟨checked.sourcePinned, physics.pinned, physics.certificate.sound.1, physics.certificate.sound.2, physics.forcingAgrees⟩
+    (∃ value, Grammar.ByteDocument original value ∧ Grammar.Admissible limits original value ∧
+      ScientificChainAffineSchedule.decodeOriginal hash limits bits value = some physics.schedule.source) ∧
+    affineForcingAgrees physics.schedule forcing.projection :=
+  ⟨checked.sourcePinned, physics.pinned, physics.schedule.original_meaning, physics.forcingAgrees⟩
 
 structure StudyContext where
   dated : Sampling
@@ -1759,7 +1769,7 @@ def CheckedInvestigation.checks {hash selected source request limits bits physic
     List (ScientificObligation × Bool) :=
   let nonempty := match result.useful.decision with | .emptyWorldClass => false | _ => true
   let within := match result.useful.decision with | .tooWide _ => false | _ => true
-  [(.coupledPhysicsAccuracy, result.physics.isSome),
+  [(.coupledPhysicsAccuracy, result.physics.any (fun proof => proof.schedule.accuracyMet)),
     (.chronologyObservationContradiction, result.calibration.projection.compatible),
     (.chronologyCalibrationPrediction, result.calibration.supportsInference),
     (.fossilObservationContradiction, result.fossilStudy.projection.report.allCompatible),

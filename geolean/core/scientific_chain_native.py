@@ -17,6 +17,7 @@ _METHODS = (
     MODULE + ".Replayed.original_identity",
     MODULE + ".Replayed.report_premises",
     "GeoLean.Proof.ScientificChainSource.CheckedAffinePhysics.source_meaning",
+    "GeoLean.Dynamics.ScientificChainAffineSchedule.Checked.encloses",
     "GeoLean.Proof.ScientificChainSource.CheckedFossilStudy.source_meaning",
     "GeoLean.Proof.ScientificChainMeasurements.CheckedAcquisitions.source_meaning",
 )
@@ -31,6 +32,7 @@ _SOURCE_LIMIT = 4_194_304
 _INPUT_LIMIT = 1_048_576
 _REPORT_PREFIX = "GEOLEAN_SCIENTIFIC_CHAIN_REPORT="
 _REPORT_LINE = re.compile(r"(?m)^" + re.escape(_REPORT_PREFIX) + r"([^\r\n]+)$")
+_PHYSICS_DOMAIN = b"scicert-core/0.2\x00"
 
 
 def _one(rows, key, selected):
@@ -38,6 +40,19 @@ def _one(rows, key, selected):
     chosen = [row for row in rows if row.get(key) == selected]
     require(len(chosen) == 1, "SCIENTIFIC_SOURCE_SELECTION", key)
     return chosen[0]
+
+
+def _physics_preimages(physics, limits):
+    model = {"format": "scicert-multirate-model/0.1", "scheme": physics["scheme"], "models": physics["models"]}
+    preimages = [model]
+    for stage in physics["stages"]:
+        state = {key: stage[key] for key in ("start", "end", "micro_steps", "slow_state", "fast_states")}
+        preimages.append({"format": "scicert-multirate-state/0.1", **state})
+        preimages.append({
+            "format": "scicert-multirate-stage/0.1", "model_digest": physics["model_digest"],
+            "stage": {**state, "defect_bound": stage["defect_bound"], "roundoff_bound": stage["roundoff_bound"]},
+        })
+    return [_PHYSICS_DOMAIN + canonical(value, limits) for value in preimages]
 
 
 def _preimages(document, attachments, limits):
@@ -74,6 +89,7 @@ def _preimages(document, attachments, limits):
             preimages.append({"format": "scicert-forcing-observation-source/0.1", "role": role,
                               "physics_stage": physics["stages"][index], "state_reference": reference,
                               "remap": forcing_map})
+        physics_preimages = _physics_preimages(physics, limits)
         acquisition_rows = [*dated["dated_controls"], *fossil["observations"]]
         if "climate_proxy" in document:
             acquisition_rows.append(document["climate_proxy"])
@@ -86,7 +102,7 @@ def _preimages(document, attachments, limits):
                     preimages.append(decode(original, limits))
     except (AttributeError, KeyError, IndexError, TypeError) as error:
         raise VerificationError("SCIENTIFIC_SOURCE_SHAPE") from error
-    return [canonical(value, limits) for value in preimages]
+    return [*(canonical(value, limits) for value in preimages), *physics_preimages]
 
 
 def _byte_definition(name, original):
