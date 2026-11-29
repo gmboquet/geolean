@@ -1,0 +1,147 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-PILOT-OIL-R03-BIND-REQUEST",
+  "status": "PARTIAL_SELECTED_PUBLICATION_STAGING_AND_CONTROLLED_REPLAY_CHECKED",
+  "scope": "The exact registered schedule, baseline and changed traces, registration, and result projection for one completion and its paired prescribed surface-oil-rate branches.",
+  "source_parent": "0ea0f98c8773af60db2afc9edd64176c17a6fad8",
+  "source": [
+    {
+      "path": "tools/prepare_scicert_oil_r03_publication.py",
+      "bytes": 15856,
+      "sha256": "sha256:4c7bcdb5f25bb6c0e0debc73d77065436970d70090ca75cbb1be652ee3c6d835"
+    },
+    {
+      "path": "tests/test_scicert_oil_r03_publication.py",
+      "bytes": 8202,
+      "sha256": "sha256:547ba58c4dd904945ab4b1e6b993345a7baa289b541f2408d05b157f90e94a36"
+    },
+    {
+      "path": "provenance/formal-handoffs/GL-PILOT-OIL-R03-BIND-REQUEST-original-wire-partial.json",
+      "bytes": 7875,
+      "sha256": "sha256:1e8f3713caac6711aea755aea0e0edd7750a598676891eef9bd9f734063c1206"
+    },
+    {
+      "path": "lean/GeoLean/Oil/R03/WellControlSource.lean",
+      "bytes": 20790,
+      "sha256": "sha256:7b653b827a33f9123437b4575c564fc0343e666dfc6f3f9fb1ab918b15f831f6"
+    }
+  ],
+  "scicert_sources": [
+    {
+      "repository": "SciCert",
+      "revision": "54d639ba2ffdd58fa96eabbde3da8925e9043efb",
+      "path": "release/pilot-runs/oil/delivery/PROOF-REQUEST-PILOT-OIL-R03.json",
+      "bytes": 7028,
+      "sha256": "sha256:cc9213782e5f19bf3e1a34c243c10dcc2006860bad87a42a9b6bcdea9679308c"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "54d639ba2ffdd58fa96eabbde3da8925e9043efb",
+      "path": "scicert/evidence/pilot_oil_r03_publication.py",
+      "bytes": 9736,
+      "sha256": "sha256:ef849b1a7278d2f0427d4546f3e2319ca8456846147d8837c8ecd629bddcd900"
+    },
+    {
+      "repository": "SciCert",
+      "revision": "54d639ba2ffdd58fa96eabbde3da8925e9043efb",
+      "path": "scicert/evidence/pilot_oil_r03_projection.py",
+      "bytes": 8565,
+      "sha256": "sha256:280505a3c8d98834ecbb76e09b8c134fad74c7b9ed7fe16490d7d4b6aa02f4f5"
+    }
+  ],
+  "command": [
+    "python3",
+    "-m",
+    "tools.prepare_scicert_oil_r03_publication",
+    "--publication",
+    "PACKAGE/oil-r03-originals.json",
+    "--publication-sha256",
+    "PUBLICATION_PIN",
+    "--request-sha256",
+    "REQUEST_PIN",
+    "--candidate-sha256",
+    "CANDIDATE_PIN",
+    "--selection-sha256",
+    "SELECTION_PIN",
+    "--output",
+    "STAGED"
+  ],
+  "preparation_format": "geolean-oil-r03-original-proof-preparation/1",
+  "replay_command_template": [
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "--root=STAGED",
+    "-o",
+    "STAGED/OilR03Original.olean",
+    "STAGED/OilR03Original.lean"
+  ],
+  "observed_checks": {
+    "pytest_argv": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_scicert_oil_r03_publication.py"
+    ],
+    "runner_selection": "GEOLEAN_TEST_OIL_R03_LEAN selects the archived Lean 4.24.0 Darwin arm64 runner with compiled GeoLean imports.",
+    "result": "5 passed in 7.36s",
+    "compiler": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "declarations": [
+      "GeoLean.SciCertOilR03.exact_original_projection",
+      "GeoLean.Oil.R03.WellControlSource.replay_original_projection",
+      "GeoLean.Oil.R03.WellControlSource.replay_original_stage_residual",
+      "GeoLean.Oil.R03.WellControlSource.replay_original_phase_effect"
+    ],
+    "allowed_axioms_observed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "controlled_positive": {
+      "publication_sha256": "sha256:190201ba744eae5e7d21a3f01cfdb97503346bcf37b970bfbb46685ddf8593ca",
+      "preparation": {
+        "bytes": 2768,
+        "sha256": "sha256:dc1316f90380c0c10802f8fe5b2d0df1328778355236d598d0d6a4ea9282b876"
+      },
+      "proof_source": {
+        "bytes": 2697,
+        "path": "OilR03Original.lean",
+        "sha256": "sha256:a54736b44a2767c0c5af79996e15811c9059708f364571351f3a2afb513a9984"
+      },
+      "proof_object": {
+        "bytes": 75952,
+        "sha256": "sha256:c01364693d971de97906c0457f135625dd03c908e4ae49f192ae57d66cf61656"
+      },
+      "stage_decisions": {
+        "first": {
+          "baseline": "WITHIN_TOLERANCE",
+          "changed": "OUTSIDE_TOLERANCE"
+        },
+        "second": {
+          "baseline": "WITHIN_TOLERANCE",
+          "changed": "OUTSIDE_TOLERANCE"
+        }
+      }
+    },
+    "relabelled_stage": {
+      "publication_sha256": "sha256:4507fcef4eb1eb43ad6f587d7b113e6f487696913e4a4e9f867c53380da94d3b",
+      "proof_source": {
+        "bytes": 2696,
+        "path": "OilR03Original.lean",
+        "sha256": "sha256:652b450ed63e2c5790e07b1b4f596681492d8bf816d4f92a0eae9f5f63735058"
+      },
+      "expected": "A reselected branch projection promoting the first adverse stage is rejected. No proof object is emitted.",
+      "observed": "Lean exited nonzero with Oil R03 original projection replay rejected and no proof object."
+    }
+  },
+  "remaining": [
+    "Select the actual installed witness package with original incident schedule, observation trace, calibration, model, and adopted target.",
+    "Confirm the independently selected W38, W48 and W51 candidate receipts, the approved proof environment, and independent signatures for the formal handoff.",
+    "Keep physical applicability, the truth of the admitted bin-mean and control assumptions, and independent field evidence as separate premises."
+  ]
+}
