@@ -45,17 +45,18 @@ theorem replay_eq_some_of_checks {hash selected source request physics originals
     (result : Replayed hash selected source request physics originals limits bits)
     (sourceOk : bind hash selected source request limits bits = some result.checked)
     (investigationOk : result.checked.replayInvestigation physics = some result.assessment)
-    (acquisitionsOk : bindAcquisitions result.assessment originals = some result.acquisitions) :
+    (acquisitionsOk : bindAcquisitions result.assessment originals = some result.acquisitions)
+    (propagationOk : ScientificChainPropagation.bind result.assessment result.acquisitions = some result.propagated) :
     replay hash selected source request physics originals limits bits = some result := by
   cases result with
-  | mk checked assessment physicsPin acquisitions =>
+  | mk checked assessment physicsPin acquisitions propagated =>
     have passed : inferInstanceAs (Decidable (Pinned hash physics assessment.dependencies.measured.physics))
         = .isTrue physicsPin := by
       generalize inferInstanceAs (Decidable (Pinned hash physics assessment.dependencies.measured.physics)) = decision
       cases decision with
       | isTrue _ => rfl
       | isFalse refused => exact False.elim (refused physicsPin)
-    simp only [replay, sourceOk, continueWithSome, investigationOk, passed, acquisitionsOk]
+    simp only [replay, sourceOk, continueWithSome, investigationOk, passed, acquisitionsOk, propagationOk]
 
 #print axioms replay_eq_some_of_checks
 
