@@ -1,0 +1,379 @@
+{
+  "format": "geolean-task-continuation/1",
+  "task_id": "GL-W42-SCI01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W42-SCI01",
+  "state": "ARCHIVE_CONTROL_CHECKED_AWAITING_FROZEN_PUBLICATION_AND_INDEPENDENT_ATTESTATIONS",
+  "candidate_selection_scope": "Local archive control. The fixture uses the original captured DuMuX facet stream and original native and conforming exports. Its wrapper selects a control checker identity. The unsigned result names the baseline method-library revision and independently pins the working-tree preparation source used here.",
+  "sources": [
+    {
+      "path": "geolean/core/w42_mortar_native.py",
+      "bytes": 20017,
+      "sha256": "sha256:abfcbb702fe7feb27b11ca8196e8da76425d2b736f4ad988e568f27ded9b25da"
+    },
+    {
+      "path": "tools/prepare_scicert_mortar_publication.py",
+      "bytes": 10847,
+      "sha256": "sha256:6293f1de0b0cb2e2be843452b0ec3a00b347d8088756d8eec8226801205c2a17"
+    }
+  ],
+  "scicert_originals": [
+    {
+      "bytes": 11861299,
+      "sha256": "sha256:c31cb756e285c85ed92f7746deb152f847ee2e47f29bcac271d3347b8c7c613a",
+      "revision": "de54e4af09eb83c328efc5dc0dec9de1555be5c5",
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/W42-SCI01-T01-FIXTURE-native-candidate.tar.zst"
+    },
+    {
+      "bytes": 49937,
+      "sha256": "sha256:ab1d72ecd1eeaf4be630aaf02b9555b8f7d074407d1600f1c30a299bd4a6fcbe",
+      "revision": "de54e4af09eb83c328efc5dc0dec9de1555be5c5",
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/W42-SCI01-T01-FIXTURE-native-pressure-proof.tar.zst"
+    },
+    {
+      "bytes": 707583,
+      "sha256": "sha256:0a3b64f285f7812d5157be7767b2ad3b653f4d3b66e487db2edb9d3806d49e83",
+      "revision": "de54e4af09eb83c328efc5dc0dec9de1555be5c5",
+      "path": "tests/fixtures/w42-faulted-mortar/conforming-00000.vtu.gz"
+    },
+    {
+      "bytes": 74929,
+      "sha256": "sha256:0edba955505376a62c656bcfd92b1e43b0763e94ae56e0e721710aae1ab1e84e",
+      "revision": "de54e4af09eb83c328efc5dc0dec9de1555be5c5",
+      "path": "tests/fixtures/w42-faulted-mortar/conforming_interface.vtp"
+    }
+  ],
+  "scicert_interface": [
+    {
+      "bytes": 9999,
+      "sha256": "sha256:4cdb704d424e531fe3ef88aebea014cb8174e16bd81dd362dfb55ca54d58171c",
+      "revision": "de54e4af09eb83c328efc5dc0dec9de1555be5c5",
+      "path": "scicert/evidence/w42_mortar_publication.py"
+    },
+    {
+      "bytes": 10433,
+      "sha256": "sha256:746601b9e4bbda26e2cecefd0d0a9f45e51ad96c7ada7bdd101f33832abe1ac5",
+      "revision": "de54e4af09eb83c328efc5dc0dec9de1555be5c5",
+      "path": "scicert/evidence/w42_mortar_geolean_intake.py"
+    }
+  ],
+  "retained_control": {
+    "path": "release/formal-handoffs/GL-W42-SCI01/native-mortar-owned-replay-control.tar.gz",
+    "bytes": 3957005,
+    "sha256": "sha256:01522e75b21a885252a9f8d1f34c1c384be10ed71a9f1d4a4607ee9c8c453116",
+    "files": {
+      "comparison.json": {
+        "bytes": 4347,
+        "sha256": "sha256:e2e45b101f9fee2e15f488d13bb16d7c7b333b28b7c4e75f89a0f62873dbf195"
+      },
+      "facets-axioms.log": {
+        "bytes": 1464,
+        "sha256": "sha256:0773bf7ffc13b237e155391e901a217abebd6f66608a7b9c0531cfbe66917bf9"
+      },
+      "facets-import_inventory.json": {
+        "bytes": 526,
+        "sha256": "sha256:2713f1cdc3197a429ba0f36a9c0bc58c55360d6f08f71bac68a8f48d2ec57b17"
+      },
+      "facets.lean": {
+        "bytes": 38475,
+        "sha256": "sha256:5d73126dbd5e9d3ec576416143a9e1bf6d4a7ceb2c354861591bb66cc66bff1e"
+      },
+      "facets.olean": {
+        "bytes": 7189184,
+        "sha256": "sha256:9ffff95aa1a2b1d65579d7cd29d8a28fa01198e2d43cfc10a35116d1040319e5"
+      },
+      "handoff.json": {
+        "bytes": 3661,
+        "sha256": "sha256:cdce0623df835675c68d2a9430a89374d97b8f96d4f4767375254f60eb901d45"
+      },
+      "origin-statement.json": {
+        "bytes": 241,
+        "sha256": "sha256:dd1c5ae7b37e3c77d29d25b61ec9411a23eaca1f82ad994f9ab78d3916c71cd5"
+      },
+      "preparation.json": {
+        "bytes": 1645,
+        "sha256": "sha256:7b9bc8f55d0e3a6e6defa00663c7525209de75caea7fc50f41c7e9b7523d9239"
+      },
+      "pressure-axioms.log": {
+        "bytes": 611,
+        "sha256": "sha256:ee342aa26d67c4d8e57354c666f195e116ddfde94e535c6695106a25eb0a6ad5"
+      },
+      "pressure-import_inventory.json": {
+        "bytes": 534,
+        "sha256": "sha256:6dbc9f4d2b3c5d2bf1a0afc058f1cc6a1c464c026319ada8100b12c6d23b2367"
+      },
+      "pressure.lean": {
+        "bytes": 3462,
+        "sha256": "sha256:eb91b820db5147877d12b7d505c7a934791d1df1e2e558ae576d1ee2459dcf99"
+      },
+      "pressure.olean": {
+        "bytes": 201336,
+        "sha256": "sha256:ca8245aee015f4eddd628ab2fa806a4279939346d4193873e472c64980d078f9"
+      },
+      "proof-environment.json": {
+        "bytes": 10130781,
+        "sha256": "sha256:2d8b4cb0c5f526ce874d591b86d0d4308cbdedf57b11b5de9118d583de5867ad"
+      },
+      "selection.json": {
+        "bytes": 806,
+        "sha256": "sha256:f0036207d36ce36034d0228fdb2a8b99363fbf183da0f1853c0ce93cd4133b00"
+      },
+      "w42-native-mortar.json": {
+        "bytes": 4351,
+        "sha256": "sha256:b23f218695f286c7c78d813481af4dee8641be9a514ee846a1def643bdd412d7"
+      }
+    }
+  },
+  "observed": {
+    "status": "CHECKED_UNSIGNED_REPLAY",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "proof_environment_sha256": "sha256:2d8b4cb0c5f526ce874d591b86d0d4308cbdedf57b11b5de9118d583de5867ad",
+    "publication_sha256": "sha256:b23f218695f286c7c78d813481af4dee8641be9a514ee846a1def643bdd412d7",
+    "proof_roles": {
+      "facets": {
+        "axiom_log_sha256": "sha256:0773bf7ffc13b237e155391e901a217abebd6f66608a7b9c0531cfbe66917bf9",
+        "command": [
+          "lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "<proof-object>",
+          "<proof-source>"
+        ],
+        "exit_code": 0,
+        "finished_at": 1795954388,
+        "import_inventory_sha256": "sha256:2713f1cdc3197a429ba0f36a9c0bc58c55360d6f08f71bac68a8f48d2ec57b17",
+        "proof_object_sha256": "sha256:9ffff95aa1a2b1d65579d7cd29d8a28fa01198e2d43cfc10a35116d1040319e5",
+        "proof_source_sha256": "sha256:5d73126dbd5e9d3ec576416143a9e1bf6d4a7ceb2c354861591bb66cc66bff1e",
+        "started_at": 1795954377
+      },
+      "pressure": {
+        "axiom_log_sha256": "sha256:ee342aa26d67c4d8e57354c666f195e116ddfde94e535c6695106a25eb0a6ad5",
+        "command": [
+          "lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-o",
+          "<proof-object>",
+          "<proof-source>"
+        ],
+        "exit_code": 0,
+        "finished_at": 1795954376,
+        "import_inventory_sha256": "sha256:6dbc9f4d2b3c5d2bf1a0afc058f1cc6a1c464c026319ada8100b12c6d23b2367",
+        "proof_object_sha256": "sha256:ca8245aee015f4eddd628ab2fa806a4279939346d4193873e472c64980d078f9",
+        "proof_source_sha256": "sha256:eb91b820db5147877d12b7d505c7a934791d1df1e2e558ae576d1ee2459dcf99",
+        "started_at": 1795954374
+      }
+    },
+    "named_axioms": {
+      "facets": {
+        "W42NativeFacetProof.domain_2_9994_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.domain_2_9995_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.domain_2_10097_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.domain_2_10098_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.domain_2_10099_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.fault_0_2809_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.fault_0_2810_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.fault_0_2816_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.fault_0_2852_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.fault_0_2854_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.fault_0_2859_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.fault_0_2867_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.fault_0_2869_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W42NativeFacetProof.fault_0_2872_integrals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "pressure": {
+        "GeoLean.SciCertSpatialExchangeInput.selection_admitted": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SciCertSpatialExchangeInput.delivered_means_match": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SciCertSpatialExchangeInput.delivered_integral_matches": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SciCertSpatialExchangeInput.original_integral_on_receiver": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.SciCertSpatialExchangeInput.real_integral_conserved": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      }
+    },
+    "original_source_comparison": "The regenerated facet source matched the historical native archive byte for byte. The regenerated pressure source differed from the earlier pressure control only in the identified comparison context and explanatory comment. After adding the final scope and resource checks, both regenerated sources remained byte identical to the freshly compiled copies.",
+    "negative_control": "A substituted facet proof with an updated manifest and content digest was refused as W42_NATIVE_MORTAR_PROOF_SOURCE before invoking Lean."
+  },
+  "handoff_command": [
+    "python3",
+    "-m",
+    "tools.prepare_scicert_mortar_publication",
+    "--publication",
+    "<exact installed publication>/w42-native-mortar.json",
+    "--publication-sha256",
+    "<independent publication pin>",
+    "--selection-sha256",
+    "<independent publication selection pin>",
+    "--checker-sha256",
+    "<current SciCert checker pin>",
+    "--output",
+    "<new evidence directory>",
+    "--proof-bundle",
+    "<selected GeoLean bundle with built project and dependency objects>",
+    "--proof-environment-sha256",
+    "<independent environment Manifest pin>",
+    "--geolean-revision",
+    "<selected exact GeoLean revision>",
+    "--origin-issuer",
+    "<enrolled GeoLean operator>",
+    "--review-issuer",
+    "<distinct enrolled reviewer>"
+  ],
+  "remaining": [
+    "Use the actual frozen installed publication and selected proof bundle. Retain the fresh audit, object and import identities for both scopes, followed by genuine independently signed origin and review statements.",
+    "Formal results cover the pressure remap and the exact native facet moments. Independent applicability, original receiver delivery and the scientific meaning of the finite conforming comparison remain consumer requirements.",
+    "SciCert publication, execution and native intake remain gated by IMPLEMENTATION-READY. No SciCert execution ran for this archive control."
+  ]
+}
