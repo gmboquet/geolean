@@ -29,12 +29,12 @@ def Gate.segmentParameter (gate : Gate) (a b : Point) : ℚ :=
 def Gate.segmentStation (gate : Gate) (a b : Point) : ℚ :=
   (gate.side b * gate.along a - gate.side a * gate.along b) / (gate.side b - gate.side a)
 
-private theorem Gate.side_affine (gate : Gate) (a b : Point) (u : ℚ) :
+theorem Gate.side_affine (gate : Gate) (a b : Point) (u : ℚ) :
     gate.side (interpolate a b u) = gate.side a + u * (gate.side b - gate.side a) := by
   simp only [Gate.side, interpolate]
   ring
 
-private theorem Gate.along_affine (gate : Gate) (a b : Point) (u : ℚ) :
+theorem Gate.along_affine (gate : Gate) (a b : Point) (u : ℚ) :
     gate.along (interpolate a b u) = gate.along a + u * (gate.along b - gate.along a) := by
   simp only [Gate.along, interpolate]
   ring
