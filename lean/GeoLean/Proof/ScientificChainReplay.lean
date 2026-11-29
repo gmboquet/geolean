@@ -164,6 +164,101 @@ theorem Replayed.original_identity {hash selected source request physics origina
       Pinned hash physics result.assessment.dependencies.measured.physics :=
   ⟨result.checked.sourcePinned, result.checked.requestPinned, result.physicsPin⟩
 
+private def OriginalProjection {α : Type} (decoder : Value → Option α) (raw : List UInt8)
+    (limits : Limits) (projection : α) : Prop :=
+  ∃ document, Grammar.ByteDocument raw document ∧ Grammar.Admissible limits raw document ∧
+    decoder document = some projection
+
+/-- The physical original is pinned to the decoded forcing remap. A retained
+    affine certificate also decodes that original and agrees with the remap. -/
+def Replayed.CoupledPhysicsFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) : Prop :=
+  let assessment := result.assessment
+  Pinned hash physics assessment.forcing.projection.physics ∧
+  OriginalProjection (forcingProjection? hash limits bits) source limits assessment.forcing.projection ∧
+  assessment.forcing.projection.agrees result.checked.claim.horizon assessment.dependencies.measured ∧
+  ∀ affine, assessment.physics = some affine →
+    OriginalProjection (GeoLean.Dynamics.ScientificChainAffineSchedule.decodeOriginal hash limits bits)
+      physics limits affine.schedule.source ∧ affineForcingAgrees affine.schedule assessment.forcing.projection
+
+theorem Replayed.coupledPhysicsFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) :
+    result.CoupledPhysicsFromOriginals := by
+  let forcing := result.assessment.forcing.source_meaning
+  refine ⟨forcing.2.2.1.symm ▸ result.physicsPin, forcing.2.1, forcing.2.2, ?_⟩
+  intro affine _
+  exact affine.source_meaning.2.2
+
+private def Replayed.MeasurementsFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) (role : Role) : Prop :=
+  OriginalProjection (ScientificChainMeasurements.replay? hash limits bits originals (climateContext result.assessment))
+    source limits result.acquisitions.projection ∧
+  (result.checked.requiresMeasurements = true →
+    ∀ row ∈ result.acquisitions.rows, row.role = role → row.measurement = true)
+
+private theorem Replayed.measurementsFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) (role : Role) :
+    result.MeasurementsFromOriginals role :=
+  ⟨result.acquisitions.source_meaning.2.1,
+    fun required row member _ => result.acquisitions.source_meaning.2.2 required row member⟩
+
+/-- The dated support, age remap, calibration and acquisition records were
+    reconstructed from the same selected originals. -/
+def Replayed.DatedChronologyFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) : Prop :=
+  let assessment := result.assessment
+  OriginalProjection (chronologyProjection? hash limits bits) source limits assessment.chronology.projection ∧
+  assessment.chronology.projection.agrees assessment.dependencies.measured assessment.uncertainties.rows ∧
+  OriginalProjection (calibrationProjection? hash limits bits assessment.chronology.projection.control)
+    source limits assessment.calibration.projection ∧
+  assessment.calibration.projection.dated = assessment.chronology.projection.datedDocument ∧
+  result.MeasurementsFromOriginals .dated
+
+theorem Replayed.datedChronologyFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) :
+    result.DatedChronologyFromOriginals := by
+  let chronology := result.assessment.chronology.source_meaning
+  let calibration := result.assessment.calibration.source_meaning
+  exact ⟨chronology.2.1, chronology.2.2, calibration.2.1, calibration.2.2,
+    result.measurementsFromOriginals .dated⟩
+
+/-- The recovery roster and observation remap agree with the selected fossil
+    branch and its acquisition records, including adverse outcomes. -/
+def Replayed.FossilObservationsFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) : Prop :=
+  let assessment := result.assessment
+  OriginalProjection (fossilProjection? hash limits bits) source limits assessment.fossil.projection ∧
+  assessment.fossil.projection.agrees assessment.dependencies.measured assessment.uncertainties.rows ∧
+  OriginalProjection (fossilStudyProjection? hash limits bits) source limits assessment.fossilStudy.projection ∧
+  assessment.fossilStudy.projection.agrees assessment.fossil.projection ∧
+  result.MeasurementsFromOriginals .fossil
+
+theorem Replayed.fossilObservationsFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) :
+    result.FossilObservationsFromOriginals := by
+  let fossil := result.assessment.fossil.source_meaning
+  let study := result.assessment.fossilStudy.source_meaning
+  exact ⟨fossil.2.1, fossil.2.2, study.2.1, study.2.2, result.measurementsFromOriginals .fossil⟩
+
+/-- The original historical calculation and model-conditional world decision
+    share the checked forcing, chronology, fossil observation and target. -/
+def Replayed.HistoricalIdentificationFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) : Prop :=
+  let assessment := result.assessment
+  OriginalProjection (historicalProjection? hash limits bits) source limits assessment.history.projection ∧
+  assessment.history.projection.agrees assessment.forcing.projection assessment.chronology.projection ∧
+  OriginalProjection (worldProjection? hash limits bits assessment.history.projection assessment.fossil.projection)
+    source limits assessment.worlds.projection ∧
+  assessment.worlds.projection.agrees assessment.history.projection assessment.fossil.projection ∧
+  assessment.worlds.projection.units.id = result.checked.claim.target
+
+theorem Replayed.historicalIdentificationFromOriginals {hash selected source request physics originals limits bits}
+    (result : Replayed hash selected source request physics originals limits bits) :
+    result.HistoricalIdentificationFromOriginals := by
+  let history := result.assessment.history.source_meaning
+  let worlds := result.assessment.worlds.source_meaning
+  exact ⟨history.2.1, history.2.2, worlds.2.1, worlds.2.2, result.assessment.useful.target⟩
+
 theorem Replayed.report_premises {hash selected source request physics originals limits bits}
     (result : Replayed hash selected source request physics originals limits bits) :
     (result.checked.requiresMeasurements = true →
