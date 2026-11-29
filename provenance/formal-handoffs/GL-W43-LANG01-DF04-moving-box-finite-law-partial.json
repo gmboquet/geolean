@@ -1,0 +1,284 @@
+{
+  "format": "geolean-formal-development-handoff/1",
+  "task_id": "GL-W43-LANG01-HANDOFF",
+  "related_statistical_task": "GL-W44-LANG01-HANDOFF",
+  "state": "PARTIAL_SELECTED_DF04_FINITE_LAW_SOURCE_PREPARED",
+  "source_parent": "faf86e33d6e4b8c2515bfe4cf43073024f9b421a",
+  "upstream": {
+    "repository": "SciCert",
+    "revision": "03f800176be2f6ee7af820e9b991d8be58d51e09",
+    "publication_source": "scicert/language/v1/moving_box_ensemble_publication.py",
+    "fixture_prefix": "release/parallel-runs/PP04/pilot-core/w43-moving-exchange/"
+  },
+  "source": [
+    {
+      "path": "lean/GeoLean/Statistics/MovingBoxFiniteLaw.lean",
+      "bytes": 15474,
+      "sha256": "sha256:729c7b7e0093e1a8081692b80f02c15b95cac860e8428e29c570b30b7ebf553f"
+    },
+    {
+      "path": "tools/prepare_scicert_moving_box_finite_law.py",
+      "bytes": 8893,
+      "sha256": "sha256:71200077c2104b02bb965182e4297b9643ca68baa59e6885d2158af72943d73b"
+    },
+    {
+      "path": "tests/lean/accept/MovingBoxFiniteLaw.lean",
+      "bytes": 6502,
+      "sha256": "sha256:f9ccb34024a84feced5fe739c2bd2f9497f989aee4430319081c60da29ba1de3"
+    }
+  ],
+  "fixture_originals": [
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/base-donor-grid.json",
+      "bytes": 663,
+      "sha256": "sha256:5a9fa1d77d388c4250245c4f0829f63b34fb6e310dd617c0245375a887f74b33"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/base-history-report.json",
+      "bytes": 911,
+      "sha256": "sha256:6e372191952ce1c7391058e0d985c813eb3c0fbc53f959051f88628d027e136f"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/base-history-request.json",
+      "bytes": 351,
+      "sha256": "sha256:e13114c5006189b5db08a92294383646f3d6333a0fe8c620f644bdf5f94fe041"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/base-history.sci",
+      "bytes": 667,
+      "sha256": "sha256:4fafeeb906b2f2a26f898be8228d881905f0c8c63b677e6a8374e4226f5910b1"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/base-schedule-request.json",
+      "bytes": 395,
+      "sha256": "sha256:b6cacc122b26a91653a3b815cdff57108e533e7313be32afd6e41dce9ee7f85e"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/base-stock-model.json",
+      "bytes": 359,
+      "sha256": "sha256:9f73ba3fe5fefafcb9cda6d353b794bf67c3bd5c8406eda2d46d1988227f5ab5"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/changed-donor-grid.json",
+      "bytes": 663,
+      "sha256": "sha256:f1682926026c55f3e0a3117e5dbc1368b27d1d69e32ca6977962425d8cb5bbd9"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/changed-history-report.json",
+      "bytes": 940,
+      "sha256": "sha256:6e09b8a0832777ac93a338a343e92f7e7b05a3502efa63a95bc900c06366da7e"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/changed-history-request.json",
+      "bytes": 351,
+      "sha256": "sha256:4bfbfb7a5ab8656e638b0052155e9652797224317bb62e1f82a1f92522e21c99"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/changed-history.sci",
+      "bytes": 667,
+      "sha256": "sha256:0ba90e785feb063ded4368060bbf062e91eb1590f1b5c038981b3833b05fcbfc"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/changed-schedule-request.json",
+      "bytes": 395,
+      "sha256": "sha256:9299a0bb6409b184592b494cba8784059106678baa8b54e86edc8f9abcb415b6"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/changed-stock-model.json",
+      "bytes": 359,
+      "sha256": "sha256:93327c70c21654b439635fbb9cbd8b8f9f4449c7bcca39663284eaf762c61e5d"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/control-ensemble-manifest.json",
+      "bytes": 936,
+      "sha256": "sha256:205149ae9f1e04b2fad2bd7ec83e00303e8e8d6e71fbaf71dabc8be985d0682c"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/control-proof-manifest.json",
+      "bytes": 5347,
+      "sha256": "sha256:6572c0606970cace125bfe71e4caf9638259d906400dc1c9db08758c75842ea5"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/control-proof-request.json",
+      "bytes": 3675,
+      "sha256": "sha256:6ca5c5bd889b5cbef82c7e93bbfa5619bc5f65d2687aef204cd50f6ca85850f8"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/control-workflow.json",
+      "bytes": 62,
+      "sha256": "sha256:ac50604e5268d92969caa8950f5928f2d07248430de05069edae551bcd4b9ff7"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/ensemble-report.json",
+      "bytes": 3697,
+      "sha256": "sha256:013802914d2364988669ce6b88ee5d895e7fe6b8b500d58ac35ca61d6cf93b26"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/ensemble-request.json",
+      "bytes": 769,
+      "sha256": "sha256:2dc72c53f71c1aabb88eb4780cc1cdf405720a94c4703fd535776874c93b4cd2"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/foreign-model-proof-manifest.json",
+      "bytes": 5347,
+      "sha256": "sha256:14f7c763e36092e2cab558a6d60cdbc5f17ebfded7919efa77dd0ad8f17592af"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/foreign-model-proof-request.json",
+      "bytes": 3675,
+      "sha256": "sha256:0b7d1a84631b0ae0257b6b2692e93a962a0401f59ba2518f3b3440b30fab52fe"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/omitted-mass-proof-manifest.json",
+      "bytes": 5347,
+      "sha256": "sha256:5484fdb3aca73655a053ce87da555d970f9e675488f425046ba7c2319fbc4165"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/omitted-mass-proof-request.json",
+      "bytes": 3675,
+      "sha256": "sha256:514233f74b861a2d0bb2d912992986f636c98135a723ec59e9bb720fc4bbe225"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/receiver-grid.json",
+      "bytes": 763,
+      "sha256": "sha256:b5dcd664f115205e481051414c7b4f35bc793b4a2a13774e44d2e9dc3e47d3f2"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/sampling-request.json",
+      "bytes": 604,
+      "sha256": "sha256:29c6d1174d740996018941c77aa792f806517d8903d3213927a77a872689bac6"
+    },
+    {
+      "path": "tests/fixtures/df04_moving_box_finite_law/study.sci",
+      "bytes": 572,
+      "sha256": "sha256:6455fd848c71a196953fe33e1b8dbad20871b207a27f3959e1f2dd17806e8c92"
+    }
+  ],
+  "input": {
+    "publication": "scicert-moving-box-ensemble-proof-inputs/1",
+    "request": "scicert-moving-box-ensemble-proof-request/1",
+    "selection": "Host-selected proof manifest, request, current checker and registry, and read-only selected archive. The staging tool checks the full byte inventory and leaves exact SHA-256 attachment originals beside the new Lean source.",
+    "premise": "Kernel interpretation opens the common event target, both ordered original law atoms and both linked original case histories. It checks each terminal stock and requested cap against the original history, and reads the proposed symmetric radius as a conditional history premise. SHA-256 comes from the host verified exact byte table."
+  },
+  "scope": {
+    "method": "GeoLean.Statistics.MovingBoxFiniteLaw",
+    "wrapper": "GeoLean.DF04MovingBoxSelected",
+    "declarations": [
+      "GeoLean.DF04MovingBoxSelected.selected_originals",
+      "GeoLean.DF04MovingBoxSelected.nominal_enclosure",
+      "GeoLean.Statistics.MovingBoxFiniteLaw.Accepted.event_mass_enclosed"
+    ],
+    "interpretation": "The proved finite law uses positive original masses whose sum is one. For every pair of actual case values satisfying the supported original bands, the sum of event indicator times each original atom mass lies in the reported enclosure. An unsupported history retains all of its mass in the upper bound.",
+    "open_premises": [
+      "actual stream independence or population coverage",
+      "sampling-trace or stop-rule mathematical replay",
+      "derivation of the same-case geometry and history radius",
+      "external calibration or intended-use qualification"
+    ]
+  },
+  "controlled_fixture": {
+    "classification": "The copied source JSON, two child histories, grids, models and schedule are original SciCert development fixtures. Their additional manifests, workflow placeholder and candidate identities are controlled wrappers for kernel admission only.",
+    "support": {
+      "box": "right",
+      "minimum_kg": "31/5",
+      "receiver_grid_digest": "sha256:b5dcd664f115205e481051414c7b4f35bc793b4a2a13774e44d2e9dc3e47d3f2",
+      "time_s": "1/1"
+    },
+    "enclosure": {
+      "lower": "2/3",
+      "upper": "1/1"
+    },
+    "cases": [
+      {
+        "id": "original",
+        "law_mass": "1/3",
+        "history_status": "CONDITIONAL_FINITE_STOCK_BOUND",
+        "event_status": "ENCLOSURE_STRADDLES_THRESHOLD",
+        "target": {
+          "bound_kg": "224693/980100",
+          "box": "right",
+          "enclosure_kg": [
+            "6014707/980100",
+            "6464093/980100"
+          ],
+          "maximum_absolute_error_kg": "1/4",
+          "time_s": "1/1",
+          "value_kg": "20798/3267"
+        }
+      },
+      {
+        "id": "changed-motion-and-event",
+        "law_mass": "2/3",
+        "history_status": "CONDITIONAL_FINITE_STOCK_BOUND",
+        "event_status": "CERTAIN_AT_OR_ABOVE",
+        "target": {
+          "bound_kg": "1111337/4512500",
+          "box": "right",
+          "enclosure_kg": [
+            "28165983/4512500",
+            "1599403/237500"
+          ],
+          "maximum_absolute_error_kg": "1/4",
+          "time_s": "1/1",
+          "value_kg": "1463866/225625"
+        }
+      }
+    ],
+    "refusals": [
+      "omitted ambiguous mass after independently repinning the proof request",
+      "another valid retained model substituted into the first history scope"
+    ]
+  },
+  "commands": {
+    "stage": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_moving_box_finite_law",
+      "--publication",
+      "<exact-publication>",
+      "--publication-sha256",
+      "<manifest-pin>",
+      "--proof-request-sha256",
+      "<request-pin>",
+      "--checker-sha256",
+      "<checker-pin>",
+      "--registry-sha256",
+      "<registry-pin>",
+      "--output",
+      "<new-stage>"
+    ],
+    "replay": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "DF04MovingBoxSelected.olean",
+      "./DF04MovingBoxSelected.lean"
+    ]
+  },
+  "pending": [
+    "Supply a current independently adopted installed SciCert publication and requested originals for the intended case.",
+    "Attach the matching solver and quantity-of-interest proofs and justify the original endpoint enclosure for the selected physical model, receiver, time and threshold.",
+    "Measure the approved GeoLean environment for the installed return, retain the original proof object, named audits and imports, and acquire independent origin and reviewer signatures.",
+    "Select actual sampling, independence, selection and statistical coverage premises separately from the retained draw trace."
+  ],
+  "observed_validation": {
+    "state": "GEOLEAN_KERNEL_CHECKED_CONTROLLED_ONLY",
+    "compiler": "Lean 4.24.0 archived Darwin arm64 compiler",
+    "fixture_theorems": [
+      "nominal_two_case_enclosure",
+      "omitted_uncertain_mass_refused",
+      "borrowed_model_refused",
+      "open_history_retains_entire_upper_mass"
+    ],
+    "staged_source_sha256": "sha256:d438ac3b03adadd16cd2fc5654a6722dccfea7011c5c20f949ab9cf02f2ed2de",
+    "wrapper_exit_code": 0,
+    "observed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Compiled only the scoped GeoLean law source, controlled fixture and generated wrapper. The current installed candidate and independent formal origin remain pending."
+  }
+}

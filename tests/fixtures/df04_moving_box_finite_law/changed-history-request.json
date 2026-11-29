@@ -1,0 +1,10 @@
+{
+  "format": "scicert-moving-box-history-request/1",
+  "geometry_request_digest": "sha256:9299a0bb6409b184592b494cba8784059106678baa8b54e86edc8f9abcb415b6",
+  "model_digest": "sha256:93327c70c21654b439635fbb9cbd8b8f9f4449c7bcca39663284eaf762c61e5d",
+  "target": {
+    "time_s": "1/1",
+    "box": "right",
+    "maximum_absolute_error_kg": "1/4"
+  }
+}
