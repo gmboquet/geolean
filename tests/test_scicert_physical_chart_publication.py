@@ -3,10 +3,11 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
-from geolean.core.codec import canonical, raw_digest
+from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError
-from tools.prepare_scicert_physical_chart_publication import _stage_publication
+from tools import prepare_scicert_physical_chart_publication as replay
 
 
 def publication_fixture(tmp_path, variational, first_module, proof_file):
@@ -75,7 +76,7 @@ class PhysicalChartPublicationTest(TestCase):
                 )
                 workspace = folder / "stage"
                 workspace.mkdir()
-                _, _, staged_source, modules, _, retained = _stage_publication(publication, pin, workspace)
+                _, _, staged_source, modules, _, retained = replay._stage_publication(publication, pin, workspace)
                 self.assertEqual(staged_source.read_bytes(), source)
                 self.assertEqual(modules[0], f"GeoLean.Scientific.{first_module}")
                 self.assertEqual(set(retained), files.keys() - {unrelated})
@@ -85,4 +86,86 @@ class PhysicalChartPublicationTest(TestCase):
                 damaged_workspace = folder / "damaged-stage"
                 damaged_workspace.mkdir()
                 with self.assertRaisesRegex(VerificationError, "W38_PHYSICAL_CHART_REPLAY_ORIGINAL"):
-                    _stage_publication(publication, pin, damaged_workspace)
+                    replay._stage_publication(publication, pin, damaged_workspace)
+
+    def test_target_world_prepare_preserves_scope_and_separates_original_inputs(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve()
+            objects = folder / "objects"
+            objects.mkdir()
+            files = {}
+
+            def keep(raw):
+                pin = raw_digest(raw)
+                name = pin[7:]
+                (objects / name).write_bytes(raw)
+                files[pin] = {"path": "objects/" + name, "sha256": pin, "bytes": len(raw)}
+                return pin
+
+            family = "scicert-w38-target-world"
+            method = "GeoLean.General.ScientificTypeSource.Original"
+            theorem = "GeoLean.SciCertTargetWorld.selected_observed_target"
+            proposition = b"theorem selected_observed_target : True"
+            source = 'import GeoLean.Scientific.VariationalObservedTarget\n'
+            records, methods = {}, []
+            for role, kind in (("model", "Model"), ("target", "Target"), ("qoi", "Qoi"), ("world", "World")):
+                methods.append(f"{method}{kind}Certificate.source_meaning")
+                records[role] = {
+                    "identifier": f"{role}:source", "requested_target": raw_digest(role.encode()),
+                    "request_authority": "mathematical",
+                }
+                for name in ("source", "request"):
+                    raw = f"original {role} {name}".encode()
+                    pin = keep(raw)
+                    records[role][name] = {"sha256": pin, "bytes": len(raw)}
+                    source += f'private def {role}{name} := include_str "objects/{pin[7:]}"\n'
+            methods.append(method + "WorldCertificate.RealizesSelectedObservation.distinctObservedValues_force_setValued")
+            source += proposition.decode() + " := by trivial\n"
+            statement_pin = keep(proposition)
+            statements = {theorem: statement_pin}
+            proof_source_pin = keep(source.encode())
+            roster_pin = keep(canonical({"format": family + "-statements/1", "statements": statements}))
+            scope = {
+                "candidate": {"source_digest": raw_digest(b"candidate")}, "trust_snapshot": raw_digest(b"trust snapshot"),
+                "target_world_selection_sha256": raw_digest(b"world selection"), "context": raw_digest(b"context"),
+                "target_binding": {"identity": raw_digest(b"target binding")}, "records": records,
+                "functional": "state-l2-squared/v1", "output_unit": [2, 0, 0, 0, 2, 0, 0],
+                "world_authority": "empirical", "request_assumptions": [],
+                "remaining_premises": ["Independent realization needed"], "host_preparation_sha256": raw_digest(b"prep"),
+                "statement_sha256": roster_pin, "statements": statements, "required_theorems": methods,
+            }
+            manifest = {
+                **scope, "format": family + "-proof-inputs/1", "status": "OPEN",
+                "proof_file": "SelectedTargetWorld.lean", "producer": "GL-W38-A02-HANDOFF",
+                "formal_intake": "GEOLEAN-IN-W38-A02", "kernel_checked": False,
+                "empirical_applicability_established": False, "proof_source_sha256": proof_source_pin, "files": files,
+            }
+            path = folder / "w38-target-world-proof-inputs.json"
+            raw = canonical(manifest)
+            path.write_bytes(raw)
+            publication_pin = raw_digest(raw)
+            bundle = folder / "bundle"
+            bundle.mkdir()
+            (bundle / "manifest.json").write_bytes(b"mocked GeoLean environment")
+            environment_pin = raw_digest(b"mocked GeoLean environment")
+            revision = "a" * 40
+            output = folder / "result"
+            mock_proof = {"proof_object_sha256": raw_digest(b"mocked proof result")}
+            with patch.object(replay, "ProofEnvironment"), patch.object(replay, "_checked_proof", return_value=mock_proof):
+                handoff_pin = replay.prepare(path, publication_pin, bundle, environment_pin,
+                                             revision, "producer", "reviewer", output, seconds=5)
+            selection = decode((output / "selection-fields.json").read_bytes())
+            self.assertEqual(selection, {
+                "format": family + "-geolean-selection/1", "geolean_revision": revision,
+                "publication_sha256": publication_pin, "proof_environment_sha256": environment_pin,
+                "handoff_sha256": handoff_pin,
+            })
+            handoff = decode((output / "objects" / handoff_pin[7:]).read_bytes())
+            self.assertEqual(handoff["task_id"], "GL-W38-A02-HANDOFF")
+            self.assertEqual(handoff["scope"], {
+                **scope, "publication_sha256": publication_pin, "geolean_revision": revision,
+                "proof_environment_sha256": environment_pin,
+            })
+            self.assertEqual({item.name for item in (output / "objects").iterdir()},
+                             {pin[7:] for pin in (statement_pin, proof_source_pin, roster_pin, handoff_pin,
+                                                   publication_pin, environment_pin)})
