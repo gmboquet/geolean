@@ -73,7 +73,13 @@ structure Target where
   expected : Outcome
   critical : ℚ
   threshold : ℚ
-  slopeFactor : Band
+  factor : ℚ
+  factorNonnegative : 0 ≤ factor
+  slopeNonnegative : 0 ≤ cell.slope.lower
+
+def Target.rates (target : Target) (discharge : Band) : Band :=
+  ⟨max 0 ((target.factor * target.cell.slope.lower) * discharge.lower - target.critical),
+   max 0 ((target.factor * target.cell.slope.upper) * discharge.upper - target.critical)⟩
 
 structure Segment where
   window : Band
@@ -205,7 +211,9 @@ private def target? (chart : Chart) (modelScale : ℚ) (fields : List (String ×
   let critical ← field? specification "critical_power_w_m2" >>= rational? 4096
   let threshold ← field? specification "trigger_work_j_m2" >>= rational? 4096
   ensure (0 ≤ critical ∧ 0 < threshold)
-  return ⟨cell, choice.2, critical, threshold, cell.slope.scale (modelScale / cell.width)⟩
+  let factor := modelScale / cell.width
+  if nonnegative : 0 ≤ factor ∧ 0 ≤ cell.slope.lower then
+    some ⟨cell, choice.2, critical, threshold, factor, nonnegative.1, nonnegative.2⟩ else none
 
 private def targets? (documents : Documents) (request : Request) (chart : Chart) (value : Value) : Option (List Target) := do
   let fields ← object? ["format", "chart_sha256", "water_density_kg_m3", "gravity_m_s2", "targets"] value
@@ -266,11 +274,87 @@ private def route (flow : Flow) (row : Cell × Band) : Flow :=
   ⟨⟨row.1, discharge⟩ :: flow.processed, flow.supplied.add supplied,
     flow.exported.add (discharge.scale exportFraction)⟩
 
-private structure Clock where
+def sumCells {count : ℕ} (term : Fin count → ℚ) : ℚ := (List.ofFn term).sum
+
+def Chart.weight (chart : Chart) (source target : Fin chart.cells.length) : ℚ :=
+  ((chart.cells.get source).downstream.lookup (chart.cells.get target).name).getD 0
+
+def Segment.supplied (segment : Segment) (chart : Chart) (cell : Fin chart.cells.length) : Band :=
+  (segment.runoff[cell.val]?.getD .zero).scale (chart.cells.get cell).area
+
+structure CheckedChart (chart : Chart) : Type where
+  nonnegative : ∀ source target, 0 ≤ chart.weight source target
+  later : ∀ source target, target.val ≤ source.val → chart.weight source target = 0
+  rowBound : ∀ source, sumCells (chart.weight source) ≤ 1
+
+def certifyChart (chart : Chart) : Option (CheckedChart chart) :=
+  if nonnegative : ∀ source target, 0 ≤ chart.weight source target then
+    if later : ∀ source target, target.val ≤ source.val → chart.weight source target = 0 then
+      if bound : ∀ source, sumCells (chart.weight source) ≤ 1 then some ⟨nonnegative, later, bound⟩ else none
+    else none
+  else none
+
+structure CheckedSegment (chart : Chart) (segment : Segment) where
+  discharge : Fin chart.cells.length → Band
+  exported : Band
+  ordered : segment.window.lower < segment.window.upper
+  sourceBounds : ∀ node, 0 ≤ (segment.supplied chart node).lower ∧
+    (segment.supplied chart node).lower ≤ (segment.supplied chart node).upper
+  lowerBalance : ∀ node, (discharge node).lower = (segment.supplied chart node).lower +
+    sumCells (fun source => (discharge source).lower * chart.weight source node)
+  upperBalance : ∀ node, (discharge node).upper = (segment.supplied chart node).upper +
+    sumCells (fun source => (discharge source).upper * chart.weight source node)
+  exportLower : exported.lower = sumCells (fun node => (segment.supplied chart node).lower)
+  exportUpper : exported.upper = sumCells (fun node => (segment.supplied chart node).upper)
+
+/-- Check the exact cell equations on the values produced by the chronological evaluator. -/
+def certifySegment (chart : Chart) (segment : Segment) : Option (CheckedSegment chart segment) := do
+  ensure (segment.runoff.length = chart.cells.length)
+  let flow := (chart.cells.zip segment.runoff).foldl route ⟨[], .zero, .zero⟩
+  let roster := flow.processed.reverse.toArray
+  ensure (roster.size = chart.cells.length ∧ flow.supplied = flow.exported)
+  let discharge := fun node : Fin chart.cells.length =>
+    (roster[node.val]?.map FlowRow.discharge).getD .zero
+  if valid : (segment.window.lower < segment.window.upper) ∧
+      (∀ node, 0 ≤ (segment.supplied chart node).lower ∧
+        (segment.supplied chart node).lower ≤ (segment.supplied chart node).upper) ∧
+      (∀ node, (discharge node).lower = (segment.supplied chart node).lower +
+        sumCells (fun source => (discharge source).lower * chart.weight source node)) ∧
+      (∀ node, (discharge node).upper = (segment.supplied chart node).upper +
+        sumCells (fun source => (discharge source).upper * chart.weight source node)) ∧
+      flow.exported.lower = sumCells (fun node => (segment.supplied chart node).lower) ∧
+      flow.exported.upper = sumCells (fun node => (segment.supplied chart node).upper) then
+    some (by
+      rcases valid with ⟨ordered, sourceBounds, lowerBalance, upperBalance, exportLower, exportUpper⟩
+      exact ⟨discharge, flow.exported, ordered, sourceBounds, lowerBalance, upperBalance, exportLower, exportUpper⟩)
+  else none
+
+inductive CheckedWindows (chart : Chart) : List Segment → Type
+  | nil : CheckedWindows chart []
+  | cons {window rest} : CheckedSegment chart window → CheckedWindows chart rest → CheckedWindows chart (window :: rest)
+
+def certifyWindows (chart : Chart) : (segments : List Segment) → Option (CheckedWindows chart segments)
+  | [] => some .nil
+  | window :: rest => do
+    return .cons (← certifySegment chart window) (← certifyWindows chart rest)
+
+def CheckedWindows.get {chart : Chart} : {segments : List Segment} → CheckedWindows chart segments →
+    (index : Fin segments.length) → CheckedSegment chart (segments.get index)
+  | [], .nil, index => Fin.elim0 index
+  | _ :: _, .cons current rest, index => Fin.cases current (fun next => get rest next) index
+
+structure Prepared (inputs : Inputs) where
+  chart : CheckedChart inputs.chart
+  windows : CheckedWindows inputs.chart inputs.segments
+
+def prepare (inputs : Inputs) : Option (Prepared inputs) := do
+  return ⟨← certifyChart inputs.chart, ← certifyWindows inputs.chart inputs.segments⟩
+
+structure Clock where
   work : ℚ
   hit : Option ℚ
 
-private def Clock.advance (clock : Clock) (window : Band) (threshold rate : ℚ) : Clock :=
+def Clock.advance (clock : Clock) (window : Band) (threshold rate : ℚ) : Clock :=
   let next := clock.work + rate * (window.upper - window.lower)
   let hit := if clock.hit.isNone && clock.work < threshold && threshold ≤ next then
     some (window.lower + (threshold - clock.work) / rate) else clock.hit
@@ -281,12 +365,13 @@ private structure TargetState where
   low : Clock
   high : Clock
 
-private def TargetState.advance (state : TargetState) (flow : Flow) (window : Band) : Option TargetState := do
-  let row ← flow.processed.find? (·.cell.name == state.target.cell.name)
+private def TargetState.advance (state : TargetState) {chart : Chart} {segment : Segment}
+    (flow : CheckedSegment chart segment) : Option TargetState := do
+  let node ← (List.finRange chart.cells.length).find? (fun node => (chart.cells.get node).name == state.target.cell.name)
   let target := state.target
-  let lower := max 0 (target.slopeFactor.lower * row.discharge.lower - target.critical)
-  let upper := max 0 (target.slopeFactor.upper * row.discharge.upper - target.critical)
-  return ⟨target, state.low.advance window target.threshold lower, state.high.advance window target.threshold upper⟩
+  let rates := target.rates (flow.discharge node)
+  return ⟨target, state.low.advance segment.window target.threshold rates.lower,
+    state.high.advance segment.window target.threshold rates.upper⟩
 
 private def TargetState.result (state : TargetState) : TargetReport :=
   let outcome := if state.low.hit.isSome then Outcome.initiation
@@ -295,18 +380,24 @@ private def TargetState.result (state : TargetState) : TargetReport :=
     else if outcome = state.target.expected then .within else .outside
   ⟨⟨state.low.work, state.high.work⟩, state.high.hit, state.low.hit, outcome, state.target.expected, decision⟩
 
-def recompute (inputs : Inputs) : Option Report := do
+private def applyWindows {chart : Chart} {segments : List Segment} (windows : CheckedWindows chart segments)
+    (volume : Band) (states : List TargetState) : Option (Band × List TargetState) :=
+  match windows with
+  | .nil => some (volume, states)
+  | @CheckedWindows.cons _ segment _ flow rest => do
+    let next ← states.mapM (fun state => state.advance flow)
+    let amount := flow.exported.scale (segment.window.upper - segment.window.lower)
+    applyWindows rest (volume.add amount) next
+
+def Prepared.result {inputs : Inputs} (prepared : Prepared inputs) : Option Report := do
   let initial : List TargetState := inputs.targets.map (fun target => ⟨target, ⟨0, none⟩, ⟨0, none⟩⟩)
-  let (volume, states) ← inputs.segments.foldlM (fun (volume, states) segment => do
-    let flow := (inputs.chart.cells.zip segment.runoff).foldl route ⟨[], .zero, .zero⟩
-    ensure (flow.supplied = flow.exported)
-    let next ← states.mapM (fun state => state.advance flow segment.window)
-    return (volume.add (flow.exported.scale (segment.window.upper - segment.window.lower)), next))
-    (Band.zero, initial)
+  let (volume, states) ← applyWindows prepared.windows Band.zero initial
   let targets := states.map (fun state => (state.target.cell.name, state.result))
   let decision := if targets.any (fun row => row.2.decision == .outside) then Decision.outside
     else if targets.all (fun row => row.2.decision == .within) then .within else .unresolved
   return ⟨inputs.chart.scope, inputs.request.window, volume, targets, decision⟩
+
+def recompute (inputs : Inputs) : Option Report := (prepare inputs).bind Prepared.result
 
 private def targetReport? (value : Value) : Option TargetReport := do
   let fields ← object? ["final_excess_work_j_m2", "trigger_time_lower_bound_s", "trigger_time_upper_bound_s",
@@ -392,5 +483,10 @@ theorem Checked.recomputedOriginal {selected documents limits} (checked : Checke
     reopen documents limits >>= recompute = some checked.report := by
   rw [checked.inputExact]
   exact checked.calculationExact
+
+theorem Checked.preparedReplay {selected documents limits} (checked : Checked selected documents limits) :
+    ∃ prepared : Prepared checked.inputs,
+      prepare checked.inputs = some prepared ∧ prepared.result = some checked.report :=
+  Option.bind_eq_some_iff.mp checked.calculationExact
 
 end GeoLean.RiverFormation.R01.InitiationOriginals
