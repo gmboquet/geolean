@@ -22,6 +22,9 @@ APPROVAL = "geolean-river-r03-migration-approval/1"
 PREPARATION = "geolean-river-r03-migration-replay-preparation/1"
 PUBLICATION = "scicert-river-r03-migration-proof-inputs/1"
 HANDOFF = "GL-PILOT-RIVER_FORMATION-R03-HANDOFF"
+_REQUEST = "PROOF-REQUEST-PILOT-RIVER_FORMATION-R03"
+_INTAKE = "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03"
+_REGIME = "bank_migration_avulsion_capture"
 DECLARATIONS = (
     "GeoLean.RiverFormation.R03.MigrationReceipt.receipt_exact",
     "GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement_contains",
@@ -68,18 +71,19 @@ def _approval(path, pin):
 def _manifest(raw, approved):
     code = _CODE + "_MANIFEST"
     require(raw_digest(raw) == approved["publication_sha256"], code)
-    manifest = decode(raw, _META)
-    require(type(manifest) is dict and canonical(manifest, _META) == raw, code)
     expected = {
         "format": PUBLICATION, "status": "AUTHENTICATED_MIGRATION_ORIGINALS_PREPARED",
-        "regime": "bank_migration_avulsion_capture", "formal_request_task": "PROOF-REQUEST-PILOT-RIVER_FORMATION-R03",
-        "formal_handoff": HANDOFF, "formal_intake": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+        "regime": _REGIME, "formal_request_task": _REQUEST, "formal_handoff": HANDOFF, "formal_intake": _INTAKE,
         "candidate": approved["candidate"], "trust_snapshot_sha256": approved["trust_snapshot"],
     }
-    require(all(manifest.get(key) == value for key, value in expected.items())
-            and manifest.get("comparison_status") in _STATES and type(manifest.get("prospective")) is bool
-            and all(manifest.get(key) is False for key in ("native_proof_established", "topology_qualification_established",
-                                                           "field_qualification_established")), code)
+    scope_flags = ("native_proof_established", "topology_qualification_established", "field_qualification_established")
+    manifest = _fields(decode(raw, _META), (*expected, *scope_flags, "comparison_status", "prospective",
+                         "formal_request_candidate_bound", "roles", "ordered_geometry", "attestations",
+                         "survey_archive_projection", "comparison_provider", "files"), code)
+    require(canonical(manifest, _META) == raw and all(manifest[key] == value for key, value in expected.items())
+            and manifest["comparison_status"] in _STATES and type(manifest["prospective"]) is bool
+            and type(manifest["formal_request_candidate_bound"]) is bool
+            and all(manifest[key] is False for key in scope_flags), code)
     roles = _fields(manifest.get("roles"), _ROLES, code + "_ROLES")
     require(all(map(_pin, roles.values())) and all(roles[role] == approved[role] for role in
                 ("formal_request", "review_selection", "authenticated_review"))
@@ -114,6 +118,20 @@ def _manifest(raw, approved):
     return manifest
 
 
+def _formal_request(raw, manifest):
+    code = _CODE + "_FORMAL_REQUEST"
+    request = decode(raw, _META)
+    expected = {"format": "scicert-formal-proof-request/1", "task_id": _REQUEST, "case": "RIVER_FORMATION",
+                "regime_cell": _REGIME, "interface": "PILOT-RIVER_FORMATION-R03",
+                "requested_handoff": HANDOFF, "scicert_intake_task": _INTAKE}
+    require(type(request) is dict and all(request.get(key) == value for key, value in expected.items()), code)
+    scope = request.get("scope")
+    require(type(scope) is dict and "installed_candidate" in scope, code)
+    candidate = scope["installed_candidate"]
+    require((candidate is not None) is manifest["formal_request_candidate_bound"]
+            and (candidate is None or candidate == manifest["candidate"]), _CODE + "_FORMAL_CANDIDATE")
+
+
 def _measure_original(folder, name, size, pin):
     code = _CODE + "_FILES"
     flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
@@ -144,7 +162,13 @@ def _read_publication(path, approved):
         try:
             roster = {pin[7:] for pin in manifest["files"]}
             require(set(os.listdir(package)) == {MANIFEST, "objects"} and set(os.listdir(objects)) == roster, code)
-            retained = {manifest["roles"][role] for role in _LEAN_ROLES}
+            roles = manifest["roles"]
+            retained = {roles[role] for role in _LEAN_ROLES}
+            formal_pin = roles["formal_request"]
+            formal_size = manifest["files"][formal_pin]["bytes"]
+            formal = _read_file(objects, formal_pin[7:], formal_size)
+            require(len(formal) == formal_size and raw_digest(formal) == formal_pin, code, formal_pin)
+            _formal_request(formal, manifest)
             inputs = {}
             for pin, ref in manifest["files"].items():
                 size = ref["bytes"]
@@ -152,10 +176,14 @@ def _read_publication(path, approved):
                     body = _read_file(objects, pin[7:], size)
                     require(len(body) == size and raw_digest(body) == pin and body.isascii(), code, pin)
                     inputs[pin] = body
-                else:
+                elif pin != formal_pin:
                     _measure_original(objects, pin[7:], size, pin)
             require(set(os.listdir(package)) == {MANIFEST, "objects"} and set(os.listdir(objects)) == roster, code)
-            review = decode(inputs[manifest["roles"]["authenticated_review"]], _META)
+            followup = decode(inputs[roles["followup"]], _META)
+            require(type(followup) is dict and type(followup.get("lines_m")) is list
+                    and raw_digest(canonical(followup["lines_m"], _META))
+                    == manifest["survey_archive_projection"]["centerlines_sha256"], _CODE + "_CENTERLINES")
+            review = decode(inputs[roles["authenticated_review"]], _META)
             expected = {
                 "format": "scicert-river-r03-authenticated-migration-review/2",
                 "candidate": approved["candidate"], "protocol_sha256": manifest["roles"]["protocol"],
@@ -243,15 +271,18 @@ def stage_publication(publication, approval, approval_sha256, output):
     approval_raw, approved = _approval(Path(approval), approval_sha256)
     raw, manifest, contents = _read_publication(Path(publication), approved)
     source = _lean_source(manifest, approved)
+    embedded = [manifest["roles"][role] for role in _LEAN_ROLES]
     receipt = {
         "format": PREPARATION, "status": "ORIGINALS_STAGED_FOR_KERNEL_REPLAY", "task_id": HANDOFF,
         "publication_sha256": approved["publication_sha256"], "approval_sha256": approval_sha256,
         "candidate": approved["candidate"], "trust_snapshot": approved["trust_snapshot"],
         "review_selection": approved["review_selection"], "formal_request": approved["formal_request"],
+        "formal_request_candidate_bound": manifest["formal_request_candidate_bound"],
         "authenticated_review": approved["authenticated_review"], "comparison_status": manifest["comparison_status"],
         "proof_source": {"path": DRIVER, **_index(source)}, "originals": manifest["files"],
-        "embedded_originals": [manifest["roles"][role] for role in _LEAN_ROLES],
+        "embedded_originals": embedded, "staged_originals": {pin: manifest["files"][pin] for pin in embedded},
         "audit_declarations": list(DECLARATIONS), "kernel_checked": False,
+        "custody_reauthenticated": False, "topology_qualification_established": False,
         "field_qualification_established": False,
     }
     output.parent.mkdir(parents=True, exist_ok=True)

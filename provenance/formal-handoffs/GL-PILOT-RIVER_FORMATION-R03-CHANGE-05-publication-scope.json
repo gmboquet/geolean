@@ -1,0 +1,142 @@
+{
+  "format": "geolean-scicert-formal-work-evidence/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-05",
+  "status": "COMPLETE_SCOPED_MIGRATION_PUBLICATION_BINDING",
+  "source_parent": "87f741c3646ec304c72db387ecdafc3dacb3f688",
+  "depends_on": [
+    "GL-PILOT-RIVER_FORMATION-R03-CHANGE-04"
+  ],
+  "previous": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-publication-staging-partial.json",
+    "bytes": 5994,
+    "sha256": "sha256:80a2199d26a36da6827116ac0ac897710dc517bfa2085185d3da119dea7886fb"
+  },
+  "scicert_publication": {
+    "revision": "543af9fc1962649feb93f503b28cb5fc0f0c2102",
+    "format": "scicert-river-r03-migration-proof-inputs/1"
+  },
+  "source": {
+    "path": "tools/prepare_scicert_river_r03_publication.py",
+    "bytes": 16572,
+    "sha256": "sha256:b9bd7d2d5c479fd68f9ecb215a495f46a5c15e64554ce397db260520acd04679"
+  },
+  "fixtures": {
+    "path": "tests/test_scicert_river_r03_publication.py",
+    "bytes": 7970,
+    "sha256": "sha256:4ee90ce6d4ab82fca6fc610091749878c3b4cf646c7a7d00d344af09baa433e0"
+  },
+  "result": [
+    "Reopen the independently pinned original formal request before the remaining publication objects. Match its task, case, interface, regime, intake and exact candidate field with the selected package and the explicit candidate-bound flag.",
+    "Recompute the recorded archive centerline digest from the original follow-up JSON. Reopen the original signed-review document and require its exact role and status projections. The staged inventory identifies the exact six native inputs and keeps the full verified publication inventory available as a separate scope.",
+    "The explicitly candidate-bound controlled package yields the exact OPEN status in the kernel. A different same-shape request, false candidate claim or centerline projection fails even when the altered package and host approval carry matching digests."
+  ],
+  "observed": {
+    "scope": "GeoLean standalone controlled data",
+    "fixture_command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_scicert_river_r03_publication.py"
+    ],
+    "fixture_result": "11 passed",
+    "selected_fixture": "controlled_publication(change=\"bound-formal-candidate\")",
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "library_object": {
+      "path": "GeoLean/RiverFormation/R03/MigrationPublication.olean",
+      "bytes": 481000,
+      "sha256": "sha256:a0f34f431fb2586e9ea186d7e7a89c48943fb2b11ccbbba59786efc1f40fb060"
+    },
+    "compiler_command": [
+      "<measured-Lean>",
+      "--root=<stage>",
+      "-o",
+      "<stage>/RiverR03PublishedMigration.olean",
+      "<stage>/RiverR03PublishedMigration.lean"
+    ],
+    "compiler_exit_code": 0,
+    "staged_artifacts": [
+      {
+        "path": "approval.json",
+        "bytes": 820,
+        "sha256": "sha256:1fd92cbb84569b8ba31e76eb94ce83480070c00680931850a5b1986c9e171b8d"
+      },
+      {
+        "path": "preparation.json",
+        "bytes": 9686,
+        "sha256": "sha256:ceeb52632ac037aeec044d91b1ebb05259b70f3a2d93318a456c1cb7be20aa65"
+      },
+      {
+        "path": "river-r03-migration-proof-inputs.json",
+        "bytes": 9884,
+        "sha256": "sha256:208a14f6b2aadfdc962634708a8156f61415bd17be01c2308ade2e16c71ec504"
+      },
+      {
+        "path": "RiverR03PublishedMigration.lean",
+        "bytes": 3752,
+        "sha256": "sha256:1bcbef1a4ac0305f6b20b5e42c0ff5f6d3b913013f6aaf0bee1c02b157e20455"
+      },
+      {
+        "path": "RiverR03PublishedMigration.olean",
+        "bytes": 124800,
+        "sha256": "sha256:6d357432ef26cdc692ddc01f88e4f7b524bcdca32dbc334c39ce1d9b7f9b7af0"
+      }
+    ],
+    "proof": "GeoLean.RiverFormation.R03.SelectedMigration.checkedMigrationReview",
+    "controlled_status": "OPEN",
+    "audit": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-05-publication-scope-axioms.txt",
+      "bytes": 904,
+      "sha256": "sha256:092ca54eb1f0157c5c053f68a2c06e9dca59387e59565053b5a2bd1d2b27721d"
+    },
+    "axioms": {
+      "GeoLean.RiverFormation.R03.MigrationReceipt.receipt_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_enclose": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_within_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_adverse_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationPublication.Checked.reviewByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SelectedMigration.checkedMigrationReview": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "remaining": [
+    "GL-PILOT-RIVER_FORMATION-R03-BIND-REQUEST still needs the genuine adopted installed SciCert producer and publication, the selected field originals and actual measured replay. Keep the downstream handoff and field and topology status open.",
+    "Prepare the exact measured runner and signed return separately against the approved environment and the candidate-bound original publication. SciCert implementation and validation remain subject to its implementation gate."
+  ]
+}
