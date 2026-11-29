@@ -1,0 +1,38 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task_id": "GL-W39-LANG02-BIND-REQUEST",
+  "shared_source_consumer": "GL-W39-LANG03-BIND-REQUEST",
+  "status": "OPEN_CURRENT_SCI_CERT_PUBLICATIONS_AND_SIGNED_REPLAY",
+  "sources": [
+    {
+      "path": "tools/prepare_scicert_compiler_publication.py",
+      "bytes": 21571,
+      "sha256": "sha256:14850bb08c3c14f2aae8b88e08cfa8a20df626b4bb92ffa67bbc7c6ace368046",
+      "selector": "prepare_publication and --scicert-return-context"
+    },
+    {
+      "path": "tests/test_scicert_compiler_publication.py",
+      "bytes": 16510,
+      "sha256": "sha256:0377db1368f6305ce91dd9ee2b206378fa65fb93983740c5a9ecfde839140dbf",
+      "selector": "return context and terminal attempt fixtures"
+    },
+    {
+      "path": "scicert/evidence/w39_compiler_geolean.py",
+      "bytes": 12629,
+      "sha256": "sha256:586ac1f27438228b465ebbbdd1efc7228276c1eabc28746f4b3643010ae9c614",
+      "selector": "prepare_w39_geolean_context and review_w39_geolean_handoff",
+      "repository": "SciCert",
+      "revision": "b895e272b2f338cf3284707c79baecac792281f7"
+    }
+  ],
+  "preparation": "After the named original publication is available, pass --scicert-return-context to the existing approved publication preparation command. The nested scicert_return_context binds the current candidate, original publication and request, source revision, profile, exact role inventory and terminal or lowering projection. Use --terminal-traces for W39-LANG02.",
+  "observed_checks": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/test_scicert_compiler_publication.py",
+    "result": "7 GeoLean host tests passed. They retain the complete bounded-worker original roster and check the formal return context on controlled inputs."
+  },
+  "remaining": [
+    "Obtain each current installed original publication under the corresponding SciCert task after IMPLEMENTATION-READY.",
+    "Match the per-check audit and current GL-W06-HANDOFF and GL-W07-A01-HANDOFF premises to the selected candidate. Produce the exact named proof, imports, compiler, statement and object originals and independent signatures.",
+    "Deliver both completed returns to their dedicated GEOLEAN-IN tasks. The controlled host preparation establishes exact input structure only."
+  ]
+}

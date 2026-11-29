@@ -103,6 +103,24 @@ def test_selected_compiler_bundle_retains_exact_inputs_and_open_proof():
     assert set(result["roles"]) == prep.ROLES
 
 
+def test_compiler_return_context_binds_exact_publication_and_execution():
+    marker, request_pin, stored = _bundle()
+    publication_pin = raw_digest(marker)
+    report = prep.prepare_publication(marker, expected_publication=publication_pin, expected_request=request_pin,
+                                      original=lambda pin, size: stored[pin], include_return_context=True)
+    original = json.loads(marker)
+    assert report["scicert_return_context"] == {
+        "check_id": "W39-LANG03", "publication_sha256": publication_pin, "proof_request_sha256": request_pin,
+        "profile": prep.PROFILE, "candidate": original["candidate"], "source_commit": original["source_commit"],
+        "original_inventory_sha256": raw_digest(canonical(original["roles"])),
+        "execution_sha256": raw_digest(canonical({
+            "compiler_identities": original["compiler_identities"], "limits": original["limits"],
+            "source_map": original["source_map"],
+        })),
+    }
+    assert report["native_proof_established"] is False
+
+
 @pytest.mark.parametrize(("alter", "diagnostic"), [
     ("change_span", "_TRACE_PROJECTION"),
     ("change_request", "_REQUEST_PIN"),
@@ -114,7 +132,7 @@ def test_repinned_manifest_cannot_change_selected_request_or_span(alter, diagnos
     assert exc.value.code == prep.CODE + diagnostic
 
 
-def _terminal_bundle(*, reorder_failure=False):
+def _terminal_bundle(*, reorder_failure=False, include_return_context=False):
     sources = {'division_original': b'division\n', 'while_limit_original': b'while limit\n'}
     requests = {'failure_request': b'{"threshold":{"kind":"number","value":"1/1"}}\n',
                 'success_request': b'{"threshold":{"kind":"number","value":"4/1"}}\n'}
@@ -207,11 +225,12 @@ def _terminal_bundle(*, reorder_failure=False):
                                     'scientific_qualification_established': False}})
     stored = {raw_digest(raw): raw for raw in originals.values()}
     return prep.prepare_publication(marker, expected_publication=raw_digest(marker), expected_request=request_pin,
-                                    original=lambda pin, size: stored[pin], terminal=True)
+                                    original=lambda pin, size: stored[pin], terminal=True,
+                                    include_return_context=include_return_context)
 
 
 def test_terminal_bundle_reports_attempted_failed_and_never_started_workers():
-    report = _terminal_bundle()
+    report = _terminal_bundle(include_return_context=True)
     assert report['status'] == 'FORMAL_REPLAY_OPEN'
     division = report['cases']['division_failure']
     assert (division['started'], division['completed'], division['failed'], division['never_started']) == (
@@ -219,6 +238,10 @@ def test_terminal_bundle_reports_attempted_failed_and_never_started_workers():
     )
     assert report['cases']['while_exhaustion']['never_started'] == [3]
     assert report['cases']['success']['completed'] == [0, 1, 2, 3]
+    context = report['scicert_return_context']
+    assert context['check_id'] == 'W39-LANG02'
+    assert all(context[key] == report[key] for key in ('candidate', 'publication_sha256', 'proof_request_sha256'))
+    assert context['original_inventory_sha256'] == raw_digest(canonical(report['roles']))
 
 
 def test_terminal_bundle_refuses_a_reordered_failure_trace_with_new_receipt_identity():
