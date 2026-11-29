@@ -1,0 +1,212 @@
+"""Stage and audit a controlled dated route publication without SciCert execution."""
+
+from collections import Counter
+import os
+from pathlib import Path
+import re
+from struct import pack
+import subprocess
+
+import pytest
+
+from geolean.core.codec import canonical, decode, raw_digest
+from geolean.core.errors import VerificationError
+from geolean.core.lean_audit import audit
+from tools import prepare_scicert_river_r03_topology_publication as topology
+
+
+_FIXTURE = Path(__file__).parent / "fixtures/river_formation_r03_route"
+_RAW_NAMES = {"chart": "chart.json", "before": "before.json"}
+
+
+def controlled_topology(root, *, change=None):
+    """Preserve the dated route fixture and replace the repeat survey with exact binary WKB."""
+    contents = {}
+
+    def retain(raw):
+        raw = raw if type(raw) is bytes else canonical(raw)
+        pin = raw_digest(raw)
+        contents[pin] = raw
+        return pin
+
+    def document(name):
+        return decode((_FIXTURE / name).read_bytes())
+
+    roots = {role: retain((_FIXTURE / name).read_bytes()) for role, name in _RAW_NAMES.items()}
+    publisher = ("trust_original", "charter")
+    roots.update({role: retain({"controlled_role": role}) for role in publisher})
+    model, baseline, registration = (retain((_FIXTURE / name).read_bytes())
+                                     for name in ("model.txt", "baseline-survey.txt", "registration.txt"))
+    # Little-endian OGC LineString with two exact planar points.
+    survey_raw = pack("<BIIdddd", 1, 2, 2, 4, -1, 4, 1)
+    survey = retain(survey_raw)
+    after = document("after.json")
+    after["survey_sha256"] = survey
+    roots["after"] = retain(after)
+
+    information = document("dated-information.json")
+    # Chart and baseline snapshot are issue inputs already present as typed roles.
+    information["inputs"].extend([{"sha256": roots[key], "available_s": "3/2"} for key in ("chart", "before")])
+    if change == "admin-issue-input":
+        information["inputs"].append({"sha256": roots["charter"], "available_s": "1/1"})
+    issue = retain(information)
+    forecast = document("dated-forecast.json")
+    forecast["information_sha256"] = issue
+    roots["forecast"] = retain(forecast)
+    geometry = {name + "_sha256": roots[name] for name in ("chart", "forecast", "before", "after")}
+    roots["route_request"] = retain({"format": "scicert-river-r03-route-comparison-request/2", **geometry})
+    report = document("dated-report.json")
+    report.update(request_sha256=roots["route_request"], originals=geometry)
+    report["after"]["survey_sha256"] = survey
+    report["issued_information"] = {"manifest_sha256": issue,
+                                    "input_sha256s": sorted(row["sha256"] for row in information["inputs"])}
+    if change == "narrow-bracket":
+        report["net_switch_observation_bracket_s"] = ["1/1", "5/1"]
+    roots["report"] = retain(report)
+
+    source = raw_digest(b"controlled shared source/build")
+    candidate = {"source_digest": source, "build_digest": source, "registry_digest": raw_digest(b"controlled registry")}
+    scope = {"installed_candidate": candidate, "adopted_model_sha256": model, "signed_charter_sha256": roots["charter"]}
+    if change == "wrong-formal-model":
+        scope["adopted_model_sha256"] = raw_digest(b"other model")
+    roots["formal_request"] = retain({
+        "format": "scicert-formal-proof-request/1", "task_id": "PROOF-REQUEST-PILOT-RIVER_FORMATION-R03",
+        "case": "RIVER_FORMATION", "regime_cell": "bank_migration_avulsion_capture", "interface": "PILOT-RIVER_FORMATION-R03",
+        "requested_handoff": topology.HANDOFF, "scicert_intake_task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+        "endpoint": ["channel_path_topology", "change_timing"], "scope": scope,
+    })
+    roots["protocol"] = retain({
+        "format": "scicert-river-r03-topology-custody-protocol/1", "candidate": candidate,
+        **{role + "_sha256": roots[role] for role in ("formal_request", "charter", "chart", "before")},
+        "model_sha256": model, "time_epoch": document("chart.json")["time_epoch"],
+        "epoch_unix_s": 10, "issue_s": forecast["issued_at_s"], "horizon_s": forecast["valid_through_s"],
+        "followup_window_s": ["4/1", "6/1"], "adopter": "controlled-signer-1",
+        "forecaster": "controlled-signer-2", "custodian": "controlled-signer-3",
+    })
+    detached = {}
+    for i, role in enumerate(("protocol_commitment", "forecast_origin", "forecast_receipt", "survey_release"), 1):
+        # Controlled identity bytes only. Detached signatures and field authority belong to SciCert.
+        detached[role] = {
+            "issuer": "controlled-signer-" + str(i), "issued_at": i,
+            "attestation_sha256": retain({"controlled_envelope": role}),
+            "payload_sha256": retain({"controlled_body": role}), "signature_sha256": retain(bytes([i]) * 64),
+        }
+    release = {"snapshot_sha256": roots["after"], **{key: after[key] for key in (
+        "acquired_s", "available_s", "survey_sha256", "survey_to_chart_sha256",
+    )}}
+    if change == "foreign-release":
+        release["available_s"] = "9/1"
+    roots["publication_selection"] = retain({
+        "format": "scicert-river-r03-topology-publication-selection/1",
+        **{role + "_sha256": roots[role] for role in ("protocol", "route_request")},
+        **{role: receipt["attestation_sha256"] for role, receipt in detached.items()},
+        "followup": release, "originals": {},
+    })
+    ordered = [roots[role] for role in ("route_request", "chart", "forecast", "before", "after", "report")]
+    trust = raw_digest(b"controlled trust snapshot identity")
+    supporting = {model, baseline, survey, registration, issue}
+    if change == "extra-support":
+        supporting.add(retain(b"unreferenced extra supporting object"))
+    manifest = {
+        "format": topology.PUBLICATION, "status": "AUTHENTICATED_TOPOLOGY_ORIGINALS_PREPARED",
+        "regime": "bank_migration_avulsion_capture", "formal_request_task": "PROOF-REQUEST-PILOT-RIVER_FORMATION-R03",
+        "formal_handoff": topology.HANDOFF, "formal_intake": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+        "candidate": candidate, "trust_snapshot_sha256": trust, "formal_request_candidate_bound": True,
+        "roles": roots, "ordered_geometry": list(reversed(ordered)) if change == "order" else ordered,
+        "supporting": sorted(supporting), "attestations": detached, "comparison_status": "SUPPORTED",
+        "native_proof_established": False, "field_qualification_established": False,
+        "files": {pin: {"path": "objects/" + pin[7:], "sha256": pin, "bytes": len(raw)} for pin, raw in contents.items()},
+    }
+    objects = root / "publication" / "objects"
+    objects.mkdir(parents=True)
+    for pin, raw in contents.items():
+        (objects / pin[7:]).write_bytes(raw)
+    if change == "binary-object":
+        (objects / survey[7:]).write_bytes(survey_raw[::-1])
+    original = objects.parent / topology.MANIFEST
+    raw = canonical(manifest)
+    original.write_bytes(raw)
+    approval = root / "approval.json"
+    approved = {
+        "format": topology.APPROVAL, "publication_sha256": raw_digest(raw), "trust_snapshot": trust,
+        "formal_request": roots["formal_request"], "publication_selection": roots["publication_selection"],
+        "candidate": candidate, "unavailable": [survey] if change == "withdrawn" else [],
+    }
+    approval_raw = canonical(approved)
+    approval.write_bytes(approval_raw)
+    return original, approval, raw_digest(approval_raw), manifest, survey
+
+
+def test_stage_topology_preserves_exact_binary_and_issue_geometry(tmp_path, capsys):
+    publication, approval, pin, manifest, survey = controlled_topology(tmp_path)
+    output = tmp_path / "prepared"
+    assert topology.main(["--publication", str(publication), "--approval", str(approval),
+                          "--approval-sha256", pin, "--output", str(output)]) == 0
+    prepared = (output / "preparation.json").read_bytes()
+    assert capsys.readouterr().out.strip() == raw_digest(prepared)
+    report = decode(prepared)
+    assert report["comparison_status"] == "SUPPORTED" and report["kernel_checked"] is False
+    assert report["field_qualification_established"] is report["custody_reauthenticated"] is False
+    assert report["originals"] == manifest["files"]
+    assert list(report["ordered_geometry"]) == manifest["ordered_geometry"]
+    assert report["staged_originals"].keys() == set(manifest["ordered_geometry"]) | set(manifest["supporting"])
+    assert report["candidate"]["source_digest"] == report["candidate"]["build_digest"]
+    for original in report["staged_originals"].values():
+        name = original["path"]
+        assert (output / name).read_bytes() == (publication.parent / name).read_bytes()
+    exact = (output / manifest["files"][survey]["path"]).read_bytes()
+    encoded = (output / report["binary_encodings"][survey]["path"]).read_bytes()
+    assert bytes.fromhex(encoded.decode("ascii")) == exact
+    assert report["binary_encodings"][survey]["sha256"] == raw_digest(encoded)
+    assert topology.stage_publication(publication, approval, pin, tmp_path / "second") == report
+
+
+@pytest.mark.parametrize(("change", "diagnostic"), (
+    ("order", "MANIFEST_ORDER"), ("binary-object", "FILES"), ("withdrawn", "MANIFEST_ROLES"),
+    ("wrong-formal-model", "FORMAL_SCOPE"), ("admin-issue-input", "ROUTE_ISSUE"), ("extra-support", "ROUTE_SUPPORT"),
+    ("foreign-release", "ROUTE_CUSTODY_PINS"),
+))
+def test_stage_topology_rejects_aliased_or_unselected_originals(tmp_path, change, diagnostic):
+    publication, approval, pin, _, _ = controlled_topology(tmp_path, change=change)
+    output = tmp_path / "refused"
+    with pytest.raises(VerificationError, match="RIVER_R03_TOPOLOGY_PUBLICATION_" + diagnostic):
+        topology.stage_publication(publication, approval, pin, output)
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("change", (None, "narrow-bracket"))
+def test_selected_original_topology_replays_in_lean(tmp_path, change):
+    compiler = os.environ.get("GEOLEAN_TEST_RIVER_R03_TOPOLOGY_LEAN")
+    if compiler is None:
+        pytest.skip("Select the Lean compiler and built RouteOriginals import closure")
+    publication, approval, pin, _, _ = controlled_topology(tmp_path, change=change)
+    output = tmp_path / "prepared"
+    preparation = topology.stage_publication(publication, approval, pin, output)
+    driver = topology.DRIVER
+    declarations = preparation["audit_declarations"]
+    if change == "narrow-bracket":
+        # Ask the kernel to prove the exact rejection without printing the
+        # full failed positive reduction of the dependent report value.
+        original = (output / driver).read_text()
+        expected = "theorem checkedDatedTopology : comparisonStatus = some .supported := by"
+        rejected = """theorem rejectsNarrowedBracket :
+    (match check selected documents {} with
+     | .error .calculationMismatch => true
+     | _ => false) = true := by"""
+        assert original.count(expected) == 1
+        source = original.replace(expected, rejected).replace(
+            "SelectedTopology.checkedDatedTopology", "SelectedTopology.rejectsNarrowedBracket",
+        )
+        driver = "RiverR03RejectedTopology.lean"
+        (output / driver).write_text(source)
+        declarations = [name.replace("checkedDatedTopology", "rejectsNarrowedBracket") for name in declarations]
+
+    object_file = Path(driver).with_suffix(".olean")
+    command = [compiler, "-j", "1", "--tstack=65536", "-o", str(object_file), "./" + driver]
+    result = subprocess.run(command, cwd=output, capture_output=True, text=True, timeout=180)
+    log = result.stdout + result.stderr
+    (output / "axioms.log").write_text(log)
+    names = re.findall(r"^'(\S+)' (?:depends on axioms: |does not depend on any axioms)", log, re.M)
+    assert result.returncode == 0 and (output / object_file).is_file(), log
+    assert Counter(names) == Counter(declarations)
+    assert all(row["passed"] for row in audit(log, declarations).values())
