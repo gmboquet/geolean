@@ -1,0 +1,151 @@
+{
+  "format": "geolean-scicert-formal-work-evidence/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-07",
+  "status": "COMPLETE_CANONICAL_DISTRIBUTION_CANDIDATE_REPLAY",
+  "parent_task": "GL-PILOT-RIVER_FORMATION-R03-BIND-REQUEST",
+  "source_parent": "d0bda8da2a1b477cb40e0d361492a879feded224",
+  "depends_on": [
+    "GL-PILOT-RIVER_FORMATION-R03-CHANGE-06"
+  ],
+  "previous": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-06-unsigned-migration-signing.json",
+    "bytes": 5676,
+    "sha256": "sha256:f949e6d56c7079566355f17a069e4504c96ed78a5949c6ff33b4e1d65debda7e"
+  },
+  "scicert_compatibility_revision": "09d7d4b70d3aa117faf7ebfd2bdb4a86172a039a",
+  "source_and_fixture": [
+    {
+      "path": "lean/GeoLean/RiverFormation/R03/MigrationPublication.lean",
+      "bytes": 5727,
+      "sha256": "sha256:4e2487858b20b2bc69518043ef07b4b6dcfc7fc0d80a5aca5f07d4f5b74b47e5"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_publication.py",
+      "bytes": 16825,
+      "sha256": "sha256:99787ae66591b5665edc821ffaa96c66a1f42537744b34cabe93b46e794521fe"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_publication.py",
+      "bytes": 8450,
+      "sha256": "sha256:801af0d2ccf6ae6c7d1cbd9f4a5495fa03b09f119a0f79b2599da6f30cdd4b31"
+    }
+  ],
+  "result": [
+    "The original candidate record retains both source and build fields, using one exclusion root when they contain the same identity. The registry and every unrelated role retain separate roots in the stager and kernel.",
+    "The controlled publication carries the same source and build identity used by the standard installed distribution shape. Its selected exact original migration result remains OPEN. Reusing this identity for the registry fails in standalone staging."
+  ],
+  "observed": {
+    "scope": "GeoLean standalone controlled publication",
+    "stage_command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_scicert_river_r03_publication.py"
+    ],
+    "stage_result": "13 passed",
+    "selected_fixture": "controlled_publication(change=\"shared-candidate-source\")",
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "library_object": {
+      "path": "GeoLean/RiverFormation/R03/MigrationPublication.olean",
+      "bytes": 483640,
+      "sha256": "sha256:4aec7e88be1cdddd161a2bbae157daa69da79a862a186550aebafd0ee6667187"
+    },
+    "compiler_command": [
+      "<measured-Lean>",
+      "--root=<stage>",
+      "-o",
+      "<stage>/RiverR03PublishedMigration.olean",
+      "<stage>/RiverR03PublishedMigration.lean"
+    ],
+    "compiler_exit_code": 0,
+    "proof": "GeoLean.RiverFormation.R03.SelectedMigration.checkedMigrationReview",
+    "candidate": {
+      "build_digest": "sha256:99d279cb6a1dd9052e7a5865e8d4afa3236372dd82b4024ff4094845bc1d327a",
+      "registry_digest": "sha256:44aea68ec48cb2e0ff828667bb6ae594244b8ce2e8ef876e349b8117f42b6264",
+      "source_digest": "sha256:99d279cb6a1dd9052e7a5865e8d4afa3236372dd82b4024ff4094845bc1d327a"
+    },
+    "controlled_status": "OPEN",
+    "audit": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-07-distribution-candidate-axioms.txt",
+      "bytes": 904,
+      "sha256": "sha256:092ca54eb1f0157c5c053f68a2c06e9dca59387e59565053b5a2bd1d2b27721d"
+    },
+    "axioms": {
+      "GeoLean.RiverFormation.R03.MigrationReceipt.receipt_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_enclose": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_within_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_adverse_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationPublication.Checked.reviewByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.SelectedMigration.checkedMigrationReview": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "artifacts": [
+      {
+        "path": "approval.json",
+        "bytes": 820,
+        "sha256": "sha256:86773d06f7434e36e2fa4bfc90aa6f9fbfad818b0a3135bb7a6dc8f6f2a13cc7"
+      },
+      {
+        "path": "preparation.json",
+        "bytes": 9686,
+        "sha256": "sha256:dc60353c6cd83453ff020b50297e1b06ac6578084ae19ff87f80d21685f18b94"
+      },
+      {
+        "path": "river-r03-migration-proof-inputs.json",
+        "bytes": 9884,
+        "sha256": "sha256:2246a61ed53c73d5e592bb7f01fd37a812df8bb6f895ebd49a5a1721174b59eb"
+      },
+      {
+        "path": "RiverR03PublishedMigration.lean",
+        "bytes": 3752,
+        "sha256": "sha256:162a7968bc4992a55a19e75970f6d2e4dd0fd94f1d4cf45eb5a1c5bab6ff53fd"
+      },
+      {
+        "path": "RiverR03PublishedMigration.olean",
+        "bytes": 123992,
+        "sha256": "sha256:1e0da7159d3cf2b8f1892947242cd48545d5af49c33e8545310661f8be9137f6"
+      }
+    ]
+  },
+  "remaining": [
+    "Select the actual independently authorized installed candidate and adopted Clay Banks field publication. Run the approved measured replay and complete the independent observation and review signatures against the exact publication and artifacts.",
+    "Retain the separate outlet topology evidence and exact production handoff. SciCert installed verification and intake remain deferred behind IMPLEMENTATION-READY."
+  ]
+}

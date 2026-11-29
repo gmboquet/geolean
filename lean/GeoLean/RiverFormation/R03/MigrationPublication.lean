@@ -66,9 +66,11 @@ def review? (approved : Approval) (prepared : Prepared) (comparison : Value) (va
   exact survey "centerlines_sha256" approved.centerlines
 
 def roots? (approved : Approval) (documents : Documents) (review : Original) (limits : Limits) : Option Unit :=
+  let candidate := approved.candidate
+  let software := if candidate.source = candidate.build then [candidate.source] else [candidate.source, candidate.build]
   let pins := documents.pins ++ [approved.review, approved.selection, approved.protocol, approved.trustSnapshot,
-    approved.candidate.source, approved.candidate.build, approved.candidate.registry, approved.archive,
-    approved.centerlines]
+    candidate.registry, approved.archive,
+    approved.centerlines] ++ software
   require (review.measuredDigest = approved.review ∧ documents.pins = approved.originals ∧ pins.Nodup ∧
     pins.all Graph.digestSyntax = true ∧ pins.all (fun pin => decide (pin ∉ approved.unavailable)) = true ∧
     (documents.all.map (·.bytes.length)).sum + review.bytes.length ≤ limits.bytes)

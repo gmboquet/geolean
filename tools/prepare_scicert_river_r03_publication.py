@@ -48,6 +48,11 @@ _CODE = "RIVER_R03_PUBLICATION"
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}")
 
 
+def _candidate_pins(candidate):
+    source, build, registry = (candidate[key] for key in _CANDIDATE)
+    return (source, registry) if source == build else (source, build, registry)
+
+
 def _approval(path, pin):
     code = _CODE + "_APPROVAL"
     require(_pin(pin), code)
@@ -60,7 +65,8 @@ def _approval(path, pin):
     value = _fields(decode(raw, _META), ("format", *_APPROVED, "candidate", "unavailable"), code)
     require(value["format"] == APPROVAL and canonical(value, _META) == raw, code)
     candidate = _fields(value["candidate"], _CANDIDATE, code)
-    pins = [pin, *(value[key] for key in _APPROVED), *candidate.values()]
+    require(all(map(_pin, candidate.values())), code)
+    pins = [pin, *(value[key] for key in _APPROVED), *_candidate_pins(candidate)]
     unavailable = value["unavailable"]
     require(all(map(_pin, pins)) and len(set(pins)) == len(pins)
             and type(unavailable) is list and len(unavailable) <= 256 and all(map(_pin, unavailable))
@@ -102,7 +108,7 @@ def _manifest(raw, approved):
         _fields(receipt, ("issuer", "issued_at", *_SIGNED_PINS), code + "_ATTESTATIONS")
         pins.extend(receipt[key] for key in _SIGNED_PINS)
     outside = [approved["publication_sha256"], approved["trust_snapshot"], archive["centerlines_sha256"],
-               *approved["candidate"].values()]
+               *_candidate_pins(approved["candidate"])]
     require(all(map(_pin, pins)) and len(set(pins + outside)) == len(pins + outside)
             and set(approved["unavailable"]).isdisjoint(pins + outside), code + "_ROLES")
     files = _fields(manifest.get("files"), pins, code + "_FILES")
