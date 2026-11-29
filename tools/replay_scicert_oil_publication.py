@@ -2,11 +2,7 @@
 """Re-stage and replay a host-selected original Oil proof in a measured Lean environment."""
 
 import argparse
-from collections import Counter
-import os
 from pathlib import Path
-import re
-from selectors import DefaultSelector, EVENT_READ
 import subprocess
 from tempfile import TemporaryDirectory
 from time import monotonic
@@ -15,16 +11,13 @@ from geolean.core import proof_environment
 from geolean.core.budget import Limits
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError, require
-from geolean.core.lean_audit import audit
-from geolean.core.lean_bridge import CHECKER_STACK_KIB, require_compiler_success
-from geolean.core.lean_imports import source_imports
 from tools import (
     prepare_scicert_oil_r01_publication as r01,
     prepare_scicert_oil_r02_publication as r02,
     prepare_scicert_oil_r03_publication as r03,
     prepare_scicert_oil_r04_publication as r04,
 )
-from tools.formal_review import NAME as MODULE_NAME, OBSERVATION_COMMANDS, observation_rows
+from tools.approved_publication_replay import IMPORT_LIMITS as _IMPORTS, compile_approved, read_original
 from tools.oil_publication_archive import _package
 
 
@@ -36,19 +29,11 @@ _REQUEST_PINS = ("request_sha256", "candidate_sha256", "selection_sha256", "comp
 _REFS = ("publication", "preparation", "proof_environment", "import_inventory")
 _CODE = "OIL_ORIGINAL_CONSUMER_REPLAY"
 _META = Limits(bytes=65_536, depth=16, nodes=8192)
-_IMPORTS = Limits(bytes=2 * 1024 * 1024, depth=12, nodes=30_000)
-_MAX_PROOF = 64 * 1024 * 1024
-_MAX_LOG = 2 * 1024 * 1024
 _TIMEOUT = 300
 
 
 def _read(path, maximum):
-    code = _CODE + "_ORIGINAL"
-    require(path.resolve(strict=True) == path and path.is_file(), code, str(path))
-    with path.open("rb") as stream:
-        raw = stream.read(maximum + 1)
-    require(0 < len(raw) <= maximum, code, str(path))
-    return raw
+    return read_original(path, maximum, _CODE + "_ORIGINAL")
 
 
 def _reference(ref, directory):
@@ -100,132 +85,6 @@ def _regenerate(selected, paths, stage):
     return path, source
 
 
-def _approved_imports(selected, path, environment):
-    code = _CODE + "_IMPORTS"
-    raw = _read(path, _IMPORTS.bytes)
-    require(raw_digest(raw) == selected["import_inventory"]["sha256"], code)
-    data = r02._fields(decode(raw, _IMPORTS),
-                      ("format", "proof_environment_sha256", "compiler_sha256", "modules"), code)
-    modules = data["modules"]
-    require(raw == canonical(data, _IMPORTS)
-            and data["format"] == f"scicert-oil-{selected['regime'].lower()}-geolean-imports/1"
-            and data["proof_environment_sha256"] == selected["proof_environment"]["sha256"]
-            and data["compiler_sha256"] == selected["compiler_sha256"]
-            and type(modules) is dict and 0 < len(modules) <= 1024, code)
-    inventory = environment["inventory"]
-    for name, entry in modules.items():
-        require(MODULE_NAME.fullmatch(name) and name.startswith("GeoLean."), code, name)
-        r02._fields(entry, ("source_sha256", "object_sha256"), code)
-        stem = name.replace(".", "/")
-        for folder, suffix, role in (
-            ("project/lean", ".lean", "source_sha256"),
-            ("project/.lake/build/lib/lean", ".olean", "object_sha256"),
-        ):
-            artifact = inventory.get(f"{folder}/{stem}{suffix}", {})
-            require(r02._pin(entry[role]) and artifact.get("type") == "file"
-                    and artifact["sha256"] == entry[role] and artifact["bytes"] > 0, code, name)
-    return modules
-
-
-def _run(command, *, stage, environment, deadline):
-    code = _CODE + "_COMPILER"
-    with subprocess.Popen(command, cwd=stage, env=environment, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT) as child, DefaultSelector() as selector:
-        try:
-            selector.register(child.stdout, EVENT_READ)
-            output = bytearray()
-            while True:
-                remaining = deadline - monotonic()
-                require(remaining > 0 and selector.select(remaining), code + "_TIMEOUT")
-                block = os.read(child.stdout.fileno(), min(65_536, _MAX_LOG + 1 - len(output)))
-                if not block:
-                    break
-                output += block
-                require(len(output) <= _MAX_LOG, code + "_OUTPUT_LIMIT")
-            returncode = child.wait(timeout=max(0, deadline - monotonic()))
-        except BaseException:
-            # Keep Lean in the caller group so a host timeout stops both processes.
-            child.kill()
-            child.wait()
-            raise
-    raw = bytes(output)
-    require_compiler_success(returncode, raw.decode("utf-8", errors="replace"), code)
-    return raw
-
-
-def _observe_imports(path, root, approved, modules, libraries, compiler, *, environment, deadline):
-    """Observe the exact GeoLean closure of the freshly compiled input."""
-    stage = path.parent
-    probe = stage / "ObserveOilImports.lean"
-    probe.write_text(f"import {path.stem}\nimport Lean\n{OBSERVATION_COMMANDS}\n#reviewImports\n", encoding="utf-8")
-    observed = _run([str(compiler), "-j", "1", "--tstack=" + str(CHECKER_STACK_KIB), "./" + probe.name], stage=stage,
-                    environment={**environment, "LEAN_PATH": str(stage) + os.pathsep + environment["LEAN_PATH"]},
-                    deadline=deadline)
-    rows, _ = observation_rows(observed.decode("utf-8"))
-    own = set()
-    code = _CODE + "_IMPORT_PATH"
-    require(rows.get(path.stem, {}).get("object") == str(path.with_suffix(".olean")), code)
-    for name, row in rows.items():
-        if name == path.stem:
-            continue
-        require(MODULE_NAME.fullmatch(name), code, name)
-        loaded = Path(row["object"])
-        choices = [library / Path(*name.split(".")).with_suffix(".olean") for library in libraries]
-        require(loaded in choices and loaded.is_relative_to(root) and loaded.resolve(strict=True) == loaded, code, name)
-        relative = loaded.relative_to(root).as_posix()
-        entry = approved.get(relative, {})
-        require(entry.get("type") == "file", code, name)
-        if name.startswith("GeoLean."):
-            require(loaded == choices[0] and name in modules and modules[name]["object_sha256"] == entry["sha256"],
-                    code, name)
-            own.add(name)
-    require(own == modules.keys(), _CODE + "_IMPORT_ROSTER")
-
-
-def _compile(selected, paths, environment_root, path, source, *, deadline):
-    code = _CODE + "_ENVIRONMENT"
-    environment = proof_environment.ProofEnvironment(
-        environment_root, paths["proof_environment"], selected["proof_environment"]["sha256"],
-    )
-    root, approved = environment.root, environment.manifest
-    require(not path.is_relative_to(root), code)
-    compiler_name = approved["compiler"]["relative_path"]
-    compiler = root / compiler_name
-    require(approved["inventory"][compiler_name]["sha256"] == selected["compiler_sha256"], code)
-    modules = _approved_imports(selected, paths["import_inventory"], approved)
-    require({name for name in source_imports(source) if name.startswith("GeoLean.")} <= modules.keys(),
-            _CODE + "_IMPORT_ROSTER")
-    project_lib = root / "project/.lake/build/lib/lean"
-    libraries = (project_lib, root / "toolchain/lib/lean",
-                 *sorted((root / "project/.lake/packages").glob("*/.lake/build/lib/lean")))
-    settings = {
-        "PATH": str(compiler.parent) + os.pathsep + os.defpath, "LANG": "C", "LC_ALL": "C",
-        "LEAN_SYSROOT": str(root / "toolchain"), "LEAN_PATH": os.pathsep.join(map(str, libraries)),
-    }
-
-    def tick():
-        require(monotonic() < deadline, _CODE + "_TIMEOUT")
-
-    environment.verify(tick=tick)
-    stage = path.parent
-    version = _run([str(compiler), "--version"], stage=stage, environment=settings, deadline=deadline)
-    require(version.decode("utf-8").strip() == approved["compiler"]["version"], code + "_VERSION")
-    obj = path.with_suffix(".olean")
-    log = _run([str(compiler), "-j", "1", "--tstack=" + str(CHECKER_STACK_KIB), "-o", obj.name, "./" + path.name],
-               stage=stage, environment=settings, deadline=deadline)
-    names = selected["audit_declarations"]
-    diagnostics = log.decode("utf-8")
-    reports = Counter(re.findall(r"^'(\S+)' (?:depends on axioms: |does not depend on any axioms)", diagnostics, re.M))
-    require(reports == Counter(names) and all(row["passed"] for row in audit(diagnostics, names).values()),
-            _CODE + "_AXIOMS")
-    proof_object = _read(obj, _MAX_PROOF)
-    _observe_imports(path, root, approved["inventory"], modules, libraries, compiler,
-                     environment=settings, deadline=deadline)
-    environment.verify(tick=tick)
-    require(_read(path, _MAX_PROOF) == source and _read(obj, _MAX_PROOF) == proof_object, _CODE + "_PROOF_CHANGED")
-    return proof_object, log
-
-
 def replay(request, output_directory, proof_environment_root):
     deadline = monotonic() + _TIMEOUT
     request, output_directory = request.absolute(), output_directory.absolute()
@@ -240,7 +99,11 @@ def replay(request, output_directory, proof_environment_root):
         stage.mkdir()
         delivery.mkdir()
         path, source = _regenerate(selected, paths, stage)
-        obj, log = _compile(selected, paths, proof_environment_root, path, source, deadline=deadline)
+        obj, log = compile_approved(
+            selected, paths, proof_environment_root, path, source,
+            imports_format=f"scicert-oil-{selected['regime'].lower()}-geolean-imports/1",
+            deadline=deadline, diagnostic=_CODE,
+        )
         require(_read(request, _META.bytes) == raw, _CODE + "_REQUEST_CHANGED")
         for name, content in (("proof.lean", source), ("proof.olean", obj), ("axioms.log", log)):
             (delivery / name).write_bytes(content)
