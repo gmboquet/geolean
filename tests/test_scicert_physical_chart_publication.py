@@ -169,3 +169,97 @@ class PhysicalChartPublicationTest(TestCase):
             self.assertEqual({item.name for item in (output / "objects").iterdir()},
                              {pin[7:] for pin in (statement_pin, proof_source_pin, roster_pin, handoff_pin,
                                                    publication_pin, environment_pin)})
+
+    def test_variational_transport_prepares_only_selected_conditional_scope(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve()
+            (folder / "objects").mkdir()
+            files = {}
+
+            def keep(raw):
+                pin = raw_digest(raw)
+                path = "objects/" + pin[7:]
+                (folder / path).write_bytes(raw)
+                files[pin] = {"path": path, "sha256": pin, "bytes": len(raw)}
+                return pin
+
+            def record(name):
+                result = {"identifier": name}
+                for role in ("source", "request"):
+                    raw = (name + " " + role).encode()
+                    result[role] = keep(raw)
+                    result[role + "_bytes"] = len(raw)
+                return result
+
+            family = "scicert-w38-variational-transport"
+            context = raw_digest(b"selected context")
+            candidate = {"source_digest": raw_digest(b"candidate revision")}
+            declaration = record("transport:original")
+            matrix_pin = keep(canonical({"candidate": candidate, "variational_transports": [{
+                "context": context, "transport": declaration["identifier"],
+            }]}))
+            endpoints = {}
+            for side in ("source", "destination"):
+                endpoints[side] = {
+                    **{role: record(role + ":" + side)
+                       for role in ("model", "space", "target", "qoi", "frame", "domain", "law", "boundary")},
+                    "functional": "state-integral/v1", "mode": "unique", "output_unit": [2, 0, 0, 0, 1, 0, 0],
+                }
+            roles = {role: {"role": role, "checked_scope_sha256": raw_digest(role.encode()),
+                            "witness_sha256": keep((role + " witness").encode()),
+                            "source": endpoints["source"][role]["source"],
+                            "destination": endpoints["destination"][role]["source"]}
+                     for role in ("frame", "domain", "law", "boundary")}
+            scope = {"candidate": candidate, "trust_snapshot": raw_digest(b"trust"), "context": context,
+                     "matrix_selection_sha256": matrix_pin, "transport": declaration, **endpoints, "roles": roles,
+                     "remaining_premises": ["The form and load still require application evidence"]}
+            prepared = {**scope, "formal_intake": "GEOLEAN-IN-W38-A03", "whole_space_transport_established": False,
+                        "role_checks": {}}
+            prep_pin = keep(canonical(prepared))
+            source = f"import GeoLean.Scientific.VariationalTransportSource\n-- Exact host preparation {prep_pin}\n"
+            inputs = [declaration, *(endpoint[role] for endpoint in endpoints.values() for role in ("model", "qoi", "target"))]
+            for index, row in enumerate(inputs):
+                for role in ("source", "request"):
+                    source += f'private def {role}{index} := include_str "objects/{row[role][7:]}"\n'
+            source += "\n".join("-- " + role["checked_scope_sha256"] for role in roles.values()) + "\n"
+            proposition = b"theorem selected_target_transport : True"
+            source += proposition.decode() + " := by trivial\n"
+            statements = {"GeoLean.SciCertVariationalTransport.selected_target_transport": keep(proposition)}
+            method = "GeoLean.General.ScientificTypeSource.Original"
+            methods = [f"{method}{kind}Certificate.source_meaning" for kind in ("Transport", "Model", "Target", "Qoi")]
+            methods += [method + "TargetCertificate.resolveVariational_exact",
+                        method + "TransportCertificate.CheckedModels.transportToOriginalTarget_exact",
+                        "GeoLean.Scientific.VariationalTransport.Transport.solutionSet"]
+            manifest = {**prepared, "format": family + "-proof-inputs/1", "status": "OPEN",
+                        "producer": "GL-W38-A03-HANDOFF", "proof_file": "SelectedVariationalTransport.lean",
+                        "proof_source_sha256": keep(source.encode()), "host_preparation_sha256": prep_pin,
+                        "statement_sha256": keep(canonical({"format": family + "-statements/1", "statements": statements})),
+                        "statements": statements, "required_theorems": methods, "kernel_checked": False, "files": files}
+            path = folder / "w38-variational-transport-proof-inputs.json"
+            raw = canonical(manifest)
+            path.write_bytes(raw)
+            bundle = folder / "bundle"
+            bundle.mkdir()
+            (bundle / "manifest.json").write_bytes(b"controlled environment")
+            output = folder / "return"
+            with patch.object(replay, "ProofEnvironment"), patch.object(replay, "_checked_proof", return_value={}) as proof:
+                returned = replay.prepare(path, raw_digest(raw), bundle, raw_digest(b"controlled environment"),
+                                          "b" * 40, "producer", "reviewer", output, seconds=5)
+            options = proof.call_args
+            self.assertEqual(options.args[2][0], "GeoLean.Scientific.VariationalTransportSource")
+            self.assertEqual(options.kwargs["wire_format"], family + "-geolean")
+            selection = decode((output / "selection-fields.json").read_bytes())
+            self.assertEqual(selection["context"], context)
+            self.assertEqual(selection["transport"], declaration["identifier"])
+            self.assertNotIn("reference_selection_sha256", selection)
+            handoff = decode((output / "objects" / returned[7:]).read_bytes())
+            self.assertEqual(handoff["task_id"], "GL-W38-A03-HANDOFF")
+            self.assertEqual(handoff["scope"]["roles"], roles)
+            self.assertNotIn("whole_space_transport_established", handoff["scope"])
+
+            altered = canonical({**manifest, "whole_space_transport_established": True})
+            path.write_bytes(altered)
+            workspace = folder / "altered"
+            workspace.mkdir()
+            with self.assertRaisesRegex(VerificationError, "W38_PHYSICAL_CHART_REPLAY_PUBLICATION"):
+                replay._stage_publication(path, raw_digest(altered), workspace)

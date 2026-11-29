@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay a host-selected W38 chart or target-world publication and stage its unsigned GeoLean return."""
+"""Replay a host-selected W38 publication and stage its unsigned GeoLean return."""
 
 import argparse
 from collections import Counter
@@ -39,6 +39,21 @@ _WORLD_SCOPE = (
     "functional", "output_unit", "world_authority", "request_assumptions", "remaining_premises",
     "host_preparation_sha256", "statement_sha256", "statements", "required_theorems",
 )
+_TRANSPORT_PUBLICATION = "scicert-w38-variational-transport"
+_TRANSPORT_RETURN = _TRANSPORT_PUBLICATION + "-geolean"
+_TRANSPORT_TASK = "GL-W38-A03-HANDOFF"
+_TRANSPORT_INTAKE = "GEOLEAN-IN-W38-A03"
+_TRANSPORT_THEOREM = "GeoLean.SciCertVariationalTransport.selected_target_transport"
+_TRANSPORT_MODULES = (
+    "GeoLean.Scientific.VariationalTransportSource", "GeoLean.Scientific.VariationalTargetSource",
+    "GeoLean.General.ScientificTypes", "GeoLean.General.ScientificTypeSource",
+    "GeoLean.Scientific.VariationalTransport",
+)
+_TRANSPORT_PREPARATION = (
+    "candidate", "trust_snapshot", "matrix_selection_sha256", "context", "transport", "source", "destination",
+    "roles", "remaining_premises",
+)
+_TRANSPORT_SCOPE = (*_TRANSPORT_PREPARATION, "host_preparation_sha256", "statement_sha256", "statements", "required_theorems")
 _METHOD_MODULES = (
     "GeoLean.Scientific.PhysicalChartReplay", "GeoLean.General.PhysicalChartSource",
     "GeoLean.General.PhysicalChart", "GeoLean.General.ScientificTypes",
@@ -122,15 +137,68 @@ def _check_target_world_originals(manifest, contents, source_raw):
                     and f'include_str "objects/{pin[7:]}"'.encode() in source_raw, _CODE + "_ORIGINALS", role)
 
 
+def _check_variational_transport_scope(manifest):
+    method = "GeoLean.General.ScientificTypeSource.Original"
+    expected = [f"{method}{kind}Certificate.source_meaning" for kind in ("Transport", "Model", "Target", "Qoi")]
+    expected.extend((
+        method + "TargetCertificate.resolveVariational_exact",
+        method + "TransportCertificate.CheckedModels.transportToOriginalTarget_exact",
+        "GeoLean.Scientific.VariationalTransport.Transport.solutionSet",
+    ))
+    _fields(manifest["statements"], (_TRANSPORT_THEOREM,), _CODE + "_STATEMENTS")
+    source, destination = manifest["source"], manifest["destination"]
+    require(manifest["required_theorems"] == expected
+            and source["functional"] == destination["functional"] == "state-integral/v1"
+            and source["mode"] == destination["mode"] and source["mode"] in ("unique", "set-valued")
+            and source["output_unit"] == destination["output_unit"], _CODE + "_STATEMENTS")
+
+
+def _check_variational_transport_originals(manifest, contents, source_raw):
+    prepared = {role: manifest[role] for role in (*_TRANSPORT_PREPARATION, "whole_space_transport_established",
+                                                "formal_intake", "role_checks")}
+    preparation_pin = manifest["host_preparation_sha256"]
+    require(_pin(preparation_pin) and contents[preparation_pin] == canonical(prepared, _LIMITS)
+            and f"-- Exact host preparation {preparation_pin}\n".encode() in source_raw, _CODE + "_PREPARATION")
+    matrix = decode(contents[manifest["matrix_selection_sha256"]], _LIMITS)
+    require(matrix["candidate"] == manifest["candidate"]
+            and any(row["context"] == manifest["context"] and row["transport"] == manifest["transport"]["identifier"]
+                    for row in matrix["variational_transports"]), _CODE + "_CONTEXT")
+    for side in ("source", "destination"):
+        for role in ("model", "space", "target", "qoi", "frame", "domain", "law", "boundary"):
+            _check_variational_record(manifest[side][role], contents, source_raw,
+                                      included=role in ("model", "target", "qoi"))
+    _check_variational_record(manifest["transport"], contents, source_raw, included=True)
+    roles = _fields(manifest["roles"], ("frame", "domain", "law", "boundary"), _CODE + "_ROLES")
+    for kind, role in roles.items():
+        scope, witness = role["checked_scope_sha256"], role["witness_sha256"]
+        require(role["role"] == kind and _pin(scope) and scope.encode() in source_raw
+                and _pin(witness) and witness in contents
+                and role["source"] == manifest["source"][kind]["source"]
+                and role["destination"] == manifest["destination"][kind]["source"], _CODE + "_ROLES", kind)
+
+
+def _check_variational_record(row, contents, source_raw, *, included):
+    for key in ("source", "request"):
+        pin, size = row[key], row[key + "_bytes"]
+        require(_pin(pin) and type(size) is int and size == len(contents[pin])
+                and (not included or f'include_str "objects/{pin[7:]}"'.encode() in source_raw), _CODE + "_ORIGINALS")
+
+
 def _stage_publication(path, selected, workspace):
     raw = _read(path, _LIMITS.bytes)
     require(_pin(selected) and raw_digest(raw) == selected, _CODE + "_PUBLICATION_PIN")
     manifest = decode(raw, _LIMITS)
     require(type(manifest) is dict and canonical(manifest, _LIMITS) == raw, _CODE + "_PUBLICATION")
     target_world = manifest["format"] == _WORLD_PUBLICATION + "-proof-inputs/1"
+    target_transport = manifest["format"] == _TRANSPORT_PUBLICATION + "-proof-inputs/1"
     variational = manifest["format"] == _PUBLICATION + "-variational-proof-inputs/1"
     kind = "-variational" if variational else ""
-    if target_world:
+    if target_transport:
+        family, task, intake = _TRANSPORT_PUBLICATION, _TRANSPORT_TASK, _TRANSPORT_INTAKE
+        source_name, methods = "SelectedVariationalTransport.lean", _TRANSPORT_MODULES
+        _check_variational_transport_scope(manifest)
+        qualification = "whole_space_transport_established"
+    elif target_world:
         family, task, intake = _WORLD_PUBLICATION, _WORLD_TASK, _WORLD_INTAKE
         source_name, methods = "SelectedTargetWorld.lean", _WORLD_MODULES
         _check_target_world_scope(manifest)
@@ -177,7 +245,9 @@ def _stage_publication(path, selected, workspace):
         require(contents[pin] + b" :=" in source_raw, _CODE + "_STATEMENTS", name)
     source.write_bytes(source_raw)
     known = {manifest["proof_source_sha256"], manifest["statement_sha256"], *statements.values()}
-    if target_world:
+    if target_transport:
+        _check_variational_transport_originals(manifest, contents, source_raw)
+    elif target_world:
         _check_target_world_originals(manifest, contents, source_raw)
     else:
         known.add(manifest["reference_selection_sha256"])
@@ -309,7 +379,13 @@ def prepare(publication, publication_pin, bundle, environment_pin, revision, ori
         require(retain(_read(environment_path, MAX_MANIFEST)) == environment_pin, _CODE + "_ENVIRONMENT")
         environment = ProofEnvironment(bundle / "data", environment_path, environment_pin)
         target_world = manifest["producer"] == _WORLD_TASK
-        wire_format, scope_fields = (_WORLD_RETURN, _WORLD_SCOPE) if target_world else (_RETURN, _SCOPE)
+        target_transport = manifest["producer"] == _TRANSPORT_TASK
+        if target_transport:
+            wire_format, scope_fields = _TRANSPORT_RETURN, _TRANSPORT_SCOPE
+        elif target_world:
+            wire_format, scope_fields = _WORLD_RETURN, _WORLD_SCOPE
+        else:
+            wire_format, scope_fields = _RETURN, _SCOPE
         proof = _checked_proof(environment, source, methods, manifest, retain, budget, wire_format=wire_format)
         scope = {"publication_sha256": publication_pin, "geolean_revision": revision,
                  "proof_environment_sha256": environment_pin, **{role: manifest[role] for role in scope_fields}}
@@ -321,7 +397,9 @@ def prepare(publication, publication_pin, bundle, environment_pin, revision, ori
         selection = {"format": wire_format + kind + "-selection/1", "geolean_revision": revision,
                      "publication_sha256": publication_pin, "proof_environment_sha256": environment_pin,
                      "handoff_sha256": handoff_pin}
-        if not target_world:
+        if target_transport:
+            selection.update(context=manifest["context"], transport=manifest["transport"]["identifier"])
+        elif not target_world:
             selection["reference_selection_sha256"] = manifest["reference_selection_sha256"]
         statement = {"format": wire_format + "-origin/1", "handoff_sha256": handoff_pin,
                      "publication_sha256": publication_pin}
