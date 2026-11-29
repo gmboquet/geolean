@@ -1,0 +1,22 @@
+'GeoLean.RiverFormation.R03.MigrationGate.Gate.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationGate.Gate.transverse_station' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationGate.length_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationGate.station_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationGate.comparison_displacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationGate.relativeGain_contains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationGate.compare_within_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationGate.compare_adverse_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'riverR03_migrationDirectedStations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_migrationOutwardObliqueLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_migrationMatchesStagedComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_migrationKeepsAdverseAndOpenDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,179 @@
+{
+  "format": "geolean-implementation-task-handoff/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-02",
+  "parent_task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-01",
+  "state": "COMPLETE_SCOPED_GATE_GEOMETRY_AND_CONDITIONAL_COMPARISON",
+  "source_parent": "cfba81fa47a5a539f44c09ca87900a2b5cc0f2a7",
+  "scicert": {
+    "revision": "f537bf6a5f8bc1f9a0e8b11bcb3bb9f62cc2db67",
+    "consumer_intake": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+    "request": {
+      "path": "release/pilot-runs/river_formation/delivery/PROOF-REQUEST-PILOT-RIVER_FORMATION-R03.json",
+      "bytes": 7599,
+      "sha256": "sha256:6ffe94741aaafc26d469769a5ff5effddf19d837335b24d434f49bf2f0be6577"
+    },
+    "gate_calculation": {
+      "path": "scicert/evidence/pilot_river_r03_migration.py",
+      "bytes": 14291,
+      "sha256": "sha256:76be6647b6a0669d0e9a46f07d053b7fda6d89e3b138997363b44c80ede7eacb"
+    },
+    "field_source_handoff": {
+      "path": "release/parallel-runs/PP10/2026-11-25-controlled-study/W52-PIL05-READY-r03-survey-archive-partial.json",
+      "bytes": 5416,
+      "sha256": "sha256:efde1cd91dea72881b6a94f1f14795fdabc92964abece01b5d5a4494beaa53f3"
+    }
+  },
+  "source": {
+    "path": "lean/GeoLean/RiverFormation/R03/MigrationGate.lean",
+    "bytes": 14148,
+    "sha256": "sha256:4c3ba67eca8ff6cedf2888101126265a26c831b9371135bb51f594c165a039d6"
+  },
+  "controlled_fixture": {
+    "path": "tests/lean/support/RiverR03MigrationGate.lean",
+    "bytes": 2381,
+    "sha256": "sha256:0daaa182372f07dd5d5b6a09389d1ba97872ebc9f9e831526a5fceb33cbb42f5"
+  },
+  "result": [
+    "Prove uniqueness and exact station of a strict transverse segment intersection and reconstruct both coordinates of any point on the nondegenerate oriented gate line.",
+    "Bound metric gate length by checked squared endpoints, then enclose stations under direct along-gate error. Preserve same-follow-up signed displacement, absolute error and improvement over persistence.",
+    "Prove sound positive and adverse decisions for the frozen normalized error and relative persistence criteria. A positive lower bound on persistence error is necessary for the relative decision.",
+    "The controlled 10 metre example reproduces the observed shift from 9/2 to 11/2 metres and the normalized forecast error from 1/40 to 3/40. Reversing the gate reverses its station origin. The oblique fixture verifies outward metric length and the decision fixture preserves adverse and open cases."
+  ],
+  "observed": {
+    "exit_codes": [
+      0,
+      0
+    ],
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "lean_path": "<fresh object root>:<retained Lake dependency Lean object directories>",
+    "commands": [
+      [
+        "<Lean>",
+        "-o",
+        "<fresh object root>/GeoLean/RiverFormation/R03/MigrationGate.olean",
+        "lean/GeoLean/RiverFormation/R03/MigrationGate.lean"
+      ],
+      [
+        "<Lean>",
+        "-o",
+        "<fresh object root>/RiverR03MigrationGate.olean",
+        "tests/lean/support/RiverR03MigrationGate.lean"
+      ]
+    ],
+    "method_direct_imports": [
+      {
+        "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/lib/lean/Init.olean",
+        "bytes": 23648,
+        "sha256": "sha256:1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640"
+      },
+      {
+        "path": ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Real/Basic.olean",
+        "bytes": 785328,
+        "sha256": "sha256:478dd2568150d38ac061bfdb65b24a71aa79fd0f2dc2cbb45c57ed9ac969bb83"
+      },
+      {
+        "path": ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Rat/Cast/Order.olean",
+        "bytes": 1299760,
+        "sha256": "sha256:fc59c7bb1977e165cb19d9496d8113213ffbf63ef826efa95450dbf15424c8f9"
+      },
+      {
+        "path": ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean",
+        "bytes": 68040,
+        "sha256": "sha256:a834c90f55fe9a5870665245d35116b0d5c3674f680a098b5992b06196f64b6a"
+      }
+    ],
+    "checked_method_object": {
+      "path": "GeoLean/RiverFormation/R03/MigrationGate.olean",
+      "bytes": 836440,
+      "sha256": "sha256:3ab1820c22742728098c600243bb8e2ebb889a6750222fcc7cc46c21735f6057"
+    },
+    "checked_fixture_object": {
+      "path": "RiverR03MigrationGate.olean",
+      "bytes": 100096,
+      "sha256": "sha256:5d3620780b4c79d5da66d8a0431827d72d7fa8954c5884997a04b7f182fda587"
+    },
+    "original_axiom_log": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-02-migration-gate-axioms.txt",
+      "bytes": 1391,
+      "sha256": "sha256:cabfbc98ef25724f4fd44a27dbe2f6260927844eca769b07aaa38a0e033b3f7b"
+    },
+    "axioms": {
+      "GeoLean.RiverFormation.R03.MigrationGate.Gate.on_line": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationGate.Gate.transverse_station": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationGate.length_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationGate.station_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationGate.comparison_displacement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationGate.relativeGain_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationGate.compare_within_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationGate.compare_adverse_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_migrationDirectedStations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_migrationOutwardObliqueLength": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_migrationMatchesStagedComparison": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_migrationKeepsAdverseAndOpenDistinct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "scope": "Local GeoLean kernel compilation and named axiom audit under the retained Darwin compiler and local pinned dependency objects."
+  },
+  "next": {
+    "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-03",
+    "source": "lean/GeoLean/RiverFormation/R03/MigrationGate.lean",
+    "obligation": "Bind complete ordered centerline segment and vertex decisions to the selected original chart and archive projection. Reconstruct which finite gates have complete unique support before binding the native proof to the original controlled and field receipts."
+  },
+  "remaining_field_and_release": [
+    "Collect the separately adopted calibration, transferred physical station-error bounds, observed chart and archive support, registered forecast, exposure and custody evidence, and measured installed producer. The arithmetic proves no empirical field premise.",
+    "Kernel and audit scope do not establish the exact installed SciCert candidate or a validated field result. Intake of the original candidate-bound proof remains deferred."
+  ]
+}
