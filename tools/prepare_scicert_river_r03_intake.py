@@ -36,13 +36,13 @@ _REPLAY_FILES = (
 _MAX_STORE = 512 * 1024 * 1024
 
 
-def _selection(folder, pin):
-    code = _CODE + "_SELECTION"
+def _selection(folder, pin, *, selection_format=SELECTION, prefix=_CODE):
+    code = prefix + "_SELECTION"
     raw = signing._raw(folder / SELECTION_NAME, pin, code=code)
     selected = signing._document(raw, code)
     river._fields(selected, ("format", *signing._REGISTERED, "report_sha256", *_TWO_CLOCKS,
                             *(role + "_sha256" for role in _SIGNED)), code)
-    require(selected["format"] == SELECTION, code)
+    require(selected["format"] == selection_format, code)
     registered = signing._registered({"format": signing.REGISTRATION,
                                       **{key: selected[key] for key in signing._REGISTERED}})
     start, finish = (selected[name] for name in _TWO_CLOCKS)
@@ -50,17 +50,17 @@ def _selection(folder, pin):
     return raw, selected, registered
 
 
-def _retain_signatures(folder, selected, selection_pin, include):
+def _retain_signatures(folder, selected, selection_pin, include, *, kind="migration", prefix=_CODE):
     registered = {key: selected[key] for key in signing._REGISTERED}
     observation = {**registered, "commitment_sha256": selected["commitment_sha256"],
                    "report_sha256": selected["report_sha256"], **{name: selected[name] for name in _TWO_CLOCKS}}
     statements = {
-        "commitment": {"format": signing.COMMITMENT, **registered},
-        "observation": {"format": signing.OBSERVATION, **observation},
-        "review": {"format": "scicert-river-r03-geolean-migration-review/1", **observation,
+        "commitment": {"format": f"scicert-river-r03-geolean-{kind}-commitment/1", **registered},
+        "observation": {"format": f"scicert-river-r03-geolean-{kind}-observation/1", **observation},
+        "review": {"format": f"scicert-river-r03-geolean-{kind}-review/1", **observation,
                    "observation_sha256": selected["observation_sha256"]},
     }
-    code = _CODE + "_SIGNED_ORIGINALS"
+    code = prefix + "_SIGNED_ORIGINALS"
     occupied = {selection_pin, selected["request_sha256"], selected["report_sha256"], selected["publication_trust_sha256"],
                 selected["runner_sha256"]}
     time = {}
@@ -93,15 +93,15 @@ def _retain_signatures(folder, selected, selection_pin, include):
             <= time["observation"] <= time["review"], code)
 
 
-def _retain_environment(replay, environment, report, include):
-    code = _CODE + "_ENVIRONMENT"
+def _retain_environment(replay, environment, report, include, *, imports_format=runner.IMPORTS_FORMAT, prefix=_CODE):
+    code = prefix + "_ENVIRONMENT"
     original = replay / "proof-environment.json"
     approved = proof_environment.ProofEnvironment(environment, original, report["proof_environment_sha256"]).manifest
     require(approved["format"] == proof_environment.FORMAT, code)
     selected = {"proof_environment": {"sha256": report["proof_environment_sha256"]},
                 "import_inventory": {"sha256": report["import_inventory_sha256"]},
                 "compiler_sha256": report["compiler_sha256"]}
-    modules = _approved_imports(selected, replay / "import-inventory.json", approved, runner.IMPORTS_FORMAT, _CODE)
+    modules = _approved_imports(selected, replay / "import-inventory.json", approved, imports_format, prefix)
     measured = {approved["compiler"]["relative_path"]: report["compiler_sha256"]}
     for module, entry in modules.items():
         stem = module.replace(".", "/")

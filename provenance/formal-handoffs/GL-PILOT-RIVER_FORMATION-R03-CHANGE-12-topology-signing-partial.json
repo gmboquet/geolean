@@ -1,0 +1,126 @@
+{
+  "format": "geolean-formal-handoff-progress/1",
+  "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-12",
+  "status": "PARTIAL_SIGNING_AND_VERIFIED_SELECTION_ASSEMBLY",
+  "source_parent": "24c19a97d8ee216023566aebd1f516b999b42cbc",
+  "depends_on": {
+    "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-11",
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-11-topology-measured-replay.json",
+    "bytes": 11856,
+    "sha256": "sha256:8be26e1120e6212ddf93b2ce0b5b303d850eb5a5d0664587a033fc985e5dc451"
+  },
+  "source": [
+    {
+      "path": "tools/prepare_scicert_river_r03_topology_signed_return.py",
+      "bytes": 9607,
+      "sha256": "sha256:bba285f1098e3db9d3e3437ce8ec9cfa3cad02f62c28b312ac27ebbaa6741628"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_signed_return.py",
+      "bytes": 23677,
+      "sha256": "sha256:25d0f68f7869b0d4332786a3123aa47770c657b2d84740a102cd2613d29f399c"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_topology_signed_return.py",
+      "bytes": 9297,
+      "sha256": "sha256:74eab3ac617f6dbb5a61650f64bddbcabb2de12b2b846f38873ff6915d440abb"
+    }
+  ],
+  "scicert_receiving_wire": {
+    "revision": "7ca1d08c92b41e7fc8e629092e85c602386756d5",
+    "path": "scicert/evidence/pilot_river_r03_topology_geolean.py",
+    "bytes": 12103,
+    "sha256": "sha256:95b70ffc9053b1924c15b4c993f5eadd435b1d9710551a32a7a78160a2ce11f5",
+    "methods": [
+      "commitment_statement",
+      "observation_statement",
+      "review_statement"
+    ],
+    "task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+    "gate": "IMPLEMENTATION-READY"
+  },
+  "commands": {
+    "prepare-commitment": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_river_r03_topology_signed_return",
+      "prepare-commitment",
+      "--help"
+    ],
+    "prepare-observation": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_river_r03_topology_signed_return",
+      "prepare-observation",
+      "--help"
+    ],
+    "prepare-review": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_river_r03_topology_signed_return",
+      "prepare-review",
+      "--help"
+    ],
+    "assemble-return": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_river_r03_topology_signed_return",
+      "assemble-return",
+      "--help"
+    ]
+  },
+  "contract": {
+    "commitment": "scicert-river-r03-geolean-topology-commitment/1",
+    "observation": "scicert-river-r03-geolean-topology-observation/1",
+    "review": "scicert-river-r03-geolean-topology-review/1",
+    "selection": "scicert-river-r03-geolean-topology-return-selection/1",
+    "artifacts": [
+      "return-selection.json",
+      "report.json",
+      "registration.json",
+      "commitment-attestation.json",
+      "commitment-payload.json",
+      "commitment-signature",
+      "observation-attestation.json",
+      "observation-payload.json",
+      "observation-signature",
+      "review-attestation.json",
+      "review-payload.json",
+      "review-signature"
+    ],
+    "transport_reader": "_check_replay(replay, report_pin, registered) returns the checked original report bytes.",
+    "scope": "The verifier checks the selected topology stage, binary sidecars, measured replay report and archived compiler and import inventory metadata. Approver, observer and reviewer supply distinct independently selected keys and detached signatures. SciCert applies current trust and the separate original-publication custody review."
+  },
+  "controlled": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_scicert_river_r03_topology_signed_return.py"
+    ],
+    "measured_fixture": {
+      "environment": "GEOLEAN_TEST_RIVER_R03_TOPOLOGY_SIGNING_REPLAY",
+      "path": "/private/tmp/geolean-river-r03-topology-measured-controls/test_topology_runner_measures_0/replayed",
+      "report_sha256": "sha256:1dd69d21755acb149bc83ce249354361231d77c1eaa3199791786cd398cd2742",
+      "request_sha256": "sha256:c6c163bb21a1a90220b9a8c7ad2edddf90916c67bf85d8bdeb5e0ef990e360aa"
+    },
+    "passing_topology_controls": 8,
+    "passing_migration_regression_controls": 17,
+    "selection": {
+      "path": "return-selection.json",
+      "bytes": 905,
+      "sha256": "sha256:7466a64cee8573ebc633ce8ce490d13535b4b3c2d25adcd3476c9a305b5f35da"
+    },
+    "scope": "The retained measured proof uses controlled topology originals and fixture-only signing keys. Reject changed sidecar, overclaimed report, migration-domain commitment, foreign observation/review bodies and shared operator keys.",
+    "scicert_execution": false,
+    "new_lean_execution": false
+  },
+  "remaining": [
+    "Combine this source handoff with the separately owned complete-original transport before closing the continuation.",
+    "Use the actual adopted topology originals and enrolled independent signatures for project acceptance. Field scope and parent candidate binding remain open."
+  ]
+}
