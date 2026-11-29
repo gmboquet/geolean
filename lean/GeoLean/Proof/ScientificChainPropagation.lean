@@ -1,4 +1,4 @@
-import GeoLean.Dynamics.AffineForcingWindow
+import GeoLean.Dynamics.AffineForcingWindowReal
 import GeoLean.Proof.ScientificChainMeasurements
 import GeoLean.Proof.ScientificChainDiscriminators
 import GeoLean.Proof.ScientificChainTargetTransport
@@ -19,6 +19,7 @@ open GeoLean.Proof.ScientificChainDiscriminators (Conditioning Law ObservationBi
 
 structure BandResult where
   bounds : HistoricalBands
+  reportsJointBand : Bool
   inverseError : ℚ
   predictionError : ℚ
 
@@ -48,12 +49,18 @@ structure Result where
   components : List ComponentResult
   targetIntervals : List AffineProjection.Interval
 
+private def WorldResult.retained (world : WorldResult) : Bool :=
+  match world.directConditioning, world.aggregateConditioning with
+  | some conditioned, _ => conditioned.compatible
+  | _, some domain => domain.isSome
+  | none, none => world.transported.bounds.posteriorParameter.isSome
+
 def Result.retained (result : Result) : List String :=
-  (result.worlds.filter fun row => row.target.isSome).map WorldResult.id
+  (result.worlds.filter WorldResult.retained).map WorldResult.id
 
 def Result.uncheckedExclusions (result : Result) : List String :=
   if result.discriminatorTransport then []
-  else ((result.worlds.filter fun row => row.target.isSome).flatMap WorldResult.nominalExclusions).dedup.mergeSort
+  else ((result.worlds.filter WorldResult.retained).flatMap WorldResult.nominalExclusions).dedup.mergeSort
 
 private def intervalHull (ranges : List HistoricalUQ.Interval) : Option HistoricalUQ.Interval :=
   match ranges with
@@ -88,14 +95,17 @@ def ForcingInputs.response (inputs : ForcingInputs) : HeldOutForcing :=
   | none => .point inputs.heldOut.forcingErrorUpper
   | some band => .window ⟨band.forcingEnclosure.lower, band.forcingEnclosure.upper⟩
 
-private def transport (forcing : ForcingInputs) (original : HistoricalProjection) (history : HistoricalUQ.History)
+private def transport (method : PropagationMethod) (forcing : ForcingInputs)
+    (original : HistoricalProjection) (history : HistoricalUQ.History)
     (state : HistoricalUQ.Interval) (inverseError predictionError : ℚ) : BandResult :=
   let observation := HistoricalUQ.observationInterval original.heldOutObservation
   let inverseRadius := forcing.inverse.forcingErrorUpper
   let heldOutRadius := (forcing.window.map AffineForcingWindow.Window.forcingErrorUpper).getD forcing.heldOut.forcingErrorUpper
-  let bounds := transportJoint history original.inverseObservation original.heldOutObservation
+  let propagate := if method == .marginal then transportMarginal else transportJoint
+  let bounds := propagate history original.inverseObservation original.heldOutObservation
     state observation inverseError predictionError inverseRadius forcing.response
-  ⟨bounds, |history.forcingGain| * inverseRadius, |history.forcingGain| * heldOutRadius⟩
+  ⟨bounds, method != .marginal || forcing.window.isSome,
+     |history.forcingGain| * inverseRadius, |history.forcingGain| * heldOutRadius⟩
 
 private def condition (bounds : BandResult) (laws : Option (List Law)) : Option (Option Conditioning) :=
   laws.mapM (ScientificChainDiscriminators.condition bounds.bounds.posteriorParameter)
@@ -111,7 +121,7 @@ private def componentResults (method : PropagationMethod) (map : InverseTarget) 
   let some continuous := original.continuous | return []
   let selected := continuous.components.filter (fun row => row.historyId == history.historyId)
   selected.mapM fun row => do
-    let transported := transport forcing original history row.stateEnclosure continuous.integration.inverse
+    let transported := transport method forcing original history row.stateEnclosure continuous.integration.inverse
       continuous.integration.prediction
     let conditioned ← if method == .continuous then condition transported laws else some none
     let target := if method == .continuous then
@@ -130,7 +140,7 @@ private def continuousWorld (world : HistoricalWorld) (components : List Compone
   let permittedDomain := if usesDiscriminators then some (intervalHull (components.filterMap fun row =>
       (row.conditioned.bind Conditioning.domain))) else none
   return ⟨world.id, world.history.historyId,
-    ⟨⟨inverse, shift, prediction, parameter⟩, first.transported.inverseError, first.transported.predictionError⟩,
+    ⟨⟨inverse, shift, prediction, parameter⟩, true, first.transported.inverseError, first.transported.predictionError⟩,
     targetHull intervals, some intervals, none, permittedDomain, world.excludedBy.mergeSort⟩
 
 private def discriminatorRoster? (bits : Nat) (historical : HistoricalProjection) (worlds : List HistoricalWorld)
@@ -160,8 +170,7 @@ def bind {hash selected source request limits bits physics}
   guard (method != .continuous || original.continuous.isSome)
   let map ← target
   let schedule := (← investigation.physics).schedule
-  let stages := schedule.trace.map fun row =>
-    AffineForcingWindow.Stage.mk ⟨row.stage.start, row.stage.finish⟩ row.stage.fastPoints row.next.totalError
+  let stages := schedule.trace.map AffineForcingWindow.traceWindowStage
   let forcing := investigation.forcing.projection
   let inverse ← AffineForcingWindow.pointFromStages? stages forcing.inverse.coordinate.stage forcing.inverse.coordinate.microState
     forcing.scale forcing.offset
@@ -180,16 +189,18 @@ def bind {hash selected source request limits bits physics}
     let components ← componentResults method map forcing original history laws
     let result ← match method with
       | .continuous => continuousWorld world components laws.isSome
-      | .joint => do
-        let transported := transport forcing original history original.state.analysisInterval 0 0
+      | .joint | .marginal => do
+        let transported := transport method forcing original history original.state.analysisInterval 0 0
         let conditioned ← condition transported laws
-        let target := (permitted transported conditioned).map (affineBand map.scale map.offset)
+        let candidate := if !transported.reportsJointBand && conditioned.isNone then some transported.bounds.inverse
+          else permitted transported conditioned
+        let target := candidate.map (affineBand map.scale map.offset)
         some ⟨world.id, history.historyId, transported, target, none, conditioned, none, world.excludedBy.mergeSort⟩
     return (result, components)
   let worldResults := results.map Prod.fst
   let components := (results.flatMap Prod.snd).mergeSort (fun a b => a.original.componentId ≤ b.original.componentId)
   let ranges := match method with
-    | .joint => worldResults.filterMap WorldResult.target
+    | .joint | .marginal => (worldResults.filter WorldResult.retained).filterMap WorldResult.target
     | .continuous => components.filterMap ComponentResult.target
   return some ⟨method, roster.isSome, inverse, heldOut, window, worldResults, components, normalizedTargets ranges⟩
 
@@ -239,8 +250,8 @@ private def bandFields (data : BandResult) : List (String × Json) :=
    ("prediction_enclosure", historicalBand data.bounds.prediction),
    ("prediction_parameter_shift", historicalBand data.bounds.predictionParameterShift),
    ("inverse_forcing_error", rational data.inverseError),
-   ("prediction_forcing_error", rational data.predictionError),
-   ("joint_inverse_and_proxy_enclosure", optionalBand data.bounds.posteriorParameter)]
+   ("prediction_forcing_error", rational data.predictionError)] ++
+  if data.reportsJointBand then [("joint_inverse_and_proxy_enclosure", optionalBand data.bounds.posteriorParameter)] else []
 
 private def conditionFields (domain : Option HistoricalUQ.Interval) : List (String × Json) :=
   [("discriminators_compatible", .bool domain.isSome),

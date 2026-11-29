@@ -62,16 +62,18 @@ private def horizon? (bits : Nat) (value : Value) : Option Horizon := do
   if start < finish then some ⟨id, start, finish, source⟩ else none
 
 inductive PropagationMethod where
-  | joint | continuous
+  | marginal | joint | continuous
   deriving DecidableEq
 
 def PropagationMethod.name : PropagationMethod → String
+  | .marginal => "verified-stage-error-through-affine-history/v1"
   | .joint => "verified-stage-error-through-joint-affine-history/v2"
   | .continuous => "verified-stage-error-through-continuous-joint-history/v3"
 
 private def propagationMethod? : Value → Option PropagationMethod
   | .string name =>
-    if name == PropagationMethod.name .joint then some .joint
+    if name == PropagationMethod.name .marginal then some .marginal
+    else if name == PropagationMethod.name .joint then some .joint
     else if name == PropagationMethod.name .continuous then some .continuous
     else none
   | _ => none

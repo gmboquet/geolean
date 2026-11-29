@@ -1,0 +1,155 @@
+{
+  "format": "geolean-task-continuation/1",
+  "task": "GL-W48-SCI01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W48-SCI01",
+  "status": "PROPAGATED_ORIGINAL_REPORT_IMPLEMENTATION_CHECKED",
+  "base_revision": "6b6f5545018d60d1d9e3490e0a917719b045d295",
+  "prior": [
+    {
+      "path": "provenance/formal-handoffs/GL-W48-SCI01-HANDOFF-continuous-joint-forcing.json",
+      "bytes": 8348,
+      "sha256": "sha256:e50868132c67d955201bf4b829e0927e84b62573a9be387d965ae69919ff8042"
+    }
+  ],
+  "sources": [
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+      "bytes": 107903,
+      "sha256": "sha256:8911c138b1e745e9fbb2eca691d0cbd35a11b27f34492ce58d5b55aadafcc653"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainPropagation.lean",
+      "bytes": 17493,
+      "sha256": "sha256:5f1d81c03274027f2292451957ee28a0e82970d1e087d6a315f3013e229a4718"
+    },
+    {
+      "path": "lean/GeoLean/Proof/ScientificChainTargetTransport.lean",
+      "bytes": 28568,
+      "sha256": "sha256:03b2abbd681df0d89d528c96a31e2eab6573b15745bc372257b823892b68cdf8"
+    },
+    {
+      "path": "lean/GeoLean/Dynamics/AffineForcingWindowReal.lean",
+      "bytes": 13355,
+      "sha256": "sha256:e74c69e36dfa335e1b9ceafd6f92d5b270f8407dc69d4e678414a3731a934747"
+    },
+    {
+      "path": "geolean/core/scientific_chain_native.py",
+      "bytes": 12824,
+      "sha256": "sha256:a2f52a1387ee5144bf8fed278044bac6817995fd6ba17e7da18ae2e7d7cc8a8f"
+    },
+    {
+      "path": "tests/test_scientific_chain_marginal_propagation.py",
+      "bytes": 8271,
+      "sha256": "sha256:fbb7a7edd55b54dd68d6abe91c0d162409dc1b39343945d5c3b0aaca7dc657a1"
+    },
+    {
+      "path": "tests/test_scientific_chain_propagation_invariance.py",
+      "bytes": 11155,
+      "sha256": "sha256:3a2c7baa7e8b424a57164bca69652eed41b09ee5573a5a29de60b692822c8447"
+    }
+  ],
+  "scope": [
+    "The original marginal v1 point report keeps its separate expanded inverse and prediction bands. The original window report intersects the same additive parameter with the expanded measured prediction. Stable v2 and v3 reports use shared chronology state.",
+    "The original-byte replay uses one checked affine trace projection for both reported forcing enclosures and the real-time containment theorem under the declared ODE and initial-error premises on the selected clip.",
+    "Compare an actual reversed date frame, affine reading and target chart, and deduplicated source edges under independent original hashes. Preserve the exact shared calibration interval and the six distinct uncertainty channels with five shared error groups."
+  ],
+  "focused_checks": [
+    {
+      "command": "python3 -m pytest -q tests/test_scientific_chain_marginal_propagation.py",
+      "passed": 2,
+      "positive_window_originals": {
+        "source": {
+          "bytes": 21521,
+          "sha256": "sha256:9f0ee898266ecdf9bd43b9793feeb7f50b88cb729f9b77ed7c62300320652375"
+        },
+        "request": {
+          "bytes": 642,
+          "sha256": "sha256:d83f79d7c672dcd75b5924997cbc89e6b1b8d1b20cc7e58c9f80637251ea8d81"
+        },
+        "physics": {
+          "bytes": 917,
+          "sha256": "sha256:5c4ae4eb17713b313eebb955c15bb3f63a088bec49b84160948e976dd2027f22"
+        },
+        "observation": {
+          "bytes": 591,
+          "sha256": "sha256:591402b1568020af5bf4192065a1901128c30f568f2150afa1419bd72d999886"
+        },
+        "report": {
+          "bytes": 23857,
+          "sha256": "sha256:889eeca8a577f64b17e43ff21cca15decd7997bcd09f7f2d74a22f35cbbfbcaa"
+        }
+      },
+      "negative_control": "The same no-window observation retains two histories under v1 and gives typed empty under v2."
+    },
+    {
+      "command": "python3 -m pytest -q tests/test_scientific_chain_propagation_invariance.py",
+      "passed": 1,
+      "duplicate_baseline": {
+        "source": {
+          "bytes": 22361,
+          "sha256": "sha256:1e72f0555fadb35eba746b32060dbbc56dcb6af68d0c6de2c9e24a540bccc465"
+        },
+        "request": {
+          "bytes": 648,
+          "sha256": "sha256:694521dbd08f8b9e41a40c49b971a43dced3581353c0da2b3da78c96b11478ff"
+        },
+        "physics": {
+          "bytes": 917,
+          "sha256": "sha256:5c4ae4eb17713b313eebb955c15bb3f63a088bec49b84160948e976dd2027f22"
+        },
+        "observation": {
+          "bytes": 591,
+          "sha256": "sha256:591402b1568020af5bf4192065a1901128c30f568f2150afa1419bd72d999886"
+        },
+        "report": {
+          "bytes": 21511,
+          "sha256": "sha256:aa79317d65931141b2977fd86c26ff1f121f50d333bf91952897ce8548d58877"
+        }
+      },
+      "equivalent_reversed": {
+        "source": {
+          "bytes": 21594,
+          "sha256": "sha256:4a3f031d3f0cfa40996953ce17641dd70682873916ae5a5dbcde2eb2709a8dd7"
+        },
+        "request": {
+          "bytes": 648,
+          "sha256": "sha256:1e453f3f9ae176db3d82f46d10cf9d84c4c865989cb2171cbc0ec36fae86d913"
+        },
+        "physics": {
+          "bytes": 917,
+          "sha256": "sha256:5c4ae4eb17713b313eebb955c15bb3f63a088bec49b84160948e976dd2027f22"
+        },
+        "observation": {
+          "bytes": 667,
+          "sha256": "sha256:c005c7909b1da9054f299ce1794672f964b5dc563d311b48ac70b02a39016009"
+        },
+        "report": {
+          "bytes": 21511,
+          "sha256": "sha256:0ed228eb38ac1372c24fd25a25557225bf19694b1d2a1d450d74822cc7e3d7bc"
+        }
+      },
+      "equal_science": "Shared CE-year calibration interval [-1,1], conditional target, forcing, scope, and admitted edge counts agree."
+    },
+    {
+      "command": "python3 -m pytest -q tests/test_scientific_chain_continuous_propagation.py -k original_discriminators",
+      "passed": 2,
+      "scope": "Existing accepted and jointly incompatible continuous discriminator reports after adding v1."
+    }
+  ],
+  "formal_audit": {
+    "compiler": "Lean 4.24.0",
+    "named": [
+      "GeoLean.Dynamics.AffineForcingWindow.checked_encloseWindow_contains_actual",
+      "GeoLean.Proof.ScientificChainTargetTransport.windowParameterBand_sound"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "release_continuation": [
+    "Select the genuine independent acquisition, custody, adoption, calibration, observed installation and matched review originals for the chosen current candidate.",
+    "Build, audit, sign and archive the fixed candidate-bound formal return under the approved environment, and consume it through GEOLEAN-IN-W48-SCI01 at the SciCert implementation gate."
+  ]
+}

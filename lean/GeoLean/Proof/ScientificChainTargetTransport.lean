@@ -357,6 +357,35 @@ structure HistoricalBands where
   posteriorParameter : Option Interval
   deriving DecidableEq
 
+def windowParameterBand (uplift : ℚ) (inverse prediction observed : Interval) : Option Interval :=
+  intersectionBand inverse (addBands ⟨uplift, uplift⟩ (subtractBands observed prediction))
+
+/-- A compatible held-out window constrains the same additive parameter. The
+    nominal prediction already includes the registered uplift. -/
+theorem windowParameterBand_sound {uplift : ℚ} {inverse prediction observed : Interval}
+    {parameter nominal response : ℝ} (fit : inside inverse parameter)
+    (predicts : inside prediction nominal) (measured : inside observed response)
+    (binding : response = nominal + (parameter - uplift)) :
+    ∃ band, windowParameterBand uplift inverse prediction observed = some band ∧ inside band parameter := by
+  have center : inside ⟨uplift, uplift⟩ (uplift : ℝ) := ⟨le_rfl, le_rfl⟩
+  have inferred := addBands_sound center (subtractBands_sound measured predicts)
+  rw [show (uplift : ℝ) + (response - nominal) = parameter by linarith [binding]] at inferred
+  exact intersectionBand_sound fit inferred
+
+/-- The original v1 profile uses marginal overlap for a point observation and
+    the shared additive parameter for a selected age window. -/
+def transportMarginal (history : History) (inverse heldOut : Observation) (state observed : Interval)
+    (inverseIntegrationError predictionIntegrationError inverseRadius : ℚ) (held : HeldOutForcing) : HistoricalBands :=
+  let inverseWide := inverseBand history (inverseEnclosure history inverse state inverseIntegrationError) inverseRadius
+  let nominal := transportPrediction history (predictionEnclosure history heldOut state predictionIntegrationError)
+    heldOut.forcing held
+  let shift := subtractBands inverseWide ⟨history.uplift, history.uplift⟩
+  let prediction := addBands nominal shift
+  let compatible := match held with
+    | .point _ => if GeoLean.UQ.HistoricalUQ.overlaps prediction observed then some inverseWide else none
+    | .window _ => windowParameterBand history.uplift inverseWide nominal observed
+  ⟨inverseWide, shift, prediction, compatible⟩
+
 /-- The joint-v2 arithmetic. The observation is the released comparison band,
 which may be tighter than the original observation's nominal error band. -/
 def transportJoint (history : History) (inverse heldOut : Observation) (state observed : Interval)
@@ -433,6 +462,7 @@ example : (transportJoint decreasingHistory inverseReading heldReading ⟨1, 3�
 end Examples
 
 #print axioms stageForcingRadius_sound
+#print axioms windowParameterBand_sound
 #print axioms windowPredictionBand_sound
 #print axioms jointParameterBand_sound
 #print axioms jointParameterBand_exact
