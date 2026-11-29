@@ -8,7 +8,8 @@
     {
       "path": "tools/prepare_scicert_oil_r03_publication.py",
       "bytes": 15856,
-      "sha256": "sha256:4c7bcdb5f25bb6c0e0debc73d77065436970d70090ca75cbb1be652ee3c6d835"
+      "sha256": "sha256:4c7bcdb5f25bb6c0e0debc73d77065436970d70090ca75cbb1be652ee3c6d835",
+      "revision": "d1b68bffb24796590961b05ef52b1a0bc92b0591"
     },
     {
       "path": "tests/test_scicert_oil_r03_publication.py",
