@@ -1,0 +1,89 @@
+{
+  "format": "geolean-scoped-formal-continuation/1",
+  "task": "GL-W48-SCI01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W48-SCI01",
+  "base_revision": "86cdc58ba697d2f2bc825ae1ebc9731471896761",
+  "status": "PARTIAL_CHECKED_FORCING_WINDOW",
+  "method": {
+    "path": "lean/GeoLean/Dynamics/AffineForcingWindow.lean",
+    "bytes": 18051,
+    "sha256": "sha256:98e33675dd905a6fa9f9901532218e0f06eae5f7f7586f26c2e73b1ecef31cc2"
+  },
+  "focused_fixture": {
+    "path": "tests/lean/accept/AffineForcingWindow.lean",
+    "bytes": 4385,
+    "sha256": "sha256:298216273b7dd936e8b3becc1bb04f2124db528096cf96fef1fd19e0c5ddbf79"
+  },
+  "independently_selected_originals": [
+    {
+      "path": "tests/fixtures/w48_scientific_chain/physics.json",
+      "bytes": 913,
+      "sha256": "sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b"
+    },
+    {
+      "path": "tests/fixtures/w48_scientific_chain/physics-two-stage.json",
+      "bytes": 1238,
+      "sha256": "sha256:a14f3393a1ef84dabf2ba7a9bb26cb0a3f646e5cd9b774439eccd06ccbaab4c7"
+    }
+  ],
+  "source_certificates": [
+    {
+      "path": "lean/GeoLean/Dynamics/AffineMultirateSource.lean",
+      "bytes": 11177,
+      "sha256": "sha256:7bee4857e2d0f173a510310d8a9b9c4a01e5e36ea46ea0a2ef8c7c14ccb1c746"
+    },
+    {
+      "path": "lean/GeoLean/Dynamics/AffineMultirateTwoStepSource.lean",
+      "bytes": 9133,
+      "sha256": "sha256:665dd45e83df91b9c0612e86f05bcf50d30ac888248d6db220653bbc2704b83e"
+    }
+  ],
+  "interface": {
+    "module": "GeoLean.Dynamics.AffineForcingWindow",
+    "original_bytes": "checkOriginal?",
+    "single_or_two_stage_provenance": "CheckedOriginal.source_meaning",
+    "point_and_window": [
+      "point?",
+      "window?"
+    ],
+    "already_checked_contiguous_stage_trace": [
+      "pointFromStages?",
+      "windowFromStages?"
+    ],
+    "conditional_containment": [
+      "Stage.point_contains",
+      "Stage.enclose_contains",
+      "encloseWindow_contains_actual"
+    ]
+  },
+  "scope": [
+    "Derive one or two retained affine original stages with exact times, sample knots and accumulated error from the original certificate.",
+    "Clip each selected stage and its microsegments. Take the hull of exact clipped interpolant endpoints, which includes interior turning knots.",
+    "Use the ending stage for a degenerate closed window at a shared macro boundary. A positive-width window uses only stages with positive-width overlap.",
+    "Evaluate a selected point using its declared stage index, even at a shared knot. Map every nominal image through the affine forcing, and expand each selected stage by its own absolute-scale times cumulative state radius.",
+    "Retain timing variation about the selected nominal point, maximum numerical forcing error and full asymmetric forcing interval separately."
+  ],
+  "observed_focused_checks": {
+    "compiler": {
+      "version": "Lean 4.24.0 arm64-apple-darwin23.6.0",
+      "revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "commands_with_compiled_dependency_path": [
+      "lean -o <output> lean/GeoLean/Dynamics/AffineForcingWindow.lean",
+      "lean tests/lean/accept/AffineForcingWindow.lean"
+    ],
+    "passed_fixture_guards": 30,
+    "audited_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scicert_execution": "deferred"
+  },
+  "limits": [
+    "Containment applies to the rational state and time projections and uses an explicit state-error premise. It makes no assumption that different times or stages have independent errors.",
+    "The generic adapter requires a separately checked contiguous affine stage trace. The two built-in original decoders admit only their named stage schedules.",
+    "Historical target and discriminator propagation, exact release archive and installed consumer replay remain separate. This continuation does not establish field qualification."
+  ]
+}
