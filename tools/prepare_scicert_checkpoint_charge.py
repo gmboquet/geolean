@@ -188,23 +188,109 @@ def _projection(roles, documents):
     return prepared, issued, registry
 
 
-def _source(roles, limits, prepared, issued):
+def _lean_index(value):
+    ref = _reference(value, "_SOURCE_INDEX")
+    return f'⟨"{ref["sha256"]}", {ref["bytes"]}⟩'
+
+
+def _lean_rational(text):
+    value = _rational(text)
+    return f"({value.numerator} / {value.denominator})"
+
+
+def _lean_natural(value):
+    require(type(value) is int and 0 <= value < 2**63, _CODE + "_NATURAL")
+    return str(value)
+
+
+def _lean_optional(value, item):
+    return "none" if value is None else f"(some {item(value)})"
+
+
+def _lean_list(values, item):
+    require(type(values) is list, _CODE + "_LIST")
+    return "[" + ", ".join(map(item, values)) + "]"
+
+
+def _lean_indices(values):
+    return _lean_list(values, _lean_index)
+
+
+def _lean_disposition(value):
+    require(type(value) is str and value in _DISPOSITIONS, _CODE + "_DISPOSITION")
+    return "." + _DISPOSITIONS[value]
+
+
+def _lean_record(value, **fields):
+    record = _fields(value, fields, "_JOURNAL_FIELDS")
+    return "⟨" + ",\n  ".join(render(record[name]) for name, render in fields.items()) + "⟩"
+
+
+def _lean_support(value):
+    return _lean_record(value, footprint=_lean_index, time_window=_lean_index,
+                        event=_lean_index, instrument=_lean_index)
+
+
+def _lean_block(value):
+    return _lean_record(value, original=_lean_index, dependence=_lean_index,
+                        support=_lean_support, observations=_lean_indices)
+
+
+def _lean_roster(value):
+    return _lean_record(value, original=_lean_index, development=_lean_indices,
+                        protected_blocks=lambda rows: _lean_list(rows, _lean_block))
+
+
+def _lean_comparison(value):
+    return _lean_record(value, original=_lean_index, prompt=_lean_index, baseline_checkpoint=_lean_index,
+                        candidate_checkpoint=_lean_index, task_family=_lean_index, source_family=_lean_index,
+                        generation=_lean_index, evaluation_rule=_lean_index, prior_history_validity=_lean_index)
+
+
+def _lean_reservation(value):
+    return _lean_record(value, original=_lean_index, comparison=_lean_comparison, ordinal=_lean_natural,
+                        blocks=_lean_indices, frozen_at=_lean_natural, reserved_at=_lean_natural,
+                        first_exposure=lambda sequence: _lean_optional(sequence, _lean_natural),
+                        disposition=_lean_disposition, reserved_risk=_lean_rational)
+
+
+def _lean_campaign(value):
+    return _lean_record(value, original=_lean_index, protocol=_lean_index, weight=_lean_rational,
+                        reservations=lambda rows: _lean_list(rows, _lean_reservation))
+
+
+def _lean_journal(value):
+    return _lean_record(value, family=_lean_index, law=_lean_index, selection_rule=_lean_index,
+                        roster=_lean_roster, maximum_risk=_lean_rational,
+                        campaigns=lambda rows: _lean_list(rows, _lean_campaign))
+
+
+def _lean_receipt(value):
+    return _lean_record(value, reservation=_lean_index, disposition=_lean_disposition,
+                        outcome_original=_lean_index)
+
+
+def _lean_report(value):
+    # The shared journal term is admitted independently against each original.
+    report = {key: item for key, item in value.items() if key != "format"}
+    return _lean_record(report, journal=lambda _: "journal",
+                        receipts=lambda rows: _lean_list(rows, _lean_receipt),
+                        charged_risk=_lean_rational, conditional_family_limit=_lean_rational,
+                        issued=lambda selected: _lean_optional(selected, _lean_index))
+
+
+def _source(roles, limits, prepared, issued, documents):
     fields = ", ".join(f"{name} := {limits[name]}" for name in _WIRE_LIMITS)
-
-    def index(value):
-        return f'⟨"{value["sha256"]}", {value["bytes"]}⟩'
-
-    def lean_rat(key):
-        value = _rational(prepared[key])
-        return f"({value.numerator} / {value.denominator})"
-
-    rows = ",\n".join(f"  ({index(row['reservation'])}, .{_DISPOSITIONS[row['disposition']]})"
+    rows = ",\n".join(f"  ({_lean_index(row['reservation'])}, {_lean_disposition(row['disposition'])})"
                        for row in prepared["ordered_reservations"])
+    journal = _lean_journal(decode(documents["request"], LIMITS)["journal"])
+    issuing = _lean_report(decode(documents["issued_report"], LIMITS))
+    declining = _lean_report(decode(documents["declined_report"], LIMITS))
     return f'''import {METHOD}
 import GeoLean.Language.V1.Parser
 
 namespace {_NAMESPACE}
-open {METHOD} GeoLean.Statistics.CheckpointCampaign
+open {METHOD} GeoLean.Statistics.CheckpointCampaign GeoLean.Statistics.CheckpointCampaignSource
 
 set_option maxRecDepth 60000
 set_option maxHeartbeats 30000000
@@ -214,23 +300,68 @@ private def request := bytes (include_str "objects/{roles['request'][7:]}")
 private def issuedReport := bytes (include_str "objects/{roles['issued_report'][7:]}")
 private def declinedReport := bytes (include_str "objects/{roles['declined_report'][7:]}")
 private def limits : Wire.Limits := {{ {fields} }}
+private def journal : Declaration := {journal}
+private def issuing : Report := {issuing}
+private def declining : Report := {declining}
 private def ordered : List (General.SourceIndex × Disposition) := [
 {rows}
 ]
 
+private theorem request_decoded :
+    Wire.Fields.decodeBytes decodeRequest request limits = some journal := by
+  decide +kernel
+
+private theorem issuing_decoded :
+    Wire.Fields.decodeBytes decodeReport issuedReport limits = some issuing := by
+  decide +kernel
+
+private theorem declining_decoded :
+    Wire.Fields.decodeBytes decodeReport declinedReport limits = some declining := by
+  decide +kernel
+
+private theorem journal_valid : journal.Valid := by decide +kernel
+
+private def issuingCertificate : OriginalCertificate request issuedReport limits where
+  selected := journal
+  report := issuing
+  original_request := request_decoded
+  original_report := issuing_decoded
+  exact_journal := rfl
+  valid := journal_valid
+  exact_receipts := by rfl
+  exact_charge := by decide +kernel
+  exact_limit := rfl
+  completed_issuance := by decide +kernel
+
+private def decliningCertificate : OriginalCertificate request declinedReport limits where
+  selected := journal
+  report := declining
+  original_request := request_decoded
+  original_report := declining_decoded
+  exact_journal := rfl
+  valid := journal_valid
+  exact_receipts := by rfl
+  exact_charge := by decide +kernel
+  exact_limit := rfl
+  completed_issuance := True.intro
+
+private def witnessed : Checked request issuedReport declinedReport limits :=
+  ⟨issuingCertificate, decliningCertificate, {_lean_index(issued)}, rfl, rfl⟩
+
 def admitted := check request issuedReport declinedReport limits
+
+private theorem admitted_exact : admitted = some witnessed := check_eq_some witnessed
 
 theorem exact_original_charge_projection :
     admitted.map Checked.projection =
-      some (ordered, {lean_rat('charged_risk')}, {lean_rat('conditional_family_limit')}, {index(issued)}) := by
-  decide +kernel
+      some (ordered, {_lean_rational(prepared['charged_risk'])},
+        {_lean_rational(prepared['conditional_family_limit'])}, {_lean_index(issued)}) := by
+  rw [admitted_exact]
+  rfl
 
 theorem selected_originals : admitted.isSome = true := by
-  cases admission : admitted with
-  | none =>
-    have projection := exact_original_charge_projection
-    simp [admission] at projection
-  | some _ => rfl
+  rw [admitted_exact]
+  rfl
 
 def selected := admitted.get selected_originals
 
@@ -264,7 +395,7 @@ def prepare(publication_raw, *, expected_publication, expected_selection, expect
     prepared, issued, registry = _projection(roles, documents)
     for role in ("request", "issued_report", "declined_report"):
         documents[role].decode("utf-8", errors="strict")
-    source = _source(roles, limits, prepared, issued)
+    source = _source(roles, limits, prepared, issued, documents)
     report = {
         "format": PREPARATION, "status": "OWNED_PROOF_SOURCE_PREPARED", "scope": "DECLARED_SCOPE_ONLY",
         "producer": PRODUCER, "formal_intake": INTAKE, "required_theorem": THEOREM, "method": METHOD,

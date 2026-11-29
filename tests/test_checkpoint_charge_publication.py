@@ -141,7 +141,12 @@ class CheckpointChargePreparation(unittest.TestCase):
         self.assertEqual(report["charged_risk"], "1/8")
         self.assertEqual(report["conditional_family_limit"], "1/4")
         self.assertEqual([row["disposition"] for row in report["ordered_reservations"]], ["completed"])
-        self.assertIn(b"some (ordered, (1 / 8), (1 / 4),", source)
+        self.assertIn(b"some (ordered, (1 / 8),\n        (1 / 4),", source)
+        for claim, packet in (("request", "request"), ("issuing", "issuedReport"), ("declining", "declinedReport")):
+            self.assertIn(f"private theorem {claim}_decoded".encode(), source)
+            self.assertIn(f" {packet} limits = some ".encode(), source)
+        self.assertEqual(source.count(b"valid := journal_valid"), 2)
+        self.assertIn(b"admitted = some witnessed := check_eq_some witnessed", source)
 
     def test_retains_the_outer_manifest_and_the_signed_role_inventory(self):
         manifest, originals, selection, candidate = publication_fixture()
