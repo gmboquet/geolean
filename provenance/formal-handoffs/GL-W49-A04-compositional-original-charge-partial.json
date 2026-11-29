@@ -1,0 +1,120 @@
+{
+  "format": "geolean-formal-development-handoff/1",
+  "task_id": "GL-W49-A04-HANDOFF",
+  "phase": "implement",
+  "state": "PARTIAL_CONTROLLED_ORIGINAL_DECLARED_CHARGE_KERNEL_CHECKED",
+  "source_parent": "a422553e738ba23bca6091e7ba38aa52ead93238",
+  "previous_handoff": "provenance/formal-handoffs/GL-W49-A04-owned-original-charge-partial.json",
+  "source": [
+    {
+      "path": "lean/GeoLean/Statistics/CheckpointChargePublication.lean",
+      "bytes": 4523,
+      "sha256": "sha256:f336c3c53c7403e17ac1840ec77bd2347994ff8d198283df93c2db46a04ac693"
+    },
+    {
+      "path": "tools/prepare_scicert_checkpoint_charge.py",
+      "bytes": 23203,
+      "sha256": "sha256:d2a7096a5381deed2b050d1efe4fa7afbcf769ebae05b2624a588e54fd3e1602"
+    },
+    {
+      "path": "tests/test_checkpoint_charge_publication.py",
+      "bytes": 10848,
+      "sha256": "sha256:25b51ca9bac39afcc857acaa3af6aa63281ef98748ea00d2dba4d965904920b3"
+    }
+  ],
+  "scope": "DECLARED_SCOPE_ONLY",
+  "preparation_format": "geolean-w49-checkpoint-charge-preparation/1",
+  "source_method": "GeoLean.Statistics.CheckpointChargePublication",
+  "source_change": [
+    "The verifier-owned wrapper proves one request and two report decoder equalities indexed by the original bytes.",
+    "Both certificates reuse the same typed journal and journal-validity proof. Receipt ordering, exact allocation, family limit and contrasting issuance remain checked.",
+    "A kernel theorem identifies the constructed pair with the exact executable result. The named projection and shared-charge theorems keep their existing statements."
+  ],
+  "observed_validation": {
+    "compiler": "Lean 4.24.0 archived Darwin arm64 compiler",
+    "commands": [
+      [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_checkpoint_charge_publication.py",
+        "-v"
+      ],
+      [
+        "lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "CheckpointCharge.olean",
+        "./CheckpointCharge.lean"
+      ]
+    ],
+    "host_controls_passed": 4,
+    "method_declarations": [
+      "GeoLean.Statistics.CheckpointChargePublication.check_eq_some",
+      "GeoLean.Statistics.CheckpointChargePublication.Checked.preserves_declared_charge"
+    ],
+    "audited_public_declarations": [
+      "GeoLean.SciCertCheckpointCharge.selected_originals",
+      "GeoLean.SciCertCheckpointCharge.exact_original_charge_projection",
+      "GeoLean.SciCertCheckpointCharge.original_replays_preserve_declared_charge"
+    ],
+    "axioms_per_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "controlled_cases": [
+      {
+        "case": "compact",
+        "controlled_capture_and_trust_identities": true,
+        "publication_sha256": "sha256:86ff24e2d202deec08ae908c016493ed6c2ad03da2a40e857cd8f7d2ee85e2be",
+        "selection_sha256": "sha256:3b442117bca868b9bc6823f363f16b6e531af4d441f81b194da287ab75339d65",
+        "request_sha256": "sha256:535a568d854791f59edf0cc8a08be07cb8106a67c67ae886b2d5265129051679",
+        "issued_report_sha256": "sha256:2b3c87c17195f3ca42e7d8fd9a4e2b2f22873cb9e17b9831a8c84608171779a1",
+        "declined_report_sha256": "sha256:35a5e6bd211334b4ecab2518023188d7418f24ff38c6f8c8486922104a93c703",
+        "preparation_sha256": "sha256:50ca46246852e57b54f86b901d21ab3973e677066ed65ff5b1e25db1ac09d508",
+        "owned_proof_source_sha256": "sha256:e0d52fb7495593c009d11c864d0a5080bcda3314e1c8fcc353e5a1c5fc135ed0",
+        "proof_object_sha256": "sha256:ea51a3654fa283635c748a19f97b0f6d1281183b1b97c539201b991da71d54d6",
+        "dispositions": [
+          "completed"
+        ],
+        "charged_risk": "1/8",
+        "conditional_family_limit": "1/4",
+        "observed_compile_seconds": 7.52
+      },
+      {
+        "case": "full",
+        "controlled_capture_and_trust_identities": true,
+        "publication_sha256": "sha256:f53df5823d14cc7c6caf8c8072d3d752682c7563bd3ddaef217b6410908e5d01",
+        "selection_sha256": "sha256:52c541c2acc5d51279d3e9e64e84209d0b6b3725e06225cd5c707f3e2906eff2",
+        "request_sha256": "sha256:70d3dfb8b39cb223b6766ca110513b91918f5f52e6b5c2ed56e17a9740eb6371",
+        "issued_report_sha256": "sha256:ed54b1e4df67ce7ac6e0980cfe5af40691c153b9b8d10e5c7ef449843fc50151",
+        "declined_report_sha256": "sha256:9702a141272a5a8aa5f3f350d79e3ad8a68f2eff5fcafdfc257b2998f03e3502",
+        "preparation_sha256": "sha256:b94d01ebd780d21d58303f48726a7de6f07357c01f93cad9ad85d813eabccef3",
+        "owned_proof_source_sha256": "sha256:cc3d5cdc45a14f74e37e08388240af8facd63f39ec9a2836fbf33b052b968346",
+        "proof_object_sha256": "sha256:f889757aa2b42198a56a466340083fbaaa204413fce0122c6006a94e5fdb7b5c",
+        "dispositions": [
+          "failed",
+          "completed",
+          "withheld",
+          "completed"
+        ],
+        "charged_risk": "1/15",
+        "conditional_family_limit": "1/10",
+        "observed_compile_seconds": 12.5
+      }
+    ]
+  },
+  "remaining": [
+    "Obtain the exact current independently selected SciCert production publication and authenticated recorder and risk originals.",
+    "Compile and independently sign the candidate-specific GeoLean return in the approved environment, preserving original source, proof object, command and named audits.",
+    "Resolve independent chronology, study completeness and use authorization separately for the consuming host."
+  ]
+}
