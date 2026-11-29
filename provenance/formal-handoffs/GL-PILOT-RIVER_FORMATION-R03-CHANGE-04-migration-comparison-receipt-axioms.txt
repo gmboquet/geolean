@@ -1,0 +1,30 @@
+'GeoLean.RiverFormation.R03.MigrationReceipt.checkedLength_contains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationReceipt.floorRoot_exact' depends on axioms: [propext, Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement_contains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationReceipt.metrics_enclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationReceipt.metrics_within_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationReceipt.metrics_adverse_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationReceipt.outcome_within_exact' depends on axioms: [propext, Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationReceipt.receipt_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.RiverFormation.R03.MigrationPublication.Checked.reviewByteMeaning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'riverR03_replays_complete_comparison_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_rejects_changed_exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_rejects_omission_of_unresolved_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_rejects_unselected_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_checks_exact_and_enclosing_metric_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_distinguishes_overlap_unsupported_and_adverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_matches_approved_archive_publication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riverR03_rejects_foreign_candidate_and_custody' depends on axioms: [propext, Classical.choice, Quot.sound]

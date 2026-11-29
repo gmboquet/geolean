@@ -1,0 +1,301 @@
+{
+  "format": "geolean-scicert-formal-work-evidence/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-04",
+  "parent_task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-03",
+  "status": "KERNEL_CHECKED_ORIGINAL_MIGRATION_COMPARISON_AND_APPROVED_REVIEW_BINDING",
+  "source_parent": "d39afc30c2b658890d66baece58b1619441c19e2",
+  "previous": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-03-original-migration-support.json",
+    "bytes": 15943,
+    "sha256": "sha256:750c98558ba2c75703a1aa4446ae195c62bd6f5fbc4eb596db9f54f647007403"
+  },
+  "source": [
+    {
+      "path": "lean/GeoLean/RiverFormation/R03/MigrationReceipt.lean",
+      "bytes": 16809,
+      "sha256": "sha256:7e93e46e0502d48128491828941b980db680424ba06c38dc459fb89a3be5228f"
+    },
+    {
+      "path": "lean/GeoLean/RiverFormation/R03/MigrationPublication.lean",
+      "bytes": 5618,
+      "sha256": "sha256:ba66be10b45978a3fe6fb3207962cca20900fd900fdb58ea2cb6586cb42794b9"
+    }
+  ],
+  "fixture": {
+    "path": "tests/lean/support/RiverR03MigrationReceipt.lean",
+    "bytes": 6230,
+    "sha256": "sha256:91a58d6770054fbd03593d64a0ad95d4c24ff379bfa598f29e37ab172192db9d"
+  },
+  "fixture_originals": [
+    {
+      "path": "tests/fixtures/river_r03_migration_originals/request.json",
+      "bytes": 489,
+      "sha256": "sha256:8b0e642d3089f5914ea8f8b0613c2f562bd75b3152694ae503ff262d2bfdcfe4"
+    },
+    {
+      "path": "tests/fixtures/river_r03_migration_originals/chart.json",
+      "bytes": 458,
+      "sha256": "sha256:7007f21ffa262574b4787fb2d0ae5162e74e88574e85b98ca9b78e622b8e6f95"
+    },
+    {
+      "path": "tests/fixtures/river_r03_migration_originals/baseline.json",
+      "bytes": 364,
+      "sha256": "sha256:3d2f7194b7c34cdab873640ee9d98a1378a85241d4e0d51c310c7aa2446d34f5"
+    },
+    {
+      "path": "tests/fixtures/river_r03_migration_originals/forecast.json",
+      "bytes": 466,
+      "sha256": "sha256:6c9007b4da7629bb06dbd838cd13609215aa5ac48be285f5f848cf850adcc99c"
+    },
+    {
+      "path": "tests/fixtures/river_r03_migration_originals/followup.json",
+      "bytes": 398,
+      "sha256": "sha256:b8c10f4d387880b5000d524c1a727d4af61ff694a645f34f0e74144b36d714d1"
+    },
+    {
+      "path": "tests/fixtures/river_r03_migration_originals/comparison.json",
+      "bytes": 1915,
+      "sha256": "sha256:8d0698d9babeb41f25faa5986f6343d16b04e84ce9a1df2a5fd0fff000ba9688"
+    },
+    {
+      "path": "tests/fixtures/river_r03_migration_originals/comparison-shifted.json",
+      "bytes": 1915,
+      "sha256": "sha256:437691c350fdba263efc0bb10787b86778188028243074616fcd10bb6fd85e53"
+    },
+    {
+      "path": "tests/fixtures/river_r03_migration_originals/comparison-omission.json",
+      "bytes": 1697,
+      "sha256": "sha256:c9f7bc78fc9ce1d2580f362e9c6a143f7073949cafcc2a6b602dfec1cc84d7dd"
+    },
+    {
+      "path": "tests/fixtures/river_r03_migration_originals/publication.json",
+      "bytes": 4690,
+      "sha256": "sha256:f15092c10d4d685672106f791e8e99407316b7d4f4a6df8026633cb8205b7e28"
+    }
+  ],
+  "result": [
+    "Derive the positive metric gate length using exact rational roots or a one-micrometre enclosure. The checked squared inequalities contain the real length.",
+    "The station bands use the complete finite intersection roster and the per-arm radius from the same original projection. Reproduce the signed displacement, absolute error, absolute improvement, normalized forecast error and relative paired improvement fields and exact gate statuses.",
+    "Reopen the independently selected original numeric comparison byte for byte. Preserve unresolved gate rows and aggregate outcomes. Match the same numeric comparison inside the original version 2 archive review to the host-approved source, build and registry, trust, selection, protocol, provider, mode, archive and projected centerline identities.",
+    "The controlled bend independently yields normalized error [1/40, 3/40] and relative improvement [2/3, 10/11]. The unresolved upstream gate keeps the overall outcome OPEN. A substituted normalized bound, an omitted unresolved gate, a nonselected receipt, a foreign candidate, a conflicting mode or an unavailable archive rejects."
+  ],
+  "observed": {
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "commands": [
+      [
+        "<Lean>",
+        "-o",
+        "<proof object overlay>/GeoLean/RiverFormation/R03/MigrationReceipt.olean",
+        "lean/GeoLean/RiverFormation/R03/MigrationReceipt.lean"
+      ],
+      [
+        "<Lean>",
+        "-o",
+        "<proof object overlay>/GeoLean/RiverFormation/R03/MigrationPublication.olean",
+        "lean/GeoLean/RiverFormation/R03/MigrationPublication.lean"
+      ],
+      [
+        "<Lean>",
+        "-o",
+        "<proof object overlay>/RiverR03MigrationReceipt.olean",
+        "tests/lean/support/RiverR03MigrationReceipt.lean"
+      ]
+    ],
+    "direct_imports": {
+      "receipt": [
+        {
+          "root": "geolean_checkout",
+          "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/lib/lean/Init.olean",
+          "bytes": 23648,
+          "sha256": "sha256:1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640"
+        },
+        {
+          "root": "proof_object_overlay",
+          "path": "GeoLean/RiverFormation/R03/MigrationOriginals.olean",
+          "bytes": 1143392,
+          "sha256": "sha256:925a7c9a2a3c6438bbbc2d642db612683d7e87cb2a4b3849a783ee78d6bf94fa"
+        },
+        {
+          "root": "geolean_checkout",
+          "path": ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/Sqrt.olean",
+          "bytes": 404176,
+          "sha256": "sha256:f0e96b832fa40981422a625cd56f0bcb93bb0fd17f3ef1781e2554c354400c20"
+        }
+      ],
+      "publication": [
+        {
+          "root": "geolean_checkout",
+          "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/lib/lean/Init.olean",
+          "bytes": 23648,
+          "sha256": "sha256:1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640"
+        },
+        {
+          "root": "proof_object_overlay",
+          "path": "GeoLean/RiverFormation/R03/MigrationReceipt.olean",
+          "bytes": 953608,
+          "sha256": "sha256:56cbcf933378b86ee76bed5df47ef0c7184a664f75a35361b24da5d5051023a7"
+        }
+      ],
+      "fixture": [
+        {
+          "root": "geolean_checkout",
+          "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/lib/lean/Init.olean",
+          "bytes": 23648,
+          "sha256": "sha256:1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640"
+        },
+        {
+          "root": "proof_object_overlay",
+          "path": "GeoLean/RiverFormation/R03/MigrationPublication.olean",
+          "bytes": 481000,
+          "sha256": "sha256:a0f34f431fb2586e9ea186d7e7a89c48943fb2b11ccbbba59786efc1f40fb060"
+        }
+      ]
+    },
+    "predecessor_object": {
+      "path": "GeoLean/RiverFormation/R03/MigrationOriginals.olean",
+      "bytes": 1143392,
+      "sha256": "sha256:925a7c9a2a3c6438bbbc2d642db612683d7e87cb2a4b3849a783ee78d6bf94fa"
+    },
+    "objects": [
+      {
+        "path": "GeoLean/RiverFormation/R03/MigrationReceipt.olean",
+        "bytes": 953608,
+        "sha256": "sha256:56cbcf933378b86ee76bed5df47ef0c7184a664f75a35361b24da5d5051023a7"
+      },
+      {
+        "path": "GeoLean/RiverFormation/R03/MigrationPublication.olean",
+        "bytes": 481000,
+        "sha256": "sha256:a0f34f431fb2586e9ea186d7e7a89c48943fb2b11ccbbba59786efc1f40fb060"
+      },
+      {
+        "path": "RiverR03MigrationReceipt.olean",
+        "bytes": 160840,
+        "sha256": "sha256:cffa3341faea8f123732e36cb617a911e08f9a9e60c9816881c30b3190c176ae"
+      }
+    ],
+    "axiom_audit": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-04-migration-comparison-receipt-axioms.txt",
+      "bytes": 2094,
+      "sha256": "sha256:d9681516f22fe522be8db99246f9004d79e39c37445e3a8aed524e21fdb3c2c0"
+    },
+    "axioms": {
+      "GeoLean.RiverFormation.R03.MigrationReceipt.checkedLength_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.floorRoot_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.station_from_placement_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_enclose": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_within_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.metrics_adverse_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.outcome_within_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationReceipt.receipt_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.RiverFormation.R03.MigrationPublication.Checked.reviewByteMeaning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_replays_complete_comparison_receipt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_rejects_changed_exact_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_rejects_omission_of_unresolved_gate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_rejects_unselected_receipt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_checks_exact_and_enclosing_metric_lengths": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_distinguishes_overlap_unsupported_and_adverse": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_matches_approved_archive_publication": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riverR03_rejects_foreign_candidate_and_custody": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "kernel_fixtures": 8
+  },
+  "premises": [
+    "The independent host supplies measured original and approved candidate identities and authenticates the selected custody review, release and archive projection. The original review fixture represents this interface with controlled values.",
+    "Physical coverage of the original survey and along-gate errors within independently adopted bounds remain case premises. The local migration comparison leaves outlet-switch, installed producer execution and physical field qualification unestablished."
+  ],
+  "scicert_dependencies": {
+    "source_revision": "79d3e46016b7c4ec25f1e215539cf9d41aa78012",
+    "source_paths": [
+      "scicert/evidence/pilot_river_r03_migration.py",
+      "scicert/evidence/pilot_river_r03_custody.py"
+    ],
+    "readiness_task": "W52-PIL05-READY",
+    "intake_task": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R03",
+    "deferred_until": "IMPLEMENTATION-READY"
+  },
+  "remaining": [
+    "Prepare the exact host-original proof input and signed GeoLean return through the River R03 installed consumer. Supply independent Clay Banks authority, raw survey and projection evidence and support the relevant River Formation field and topology endpoints."
+  ]
+}
