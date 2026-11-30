@@ -1,0 +1,196 @@
+{
+  "format": "geolean-one-strata-fusion-local-replay-development/1",
+  "task": "GL-W48-USE01-HANDOFF",
+  "status": "MEASURED_LOCAL_REPLAY_OBSERVED_ON_MANUFACTURED_PUBLICATION",
+  "runner_revision": "b3499c45",
+  "kernel_revision": "920a6750",
+  "previous": {
+    "path": "release/formal-handoffs/GL-W48-USE01/fusion-local-runner-development.json",
+    "bytes": 3255,
+    "sha256": "sha256:ad9b6e382f284990f7c8d17bef225131958d8053de7c5d57ca2b79f06260a6e9"
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W48-USE01/fusion-approved-replay-development-artifacts.tar.gz",
+    "bytes": 1194197,
+    "sha256": "sha256:2d283bea1d5f005015bb30d6176e8542b668949a8d986c4b455736133bb4b1bb"
+  },
+  "report": {
+    "audit_declarations": [
+      "OneStrataOriginalFusionInput.registeredFusionProbabilities",
+      "GeoLean.OneStrata.R01.OriginalFusionNonlinear.replayTrace_of_replay"
+    ],
+    "axiom_log_sha256": "sha256:a7ae955138ed9772603a85c1c5d76260a107952659cd69c9c2cc4e57a9a5240b",
+    "checker_sha256": "sha256:d2d2328e3359f3de3515871090d1316cbcdc5383204c204f9390788c3ef8618f",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "exit_code": 0,
+    "field_qualification_established": false,
+    "format": "geolean-onestrata-r01-original-fusion-replay/1",
+    "fusion_receipt_sha256": "sha256:12331b57da02b1a2f67124bf9aaffe3f9820de36822ae8c797318a5790640e93",
+    "import_inventory_sha256": "sha256:f0e2fe987b4d8fa8cef4a6cf369499f3e74b06a0d8ebfb8382d97c16356c90a3",
+    "issue_sha256": "sha256:4a502846d070e2088b7025abe80629830bf03d7ab5624d5e91f332bc9d049d3f",
+    "kernel_checked": true,
+    "observer_attestation_sha256": "sha256:cef37d223082661abbd235fdfe3c21c60bb41bb9424d07e19dbbdb2461a0db8c",
+    "observer_signature_reauthenticated": false,
+    "original_inputs": {
+      "capture": "sha256:718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7",
+      "registration": "sha256:7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f",
+      "trace": "sha256:54bfb89927667ba5a7c3ba317a84a353e989a4833f2b1f335fd72044da2b0cdd"
+    },
+    "proof_environment_sha256": "sha256:692e7b9e04af44aa1705e036ab4a8a72ac2d5b796436b3ea21e451bb4c6ad26e",
+    "proof_object_sha256": "sha256:465c8b10ef88584788ac2004e7e8d7374f2b6bdb16cbee49eeab6fdd84253483",
+    "proof_source_sha256": "sha256:ed945513631d01618dd80d1e716e5340e4cafc15daea792855a9b9934696ef23",
+    "provider_issue_sha256": "sha256:b97717f838878cbab80b756a9a9c5790ea7fcdf1fdbaf22718c4b36a7772a443",
+    "publication_sha256": "sha256:e880639c17136b0b625b1aa54f1cfd576db677ec9ee28e0cc8a4cccaacd95e8e",
+    "request_sha256": "sha256:4a1dede6e29584f2b3298789ba7ddb2194be822f6289a96c9ed98cbf67f6591e",
+    "status": "COMPLETED",
+    "task_id": "GL-W48-USE01-HANDOFF",
+    "tensor_members": {
+      "fused_log_probability": "sha256:d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01",
+      "fused_logits": "sha256:851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906",
+      "fusion_scale": "sha256:4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+      "global_floor": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+      "global_log": "sha256:e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb",
+      "global_probabilities": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+      "learned_probabilities": "sha256:1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1",
+      "local_logits": "sha256:ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6",
+      "scaled_local": "sha256:6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a",
+      "working_age_grid_ma": "sha256:8944d41f9c1280b584ce5731ccab395fb041f41d229ba87a6f1b4d1e0bcce773"
+    },
+    "trust_snapshot_sha256": "sha256:1491870659c8daa5bbfe9ec923728871e6e9b8b1c23cb5def9c4baad6e1afea5"
+  },
+  "environment": {
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "measured_inventory_entries": 19012,
+    "approved_geoLean_imports": 30
+  },
+  "stand_in": "Manufactured two-position fusion data created by tests/test_onestrata_fusion_trace.py::_publication with nonlinear=True. The real local runner and compiler were used. The synthetic publication stands in for an observer-bound installed OneStrata capture.",
+  "retained": [
+    {
+      "path": "observed-replay/OneStrataFusionInput.lean",
+      "bytes": 25816,
+      "sha256": "sha256:ed945513631d01618dd80d1e716e5340e4cafc15daea792855a9b9934696ef23"
+    },
+    {
+      "path": "observed-replay/OneStrataFusionInput.olean",
+      "bytes": 1288272,
+      "sha256": "sha256:465c8b10ef88584788ac2004e7e8d7374f2b6bdb16cbee49eeab6fdd84253483"
+    },
+    {
+      "path": "observed-replay/axioms.log",
+      "bytes": 251,
+      "sha256": "sha256:a7ae955138ed9772603a85c1c5d76260a107952659cd69c9c2cc4e57a9a5240b"
+    },
+    {
+      "path": "observed-replay/fusion-replay-inputs.json",
+      "bytes": 5344,
+      "sha256": "sha256:e880639c17136b0b625b1aa54f1cfd576db677ec9ee28e0cc8a4cccaacd95e8e"
+    },
+    {
+      "path": "observed-replay/import-inventory.json",
+      "bytes": 6726,
+      "sha256": "sha256:f0e2fe987b4d8fa8cef4a6cf369499f3e74b06a0d8ebfb8382d97c16356c90a3"
+    },
+    {
+      "path": "observed-replay/proof-environment.json",
+      "bytes": 3691566,
+      "sha256": "sha256:692e7b9e04af44aa1705e036ab4a8a72ac2d5b796436b3ea21e451bb4c6ad26e"
+    },
+    {
+      "path": "observed-replay/replay-request.json",
+      "bytes": 836,
+      "sha256": "sha256:4a1dede6e29584f2b3298789ba7ddb2194be822f6289a96c9ed98cbf67f6591e"
+    },
+    {
+      "path": "observed-replay/report.json",
+      "bytes": 2943,
+      "sha256": "sha256:2856528d9b26984e104fd1827e268141070bbe1fa7b095454aa1150507c55a03"
+    },
+    {
+      "path": "selection/publication/fusion-replay-inputs.json",
+      "bytes": 5344,
+      "sha256": "sha256:e880639c17136b0b625b1aa54f1cfd576db677ec9ee28e0cc8a4cccaacd95e8e"
+    },
+    {
+      "path": "selection/publication/objects/1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1",
+      "bytes": 16,
+      "sha256": "sha256:1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1"
+    },
+    {
+      "path": "selection/publication/objects/1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+      "bytes": 16,
+      "sha256": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13"
+    },
+    {
+      "path": "selection/publication/objects/4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+      "bytes": 8,
+      "sha256": "sha256:4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed"
+    },
+    {
+      "path": "selection/publication/objects/54bfb89927667ba5a7c3ba317a84a353e989a4833f2b1f335fd72044da2b0cdd",
+      "bytes": 3220,
+      "sha256": "sha256:54bfb89927667ba5a7c3ba317a84a353e989a4833f2b1f335fd72044da2b0cdd"
+    },
+    {
+      "path": "selection/publication/objects/6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a",
+      "bytes": 16,
+      "sha256": "sha256:6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a"
+    },
+    {
+      "path": "selection/publication/objects/718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7",
+      "bytes": 601,
+      "sha256": "sha256:718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7"
+    },
+    {
+      "path": "selection/publication/objects/7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f",
+      "bytes": 632,
+      "sha256": "sha256:7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f"
+    },
+    {
+      "path": "selection/publication/objects/851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906",
+      "bytes": 16,
+      "sha256": "sha256:851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906"
+    },
+    {
+      "path": "selection/publication/objects/8944d41f9c1280b584ce5731ccab395fb041f41d229ba87a6f1b4d1e0bcce773",
+      "bytes": 8,
+      "sha256": "sha256:8944d41f9c1280b584ce5731ccab395fb041f41d229ba87a6f1b4d1e0bcce773"
+    },
+    {
+      "path": "selection/publication/objects/d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01",
+      "bytes": 16,
+      "sha256": "sha256:d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01"
+    },
+    {
+      "path": "selection/publication/objects/e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb",
+      "bytes": 16,
+      "sha256": "sha256:e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb"
+    },
+    {
+      "path": "selection/publication/objects/ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6",
+      "bytes": 16,
+      "sha256": "sha256:ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6"
+    }
+  ],
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "tools.replay_scicert_onestrata_fusion",
+    "--request",
+    "<selected-request>",
+    "--request-sha256",
+    "sha256:4a1dede6e29584f2b3298789ba7ddb2194be822f6289a96c9ed98cbf67f6591e",
+    "--proof-environment",
+    "<selected-environment>",
+    "--output-directory",
+    "<fresh-output>"
+  ],
+  "replacement": [
+    "Use a current admissible OneStrata fusion publication under GEOLEAN-IN-W48-USE01 and rerun the selected environment with the exact signed companion and original source-to-report graph.",
+    "W48-USE01-T01-RUN, W48-USE01-T02-RUN and W48-USE01-T03-RUN retain corresponding installed and empirical results after IMPLEMENTATION-READY."
+  ]
+}
