@@ -1,11 +1,13 @@
 import GeoLean.Dynamics.ShallowWaterFlux
+import GeoLean.Language.V1.Parser
+import GeoLean.Proof.OneStrataDecimal
 import GeoLean.Wire.Fields
 import GeoLean.Wire.CanonicalValue
 import GeoLean.Wire.ValueEquality
 
-/-! Reopen the registered typed model, finite volume request, mesh and witness.
-Source lowering and host byte measurements are premises. All finite hydraulic
-quantities and the original report are checked in exact rational arithmetic. -/
+/-! Check the registered typed model, finite volume request, mesh and witness.
+The explicit source check recognizes the closed SI surface-water program fragment.
+Both routes rely on host measurements of the selected original bytes. -/
 namespace GeoLean.Dynamics.ShallowWaterOriginals
 
 open GeoLean.Wire
@@ -201,6 +203,97 @@ private def model? (pins : Pins) (value : Value) : Option Model := do
   let speed ← quantityAt grid "signal_speed" speedDim
   guard (0 < height ∧ 0 < gravity ∧ 0 < speed)
   return ⟨id, space, time, gravity, speed, ⟨height, flow⟩⟩
+
+private def sourceLimits : GeoLean.Language.V1.Parser.Limits :=
+  { GeoLean.Language.V1.Parser.defaultLimits with
+    maxSourceBytes := 65536, maxTokens := 4096, maxNumericDigits := 72 }
+
+private abbrev Kind := GeoLean.Language.V1.Parser.TokenKind
+
+/-- The admitted closed SI expression forms, with exact typed parameters substituted during comparison. -/
+private def sourceTemplate : String := r#"
+    domain = {x: {start: __x0 [m], end: __x1 [m]}, t: {start: __t0 [s], end: __t1 [s]}};
+    state depth: Quantity<"m">;
+    state discharge: Quantity<"m^2/s">;
+    state momentum_flux: Quantity<"m^3/s^2">;
+    parameter gravity: Quantity<"m/s^2"> = __gravity [m/s^2];
+    equation water = dt(depth) == -partial(discharge, x);
+    equation momentum = dt(discharge) == -partial(momentum_flux, x);
+    constitutive_laws = {hydrostatic: {field: "momentum_flux",
+        value: (discharge * discharge) / depth + gravity * depth * depth / 2}};
+    initial = {depth: __depth [m], discharge: __flow [m^2/s]};
+    boundaries = {left: {at: {x: __x0 [m]}, residual: discharge - __zero [m^2/s]},
+                   right: {at: {x: __x1 [m]}, residual: discharge - __zero [m^2/s]}};
+    shallow_water = {mesh_sha256: __mesh, signal_speed: __speed [m/s]};
+}
+"#
+
+private def decimal := GeoLean.Proof.OneStrataDecimal.decimalText?
+
+private def takeSourceNumber : List Kind → Option (ℚ × List Kind)
+  | .number text :: rest => (decimal text).map (·, rest)
+  | .symbol "-" :: .number text :: rest => (decimal text).map (fun q => (-q, rest))
+  | .symbol "+" :: .number text :: rest => (decimal text).map (·, rest)
+  | _ => none
+
+private def matchesTokens (numbers : List (String × ℚ)) (mesh : String) :
+    List Kind → List Kind → Bool
+  | [], actual => actual.isEmpty
+  | token :: rest, actual =>
+    let selected := match token with
+      | .word name => numbers.lookup name
+      | _ => none
+    match selected with
+    | some expected =>
+      match takeSourceNumber actual with
+      | some (value, tail) => value == expected && matchesTokens numbers mesh rest tail
+      | none => false
+    | none =>
+      let expected := if token == .word "__mesh" then .text mesh else token
+      match actual with
+      | head :: tail => head == expected && matchesTokens numbers mesh rest tail
+      | [] => false
+
+private def members : List Kind → List Kind → List (List Kind) → Option (List (List Kind))
+  | [.symbol "}", .eof], [], seen => some seen.reverse
+  | .symbol ";" :: rest, member, seen => do
+    guard (!member.isEmpty)
+    members rest [] (member.reverse :: seen)
+  | token :: rest, member, seen => members rest (token :: member) seen
+  | [], _, _ => none
+
+private def consumeMembers (numbers : List (String × ℚ)) (mesh : String) :
+    List (List Kind) → List (List Kind) → Bool
+  | [], remaining => remaining.isEmpty
+  | pattern :: rest, remaining =>
+    match remaining.partition (matchesTokens numbers mesh pattern) with
+    | ([_], others) => consumeMembers numbers mesh rest others
+    | _ => false
+
+private def sourceBody : List Kind → Option (String × List Kind)
+  | .word "model" :: .word name :: .symbol "{" :: rest => some (name, rest)
+  | .word "let" :: .word "result" :: .symbol "=" :: rest => do
+    let (_, .symbol ";" :: .word "model" :: .word name :: .symbol "{" :: body) ← takeSourceNumber rest | none
+    return (name, body)
+  | _ => none
+
+/-- Independently bind the original authored equations, units, domain, initial and reflecting data
+to the typed shallow-water model in the explicit closed SI fragment. -/
+def sourceMatches (pins : Pins) (original : List UInt8) (typed : Value) : Bool := (do
+  let model ← model? pins typed
+  let tokens ← GeoLean.Language.V1.Parser.lex sourceLimits original
+  let (header, rest) ← GeoLean.Language.V1.Parser.parseHeader tokens
+  guard (header.language = "1.0" ∧ !header.version.isEmpty)
+  let (name, body) ← sourceBody (rest.map (·.kind))
+  guard (name = model.id ∧ !GeoLean.Language.V1.Parser.keyword name)
+  let expected ← GeoLean.Language.V1.Parser.lex sourceLimits sourceTemplate.toUTF8.data.toList
+  let patterns ← members (expected.map (·.kind)) [] []
+  let observed ← members body [] []
+  let numbers := [("__x0", model.space.1), ("__x1", model.space.2), ("__t0", model.time.1),
+    ("__t1", model.time.2), ("__gravity", model.gravity), ("__depth", model.opening.depth),
+    ("__flow", model.opening.discharge), ("__speed", model.speed), ("__zero", 0)]
+  guard (consumeMembers numbers pins.mesh patterns observed)
+  pure () : Option Unit).isSome
 
 private def pairwiseIncreasing : List ℚ → Bool
   | [] | [_] => true

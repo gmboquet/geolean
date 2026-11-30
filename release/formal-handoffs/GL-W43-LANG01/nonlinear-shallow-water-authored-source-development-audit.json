@@ -1,0 +1,986 @@
+{
+  "format": "geolean-scoped-development-replay/1",
+  "task": "GL-W43-LANG01-HANDOFF",
+  "status": "DEVELOPMENT_AUTHORED_SOURCE_AND_FINITE_REPORT_KERNEL_CHECKED",
+  "previous": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/nonlinear-shallow-water-originals-development-audit.json",
+    "bytes": 39383,
+    "sha256": "sha256:eac6660a2eed3595fbb3e40ba880fa7c8fe4e9f30fecc0be24ae9fb3067e0088"
+  },
+  "sources": [
+    {
+      "path": "lean/GeoLean/Dynamics/ShallowWaterOriginals.lean",
+      "bytes": 22495,
+      "sha256": "sha256:8494e9dd580d151ce7378700f8e360c0bcb53b04fd14e9c97451f95791facfd6"
+    },
+    {
+      "path": "lean/GeoLean/Language/V1/Parser.lean",
+      "bytes": 58324,
+      "sha256": "sha256:78ac5b57e73923250b13cd0a55784599702ccd37fd9960ca640aaa75af4417ba"
+    },
+    {
+      "path": "lean/GeoLean/Proof/OneStrataDecimal.lean",
+      "bytes": 6759,
+      "sha256": "sha256:511e31c4955d28dd324dc71e437a92828acc460eaf3efd07fe38e34a77998f1f"
+    },
+    {
+      "path": "tools/render_scicert_shallow_water_input.py",
+      "bytes": 8860,
+      "sha256": "sha256:9da4d744532223a60afa56e1e97c1cd4c70f5ad5d4cb959ca1da8a3e5c8d2bc3"
+    }
+  ],
+  "compiler": {
+    "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+  },
+  "built_objects": [
+    {
+      "path": "GeoLean/Dynamics/ShallowWaterOriginals.olean",
+      "bytes": 1666696,
+      "sha256": "sha256:116f4be21577b13b46460b5aa0188564ad69a1a69e49e704c9eb1cfbd155dfdd"
+    },
+    {
+      "path": "GeoLean/Language/V1/Parser.olean",
+      "bytes": 4371928,
+      "sha256": "sha256:9e054d37bc7863a4b347cb3a6d7ac8374e4864182d6190b96a2dcb226ef2367d"
+    }
+  ],
+  "archive": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/nonlinear-shallow-water-authored-source-development-artifacts.tar.gz",
+    "bytes": 9138002,
+    "sha256": "sha256:497a775854e1c3e9cb708cecf1bc5ee16cdcb94e747e7646cf6a96acabfb5d4c"
+  },
+  "observations": [
+    {
+      "case": "forward",
+      "expectation": "source-report",
+      "original_change": "Exact published forward SI model.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceReport": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "forward/source.sci",
+          "bytes": 950,
+          "sha256": "sha256:67c9f14152bf8075724b9f6c44a6228b484b6e21d2ce68bd7fa3190f7cb8b366"
+        },
+        {
+          "path": "forward/model.json",
+          "bytes": 3226,
+          "sha256": "sha256:a0dbf106013adfb1990e8cea05d60e594f636ec4495ade7de530fd20edc57c16"
+        },
+        {
+          "path": "forward/request.json",
+          "bytes": 463,
+          "sha256": "sha256:fc7df244ff77c1f111548a08351e961592cc8a11aa12113a1c56f4b117c9ec6f"
+        },
+        {
+          "path": "forward/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "forward/witness.json",
+          "bytes": 350,
+          "sha256": "sha256:7ecef0dac2ec829a2f865d5aedb21f3ef889258db7d161ff92f6fc85709b4a22"
+        },
+        {
+          "path": "forward/report.json",
+          "bytes": 1379,
+          "sha256": "sha256:7d4625b3355ed75720ff5d0edf222cabfd50744a1fe167886be14c91a378600b"
+        },
+        {
+          "path": "forward/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:7b113047c7e12a2d21ac42148da1746343a952563f213b8f725289d112d97b82"
+        },
+        {
+          "path": "forward/Proof.lean",
+          "bytes": 44555,
+          "sha256": "sha256:f8ac56c89178ad2b2443aa9d188348bef1ec4d5918ac696576749f029dad7812"
+        },
+        {
+          "path": "forward/Proof.olean",
+          "bytes": 3218272,
+          "sha256": "sha256:f244fcba01025ef70d211c28f755bb04de535354f9c7eb52cde24cddd06bd48f"
+        },
+        {
+          "path": "forward/proof.log",
+          "bytes": 602,
+          "sha256": "sha256:d9dd326c326c936d129add28759bc413d62569856d241e2984a63493b5ab36a4"
+        },
+        {
+          "path": "forward/publication/shallow-water-originals.json",
+          "bytes": 2992,
+          "sha256": "sha256:0a747c2fa549d49da44f604911720f287e8987b0afe21ca1ce1278c62c593b99"
+        }
+      ]
+    },
+    {
+      "case": "reverse",
+      "expectation": "source-report",
+      "original_change": "Exact published reflected SI model matching negative discharge.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceReport": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "reverse/source.sci",
+          "bytes": 951,
+          "sha256": "sha256:f2ff5e06de90aac3be61eb9e11dd8e8bb835b08c4d1118c219d427cd28206734"
+        },
+        {
+          "path": "reverse/model.json",
+          "bytes": 3227,
+          "sha256": "sha256:b6e7bfb2a941faff033f7f6b1702209de73ccb282031154cc7f2c8fc0378669a"
+        },
+        {
+          "path": "reverse/request.json",
+          "bytes": 463,
+          "sha256": "sha256:42a31608828ec0714d1c9ef073830db43411eed1a3925c09fba84ff5d8400786"
+        },
+        {
+          "path": "reverse/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:2b7cb7e155477227a3c3f77f8e712bef6e8759742c95ad3a3eed12d3c67a8f06"
+        },
+        {
+          "path": "reverse/witness.json",
+          "bytes": 354,
+          "sha256": "sha256:bb5518590f3cd528e8e67f6d210077911412a545bb41306ab2fb4b283a7d54b6"
+        },
+        {
+          "path": "reverse/report.json",
+          "bytes": 1380,
+          "sha256": "sha256:f3f6dbfaeb8becc521edd6aa3f1570acac2fba3eb07318370ad9c81fd6c75824"
+        },
+        {
+          "path": "reverse/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:89759b4171e458b5bcc69e9f73785f33435f669f59d2da73f432ab4126697157"
+        },
+        {
+          "path": "reverse/Proof.lean",
+          "bytes": 44772,
+          "sha256": "sha256:f180c5f8d5979fbcdfaffd430810085c41f207c57c6cb4c3f738e1a6c97d8bd1"
+        },
+        {
+          "path": "reverse/Proof.olean",
+          "bytes": 3231216,
+          "sha256": "sha256:f1cc745f598c3eaa01327e75a94235468a45be351bdf8b8b49b669d22b30580d"
+        },
+        {
+          "path": "reverse/proof.log",
+          "bytes": 602,
+          "sha256": "sha256:d9dd326c326c936d129add28759bc413d62569856d241e2984a63493b5ab36a4"
+        },
+        {
+          "path": "reverse/publication/shallow-water-originals.json",
+          "bytes": 2992,
+          "sha256": "sha256:8a956a9ef4902897dc119d45ce6b853ad80c8dbd3b13bb108a1f57cb0e8b70d2"
+        }
+      ]
+    },
+    {
+      "case": "reordered-members",
+      "expectation": "source-report",
+      "original_change": "Permuted state declarations, comment and equivalent 0.250 s literal.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceReport": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "reordered-members/source.sci",
+          "bytes": 994,
+          "sha256": "sha256:ff04a8fb578b7704e32cdafdb9f1a637ce3754795d2fed7126683318c5378de9"
+        },
+        {
+          "path": "reordered-members/model.json",
+          "bytes": 3226,
+          "sha256": "sha256:e123679b60fafa5952ce50e2172b4f567d98bb6aaea175380c7d670b5f8cab9e"
+        },
+        {
+          "path": "reordered-members/request.json",
+          "bytes": 463,
+          "sha256": "sha256:080f2ac259114515f2f04c32ed5d484d0b091bfb6bb622eff76a64d55c294aa7"
+        },
+        {
+          "path": "reordered-members/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "reordered-members/witness.json",
+          "bytes": 350,
+          "sha256": "sha256:d6d41f771874abcba2fb6b0fba0dfeb56cd1484d67863a9540bf290c12873a5b"
+        },
+        {
+          "path": "reordered-members/report.json",
+          "bytes": 1379,
+          "sha256": "sha256:8d59b13d8fe442c9edb6590bb945f5f18ab87c2cab063b95af20c5b5e790dd2e"
+        },
+        {
+          "path": "reordered-members/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:59bd0d9ddd798dcc3917eb753025edaa22692c510e4d37670be37ea4fa6e9b5c"
+        },
+        {
+          "path": "reordered-members/Proof.lean",
+          "bytes": 44756,
+          "sha256": "sha256:6eae271949cc0b2a7033ad097ac61712dbc994b48fd11ba2080b042907bed024"
+        },
+        {
+          "path": "reordered-members/Proof.olean",
+          "bytes": 3275344,
+          "sha256": "sha256:791e183b79f9b6934b729c44f6531151815d0d1887c79bcf6586240fc33d0b8e"
+        },
+        {
+          "path": "reordered-members/proof.log",
+          "bytes": 602,
+          "sha256": "sha256:d9dd326c326c936d129add28759bc413d62569856d241e2984a63493b5ab36a4"
+        }
+      ]
+    },
+    {
+      "case": "changed-pressure",
+      "expectation": "refused-source",
+      "original_change": "Changed the authored hydrostatic sign, preserving typed report arithmetic.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceRefused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "changed-pressure/source.sci",
+          "bytes": 950,
+          "sha256": "sha256:e1f110f01248de8615d85f68d6175267217267db0acfde4b249651a49efa66e0"
+        },
+        {
+          "path": "changed-pressure/model.json",
+          "bytes": 3226,
+          "sha256": "sha256:6442b6a648a2338195420ae0c237b978e618e2341ab639331a0c7149b0b97f00"
+        },
+        {
+          "path": "changed-pressure/request.json",
+          "bytes": 463,
+          "sha256": "sha256:fc62c28f5686d1146eb796dbce4ea5d1c8bbeea34ea8203076aad2254a048620"
+        },
+        {
+          "path": "changed-pressure/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "changed-pressure/witness.json",
+          "bytes": 350,
+          "sha256": "sha256:8b71a5bf79eb93e1395f0b33ef2835e0fff87cc1b3d342f889a03cb425f6e137"
+        },
+        {
+          "path": "changed-pressure/report.json",
+          "bytes": 1379,
+          "sha256": "sha256:1fdc669b194a0f5fe19d98d15a709db813102701c06295e79ab84bba47976d93"
+        },
+        {
+          "path": "changed-pressure/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:272b0a2bfffbeffcd9d6443f70d4673dff57ccc7449c61a6b3815fa79466b169"
+        },
+        {
+          "path": "changed-pressure/Proof.lean",
+          "bytes": 44558,
+          "sha256": "sha256:78a23db351278e4c2e12b90c31073205eb2aa4d6abfb8a306c7db164b457394b"
+        },
+        {
+          "path": "changed-pressure/Proof.olean",
+          "bytes": 3218080,
+          "sha256": "sha256:8a7192b2532dc46b21363ce988d71b17848ca0ea983b63fa8fc96e5c6056a597"
+        },
+        {
+          "path": "changed-pressure/proof.log",
+          "bytes": 603,
+          "sha256": "sha256:aa024c915d65359776e6bc8587c1e8677648183b8c9fd2e41bbc86b1c0c99c5f"
+        }
+      ]
+    },
+    {
+      "case": "changed-right-wall",
+      "expectation": "refused-source",
+      "original_change": "Changed the right wall residual only.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceRefused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "changed-right-wall/source.sci",
+          "bytes": 950,
+          "sha256": "sha256:0f80b577ff8790993a5c1bd77561b54efed412fdb649b369e58ba54b52bb1234"
+        },
+        {
+          "path": "changed-right-wall/model.json",
+          "bytes": 3226,
+          "sha256": "sha256:ef5efdd91cffb61f46a6410a1ec0b30aa3b2cedad2918f5c4febd9ae7ef1df4c"
+        },
+        {
+          "path": "changed-right-wall/request.json",
+          "bytes": 463,
+          "sha256": "sha256:86143f065421e04a914e362ccb2624f643c9cd68049851d4845fb95c872f49d2"
+        },
+        {
+          "path": "changed-right-wall/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "changed-right-wall/witness.json",
+          "bytes": 350,
+          "sha256": "sha256:ba94c70f97288eb0c2f648d2ef0e25e0ad1f77060fa60f0722d6725de1984964"
+        },
+        {
+          "path": "changed-right-wall/report.json",
+          "bytes": 1379,
+          "sha256": "sha256:fabff5a35d91051b804401ca50ddc18e74c46e7573b135d8b7cac80475ea5208"
+        },
+        {
+          "path": "changed-right-wall/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:cc92719b0f57ad0b8bf1bf53e1cd283033eacad262fcbc170cd19942a74542df"
+        },
+        {
+          "path": "changed-right-wall/Proof.lean",
+          "bytes": 44558,
+          "sha256": "sha256:bd90b176b222432694b802093bf6061a84b87e64b25bea46b7f6887cccd9a269"
+        },
+        {
+          "path": "changed-right-wall/Proof.olean",
+          "bytes": 3218408,
+          "sha256": "sha256:13adabcefa75fe359a19b7cadf45067a1d059defff6421c8d77bba4dc2c46488"
+        },
+        {
+          "path": "changed-right-wall/proof.log",
+          "bytes": 603,
+          "sha256": "sha256:aa024c915d65359776e6bc8587c1e8677648183b8c9fd2e41bbc86b1c0c99c5f"
+        }
+      ]
+    },
+    {
+      "case": "changed-length-unit",
+      "expectation": "refused-source",
+      "original_change": "Changed the opening depth unit from m to cm.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceRefused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "changed-length-unit/source.sci",
+          "bytes": 951,
+          "sha256": "sha256:8319a3ba0de83e12af85cf66178476c04974c75067773773b2558d0fe5877b54"
+        },
+        {
+          "path": "changed-length-unit/model.json",
+          "bytes": 3226,
+          "sha256": "sha256:5c5094c51ea54da43fbd8270c4deaec1a93adb326f1d86c125417d17353eff70"
+        },
+        {
+          "path": "changed-length-unit/request.json",
+          "bytes": 463,
+          "sha256": "sha256:f12bf33b7156a5cebb097634709110f10a4cf7f43c3b6e70f0c727f635121957"
+        },
+        {
+          "path": "changed-length-unit/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "changed-length-unit/witness.json",
+          "bytes": 350,
+          "sha256": "sha256:8729d4ba1f8f907de79ce397b189f50be976a38e65267e76df9e4b205bfe98ce"
+        },
+        {
+          "path": "changed-length-unit/report.json",
+          "bytes": 1379,
+          "sha256": "sha256:8160f8e15a2b8177a28cf8659490eae5ff5098c9075b50179014be8b2e29bf60"
+        },
+        {
+          "path": "changed-length-unit/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:e440ee09a978f3406a2766eecc68f89e21691c4d972e593d74bfc9d69853b84d"
+        },
+        {
+          "path": "changed-length-unit/Proof.lean",
+          "bytes": 44562,
+          "sha256": "sha256:c29c52399c2f226dbc191ec48d140420e17ea8c14128480a7dba836b2125ade6"
+        },
+        {
+          "path": "changed-length-unit/Proof.olean",
+          "bytes": 3219912,
+          "sha256": "sha256:ea3082c4ac2d4d6e257a41c9b9d9b99481cd093377341d412871e4af98075cb8"
+        },
+        {
+          "path": "changed-length-unit/proof.log",
+          "bytes": 603,
+          "sha256": "sha256:aa024c915d65359776e6bc8587c1e8677648183b8c9fd2e41bbc86b1c0c99c5f"
+        }
+      ]
+    },
+    {
+      "case": "changed-stop-time",
+      "expectation": "refused-source",
+      "original_change": "Changed the authored ending time while preserving the typed schedule.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceRefused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "changed-stop-time/source.sci",
+          "bytes": 949,
+          "sha256": "sha256:bfc688fa636221335737446c2e78cc2962726aac47178e6c475687a00af89e93"
+        },
+        {
+          "path": "changed-stop-time/model.json",
+          "bytes": 3226,
+          "sha256": "sha256:45956cc8f4629bc5aabe1450c7c0c5b9203d7b7338635e75697dca3af1d723fd"
+        },
+        {
+          "path": "changed-stop-time/request.json",
+          "bytes": 463,
+          "sha256": "sha256:baab07113ffcd717aa443f624cbdba837133615009323ea921e12795646c12c8"
+        },
+        {
+          "path": "changed-stop-time/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "changed-stop-time/witness.json",
+          "bytes": 350,
+          "sha256": "sha256:901b0b4eaa5b0a22fd92e7b70f43433c72699c295df88df035fb26b7ae9aaa0e"
+        },
+        {
+          "path": "changed-stop-time/report.json",
+          "bytes": 1379,
+          "sha256": "sha256:b1b62f3ea5eb77b9b3a4461683d10c24683b9649f00e4265872f5a189c7f3324"
+        },
+        {
+          "path": "changed-stop-time/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:2734dfbb59850679faacc024603e9370b416b99338e35f0260957256bda4563d"
+        },
+        {
+          "path": "changed-stop-time/Proof.lean",
+          "bytes": 44554,
+          "sha256": "sha256:973ba07e8775b680a213d474f1828aa90c14e25fe48bfbbbbeb6b2ff013141ef"
+        },
+        {
+          "path": "changed-stop-time/Proof.olean",
+          "bytes": 3216456,
+          "sha256": "sha256:3bd4e76f68cb2fc7d43561ef502c0e811e6a16ac09e11f7e22fac85efd990cf3"
+        },
+        {
+          "path": "changed-stop-time/proof.log",
+          "bytes": 603,
+          "sha256": "sha256:aa024c915d65359776e6bc8587c1e8677648183b8c9fd2e41bbc86b1c0c99c5f"
+        }
+      ]
+    },
+    {
+      "case": "changed-signal-bound",
+      "expectation": "refused-source",
+      "original_change": "Changed the authored signal bound while preserving its typed counterpart.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceRefused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "changed-signal-bound/source.sci",
+          "bytes": 950,
+          "sha256": "sha256:0bd63063050755236830f4b6dd0ec7687720452271c2adfc4163307c39f142f9"
+        },
+        {
+          "path": "changed-signal-bound/model.json",
+          "bytes": 3226,
+          "sha256": "sha256:2a53e7ccf177559da02343209b63fc766e95519bcf13a7dbb46abb7d7f9ea26f"
+        },
+        {
+          "path": "changed-signal-bound/request.json",
+          "bytes": 463,
+          "sha256": "sha256:0527c201386619dd8371141796ae25b83c23a3a8b9540155da4d413c01049dda"
+        },
+        {
+          "path": "changed-signal-bound/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "changed-signal-bound/witness.json",
+          "bytes": 350,
+          "sha256": "sha256:a1d384afe56af4a0badee9b4e4720e86bc7b47765753d4554edc8467188bf797"
+        },
+        {
+          "path": "changed-signal-bound/report.json",
+          "bytes": 1379,
+          "sha256": "sha256:fb7e8952c7aa281d70ee5ecb907aa8c5f2d182caf96dbe7e65340a1b3a8ecdad"
+        },
+        {
+          "path": "changed-signal-bound/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:fb8bd60b4f9dd71e40fb80800e135dd62d4a37ffff71ca81687b7c0c54b69de3"
+        },
+        {
+          "path": "changed-signal-bound/Proof.lean",
+          "bytes": 44558,
+          "sha256": "sha256:949a1a8821f107ee75ee28137d99db5f84c8eb94e4f7c70eedc13c1205b6f075"
+        },
+        {
+          "path": "changed-signal-bound/Proof.olean",
+          "bytes": 3218408,
+          "sha256": "sha256:dd90dc73784b1a1edd190b243a8a53acecbd14f8ddad33955c96cfe2560322af"
+        },
+        {
+          "path": "changed-signal-bound/proof.log",
+          "bytes": 603,
+          "sha256": "sha256:aa024c915d65359776e6bc8587c1e8677648183b8c9fd2e41bbc86b1c0c99c5f"
+        }
+      ]
+    },
+    {
+      "case": "reserved-model-name",
+      "expectation": "refused-source",
+      "original_change": "Rebound the original and typed model identifier to a reserved word.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceRefused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "reserved-model-name/source.sci",
+          "bytes": 951,
+          "sha256": "sha256:cbe1552ecfdd27b004c5b345f832e0daaef61184bc75c860cb713dabf35a5912"
+        },
+        {
+          "path": "reserved-model-name/model.json",
+          "bytes": 3227,
+          "sha256": "sha256:e27b888874991f9d5566a8e28fdbda56b281a7d2b1a811198a963ee748e41d65"
+        },
+        {
+          "path": "reserved-model-name/request.json",
+          "bytes": 464,
+          "sha256": "sha256:69100efc5dc1bc0d34a759601f0eea83d7ba07562630a0739469a1d8a2144870"
+        },
+        {
+          "path": "reserved-model-name/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "reserved-model-name/witness.json",
+          "bytes": 350,
+          "sha256": "sha256:cd90897ea0c2dc24bbf0147fdc2cf239b2e5a0cca0c49964dd0de649059c2503"
+        },
+        {
+          "path": "reserved-model-name/report.json",
+          "bytes": 1379,
+          "sha256": "sha256:8622f78dd6d7f9803865b95266fd6bf30fda41ee6f0aed9f203c2731edbf89ca"
+        },
+        {
+          "path": "reserved-model-name/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:26a043ede48e62e31d538c48bd4ab2529df9b91f7b4464d355557c6b2503c3b3"
+        },
+        {
+          "path": "reserved-model-name/Proof.lean",
+          "bytes": 44567,
+          "sha256": "sha256:c2b524bdb054fd5dd395aec9cb4e33dd29bae958e4c1a78126c9b4b46323fcca"
+        },
+        {
+          "path": "reserved-model-name/Proof.olean",
+          "bytes": 3219880,
+          "sha256": "sha256:dfc6b591580769604c31b614f8fda047b2d1661f5ac0cfc0ec89d5531ba55362"
+        },
+        {
+          "path": "reserved-model-name/proof.log",
+          "bytes": 603,
+          "sha256": "sha256:aa024c915d65359776e6bc8587c1e8677648183b8c9fd2e41bbc86b1c0c99c5f"
+        }
+      ]
+    },
+    {
+      "case": "changed-mesh-reference",
+      "expectation": "refused-source",
+      "original_change": "Selected a different mesh digest in the authored source while the typed report retained its original mesh.",
+      "exit_code": 0,
+      "named_axioms": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceRefused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "changed-mesh-reference/source.sci",
+          "bytes": 950,
+          "sha256": "sha256:e9c4e8b102d7a334512d7cda97ef37419aaba673c7a103ac876c8157a4652ba6"
+        },
+        {
+          "path": "changed-mesh-reference/model.json",
+          "bytes": 3226,
+          "sha256": "sha256:4625acaa2214de85e7ac01fbee670f7c28a0fff82411988d89d85f2050e7613b"
+        },
+        {
+          "path": "changed-mesh-reference/request.json",
+          "bytes": 463,
+          "sha256": "sha256:ee54851165ab44d09665d2999db6ca679c032f0d2671de255821e9dc2be571f4"
+        },
+        {
+          "path": "changed-mesh-reference/mesh.json",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "changed-mesh-reference/witness.json",
+          "bytes": 350,
+          "sha256": "sha256:2922b521762376e2ad0162cb89b044e515e6b5434525ea7f0c8b7943e914e07d"
+        },
+        {
+          "path": "changed-mesh-reference/report.json",
+          "bytes": 1379,
+          "sha256": "sha256:c2c14ebbaddf0b113ccfc0f094fddd393601d00db5c21d9361adcc20c7845fe0"
+        },
+        {
+          "path": "changed-mesh-reference/pins.json",
+          "bytes": 498,
+          "sha256": "sha256:0df0674daac39769b6ca9af9678b81fbabd24c0ca9f7f7f870f021ff1fcf684c"
+        },
+        {
+          "path": "changed-mesh-reference/Proof.lean",
+          "bytes": 44545,
+          "sha256": "sha256:39bb606a1acc007820337f1fd2833f59899aabab6c11dbf29ba87043b5782866"
+        },
+        {
+          "path": "changed-mesh-reference/Proof.olean",
+          "bytes": 3215416,
+          "sha256": "sha256:0552afb321be2cc07250dd6811f13b3672a1aa9bcbc0ec5b0c0546e864fc1eb0"
+        },
+        {
+          "path": "changed-mesh-reference/proof.log",
+          "bytes": 603,
+          "sha256": "sha256:aa024c915d65359776e6bc8587c1e8677648183b8c9fd2e41bbc86b1c0c99c5f"
+        }
+      ]
+    }
+  ],
+  "reproduction": {
+    "positive": [
+      "python3",
+      "-B",
+      "-m",
+      "tools.render_scicert_shallow_water_input",
+      "--publication",
+      "<manifest>",
+      "--publication-sha256",
+      "<selected-pin>",
+      "--expect",
+      "source-report",
+      "--output",
+      "Proof.lean"
+    ],
+    "direct": [
+      "python3",
+      "-B",
+      "-m",
+      "tools.render_scicert_shallow_water_input",
+      "--source",
+      "<source-file>",
+      "--source-sha256",
+      "<source-pin>",
+      "--model",
+      "<model-file>",
+      "--model-sha256",
+      "<model-pin>",
+      "--request",
+      "<request-file>",
+      "--request-sha256",
+      "<request-pin>",
+      "--mesh",
+      "<mesh-file>",
+      "--mesh-sha256",
+      "<mesh-pin>",
+      "--witness",
+      "<witness-file>",
+      "--witness-sha256",
+      "<witness-pin>",
+      "--report",
+      "<report-file>",
+      "--report-sha256",
+      "<report-pin>",
+      "--expect",
+      "<source-report or refused-source>",
+      "--output",
+      "Proof.lean"
+    ],
+    "kernel": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "Proof.olean",
+      "Proof.lean"
+    ]
+  },
+  "scope": "The independent lexer checks the closed, named SI shallow-water model fragment against the typed source, including both authored equations, hydrostatic closure, declared dimensions, original geometry and times, opening values, both reflecting walls, and selected mesh and signal bound. It permits reordered model members and equivalent bounded decimal spellings. The checked proof also matches the exact local finite-volume report. Each adverse control rebinds the affected original hashes, so a typed-report pass cannot substitute for checking the authored source.",
+  "remaining": [
+    "Other lexical or physical expressions such as alias imports and non-SI spellings require the distinct report-only check or further source correspondence. Host byte measurements remain premises.",
+    "Current installed candidate validation, physical applicability, discretization error relative to the continuous law, and the full W43 handoff remain open."
+  ],
+  "replacement": [
+    "GEOLEAN-IN-W43-LANG01",
+    "W43-LANG01-T01-RUN",
+    "W43-LANG01-T02-RUN",
+    "W43-LANG01-T03-RUN"
+  ]
+}
