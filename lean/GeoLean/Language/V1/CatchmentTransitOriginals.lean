@@ -1,5 +1,6 @@
 import GeoLean.Language.V1.CatchmentBudgetOriginals
 import GeoLean.Validation.SharedSystematicConsistency
+import Mathlib.Tactic.Ring
 
 /-! GC038/EC155 checks a two-path, conservative outlet on the original issued
 support. Tracer and independently held age observations constrain the same
@@ -103,6 +104,83 @@ theorem heldSupport_exact (support old young : Band) (tracer age : Option Band) 
   cases tracer <;> cases age <;>
     simp only [heldSupport, Option.map_none, Option.map_some, Option.getD_none, Option.getD_some,
       possible_exact, mem_cut, exactTracer, true_and, and_true, and_assoc]
+
+def blend (old young fraction : ℝ) : ℝ := old + (young - old) * fraction
+
+private theorem blend_monotone {a b c d fraction : ℝ} (older : a ≤ c) (younger : b ≤ d)
+    (nonnegative : 0 ≤ fraction) (atMostOne : fraction ≤ 1) :
+    blend a b fraction ≤ blend c d fraction := by
+  have first := mul_le_mul_of_nonneg_right older (sub_nonneg.mpr atMostOne)
+  have second := mul_le_mul_of_nonneg_right younger nonnegative
+  unfold blend
+  linarith only [first, second]
+
+private theorem lerp_contained {lower upper weight : ℝ} (ordered : lower ≤ upper)
+    (nonnegative : 0 ≤ weight) (atMostOne : weight ≤ 1) :
+    lower ≤ blend lower upper weight ∧ blend lower upper weight ≤ upper := by
+  have positiveWidth : 0 ≤ upper - lower := sub_nonneg.mpr ordered
+  have lowerShift := mul_nonneg positiveWidth nonnegative
+  have upperShift := mul_le_mul_of_nonneg_left atMostOne positiveWidth
+  unfold blend
+  constructor <;> linarith only [lowerShift, upperShift]
+
+/-- Under the rectangular source premise, an outlet concentration overlap
+has a joint realization using the same fraction and one source reading per path. -/
+theorem tracerRealization_iff (old young measured : Band) (fraction : ℝ)
+    (oldOrdered : old.1 ≤ old.2) (youngOrdered : young.1 ≤ young.2) (measuredOrdered : measured.1 ≤ measured.2)
+    (nonnegative : 0 ≤ fraction) (atMostOne : fraction ≤ 1) :
+    (∃ older ∈ realBand old, ∃ younger ∈ realBand young, blend older younger fraction ∈ realBand measured) ↔
+      blend old.1 young.1 fraction ≤ (measured.2 : ℝ) ∧ (measured.1 : ℝ) ≤ blend old.2 young.2 fraction := by
+  constructor
+  · rintro ⟨older, oldBand, younger, youngBand, observed⟩
+    exact ⟨(blend_monotone oldBand.1 youngBand.1 nonnegative atMostOne).trans observed.2,
+      observed.1.trans (blend_monotone oldBand.2 youngBand.2 nonnegative atMostOne)⟩
+  · rintro ⟨lowerFits, upperFits⟩
+    let lo := blend (old.1 : ℝ) (young.1 : ℝ) fraction
+    let hi := blend (old.2 : ℝ) (young.2 : ℝ) fraction
+    have oldOrder : (old.1 : ℝ) ≤ (old.2 : ℝ) := by exact_mod_cast oldOrdered
+    have youngOrder : (young.1 : ℝ) ≤ (young.2 : ℝ) := by exact_mod_cast youngOrdered
+    have measuredOrder : (measured.1 : ℝ) ≤ (measured.2 : ℝ) := by exact_mod_cast measuredOrdered
+    let reading := max lo (measured.1 : ℝ)
+    have loToReading : lo ≤ reading := le_max_left _ _
+    have readingToHi : reading ≤ hi := max_le (blend_monotone oldOrder youngOrder nonnegative atMostOne) upperFits
+    have inMeasured : reading ∈ realBand measured :=
+      ⟨le_max_right _ _, max_le lowerFits measuredOrder⟩
+    by_cases constant : lo = hi
+    · have same : reading = lo := le_antisymm (constant ▸ readingToHi) loToReading
+      refine ⟨old.1, ⟨le_rfl, oldOrder⟩, young.1, ⟨le_rfl, youngOrder⟩, ?_⟩
+      change lo ∈ realBand measured
+      simpa only [same] using inMeasured
+    · have width : 0 < hi - lo := sub_pos.mpr (lt_of_le_of_ne (loToReading.trans readingToHi) constant)
+      let weight := (reading - lo) / (hi - lo)
+      have lowerWeight : 0 ≤ weight := div_nonneg (sub_nonneg.mpr loToReading) width.le
+      have upperWeight : weight ≤ 1 := (div_le_iff₀ width).mpr (by linarith only [readingToHi])
+      let older := blend (old.1 : ℝ) (old.2 : ℝ) weight
+      let younger := blend (young.1 : ℝ) (young.2 : ℝ) weight
+      have reconstructed : blend older younger fraction = reading := by
+        calc
+          blend older younger fraction = lo + (hi - lo) * weight := by
+            dsimp [older, younger, lo, hi, blend]
+            ring
+          _ = reading := by
+            dsimp [weight]
+            rw [mul_comm (hi - lo), div_mul_cancel₀ _ (ne_of_gt width)]
+            ring
+      refine ⟨older, lerp_contained oldOrder lowerWeight upperWeight, younger,
+        lerp_contained youngOrder lowerWeight upperWeight, ?_⟩
+      simpa only [reconstructed] using inMeasured
+
+theorem heldSupport_realization_iff (support old young measured : Band) (age : Option Band) (fraction : ℝ)
+    (oldOrdered : old.1 ≤ old.2) (youngOrdered : young.1 ≤ young.2) (measuredOrdered : measured.1 ≤ measured.2)
+    (nonnegative : 0 ≤ fraction) (atMostOne : fraction ≤ 1) :
+    (match heldSupport support old young (some measured) age with
+     | some band => fraction ∈ realBand band
+     | none => False) ↔ fraction ∈ realBand support ∧
+      (∃ older ∈ realBand old, ∃ younger ∈ realBand young, blend older younger fraction ∈ realBand measured) ∧
+      (match age with | some band => fraction ∈ realBand band | none => True) := by
+  rw [heldSupport_exact, tracerRealization_iff old young measured fraction oldOrdered youngOrdered measuredOrdered
+    nonnegative atMostOne]
+  rfl
 
 private def enumOf (shape : String) (cases : List String) (value : Value) : Option String := do
   let (name, []) ← variant? shape value | none
@@ -388,5 +466,7 @@ def agrees (original expected : Value) : Bool :=
   | _, _ => false
 
 #print axioms heldSupport_exact
+#print axioms tracerRealization_iff
+#print axioms heldSupport_realization_iff
 
 end GeoLean.Language.V1.CatchmentTransitOriginals
