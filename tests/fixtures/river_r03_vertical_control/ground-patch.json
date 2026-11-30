@@ -1,0 +1,26 @@
+{
+  "source_handoff_sha256": "sha256:1f77a6c5021b41675aba0e76fe9e034ab30a3473cef59c045d8844640b9a0aa9",
+  "bounds_m_west_south_east_north": [
+    553869,
+    5410315,
+    553879,
+    5410325
+  ],
+  "by_tile": {
+    "nooksack48122G3213.copc.laz": {
+      "count": 0,
+      "navd88_elevation_mm": null
+    },
+    "nooksack48122G3214.copc.laz": {
+      "count": 347,
+      "navd88_elevation_mm": [
+        53170,
+        54361
+      ]
+    },
+    "nooksack48122G3215.copc.laz": {
+      "count": 0,
+      "navd88_elevation_mm": null
+    }
+  }
+}

@@ -1,0 +1,5 @@
+'GeoLean.RiverFormation.R03.SurveyRegistrationControl.admitted_radius_sound' depends on axioms: [propext]
+'GeoLean.RiverFormation.R03.SurveyRegistrationControl.ClayBanks.search_centre_inside_patch' does not depend on any axioms
+'GeoLean.RiverFormation.R03.SurveyRegistrationControl.ClayBanks.catalog_height_inside_ground_enclosure' does not depend on any axioms
+'GeoLean.RiverFormation.R03.SurveyRegistrationControl.ClayBanks.monument_has_no_admitted_radius' depends on axioms: [propext]
+'GeoLean.RiverFormation.R03.SurveyRegistrationControl.ClayBanks.vendor_statistic_has_no_admitted_radius' depends on axioms: [propext]

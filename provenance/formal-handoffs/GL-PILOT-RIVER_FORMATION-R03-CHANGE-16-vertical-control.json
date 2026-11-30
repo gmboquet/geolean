@@ -1,0 +1,220 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-16",
+  "status": "COMPLETE_SCOPED_SOURCE_AND_LOCAL_CALIBRATION_ELIGIBILITY",
+  "source_parent": "0d82ea057db2e15ab5b4b86952977eab91c9ea05",
+  "depends_on": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-15-antecedent-coverage.json",
+    "bytes": 7117,
+    "sha256": "sha256:bde66ec4a9fefa895efb88d4588ab40a3e981dbe16f77eaf68c0950e60ffa120"
+  },
+  "scope": "Clay Banks antecedent data and a screening rule for selecting a local vertical tie. An admitted radius applies only to the same visible surface in a shared NAVD88 datum. Reach-wide horizontal and vertical calibration and custody require independent originals.",
+  "catalog_original": {
+    "path": "tests/fixtures/river_r03_vertical_control/ngs-tr2546.json",
+    "bytes": 3818,
+    "sha256": "sha256:773582e1ffa7563d5ec887385c760bc02f6c405305e5e2d3c03b2b2f12f8a126",
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NGS_Datasheets_Feature_Service/FeatureServer/1/query",
+    "query": {
+      "where": "1=1",
+      "geometry": "-122.288,48.8375,-122.2495,48.8497",
+      "geometryType": "esriGeometryEnvelope",
+      "inSR": "4326",
+      "outSR": "4326",
+      "spatialRel": "esriSpatialRelIntersects",
+      "outFields": "PID,NAME,STATE,DEC_LAT,DEC_LON,POS_DATUM,DATUM_TAG,POS_SRCE,POS_ORDER,ORTHO_HT,VERT_DATUM,VERT_SRCE,VERT_ORDER,N_ACC_HZ,N_ACC_EH,ELLIP_HT,SETTING,STABILITY,LAST_RECV,LAST_COND,MARKER,STAMPING",
+      "f": "json"
+    },
+    "field_definitions": "https://ngs.noaa.gov/DATASHEET/dsdata.pdf",
+    "pid": "TR2546",
+    "position_realization": "NAD83(1991:WA), HARN",
+    "position_method": "NO CHECK, single position tie",
+    "vertical_measurand": "Survey disk in the top of a concrete monument",
+    "vertical_method": "VERTCON3, a transformation from NGVD29 to NAVD88",
+    "nominal_navd88_height_m": 54,
+    "latest_catalog_recovery": "2008-06-15",
+    "local_vertical_radius_mm": null
+  },
+  "vendor_report": {
+    "path": "lidarreport.pdf",
+    "bytes": 5451247,
+    "sha256": "sha256:77480a39b73bec82fbb45ed5466f584352e5a3d7eaf6a1a83b88b4bdfb1855f7",
+    "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/2615/supplemental/wa2013_pslc_nooksack_m2615.pdf",
+    "title": "Nooksack River Basin LiDAR Technical Data Report, Delivery 2",
+    "report_date": "2013-07-26",
+    "table": 10,
+    "printed_page": 15,
+    "pdf_page": 19,
+    "absolute_vertical_2_sigma_mm": 45,
+    "relative_vertical_2_sigma_mm": 34,
+    "absolute_sample_count": 2344,
+    "relative_surface_count": 383,
+    "absolute_sample_support": "Open bare earth below 20 degrees of slope, on accessible survey surfaces.",
+    "local_tie_inventory": "Table 2 names the ground-control shapefile. NOAA supplemental files list the report and survey coverage map.",
+    "catalog_reconciliation": "Use Table 10 to distinguish absolute and relative statistics. The InPort entry under absolute accuracy gives the relative value.",
+    "local_vertical_radius_mm": null
+  },
+  "measured_ground_patch": {
+    "path": "tests/fixtures/river_r03_vertical_control/ground-patch.json",
+    "bytes": 540,
+    "sha256": "sha256:93f88ab77265bec42f04aa135762f39928ec25477db064c7de05b37393e23d15",
+    "source_handoff": {
+      "path": "/Users/grantboquet/git/scicert/release/pilot-runs/river_formation/data/PILOT-RIVER_FORMATION-FRESH-INPUT-clay-banks-lidar-control-partial.json",
+      "bytes": 16548,
+      "sha256": "sha256:1f77a6c5021b41675aba0e76fe9e034ab30a3473cef59c045d8844640b9a0aa9"
+    },
+    "horizontal_crs": "EPSG:6339",
+    "vertical_crs": "EPSG:5703",
+    "bounds_metres": [
+      553869,
+      5410315,
+      553879,
+      5410325
+    ],
+    "fixed_search_centre_m": [
+      553874,
+      5410320
+    ],
+    "centre_selection": "The NGS HARN location was projected for screening and rounded to the nearest metre. The resulting fixed 10 m square is a search patch.",
+    "scope": "347 eligible class 2 returns give a native elevation enclosure of 53.170 to 54.361 m. A surveyed disk-to-bare-ground offset and independent co-location are required for a local residual.",
+    "confirmed_native_nominal_projection": {
+      "datum_from": "NAD83(HARN), Washington NAD83(1991)",
+      "datum_to": "EPSG:6339",
+      "datum_tag_reference": "https://geodesy.noaa.gov/library/pdfs/NOAA_TR_NOS_NGS_0063.pdf",
+      "input_longitude_latitude_deg": [
+        "-122.2657343833",
+        "48.8435121889"
+      ],
+      "output_easting_northing_m": [
+        "553873.970210",
+        "5410320.061005"
+      ],
+      "proj_data": {
+        "us_noaa_nadcon5_nad83_harn_nad83_fbn_conus.tif": {
+          "url": "https://cdn.proj.org/us_noaa_nadcon5_nad83_harn_nad83_fbn_conus.tif",
+          "bytes": 9111570,
+          "sha256": "sha256:703434db8e87dd5c35579151410a9e5892d5769f4f2f9c6b0e2b700ae537e2ff"
+        },
+        "us_noaa_nadcon5_nad83_fbn_nad83_2007_conus.tif": {
+          "url": "https://cdn.proj.org/us_noaa_nadcon5_nad83_fbn_nad83_2007_conus.tif",
+          "bytes": 42709110,
+          "sha256": "sha256:73ea6609fcdbc971771dc0481be19f4d6aa5118ddbd3e0734ff1cf0facf0f40a"
+        },
+        "us_noaa_nadcon5_nad83_2007_nad83_2011_conus.tif": {
+          "url": "https://cdn.proj.org/us_noaa_nadcon5_nad83_2007_nad83_2011_conus.tif",
+          "bytes": 39965338,
+          "sha256": "sha256:560d65e871afdcfed3d736074f5b3b82cb2fd74d25f988cc556824eceeafce96"
+        }
+      },
+      "cct_argv": [
+        "cct",
+        "-d",
+        "6",
+        "+proj=pipeline",
+        "+step",
+        "+proj=unitconvert",
+        "+xy_in=deg",
+        "+xy_out=rad",
+        "+step",
+        "+proj=gridshift",
+        "+no_z_transform",
+        "+grids=us_noaa_nadcon5_nad83_harn_nad83_fbn_conus.tif",
+        "+step",
+        "+proj=gridshift",
+        "+no_z_transform",
+        "+grids=us_noaa_nadcon5_nad83_fbn_nad83_2007_conus.tif",
+        "+step",
+        "+proj=gridshift",
+        "+no_z_transform",
+        "+grids=us_noaa_nadcon5_nad83_2007_nad83_2011_conus.tif",
+        "+step",
+        "+proj=utm",
+        "+zone=10",
+        "+ellps=GRS80"
+      ],
+      "cct_environment": {
+        "PROJ_DATA": "<directory of pinned grid originals>",
+        "PROJ_NETWORK": "OFF"
+      },
+      "scope": "The transformed catalog position falls inside the fixed search patch. The survey mark uses a single horizontal tie and has a separate measurement uncertainty.",
+      "measured_cct": {
+        "version": "9.9.0",
+        "sha256": "sha256:3709f6ba5cb971bd6ed9167a6b0e776f1652a8b658ffa1f7b5aea5d810ed132b"
+      }
+    }
+  },
+  "formal_result": "The nominal 54 m lies in the observed patch enclosure. The converted monument height and the project statistic each leave the local registration radius open.",
+  "sources": [
+    {
+      "path": "tools/prepare_river_r03_ground_patch.py",
+      "bytes": 3361,
+      "sha256": "sha256:15037ab382737261581b8bc6c01a98b501e546d5885fb154b44ffdf95a0bd250"
+    },
+    {
+      "path": "lean/GeoLean/RiverFormation/R03/SurveyRegistrationControl.lean",
+      "bytes": 4011,
+      "sha256": "sha256:a46c835660092cdc43f786d6ccbeaf302222bf304dc2544ab7c361c61fb64dca"
+    },
+    {
+      "path": "tests/fixtures/river_r03_vertical_control.lean",
+      "bytes": 1969,
+      "sha256": "sha256:aa106747f89031c587e09a8eeeb4d7a8d72b7468276042782e2dad773d840ae6"
+    }
+  ],
+  "reproduction": {
+    "ground_patch_argv_template": [
+      "python3",
+      "tools/prepare_river_r03_ground_patch.py",
+      "--manifest",
+      "/Users/grantboquet/git/scicert/release/pilot-runs/river_formation/data/PILOT-RIVER_FORMATION-FRESH-INPUT-clay-banks-lidar-control-partial.json",
+      "--directory",
+      "<three pinned NOAA originals>",
+      "--bounds",
+      "553869",
+      "5410315",
+      "553879",
+      "5410325"
+    ],
+    "vendor_extract_argv_template": [
+      "pdftotext",
+      "-f",
+      "19",
+      "-l",
+      "19",
+      "-layout",
+      "<pinned PDF>",
+      "-"
+    ],
+    "lean_compiler": {
+      "path": "bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "lean_toolchain": "leanprover/lean4:v4.24.0",
+    "lean_build_argv_template": [
+      "lean",
+      "--root=lean",
+      "-o",
+      "<build>/GeoLean/RiverFormation/R03/SurveyRegistrationControl.olean",
+      "lean/GeoLean/RiverFormation/R03/SurveyRegistrationControl.lean"
+    ],
+    "lean_fixture_env": {
+      "LEAN_SYSROOT": "<selected toolchain>",
+      "LEAN_PATH": "<build>"
+    },
+    "lean_fixture_argv": [
+      "lean",
+      "tests/fixtures/river_r03_vertical_control.lean"
+    ],
+    "axiom_audit": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-16-vertical-control-axioms.txt",
+      "bytes": 622,
+      "sha256": "sha256:83df546921573dca573edfbffa5d88d5e5dbda94ec212e611e86f117fede8572"
+    },
+    "observed_exit": 0
+  },
+  "reserved_outcome_opened": false,
+  "remaining": [
+    "Obtain the original RTK ground-control point roster or a separately surveyed visible and stable surface on the registered reach, with original point uncertainty, temporal correspondence and a dated disk-to-surface offset when relevant.",
+    "Bind independently reviewed pointwise or support-specific radii, registered field scope and custody to the exact original SciCert publication and its W38/W48/W51 roots."
+  ]
+}
