@@ -1,0 +1,6 @@
+'GeoLean.RiverFormation.R03.AntecedentCoverage.ClayBanks.fifty_metres_exact_cells' does not depend on any axioms
+'GeoLean.RiverFormation.R03.AntecedentCoverage.ClayBanks.twenty_five_metres_exact_cells' does not depend on any axioms
+'GeoLean.RiverFormation.R03.AntecedentCoverage.ClayBanks.fifty_metres_ground_returns' depends on axioms: [propext,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.AntecedentCoverage.ClayBanks.twenty_five_metres_ground_returns' depends on axioms: [propext,
+ Quot.sound]
