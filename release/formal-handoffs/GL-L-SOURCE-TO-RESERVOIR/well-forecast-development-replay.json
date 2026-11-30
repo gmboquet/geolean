@@ -1,0 +1,322 @@
+{
+  "format": "geolean-source-reservoir-well-forecast-development/1",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+  "continuation": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST-02",
+  "status": "DEVELOPMENT_WELL_SUPPORT_AND_CALIBRATED_RELEASE_REPLAYED_CANDIDATE_OPEN",
+  "sources": [
+    {
+      "path": "lean/GeoLean/Coupling/SourceReservoirWellForecast.lean",
+      "bytes": 6034,
+      "sha256": "sha256:1c30f57851fe42a776dd00d0bd89d54cc977e92931f6a7eacb146bc3d117a8ca"
+    },
+    {
+      "path": "lean/GeoLean/Coupling/SourceReservoirWellRelease.lean",
+      "bytes": 12538,
+      "sha256": "sha256:82d845f111f19c017dd61204dfc1ab670c442f90640c03b11b5235a8488ea42a"
+    },
+    {
+      "path": "tools/render_source_reservoir_original_charge.py",
+      "bytes": 19858,
+      "sha256": "sha256:018614eccb7b0f83205830cc61bf53e25ad1a1cece2894302f975ca7f6eb8f1e"
+    },
+    {
+      "path": "tools/render_source_reservoir_well_release_fixture.py",
+      "bytes": 7065,
+      "sha256": "sha256:adfa694d8ee9871fef829df70b45319a024f6453a71e2151440634309c9b47e7"
+    }
+  ],
+  "predecessor": {
+    "revision": "5a932795",
+    "present_retention": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/present-retention-development-replay.json",
+      "bytes": 10098,
+      "sha256": "sha256:c927875a0a2292c542e798d3228b22356f5dd799dce8221fd3ad24eb74170263"
+    },
+    "original_publication_contract": "0e371a501b0839ae6610ee3f4c2857c926f3940b"
+  },
+  "compiler": {
+    "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "stand_in": {
+    "label": "Synthetic prospective reservoir originals and a distinct synthetic well episode. The selected times and authority pins are development clock markers. Original signed adoption and real independent custody are pending.",
+    "producer_task": "L-SOURCE-TO-RESERVOIR-INPUTS",
+    "replacement_task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "validation_task": "L-SOURCE-TO-RESERVOIR-RUN",
+    "archive": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/well-forecast-development-originals.tar.gz",
+      "bytes": 986358,
+      "sha256": "sha256:83468dd45ee2d198d07395baf553726e7bd8c75be6ed465b96c60a78d0125a28"
+    },
+    "verified_object_count": 90,
+    "forecast_profiles": {
+      "modern": {
+        "publication": {
+          "path": "forecast-modern/publication/source-reservoir-prepared-originals.json",
+          "bytes": 27453,
+          "sha256": "sha256:a807635136709149ccc13d3a3a49ddb8e35a138ef57502d729642d8822168072"
+        },
+        "read_log": {
+          "path": "forecast-modern/read.log",
+          "bytes": 2664,
+          "sha256": "sha256:ceec73a2c5498b599b162efefc45982f5da74aa9ce003ac8b3030755ff2e1234"
+        },
+        "proof": {
+          "path": "forecast-modern/Proof.lean",
+          "bytes": 1026742,
+          "sha256": "sha256:fb8e249dfedc0c074de74833a8de23913a0879293e9aeafec25cfdcda858ab23"
+        },
+        "audit": {
+          "path": "forecast-modern/proof.log",
+          "bytes": 1438,
+          "sha256": "sha256:5b8adbeee6c33ec4cb484810e33017f4b64a72755202309502a54d0a6924b94d"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 39842728,
+          "sha256": "sha256:93d5bc58e4c660177b030f2a952cf867fb88ca5f975f48a7aef24af52f0eb5b9"
+        },
+        "checked_claim": "SourceReservoirOriginalChargeInput.checkedWholeWellForecast"
+      },
+      "geological": {
+        "publication": {
+          "path": "forecast-geological/publication/source-reservoir-prepared-originals.json",
+          "bytes": 23767,
+          "sha256": "sha256:e781a6284be0bead297cac26462c749ca023df34b00ab8d9de06bc34b5ab8cc2"
+        },
+        "read_log": {
+          "path": "forecast-geological/read.log",
+          "bytes": 2304,
+          "sha256": "sha256:d0ec67eec8ca32c9dc893ca107ebc5b91e9eba3516b485692879083d7f29d97a"
+        },
+        "proof": {
+          "path": "forecast-geological/Proof.lean",
+          "bytes": 898887,
+          "sha256": "sha256:be2c23bf61492cbf1785b46f59eb6d39ad25584b4a7eb4a22b431e57598c7dcd"
+        },
+        "audit": {
+          "path": "forecast-geological/proof.log",
+          "bytes": 958,
+          "sha256": "sha256:2163c62fba6d2e0983d2ed810b6e99272177effb01e3541272d59228119e8452"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 34570304,
+          "sha256": "sha256:12dcead80c6e60b85a55da56be9625f6c2182590c2e22459b197d739bc585b75"
+        },
+        "checked_claim": "SourceReservoirOriginalChargeInput.checkedWholeWellForecast"
+      },
+      "collapsed-gap": {
+        "publication": {
+          "path": "forecast-collapsed-gap/publication/source-reservoir-prepared-originals.json",
+          "bytes": 27453,
+          "sha256": "sha256:d3a17d90b6c9a5775810f9efa244d1d4fd5860944f16a2d1b00f29c35d45b45d"
+        },
+        "read_log": {
+          "path": "forecast-collapsed-gap/read.log",
+          "bytes": 2664,
+          "sha256": "sha256:abe374d4e5256bef1936feb48ce51ab5ba3f60c09ee8218df4e8033e52537bfc"
+        },
+        "proof": {
+          "path": "forecast-collapsed-gap/Proof.lean",
+          "bytes": 1026942,
+          "sha256": "sha256:26f6e0960bfe556e51703f0fe35a517929f78171eb4c88be83d5d176100ee862"
+        },
+        "audit": {
+          "path": "forecast-collapsed-gap/proof.log",
+          "bytes": 1434,
+          "sha256": "sha256:ceac709aaea9be93bc834003043350bc322bd0b08ba637311b1ab1f0be393b1c"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 39854384,
+          "sha256": "sha256:55561b1bdf7982bff67dd482aa063c182fa1a1d14061ac31733154a0ca6ad3ab"
+        },
+        "checked_claim": "SourceReservoirOriginalChargeInput.rejectedCollapsedGap"
+      }
+    },
+    "release_profiles": {
+      "positive": {
+        "publication": {
+          "path": "release-positive/publication/source-reservoir-prepared-originals.json",
+          "bytes": 28468,
+          "sha256": "sha256:60bb42b182c5a388179c9a02a4fe3f2642efd04ae6b856601f5a7eeee55dd627"
+        },
+        "selection": {
+          "path": "release-positive/publication/well-release-fixture.json",
+          "bytes": 1400,
+          "sha256": "sha256:10a44d0d934d888382d9a902104782da4b747852c9e99ffb724c347da40ddb43"
+        },
+        "read_log": {
+          "path": "release-positive/read.log",
+          "bytes": 864,
+          "sha256": "sha256:faaa9829520c901deca076d17889ec2baca7a83321f08ebc562a0534b1fd10c2"
+        },
+        "proof": {
+          "path": "release-positive/Well.lean",
+          "bytes": 317381,
+          "sha256": "sha256:3fc60db48c5d46fb6e1a55e44064e051e9f806d8d5a0c3caeb02b47952feb44d"
+        },
+        "audit": {
+          "path": "release-positive/proof.log",
+          "bytes": 119,
+          "sha256": "sha256:07c61ec40b9c6d0357e492e2f9202035a79bdd31b8658d0ac29a25dbe297af8e"
+        },
+        "proof_object": {
+          "path": "Well.olean",
+          "bytes": 13638584,
+          "sha256": "sha256:ef0657b37c8fe9272f1894274024d99352f26b5d6501cb60873343b1a4c029a9"
+        },
+        "checked_claim": "SourceReservoirDevelopmentWellInput.checkedCalibratedWell"
+      },
+      "early-collection": {
+        "publication": {
+          "path": "release-early-collection/publication/source-reservoir-prepared-originals.json",
+          "bytes": 28468,
+          "sha256": "sha256:44e23819e53c3df034f2a23cbd40e04498d2a19b56c6815bf713db805e9a0b67"
+        },
+        "selection": {
+          "path": "release-early-collection/publication/well-release-fixture.json",
+          "bytes": 1400,
+          "sha256": "sha256:a40804cc254f60ec3104523f6b4766d7315a04eac9428cd8b8f8aa8a9432f7f9"
+        },
+        "read_log": {
+          "path": "release-early-collection/read.log",
+          "bytes": 864,
+          "sha256": "sha256:9368c9b7b7ab71a48d11615decf44337e4904a7033605b91fd6f9b5154b423c5"
+        },
+        "proof": {
+          "path": "release-early-collection/Well.lean",
+          "bytes": 317313,
+          "sha256": "sha256:c2c3a9742516356a42862cbf8ce963d57e85e5ce98cbec2aeaebd357d4b95dd2"
+        },
+        "audit": {
+          "path": "release-early-collection/proof.log",
+          "bytes": 121,
+          "sha256": "sha256:c04fe664faea3526d032b54dd54f5d47b81f9151e3e5673c61f5b498ea5dcd84"
+        },
+        "proof_object": {
+          "path": "Well.olean",
+          "bytes": 13633416,
+          "sha256": "sha256:1c22553bdf98ca8cf359bd53eac2b6d5f1b255b32dc5c53bec829e4516dec6e7"
+        },
+        "checked_claim": "SourceReservoirDevelopmentWellInput.rejectedEarlyCollection"
+      },
+      "forged-observation": {
+        "publication": {
+          "path": "release-forged-observation/publication/source-reservoir-prepared-originals.json",
+          "bytes": 28468,
+          "sha256": "sha256:e2738e20b28e2843715df11442637c9d60a24e70f09a1de8afc2e04aec436388"
+        },
+        "selection": {
+          "path": "release-forged-observation/publication/well-release-fixture.json",
+          "bytes": 1400,
+          "sha256": "sha256:1102a5e80b42e914ab52b11d5ff786562728dc177b4772d5eaeef5d37e89c4df"
+        },
+        "read_log": {
+          "path": "release-forged-observation/read.log",
+          "bytes": 864,
+          "sha256": "sha256:21c986d702181c3238d9117676b9ac9d6206fc54bfa345f12acdbcf904ac7d0c"
+        },
+        "proof": {
+          "path": "release-forged-observation/Well.lean",
+          "bytes": 317389,
+          "sha256": "sha256:a31813bf32e570926e3a93e9831e11d20e09091c77d74262e56d4c45f7e0c7dd"
+        },
+        "audit": {
+          "path": "release-forged-observation/proof.log",
+          "bytes": 125,
+          "sha256": "sha256:4d22ca7a07ae5715224474c22b2de88f30f827a88ce652fc649b53d0e8f0b8ff"
+        },
+        "proof_object": {
+          "path": "Well.olean",
+          "bytes": 13638592,
+          "sha256": "sha256:ee96e074b81b773c44ff9139fa1c63347d48d2498654b4fa6a0ec319630c5e29"
+        },
+        "checked_claim": "SourceReservoirDevelopmentWellInput.rejectedForgedObservation"
+      },
+      "wrong-release": {
+        "publication": {
+          "path": "release-wrong-release/publication/source-reservoir-prepared-originals.json",
+          "bytes": 28468,
+          "sha256": "sha256:2107ee2dd854ab5e6a092ad906269c934e7156ba8718604ff347e9db760338af"
+        },
+        "selection": {
+          "path": "release-wrong-release/publication/well-release-fixture.json",
+          "bytes": 1400,
+          "sha256": "sha256:5674ca0b195ec610b2a8548672982341fe45506544a59fdf5daaddb5019fa3c2"
+        },
+        "read_log": {
+          "path": "release-wrong-release/read.log",
+          "bytes": 648,
+          "sha256": "sha256:b0ac72a31edca53c3b48c93808273700784400eb93500727d3107dabf8f29447"
+        },
+        "guard_log": {
+          "path": "release-wrong-release/guard.log",
+          "bytes": 113,
+          "sha256": "sha256:3bb32425e7b79efe9a84a8003ae647a4e95259cc53ab98e28b4ff7e35358a709"
+        }
+      }
+    }
+  },
+  "observed": {
+    "forecast": "Reconstruct burial extrema per entire selected cell, merge overlapping or touching intervals across cells, and preserve separate disjoint oil and gas supports. Both modern and geological fixtures bind all four scenarios without opening the selected well protocol or an observation.",
+    "gap_control": "Replace two disjoint baseline burial intervals with their common outer hull and repin the result. The inherited, kinetic, present geometry and component retention claims still pass. The forecast rejects the lost gap.",
+    "release": "Reconstruct each calibrated observation from its exact independent development reading, original instrument, scale, offset and radius in the selected validity range, then compare the exact baseline intervals. Preserve burial OUTSIDE_TOLERANCE and the distinct oil and gas WITHIN_TOLERANCE outcomes.",
+    "early_control": "Repin the worksheet, release and review after moving collection to the exact forecast commitment instant. Strict prospective separation rejects.",
+    "measurement_control": "Move the reported burial band and redo all custody digests and derived comparison values while the original worksheet and calibration are fixed. Exact reconstruction refuses.",
+    "wrong_release": "Pin a release that attempts to substitute the worksheet as its observation. Neither synthetic payload is opened."
+  },
+  "reproduction": {
+    "materialize": "Use each profile publication manifest and the shared objects directory. The manifests give all selected pins and original byte counts.",
+    "forecast_argv": [
+      "python3",
+      "-B",
+      "tools/render_source_reservoir_original_charge.py",
+      "--publication",
+      "<profile-publication>",
+      "--publication-sha256",
+      "<pinned-manifest-sha256>",
+      "--manifest",
+      "source-reservoir-prepared-originals.json",
+      "--well-forecast",
+      "--output",
+      "<new-forecast-dir>"
+    ],
+    "release_argv": [
+      "python3",
+      "-B",
+      "tools/render_source_reservoir_well_release_fixture.py",
+      "--fixture",
+      "<profile-publication>",
+      "--publication-sha256",
+      "<pinned-manifest-sha256>",
+      "--selection-sha256",
+      "<pinned-selection-sha256>",
+      "--output",
+      "<new-release-dir>"
+    ],
+    "proof_argv": [
+      "<lean>",
+      "-s",
+      "32768",
+      "-o",
+      "<object>",
+      "<source>"
+    ],
+    "imports": "Use the measured compiler and selected Lean package roots. Use the retained proof source for the negative checks. The calibrated fixture proof imports the previously compiled modern forecast object. The observed larger two-history proofs used a 65520 KiB host stack limit."
+  },
+  "candidate_open": {
+    "binding": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "handoff": "GL-L-SOURCE-TO-RESERVOIR-HANDOFF",
+    "intake": "GEOLEAN-IN-L-SOURCE-TO-RESERVOIR",
+    "still_needed": "Current adopted native publication, independent W43 and W44 receipt originals, independently authenticated real well release and enrollment, signed candidate replay and an installed registered environment. No field qualification is credited."
+  }
+}
