@@ -1,0 +1,113 @@
+{
+  "format": "geolean-onestrata-r01-supplement-original-replay-evidence/1",
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "status": "SCOPED_PRE_WINDOW_EXPORT_SUPPLEMENT_REPLAYED",
+  "previous": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/cerro-las-lajas-window-prior-audit.json",
+    "bytes": 5304,
+    "sha256": "sha256:f29a9404d45a585ffaaca6725ab8e80c383de0b015e93cf100720ed6a60bd156"
+  },
+  "scicert_fit_intake": {
+    "path": "release/pilot-runs/onestrata/producer/cerro-las-lajas-public-r01/local-checkpoint-forward-originals-partial.json",
+    "bytes": 6105,
+    "sha256": "sha256:96d6ff01730e99423b84d213518439c992da32c1bc0faef96bad0a8292f0222d",
+    "revision": "84ead991823713efb880292d3a015b51bf773b94"
+  },
+  "tool": {
+    "path": "tools/replay_onestrata_supplement_originals.py",
+    "bytes": 11092,
+    "sha256": "sha256:fabee17f482544f086a28dc9daed9e2e3a6f41d8eefef4a770a5255da8422a8a"
+  },
+  "fixture": {
+    "path": "tests/test_onestrata_supplement_originals.py",
+    "bytes": 1542,
+    "sha256": "sha256:b6c90976b44b5eb6057415029d4bf699aa9c132ef762299d71c647e9b2da5e98"
+  },
+  "original_report": {
+    "path": "/Users/grantboquet/.cache/onestrata-r01-fit/objects/3062ff37cbf62c75aca01ae65396e94b78d2e53b5c9066f756cbd60a48778e8d",
+    "bytes": 1584579,
+    "sha256": "sha256:3062ff37cbf62c75aca01ae65396e94b78d2e53b5c9066f756cbd60a48778e8d"
+  },
+  "producer_reference": {
+    "path": "vv/producer/cerro-las-lajas-api-replay/checkpoint-25200/supplement-forecast.json",
+    "bytes": 3273886,
+    "sha256": "sha256:166e1bfdb5ea026157d974cfba552a2339e1f2d90f3d08f4c8cc8ef506d592ab",
+    "local_copy": "/Users/grantboquet/.cache/onestrata-r01-fit/objects/166e1bfdb5ea026157d974cfba552a2339e1f2d90f3d08f4c8cc8ef506d592ab"
+  },
+  "python_version": "3.14.7",
+  "precision_digits": 60,
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "tools.replay_onestrata_supplement_originals",
+    "--request",
+    "/Users/grantboquet/.cache/onestrata-r01-fit/objects/4a13de594fb9155778b6f16da65a3c8bb8509665bef8080be3bcfb8a5f8efd35",
+    "--request-sha256",
+    "sha256:4a13de594fb9155778b6f16da65a3c8bb8509665bef8080be3bcfb8a5f8efd35",
+    "--metadata",
+    "/Users/grantboquet/.cache/onestrata-r01-fit/objects/9afbe6e5e104c46644dd13e5e61ea818ef79bf65047f573dfe824f2a8b493a7a",
+    "--metadata-sha256",
+    "sha256:9afbe6e5e104c46644dd13e5e61ea818ef79bf65047f573dfe824f2a8b493a7a",
+    "--export",
+    "/Users/grantboquet/.cache/onestrata-r01-fit/objects/4e25f51b09a5c1d8bfcc6f4152e04c71cb6717e0e59294055af69b9577baf6bf",
+    "--export-sha256",
+    "sha256:4e25f51b09a5c1d8bfcc6f4152e04c71cb6717e0e59294055af69b9577baf6bf",
+    "--target-position",
+    "1",
+    "--output",
+    "<fresh-result-path>"
+  ],
+  "exit_code": 0,
+  "independent_controls": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_onestrata_supplement_originals.py"
+    ],
+    "result": "Two pass. Exhaustive weighted path enumeration and inside, outside and capped factors."
+  },
+  "registered_support": {
+    "target_position": 1,
+    "target_height_m": "107",
+    "grid_bins": 7000,
+    "row_masses": [
+      "1.000000055466118591097203897432838363544401780098375134827014",
+      "0.999999798040775770722555684331724098713607806272990499130757",
+      "1.000000024894727176253776163773130186261305707634505834247031",
+      "1.000000098998514600601466943601485082762203888553672097234641",
+      "1.000000045137941759736685621357666463113097796045283801455996"
+    ],
+    "full_target_unary_factor_is_one": true
+  },
+  "predictions": {
+    "learned": {
+      "target_height_m": "107",
+      "target_mean_ma_enclosure": [
+        "291.090718016585257758889278682669238721388307986810222292367",
+        "291.090718016585257758889278682669238721388307986810222299944"
+      ],
+      "producer_reference_mean_ma": "291.0907180165852577588892786826692387210",
+      "mean_absolute_difference_ma_upper": "3.88307986810222299944E-37",
+      "maximum_probability_absolute_difference_upper": "1.521665452496197877947E-41"
+    },
+    "uniform": {
+      "target_height_m": "107",
+      "target_mean_ma_enclosure": [
+        "479.425114891768264136399241573375742265025720299594060040632",
+        "479.425114891768264136399241573375742265025720299594060055204"
+      ],
+      "producer_reference_mean_ma": "479.4251148917682641363992415733757422657",
+      "mean_absolute_difference_ma_upper": "6.74279700405939959368E-37",
+      "maximum_probability_absolute_difference_upper": "1.363168894165055705623E-42"
+    }
+  },
+  "scope": "Directed decimal arithmetic encloses the original finite supplement target marginal with the masked window omitted. Within this law every target grid point already lies in the full window, so reinstating its unary factor alone gives the same law. The separately retained fitted-prior diagnostic concerns an additional producer operation.",
+  "remaining": "The original locally replayed checkpoint and mathematical reference are available. The prospective candidate witness and compatible W38, W48 and W51 upstream handoffs remain open. The standalone replay used neither assay data nor the installed SciCert verifier."
+}
