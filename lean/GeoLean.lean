@@ -79,6 +79,7 @@ import GeoLean.Dynamics.ModelRelationLimits
 import GeoLean.Dynamics.DoublingHorizon
 import GeoLean.Dynamics.ScientificScheduleSource
 import GeoLean.Dynamics.RegisteredFEMReplay
+import GeoLean.Dynamics.ShallowWaterOriginals
 import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Statistics.ProcedureCoverage
 import GeoLean.Statistics.CompleteExecutionSource
