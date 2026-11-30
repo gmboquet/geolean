@@ -1,0 +1,328 @@
+{
+  "format": "geolean-w51-registered-affine-producer-replay/1",
+  "task": "GL-W51-E2E01-CHANGE-03",
+  "depends_on": [
+    "GL-W51-E2E01-CHANGE-02"
+  ],
+  "consumer_task": "GEOLEAN-IN-W51-E2E01",
+  "status": "REGISTERED_AFFINE_PRODUCER_REFERENCE_PAIR_REPLAYED",
+  "scicert": {
+    "publication_commit": "7447017484bf9a24d5962b238113e6c3ecb023ae",
+    "publication": {
+      "path": "release/parallel-runs/PP10/2026-11-25-task-register/GEOLEAN-IN-W51-E2E01-registered-affine.json",
+      "bytes": 14193,
+      "sha256": "sha256:7830e212fbfe0253efcccaefc9ddec8b090f0761948ce046e55f1f591848d167"
+    },
+    "candidate": {
+      "source_commit": "cbc471155dbff8e3e334c401d64e57c6f28585ee",
+      "wheel_sha256": "sha256:1d75ae3f779a5dd81090945285c78d69acafa8cd75ee0fe06262631c2b6bfe0c",
+      "source_digest": "sha256:df619bae2570f4e4c2d21ae5d818028e74bfc87750aedec3e6e4bf728133ac01",
+      "build_digest": "sha256:30a42b7046f67ac43fecb91af78d0a979d195af77639b41ed2b71bf8a55cbe1e",
+      "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+      "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.6.3.2)]",
+      "packages": {
+        "scicert": "0.2.0.dev0",
+        "cryptography": "46.0.7",
+        "pytest": "9.1.1",
+        "jsonschema": "4.26.0"
+      }
+    },
+    "producer_archive": {
+      "path": "release/parallel-runs/PP10/2026-11-25-task-register/GEOLEAN-IN-W51-E2E01-registered-affine.tar.gz",
+      "bytes": 191810,
+      "sha256": "sha256:f74eeb9a7afe3b2216efc6bf220c40f37de832946d8a9449003287333f7628eb"
+    },
+    "originals": {
+      "source_protocol": {
+        "bytes": 17203,
+        "path": "publication/objects/5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531",
+        "sha256": "sha256:5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531"
+      },
+      "execution_protocol": {
+        "bytes": 17204,
+        "path": "publication/objects/8497d8eb853dcc38a6aeffc1b06938c38afdccc4289530e90669ed4616a1c470",
+        "sha256": "sha256:8497d8eb853dcc38a6aeffc1b06938c38afdccc4289530e90669ed4616a1c470"
+      },
+      "affine_source": {
+        "bytes": 993,
+        "path": "publication/objects/1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+        "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+      },
+      "producer_output": {
+        "bytes": 153660,
+        "path": "publication/objects/2782152fe2b24b6e88d9065cd11e5dcae9e339707177b8ec9e428bb46d010be6",
+        "sha256": "sha256:2782152fe2b24b6e88d9065cd11e5dcae9e339707177b8ec9e428bb46d010be6"
+      },
+      "reference_output": {
+        "bytes": 52236,
+        "path": "publication/objects/e938921509e193950aa8a9b604625cb6056bff821c5d8ff2db27793b94f5fb83",
+        "sha256": "sha256:e938921509e193950aa8a9b604625cb6056bff821c5d8ff2db27793b94f5fb83"
+      },
+      "proof_input": {
+        "bytes": 390,
+        "path": "publication/objects/782b70ea49740fc1debbf0b4e74e9d57c3011deaddce268a5766a59f6a48a772",
+        "sha256": "sha256:782b70ea49740fc1debbf0b4e74e9d57c3011deaddce268a5766a59f6a48a772"
+      }
+    },
+    "execution_identity": "sha256:74569b60a754da3dec2fd38bd85cf062473fd3a1b4e62edb656e049cb323f63a"
+  },
+  "geolean": {
+    "source_parent": "1e09973bd8256d6252ab6d48fa0d6f4dda024cec",
+    "prior_reference_commit": "1219f2cfd967e084d244a5a4548c5a116ce8bd5d",
+    "prior_reference_replay": {
+      "path": "release/formal-handoffs/GL-W51-E2E01/registered-affine-reference/reference-replay.json",
+      "bytes": 8513,
+      "sha256": "sha256:e2be42989ee321db08fa3f6595e09574b6063e56899fccf207c78733001c46fd"
+    },
+    "method_source": {
+      "path": "lean/GeoLean/Dynamics/RegisteredAffineProducer.lean",
+      "bytes": 7844,
+      "sha256": "sha256:46f42ec7e789cd2fb2a93345459d40ec63306a2f98068e2bdfb5c447e5547f94"
+    },
+    "renderer_source": {
+      "path": "tools/render_registered_affine_producer_input.py",
+      "bytes": 9178,
+      "sha256": "sha256:233eb8caa3eed545abe0920f682da475c9c9a215af9645ced34b0743c53f8e21"
+    },
+    "generated_sources": [
+      {
+        "path": "RegisteredProducerSyntax.lean",
+        "bytes": 611138,
+        "sha256": "sha256:b672f5156ac0bfa960ad16de6836c8064695b44fa2c02659acb2cfad96b4d59a"
+      },
+      {
+        "path": "RegisteredProducerInput.lean",
+        "bytes": 2122,
+        "sha256": "sha256:4c8b62f391e95a064a60d2822702160415f1ab51553ea2743b1967a8f78376b7"
+      }
+    ],
+    "method_and_direct_import_objects": [
+      {
+        "path": "GeoLean/Dynamics/RegisteredAffineProducer.olean",
+        "bytes": 557920,
+        "sha256": "sha256:2c2ff47083ae0e1f78ee2ef8a5a0d0aae2e1c6bbed57ceebfeaee507691e93bd"
+      },
+      {
+        "path": "GeoLean/Dynamics/ForcedMultirateHistory.olean",
+        "bytes": 2793584,
+        "sha256": "sha256:a1252942cb183a8cf2c6fc326f5ac0e0ba5f6c32f6181266aa24631ec6a5b597"
+      },
+      {
+        "path": "GeoLean/Dynamics/RegisteredAffineReference.olean",
+        "bytes": 696088,
+        "sha256": "sha256:dea10d7df7e96391d21fd2eeb76117624e9318676d2acbe4176b2d5479f5e158"
+      },
+      {
+        "path": "GeoLean/Wire/DocumentAssembly.olean",
+        "bytes": 392840,
+        "sha256": "sha256:ffabbbc01fd91b30a2b08af891ad395636ff2d6be4eff15df723c6971699a6de"
+      }
+    ],
+    "checked_objects": {
+      "archive": {
+        "path": "release/formal-handoffs/GL-W51-E2E01/registered-affine-producer/checked-objects.tar.gz",
+        "bytes": 4806448,
+        "sha256": "sha256:a1459a627c41f3bd942c48e27cd73aff3baace658022f2287f603d17cf765a1b"
+      },
+      "members": {
+        "RegisteredProducerInput.olean": {
+          "path": "RegisteredProducerInput.olean",
+          "bytes": 129984,
+          "sha256": "sha256:cb30e893f25750b14d3b692c3b02be8c726791fcd91dfbd6f0ec46ba667c52b8"
+        },
+        "RegisteredProducerSyntax.olean": {
+          "path": "RegisteredProducerSyntax.olean",
+          "bytes": 21188928,
+          "sha256": "sha256:5d77d01c8f61dac04abd7ac08dd188bb99025b4c33e8eb641bbf360001e4ce6e"
+        }
+      }
+    }
+  },
+  "toolchain": {
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lean_git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "project_lock": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "import_scope": "Private compile outputs and local GeoLean development imports.",
+    "scicert_candidate_host_approved": false
+  },
+  "commands": {
+    "render": [
+      "python3",
+      "-B",
+      "tools/render_registered_affine_producer_input.py",
+      "--archive",
+      "<selected SciCert producer archive>",
+      "--archive-sha256",
+      "sha256:f74eeb9a7afe3b2216efc6bf220c40f37de832946d8a9449003287333f7628eb",
+      "--output",
+      "<fresh replay directory>"
+    ],
+    "compile_method": [
+      "<lean>",
+      "-o",
+      "GeoLean/Dynamics/RegisteredAffineProducer.olean",
+      "GeoLean/Dynamics/RegisteredAffineProducer.lean"
+    ],
+    "compile_grammar": [
+      "<lean>",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-M",
+      "16384",
+      "-o",
+      "RegisteredProducerSyntax.olean",
+      "RegisteredProducerSyntax.lean"
+    ],
+    "compile_comparison": [
+      "<lean>",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-M",
+      "24576",
+      "-o",
+      "RegisteredProducerInput.olean",
+      "RegisteredProducerInput.lean"
+    ]
+  },
+  "observed": {
+    "method": {
+      "exit_code": 0,
+      "axiom_audits": {
+        "GeoLean.Dynamics.RegisteredAffineProducer.ProducerCheck.stage_chain": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.RegisteredAffineProducer.original_comparison": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.RegisteredAffineProducer.Comparison.compared_readout_bounds": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "stdout": "'GeoLean.Dynamics.RegisteredAffineProducer.ProducerCheck.stage_chain' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Dynamics.RegisteredAffineProducer.original_comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Dynamics.RegisteredAffineProducer.Comparison.compared_readout_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "grammar": {
+      "exit_code": 0,
+      "axiom_audits": {
+        "W51RegisteredAffineProducerInput.originalExecutionValid": {
+          "printed": true,
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W51RegisteredAffineProducerInput.originalSourceValid": {
+          "printed": true,
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W51RegisteredAffineProducerInput.originalProducerValid": {
+          "printed": true,
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W51RegisteredAffineProducerInput.originalReferenceValid": {
+          "printed": true,
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "stdout": "'W51RegisteredAffineProducerInput.originalExecutionValid' depends on axioms: [propext, Quot.sound]\n'W51RegisteredAffineProducerInput.originalSourceValid' depends on axioms: [propext, Quot.sound]\n'W51RegisteredAffineProducerInput.originalProducerValid' depends on axioms: [propext, Quot.sound]\n'W51RegisteredAffineProducerInput.originalReferenceValid' depends on axioms: [propext, Quot.sound]\n",
+      "seconds_elapsed": 109.37,
+      "peak_resident_bytes": 3507388416
+    },
+    "original_comparison": {
+      "exit_code": 0,
+      "axiom_audits": {
+        "W51RegisteredAffineProducerInput.registeredComparisonAccepted": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W51RegisteredAffineProducerInput.changedMicrostepStillDecodes": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "W51RegisteredAffineProducerInput.changedMicrostepRejected": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "stdout": "'W51RegisteredAffineProducerInput.registeredComparisonAccepted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'W51RegisteredAffineProducerInput.changedMicrostepStillDecodes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'W51RegisteredAffineProducerInput.changedMicrostepRejected' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "seconds_elapsed": 87.47,
+      "peak_resident_bytes": 15297232896
+    },
+    "reconstructed_exact_originals": [
+      "execution_protocol",
+      "affine_source",
+      "producer_output",
+      "reference_output"
+    ],
+    "macro_steps": 32,
+    "micro_steps_per_macro_step": 4,
+    "declared_readouts_within_protocol_tolerances": 4,
+    "final_model_time": "3/4",
+    "control": "A changed intermediate fast microstep admitted by the wire decoder was rejected by the original producer replay."
+  },
+  "scope": [
+    "The original pair shares the registered rational affine source. The native review checks microstep equations, macrosteps, endpoint defect inequalities, propagated nominal numerical error and generated producer observations. The paired theorem checks the readout and field tolerances and reference tail threshold from the selected original execution protocol.",
+    "The nominal forcing wrapper is derived locally from the original affine source. This result leaves the upstream FEM forcing enclosure, independent process attestation, signed candidate/environment acceptance and scientific qualification open."
+  ],
+  "remaining": {
+    "next_task": "GL-W51-E2E01-CHANGE-04",
+    "obligation": "Bind this local original comparison to the independent installed candidate and proof-environment decision and return a candidate-scoped proof packet to the SciCert intake.",
+    "accepted_scicert_intake": false
+  }
+}
