@@ -1,4 +1,5 @@
 import GeoLean.ReservoirFormation.R01.MaturityComparison
+import GeoLean.ReservoirFormation.R01.ThermalRateOutward
 import GeoLean.Statistics.ChronologyOriginals
 import GeoLean.UQ.AffinePolygonMoments
 
@@ -12,6 +13,7 @@ open GeoLean.Wire GeoLean.Wire.Fields
 open GeoLean.Statistics.ChronologyOriginals (reconstructValues History Cell)
 open GeoLean.UQ.AffinePolygonMoments (Point Polygon Form clip rectangle)
 open GeoLean.ReservoirFormation.R01.MaturityComparison (Original Band)
+open GeoLean.ReservoirFormation.R01.ThermalRate (Stage)
 
 structure Affine where
   base : ℚ
@@ -251,7 +253,7 @@ private def mergeBands (bands : List Band) : List Band :=
   | [] => []
   | head :: tail => mergeOrdered head tail
 
-private def stageTemperature (older younger : String) (stage : Value) : Option ℚ := do
+private def originalStage (frequency activation : ℚ) (older younger : String) (stage : Value) : Option Stage := do
   let fields ← object? ["older_event", "younger_event", "burial_m", "surface_K", "gradient_K_per_m"] stage
   named fields "older_event" older
   named fields "younger_event" younger
@@ -259,21 +261,21 @@ private def stageTemperature (older younger : String) (stage : Value) : Option �
   let surface ← q fields "surface_K"
   let gradient ← q fields "gradient_K_per_m"
   guard (0 ≤ burial ∧ 0 < surface ∧ 0 ≤ gradient)
-  return surface + gradient * burial
+  return ⟨frequency, activation, burial, surface, gradient⟩
 
-private def modelRates (timeline : List String) (model output : Object) : Option (List Band) := do
+private def selectedRates (timeline : List String) (model output : Object) : Option (List (Stage × Band)) := do
   let frequency ← q model "frequency_per_year"
   let activation ← q model "activation_temperature_K"
   guard (0 < frequency ∧ 0 < activation)
   let .array stages ← field? model "stages" | none
   guard (stages.length + 1 = timeline.length)
-  let temperatures ← ((timeline.zip timeline.tail).zip stages).mapM fun ((older, younger), stage) =>
-    stageTemperature older younger stage
+  let original ← ((timeline.zip timeline.tail).zip stages).mapM fun ((older, younger), stage) =>
+    originalStage frequency activation older younger stage
   let reported ← field? output "temperature_kelvin" >>= array? (rational? 14000)
   let rates ← field? output "rate_per_year" >>= array? band?
-  guard (reported = temperatures ∧ rates.length = stages.length)
+  guard (reported = original.map Stage.temperature ∧ rates.length = stages.length)
   guard (rates.all (fun rate => decide (rate.upper ≤ frequency)))
-  return rates
+  return original.zip rates
 
 private def bandAtEvent (dose : Dose) (shapes : List Polygon) (value : Value) : Option Value := do
   let fields ← keyed? value
@@ -298,7 +300,7 @@ private def checkScenario (history : History) (timeline : List String) (checkpoi
   let forecast ← object? ["fit_decision", "prediction"] rawForecast
   let heldout ← field? report "heldout_measurements" >>= keyed?
   guard heldout.isEmpty
-  let rates ← modelRates timeline model report
+  let rates ← selectedRates timeline model report
   let shapes ← field? report "fit_outer_polygons" >>= array? (array? vertex?)
   guard (shapes.all fun poly => !poly.isEmpty && poly.length ≤ 260)
   guard (assignCells shapes history.cells)
@@ -313,7 +315,7 @@ private def checkScenario (history : History) (timeline : List String) (checkpoi
   named forecast "fit_decision" fit
   let events := timeline.tail
   let estimates ← field? report "predictions_after_fit" >>= object? events
-  let projected ← (events.zip (dosePrefixes elapsed rates)).mapM fun (event, dose) => do
+  let projected ← (events.zip (dosePrefixes elapsed (rates.map Prod.snd))).mapM fun (event, dose) => do
     return (event, ← bandAtEvent dose shapes (← field? estimates event))
   guard (same (← projected.lookup checkpoint) (← field? forecast "prediction"))
 
@@ -422,11 +424,77 @@ theorem replay_from_decoded {selected : Selected} {inputs : Inputs} {limits : Li
     (recurrence : replayDecoded inputs docs = result) : replay selected inputs limits = result := by
   simp [replay, pins, decoded, recurrence]
 
+def originalRateRoster (docs : Documents) : Option (List (Stage × Band)) := do
+  let request ← keyed? docs.thermalRequest
+  let timeline ← field? request "checkpoints_oldest_first" >>= array? text?
+  let model ← keyed? docs.thermalModel
+  let .array histories ← field? model "histories" | none
+  let models ← histories.mapM fun original => do
+    let fields ← object? ["id", "frequency_per_year", "activation_temperature_K", "observation_operator", "stages"] original
+    return (← field? fields "id" >>= text?, fields)
+  let report ← keyed? docs.provenanceReport
+  let dated ← field? report "scenarios" >>= keyed?
+  guard (!dated.isEmpty && !models.isEmpty)
+  let stages ← dated.mapM fun (_, original) => do
+    let scenarios ← object? (models.map Prod.fst) original
+    models.mapM fun (id, input) => do
+      let output ← scenarios.lookup id >>= keyed?
+      selectedRates timeline input output
+  return stages.flatten.flatten
+
+private def stageRateAdmitted (entry : Stage × Band) : Bool :=
+  ThermalRateOutward.checkRate entry.1 (entry.2.lower, entry.2.upper)
+
+/-- Add the outward Arrhenius check to the already selected dose roster. -/
+def checkRateEnclosures (docs : Documents) : Option Unit := do
+  let roster ← originalRateRoster docs
+  guard (roster.all stageRateAdmitted)
+
+theorem original_rate_roster_sound {docs : Documents} {roster : List (Stage × Band)} {entry : Stage × Band}
+    (selected : originalRateRoster docs = some roster) (checked : checkRateEnclosures docs = some ())
+    (member : entry ∈ roster) :
+    ThermalRateOutward.encloses (entry.2.lower, entry.2.upper) entry.1.rate := by
+  have all : roster.all stageRateAdmitted = true := by
+    simpa [checkRateEnclosures, selected] using checked
+  exact ThermalRateOutward.checked_rate_sound (List.all_eq_true.mp all _ member)
+
+/-- The original bytes verify the dose recurrence and its stage-rate premise. -/
+def replayWithRates (selected : Selected) (inputs : Inputs) (limits : Limits) : Option Unit := do
+  guard (checkPins selected inputs)
+  let docs ← readDocuments limits inputs
+  replayDecoded inputs docs
+  checkRateEnclosures docs
+
+theorem replay_rates_from_decoded {selected : Selected} {inputs : Inputs} {limits : Limits} {docs : Documents}
+    {result : Option Unit}
+    (pins : checkPins selected inputs = true) (decoded : readDocuments limits inputs = some docs)
+    (recurrence : replayDecoded inputs docs = some ()) (rates : checkRateEnclosures docs = result) :
+    replayWithRates selected inputs limits = result := by
+  simp [replayWithRates, pins, decoded, recurrence, rates]
+
+theorem replay_rate_evidence {selected : Selected} {inputs : Inputs} {limits : Limits}
+    (accepted : replayWithRates selected inputs limits = some ()) :
+    ∃ docs roster, readDocuments limits inputs = some docs ∧ originalRateRoster docs = some roster ∧
+      ∀ entry ∈ roster, ThermalRateOutward.encloses (entry.2.lower, entry.2.upper) entry.1.rate := by
+  change ((guard (checkPins selected inputs = true) : Option Unit).bind (fun _ =>
+    (readDocuments limits inputs).bind (fun docs =>
+      (replayDecoded inputs docs).bind (fun _ => checkRateEnclosures docs)))) = some () at accepted
+  obtain ⟨_, _, rest⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨docs, decoded, rest⟩ := Option.bind_eq_some_iff.mp rest
+  obtain ⟨_, _, rates⟩ := Option.bind_eq_some_iff.mp rest
+  have stages := rates
+  change (originalRateRoster docs).bind (fun entries => guard (entries.all stageRateAdmitted = true)) = some () at stages
+  obtain ⟨roster, selectedRates, _⟩ := Option.bind_eq_some_iff.mp stages
+  exact ⟨docs, roster, decoded, selectedRates, fun _ member => original_rate_roster_sound selectedRates rates member⟩
+
 #print axioms elapsed_at
 #print axioms nonnegative_elapsed_on_support
 #print axioms add_stage_sound
 #print axioms accumulate_sound
 #print axioms matches_original_eq
 #print axioms replay_from_decoded
+#print axioms replay_rates_from_decoded
+#print axioms original_rate_roster_sound
+#print axioms replay_rate_evidence
 
 end GeoLean.ReservoirFormation.R01.MaturityDose
