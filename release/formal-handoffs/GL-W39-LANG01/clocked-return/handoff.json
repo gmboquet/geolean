@@ -1,0 +1,64 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task": "GL-W39-LANG01-HANDOFF",
+  "status": "CLOCKED_PROOF_READY_INDEPENDENT_SIGNATURES_OPEN",
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-W39-LANG01/macos-frozen-scicert-originals/request-binding.json",
+    "bytes": 15453,
+    "sha256": "sha256:25c362bd7f5c78d8f080852633f432938f436cbad446c370930ac0561c1af7f6"
+  },
+  "candidate": {
+    "build_digest": "sha256:3895c7ca888acd1790956e5b4427fded8a70b5757d41617a383a1e82aa5aa1fd",
+    "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+    "source_digest": "sha256:1faf95c6cd48821988ae0a86faf970fc7321b442596a3dbf659b931756cccc1e"
+  },
+  "producer_source_revision": "1455d06aa8b20a9fd7e3406d6ddd3b288a41be02",
+  "capture_sha256": "sha256:fa947be4c6e84d45d7fa54fa6a52f171e4a634ce19158536841345bdfe574d28",
+  "artifacts": [
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG01/clocked-return/capture.json",
+      "bytes": 471,
+      "sha256": "sha256:fa947be4c6e84d45d7fa54fa6a52f171e4a634ce19158536841345bdfe574d28"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG01/clocked-return/checked-replay.json",
+      "bytes": 3454,
+      "sha256": "sha256:bacf5459f70f4ab30228bc0b41233bd177620dc5f730db435b1c4c08e56bd7c8"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG01/clocked-return/compiler-measurement.json",
+      "bytes": 2812,
+      "sha256": "sha256:e5a78ef0ec0fdb4c06f58e6b9ef7cf120f12382e683875297df48061423b482c"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG01/clocked-return/owned-imports.json",
+      "bytes": 6653,
+      "sha256": "sha256:f83464935e099776983cfe6ff4e6242001d63a033e4704ab89402c8ac8131239"
+    }
+  ],
+  "proof_object_matches_retained_original": true,
+  "local_capture_directory": ".lake/w39-formal-returns/fa947be4c6e84d45d7fa54fa6a52f171e4a634ce19158536841345bdfe574d28/lang01",
+  "readiness": {
+    "required_role_selection": "One enrolled origin issuer and a distinct enrolled independent reviewer under the current host trust snapshot.",
+    "prepare_origin_argv": [
+      "env",
+      "PYTHONPATH=.",
+      "python3",
+      "-B",
+      "tools/prepare_scicert_w39_return.py",
+      "prepare-origin",
+      "--capture",
+      ".lake/w39-formal-returns/fa947be4c6e84d45d7fa54fa6a52f171e4a634ce19158536841345bdfe574d28/lang01",
+      "--capture-sha256",
+      "sha256:fa947be4c6e84d45d7fa54fa6a52f171e4a634ce19158536841345bdfe574d28",
+      "--origin-issuer",
+      "<enrolled-origin-issuer>",
+      "--review-issuer",
+      "<independent-reviewer>",
+      "--destination",
+      "<new-origin-directory>"
+    ],
+    "formal_intake": "GEOLEAN-IN-W39-LANG01",
+    "independent_approval_established": false
+  }
+}
