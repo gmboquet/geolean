@@ -1,0 +1,221 @@
+{
+  "format": "geolean-source-reservoir-fitted-events-development/1",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+  "continuation": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST-02",
+  "status": "DEVELOPMENT_FITTED_EVENT_ORIGINALS_REPLAYED_CANDIDATE_OPEN",
+  "sources": [
+    {
+      "path": "lean/GeoLean/Coupling/SourceReservoirFittedEvents.lean",
+      "bytes": 5311,
+      "sha256": "sha256:d7c16b610a6d809a94ecf841fc9f808c09f5227853fff21b919e38cf904e65a9"
+    },
+    {
+      "path": "lean/GeoLean/Coupling/TimeGeologyFitChronology.lean",
+      "bytes": 8035,
+      "sha256": "sha256:129cd16e084981965487801075bb301452fec155b7033a6a37fbd7cdd56f90cc"
+    },
+    {
+      "path": "tools/render_source_reservoir_original_charge.py",
+      "bytes": 15103,
+      "sha256": "sha256:7ce2e46e6e6cae6fbfa2d611222a72feaadd96aff272e671d744e8ce97c9bd0e"
+    }
+  ],
+  "predecessor": {
+    "revision": "165dfefea8b52e9d5663b3d4d664be32325c5d1a",
+    "finite_charge_record": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/original-charge-development-replay.json",
+      "bytes": 12247,
+      "sha256": "sha256:55e6bb32e0157aa862e2caf5e27e54ba431ad93321fbee501c978a278f836efe"
+    },
+    "producer_publication_source": "0e371a501b0839ae6610ee3f4c2857c926f3940b",
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "artifacts": {
+    "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/fitted-events-development-artifacts.tar.gz",
+    "bytes": 466696,
+    "sha256": "sha256:44ab2c636b6ac81a5d6f266c7fd50ec5e0e23abec375b85aabf172f6026e9f16",
+    "members": {
+      "GeoLean/Coupling/TimeGeologyFitChronology.olean": {
+        "bytes": 624008,
+        "sha256": "sha256:7a910af855179ecc1ef43e51a4ef703b1f208030acae8af38b72ac44703bf0b0"
+      },
+      "GeoLean/Coupling/SourceReservoirFittedEvents.olean": {
+        "bytes": 344616,
+        "sha256": "sha256:c5555f724c96baead25ae314e13d6f02cdf722b371bf9a00feb25e4e370234c3"
+      },
+      "positive-v2/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:46b9226d8643adb4c40a7e7dee506ee3c1b96f1bb426daecf3f952bc4ea89ab9"
+      },
+      "positive-v2/Proof.lean": {
+        "bytes": 369578,
+        "sha256": "sha256:2eaacfd994919ad80596e79318bbf42ea3952cde4548d94f57944918a010288d"
+      },
+      "positive-v2/proof.log": {
+        "bytes": 365,
+        "sha256": "sha256:ad5f918d59c4d6d974b0f87c7ad3f0b8c66eab540a0499f73a024e4d013dade8"
+      },
+      "coherent-seal-shift/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:221057582aaa1bbc5289eea78da995fb6d4cf8730166a497d67cd80b4e74eefd"
+      },
+      "coherent-seal-shift/Proof.lean": {
+        "bytes": 370614,
+        "sha256": "sha256:0aab8d77e4f8a25f6150ef8eb1ad10bb71ff9b267c351e56653306cb5bd4a73d"
+      },
+      "coherent-seal-shift/proof.log": {
+        "bytes": 365,
+        "sha256": "sha256:24e149282a7bee9c01541f242a7ee858bb2bd5d4daf33f6dbe3767e80749f964"
+      },
+      "missing-fit-end/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:36ef4e008eecb2445bdbd11483980b5d8df713117efdab4a54e8abe41b2ff3cc"
+      },
+      "missing-fit-end/Proof.lean": {
+        "bytes": 367299,
+        "sha256": "sha256:a19bc8877d6188aae3a1c1218485d85d343f52095cbd32bf2d7a3a1ea0c1a82b"
+      },
+      "missing-fit-end/proof.log": {
+        "bytes": 365,
+        "sha256": "sha256:24e149282a7bee9c01541f242a7ee858bb2bd5d4daf33f6dbe3767e80749f964"
+      },
+      "sealed-fit-alias/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:618d0dfeb1dbb4ef2bc32d4b1f86d5f9ff833f42c34568af902c23b30f5463ee"
+      }
+    }
+  },
+  "stand_in": {
+    "label": "GeoLean development preparation with original baseline/changed age-depth models, signed-axis calibration and fitted-control bytes, selected source charge and all eight receiver records. The proof request and map are exact committed SciCert originals.",
+    "producer_task": "L-SOURCE-TO-RESERVOIR-INPUTS",
+    "producer_owner": "SciCert PP01/PP04 and the eight mapped native case owners",
+    "replacement_task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "validation_task": "L-SOURCE-TO-RESERVOIR-RUN",
+    "cases": {
+      "positive-v2": {
+        "manifest": {
+          "path": "positive-v2/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20205,
+          "sha256": "sha256:46b9226d8643adb4c40a7e7dee506ee3c1b96f1bb426daecf3f952bc4ea89ab9"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 14607696,
+          "sha256": "sha256:fd2dc42bb0f908d25cda3139e4dae8e12269d932589154cfd4b5c006b98d936b"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedFittedEvents' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "coherent-seal-shift": {
+        "manifest": {
+          "path": "coherent-seal-shift/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20205,
+          "sha256": "sha256:221057582aaa1bbc5289eea78da995fb6d4cf8730166a497d67cd80b4e74eefd"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 14658816,
+          "sha256": "sha256:b0dc119321e088915e3e85c0867820e89020ef6cbd05f5e2092f091d0f909281"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.fittedEventsRefused' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "missing-fit-end": {
+        "manifest": {
+          "path": "missing-fit-end/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20205,
+          "sha256": "sha256:36ef4e008eecb2445bdbd11483980b5d8df713117efdab4a54e8abe41b2ff3cc"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 14497656,
+          "sha256": "sha256:2c7299926ff81cd2f70c707e0009e11129673c0a873f5c69326c1a90dd66fcc5"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.fittedEventsRefused' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    }
+  },
+  "observed": {
+    "fit": "The shared fitted calibration line has exact endpoints (1/3, 2/5) and (1/2, 2/5). The two model arms each retain that full cell and original parameter order. Only the age perturbation takes the changed chronology. Both receiver cases remain tied to the same selected result.",
+    "events": "The originals determine deposition, trap, seal, charge and checkpoint ages from the selected section locations and sided age-depth rules. The kernel compares the exact affine age at every retained vertex, under the older-positive BP1950 axis.",
+    "coherent_seal_shift": "The baseline seal changes from 85 to 84 BP1950 years in the result and both receiver records with all object pins updated. The old finite charge proof still passes. The original model reconstructs 85 and the new proof refuses the changed report.",
+    "missing_fit_end": "The age scenario omits the final fitted line endpoint consistently across the result and both receiver records. The prior finite charge proof still passes. The original fitted calibration cell requires both endpoints and the new proof refuses.",
+    "sealed_fit_alias": {
+      "manifest": {
+        "path": "sealed-fit-alias/publication/source-reservoir-prepared-originals.json",
+        "bytes": 20205,
+        "sha256": "sha256:618d0dfeb1dbb4ef2bc32d4b1f86d5f9ff833f42c34568af902c23b30f5463ee"
+      },
+      "finding": "A tuned-control pin aliases the fitted model. The staging trace contains exactly the manifest and two chronology envelopes, then refusal before opening the model."
+    },
+    "legacy_compatibility": "The unextended staging path generated byte-identical proof source on the retained prior positive fixture."
+  },
+  "reproduction": {
+    "stage_argv": [
+      "python3",
+      "-B",
+      "tools/render_source_reservoir_original_charge.py",
+      "--publication",
+      "<selected-publication>",
+      "--publication-sha256",
+      "<pinned-manifest-sha256>",
+      "--manifest",
+      "source-reservoir-prepared-originals.json",
+      "--fitted-events",
+      "--output",
+      "<new-proof-dir>"
+    ],
+    "build_argv": [
+      "<lean>",
+      "-o",
+      "<build>/GeoLean/Coupling/TimeGeologyFitChronology.olean",
+      "lean/GeoLean/Coupling/TimeGeologyFitChronology.lean",
+      "then",
+      "<lean>",
+      "-o",
+      "<build>/GeoLean/Coupling/SourceReservoirFittedEvents.olean",
+      "lean/GeoLean/Coupling/SourceReservoirFittedEvents.lean"
+    ],
+    "proof_argv": [
+      "<lean>",
+      "-o",
+      "<proof-dir>/Proof.olean",
+      "<proof-dir>/Proof.lean"
+    ],
+    "imports": "Use the measured local compiler and original GeoLean package paths on LEAN_PATH with the prior finite charge methods and the two new compiled objects. Use the retained proof sources for adverse cases.",
+    "expected": "Exit zero with the named finite and fitted positive audits. Both adverse proofs retain checkedOriginalCharge and prove fittedEventsRefused. The protected-fit alias is rejected during staging."
+  },
+  "candidate_open": {
+    "binding": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "handoff": "GL-L-SOURCE-TO-RESERVOIR-HANDOFF",
+    "intake": "GEOLEAN-IN-L-SOURCE-TO-RESERVOIR",
+    "needed": "Exact adopted full publication, authentic W43 and W44 handoffs with matching candidate, and the independently approved installed GeoLean environment and attestations.",
+    "remaining_formal_scope": "Recompute inherited material laws, thermal kinetics, migration, native coarse and refined losses and modern retention. Independently verify the released well comparison on the adopted fields and linked native scopes."
+  }
+}
