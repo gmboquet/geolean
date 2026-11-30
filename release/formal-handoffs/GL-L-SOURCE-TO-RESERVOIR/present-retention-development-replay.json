@@ -1,0 +1,226 @@
+{
+  "format": "geolean-source-reservoir-present-retention-development/1",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+  "continuation": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST-02",
+  "status": "DEVELOPMENT_PRESENT_GEOMETRY_AND_RETENTION_REPLAYED_CANDIDATE_OPEN",
+  "sources": [
+    {
+      "path": "lean/GeoLean/Coupling/SourceReservoirPresent.lean",
+      "bytes": 12765,
+      "sha256": "sha256:a07c151c8763e80f50b0de34467282d1d5b9193eb0d2ff98b5f4aca6be6258e9"
+    },
+    {
+      "path": "lean/GeoLean/Coupling/TimeGeologyMaterialLaw.lean",
+      "bytes": 8973,
+      "sha256": "sha256:eb2675679b7878002091204ec8d2f8d974e0ee098699ba5af05762c8a74541c5"
+    },
+    {
+      "path": "tools/render_source_reservoir_original_charge.py",
+      "bytes": 19063,
+      "sha256": "sha256:d52a8b1a0dd323d079071ded767d5a059aecb561bad829ea3f94694ef635ab13"
+    }
+  ],
+  "predecessor": {
+    "revision": "7f05f305",
+    "inherited_material": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/inherited-material-development-replay.json",
+      "bytes": 9708,
+      "sha256": "sha256:f49a2013eb0fba2cafa9502e75b0a7c995494155676819cf50a5f61ed8c9c049"
+    },
+    "publisher_source": "0e371a501b0839ae6610ee3f4c2857c926f3940b"
+  },
+  "compiler": {
+    "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "stand_in": {
+    "label": "Synthetic prospective structural inputs for two modern geometry registration versions. The formal request and map are the exact committed SciCert originals.",
+    "producer_task": "L-SOURCE-TO-RESERVOIR-INPUTS",
+    "replacement_task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "validation_task": "L-SOURCE-TO-RESERVOIR-RUN",
+    "archive": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/present-retention-development-originals.tar.gz",
+      "bytes": 648059,
+      "sha256": "sha256:9da0c0504cb22221e135357e5bd627a1a7faef7e948e030eeb25d2940cbdeaaf"
+    },
+    "verified_object_count": 76,
+    "profiles": {
+      "positive-v1": {
+        "manifest": {
+          "path": "positive-v1/publication/source-reservoir-prepared-originals.json",
+          "bytes": 22582,
+          "sha256": "sha256:e19bb774f3e87317489a88b2ecce82df1f88d806eacab1b460603010eebac3a2"
+        },
+        "proof": {
+          "path": "positive-v1/Proof.lean",
+          "bytes": 675024,
+          "sha256": "sha256:f787350822838c50fdd9a67ab025d3ff2a0f01864724ff24d8130d7228322a14"
+        },
+        "audit": {
+          "path": "positive-v1/proof.log",
+          "bytes": 1317,
+          "sha256": "sha256:f7f109f767166f2f887fd2bc930cd775dfde3f7ac9ff588a28cb43aa66ff4933"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 25986944,
+          "sha256": "sha256:53a2cb8cd9f1c9026082a3e1b3dd485c56441c4792dcef897a3365f77e848fe0"
+        },
+        "claims": [
+          "checkedOriginalCharge",
+          "checkedFittedEvents",
+          "checkedKineticCharge",
+          "checkedInheritedMaterial",
+          "checkedPresentGeometry",
+          "checkedPresentRetention"
+        ]
+      },
+      "positive-v2": {
+        "manifest": {
+          "path": "positive-v2/publication/source-reservoir-prepared-originals.json",
+          "bytes": 25863,
+          "sha256": "sha256:093d9ecb10151e7f01145fdfcea688a41a7c5ddb6cae67111b788aed78f313c0"
+        },
+        "proof": {
+          "path": "positive-v2/Proof.lean",
+          "bytes": 685202,
+          "sha256": "sha256:431d12780bf3f4d8d181a85c87ac8a3da63e1bac8dde61201ff1953357cc32c6"
+        },
+        "audit": {
+          "path": "positive-v2/proof.log",
+          "bytes": 1317,
+          "sha256": "sha256:f7f109f767166f2f887fd2bc930cd775dfde3f7ac9ff588a28cb43aa66ff4933"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 26403984,
+          "sha256": "sha256:5873646fb453f340481d70a77cbd7fd5f54cbe1dcbc183fd7c296b159e7de4d7"
+        },
+        "claims": [
+          "checkedOriginalCharge",
+          "checkedFittedEvents",
+          "checkedKineticCharge",
+          "checkedInheritedMaterial",
+          "checkedPresentGeometry",
+          "checkedPresentRetention"
+        ]
+      },
+      "wrong-present-epoch": {
+        "manifest": {
+          "path": "wrong-present-epoch/publication/source-reservoir-prepared-originals.json",
+          "bytes": 25863,
+          "sha256": "sha256:4c784577ffcc632c04f781d9f9eb45c19964e2e0b191b9bcbed802f147fcb73d"
+        },
+        "proof": {
+          "path": "wrong-present-epoch/Proof.lean",
+          "bytes": 689077,
+          "sha256": "sha256:242b57692d562c1872f1b60c15ecdcce407b9f2c03fd3b4d72d1d87407caabba"
+        },
+        "audit": {
+          "path": "wrong-present-epoch/proof.log",
+          "bytes": 1318,
+          "sha256": "sha256:fd063165897738e7bf642a7b3d05143a665e440f5423ac326e686f1457e92925"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 26592528,
+          "sha256": "sha256:bf356805607f24f9ec4327b8592d4c453615bcf7c0c49282646fb35c9a1391d4"
+        },
+        "claims": [
+          "checkedOriginalCharge",
+          "checkedFittedEvents",
+          "checkedKineticCharge",
+          "checkedInheritedMaterial",
+          "rejectedPresentGeometry",
+          "checkedPresentRetention"
+        ]
+      },
+      "swapped-component-retention": {
+        "manifest": {
+          "path": "swapped-component-retention/publication/source-reservoir-prepared-originals.json",
+          "bytes": 25863,
+          "sha256": "sha256:83ca0eff313f6cf77f2c147cae177e2bf43e66ab55adecbffa31ac839ddb16ab"
+        },
+        "proof": {
+          "path": "swapped-component-retention/Proof.lean",
+          "bytes": 685394,
+          "sha256": "sha256:c3c37cc6c471e8bc3f9d22b556257978e44e97c7a5739d003b30aab1c8511916"
+        },
+        "audit": {
+          "path": "swapped-component-retention/proof.log",
+          "bytes": 1318,
+          "sha256": "sha256:ba4850c8a65436c4895bd1cb9b1d00c4f13aa30cdf6e7b7b97324208f70556a0"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 26411832,
+          "sha256": "sha256:af8a6bc2396c7a0b454fb1dbb29917e56847dc7308accac176fb5db87613b1bc"
+        },
+        "claims": [
+          "checkedOriginalCharge",
+          "checkedFittedEvents",
+          "checkedKineticCharge",
+          "checkedInheritedMaterial",
+          "checkedPresentGeometry",
+          "rejectedPresentRetention"
+        ]
+      }
+    }
+  },
+  "observed": {
+    "positive": "Keep the ordered original fitted vertices and compute the three transported amounts from the original signed rates, selected epoch and age difference for all four charge scenarios. Retained and lost bounds use the independently selected oil and gas fractions against the already checked geological component stocks.",
+    "wrong_present_epoch": "Move the modern supply-arm target by one year, redo durations and all three transported amounts, then repin both receiver originals and the result. Inherited, kinetic and present retention checks still pass. Only the observed geometry claim refuses under the unchanged original law.",
+    "swapped_component_retention": "Swap distinct oil and gas retention bands in the heat-arm output, redo the retained and lost bands, then repin both receiver originals and the result. Inherited, kinetic and present geometry checks still pass. Only the modern retention claim refuses under the unchanged original law.",
+    "sealed_retention_alias": {
+      "manifest": {
+        "path": "sealed-retention-alias/publication/source-reservoir-prepared-originals.json",
+        "bytes": 25932,
+        "sha256": "sha256:b3ddaba9a99756b072b6c9cd952b727d34b62a478de6c17f36d7b98316cfe07e"
+      },
+      "guard_log": {
+        "path": "sealed-retention-alias/guard.log",
+        "bytes": 350,
+        "sha256": "sha256:b63f9174352b429944c379b0226ba03acb5b241b07d8930d1d7affa404b15812"
+      },
+      "finding": "A development manifest declares the independent retention assumptions digest as its pending protected well protocol. The stage refuses after opening the manifest and two fitted chronology envelopes, before reading the contested assumptions or any well data."
+    },
+    "old_profile_compatibility": "The same retained inherited-only positive fixture still stages byte-identical proof source."
+  },
+  "reproduction": {
+    "materialize": "For each profile use its publication manifest and the common objects directory in this archive. Each original pin, byte count and relative path are in the manifest.",
+    "stage_argv": [
+      "python3",
+      "-B",
+      "tools/render_source_reservoir_original_charge.py",
+      "--publication",
+      "<profile-publication>",
+      "--publication-sha256",
+      "<pinned-manifest-sha256>",
+      "--manifest",
+      "source-reservoir-prepared-originals.json",
+      "--present-retention",
+      "--output",
+      "<new-proof-dir>"
+    ],
+    "proof_argv": [
+      "<lean>",
+      "-o",
+      "<proof-dir>/Proof.olean",
+      "<proof-dir>/Proof.lean"
+    ],
+    "imports": "Use the measured compiler and selected Lean package roots. Compile the measured sources in the recorded dependency tree and use the attached source for each adverse proof."
+  },
+  "candidate_open": {
+    "binding": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "handoff": "GL-L-SOURCE-TO-RESERVOIR-HANDOFF",
+    "intake": "GEOLEAN-IN-L-SOURCE-TO-RESERVOIR",
+    "still_needed": "Actual adopted native publication and signed well selections, independent W43 and W44 handoffs, reconstruction of registered well forecast aggregation from the checked modern bounds, and a candidate-bound replay with independent attestations. The rate and physical support premises stay conditional."
+  }
+}

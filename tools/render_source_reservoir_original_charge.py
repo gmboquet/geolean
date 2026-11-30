@@ -21,6 +21,7 @@ MODULE = "GeoLean.Coupling.SourceReservoirOriginalCharge"
 FITTED_MODULE = "GeoLean.Coupling.SourceReservoirFittedEvents"
 KINETICS_MODULE = "GeoLean.Coupling.SourceReservoirKinetics"
 INHERITED_MODULE = "GeoLean.Coupling.SourceReservoirInheritedMaterial"
+PRESENT_MODULE = "GeoLean.Coupling.SourceReservoirPresent"
 NAMESPACE = "SourceReservoirOriginalChargeInput"
 LINK = "L-SOURCE-TO-RESERVOIR"
 PROOF_REQUEST = "sha256:bdc876bf695957dbcaf6b980acb14298f8ee1d4c31fa120736bcd47d52145332"
@@ -61,7 +62,8 @@ def _published_roster(manifest, request, mapping, full):
                 raise ValueError(f"Publication map and proof request disagree: {task}")
 
 
-def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_events, kinetics, inherited_material):
+def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_events, kinetics, inherited_material,
+               present_retention):
     full = manifest_name == PUBLISHED
     if (manifest["format"], manifest["status"]) != PROFILES[manifest_name] or manifest["link_id"] != LINK:
         raise ValueError("Unexpected Source-to-Reservoir publication profile")
@@ -87,6 +89,8 @@ def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_even
         source += f"import {KINETICS_MODULE}\n"
     if inherited_material:
         source += f"import {INHERITED_MODULE}\n"
+    if present_retention:
+        source += f"import {PRESENT_MODULE}\n"
     source += "import GeoLean.Wire.DocumentAssembly\n"
     source += ("set_option maxRecDepth 100000\nset_option maxHeartbeats 200000000\n"
                f"namespace {NAMESPACE}\nopen GeoLean.Coupling.TimeGeologyReceiverInput (Original)\nopen {MODULE}\n"
@@ -210,6 +214,19 @@ def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_even
     document("law", protocol["law_sha256"])
     if inherited_material:
         document("inheritedMaterial", geology["materials_sha256"])
+    if present_retention:
+        if protocol["readout"] != "modern":
+            raise ValueError("Present retention requires the selected modern readout")
+        document("presentRegistration", geology["receivers_sha256"])
+        geometry_policy = document("presentGeometryPolicy", geology["present_transport_sha256"])
+        retention_policy = document("presentRetentionPolicy", protocol["modern_charge_sha256"])
+        for name, policy in (("presentGeometryAssumptions", geometry_policy),
+                             ("presentRetentionAssumptions", retention_policy)):
+            pin = _pin(policy["assumptions_sha256"])
+            if pin not in closure:
+                raise ValueError(f"Required assumptions outside the selected transfer closure: {name}")
+            staged[name + ".original"] = open_original(pin)
+            source += f"def {name} : String := {json.dumps(pin)}\n"
     if kinetics:
         for arm in ARMS:
             document(arm + "Heat", protocol["heat"][arm])
@@ -256,13 +273,30 @@ theorem checkedInheritedMaterial : inherited.isSome = true := by decide +kernel
 #print axioms checkedInheritedMaterial
 #print axioms GeoLean.Coupling.TimeGeologyMaterialLaw.inherited_exact
 """
+    if present_retention:
+        source += f"""
+def presentOriginals : {PRESENT_MODULE}.Originals :=
+  ⟨presentRegistration, presentGeometryPolicy, presentGeometryAssumptions,
+    presentRetentionPolicy, presentRetentionAssumptions⟩
+
+def presentGeometry := {PRESENT_MODULE}.replayGeometry selected inheritedMaterial presentOriginals
+
+def presentRetention := {PRESENT_MODULE}.replayRetention selected presentOriginals
+
+theorem checkedPresentGeometry : presentGeometry.isSome = true := by decide +kernel
+theorem checkedPresentRetention : presentRetention.isSome = true := by decide +kernel
+#print axioms checkedPresentGeometry
+#print axioms checkedPresentRetention
+#print axioms GeoLean.Coupling.TimeGeologyMaterialLaw.continuation_exact
+#print axioms {PRESENT_MODULE}.component_conserves
+"""
     source += f"end {NAMESPACE}\n"
     staged["Proof.lean"] = source.encode("utf-8")
     return staged
 
 
 def select_replay_files(directory, manifest_name, publication_pin, *, fitted_events=False, kinetics=False,
-                        inherited_material=False):
+                        inherited_material=False, present_retention=False):
     if manifest_name not in PROFILES:
         raise ValueError("Unknown Source-to-Reservoir manifest name")
     root = _open_directory(directory)
@@ -270,10 +304,11 @@ def select_replay_files(directory, manifest_name, publication_pin, *, fitted_eve
         manifest = decode(_read(root, manifest_name, publication_pin), LIMITS)
         objects = _open_directory("objects", root)
         try:
-            selected_kinetics = kinetics or inherited_material
+            selected_material = inherited_material or present_retention
+            selected_kinetics = kinetics or selected_material
             return _originals(manifest, manifest_name, publication_pin, objects,
                               fitted_events=fitted_events or selected_kinetics, kinetics=selected_kinetics,
-                              inherited_material=inherited_material)
+                              inherited_material=selected_material, present_retention=present_retention)
         finally:
             os.close(objects)
     finally:
@@ -289,10 +324,12 @@ def main():
     parser.add_argument("--fitted-events", action="store_true", help="Reconstruct original fit-only event ages and cells.")
     parser.add_argument("--kinetics", action="store_true", help="Reconstruct fitted events and geological charge bands.")
     parser.add_argument("--inherited-material", action="store_true", help="Reconstruct geological material and charge.")
+    parser.add_argument("--present-retention", action="store_true",
+                        help="Also reconstruct present geometry and separate oil and gas enclosures.")
     args = parser.parse_args()
     files = select_replay_files(args.publication, args.manifest, args.publication_sha256,
                                fitted_events=args.fitted_events, kinetics=args.kinetics,
-                               inherited_material=args.inherited_material)
+                               inherited_material=args.inherited_material, present_retention=args.present_retention)
     args.output.mkdir()
     for filename, raw in files.items():
         with (args.output / filename).open("xb") as stream:
