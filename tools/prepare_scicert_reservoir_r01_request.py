@@ -10,6 +10,7 @@ import stat
 from geolean.core.codec import canonical
 from geolean.core.errors import VerificationError, require
 from geolean.core.reservoir_r01_comparison_proof import stage
+from geolean.core.reservoir_r01_dose_proof import stage_dose
 from geolean.core.reservoir_r01_request import bind, _LIMITS, _SELECTION_MAX
 
 
@@ -43,7 +44,11 @@ def main(argv=None):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--unavailable", action="append", default=[])
     parser.add_argument("--proof-output", type=Path, help="Write the exact score originals and Lean proof to a new directory")
+    parser.add_argument("--thermal-report", type=Path, help="Include the independently selected thermal execution report and dose proof")
+    parser.add_argument("--thermal-report-sha256")
     args = parser.parse_args(argv)
+    if (args.thermal_report is None) != (args.thermal_report_sha256 is None) or (args.thermal_report and not args.proof_output):
+        parser.error("Use --thermal-report and --thermal-report-sha256 together with --proof-output")
 
     try:
         with ExitStack() as opened:
@@ -69,8 +74,16 @@ def main(argv=None):
                           checker_source=_read(selected(args.checker_source), args.checker_source.name, _SELECTION_MAX),
                           read_original=original,
                           unavailable=frozenset(args.unavailable))
+            if args.proof_output is not None:
+                materials = stage(record, measured, review)
+                if args.thermal_report is not None:
+                    thermal = _read(selected(args.thermal_report), args.thermal_report.name, _LIMITS.bytes)
+                    dose = stage_dose(record, measured, thermal, args.thermal_report_sha256,
+                                      unavailable=frozenset(args.unavailable))
+                    require(all(materials[key] == dose[key] for key in materials.keys() & dose.keys()),
+                            "RESERVOIR_R01_PROOF_ORIGINAL_CONFLICT")
+                    materials.update(dose)
         if args.proof_output is not None:
-            materials = stage(record, measured, review)
             args.proof_output.mkdir()
             for name, data in materials.items():
                 with (args.proof_output / name).open("xb") as stream:
