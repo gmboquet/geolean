@@ -131,6 +131,7 @@ import GeoLean.Validation.SharedBiasSource
 import GeoLean.Validation.DiscrepancyTransferSource
 import GeoLean.Validation.StructuralStockTransport
 import GeoLean.Validation.StrictBalanceFeasibility
+import GeoLean.Statistics.MixedAffineFeasibility
 import GeoLean.Validation.CalibrationPredictionSource
 import GeoLean.Validation.QuantitativeValidationSource
 import GeoLean.Validation.MeasurementCovarianceBinding
