@@ -1,0 +1,171 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+  "status": "SIGNED_REPLAY_ADAPTER_DEVELOPMENT_VERIFIED_CANDIDATE_OPEN",
+  "scope": "Installed-consumer replay protocol on the exact prepared Time–Geology request and development receiver originals.",
+  "sources": [
+    {
+      "path": "tools/replay_scicert_time_geology_publication.py",
+      "bytes": 14947,
+      "sha256": "sha256:c70c002f090b51b5a30f1e0e579d62deaf245473b02ea85be9c5257d4dc2121f"
+    },
+    {
+      "path": "tools/package_time_geology_replay_runner.py",
+      "bytes": 1390,
+      "sha256": "sha256:d071531d019e6e6e5cefba2bc10594c600916cf9f689f2927deb86b9f7b54a7d"
+    },
+    {
+      "path": "tools/package_oil_replay_runner.py",
+      "bytes": 2734,
+      "sha256": "sha256:32fbfdc19499b836b919d1f9091a9c681e0329599cf800d53d4398f3e63880a1"
+    },
+    {
+      "path": "tests/test_time_geology_signed_replay.py",
+      "bytes": 7258,
+      "sha256": "sha256:38d53eb9b3f4c0355c94aad0272b28dd713ab426a4f9504957723abbeba9e684"
+    }
+  ],
+  "fixture_record": {
+    "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/receiver-input-development-replay.json",
+    "bytes": 19817,
+    "sha256": "sha256:338cbab24d7b75111a92c9a28a80c61e7dd7b4687e167938ac2013d79bd36193"
+  },
+  "observed": {
+    "exit_code": 0,
+    "adverse_exit_code": 2,
+    "adverse": "A repinned carbon-mass mutation failed the receiver projection theorem. The runner left its output directory empty.",
+    "named_axiom_audits": {
+      "receiver_arm_projection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declaration": "TimeGeologyReceiverInput.receiverArmProjection",
+        "passed": true,
+        "printed": true
+      },
+      "receiver_original_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declaration": "TimeGeologyReceiverInput.receiverOriginalIdentity",
+        "passed": true,
+        "printed": true
+      },
+      "receiver_regime_alias_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declaration": "TimeGeologyReceiverInput.receiverRegimeAliasRefused",
+        "passed": true,
+        "printed": true
+      },
+      "receiver_registration_roster": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declaration": "TimeGeologyReceiverInput.receiverRegistrationRoster",
+        "passed": true,
+        "printed": true
+      }
+    },
+    "report": {
+      "bytes": 4141,
+      "sha256": "sha256:e5dffcd43634b810986d5008a3cf9756be46d25dfa3fc7d5547880686ead855d"
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "proof_environment_sha256": "sha256:6c67d46d35ea56082b4b315e0019f77c4f5bdf098095a651547695439ffc2c49",
+    "import_inventory_sha256": "sha256:ee4dfc905f7f783c8c67e510e21368ad670aa6ea229e96a254ce9d6db7bc485d"
+  },
+  "retained": {
+    "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/signed-runner-development-artifacts.tar.gz",
+    "bytes": 4778535,
+    "sha256": "sha256:5a8e073509d7617d806b672dc79f992025c30961430920a53279a39ec0c82fdc",
+    "members": {
+      "time-geology-runner": {
+        "bytes": 90361,
+        "sha256": "sha256:998a68286e7b92c076795d0a2625a36c0ddb33ed169d3a8d8be37b9ad39417b0"
+      },
+      "proof-environment.json": {
+        "bytes": 10214537,
+        "sha256": "sha256:6c67d46d35ea56082b4b315e0019f77c4f5bdf098095a651547695439ffc2c49"
+      },
+      "import-inventory.json": {
+        "bytes": 4967,
+        "sha256": "sha256:ee4dfc905f7f783c8c67e510e21368ad670aa6ea229e96a254ce9d6db7bc485d"
+      },
+      "positive/request.json": {
+        "bytes": 5444,
+        "sha256": "sha256:de062db8f6ac2ea13f91d4d2182dd34d6b5746c917e3fd0581fd8a419158a49a"
+      },
+      "positive/output/report.json": {
+        "bytes": 4141,
+        "sha256": "sha256:e5dffcd43634b810986d5008a3cf9756be46d25dfa3fc7d5547880686ead855d"
+      },
+      "positive/output/proof.lean": {
+        "bytes": 269790,
+        "sha256": "sha256:982328d1705932cdcb216929a319d14931b925657631405b747fb8275294575f"
+      },
+      "positive/output/proof.olean": {
+        "bytes": 10741632,
+        "sha256": "sha256:17f726fa114e2fc42d512611f97e23500723ef1e4c42e64693195105e890a5d8"
+      },
+      "positive/output/axioms.log": {
+        "bytes": 445,
+        "sha256": "sha256:14fa4c4b62fd778a106afe34b68f0418e404f017316700e62b529073bbd73c57"
+      },
+      "positive-exit.txt": {
+        "bytes": 2,
+        "sha256": "sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "changed-material/request.json": {
+        "bytes": 5444,
+        "sha256": "sha256:594320c3c9fb150e851f18c444b496bb98d43ec1cad80e67b9f0ef42a75b14a0"
+      },
+      "changed-material-exit.txt": {
+        "bytes": 1015,
+        "sha256": "sha256:d1150a080f08f7b2a94234c6efad24d9d8fad97ed6b8ab8e8db2554388ecd630"
+      }
+    }
+  },
+  "commands": {
+    "preflight": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_time_geology_signed_replay.py"
+    ],
+    "pack": [
+      "python3",
+      "-B",
+      "tools/package_time_geology_replay_runner.py",
+      "--output",
+      "<runner>"
+    ],
+    "replay": [
+      "<runner>",
+      "--request",
+      "<selected request.json>",
+      "--output-directory",
+      "<empty output directory>",
+      "--proof-environment",
+      "<independently selected environment root>"
+    ]
+  },
+  "remaining": [
+    "Select adopted endpoint originals and the independently approved exact production environment.",
+    "Publish the candidate-bound proof and actual input selection, with remaining scope and evidence recorded under the existing task ID."
+  ]
+}
