@@ -1,0 +1,18 @@
+'GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.exact_projected_roster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.changed_snapshot_refused' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.empty_feature_stays_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.foreign_projection_refused' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.changed_snapshot_clock_refused' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.separate_lines_do_not_establish_a_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

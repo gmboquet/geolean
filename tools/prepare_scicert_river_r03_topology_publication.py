@@ -27,6 +27,12 @@ _ORDER = ("route_request", "chart", "forecast", "before", "after", "report")
 _ROLES = ("formal_request", "publication_selection", "trust_original", "protocol", "charter", *_ORDER)
 _REQUEST_PINS = ("chart_sha256", "forecast_sha256", "before_sha256", "after_sha256")
 _APPROVAL_PINS = ("publication_sha256", "trust_snapshot", "formal_request", "publication_selection")
+_NATIVE_PROTOCOL = "scicert-river-r03-topology-custody-protocol/3"
+_NATIVE_REGISTRATION = "scicert-river-r03-survey-corridor-registration/2"
+_PROJECTION_PIN = "centerline_projection_sha256"
+SURVEY_MODULE = "GeoLean.RiverFormation.R03.SurveyCorridorOriginals"
+SURVEY_PROTOCOL = "survey-custody-protocol.json"
+SURVEY_DESIGN = "survey_projection_design_sha256"
 _RESULT = {"SUPPORTED": "supported", "CONTRADICTED": "contradicted", "UNRESOLVED": "unresolved"}
 DECLARATIONS = tuple("GeoLean.RiverFormation.R03.RouteOriginals.Checked." + name for name in (
     "inputByteMeaning", "reportByteMeaning", "reportedIssueSound", "reportedOutletBounds",
@@ -76,7 +82,7 @@ def _manifest(raw, approved):
                 for role in ("publication_selection", "formal_request"))
             and manifest["ordered_geometry"] == [roles[role] for role in _ORDER], code + "_ORDER")
     supporting = manifest["supporting"]
-    require(type(supporting) is list and 0 < len(supporting) <= 70 and all(map(_pin, supporting))
+    require(type(supporting) is list and 0 < len(supporting) <= 72 and all(map(_pin, supporting))
             and supporting == sorted(set(supporting)), code + "_SUPPORTING")
 
     attested = _fields(manifest["attestations"], migration._SIGNERS, code + "_ATTESTATIONS")
@@ -117,18 +123,20 @@ def _check_route(manifest, contents, formal, protocol, selection):
         "candidate": manifest["candidate"],
         **{role + "_sha256": roles[role] for role in ("formal_request", "charter", "chart", "before")},
     }
+    native = type(protocol) is dict and protocol.get("format") == _NATIVE_PROTOCOL
     expected_selection = {
-        "format": "scicert-river-r03-topology-publication-selection/1",
+        "format": f"scicert-river-r03-topology-publication-selection/{2 if native else 1}",
         **{role + "_sha256": roles[role] for role in ("protocol", "route_request")},
         **{name: row["attestation_sha256"] for name, row in manifest["attestations"].items()},
     }
     require(type(protocol) is dict and all(protocol.get(key) == value for key, value in expected_protocol.items())
             and protocol.get("format") in (
-                "scicert-river-r03-topology-custody-protocol/1", "scicert-river-r03-topology-custody-protocol/2",
+                "scicert-river-r03-topology-custody-protocol/1", "scicert-river-r03-topology-custody-protocol/2", _NATIVE_PROTOCOL,
             )
             and type(selection) is dict and all(selection.get(key) == value for key, value in expected_selection.items()),
             code + "_CUSTODY_PINS")
-    projected = protocol["format"] == "scicert-river-r03-topology-custody-protocol/2"
+    require(formal["scope"].get("survey_native_replay_required", False) is native, _CODE + "_FORMAL_SCOPE")
+    projected = protocol["format"] != "scicert-river-r03-topology-custody-protocol/1"
     design_pin = protocol.get("survey_design_sha256")
     if projected:
         require(_pin(design_pin) and formal["scope"].get("survey_design_sha256") == design_pin,
@@ -173,14 +181,26 @@ def _check_route(manifest, contents, formal, protocol, selection):
             dependencies.add(pin)
         if projected:
             registration = _document(contents[survey["survey_to_chart_sha256"]],
-                                     "scicert-river-r03-survey-corridor-registration/1", code)
+                                     _NATIVE_REGISTRATION if native else "scicert-river-r03-survey-corridor-registration/1",
+                                     code)
             require(registration.get("survey_design_sha256") == design_pin
                     and all(registration.get(key) == survey.get(key)
                             for key in ("survey_sha256", "acquired_s", "available_s")), code + "_SURVEY_REGISTRATION")
+            if native:
+                projection_pin = registration.get(_PROJECTION_PIN)
+                require(_pin(projection_pin) and projection_pin in supporting, code + "_SURVEY_PROJECTION")
+                projected_lines = _document(contents[projection_pin],
+                                            "scicert-river-r03-survey-centerline-projection/1", code)
+                require(projected_lines.get("survey_sha256") == survey["survey_sha256"],
+                        code + "_SURVEY_PROJECTION")
+                dependencies.add(projection_pin)
         if name == "after":
             release = {"snapshot_sha256": roles["after"], **{key: survey.get(key) for key in (
                 "acquired_s", "available_s", "survey_sha256", "survey_to_chart_sha256",
             )}}
+            if native:
+                require(projection_pin not in input_pins, code + "_SURVEY_PROJECTION")
+                release[_PROJECTION_PIN] = projection_pin
             require(selection.get("followup") == release, code + "_CUSTODY_PINS")
     require(dependencies - {roles["chart"], roles["before"]} == supporting, code + "_SUPPORT")
     report = _document(contents[roles["report"]], "scicert-river-r03-route-comparison/1", code)
@@ -224,11 +244,20 @@ def _read_publication(path, approved):
                 migration._measure_original(objects, pin[7:], ref["bytes"], pin)
         require(set(os.listdir(directory)) == {MANIFEST, "objects"} and set(os.listdir(objects)) == expected, code)
     _check_route(manifest, contents, formal, protocol, selection)
-    return raw, manifest, contents
+    return raw, manifest, contents, protocol_raw
 
 
-def _lean_source(manifest, encodings):
+def _native_survey_scope(roles, original, protocol):
+    if protocol["format"] != _NATIVE_PROTOCOL:
+        return None, frozenset()
+    archives = (decode(original(roles[name]), _META)["survey_sha256"] for name in ("before", "after"))
+    return protocol["survey_design_sha256"], frozenset(archives)
+
+
+def _lean_source(manifest, encodings, *, native_design=None, opaque_archives=()):
     def original(pin):
+        if pin in opaque_archives:
+            return f'⟨"{pin}", "{pin}".toUTF8.data.toList⟩'
         if pin in encodings:
             return f'⟨"{pin}", hexBytes (include_str "hex/{pin[7:]}").toList⟩'
         return f'⟨"{pin}", (include_str "objects/{pin[7:]}").toUTF8.data.toList⟩'
@@ -237,11 +266,16 @@ def _lean_source(manifest, encodings):
                      zip(("request", "chart", "forecast", "before", "after", "report"), _ORDER, strict=True))
     supporting = ",\n    ".join(map(original, manifest["supporting"]))
     pins = ",\n    ".join(f'"{pin}"' for pin in manifest["ordered_geometry"] + manifest["supporting"])
-    byte_counts = ", ".join(str(manifest["files"][pin]["bytes"])
+    byte_counts = ", ".join(str(len(pin) if pin in opaque_archives else manifest["files"][pin]["bytes"])
                             for pin in manifest["ordered_geometry"] + manifest["supporting"])
     verdict = _RESULT[manifest["comparison_status"]]
+    native_import = f"import {SURVEY_MODULE}\n" if native_design is not None else ""
+    native_gate = (
+        f'  if !SurveyCorridorOriginals.check documents "{native_design}" then none else\n'
+        if native_design is not None else ""
+    )
     source = f'''import GeoLean.RiverFormation.R03.RouteOriginals
-
+{native_import}
 namespace GeoLean.RiverFormation.R03.SelectedTopology
 
 open SnapshotEnclosure (Result)
@@ -267,7 +301,7 @@ private def selected : List String :=
 
 private def comparisonStatus : Option Result := do
   if documents.all.map (fun original => original.bytes.length) != [{byte_counts}] then none else
-  match check selected documents {{}} with
+{native_gate}  match check selected documents {{}} with
   | .ok checked => if checked.report.issuedInformation.isSome then some checked.report.result else none
   | .error _ => none
 
@@ -293,9 +327,10 @@ def stage_publication(publication, approval, approval_sha256, output):
     """Measure the approved original archive and stage the exact dated proof input."""
     output = Path(output)
     approval_raw, approved = _approval(Path(approval), approval_sha256)
-    raw, manifest, contents = _read_publication(Path(publication), approved)
+    raw, manifest, contents, protocol_raw = _read_publication(Path(publication), approved)
     encodings = {pin: body.hex().encode("ascii") for pin, body in contents.items() if _binary(body)}
-    source = _lean_source(manifest, encodings)
+    native, archives = _native_survey_scope(manifest["roles"], contents.__getitem__, decode(protocol_raw, _META))
+    source = _lean_source(manifest, encodings, native_design=native, opaque_archives=archives)
     receipt = {
         "format": PREPARATION, "status": "ORIGINALS_STAGED_FOR_KERNEL_REPLAY", "task_id": HANDOFF,
         "publication_sha256": approved["publication_sha256"], "approval_sha256": approval_sha256,
@@ -307,6 +342,7 @@ def stage_publication(publication, approval, approval_sha256, output):
         "binary_encodings": {pin: {"path": "hex/" + pin[7:], **_index(body)} for pin, body in encodings.items()},
         "proof_source": {"path": DRIVER, **_index(source)}, "audit_declarations": list(DECLARATIONS),
         "kernel_checked": False, "custody_reauthenticated": False, "field_qualification_established": False,
+        **({SURVEY_DESIGN: native} if native is not None else {}),
     }
     require(not output.exists() and not output.is_symlink(), _CODE + "_OUTPUT")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -322,6 +358,8 @@ def stage_publication(publication, approval, approval_sha256, output):
         for name, body in ((MANIFEST, raw), ("approval.json", approval_raw), (DRIVER, source),
                            ("preparation.json", canonical(receipt, _META))):
             (stage / name).write_bytes(body)
+        if native is not None:
+            (stage / SURVEY_PROTOCOL).write_bytes(protocol_raw)
         output.mkdir(mode=0o700)
         try:
             stage.rename(output)

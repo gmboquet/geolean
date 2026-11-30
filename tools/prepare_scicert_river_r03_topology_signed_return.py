@@ -90,8 +90,19 @@ def _check_preparation(replay, binding, manifest):
                 and row["path"] == "hex/" + pin[7:] and _pin(row["sha256"])
                 and type(row["bytes"]) is int and row["bytes"] == 2 * staged[pin]["bytes"]
                 for pin, row in encodings.items()), code)
+    native_design = prepared.get(topology.SURVEY_DESIGN)
+    archives = frozenset()
+    if native_design is not None:
+        protocol = _document(_raw(replay / topology.SURVEY_PROTOCOL, roles["protocol"], code=code), code)
+
+        def original(pin):
+            return _raw(replay / staged[pin]["path"], pin, staged[pin]["bytes"], code)
+
+        design, archives = topology._native_survey_scope(roles, original, protocol)
+        require(_pin(design) and design == native_design and design in supporting, code)
     source = _raw(replay / topology.DRIVER, binding["proof_source_sha256"], code=code)
-    require(source == topology._lean_source(manifest, encodings), code)
+    require(source == topology._lean_source(manifest, encodings, native_design=native_design,
+                                            opaque_archives=archives), code)
     expected = {
         "format": topology.PREPARATION, "status": "ORIGINALS_STAGED_FOR_KERNEL_REPLAY", "task_id": runner.HANDOFF,
         "publication_sha256": binding["publication_sha256"], "approval_sha256": binding["approval_sha256"],
@@ -102,10 +113,11 @@ def _check_preparation(replay, binding, manifest):
         "proof_source": {"path": topology.DRIVER, "sha256": binding["proof_source_sha256"], "bytes": len(source)},
         "audit_declarations": list(topology.DECLARATIONS), "kernel_checked": False,
         **{key: False for key in _OPEN_FLAGS},
+        **({topology.SURVEY_DESIGN: native_design} if native_design is not None else {}),
     }
     require(raw == canonical(expected), code)
     runner._check_stage(replay, expected)
-    return {key: expected[key] for key in _PROJECTION}
+    return {key: expected[key] for key in (*_PROJECTION, topology.SURVEY_DESIGN) if key in expected}
 
 
 def _check_replay(replay, report_pin, registered):
@@ -143,6 +155,7 @@ def _check_replay(replay, report_pin, registered):
             == binding["compiler_sha256"], _CODE + "_ENVIRONMENT")
     modules = _approved_imports(request, replay / "import-inventory.json", environment, runner.IMPORTS_FORMAT, _CODE)
     require("GeoLean.RiverFormation.R03.RouteOriginals" in modules, _CODE + "_IMPORTS")
+    require(topology.SURVEY_DESIGN not in projection or topology.SURVEY_MODULE in modules, _CODE + "_IMPORTS")
     return report_raw
 
 

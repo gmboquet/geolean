@@ -46,24 +46,55 @@ def controlled_topology(root, *, change=None):
     information = document("dated-information.json")
     design = None
     registration_pins = {registration}
-    if change in ("projected", "unissued-design"):
+    projection_pins = []
+    native = change in ("native", "native-forged", "native-downgrade", "native-leak")
+    chart = document("chart.json")
+    corridors = []
+    if native:
+        chart["horizontal_datum"] = "EPSG:26910"
+        contents.pop(roots["chart"])
+        roots["chart"] = retain(chart)
+        for branch, x in enumerate((1, 1, 4, 4)):
+            half = "1/2" if branch % 2 == 0 else "3/8"
+            corridors.append({
+                "id": chart["edges"][branch]["id"], "upstream_m": [f"{x}/1", "-" + half],
+                "downstream_m": [f"{x}/1", half], "max_abs_cross_m2": "1/4",
+            })
+    if change in ("projected", "unissued-design") or native:
         design = retain({
             "format": "scicert-river-r03-survey-corridors/1", "chart_sha256": roots["chart"],
-            "projected_crs": document("chart.json")["horizontal_datum"], "corridors": [],
+            "projected_crs": chart["horizontal_datum"], "corridors": corridors,
         })
-        for snapshot in (before, after):
-            snapshot["survey_to_chart_sha256"] = retain({
+        for x, snapshot in ((1, before), (4, after)):
+            if native:
+                snapshot["chart_sha256"] = roots["chart"]
+                snapshot["edge_states"] = [{"id": row["id"], "state": "PRESENT" if center == x else "ABSENT"}
+                                           for row, center in zip(chart["edges"], (1, 1, 4, 4), strict=True)]
+            registration_doc = {
                 "format": "scicert-river-r03-survey-corridor-registration/1", "survey_design_sha256": design,
                 **{key: snapshot[key] for key in ("survey_sha256", "acquired_s", "available_s")},
                 "layer": "selected_controlled_geometry", "coordinate_radius_m": "1/8", "complete_edge_ids": [],
-            })
+            }
+            if native:
+                measured_x = 5 if change == "native-forged" and snapshot is after else x
+                projection_pin = retain({
+                    "format": "scicert-river-r03-survey-centerline-projection/1", "survey_sha256": snapshot["survey_sha256"],
+                    "lines_m": [[[f"{measured_x}/1", "-1/1"], [f"{measured_x}/1", "1/1"]]],
+                })
+                projection_pins.append(projection_pin)
+                registration_doc.update(format=topology._NATIVE_REGISTRATION, empty_feature_ids=[],
+                                        centerline_projection_sha256=projection_pin,
+                                        complete_edge_ids=sorted(row["id"] for row in chart["edges"]))
+            snapshot["survey_to_chart_sha256"] = retain(registration_doc)
         registration_pins = {before["survey_to_chart_sha256"], after["survey_to_chart_sha256"]}
         contents.pop(registration)
         contents.pop(roots["before"])
         roots["before"] = retain(before)
         information["inputs"] = [row for row in information["inputs"] if row["sha256"] != registration]
-        if change == "projected":
+        if change != "unissued-design":
             information["inputs"].append({"sha256": design, "available_s": "1/1"})
+        if change == "native-leak":
+            information["inputs"].append({"sha256": projection_pins[1], "available_s": "1/1"})
     roots["after"] = retain(after)
 
     # Chart and baseline snapshot are issue inputs already present as typed roles.
@@ -74,11 +105,13 @@ def controlled_topology(root, *, change=None):
     forecast = document("dated-forecast.json")
     forecast["information_sha256"] = issue
     forecast["baseline_sha256"] = roots["before"]
+    forecast["chart_sha256"] = roots["chart"]
     roots["forecast"] = retain(forecast)
     geometry = {name + "_sha256": roots[name] for name in ("chart", "forecast", "before", "after")}
     roots["route_request"] = retain({"format": "scicert-river-r03-route-comparison-request/2", **geometry})
     report = document("dated-report.json")
     report.update(request_sha256=roots["route_request"], originals=geometry)
+    report["scope"]["horizontal_datum"] = chart["horizontal_datum"]
     report["after"]["survey_sha256"] = survey
     for name, snapshot in (("before", before), ("after", after)):
         report[name]["survey_to_chart_sha256"] = snapshot["survey_to_chart_sha256"]
@@ -93,6 +126,8 @@ def controlled_topology(root, *, change=None):
     scope = {"installed_candidate": candidate, "adopted_model_sha256": model, "signed_charter_sha256": roots["charter"]}
     if design is not None:
         scope["survey_design_sha256"] = design
+    if native:
+        scope["survey_native_replay_required"] = change != "native-downgrade"
     if change == "wrong-formal-model":
         scope["adopted_model_sha256"] = raw_digest(b"other model")
     roots["formal_request"] = retain({
@@ -102,7 +137,8 @@ def controlled_topology(root, *, change=None):
         "endpoint": ["channel_path_topology", "change_timing"], "scope": scope,
     })
     roots["protocol"] = retain({
-        "format": f"scicert-river-r03-topology-custody-protocol/{1 if design is None else 2}", "candidate": candidate,
+        "format": topology._NATIVE_PROTOCOL if native else f"scicert-river-r03-topology-custody-protocol/{1 if design is None else 2}",
+        "candidate": candidate,
         **{role + "_sha256": roots[role] for role in ("formal_request", "charter", "chart", "before")},
         "model_sha256": model, "time_epoch": document("chart.json")["time_epoch"],
         "epoch_unix_s": 10, "issue_s": forecast["issued_at_s"], "horizon_s": forecast["valid_through_s"],
@@ -123,15 +159,17 @@ def controlled_topology(root, *, change=None):
     )}}
     if change == "foreign-release":
         release["available_s"] = "9/1"
+    if native:
+        release[topology._PROJECTION_PIN] = projection_pins[1]
     roots["publication_selection"] = retain({
-        "format": "scicert-river-r03-topology-publication-selection/1",
+        "format": f"scicert-river-r03-topology-publication-selection/{2 if native else 1}",
         **{role + "_sha256": roots[role] for role in ("protocol", "route_request")},
         **{role: receipt["attestation_sha256"] for role, receipt in detached.items()},
         "followup": release, "originals": {},
     })
     ordered = [roots[role] for role in ("route_request", "chart", "forecast", "before", "after", "report")]
     trust = raw_digest(b"controlled trust snapshot identity")
-    supporting = {model, baseline, survey, issue, *registration_pins}
+    supporting = {model, baseline, survey, issue, *registration_pins, *projection_pins}
     if design is not None:
         supporting.add(design)
     if change == "extra-support":
@@ -181,6 +219,55 @@ def test_projected_topology_stage_requires_the_adopted_design_in_the_issue_roste
     original = manifest["files"][design]["path"]
     assert design in result["supporting"]
     assert (output / original).read_bytes() == (publication.parent / original).read_bytes()
+
+
+@pytest.mark.parametrize(("change", "diagnostic"), (
+    ("native", None), ("native-downgrade", "FORMAL_SCOPE"), ("native-leak", "SURVEY_PROJECTION"),
+))
+def test_native_topology_stage_selects_the_exact_projection_proof(tmp_path, change, diagnostic):
+    publication, approval, pin, manifest, _ = controlled_topology(tmp_path, change=change)
+    output = tmp_path / "prepared"
+    if diagnostic is not None:
+        with pytest.raises(VerificationError, match=diagnostic):
+            topology.stage_publication(publication, approval, pin, output)
+        assert not output.exists()
+        return
+    prepared = topology.stage_publication(publication, approval, pin, output)
+    protocol = (output / topology.SURVEY_PROTOCOL).read_bytes()
+    assert raw_digest(protocol) == manifest["roles"]["protocol"]
+    design = prepared[topology.SURVEY_DESIGN]
+    assert design == decode(protocol)["survey_design_sha256"]
+    source = (output / topology.DRIVER).read_text()
+    assert f'SurveyCorridorOriginals.check documents "{design}"' in source
+    for role in ("before", "after"):
+        snapshot = decode((output / manifest["files"][manifest["roles"][role]]["path"]).read_bytes())
+        survey = snapshot["survey_sha256"]
+        assert f'"{survey}".toUTF8.data.toList' in source
+        assert raw_digest((output / manifest["files"][survey]["path"]).read_bytes()) == survey
+
+
+@pytest.mark.parametrize("change", ["native", "native-forged"])
+def test_staged_native_driver_checks_exact_edge_rosters(tmp_path, change):
+    compiler = os.environ.get("GEOLEAN_TEST_NATIVE_CORRIDOR_COMPILER")
+    lean_path = os.environ.get("GEOLEAN_TEST_NATIVE_CORRIDOR_PATH")
+    if not compiler or not lean_path:
+        pytest.skip("Select measured Lean and the matching native corridor import tree")
+    publication, approval, pin, _, _ = controlled_topology(tmp_path, change=change)
+    stage = tmp_path / "prepared"
+    topology.stage_publication(publication, approval, pin, stage)
+    if change == "native-forged":
+        driver = stage / topology.DRIVER
+        selected = driver.read_text()
+        claim = "comparisonStatus = some .supported := by"
+        assert selected.count(claim) == 1
+        driver.write_text(selected.replace(claim, "comparisonStatus = none := by"))
+    result = subprocess.run(
+        [compiler, "-j", "1", "--tstack=32768", "./" + topology.DRIVER], cwd=stage,
+        env={**os.environ, "LEAN_PATH": lean_path}, capture_output=True, text=True, timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    audits = audit(result.stdout + result.stderr, topology.DECLARATIONS)
+    assert all(row["passed"] for row in audits.values())
 
 
 def test_stage_topology_preserves_exact_binary_and_issue_geometry(tmp_path, capsys):
