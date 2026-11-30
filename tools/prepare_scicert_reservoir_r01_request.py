@@ -9,6 +9,7 @@ import stat
 
 from geolean.core.codec import canonical
 from geolean.core.errors import VerificationError, require
+from geolean.core.reservoir_r01_comparison_proof import stage
 from geolean.core.reservoir_r01_request import bind, _LIMITS, _SELECTION_MAX
 
 
@@ -41,6 +42,7 @@ def main(argv=None):
                  "build-digest", "registry-digest"):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--unavailable", action="append", default=[])
+    parser.add_argument("--proof-output", type=Path, help="Write the exact score originals and Lean proof to a new directory")
     args = parser.parse_args(argv)
 
     try:
@@ -51,14 +53,28 @@ def main(argv=None):
                 return fd
 
             root = selected(args.selection)
-            record = bind(_read(root, args.selection.name, _SELECTION_MAX),
-                          _read(selected(args.review), args.review.name, _LIMITS.bytes),
+            measured = {}
+
+            def original(ref, limit):
+                data = _read(root, ref["path"], limit)
+                if args.proof_output is not None:
+                    measured[ref["sha256"]] = data
+                return data
+
+            review = _read(selected(args.review), args.review.name, _LIMITS.bytes)
+            record = bind(_read(root, args.selection.name, _SELECTION_MAX), review,
                           selection_sha256=args.selection_sha256, review_sha256=args.review_sha256,
                           proof_request_sha256=args.proof_request_sha256, trust_sha256=args.trust_sha256,
                           candidate={name: getattr(args, name) for name in ("source_digest", "build_digest", "registry_digest")},
                           checker_source=_read(selected(args.checker_source), args.checker_source.name, _SELECTION_MAX),
-                          read_original=lambda ref, limit: _read(root, ref["path"], limit),
+                          read_original=original,
                           unavailable=frozenset(args.unavailable))
+        if args.proof_output is not None:
+            materials = stage(record, measured, review)
+            args.proof_output.mkdir()
+            for name, data in materials.items():
+                with (args.proof_output / name).open("xb") as stream:
+                    stream.write(data)
         print(canonical(record, _LIMITS).decode("ascii"))
     except (VerificationError, OSError) as error:
         parser.exit(2, f"{error}\n")

@@ -1,0 +1,135 @@
+{
+  "schema": "geolean-task-handoff/1",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R01-BIND-REQUEST",
+  "status": "OPEN_WITH_SCOPED_COMPARISON_KERNEL_REPLAY",
+  "source_parent": "fc3950e2",
+  "preparation": {
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R01/v2-request-binding-preparation.json",
+    "bytes": 3945,
+    "sha256": "sha256:4301ebf9c0cbffa80be38298bf3b275cb4382f0779a1fae07e32acec24f70126"
+  },
+  "sources": [
+    {
+      "path": "lean/GeoLean/ReservoirFormation/R01/MaturityComparison.lean",
+      "bytes": 16079,
+      "sha256": "sha256:c2d58365c9a6c32af217c0cb17f49731b87f3c8b4ffd218813df843a52e7d3b6"
+    },
+    {
+      "path": "geolean/core/reservoir_r01_comparison_proof.py",
+      "bytes": 3585,
+      "sha256": "sha256:bfecae4eb6d0f6fa7cdcf9b670adac676f7f2c6f3bd7e8e0fabf54440f31b913"
+    },
+    {
+      "path": "tools/prepare_scicert_reservoir_r01_request.py",
+      "bytes": 3995,
+      "sha256": "sha256:ead8aeb9f4475b80b206dfa1401b54eb6fcbb7e5ea84e672653416ac11784eb4"
+    },
+    {
+      "path": "tests/test_reservoir_r01_request.py",
+      "bytes": 15161,
+      "sha256": "sha256:a4e85aa8050be876c4f869c7add0f6ec177b8fcc5d65780ea9aaf03ac8dff052"
+    }
+  ],
+  "scicert_request_sha256": "sha256:167626bdf38053557cd48a902364aa757a3ece7386abeb9ee0379dc9f19bb847",
+  "registered_roles": [
+    "registration",
+    "forecast",
+    "assay",
+    "review"
+  ],
+  "theorem_scope": "For each real forecast and assay value in the retained intervals, bound the absolute difference from below and above. Extend to every component of a nonempty forecast union. Prove the within and strict outside tolerance implications. The generated declaration evaluates the result from the exact v2 registration, issued forecast, selected assay and installed review originals, preserving branch identities, excluded branches, empty unresolved forecasts and the combined decision.",
+  "anchors": "The preparation host measures all input digests and supplies the proof request, thermal request, installed selection, candidate, trust, and result identities to Lean. The kernel independently computes the finite comparison from the four raw documents.",
+  "validation": {
+    "environment": {
+      "lean_version": "4.24.0",
+      "lean_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "export": "darwin-arm64-9df586dcc594",
+      "lean": {
+        "bytes": 49968,
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      }
+    },
+    "command": "Set GEOLEAN_R01_LEAN to the selected executable and LEAN_PATH to the built GeoLean and published dependency objects. Compile MaturityComparison.lean to the GeoLean module path, then run python3 -m unittest discover -s tests -p test_reservoir_r01_request.py -v.",
+    "result": "Six GeoLean tests passed, including two staged Lean proofs. The kernel accepted the nonempty union at the tolerance boundary and refused the narrowed score despite updated review and result digests. No SciCert code ran.",
+    "fixture": "The actual v2 report wire with development registration, forecast, assay and comparison bytes. The active SciCert request and source were measured in the prior preparation, while this controlled kernel replay does not use an adopted Reservoir observation.",
+    "positive": {
+      "expected_relative_verdict": "WITHIN_TOLERANCE",
+      "union_error_interval": [
+        "1/20",
+        "1/10"
+      ],
+      "artifacts": {
+        "registration.json": {
+          "bytes": 1176,
+          "sha256": "sha256:a531ccddf1e9181d1c189ad8e2d72bf9035b64f726499626312b970e6fb9c399"
+        },
+        "forecast.json": {
+          "bytes": 680,
+          "sha256": "sha256:53f441079078496e87e6baeebdb421d1d3e769a027eaea3754f670da6d4fbf1c"
+        },
+        "assay.json": {
+          "bytes": 456,
+          "sha256": "sha256:be1afa845820bac5e4c33dfae1835e379c641031b2c322aabbd7d84237d29f44"
+        },
+        "review.json": {
+          "bytes": 3303,
+          "sha256": "sha256:89b6b41658495187a625b906f8950e1e841ad813a03b23855c86f93ed8149b99"
+        },
+        "preparation.json": {
+          "bytes": 3883,
+          "sha256": "sha256:65667e24d00a6af2ee522598c73be6fb2717e4a3c53f3712c97ac97d257cbdd6"
+        },
+        "ReservoirR01ComparisonProof.lean": {
+          "bytes": 2591,
+          "sha256": "sha256:46e0d7b8b16b277a0cf3450b50b68b986f67e82a7d2beb70d2aafa800d0fc68c"
+        }
+      }
+    },
+    "negative": {
+      "expected": "Lean replay returns none for a resealed report narrowing the maximum error to 1/20",
+      "artifacts": {
+        "registration.json": {
+          "bytes": 1176,
+          "sha256": "sha256:a531ccddf1e9181d1c189ad8e2d72bf9035b64f726499626312b970e6fb9c399"
+        },
+        "forecast.json": {
+          "bytes": 680,
+          "sha256": "sha256:53f441079078496e87e6baeebdb421d1d3e769a027eaea3754f670da6d4fbf1c"
+        },
+        "assay.json": {
+          "bytes": 456,
+          "sha256": "sha256:be1afa845820bac5e4c33dfae1835e379c641031b2c322aabbd7d84237d29f44"
+        },
+        "review.json": {
+          "bytes": 3303,
+          "sha256": "sha256:669ec0c5ab6ef0b654d30ee62eed1507b924772c5559a4b9aee1729ad0fb5718"
+        },
+        "preparation.json": {
+          "bytes": 3883,
+          "sha256": "sha256:3c948ad415ddd715b780b2a82f46f8fc0ab46ce9a1fa660a7880350d216fe3d0"
+        },
+        "ReservoirR01ComparisonProof.lean": {
+          "bytes": 2559,
+          "sha256": "sha256:afddd9d137971d675b0330800c971f53015c18a5e56310f5daa7321215b7e7ee"
+        }
+      }
+    },
+    "audited_declarations": [
+      "GeoLean.ReservoirFormation.R01.MaturityComparison.pointwise_bounds",
+      "GeoLean.ReservoirFormation.R01.MaturityComparison.retained_error_sound",
+      "GeoLean.ReservoirFormation.R01.MaturityComparison.score_within",
+      "GeoLean.ReservoirFormation.R01.MaturityComparison.score_outside",
+      "GeoLean.SciCertReservoirR01Comparison.exact_original_comparison"
+    ],
+    "reported_math_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "remaining": [
+    "Publish PILOT-RESERVOIR_FORMATION-R01-WITNESS with the authentic adopted model, forecast, assay, calibration, physical support, run receipts, original report and custody.",
+    "Authenticate the compatible original GL-W38-PIL01, GL-W48-PIL01 and GL-W51-PIL01 handoffs for the exact candidate.",
+    "Extend the original thermal proof to exact dated residence times, all registered rate and conversion alternatives, fit clipping, and the conditional maturity projection. Bind that proof and this score replay to the actual candidate and obtain the named independent audit and attestations."
+  ]
+}

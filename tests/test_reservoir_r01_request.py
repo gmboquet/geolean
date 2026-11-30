@@ -2,13 +2,16 @@
 
 from contextlib import redirect_stdout
 from io import StringIO
+import os
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
 from geolean.core import reservoir_r01_request as r01
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError
+from geolean.core.reservoir_r01_comparison_proof import PROOF, stage
 from tools.prepare_scicert_reservoir_r01_request import main
 
 
@@ -138,9 +141,13 @@ class ReservoirRequestTests(unittest.TestCase):
                     "--review", str(root / "review.json"), "--review-sha256", raw_digest(result),
                     "--checker-source", str(root / "source.py"), "--trust-sha256", study.trust,
                     "--proof-request-sha256", selection["roles"]["proof_request"],
+                    "--proof-output", str(root / "proof"),
                     *[arg for key, pin in study.candidate.items() for arg in ("--" + key.replace("_", "-"), pin)],
                 ]), 0)
             self.assertEqual(decode(output.getvalue().encode())["unopened_protected_sha256s"], [study.withheld])
+            self.assertEqual((root / "proof" / "review.json").read_bytes(), result)
+            self.assertEqual((root / "proof" / "assay.json").read_bytes(), study.originals[selection["roles"]["assay"]])
+            self.assertIn(b"some Verdict.within", (root / "proof" / PROOF).read_bytes())
 
     def test_exact_binding_stays_open_and_protects_other_withheld_inputs(self):
         study = Study()
@@ -188,3 +195,36 @@ class ReservoirRequestTests(unittest.TestCase):
         with self.assertRaisesRegex(VerificationError, "RESERVOIR_R01_REQUEST_FORECAST_SUPPORT"):
             study.bind(choice, review)
         self.assertNotIn(choice["roles"]["assay"], study.reads)
+
+    @unittest.skipUnless(os.environ.get("GEOLEAN_R01_LEAN"), "Needs the selected GeoLean proof environment")
+    def test_kernel_checks_nonempty_union_and_refuses_resealed_optimistic_enclosure(self):
+        study = Study()
+        study.prediction = [["2/5", "9/20"], ["11/20", "3/5"]]
+        study.error = ["1/20", "1/10"]
+        selection, review = study.prepare()
+        admitted = study.bind(selection, review)
+        review["selection_sha256"] = admitted["selection_sha256"]
+        review_raw = canonical({**review, "result_sha256": admitted["result_sha256"]})
+        original = stage(admitted, study.originals, review_raw)
+
+        # Rehash the forged review and selected result before presenting the bytes to Lean.
+        review["comparison"]["scenarios"]["chrono"]["warm"]["absolute_error"] = ["1/20", "1/20"]
+        forged_digest = raw_digest(canonical(review))
+        forged = canonical({**review, "result_sha256": forged_digest})
+        negative = stage({**admitted, "review_sha256": raw_digest(forged), "result_sha256": forged_digest}, study.originals, forged)
+        negative[PROOF] = negative[PROOF].replace(
+            b"(replay selected originals wireLimits).map Projection.decision = some Verdict.within",
+            b"(replay selected originals wireLimits).isNone = true",
+        )
+
+        with TemporaryDirectory() as tmp:
+            for label, files in (("accept", original), ("reject", negative)):
+                directory = Path(tmp) / label
+                directory.mkdir()
+                for name, data in files.items():
+                    (directory / name).write_bytes(data)
+                process = subprocess.run([os.environ["GEOLEAN_R01_LEAN"], str(directory / PROOF)], cwd=directory,
+                    capture_output=True, text=True, timeout=60)
+                self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
+                self.assertIn("exact_original_comparison", process.stdout)
+                self.assertNotIn("sorryAx", process.stdout)
