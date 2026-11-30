@@ -48,14 +48,16 @@ private def historicalLaw? (value : Value) : Option HistoricalLaw := do
   guard (nonnegative rate)
   return ⟨facies, opening, rate⟩
 
-private def historicalLaws? (plan : Plan) (histories : List String) (material : Original) :
+/-- Bind the exact geological material laws to the selected original,
+section, frame and full history roster. -/
+def historicalLaws (frame sectionId pin : String) (histories : List String) (material : Original) :
     Option (List (String × HistoricalLaw)) := do
-  guard (material.pin = plan.materials)
+  guard (material.pin = pin)
   let row ← Fields.object? ["format", "frame", "section", "histories"] material.value
   let get := Fields.field? row
   get "format" >>= Fields.literal? "scicert-time-geology-materials/1"
-  get "frame" >>= Fields.literal? plan.frame
-  get "section" >>= Fields.literal? plan.sectionId
+  get "frame" >>= Fields.literal? frame
+  get "section" >>= Fields.literal? sectionId
   let laws ← get "histories" >>= Fields.object? histories
   laws.mapM fun (name, value) => return (name, ← historicalLaw? value)
 
@@ -150,7 +152,7 @@ def replay (plan : Plan) (slots : List Slot) (rows : List (Bool × Arms Projecti
   guard (slots.length = rows.length ∧ !rows.isEmpty)
   let histories := (rows.flatMap fun (_, arms) => arms.baseline.histories ++ arms.changed.histories)
   let names := (histories.map (·.id)).eraseDups
-  let historical ← historicalLaws? plan names materials
+  let historical ← historicalLaws plan.frame plan.sectionId plan.materials names materials
   let modernSlots := (slots.filter (·.present)).map fun slot => (slot.caseId, slot.regime)
   let modern ← match present with
     | none => do

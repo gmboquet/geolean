@@ -1,0 +1,181 @@
+{
+  "format": "geolean-source-reservoir-inherited-material-development/1",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+  "continuation": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST-02",
+  "status": "DEVELOPMENT_ORIGINAL_INHERITED_MATERIAL_REPLAYED_CANDIDATE_OPEN",
+  "sources": [
+    {
+      "path": "lean/GeoLean/Coupling/SourceReservoirInheritedMaterial.lean",
+      "bytes": 3323,
+      "sha256": "sha256:81ece9b1ffc9773e90ed72d17b94482262a12dfd21574ce29d0bbe655906f010"
+    },
+    {
+      "path": "lean/GeoLean/Coupling/TimeGeologyMaterialLaw.lean",
+      "bytes": 8973,
+      "sha256": "sha256:eb2675679b7878002091204ec8d2f8d974e0ee098699ba5af05762c8a74541c5"
+    },
+    {
+      "path": "tools/render_source_reservoir_original_charge.py",
+      "bytes": 16858,
+      "sha256": "sha256:e10dfe3deedff34feab96eeb26cbeae1841b31ca9361e2b2b79117ddd4db5496"
+    }
+  ],
+  "predecessor": {
+    "revision": "176886c33ce62d859940ad6a809e8c4c4ffedf28",
+    "kinetic_record": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/kinetic-charge-development-replay.json",
+      "bytes": 13324,
+      "sha256": "sha256:80b74fee32ebc7f3a9c42910cf7da0a8e38479a82956911d68a19de6f2836d63"
+    },
+    "original_positive_fixture": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/kinetic-charge-development-originals.tar.gz",
+      "bytes": 543722,
+      "sha256": "sha256:78e194ff8dc0c5e395d0606be3f52426347ce347b4f765d9b64a69a880cfa707"
+    },
+    "publisher_source": "0e371a501b0839ae6610ee3f4c2857c926f3940b",
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "artifacts": {
+    "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/inherited-material-development-originals.tar.gz",
+    "bytes": 301486,
+    "sha256": "sha256:604921d707bb2d1ed68b6ad9dd539ca238b964f3bee01e43c6757e0e0ee0517d",
+    "members": {
+      "coherent-inherited-inflation/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20211,
+        "sha256": "sha256:92b302e086fbeed3d375b26e9e31f2743575d558e8997c80ed3eccd4f32f685d"
+      },
+      "sealed-material-alias/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20280,
+        "sha256": "sha256:f41641b32775963570e99e71d47f16f359c30adca545678f8e55832ad8cf5b6d"
+      },
+      "positive-v2/Proof.lean": {
+        "bytes": 594792,
+        "sha256": "sha256:bd231b064abdafa68cd8660e57ad0d51eba1a3e6e60e8a87fac2fe1b49e452d3"
+      },
+      "positive-v2/proof.log": {
+        "bytes": 837,
+        "sha256": "sha256:695b3e36f5694e12d002726297a0a0f27035832d9328faf9d1b04fa4bb7654fb"
+      },
+      "coherent-inherited-inflation/Proof.lean": {
+        "bytes": 597752,
+        "sha256": "sha256:059eb3f41485fcef3e8241bb405c3175c29d382193fd326333c1312192f7e905"
+      },
+      "coherent-inherited-inflation/proof.log": {
+        "bytes": 837,
+        "sha256": "sha256:83228b20d5312389aeaf0b8a716ace9bf7adbfc5f07f83d0e9efad251bbd485e"
+      }
+    }
+  },
+  "stand_in": {
+    "label": "GeoLean development stand-in for the adopted original Geological Materials law and finite native receiver inputs, with the exact committed formal request and map.",
+    "producer_task": "L-SOURCE-TO-RESERVOIR-INPUTS",
+    "producer_owner": "SciCert PP01/PP04 and the registered native endpoint owners",
+    "replacement_task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "validation_task": "L-SOURCE-TO-RESERVOIR-RUN",
+    "cases": {
+      "positive-v2": {
+        "manifest": {
+          "path": "positive-v2/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20211,
+          "sha256": "sha256:dbd7099d9381ee3fdc18d2dcfe1e68a53d09339f7f03a3e2b0c3aba18af699e0"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 22839016,
+          "sha256": "sha256:9a8bc4ef2d13405ea5f4f6707ca1676f2453de5a7fc21cb70c4795516dd42ebf"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedFittedEvents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedKineticCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirKinetics.rounds_outward' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedInheritedMaterial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.TimeGeologyMaterialLaw.inherited_exact' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "coherent-inherited-inflation": {
+        "manifest": {
+          "path": "coherent-inherited-inflation/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20211,
+          "sha256": "sha256:92b302e086fbeed3d375b26e9e31f2743575d558e8997c80ed3eccd4f32f685d"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 23008024,
+          "sha256": "sha256:e243603f78a18222f31fc4aeb5020215d2467e70c527b61eca3cec671b0fc270"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedFittedEvents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedKineticCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirKinetics.rounds_outward' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.inheritedMaterialRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.TimeGeologyMaterialLaw.inherited_exact' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    }
+  },
+  "observed": {
+    "positive": "Verify the selected material file by digest, bind its original frame, section, complete history roster and facies, and calculate burial, carbon and dry sediment as opening plus exact selected rate times the fitted deposition-to-checkpoint duration for all four scenarios.",
+    "coherent_inherited_inflation": "Increase inherited carbon by 1 kg-C at every supply-arm vertex, then recalculate the supplied source and oil/gas allocation, all four subcell inputs and kinetic outputs, whole-cell and loss bands, and both receiver pins. The original finite charge, fitted-event, and kinetic claims all still compile. The new inherited-material proof refuses the changed values under the untouched original law.",
+    "sealed_material_alias": {
+      "manifest": {
+        "path": "sealed-material-alias/publication/source-reservoir-prepared-originals.json",
+        "bytes": 20280,
+        "sha256": "sha256:f41641b32775963570e99e71d47f16f359c30adca545678f8e55832ad8cf5b6d"
+      },
+      "finding": "A pending well protocol references the exact material file. Staging opens only the manifest and two chronology envelopes, then refuses the alias. Neither the contested material file nor a well original is opened."
+    },
+    "legacy_compatibility": "Kinetic-only staging still generates byte-identical source on the retained positive fixture."
+  },
+  "reproduction": {
+    "stage_argv": [
+      "python3",
+      "-B",
+      "tools/render_source_reservoir_original_charge.py",
+      "--publication",
+      "<selected-publication>",
+      "--publication-sha256",
+      "<pinned-manifest-sha256>",
+      "--manifest",
+      "source-reservoir-prepared-originals.json",
+      "--inherited-material",
+      "--output",
+      "<new-proof-dir>"
+    ],
+    "build_methods": [
+      "lean/GeoLean/Coupling/TimeGeologyMaterialLaw.lean",
+      "lean/GeoLean/Coupling/SourceReservoirInheritedMaterial.lean"
+    ],
+    "proof_argv": [
+      "<lean>",
+      "-o",
+      "<proof-dir>/Proof.olean",
+      "<proof-dir>/Proof.lean"
+    ],
+    "imports": "Use the measured compiler and selected Lean package roots. Recompile the two listed methods in order. For the adverse claim use the attached proof source. The exact positive publication originals are in the predecessor fixture archive.",
+    "expected": "Positive includes checkedInheritedMaterial. Adverse includes inheritedMaterialRefused with all three previously passed scoped claims. The selected material alias is refused before open."
+  },
+  "candidate_open": {
+    "binding": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "handoff": "GL-L-SOURCE-TO-RESERVOIR-HANDOFF",
+    "intake": "GEOLEAN-IN-L-SOURCE-TO-RESERVOIR",
+    "still_needed": "Adopted native publication, current independent W43/W44 and replay attestations, an authorized installed evidence environment, physical support and rate premises, plus separate present-retention and released-well proofs."
+  }
+}
