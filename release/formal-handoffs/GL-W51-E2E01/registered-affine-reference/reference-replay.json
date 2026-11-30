@@ -1,0 +1,203 @@
+{
+  "format": "geolean-w51-registered-affine-reference-replay/1",
+  "task": "GL-W51-E2E01-CHANGE-02",
+  "depends_on": [
+    "GL-W51-E2E01-CHANGE-01"
+  ],
+  "consumer_intake": "GEOLEAN-IN-W51-E2E01",
+  "status": "REGISTERED_AFFINE_REFERENCE_REPLAY_ACCEPTED",
+  "scicert": {
+    "publication_commit": "7447017484bf9a24d5962b238113e6c3ecb023ae",
+    "publication": {
+      "path": "release/parallel-runs/PP10/2026-11-25-task-register/GEOLEAN-IN-W51-E2E01-registered-affine.json",
+      "bytes": 14193,
+      "sha256": "sha256:7830e212fbfe0253efcccaefc9ddec8b090f0761948ce046e55f1f591848d167"
+    },
+    "installed_source_commit": "cbc471155dbff8e3e334c401d64e57c6f28585ee",
+    "installed_wheel_sha256": "sha256:1d75ae3f779a5dd81090945285c78d69acafa8cd75ee0fe06262631c2b6bfe0c",
+    "archive": {
+      "path": "release/parallel-runs/PP10/2026-11-25-task-register/GEOLEAN-IN-W51-E2E01-registered-affine.tar.gz",
+      "bytes": 191810,
+      "sha256": "sha256:f74eeb9a7afe3b2216efc6bf220c40f37de832946d8a9449003287333f7628eb"
+    },
+    "execution": {
+      "raw": {
+        "bytes": 17204,
+        "path": "publication/objects/8497d8eb853dcc38a6aeffc1b06938c38afdccc4289530e90669ed4616a1c470",
+        "sha256": "sha256:8497d8eb853dcc38a6aeffc1b06938c38afdccc4289530e90669ed4616a1c470"
+      },
+      "protocol_identity": "sha256:74569b60a754da3dec2fd38bd85cf062473fd3a1b4e62edb656e049cb323f63a",
+      "harness": {
+        "path": "examples/e2e_geoscience/run.py",
+        "bytes": 245690,
+        "sha256": "sha256:bec8142e884a62c877a59400ef0f34edf75a098ed6a4cf85e4ca94d04f67a91e"
+      }
+    },
+    "proof_input": {
+      "bytes": 390,
+      "path": "publication/objects/782b70ea49740fc1debbf0b4e74e9d57c3011deaddce268a5766a59f6a48a772",
+      "sha256": "sha256:782b70ea49740fc1debbf0b4e74e9d57c3011deaddce268a5766a59f6a48a772"
+    },
+    "checked_source": {
+      "bytes": 993,
+      "path": "publication/objects/1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    "checked_reference": {
+      "bytes": 52236,
+      "path": "publication/objects/e938921509e193950aa8a9b604625cb6056bff821c5d8ff2db27793b94f5fb83",
+      "sha256": "sha256:e938921509e193950aa8a9b604625cb6056bff821c5d8ff2db27793b94f5fb83"
+    }
+  },
+  "source": {
+    "geolean_base_revision": "0d7e1bbbac7f3365c17c950bf1752861bcdf3efa",
+    "method": {
+      "path": "lean/GeoLean/Dynamics/RegisteredAffineReference.lean",
+      "bytes": 10806,
+      "sha256": "sha256:28c009fa8339a8440f4eaa78641b45e62e05fd69b38b7db0181bf15a06516597"
+    },
+    "proof_input_renderer": {
+      "path": "tools/render_registered_affine_reference_input.py",
+      "bytes": 5303,
+      "sha256": "sha256:e2a7a89d96254a9ebbe463677f75572ae41453497c8c7b2932e6a8bdb31c4266"
+    },
+    "generated_proof_input": {
+      "path": "RegisteredReferenceComposed.lean",
+      "bytes": 140140,
+      "sha256": "sha256:d9743a191abe2457fee6428ff1ea2fbd28204aebafa15fb4bce3d59d5bb957e2"
+    },
+    "compiled_method": {
+      "path": "GeoLean/Dynamics/RegisteredAffineReference.olean",
+      "bytes": 696088,
+      "sha256": "sha256:dea10d7df7e96391d21fd2eeb76117624e9318676d2acbe4176b2d5479f5e158"
+    },
+    "retained_proof_object": {
+      "path": "release/formal-handoffs/GL-W51-E2E01/registered-affine-reference/RegisteredReferenceComposed.olean.gz",
+      "bytes": 1257576,
+      "sha256": "sha256:9154606500c978fbc15a165ea19c7a45f499b143a9a803dd8fa8917bfa21005e"
+    },
+    "proof_object_original": {
+      "path": "RegisteredReferenceComposed.olean",
+      "bytes": 5692168,
+      "sha256": "sha256:a4d3de199a04821577af4dcb71c5ae774f989116377f5726d29f866e2b896d9f"
+    }
+  },
+  "toolchain": {
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lean_git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "lake_lock": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "import_scope": "Local development import objects, with the two ProducerWitness parents rebuilt from committed source and the checked method rebuilt privately.",
+    "candidate_host_approved": false
+  },
+  "commands": {
+    "render": [
+      "python3",
+      "-B",
+      "tools/render_registered_affine_reference_input.py",
+      "--archive",
+      "<selected SciCert archive>",
+      "--archive-sha256",
+      "sha256:f74eeb9a7afe3b2216efc6bf220c40f37de832946d8a9449003287333f7628eb",
+      "--output",
+      "RegisteredReferenceComposed.lean"
+    ],
+    "lean_modules_in_order": [
+      "GeoLean.Dynamics.ProducerWitness",
+      "GeoLean.Dynamics.ProducerWitnessSource",
+      "GeoLean.Dynamics.RegisteredAffineReference"
+    ],
+    "replay": [
+      "<Lean 4.24.0>",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "RegisteredReferenceComposed.olean",
+      "RegisteredReferenceComposed.lean"
+    ]
+  },
+  "observed": {
+    "exit_code": 0,
+    "row_count": 34,
+    "methods": {
+      "GeoLean.Dynamics.RegisteredAffineReference.checked_original": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Dynamics.RegisteredAffineReference.Checked.state_computed": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Dynamics.RegisteredAffineReference.replay_admits_originals": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      }
+    },
+    "input_theorems": {
+      "W51RegisteredAffineReferenceInput.registeredReferenceAccepted": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "W51RegisteredAffineReferenceInput.changedTailStillDecodes": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "W51RegisteredAffineReferenceInput.changedIntermediateTailRejected": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      }
+    },
+    "method_stdout": "'GeoLean.Dynamics.RegisteredAffineReference.checked_original' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Dynamics.RegisteredAffineReference.Checked.state_computed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Dynamics.RegisteredAffineReference.replay_admits_originals' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "input_stdout": "'W51RegisteredAffineReferenceInput.registeredReferenceAccepted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'W51RegisteredAffineReferenceInput.changedTailStillDecodes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W51RegisteredAffineReferenceInput.changedIntermediateTailRejected' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "seconds_elapsed": 36.82,
+    "peak_resident_bytes": 5714132992,
+    "comparison": "The exact original source and reference output form strict JSON documents. The full Taylor state and geometric tail roster, macro trajectory and four readouts satisfy the registered bounded rational replay. A substituted interior tail still decodes but fails the recomputation.",
+    "rendered_bytes_reproduced_after_independent_scicert_digest_computation": true
+  },
+  "remaining": {
+    "next_task": "GL-W51-E2E01-CHANGE-03",
+    "obligation": "Bind the separate original affine producer output and all 32 macro and four-per-macro microstep recurrences, then compare its readouts with this reference on the selected execution and use the approved candidate environment.",
+    "producer_replay_established": false,
+    "formal_handoff_accepted": false,
+    "statistical_or_empirical_qualification_established": false
+  }
+}
