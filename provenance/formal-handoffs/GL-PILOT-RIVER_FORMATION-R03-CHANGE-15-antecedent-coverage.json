@@ -1,0 +1,169 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-15",
+  "status": "COMPLETE_SCOPED_ANTECEDENT_GROUND_RETURN_COVERAGE",
+  "source_parent": "97eef8124fd0b87d416d9aa31629b00061cde71d",
+  "depends_on": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-14-native-survey-projection.json",
+    "bytes": 10799,
+    "sha256": "sha256:37c87099a40cbf81ded5e9986b1e0ce09d77e95b710bc419f9326fa8c84370ae"
+  },
+  "source_handoff": {
+    "repository": "SciCert",
+    "commit": "3b12770109139e8843b29de66b03c864014e80fb",
+    "path": "release/pilot-runs/river_formation/data/PILOT-RIVER_FORMATION-FRESH-INPUT-clay-banks-lidar-control-partial.json",
+    "bytes": 16548,
+    "sha256": "sha256:1f77a6c5021b41675aba0e76fe9e034ab30a3473cef59c045d8844640b9a0aa9"
+  },
+  "catalog": "https://www.fisheries.noaa.gov/inport/item/50172",
+  "survey_year": 2013,
+  "archive_delivery_processing_date": "2025-04-23",
+  "roster": {
+    "nooksack48122G3213.copc.laz": {
+      "original_sha256": "sha256:93bbbdd01a709d076e56a4ef7aaeb383e9360d86e55500e06ca7668f9395c96e",
+      "original_bytes": 64486894,
+      "decoded_points": 12584713,
+      "eligible_points_in_grid": 10771755,
+      "ground_points_in_grid": 3003935,
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/2615/nooksack48122G3213.copc.laz"
+    },
+    "nooksack48122G3214.copc.laz": {
+      "original_sha256": "sha256:f7a809403dd4c11ef1f64bd5b560eba13870e368baf8efaae09dfff7744ce3e3",
+      "original_bytes": 81529864,
+      "decoded_points": 13593937,
+      "eligible_points_in_grid": 12110085,
+      "ground_points_in_grid": 2913717,
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/2615/nooksack48122G3214.copc.laz"
+    },
+    "nooksack48122G3215.copc.laz": {
+      "original_sha256": "sha256:d7951794aadc9bbab646d6445945b63d59360b11eedfbcd03836ab80fed50186",
+      "original_bytes": 85932611,
+      "decoded_points": 14623120,
+      "eligible_points_in_grid": 12932792,
+      "ground_points_in_grid": 2034844,
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/2615/nooksack48122G3215.copc.laz"
+    }
+  },
+  "decoded_points": 40801770,
+  "method": "Check each full original against its size and digest. Interpret each on-wire binary64 scale and offset as its exact rational value. Partition the selected native rectangle into half-open cells, with rows south to north and columns west to east. Exclude withheld and synthetic points. Count a cell as occupied by ground when it contains one or more LAS class 2 returns. The 50 m and 25 m grids are retrospective screening choices.",
+  "coverage": [
+    {
+      "bitmap": {
+        "path": "tests/fixtures/river_r03_antecedent_coverage/ground-50m.txt",
+        "bytes": 1375,
+        "sha256": "sha256:64af9bae728e547e8517c7aa373643a53d9f0b2840be9f47fa1050620b3847d6"
+      },
+      "source_crs": "EPSG:6339",
+      "screening_rectangle_m_west_south_east_north": [
+        552300,
+        5409700,
+        555000,
+        5410950
+      ],
+      "cell_metres": 50,
+      "rows_south_to_north": 25,
+      "columns_west_to_east": 54,
+      "cells_with_no_eligible_return": 0,
+      "cells_with_only_non_ground_returns": 0,
+      "cells_with_ground_returns": 1350,
+      "decoder_versions": {
+        "laspy": "2.7.0",
+        "lazrs": "0.8.2",
+        "numpy": "2.4.4"
+      }
+    },
+    {
+      "bitmap": {
+        "path": "tests/fixtures/river_r03_antecedent_coverage/ground-25m.txt",
+        "bytes": 5450,
+        "sha256": "sha256:27456770a2cddd1f1535189b26af8c8b2be8c3f351f410467b3957736c7d22c8"
+      },
+      "source_crs": "EPSG:6339",
+      "screening_rectangle_m_west_south_east_north": [
+        552300,
+        5409700,
+        555000,
+        5410950
+      ],
+      "cell_metres": 25,
+      "rows_south_to_north": 50,
+      "columns_west_to_east": 108,
+      "cells_with_no_eligible_return": 0,
+      "cells_with_only_non_ground_returns": 0,
+      "cells_with_ground_returns": 5400,
+      "decoder_versions": {
+        "laspy": "2.7.0",
+        "lazrs": "0.8.2",
+        "numpy": "2.4.4"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "tools/prepare_river_r03_antecedent_coverage.py",
+      "bytes": 5582,
+      "sha256": "sha256:7e65b6ce4f05be5eca6a6c9cf9cb36668e138b01300ee0f1e6ea36fa8eaed3c6"
+    },
+    {
+      "path": "lean/GeoLean/RiverFormation/R03/AntecedentCoverage.lean",
+      "bytes": 4617,
+      "sha256": "sha256:f0a49c08fc41bc4ad8033e18563290c4bb9cbbcfcc3286f83db7366bddda0b21"
+    },
+    {
+      "path": "tests/fixtures/river_r03_antecedent_coverage.lean",
+      "bytes": 1336,
+      "sha256": "sha256:d03b8e1fb6bb2a0b45d47523995ff7099710f0dca9cadace017cabd480473c34"
+    }
+  ],
+  "reproduction": {
+    "working_directory": "GeoLean root",
+    "extraction_argv_template": [
+      "python3",
+      "tools/prepare_river_r03_antecedent_coverage.py",
+      "--manifest",
+      "/Users/grantboquet/git/scicert/release/pilot-runs/river_formation/data/PILOT-RIVER_FORMATION-FRESH-INPUT-clay-banks-lidar-control-partial.json",
+      "--directory",
+      "<directory holding the three pinned NOAA originals>",
+      "--cell-metres",
+      "<50 or 25>",
+      "--bitmap",
+      "<output file>"
+    ],
+    "lean_compiler": {
+      "path": "bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "lean_toolchain": "leanprover/lean4:v4.24.0",
+    "lean_build_argv_template": [
+      "lean",
+      "--root=lean",
+      "-o",
+      "<build>/GeoLean/RiverFormation/R03/AntecedentCoverage.olean",
+      "lean/GeoLean/RiverFormation/R03/AntecedentCoverage.lean"
+    ],
+    "lean_fixture_env": {
+      "LEAN_SYSROOT": "<selected toolchain>",
+      "LEAN_PATH": "<build>"
+    },
+    "lean_fixture_argv": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "tests/fixtures/river_r03_antecedent_coverage.lean"
+    ],
+    "axiom_audit": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-15-antecedent-coverage-axioms.txt",
+      "bytes": 494,
+      "sha256": "sha256:fb2adc530c384662b3bad53eba7f83dc0ea4dd8e7c004627f310daa142ba7e7d"
+    },
+    "observed_exit": 0
+  },
+  "scope": "Grid occupancy establishes an original-input screening result. The host verifies and decodes the archive bytes. Lean checks the exact bitmap strings, cell counts and full occupied-cell statements. Physical chart coverage, channel continuity, vertical registration, hydraulic direction and historical forecast availability each require separate evidence.",
+  "reserved_outcome_opened": false,
+  "remaining": [
+    "Select independent original tie points or surveyed controls on the same reach. Register the selected datum, physical support, visibility and calibration bounds before using the antecedent in a candidate-specific connectivity chart.",
+    "Obtain the exact adopted field protocol, independent issue and custody records, and the corresponding SciCert publication with W38, W48 and W51 roots. The River R03 base request and handoff remain open."
+  ]
+}
