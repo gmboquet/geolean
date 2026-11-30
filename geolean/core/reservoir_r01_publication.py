@@ -66,13 +66,11 @@ def manifest(raw, publication_sha256):
     return value
 
 
-def _translation(source_selection, portable_selection, source_review, portable_review, publication):
+def _translation(source_selection, portable_selection, source_review, portable_review, publication, unavailable):
     code = _CODE + "_TRANSLATION"
-    selection = decode(source_selection, r01._LIMITS)
-    require(type(selection) is dict and type(selection.get("originals")) is dict
-            and all(map(r01._pin, selection["originals"])), code)
-    for pin, ref in selection["originals"].items():
-        require(r01._fields(ref, ("path", "sha256"), code)["sha256"] == pin, code)
+    roles = publication["roles"]
+    selection, _, _, _ = r01._selection(source_selection, publication["candidate"], publication["trust_snapshot_sha256"],
+                                        (roles["source_selection"], roles["source_review"]), unavailable)
     expected_selection = {**selection, "originals": {pin: {"path": pin[7:], "sha256": pin} for pin in selection["originals"]}}
     require(canonical(expected_selection, r01._LIMITS) == portable_selection, code)
     review = decode(source_review, r01._LIMITS)
@@ -113,15 +111,16 @@ def bind(raw, *, publication_sha256, proof_request_sha256, candidate, trust_sha2
 
     trust = _trust(read(roles["trust"], r01._LIMITS.bytes), trust_sha256)
     require(challenged.isdisjoint(trust) and decode(read(roles["candidate"], r01._SELECTION_MAX), r01._LIMITS) == candidate, code)
+    unavailable |= frozenset(filter(r01._pin, trust))
     selection = read(roles["selection"], r01._SELECTION_MAX)
     review = read(roles["review"], r01._LIMITS.bytes)
     _translation(read(roles["source_selection"], r01._SELECTION_MAX), selection,
-                 read(roles["source_review"], r01._LIMITS.bytes), review, published)
+                 read(roles["source_review"], r01._LIMITS.bytes), review, published, unavailable)
     result = r01.bind(selection, review, selection_sha256=roles["selection"], review_sha256=roles["review"],
                       proof_request_sha256=proof_request_sha256, candidate=candidate, trust_sha256=trust_sha256,
                       checker_source=read(roles["checker_source"], r01._SELECTION_MAX),
                       read_original=lambda reference, limit: read(reference["sha256"], limit),
-                      unavailable=unavailable | frozenset(filter(r01._pin, trust)))
+                      unavailable=unavailable)
     require(result["result_sha256"] == published["result_sha256"]
             and result["projection_decision"] == published["decision"]
             and result["original_roles"] == published["original_roles"]
