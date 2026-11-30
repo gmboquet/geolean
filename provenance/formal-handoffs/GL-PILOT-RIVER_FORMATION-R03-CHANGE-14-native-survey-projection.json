@@ -1,0 +1,205 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-14",
+  "status": "COMPLETE_SCOPED_NATIVE_PROJECTED_SURVEY_REPLAY",
+  "source_parent": "ab7838ce89f79bea4f5f9330aa6bccc6f26497d7",
+  "depends_on": {
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-13-survey-corridor.json",
+    "bytes": 7682,
+    "sha256": "sha256:8b068f38b0b6be2529ccf0e1d6b69fdcb20d0af7ce21c4cda76e9b98d89bf95c"
+  },
+  "sources": [
+    {
+      "path": "lean/GeoLean/RiverFormation/R03/SurveyCorridorOriginals.lean",
+      "bytes": 12169,
+      "sha256": "sha256:17ad475a699404d80da5e77e958a097ee9223a21022c4f59d4276311bb6f39f9"
+    },
+    {
+      "path": "tests/fixtures/river_r03_survey_corridor_originals.lean",
+      "bytes": 12681,
+      "sha256": "sha256:8e71aa7e8d22302401b5e830cf5afbbe0cf2f762c015a90de16e11c9f69f2352"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_topology_publication.py",
+      "bytes": 21640,
+      "sha256": "sha256:91f5a5af7fd549a81fdbfcc7b75f2483ed356cfbc7907787fd9a2646c69969de"
+    },
+    {
+      "path": "tools/replay_scicert_river_r03_topology_publication.py",
+      "bytes": 9930,
+      "sha256": "sha256:e5def94ce23bdfa8d171e80da4363d622bfd2f5133d0885a9878394878c1cfa3"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_topology_signed_return.py",
+      "bytes": 10466,
+      "sha256": "sha256:51da6de8bcf11c2788428667f4b360023e0166f4e77656ab6c4f2813a294d478"
+    },
+    {
+      "path": "tools/prepare_scicert_river_r03_topology_intake.py",
+      "bytes": 7154,
+      "sha256": "sha256:227eec7c08beb9f9296fb1e54a4d8d731b77fc62f63c9f703b307fbef702b27a"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_topology_publication.py",
+      "bytes": 19581,
+      "sha256": "sha256:58bc57c07bfdeee2aa30473694dbf3901d9ad1dcaf6afbb017ea787613e0ce59"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_topology_intake.py",
+      "bytes": 12557,
+      "sha256": "sha256:ebbe8a1e2a56e3c7adc45112df5449df9731cc875c35f4eb56b2050ac928f237"
+    },
+    {
+      "path": "tests/test_scicert_river_r03_topology_replay_runner.py",
+      "bytes": 9773,
+      "sha256": "sha256:206fb19e8100ca241009231a4ffe072e382a929904da196e8174ff30ff06a508"
+    }
+  ],
+  "scicert_sources": [
+    {
+      "path": "scicert/evidence/pilot_river_r03_survey_projection.py",
+      "bytes": 8268,
+      "sha256": "sha256:b2f32737e4660f4576c2df5426ca67c677f0715161a58c7c85a6478762c7ba90",
+      "repository": "SciCert",
+      "revision": "d769daa6c2c20807aaa8f0ba7bb28ef27240806a"
+    },
+    {
+      "path": "scicert/evidence/pilot_river_r03_topology_publication.py",
+      "bytes": 22522,
+      "sha256": "sha256:aaff8602d4b66b52068fb3a509ea0ce36b247b3c9a9e434ae538f6aee73db5e5",
+      "repository": "SciCert",
+      "revision": "d769daa6c2c20807aaa8f0ba7bb28ef27240806a"
+    },
+    {
+      "path": "scicert/evidence/pilot_river_r03_topology_geolean.py",
+      "bytes": 12954,
+      "sha256": "sha256:8a4165eec440e7264f10c5d7fb20bb220ae6afc07593c699ac4c37db0c9fa2b0",
+      "repository": "SciCert",
+      "revision": "d769daa6c2c20807aaa8f0ba7bb28ef27240806a"
+    },
+    {
+      "path": "release/parallel-runs/PP10/2026-11-25-controlled-study/W52-PIL05-READY-r03-native-survey-projection-partial.json",
+      "bytes": 4245,
+      "sha256": "sha256:bda2c20efc39604d38377ed191268d646c8aaac73cfe482490e48db6434dbef1",
+      "repository": "SciCert",
+      "revision": "d769daa6c2c20807aaa8f0ba7bb28ef27240806a"
+    }
+  ],
+  "scope": [
+    "Read the exact adopted chart, corridor design, per-acquisition registration and rational centerline projection bytes.",
+    "Recompute ordered edge states from uninterrupted spans, segment boxes, declared error and the independently selected completeness premise. Match both signed before and after snapshot state rosters.",
+    "Use only the authenticated native custody version for the stronger generated statement. Retain and verify the exact archived protocol during signing. Require the measured native survey reader in signed-return intake.",
+    "Retain original raw survey archives in the measured host store. The generated kernel driver passes their measured identity as an opaque witness and consumes the independently verified rational projection bytes."
+  ],
+  "observed": {
+    "compiler": {
+      "path": "/private/tmp/geolean-r03-topology-bundle/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "environment_manifest": {
+      "path": "/private/tmp/geolean-r03-topology-bundle/manifest.json",
+      "bytes": 9414128,
+      "sha256": "sha256:be8f4cd0a0dfc830b314032b40eccc48de93089a8f0a5bad221cc30603e6fd67"
+    },
+    "loaded_new_checker": {
+      "path": "/private/tmp/geolean-corridor-originals-check.jVEI0r8E/GeoLean/RiverFormation/R03/SurveyCorridorOriginals.olean",
+      "bytes": 1037968,
+      "sha256": "sha256:9ba5de4f036f7a71c4b7d47efc3cae307fa94e51f556bdc61220507f1e72e280"
+    },
+    "loaded_corridor_theory": {
+      "path": "/private/tmp/geolean-corridor-originals-check.jVEI0r8E/GeoLean/RiverFormation/R03/SurveyCorridor.olean",
+      "bytes": 543416,
+      "sha256": "sha256:fbd13080e8ae3cb6ab6b930a157359acb23e73beefbc72357539bc1a03a73ad8"
+    },
+    "measured_import_path": {
+      "path": "/private/tmp/geolean-corridor-originals-check.jVEI0r8E/lean-path.txt",
+      "bytes": 919,
+      "sha256": "sha256:af6717759fa803fb775498f3cc616bdcf5a8a5f4e0cb3ffa8876f69a2457e9eb"
+    },
+    "standalone_audit": {
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-14-survey-corridor-originals-axioms.txt",
+      "bytes": 908,
+      "sha256": "sha256:0e93b91d5cb34ebad7f3c92ce3940e75ea8740f6c2a3ca62bbdfa68ccf584bba"
+    },
+    "standalone_declarations": [
+      "GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.exact_projected_roster",
+      "GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.changed_snapshot_refused",
+      "GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.empty_feature_stays_open",
+      "GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.foreign_projection_refused",
+      "GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.changed_snapshot_clock_refused",
+      "GeoLean.RiverFormation.R03.SurveyCorridorOriginals.Controls.separate_lines_do_not_establish_a_span"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "joint_generated_kernel_controls": {
+      "accepted": {
+        "compiled_control_driver": {
+          "path": "/private/tmp/geolean-r03-native-stage-controls-14b/test_staged_native_driver_chec0/prepared/RiverR03PublishedTopology.lean",
+          "bytes": 5952,
+          "sha256": "sha256:7437c0fd171238b6e3776876a123fea546394431ef8165315109faa382397abb"
+        },
+        "original_driver_sha256": "sha256:7437c0fd171238b6e3776876a123fea546394431ef8165315109faa382397abb",
+        "preparation": {
+          "path": "/private/tmp/geolean-r03-native-stage-controls-14b/test_staged_native_driver_chec0/prepared/preparation.json",
+          "bytes": 15140,
+          "sha256": "sha256:e90ad9df2989a87c44201e0f1ebcb2556ebe9dc14046aaf9476b42bcb1527fe5"
+        },
+        "original_publication": {
+          "path": "/private/tmp/geolean-r03-native-stage-controls-14b/test_staged_native_driver_chec0/prepared/river-r03-topology-proof-inputs.json",
+          "bytes": 12451,
+          "sha256": "sha256:f3f84428400576effb36ba4356ba2bbe092d060edf59283dff4a9718d8bf4e9f"
+        },
+        "design_sha256": "sha256:23c55543a1feddcd2893382e12cdbbf409ff04e7c0e65f280d7e59dc4b8afd84",
+        "proved": "comparisonStatus = some .supported"
+      },
+      "rejected": {
+        "compiled_control_driver": {
+          "path": "/private/tmp/geolean-r03-native-stage-refusal-14/test_staged_native_driver_chec0/prepared/RiverR03PublishedTopology.lean",
+          "bytes": 5941,
+          "sha256": "sha256:6c84e74fd1e397e24001d441f874164b2e3d1eb6ca24f7b067f3f315a7f24347"
+        },
+        "original_driver_sha256": "sha256:49c19d0d1630032c3904c1e8eca1eea2830798971c48e930964f7280f0911038",
+        "preparation": {
+          "path": "/private/tmp/geolean-r03-native-stage-refusal-14/test_staged_native_driver_chec0/prepared/preparation.json",
+          "bytes": 15140,
+          "sha256": "sha256:33b19b9e8f2bd855a8ad0fc8de3cd8bfff856894bcefefb4651338726d86e7aa"
+        },
+        "original_publication": {
+          "path": "/private/tmp/geolean-r03-native-stage-refusal-14/test_staged_native_driver_chec0/prepared/river-r03-topology-proof-inputs.json",
+          "bytes": 12451,
+          "sha256": "sha256:9ae22d629a32a12f79c283500391c4cd70baafac652feff507d779024113370c"
+        },
+        "design_sha256": "sha256:23c55543a1feddcd2893382e12cdbbf409ff04e7c0e65f280d7e59dc4b8afd84",
+        "proved": "comparisonStatus = none"
+      }
+    },
+    "notes": "The original honest generated driver compiled. The wrong projected-original control changed only the claimed conclusion to prove that the same generated comparison returns none.",
+    "host_controls": "Four focused stage/legacy checks, two native signing and transport import controls, and ten detached signing or transport regression checks passed."
+  },
+  "reproduce": {
+    "test_environment": {
+      "GEOLEAN_TEST_NATIVE_CORRIDOR_COMPILER": "/private/tmp/geolean-r03-topology-bundle/data/toolchain/bin/lean",
+      "GEOLEAN_TEST_NATIVE_CORRIDOR_PATH": "Read the exact retained lean-path.txt",
+      "LEAN_SYSROOT": "/private/tmp/geolean-r03-topology-bundle/data/toolchain"
+    },
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_scicert_river_r03_topology_publication.py::test_staged_native_driver_checks_exact_edge_rosters",
+      "tests/test_scicert_river_r03_topology_publication.py::test_native_topology_stage_selects_the_exact_projection_proof",
+      "tests/test_scicert_river_r03_topology_intake.py::test_native_return_and_transport_bind_the_measured_checker"
+    ]
+  },
+  "remaining": [
+    "Use real adopted field originals, independent prospective issue and survey custody, and matching upstream W38/W48/W51 artifacts. Preserve calibration, complete chart coverage and physical direction as independent scientific premises.",
+    "SciCert owns verification of the exact projected rationals against the raw GeoPackage bytes. The kernel verifies the selected projection and exact finite state calculation. No raw SQLite or physical flow or field hypothesis is established.",
+    "Installed publication, signed operational replay and formal intake remain deferred behind IMPLEMENTATION-READY. The GeoLean parent binding and handoff remain open for the actual installed candidate."
+  ]
+}

@@ -18,8 +18,8 @@ def _ref(path, root):
     return {"path": path.relative_to(root).as_posix(), "sha256": raw_digest(path.read_bytes())}
 
 
-def _request(root, bundle=None):
-    publication, approval, approval_pin, manifest, survey = controlled_topology(root)
+def _request(root, bundle=None, *, change=None):
+    publication, approval, approval_pin, manifest, survey = controlled_topology(root, change=change)
     stage = root / "prepared"
     prepared = topology.stage_publication(publication, approval, approval_pin, stage)
     env_file, imports_file = root / "environment.json", root / "imports.json"

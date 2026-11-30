@@ -52,7 +52,7 @@ def prepare_intake(signed_return, *, selection_sha256, replay, publication, envi
     report_raw = signing._check_replay(replay, selected["report_sha256"], registered)
     report = decode(report_raw, runner._META)
     approval = topology._approval(replay / "approval.json", report["approval_sha256"])[1]
-    manifest_raw, manifest, staged = topology._read_publication(publication / topology.MANIFEST, approval)
+    manifest_raw, manifest, staged, _ = topology._read_publication(publication / topology.MANIFEST, approval)
     require(raw_digest(manifest_raw) == report["publication_sha256"]
             and manifest["roles"]["trust_original"] == selected["publication_trust_sha256"]
             and all(manifest[key] == report[key] for key in ("candidate", "ordered_geometry", "supporting", "comparison_status")),
@@ -104,6 +104,7 @@ def prepare_intake(signed_return, *, selection_sha256, replay, publication, envi
             "compiler_sha256": report["compiler_sha256"], "import_module_count": imports,
             "attachments": roster, "signatures_reauthenticated": False, "scicert_intake_run": False,
             "field_qualification_established": False,
+            **({topology.SURVEY_DESIGN: report[topology.SURVEY_DESIGN]} if topology.SURVEY_DESIGN in report else {}),
         }
         (stage / SELECTION_NAME).write_bytes(selection_raw)
         (stage / "transport.json").write_bytes(canonical(receipt, topology._META))

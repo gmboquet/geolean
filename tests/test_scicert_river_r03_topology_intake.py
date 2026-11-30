@@ -56,8 +56,8 @@ def _signed_return(folder, replay):
     return raw_digest(selection), source
 
 
-def _controlled_replay(root, monkeypatch):
-    request, _, _, environment = _request(root)
+def _controlled_replay(root, monkeypatch, *, native=False, omit_native_import=False):
+    request, _, _, environment = _request(root, change="native" if native else None)
     inventory = {"project/.lake/packages": {"type": "directory"}}
 
     def measure(relative, raw, *, executable=False):
@@ -78,6 +78,12 @@ def _controlled_replay(root, monkeypatch):
         "source_sha256": measure(f"project/lean/{stem}.lean", b"controlled original route module source"),
         "object_sha256": measure(f"project/.lake/build/lib/lean/{stem}.olean", b"controlled original route module object"),
     }}
+    if native and not omit_native_import:
+        path = topology.SURVEY_MODULE.replace(".", "/")
+        modules[topology.SURVEY_MODULE] = {
+            "source_sha256": measure(f"project/lean/{path}.lean", b"controlled original survey module source"),
+            "object_sha256": measure(f"project/.lake/build/lib/lean/{path}.olean", b"controlled original survey module object"),
+        }
     manifest, imports = (root / request[role]["path"] for role in ("proof_environment", "import_inventory"))
     measured = proof_environment.canonical({
         "format": proof_environment.FORMAT, "platform": {"system": "Linux", "machine": "aarch64"},
@@ -184,3 +190,25 @@ def test_topology_transport_preserves_the_retained_real_compiler_and_imports(tmp
                                                        for pin in row.values())):
         assert raw_digest(store.get_attachment(artifact)) == artifact
     assert store.get_attachment(result["report_sha256"]) == (replay / "report.json").read_bytes()
+
+
+@pytest.mark.parametrize("omit_native_import", [False, True])
+def test_native_return_and_transport_bind_the_measured_checker(tmp_path, monkeypatch, omit_native_import):
+    replay, publication, environment = _controlled_replay(
+        tmp_path, monkeypatch, native=True, omit_native_import=omit_native_import,
+    )
+    signed = tmp_path / "signed-test-return"
+    pin, runner_source = _signed_return(signed, replay)
+    output = tmp_path / "intake"
+    args = {"selection_sha256": pin, "replay": replay, "publication": publication, "environment": environment,
+            "runner_original": runner_source, "output": output}
+    if omit_native_import:
+        with pytest.raises(VerificationError, match="IMPORTS"):
+            transport.prepare_intake(signed, **args)
+        assert not output.exists()
+        return
+    result = transport.prepare_intake(signed, **args)
+    protocol = (replay / topology.SURVEY_PROTOCOL).read_bytes()
+    assert result[topology.SURVEY_DESIGN] == decode(protocol)["survey_design_sha256"]
+    assert ContentStore(output / "store").get_attachment(raw_digest(protocol)) == protocol
+    assert result["import_module_count"] == 2

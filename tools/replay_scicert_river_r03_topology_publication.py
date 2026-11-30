@@ -72,6 +72,13 @@ def _check_stage(stage, prepared):
     code = _CODE + "_ORIGINAL_CHANGED"
     originals, encodings = prepared["staged_originals"], prepared["binary_encodings"]
     require(encodings.keys() <= originals.keys(), _CODE + "_BINARY_CHANGED")
+    protocol_path = stage / topology.SURVEY_PROTOCOL
+    if topology.SURVEY_DESIGN in prepared:
+        manifest = decode(read_original(stage / topology.MANIFEST, _META.bytes, code), _META)
+        protocol = manifest["files"][manifest["roles"]["protocol"]]
+        _staged_file(stage, {**protocol, "path": topology.SURVEY_PROTOCOL}, code)
+    else:
+        require(not protocol_path.exists() and not protocol_path.is_symlink(), code)
     require({entry.name for entry in (stage / "objects").iterdir()} == {pin[7:] for pin in originals}, code)
     binary_dir = stage / "hex"
     binary_code = _CODE + "_BINARY_CHANGED"
@@ -146,6 +153,7 @@ def replay(request, request_sha256, output, environment):
             "proof_source_sha256": raw_digest(source), "proof_object_sha256": raw_digest(obj),
             "axiom_log_sha256": raw_digest(log), "audit_declarations": selected["audit_declarations"],
             "kernel_checked": True, "custody_reauthenticated": False, "field_qualification_established": False,
+            **({topology.SURVEY_DESIGN: prepared[topology.SURVEY_DESIGN]} if topology.SURVEY_DESIGN in prepared else {}),
         }
         for name, raw in (
             ("replay-request.json", request_raw), ("proof-environment.json", environment_raw),
