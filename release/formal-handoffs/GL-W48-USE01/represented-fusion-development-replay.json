@@ -1,0 +1,120 @@
+{
+  "format": "geolean-onestrata-represented-fusion-development-replay/1",
+  "task": "GL-W48-USE01-HANDOFF",
+  "status": "DEVELOPMENT_STAGE_KERNEL_CHECKED",
+  "scicert_source_slice": "96e534d48",
+  "command": [
+    "lean -o OriginalFusionWords.olean lean/GeoLean/OneStrata/R01/OriginalFusionWords.lean",
+    "lean -o OriginalFusionWords-fixture.olean tests/lean/accept/OriginalFusionWords.lean"
+  ],
+  "compiler": {
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "executable": {
+      "path": "toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "base_export_manifest": {
+      "path": "darwin-arm64-9df586dcc594/manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "ieee_object": {
+      "path": "GeoLean/Wire/IEEE.olean",
+      "bytes": 379040,
+      "sha256": "sha256:67aee5b9ecf0d5ecdef4ac2d72ccc474a88a3a08762efd4518ec425e7346e8a0"
+    },
+    "candidate_environment_qualified": false
+  },
+  "source": [
+    {
+      "path": "lean/GeoLean/OneStrata/R01/OriginalFusionWords.lean",
+      "bytes": 5824,
+      "sha256": "sha256:0b044b9c1332009e8363783d130b479ed8e4988c2150046f2db99969eaa0e0da"
+    },
+    {
+      "path": "tests/lean/accept/OriginalFusionWords.lean",
+      "bytes": 2470,
+      "sha256": "sha256:a1ea561d21a94ea5f975bc40b05f5a639265389b2ab811a4cb85bdc8faabd08b"
+    }
+  ],
+  "archive": {
+    "path": "release/formal-handoffs/GL-W48-USE01/represented-fusion-development-artifacts.tar.gz",
+    "bytes": 155567,
+    "sha256": "sha256:6434ba2694619d86b6aad93c8f5f3f51dccc0f859c93da127caf8b7d787f9011"
+  },
+  "archives_members": [
+    {
+      "path": "OriginalFusionWords.olean",
+      "bytes": 444008,
+      "sha256": "sha256:139fad7dd9ef830affda12b853e27095f6fa70ad1bb916c304a8a68e2c9f130d"
+    },
+    {
+      "path": "OriginalFusionWords-fixture.olean",
+      "bytes": 118064,
+      "sha256": "sha256:1f5007772817e77b894038494553b74e098e210ceb162458dd9e39c85a9f0fab"
+    },
+    {
+      "path": "axioms.log",
+      "bytes": 667,
+      "sha256": "sha256:cae15f963a4128113f0c4e652e6ff520d8a14c938f40b1511aa15cca0976327f"
+    }
+  ],
+  "named_axiom_audits": {
+    "GeoLean.OriginalFusionWordsFixture.original_two_context_rows": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.OriginalFusionWordsFixture.altered_product_refused": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.OriginalFusionWordsFixture.changed_scale_or_extent_refused": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.OriginalFusionWordsFixture.disabled_context_keeps_negative_zero_and_support": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    },
+    "GeoLean.OriginalFusionWordsFixture.finite_nearest_preserves_ties_sign_and_overflow": {
+      "printed": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true
+    }
+  },
+  "scope": [
+    "All represented floor, contextual scale-product and fused-addition words for two registered synthetic rows.",
+    "Refuse a substituted product, wrong scale or truncated stream. Preserve signed zero, masked negative infinity, tie-to-even and finite overflow behavior.",
+    "Formats include binary16, bfloat16, binary32 and binary64. The fixture is independent from the installed candidate."
+  ],
+  "open": [
+    "Stage the genuine prospective capture and bind every original tensor and configuration role to the release and provider observation.",
+    "Check the upstream checkpoint and head correspondence and the logarithm, softmax, and exp enclosure chain in the candidate proof.",
+    "Supply the original full GL-W48-USE01-HANDOFF to GEOLEAN-IN-W48-USE01 after the registered dependencies."
+  ]
+}
