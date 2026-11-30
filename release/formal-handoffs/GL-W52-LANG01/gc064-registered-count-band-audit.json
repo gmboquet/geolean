@@ -1,0 +1,173 @@
+{
+  "format": "geolean-gc064-registered-count-band-audit/1",
+  "task": "GL-W52-LANG01-HANDOFF",
+  "status": "SCOPED_DEVELOPMENT_PROOF_KERNEL_CHECKED",
+  "related_method_tasks": [
+    "GL-W45-SCI02-HANDOFF",
+    "GL-W47-SCI01-HANDOFF"
+  ],
+  "scicert_source_revision": "93add2422e7d2b8ed95662e899f02903654eddc2",
+  "scicert_frozen_source": {
+    "path": "scicert/evidence/earth_study_gc064_inverse.py",
+    "bytes": 10679,
+    "sha256": "sha256:560a5e10707c0bb7c42e6bb3b6fe608ad6ef7542813c28c5a4fba34d1f76f456"
+  },
+  "scicert_deferred_fixture": {
+    "path": "tests/test_earth_study_gc064_preservation.py",
+    "bytes": 11747,
+    "sha256": "sha256:a99cbd161fc72db19840f17ce2a11e4ada3b731845085b8c37607476d09bc029"
+  },
+  "source": {
+    "path": "lean/GeoLean/Validation/RegisteredCountBand.lean",
+    "bytes": 14391,
+    "sha256": "sha256:76b42a78f353ef5422c956c459188178dd1c2044310548fc2a2aa755a42d0142"
+  },
+  "fixture": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/fixtures/RegisteredCountBandControls.lean",
+    "bytes": 957,
+    "sha256": "sha256:a79127ab0d20974511890650d73c71e8cb534da78b162dccc9013136a9e0b593"
+  },
+  "binomial_method_source": {
+    "path": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "bytes": 14182,
+    "sha256": "sha256:5615cfc9e8b542de4de24170bd5a1fa425857ca504c45d5955233de6a156a503"
+  },
+  "direct_import_objects": [
+    {
+      "path": "Init.olean",
+      "bytes": 23648,
+      "sha256": "sha256:1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640"
+    },
+    {
+      "path": "GeoLean/Validation/AssemblageBinomialTail.olean",
+      "bytes": 631648,
+      "sha256": "sha256:2d10a20f87d5b02a7bc239f2ec45d084229f24cbc7ee58964ed1419e43953dd0"
+    },
+    {
+      "path": "Mathlib/Topology/Instances/Real/Lemmas.olean",
+      "bytes": 311104,
+      "sha256": "sha256:f4a95e4a8951141f8200963b646078fa89eb83d49dbcb57f2af0c6c183159aba"
+    }
+  ],
+  "compiler": {
+    "path": "toolchain/bin/lean",
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "selected_local_environment_manifest": {
+      "path": "manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "commands": [
+    [
+      "lean",
+      "-o",
+      "AssemblageBinomialTail.olean",
+      "lean/GeoLean/Validation/AssemblageBinomialTail.lean"
+    ],
+    [
+      "lean",
+      "-o",
+      "RegisteredCountBand.olean",
+      "lean/GeoLean/Validation/RegisteredCountBand.lean"
+    ],
+    [
+      "lean",
+      "-o",
+      "RegisteredCountBandControls.olean",
+      "release/formal-handoffs/GL-W52-LANG01/fixtures/RegisteredCountBandControls.lean"
+    ]
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "named_axioms": {
+    "GeoLean.Validation.RegisteredCountBand.detectedCount_below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Validation.RegisteredCountBand.below_eq_normalized_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Validation.RegisteredCountBand.bandMass_enclosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Validation.RegisteredCountBand.uniform_exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Validation.RegisteredCountBand.bandMass_cast_eq_polynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Validation.RegisteredCountBand.realBandMass_enclosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RegisteredCountBandControls.interior_likelihood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RegisteredCountBandControls.censored_zero_likelihood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RegisteredCountBandControls.three_count_excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/gc064-registered-count-band-artifacts.tar.gz",
+    "bytes": 393341,
+    "sha256": "sha256:86c1c9d93460e9c2ec215ed69e49a02cc2352e5e15dd1b1a829b8628879984a0"
+  },
+  "members": [
+    {
+      "path": "AssemblageBinomialTail.olean",
+      "bytes": 631648,
+      "sha256": "sha256:2d10a20f87d5b02a7bc239f2ec45d084229f24cbc7ee58964ed1419e43953dd0"
+    },
+    {
+      "path": "RegisteredCountBand.olean",
+      "bytes": 504712,
+      "sha256": "sha256:48b3cf9e1f67cd1d997deb5b52a731146f4c6347d7fb349a8f4fc964d90f615e"
+    },
+    {
+      "path": "RegisteredCountBandControls.olean",
+      "bytes": 72992,
+      "sha256": "sha256:e8744c23dc0afc8c2704f8cc54d19e308e7a9338933ad113e00faf0779d6c3ae"
+    },
+    {
+      "path": "fixture-axioms.log",
+      "bytes": 333,
+      "sha256": "sha256:eccb0640d75648a163ca749d08923b6098984c30d4d83ad20d3303acd815829f"
+    },
+    {
+      "path": "method-axioms.log",
+      "bytes": 736,
+      "sha256": "sha256:b89feb8110766d3b7ffad81c5efa81cd984f6d2e6af3daf62091fe05f5ae9184"
+    }
+  ],
+  "scope": [
+    "The kernel equates each registered count cumulative probability with the exact filtered binomial mass, including positive counts censored to zero.",
+    "For all real effective detection probabilities between two registered rational endpoints, the exact band probability lies inside the two endpoint cumulative bounds. A robust upper bound below the registered threshold excludes a count under that law.",
+    "For two trials the mass at exactly one is zero at both pure detector endpoints and one half at the midpoint. With detection cutoff two the mass assigned to observed zero is three quarters at detector probability one half. In the three-trial control an observed zero has mass below 7/16 throughout detection probabilities from 1/4 to 1/2."
+  ],
+  "remaining": "Original adopted study and calibration correspondence, witnessed registered inference and reference branches, and exact candidate handoffs remain open. The proofs retain the explicit binomial sampling and censoring premises."
+}

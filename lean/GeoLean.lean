@@ -91,6 +91,7 @@ import GeoLean.Statistics.DependentRiskSource
 import GeoLean.Statistics.AdaptiveRiskUseSource
 import GeoLean.Statistics.CheckpointCampaignSource
 import GeoLean.Validation.HeldoutFamilyRisk
+import GeoLean.Validation.RegisteredCountBand
 import GeoLean.Statistics.CheckpointChargePublication
 import GeoLean.Statistics.MovingBoxFiniteLaw
 import GeoLean.Statistics.ImportanceMomentSource
