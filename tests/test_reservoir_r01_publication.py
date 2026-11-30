@@ -14,13 +14,15 @@ from tools.prepare_scicert_reservoir_r01_publication import main
 
 
 class Package:
-    def __init__(self, *, corrupt_transfer=False):
+    def __init__(self, *, corrupt_transfer=False, escaped_source=False):
         study = Study()
         trust_core = {"as_of": 110, "expires_at": 130, "issuers": {}, "withdrawn": [], "advisories": []}
         trust_raw = canonical({key: trust_core[key] for key in ("as_of", "expires_at", "issuers")})
         study.trust = raw_digest(b"scicert-core/0.2\0" + canonical(trust_core))
         self.study = study
         selection, review = study.prepare()
+        if escaped_source:
+            selection["originals"][selection["roles"]["assay"]]["path"] = "../other-assay"
         selected = canonical(selection)
 
         def complete_report(input_pin, body):
@@ -82,6 +84,10 @@ class ReservoirPublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(VerificationError, "RESERVOIR_R01_PUBLICATION_BINDING"):
             package.bind(unavailable=frozenset({denied}))
         self.assertEqual(package.reads, [])
+
+    def test_content_addressed_copy_cannot_hide_an_escaped_source_path(self):
+        with self.assertRaisesRegex(VerificationError, "RESERVOIR_R01_REQUEST_SELECTION"):
+            Package(escaped_source=True).bind()
 
     def test_archived_cli_stages_the_native_inputs_and_refuses_extra_files(self):
         fixture = Package()

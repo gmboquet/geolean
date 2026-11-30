@@ -5,8 +5,8 @@
   "sources": [
     {
       "path": "geolean/core/reservoir_r01_publication.py",
-      "bytes": 8068,
-      "sha256": "sha256:c130ae30bbc84128532bcb51afd58db12813428356fb086c5c28e044ff18fdda"
+      "bytes": 8036,
+      "sha256": "sha256:30e1d5297e320dc134d5c038ae7e26d6d43fe47c757afb3fbdd9d027b8771e20"
     },
     {
       "path": "tools/prepare_scicert_reservoir_r01_publication.py",
@@ -15,8 +15,8 @@
     },
     {
       "path": "tests/test_reservoir_r01_publication.py",
-      "bytes": 6222,
-      "sha256": "sha256:7a35a2a633ebec409bb8ddbf1b4bf2dba966f61c6fd20507d1fba2959fc16981"
+      "bytes": 6580,
+      "sha256": "sha256:9b291e1e4b23320e4aa821011cb0462bbdcab25bb960c8b671f696655f5e8c6b"
     }
   ],
   "upstream": [
@@ -79,12 +79,13 @@
       "test_reservoir_r01_publication.py",
       "-v"
     ],
-    "passed": 4,
+    "passed": 5,
     "scopes": [
       "closed object roster",
       "resealed changed review",
       "restricted assay before object reads",
-      "archive CLI proof staging and refusal of a withheld extra file"
+      "archive CLI proof staging and refusal of a withheld extra file",
+      "path traversal in the original selection before portable transport"
     ]
   },
   "remaining": [
