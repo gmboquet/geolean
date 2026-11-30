@@ -11,16 +11,17 @@ import unittest
 from geolean.core.codec import canonical, raw_digest
 from geolean.core.errors import VerificationError
 from geolean.core.reservoir_r01_comparison_proof import PROOF as COMPARISON, stage
-from geolean.core.reservoir_r01_dose_proof import PROOF, RATE_PROOF, stage_dose
+from geolean.core.reservoir_r01_dose_proof import CONVERSION_DOCUMENTS, CONVERSION_PROOF, PROOF, RATE_PROOF, stage_dose
 from test_reservoir_r01_request import Study
 
 
-def _rate_reference(activation, temperature):
-    """Independent exact arithmetic for the controlled rate fixture."""
+def _survival_reference(exponent):
+    """Independent exact arithmetic for the controlled kinetic fixtures."""
     grid = 2 ** 192
-    exponent = Fraction(activation, temperature)
+    if exponent == 0:
+        return Fraction(1), Fraction(1)
     if exponent >= 192:
-        return Fraction(0), Fraction(1, 3 * grid)
+        return Fraction(0), Fraction(1, grid)
     halvings = 0
     while exponent > 1:
         halvings += 1
@@ -32,6 +33,11 @@ def _rate_reference(activation, temperature):
         if step:
             lo, hi = lo * lo, hi * hi
         lo, hi = Fraction(grid * lo // 1, grid), Fraction(-(-grid * hi // 1), grid)
+    return lo, hi
+
+
+def _rate_reference(activation, temperature):
+    lo, hi = _survival_reference(Fraction(activation, temperature))
     return lo / 3, hi / 3
 
 
@@ -39,7 +45,7 @@ def _wire_band(pair):
     return [f"{x.numerator}/{x.denominator}" for x in pair]
 
 
-def fixture(*, exact_rates=False):
+def fixture(*, exact_rates=False, exact_projection=False):
     study = Study()
     start, middle, end = "start", "middle", "end"
     checkpoints = [start, middle, end]
@@ -64,8 +70,10 @@ def fixture(*, exact_rates=False):
         "events": [location(event, "event-" + event) for event in checkpoints],
         "contrasts": [{"id": "total", "left": start, "right": end}]})
     activations = {"warm": 400, "cold": 96000} if exact_rates else {"warm": 300, "cold": 300}
+    initial_mass = (Fraction(2), Fraction(3)) if exact_projection else (Fraction(1), Fraction(1))
+    residual = Fraction(1, 3) if exact_projection else Fraction(0)
     histories = [{"id": model, "frequency_per_year": "1/3", "activation_temperature_K": f"{activation}/1",
-        "observation_operator": {"intercept": "0/1", "slope": "1/1", "absolute_error": "0/1"},
+        "observation_operator": {"intercept": "0/1", "slope": "1/1", "absolute_error": _wire_band((residual,))[0]},
         "stages": [{"older_event": older, "younger_event": younger, "burial_m": "100/1", "surface_K": f"{surface}/1",
                     "gradient_K_per_m": "1/10"}
                    for older, younger, surface in ((start, middle, 300), (middle, end, 490))]}
@@ -73,7 +81,7 @@ def fixture(*, exact_rates=False):
     model = study.put({"format": "scicert-source-rock-thermal-histories/1", "formation": "unit-A",
         "law": "first-order-Arrhenius/equilibrium-geothermal-gradient/1", "initial_unconverted_fraction": "1/1",
         "observable": "transformed-fraction", "observation_method": "assay", "histories": histories,
-        "initial_organic_potential_kg_per_tonne": ["1/1", "1/1"]})
+        "initial_organic_potential_kg_per_tonne": _wire_band(initial_mass)})
     study.fit = sorted((chrono, calibration, date, dated, model, study.sample))
     study.thermal = study.put({"format": "scicert-basin-thermal-history-request/1", "request_id": "thermal",
         "formation": "unit-A", "chronology": dated, "model": model, "checkpoints_oldest_first": checkpoints,
@@ -85,6 +93,18 @@ def fixture(*, exact_rates=False):
     study.decision = "UNRESOLVED"
 
     def horizon(dose, forecast):
+        if exact_projection:
+            low, high = map(Fraction, dose)
+            converted = 1 - _survival_reference(low)[1], 1 - _survival_reference(high)[0]
+            remaining = 1 - converted[1], 1 - converted[0]
+
+            def potential(band):
+                return _wire_band(amount * share for amount, share in zip(initial_mass, band, strict=True))
+
+            observed = max(0, converted[0] - residual), min(1, converted[1] + residual)
+            return {"dose": [dose], "converted_fraction": [_wire_band(converted)],
+                    "unconverted_fraction": [_wire_band(remaining)], "converted_potential_kg_per_tonne": [potential(converted)],
+                    "remaining_potential_kg_per_tonne": [potential(remaining)], "observed_index": [_wire_band(observed)]}
         # Only dose and the same observed-index projection are the audited result.
         enclosing = [["0/1", "1/1"]]
         return {"dose": [dose], "observed_index": forecast, "converted_fraction": enclosing,
@@ -101,6 +121,13 @@ def fixture(*, exact_rates=False):
     first_horizon = _wire_band((lo_first, 3 * hi_first))
     final_horizon = _wire_band((min(3 * (lo_first + lo_second), lo_first + 5 * lo_second),
                                 max(3 * (hi_first + hi_second), hi_first + 5 * hi_second)))
+    beginning = horizon(first_horizon, [["0/1", "1/1"]])
+    final = horizon(final_horizon, study.prediction)
+    if exact_projection:
+        low, high = map(Fraction, final["observed_index"][0])
+        assay = Fraction(1, 2)
+        study.prediction = final["observed_index"]
+        study.error = _wire_band((max(0, low - assay, assay - high), max(abs(low - assay), abs(high - assay))))
 
     def scenario(model, fit, shapes, predictions):
         return {"temperature_kelvin": ["310/1", "500/1"], "rate_per_year": [_wire_band(row) for row in rates[model]],
@@ -115,10 +142,10 @@ def fixture(*, exact_rates=False):
         "timeline_events": checkpoints, "model": model, "source_digests": study.fit, "observable": "transformed-fraction",
         "scenarios": {"chrono": {"warm": scenario("warm", "WITNESSED_COMPATIBLE", [[
             ["0/1", "0/1"], ["1/1", "0/1"], ["1/1", "2/1"], ["0/1", "2/1"]]], {
-                middle: horizon(first_horizon, [["0/1", "1/1"]]), end: horizon(final_horizon, study.prediction)}),
+                middle: beginning, end: final}),
             "cold": scenario("cold", "DISCONFIRMED", [], {middle: {}, end: {}})}}, "observations": {},
         "shared_fit_or_tuned_heldout_families": [], "heldout_families_disjoint": False, "numerics": "controlled intervals",
-        "initial_organic_potential_kg_per_tonne": ["1/1", "1/1"], "physical_law_calibration_established": False,
+        "initial_organic_potential_kg_per_tonne": _wire_band(initial_mass), "physical_law_calibration_established": False,
         "native_kernel_checked": False, "charge_migration_established": False, "organic_facies_deposition_established": False,
         "source_rock_presence_established": False, "trap_seal_preservation_established": False,
         "reservoir_presence_established": False, "production_established": False, "qualification_status": "NOT_QUALIFIED",
@@ -139,6 +166,7 @@ class ReservoirDoseTests(unittest.TestCase):
             self.assertEqual(dose[role], comparison[role])
         self.assertEqual(dose["thermal-report.json"], raw)
         self.assertIn(b"replayWithRates", dose[RATE_PROOF])
+        self.assertIn(b"replayWithConversion", dose[CONVERSION_PROOF])
         with self.assertRaisesRegex(VerificationError, "RESERVOIR_R01_DOSE_PROOF"):
             stage_dose(binding, originals, raw + b" ", raw_digest(raw))
 
@@ -206,3 +234,37 @@ class ReservoirDoseTests(unittest.TestCase):
                 self.assertNotIn("sorryAx", result.stdout)
                 self.assertNotIn("Lean.ofReduceBool", result.stdout)
                 self.assertIn("exact_original_rates", result.stdout)
+
+    @unittest.skipUnless(os.environ.get("GEOLEAN_R01_LEAN"), "Needs the selected GeoLean proof environment")
+    def test_kernel_converts_original_dose_and_rejects_resealed_remaining_potential(self):
+        binding, originals, _, report = fixture(exact_rates=True, exact_projection=True)
+        raw = canonical(report)
+        accepted = stage_dose(binding, originals, raw, raw_digest(raw))
+
+        end = report["scenarios"]["chrono"]["warm"]["predictions_after_fit"]["end"]
+        end["remaining_potential_kg_per_tonne"] = [["0/1", "0/1"]]
+        raw = canonical(report)
+        refused = stage_dose(binding, originals, raw, raw_digest(raw))
+        check = refused[CONVERSION_PROOF].replace(b"replayConversionDecoded originals expected = some ()",
+                                                  b"replayConversionDecoded originals expected = none")
+        refused[CONVERSION_PROOF] = check.replace(b"replayWithConversion selected originals wireLimits = some ()",
+                                                  b"replayWithConversion selected originals wireLimits = none")
+        with TemporaryDirectory() as tmp:
+            for case, files in (("converted", accepted), ("remaining-potential", refused)):
+                root = Path(tmp) / case
+                root.mkdir()
+                for name, data in files.items():
+                    (root / name).write_bytes(data)
+                environment = dict(os.environ)
+                environment["LEAN_PATH"] = os.pathsep.join((str(root), environment["LEAN_PATH"]))
+                runner = [os.environ["GEOLEAN_R01_LEAN"], "-j", "1", "-M", "4096", f"--root={root}"]
+                documents = root / CONVERSION_DOCUMENTS
+                stages = ((["-o", str(documents.with_suffix(".olean")), str(documents)], "exactDocuments"),
+                          ([str(root / CONVERSION_PROOF)], "exact_original_conversion"))
+                for args, claim in stages:
+                    result = subprocess.run([*runner, *args], cwd=root, env=environment,
+                                            capture_output=True, text=True, timeout=60)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertNotIn("sorryAx", result.stdout)
+                    self.assertNotIn("Lean.ofReduceBool", result.stdout)
+                    self.assertIn(claim, result.stdout)

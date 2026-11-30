@@ -12,6 +12,9 @@ NAMESPACE = "GeoLean.SciCertReservoirR01Dose"
 PROOF = "ReservoirR01DoseProof.lean"
 RATE_PROOF = "ReservoirR01RateProof.lean"
 RATE_NAMESPACE = "GeoLean.SciCertReservoirR01Rates"
+CONVERSION_PROOF = "ReservoirR01ConversionProof.lean"
+CONVERSION_DOCUMENTS = "ReservoirR01ConversionDocuments.lean"
+CONVERSION_NAMESPACE = "GeoLean.SciCertReservoirR01Conversion"
 AUDIT = tuple(METHOD + "." + name for name in (
     "elapsed_at", "nonnegative_elapsed_on_support", "add_stage_sound", "accumulate_sound",
     "matches_original_eq", "replay_from_decoded",
@@ -21,6 +24,10 @@ RATE_AUDIT = (
     _RATE_METHOD + ".survival_sound", _RATE_METHOD + ".rate_band_sound", _RATE_METHOD + ".checked_rate_sound",
     METHOD + ".original_rate_roster_sound", METHOD + ".replay_rates_from_decoded", METHOD + ".replay_rate_evidence",
 )
+_CONVERSION_METHOD = "GeoLean.ReservoirFormation.R01.ThermalConversion"
+CONVERSION_AUDIT = (*(_CONVERSION_METHOD + "." + name for name in (
+    "converted_fraction_sound", "observed_index_sound", "projection_sound",
+)), METHOD + ".replay_conversion_from_decoded")
 _CODE = "RESERVOIR_R01_DOSE_PROOF"
 
 
@@ -39,7 +46,7 @@ def _literal(value):
     return f"(.object [{fields}])"
 
 
-def _render(inputs, dating, raw, *, rates=False):
+def _render(inputs, dating, raw, *, proof="dose"):
     selections = tuple(inputs.values()) + tuple(dating)
     sources = "\n".join(f'private def source_{index} := original "{pin}" (include_str "{path}")'
                         for index, (path, pin) in enumerate(selections))
@@ -62,7 +69,12 @@ private theorem decoded_{index} : readOriginal wireLimits source_{index} = some 
         dates = f"(read_dating_cons decoded_{index} {dates})"
     assembled = " ".join(f"decoded_{index}" for index in range(len(inputs)))
 
-    if rates:
+    visibility = "private "
+    recurrence = '''private theorem exactRecurrence : replayDecoded originals expected = some () := by
+  decide +kernel
+
+'''
+    if proof == "rates":
         namespace = RATE_NAMESPACE
         declarations = (*RATE_AUDIT, "exact_original_rates")
         claim = '''private theorem exactRates : checkRateEnclosures expected = some () := by
@@ -70,6 +82,10 @@ private theorem decoded_{index} : readOriginal wireLimits source_{index} = some 
 
 theorem exact_original_rates : replayWithRates selected originals wireLimits = some () :=
   replay_rates_from_decoded exactPins exactDocuments exactRecurrence exactRates'''
+    elif proof == "conversion-documents":
+        namespace = CONVERSION_NAMESPACE
+        visibility = recurrence = claim = ""
+        declarations = (METHOD + ".matches_original_eq", "exactDocuments", "exactPins")
     else:
         namespace = NAMESPACE
         declarations = (*AUDIT, "exact_original_dose")
@@ -89,17 +105,17 @@ private def original (digest contents : String) : GeoLean.ReservoirFormation.R01
 
 {sources}
 
-private def originals : Inputs where
+{visibility}def originals : Inputs where
   {objects}
   dating := [{attachments}]
 
-private def selected : Selected := ⟨[{pins}]⟩
-private def wireLimits : GeoLean.Wire.Limits := ⟨{_LIMITS.bytes}, {_LIMITS.depth}, {_LIMITS.nodes}, {_LIMITS.string_chars}⟩
+{visibility}def selected : Selected := ⟨[{pins}]⟩
+{visibility}def wireLimits : GeoLean.Wire.Limits := ⟨{_LIMITS.bytes}, {_LIMITS.depth}, {_LIMITS.nodes}, {_LIMITS.string_chars}⟩
 
 -- Kernel checks of the original documents and the resulting recurrence.
 {values}
 
-private def expected : Documents where
+{visibility}def expected : Documents where
   {expected}
   dating := [{dated_values}]
 
@@ -108,19 +124,38 @@ private def expected : Documents where
 private theorem decodedDating : readDating wireLimits originals.dating = some expected.dating :=
   {dates}
 
-private theorem exactDocuments : readDocuments wireLimits originals = some expected :=
+{visibility}theorem exactDocuments : readDocuments wireLimits originals = some expected :=
   read_documents_assembled {assembled} decodedDating
 
-private theorem exactPins : checkPins selected originals = true := by
+{visibility}theorem exactPins : checkPins selected originals = true := by
   decide +kernel
 
-private theorem exactRecurrence : replayDecoded originals expected = some () := by
-  decide +kernel
-
-{claim}
+{recurrence}{claim}
 
 {audits}
 end {namespace}
+'''.encode("utf-8")
+
+
+def _render_conversion():
+    audits = "\n".join(f"#print axioms {name}" for name in (*CONVERSION_AUDIT, "exact_original_conversion"))
+    documents = CONVERSION_DOCUMENTS.removesuffix(".lean")
+    return f'''import {documents}
+
+namespace {CONVERSION_NAMESPACE}
+open {METHOD}
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 60000000
+
+private theorem exactRecurrence : replayConversionDecoded originals expected = some () := by
+  decide +kernel
+
+theorem exact_original_conversion : replayWithConversion selected originals wireLimits = some () :=
+  replay_conversion_from_decoded exactPins exactDocuments exactRecurrence
+
+{audits}
+end {CONVERSION_NAMESPACE}
 '''.encode("utf-8")
 
 
@@ -157,4 +192,5 @@ def stage_dose(preparation, measured, report_raw, report_sha256, *, unavailable=
                "selection_sha256": preparation["selection_sha256"], "proof_request_sha256": preparation["proof_request_sha256"],
                "candidate": preparation["candidate"], "originals": {path: pin for path, pin in (*inputs.values(), *dating)}}
     return {**raw, "dose-preparation.json": canonical(binding, _LIMITS), PROOF: _render(inputs, dating, raw),
-            RATE_PROOF: _render(inputs, dating, raw, rates=True)}
+            RATE_PROOF: _render(inputs, dating, raw, proof="rates"), CONVERSION_PROOF: _render_conversion(),
+            CONVERSION_DOCUMENTS: _render(inputs, dating, raw, proof="conversion-documents")}

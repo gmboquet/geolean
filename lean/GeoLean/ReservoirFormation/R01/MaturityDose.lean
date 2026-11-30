@@ -1,4 +1,5 @@
 import GeoLean.ReservoirFormation.R01.MaturityComparison
+import GeoLean.ReservoirFormation.R01.ThermalConversion
 import GeoLean.ReservoirFormation.R01.ThermalRateOutward
 import GeoLean.Statistics.ChronologyOriginals
 import GeoLean.UQ.AffinePolygonMoments
@@ -277,7 +278,40 @@ private def selectedRates (timeline : List String) (model output : Object) : Opt
   guard (rates.all (fun rate => decide (rate.upper ≤ frequency)))
   return original.zip rates
 
-private def bandAtEvent (dose : Dose) (shapes : List Polygon) (value : Value) : Option Value := do
+private structure ConversionProfile where
+  mass : Band
+  fraction : Bool
+
+private def conversionProfile (model report : Object) : Option ConversionProfile := do
+  let originalMass ← field? model "initial_organic_potential_kg_per_tonne"
+  guard (same originalMass (← field? report "initial_organic_potential_kg_per_tonne"))
+  let mass ← band? originalMass
+  guard (mass.upper ≤ 1000)
+  let observable ← field? model "observable" >>= text?
+  guard (observable ∈ ["transformed-fraction", "vitrinite-reflectance-percent"])
+  return ⟨mass, observable == "transformed-fraction"⟩
+
+private def observationOperator (profile : ConversionProfile) (model : Object) : Option ThermalConversion.Operator := do
+  let law ← field? model "observation_operator" >>= object? ["intercept", "slope", "absolute_error"]
+  let intercept ← q law "intercept"
+  let slope ← q law "slope"
+  let residual ← q law "absolute_error"
+  guard (0 ≤ intercept ∧ 0 < slope ∧ 0 ≤ residual ∧ (profile.fraction = true → intercept = 0 ∧ slope = 1))
+  return ⟨intercept, slope, residual, profile.fraction⟩
+
+private def checkProjection (mass : Band) (law : ThermalConversion.Operator) (bands : List Band)
+    (fields : Object) : Option Unit := do
+  let projections := bands.map (ThermalConversion.project mass law)
+  let quantities : List (String × (ThermalConversion.Projection → Band)) := [
+    ("converted_fraction", (·.convertedFraction)), ("unconverted_fraction", (·.unconvertedFraction)),
+    ("converted_potential_kg_per_tonne", (·.convertedPotential)),
+    ("remaining_potential_kg_per_tonne", (·.remainingPotential)), ("observed_index", (·.observedIndex))]
+  for (role, projection) in quantities do
+    let reported ← field? fields role >>= array? band?
+    guard (reported = mergeBands (projections.map projection))
+
+private def bandAtEvent (conversion : Option (Band × ThermalConversion.Operator)) (dose : Dose)
+    (shapes : List Polygon) (value : Value) : Option Value := do
   let fields ← keyed? value
   if shapes.isEmpty then
     guard fields.isEmpty
@@ -289,9 +323,10 @@ private def bandAtEvent (dose : Dose) (shapes : List Polygon) (value : Value) : 
     guard (bands.all (fun band => decide (0 ≤ band.lower ∧ band.lower ≤ band.upper)))
     let reported ← field? fields "dose" >>= array? band?
     guard (reported = mergeBands bands)
+    if let some (mass, law) := conversion then checkProjection mass law bands fields
     field? fields "observed_index"
 
-private def checkScenario (history : History) (timeline : List String) (checkpoint : String)
+private def checkScenario (conversion : Option ConversionProfile) (history : History) (timeline : List String) (checkpoint : String)
     (elapsed : List Affine) (datedShapes : List Polygon) (model : Value) (rawReport rawForecast : Value) : Option Unit := do
   let model ← object? ["id", "frequency_per_year", "activation_temperature_K", "observation_operator", "stages"] model
   let report ← object? ["temperature_kelvin", "rate_per_year", "predictions_after_fit", "heldout_measurements",
@@ -300,6 +335,7 @@ private def checkScenario (history : History) (timeline : List String) (checkpoi
   let forecast ← object? ["fit_decision", "prediction"] rawForecast
   let heldout ← field? report "heldout_measurements" >>= keyed?
   guard heldout.isEmpty
+  let conversion ← conversion.mapM (fun profile => return (profile.mass, ← observationOperator profile model))
   let rates ← selectedRates timeline model report
   let shapes ← field? report "fit_outer_polygons" >>= array? (array? vertex?)
   guard (shapes.all fun poly => !poly.isEmpty && poly.length ≤ 260)
@@ -316,10 +352,10 @@ private def checkScenario (history : History) (timeline : List String) (checkpoi
   let events := timeline.tail
   let estimates ← field? report "predictions_after_fit" >>= object? events
   let projected ← (events.zip (dosePrefixes elapsed (rates.map Prod.snd))).mapM fun (event, dose) => do
-    return (event, ← bandAtEvent dose shapes (← field? estimates event))
+    return (event, ← bandAtEvent conversion dose shapes (← field? estimates event))
   guard (same (← projected.lookup checkpoint) (← field? forecast "prediction"))
 
-private def checkHistory (history : History) (timeline : List String) (checkpoint : String)
+private def checkHistory (conversion : Option ConversionProfile) (history : History) (timeline : List String) (checkpoint : String)
     (models : Object) (report forecast : Value) : Option Unit := do
   let elapsed ← exposure history timeline
   let datedShapes := (← history.cells.mapM fitPolygon).filter (fun polygon => !polygon.isEmpty)
@@ -329,7 +365,7 @@ private def checkHistory (history : History) (timeline : List String) (checkpoin
   let cases ← object? ids report
   let predictions ← object? ids forecast
   for (id, model) in models do
-    checkScenario history timeline checkpoint elapsed datedShapes model (← cases.lookup id) (← predictions.lookup id)
+    checkScenario conversion history timeline checkpoint elapsed datedShapes model (← cases.lookup id) (← predictions.lookup id)
 
 private def keyInputs (registration forecast request model report : Object) (inputs : Inputs) : Option (List String) := do
   named registration "format" "scicert-reservoir-r01-maturity-registration/2"
@@ -374,7 +410,7 @@ private def keyInputs (registration forecast request model report : Object) (inp
 /-- Replay the paired dose recurrence and the complete reported dose unions
 on checked wire values. The original-byte entry point obtains these values
 from precisely the same pinned receipts. -/
-def replayDecoded (inputs : Inputs) (docs : Documents) : Option Unit := do
+private def replayProfile (withConversion : Bool) (inputs : Inputs) (docs : Documents) : Option Unit := do
   let registration ← object? ["format", "formation", "checkpoint", "target", "issued_at_s",
     "maximum_absolute_error", "thermal_request_sha256", "fit_originals", "fit_exposure"] docs.registration
   let forecast ← object? ["format", "registration_sha256", "thermal_request_sha256", "formation",
@@ -391,6 +427,7 @@ def replayDecoded (inputs : Inputs) (docs : Documents) : Option Unit := do
     "trap_seal_preservation_established", "reservoir_presence_established", "production_established", "qualification_status"]
     docs.provenanceReport
   let timeline ← keyInputs registration forecast request model report inputs
+  let conversion ← if withConversion then some <$> conversionProfile model report else pure none
   let checkpoint ← field? registration "checkpoint" >>= text?
   guard (timeline.tail.contains checkpoint)
   let .array histories ← field? model "histories" | none
@@ -410,7 +447,11 @@ def replayDecoded (inputs : Inputs) (docs : Documents) : Option Unit := do
   let outputs ← field? report "scenarios" >>= object? names
   let published ← field? forecast "scenarios" >>= object? names
   for history in reconstructed.histories do
-    checkHistory history timeline checkpoint models (← outputs.lookup history.name) (← published.lookup history.name)
+    checkHistory conversion history timeline checkpoint models (← outputs.lookup history.name) (← published.lookup history.name)
+
+def replayDecoded (inputs : Inputs) (docs : Documents) : Option Unit := replayProfile false inputs docs
+
+def replayConversionDecoded (inputs : Inputs) (docs : Documents) : Option Unit := replayProfile true inputs docs
 
 /-- The digest inventory is selected by the host. The kernel proof of this
 entry point can compose separate original decoding and dose checks. -/
@@ -423,6 +464,17 @@ theorem replay_from_decoded {selected : Selected} {inputs : Inputs} {limits : Li
     (pins : checkPins selected inputs = true) (decoded : readDocuments limits inputs = some docs)
     (recurrence : replayDecoded inputs docs = result) : replay selected inputs limits = result := by
   simp [replay, pins, decoded, recurrence]
+
+/-- Verify the same original dose recurrence and all subsequent projected pools. -/
+def replayWithConversion (selected : Selected) (inputs : Inputs) (limits : Limits) : Option Unit := do
+  guard (checkPins selected inputs)
+  replayConversionDecoded inputs (← readDocuments limits inputs)
+
+theorem replay_conversion_from_decoded {selected : Selected} {inputs : Inputs} {limits : Limits} {docs : Documents}
+    {result : Option Unit}
+    (pins : checkPins selected inputs = true) (decoded : readDocuments limits inputs = some docs)
+    (projected : replayConversionDecoded inputs docs = result) : replayWithConversion selected inputs limits = result := by
+  simp [replayWithConversion, pins, decoded, projected]
 
 def originalRateRoster (docs : Documents) : Option (List (Stage × Band)) := do
   let request ← keyed? docs.thermalRequest
@@ -493,6 +545,7 @@ theorem replay_rate_evidence {selected : Selected} {inputs : Inputs} {limits : L
 #print axioms accumulate_sound
 #print axioms matches_original_eq
 #print axioms replay_from_decoded
+#print axioms replay_conversion_from_decoded
 #print axioms replay_rates_from_decoded
 #print axioms original_rate_roster_sound
 #print axioms replay_rate_evidence
