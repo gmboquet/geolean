@@ -1,0 +1,133 @@
+{
+  "format": "geolean-onestrata-r01-window-prior-audit/1",
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "status": "SCOPED_RETAINED_LOCAL_PRODUCER_PRIOR_CONTRAST",
+  "scicert_revision": "84ead991823713efb880292d3a015b51bf773b94",
+  "scicert_handoff": {
+    "path": "release/pilot-runs/onestrata/producer/cerro-las-lajas-public-r01/local-checkpoint-forward-originals-partial.json",
+    "bytes": 6105,
+    "sha256": "sha256:96d6ff01730e99423b84d213518439c992da32c1bc0faef96bad0a8292f0222d"
+  },
+  "fit_originals": {
+    "request": {
+      "path": "demo/data/cerro-las-lajas/provider_request.json",
+      "bytes": 356,
+      "sha256": "sha256:4a13de594fb9155778b6f16da65a3c8bb8509665bef8080be3bcfb8a5f8efd35"
+    },
+    "metadata": {
+      "path": "demo/data/cerro-las-lajas/provider_metadata.json",
+      "bytes": 4540,
+      "sha256": "sha256:9afbe6e5e104c46644dd13e5e61ea818ef79bf65047f573dfe824f2a8b493a7a"
+    },
+    "fused_export": {
+      "path": "vv/producer/cerro-las-lajas-api-replay/checkpoint-25200/fused-export.json",
+      "bytes": 450331,
+      "sha256": "sha256:4e25f51b09a5c1d8bfcc6f4152e04c71cb6717e0e59294055af69b9577baf6bf"
+    },
+    "local_forward_observation": {
+      "path": "vv/producer/cerro-las-lajas-api-replay/checkpoint-25200/forward-observation.json",
+      "bytes": 836721,
+      "sha256": "sha256:498c94b6d695be8b2e10a260cadb7db9323b0ced9c582f8f48e2c963fa77852f"
+    },
+    "fit_only_endpoint_screen_diagnostic": {
+      "path": "vv/producer/cerro-las-lajas-api-replay/toba2-diagnostics/fit.json",
+      "bytes": 1654818,
+      "sha256": "sha256:8c620062f904da5ccea2f71a9d0ddcd5c415bc658b3c25237c79949d4ae61bf3"
+    }
+  },
+  "source": {
+    "path": "lean/GeoLean/OneStrata/R01/WindowPriorScreen.lean",
+    "bytes": 1531,
+    "sha256": "sha256:5a494da27256fafe4102697087acedc094b431c514fcaf2f60e08a069e243646"
+  },
+  "fixture": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/fixtures/CerroLasLajasWindowPrior.lean",
+    "bytes": 749,
+    "sha256": "sha256:283f790e31109061b1f1c2007ad7500ab09e394db501c5e19e4f2ad0f97420d5"
+  },
+  "compiler": {
+    "path": "toolchain/bin/lean",
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "selected_local_environment_manifest": {
+      "path": "manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "commands": [
+    [
+      "lean",
+      "-o",
+      "WindowPriorScreen.olean",
+      "lean/GeoLean/OneStrata/R01/WindowPriorScreen.lean"
+    ],
+    [
+      "lean",
+      "-o",
+      "CerroLasLajasWindowPrior.olean",
+      "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/fixtures/CerroLasLajasWindowPrior.lean"
+    ]
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "named_axioms": {
+    "GeoLean.OneStrata.R01.WindowPriorScreen.include_center_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.OneStrata.R01.WindowPriorScreen.include_center_eq_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CerroLasLajasWindowPrior.selected_screen_exact_centers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CerroLasLajasWindowPrior.full_domain_window_changes_screen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/cerro-las-lajas-window-prior-evidence.tar.gz",
+    "bytes": 63373,
+    "sha256": "sha256:13060f57f5d92aa42f384b170f5535b348be122642a7ee0a1cb52ef08e875b17"
+  },
+  "members": [
+    {
+      "path": "CerroLasLajasWindowPrior.olean",
+      "bytes": 59208,
+      "sha256": "sha256:b8bb3f5cdee28df0792ff751a9456daa5ca99627ee0d6a35157d1f288b848111"
+    },
+    {
+      "path": "WindowPriorScreen.olean",
+      "bytes": 147208,
+      "sha256": "sha256:4d7e0e9180b2c78275f3539420f0776286dde380fa483fe3e47fdf17b620d5a6"
+    },
+    {
+      "path": "fixture-axioms.log",
+      "bytes": 236,
+      "sha256": "sha256:3ff3858c12bcaf7c6b1e04729b72728abf3a16467c5913b23411d6df5edbea76"
+    },
+    {
+      "path": "method-axioms.log",
+      "bytes": 249,
+      "sha256": "sha256:30b38e6f138627636e14d399a0166240f994f9df7d83efbda8e6ef00e576ccb8"
+    }
+  ],
+  "scope": {
+    "target_position": 1,
+    "retained_grid_size": 7000,
+    "calculation": "The exact mean of the full-domain center and three near-fossil centers is 253.5125 Ma. The three fossil centers alone average 221.35 Ma. The symbolic identity gives a 32.1625 Ma shift. The original local diagnostic retains rounded values separately.",
+    "interpretation": "The full-domain masked window leaves the unary factor neutral and changes the fitted prior. This controlled intervention keeps the row eligible. Literal omission belongs to a distinct branch and did not produce a local eligible target in the retained diagnostic."
+  },
+  "remaining": "The supported installed witness, exact formal candidate and upstream approvals remain open under the registered binding. The locally supplied tensor and prior contrast do not establish historical deployed behavior or a prospective field result."
+}
