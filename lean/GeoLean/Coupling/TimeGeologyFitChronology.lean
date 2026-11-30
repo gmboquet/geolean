@@ -84,9 +84,11 @@ private def reconstruct (request : Request) (files : List Original) :
   GeoLean.Statistics.ChronologyOriginals.reconstructValues (requestWithFits request)
     (originals.map (fun file => (file.pin, file.value))) [] none
 
-private def reconstructBoth (plan : Plan) (requests : Arms Original) (originals : List Original) :
+/-- Reconstruct both selected chronology requests using only their common
+fitted controls, with the original calibrated age-depth model of each arm. -/
+def reconstructFitPair (selected : Arms String) (requests : Arms Original) (originals : List Original) :
     Option (Arms GeoLean.Statistics.ChronologyOriginals.Reconstruction) := do
-  guard (requests.baseline.pin = plan.chronology.baseline ∧ requests.changed.pin = plan.chronology.changed)
+  guard (requests.baseline.pin = selected.baseline ∧ requests.changed.pin = selected.changed)
   let baseline ← readRequest requests.baseline
   let changed ← readRequest requests.changed
   guard (baseline.calibration = changed.calibration ∧ baseline.model ≠ changed.model)
@@ -150,7 +152,7 @@ and exactly reconstructed older and younger age at each retained vertex. -/
 def replay (plan : Plan) (requests : Arms Original) (originals : List Original)
     (received : List (Bool × Arms Projection)) : Option Unit := do
   guard (!received.isEmpty)
-  let fits ← reconstructBoth plan requests originals
+  let fits ← reconstructFitPair plan.chronology requests originals
   for (_, arms) in received do
     checksProjection plan fits.baseline arms.baseline
     checksProjection plan fits.changed arms.changed

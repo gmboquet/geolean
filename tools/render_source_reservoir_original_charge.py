@@ -18,6 +18,7 @@ from tools.render_time_geology_receiver_input import MAX_GENERATED, MAX_STAGED, 
 
 LIMITS = Limits(bytes=4_194_304, depth=32, nodes=250_000, string_chars=8192)
 MODULE = "GeoLean.Coupling.SourceReservoirOriginalCharge"
+FITTED_MODULE = "GeoLean.Coupling.SourceReservoirFittedEvents"
 NAMESPACE = "SourceReservoirOriginalChargeInput"
 LINK = "L-SOURCE-TO-RESERVOIR"
 PROOF_REQUEST = "sha256:bdc876bf695957dbcaf6b980acb14298f8ee1d4c31fa120736bcd47d52145332"
@@ -58,7 +59,7 @@ def _published_roster(manifest, request, mapping, full):
                 raise ValueError(f"Publication map and proof request disagree: {task}")
 
 
-def _originals(manifest, manifest_name, publication_pin, objects):
+def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_events):
     full = manifest_name == PUBLISHED
     if (manifest["format"], manifest["status"]) != PROFILES[manifest_name] or manifest["link_id"] != LINK:
         raise ValueError("Unexpected Source-to-Reservoir publication profile")
@@ -77,7 +78,10 @@ def _originals(manifest, manifest_name, publication_pin, objects):
     if well_protocol is not None:
         held.add(_pin(well_protocol))
     staged, opened = {}, {}
-    source = f"import {MODULE}\nimport GeoLean.Wire.DocumentAssembly\n"
+    source = f"import {MODULE}\n"
+    if fitted_events:
+        source += f"import {FITTED_MODULE}\n"
+    source += "import GeoLean.Wire.DocumentAssembly\n"
     source += ("set_option maxRecDepth 100000\nset_option maxHeartbeats 200000000\n"
                f"namespace {NAMESPACE}\nopen GeoLean.Coupling.TimeGeologyReceiverInput (Original)\nopen {MODULE}\n"
                f'def publicationPin : String := "{publication_pin}"\n')
@@ -132,6 +136,18 @@ def _originals(manifest, manifest_name, publication_pin, objects):
         raise ValueError("Selected finite charge closure aliases held chronology or well data")
 
     _published_roster(manifest, reading(PROOF_REQUEST), reading(MAP), full)
+    fitted_names = []
+    if fitted_events:
+        for arm, chronology in fit.items():
+            document(arm + "Chronology", chronology["request_sha256"])
+        assets = dict.fromkeys(pin for arm in ARMS for pin in (
+            fit[arm]["model_sha256"], fit[arm]["calibration_sha256"],
+            *(control["original_sha256"] for control in fit[arm]["fit_controls"]),
+        ))
+        for index, pin in enumerate(assets):
+            name = f"fittedOriginal{index}"
+            document(name, pin)
+            fitted_names.append(name)
     charge = document("transfer", transfer["request_sha256"], external=True)
     protocol = document("protocol", charge["protocol_sha256"])
     geology = document("geology", charge["time_geology_sha256"])
@@ -204,13 +220,21 @@ def selected : Originals := ⟨transfer, protocol, geology, registration, result
 theorem checkedOriginalCharge : (replay selected).isSome = true := by decide +kernel
 #print axioms checkedOriginalCharge
 #print axioms {MODULE}.allocation_conserves
-end {NAMESPACE}
 """
+    if fitted_events:
+        source += f"""
+def fittedCharge :=
+  {FITTED_MODULE}.replay selected ⟨baselineChronology, changedChronology⟩ [{', '.join(fitted_names)}]
+
+theorem checkedFittedEvents : fittedCharge.isSome = true := by decide +kernel
+#print axioms checkedFittedEvents
+"""
+    source += f"end {NAMESPACE}\n"
     staged["Proof.lean"] = source.encode("utf-8")
     return staged
 
 
-def select_replay_files(directory, manifest_name, publication_pin):
+def select_replay_files(directory, manifest_name, publication_pin, *, fitted_events=False):
     if manifest_name not in PROFILES:
         raise ValueError("Unknown Source-to-Reservoir manifest name")
     root = _open_directory(directory)
@@ -218,7 +242,7 @@ def select_replay_files(directory, manifest_name, publication_pin):
         manifest = decode(_read(root, manifest_name, publication_pin), LIMITS)
         objects = _open_directory("objects", root)
         try:
-            return _originals(manifest, manifest_name, publication_pin, objects)
+            return _originals(manifest, manifest_name, publication_pin, objects, fitted_events=fitted_events)
         finally:
             os.close(objects)
     finally:
@@ -231,8 +255,9 @@ def main():
     parser.add_argument("--publication-sha256", required=True)
     parser.add_argument("--manifest", choices=tuple(PROFILES), required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fitted-events", action="store_true", help="Reconstruct original fit-only event ages and cells.")
     args = parser.parse_args()
-    files = select_replay_files(args.publication, args.manifest, args.publication_sha256)
+    files = select_replay_files(args.publication, args.manifest, args.publication_sha256, fitted_events=args.fitted_events)
     args.output.mkdir()
     for filename, raw in files.items():
         with (args.output / filename).open("xb") as stream:
