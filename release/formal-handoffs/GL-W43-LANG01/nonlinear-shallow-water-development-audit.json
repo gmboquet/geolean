@@ -1,0 +1,117 @@
+{
+  "format": "geolean-shallow-water-flux-development-audit/1",
+  "task": "GL-W43-LANG01-HANDOFF",
+  "status": "DEVELOPMENT_NONLINEAR_FLUX_KERNEL_CHECKED",
+  "scicert_source": {
+    "revision": "6a273c328",
+    "handoff": "release/parallel-runs/PP04/2026-11-23-task-register/W43-LANG01-READY-nonlinear-shallow-water-partial.json",
+    "scicert_validation": "NOT_RUN"
+  },
+  "source": [
+    {
+      "path": "lean/GeoLean/Dynamics/ShallowWaterFlux.lean",
+      "bytes": 7715,
+      "sha256": "sha256:123a9ed2fe00bd4b25db6a3d91b9318dfe40946a83b6d6c24771c73cb8a4885e"
+    },
+    {
+      "path": "tests/lean/accept/ShallowWaterFlux.lean",
+      "bytes": 1817,
+      "sha256": "sha256:092dcc2438f409de855b67fde03cd43053a1fc3b0393581b5ada75641723e2cd"
+    }
+  ],
+  "compiler": {
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "executable": {
+      "path": "toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "export_manifest": {
+      "path": "darwin-arm64-9df586dcc594/manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "candidate_environment_qualified": false
+  },
+  "commands": [
+    "lean -o GeoLean/Dynamics/ShallowWaterFlux.olean lean/GeoLean/Dynamics/ShallowWaterFlux.lean",
+    "lean -o Fixture.olean tests/lean/accept/ShallowWaterFlux.lean"
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "archive": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/nonlinear-shallow-water-development-artifacts.tar.gz",
+    "bytes": 175513,
+    "sha256": "sha256:920eb7ed329d9e699d1eee8d357b8b489ce0b6b640511124fdaf2d264e55e061"
+  },
+  "retained_members": [
+    {
+      "path": "GeoLean/Dynamics/ShallowWaterFlux.olean",
+      "bytes": 472136,
+      "sha256": "sha256:d37360315b7427af47cef5a66e35daa3aec9d8c0c3e57bfe388f5f53b09a5144"
+    },
+    {
+      "path": "Fixture.olean",
+      "bytes": 100864,
+      "sha256": "sha256:402f9af10cd35d48d5b34c5af2ea8a264dc9bd895e07e15c03bd1b1487ca6570"
+    },
+    {
+      "path": "axioms.log",
+      "bytes": 477,
+      "sha256": "sha256:650f1948e42e18a87b0fbe9e93357500f5746a22634738a89d6c801fa60266e7"
+    },
+    {
+      "path": "fixture-axioms.log",
+      "bytes": 341,
+      "sha256": "sha256:130436014a8be02d872860d6a7f6e902c5ef57197c33701005c25159f34e48a5"
+    }
+  ],
+  "axiom_audit": {
+    "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ShallowWaterFluxFixture.reflectedNonuniformBalance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ShallowWaterFluxFixture.balancedForgeryHasTwoLocalErrors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ShallowWaterFluxFixture.reflectedSegmentWaveBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "scope": [
+    "The exact Rusanov reflection has zero through-water flux and retains the separately signed momentum flux.",
+    "The signed balance residuals telescope. The manufactured equal-total alteration has two nonzero local errors even though their sum vanishes.",
+    "The real theorem bounds the characteristic speeds along the complete conservative segment between strictly wet endpoints using one common depth and velocity bound and the squared rational condition."
+  ],
+  "remaining": [
+    "Bind the theorem to the original typed candidate, mesh, installed flux and state bytes under the selected proof environment.",
+    "Prove any required spatial or temporal consistency and intended-use error bounds. Wetting, drying, variable topography and field qualification remain independent scopes."
+  ]
+}
