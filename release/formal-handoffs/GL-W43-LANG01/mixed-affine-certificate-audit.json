@@ -1,0 +1,33 @@
+{
+  "format": "geolean-mixed-affine-feasibility-evidence/1",
+  "scope": "Algebraic certificates for exact normalized clockless affine rows over real coordinates",
+  "files": [
+    {
+      "path": "lean/GeoLean/Statistics/MixedAffineFeasibility.lean",
+      "bytes": 3997,
+      "sha256": "sha256:0a9cc62d4d388cbc4c5b6163107030b56f2177910c9842288e165e0db586216a"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W43-LANG01/fixtures/ClocklessInventoryCertificates.lean",
+      "bytes": 1681,
+      "sha256": "sha256:2189fa4ef3a041450703b4b0bfa2b74951908163489d172e483c26aeb7ee676a"
+    }
+  ],
+  "kernel_fixture": {
+    "result": "checked",
+    "lean_version": "4.24.0",
+    "declarations": [
+      "closed_cap_fits",
+      "wider_strict_cap_fits",
+      "zero_bound_strict_conflict",
+      "negative_bound_closed_conflict",
+      "closed_zero_bound_rejects_certificate"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "remaining": "The candidate-bound SciCert source, kernel receipt and independent original qualification remain on the registered handoff."
+}
