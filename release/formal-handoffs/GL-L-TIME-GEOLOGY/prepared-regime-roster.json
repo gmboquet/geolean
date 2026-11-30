@@ -1,0 +1,131 @@
+{
+  "format": "geolean-time-geology-prepared-regime-roster/1",
+  "task": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+  "continuation": "GL-L-TIME-GEOLOGY-BIND-REQUEST-02",
+  "status": "PREPARED_REGIME_ROSTER_CHECKED_CANDIDATE_OPEN",
+  "scicert": {
+    "draft_revision": "1f3305e39c9ffe6ed299b38e7d799c7800d3808f",
+    "request_task": "PROOF-REQUEST-L-TIME-GEOLOGY",
+    "originals": {
+      "map": {
+        "path": "release/parallel-runs/PP01/2026-11-23-task-register/L-TIME-GEOLOGY-MAP.json",
+        "bytes": 6851,
+        "sha256": "sha256:15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891"
+      },
+      "request": {
+        "path": "release/parallel-runs/PP01/2026-11-23-task-register/PROOF-REQUEST-L-TIME-GEOLOGY.v2.json",
+        "bytes": 12223,
+        "sha256": "sha256:52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4"
+      }
+    }
+  },
+  "source": {
+    "path": "lean/GeoLean/Coupling/TimeGeologyRegimeRoster.lean",
+    "bytes": 3302,
+    "sha256": "sha256:0b17330911e394cfe72e50cbea2e7ba20c2d77684ab7a2d20023d92b7c80de44"
+  },
+  "renderer": {
+    "path": "tools/render_time_geology_regime_roster.py",
+    "bytes": 3011,
+    "sha256": "sha256:d27079da862f06816db2e179a94056dcf31d3d0951e46de8d64ab52b0d0f9eea"
+  },
+  "bundle": {
+    "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/prepared-regime-roster-proof.tar.gz",
+    "bytes": 847067,
+    "sha256": "sha256:2734f7a8c10801826be0aca847e3620fe2e59a82f80edc66041fc706bd15d9c2",
+    "members": {
+      "GeoLean/Coupling/TimeGeologyRegimeRoster.olean": {
+        "path": "GeoLean/Coupling/TimeGeologyRegimeRoster.olean",
+        "bytes": 351824,
+        "sha256": "sha256:06d857bd7379b0e0cf3c00090df93985d02397827c505b7e11c0cac78cf1ea57"
+      },
+      "PreparedRoster.lean": {
+        "path": "PreparedRoster.lean",
+        "bytes": 82869,
+        "sha256": "sha256:188dce24698653625752dff12332fdbedb247d1e4faed1c7f3707cce77683e1a"
+      },
+      "PreparedRoster.olean": {
+        "path": "PreparedRoster.olean",
+        "bytes": 3284024,
+        "sha256": "sha256:8f29e7df77f37290360beee360ddceb84245fd922c621a8fa2ed1248d3910b22"
+      },
+      "proof.log": {
+        "path": "proof.log",
+        "bytes": 393,
+        "sha256": "sha256:a27aec019762e6f4fcbf9ae5abc7a08ada5ee3ec326ee605ee2b06430e53d2f4"
+      }
+    }
+  },
+  "environment": {
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "method_imports": [
+      "GeoLean.Wire.Fields"
+    ],
+    "proof_imports": [
+      "GeoLean.Coupling.TimeGeologyRegimeRoster",
+      "GeoLean.Wire.DocumentAssembly"
+    ]
+  },
+  "observed": {
+    "roles": {
+      "upstream": 1,
+      "downstream": 6
+    },
+    "positive": "The exact prepared originals carry both Reservoir Formation regimes and the corresponding two separate native tasks.",
+    "adverse": "The request with the second Reservoir Formation receipt replaced by a duplicate of the first is rejected.",
+    "axioms_output": [
+      "'TimeGeologyPreparedRoster.originalMapValid' depends on axioms: [propext, Quot.sound]",
+      "'TimeGeologyPreparedRoster.originalRequestValid' depends on axioms: [propext, Quot.sound]",
+      "'TimeGeologyPreparedRoster.exactSourceRoster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TimeGeologyPreparedRoster.collapsedCaseKeyRejected' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "scope": "Prepared role and endpoint identity agreement. Candidate originals, physical support, material balances, acceptance and field decisions remain open."
+  },
+  "reproduction": {
+    "render_argv": [
+      "python3",
+      "tools/render_time_geology_regime_roster.py",
+      "--map",
+      "<scicert>/release/parallel-runs/PP01/2026-11-23-task-register/L-TIME-GEOLOGY-MAP.json",
+      "--map-sha256",
+      "sha256:15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891",
+      "--request",
+      "<scicert>/release/parallel-runs/PP01/2026-11-23-task-register/PROOF-REQUEST-L-TIME-GEOLOGY.v2.json",
+      "--request-sha256",
+      "sha256:52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4",
+      "--output",
+      "<proof-directory>/PreparedRoster.lean"
+    ],
+    "build_argv": [
+      "<lean>",
+      "-o",
+      "<proof-directory>/GeoLean/Coupling/TimeGeologyRegimeRoster.olean",
+      "lean/GeoLean/Coupling/TimeGeologyRegimeRoster.lean"
+    ],
+    "proof_argv": [
+      "<lean>",
+      "-o",
+      "PreparedRoster.olean",
+      "PreparedRoster.lean"
+    ],
+    "imports": "Select the pinned GeoLean and dependency build directories on LEAN_PATH. For the claim command from the proof directory, overlay the built method in a local GeoLean import root with the retained GeoLean dependencies.",
+    "expected": "Exit 0 and the four named reports in observed.axioms_output."
+  },
+  "stand_in": {
+    "role": "Candidate-bound v2 scope and receipt roster before signed native originals arrive.",
+    "fixture_paths": [
+      "release/parallel-runs/PP01/2026-11-23-task-register/L-TIME-GEOLOGY-MAP.json",
+      "release/parallel-runs/PP01/2026-11-23-task-register/PROOF-REQUEST-L-TIME-GEOLOGY.v2.json"
+    ],
+    "producer_task": "L-TIME-GEOLOGY-INPUTS",
+    "producer_owner": "SciCert PP01/PP04 with the seven selected native result owners",
+    "replacement_task": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+    "validation_task": "L-TIME-GEOLOGY-RUN",
+    "remaining": "Publish the exact adopted baseline and changed native inputs for all mapped roles, their signed charter and support originals, and the approved candidate and environment. Replay the candidate handoff before supplying GEOLEAN-IN-L-TIME-GEOLOGY."
+  }
+}
