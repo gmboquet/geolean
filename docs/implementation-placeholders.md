@@ -7,6 +7,13 @@ fixture and interface identities, its exact scoped result, the producer task,
 and the missing original or approval with its responsible owner. Continue
 other available implementation while candidate-specific evidence is pending.
 
+In the local task register, run `python3 tools/work_plan.py show TASK-ID`
+to see the task's acceptance rule and prerequisites. For each fixture, record
+the original role it stands in for, the fixture's repository path and SHA-256,
+and the exact deferred command and expected result. Link the existing task that
+will replace it. Record a task completion only after its own exit evidence is
+satisfied.
+
 Keep candidate `-BIND-REQUEST` and `-HANDOFF` tasks open until their exact
 original inputs, replay environment, audits, and required attestations are
 available. This applies to the outstanding W39 attestations. A checked
