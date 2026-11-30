@@ -69,7 +69,7 @@ def _receiver_pins(manifest):
     return pins
 
 
-def _prepare(manifest, publication_pin, objects):
+def _prepare_fit_selection(manifest, publication_pin, objects):
     if (manifest["format"], manifest["task_id"], manifest["status"]) != (
             PUBLICATION, "L-TIME-GEOLOGY-INPUTS", "ORIGINALS_PUBLISHED_AWAITING_GEOLEAN"):
         raise ValueError("Unrecognized Time-Geology publication")
@@ -131,7 +131,7 @@ theorem receiverFitChronology : checked = some () := by decide +kernel
 end {NAMESPACE}
 """
     files["Proof.lean"] = source.encode("utf-8")
-    return files
+    return files, denied
 
 
 def select_replay_files(directory, publication_pin):
@@ -140,7 +140,8 @@ def select_replay_files(directory, publication_pin):
         manifest = decode(_read(root, MANIFEST, publication_pin), LIMITS)
         objects = _open_directory("objects", root)
         try:
-            return _prepare(manifest, publication_pin, objects)
+            files, _ = _prepare_fit_selection(manifest, publication_pin, objects)
+            return files
         finally:
             os.close(objects)
     finally:

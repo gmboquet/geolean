@@ -18,7 +18,8 @@ _SOURCES = (
         "wire_document_native",
     )),
     *(f"tools/{module}.py" for module in (
-        "approved_publication_replay", "formal_review", "render_time_geology_receiver_input",
+        "approved_publication_replay", "formal_review", "render_time_geology_fit_chronology",
+        "render_time_geology_material_law", "render_time_geology_publication_v2", "render_time_geology_receiver_input",
         "replay_scicert_time_geology_publication",
     )),
 )
