@@ -1,0 +1,95 @@
+{
+  "format": "geolean-reservoir-r01-publication-binding-development/1",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R01-BIND-REQUEST",
+  "status": "COMPARISON_PUBLICATION_CONSUMER_IMPLEMENTED_DEVELOPMENT_INPUT_REOPENED",
+  "sources": [
+    {
+      "path": "geolean/core/reservoir_r01_publication.py",
+      "bytes": 8068,
+      "sha256": "sha256:c130ae30bbc84128532bcb51afd58db12813428356fb086c5c28e044ff18fdda"
+    },
+    {
+      "path": "tools/prepare_scicert_reservoir_r01_publication.py",
+      "bytes": 3318,
+      "sha256": "sha256:eb9c7e6debe7e0d3ccca26dc94d1da8c3b8b6bb1aca61e7e81e7a038f15313e0"
+    },
+    {
+      "path": "tests/test_reservoir_r01_publication.py",
+      "bytes": 6222,
+      "sha256": "sha256:7a35a2a633ebec409bb8ddbf1b4bf2dba966f61c6fd20507d1fba2959fc16981"
+    }
+  ],
+  "upstream": [
+    {
+      "repository": "SciCert",
+      "revision": "aa6ca46630f460cc3996d24d68f5ba55d5d4a7eb",
+      "task": "PILOT-RESERVOIR_FORMATION-R01-WITNESS",
+      "path": "release/pilot-runs/reservoir_formation/delivery/reservoir-r01-geolean-comparison-development.tar.gz",
+      "sha256": "sha256:ef8c3d1ba4770b14eca139b91da8142a0e5ee68f759330d78476af67862fe3f2"
+    },
+    {
+      "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R01/original-maturity-comparison-development-replay.json",
+      "bytes": 6675,
+      "sha256": "sha256:3049a9152f2b735d35a07c21377871ae9f08d68b6f2c6c7fe4ca04ce35e0f4ef"
+    }
+  ],
+  "observed_reopen": {
+    "command": [
+      "python3",
+      "-m",
+      "tools.prepare_scicert_reservoir_r01_publication",
+      "--publication",
+      "<extracted>/publication/reservoir-r01-geolean-inputs.json",
+      "--publication-sha256",
+      "<approved manifest>",
+      "--proof-request-sha256",
+      "<approved request>",
+      "--source-digest",
+      "<approved source>",
+      "--build-digest",
+      "<approved build>",
+      "--registry-digest",
+      "<approved registry>",
+      "--trust-sha256",
+      "<approved snapshot>",
+      "--proof-output",
+      "<new proof directory>"
+    ],
+    "publication_sha256": "sha256:6b457e959299aca0a467a5c1785bdb4593af0acfbc2cb67b63e04819a6013e4b",
+    "proof_request_sha256": "sha256:167626bdf38053557cd48a902364aa757a3ece7386abeb9ee0379dc9f19bb847",
+    "result_sha256": "sha256:748a36497b86c83c0a08d1a21a45724052b54362530d9c8ccb1afd101aa11e51",
+    "staged_lean_source_sha256": "sha256:13b0e974f8ac5cf182fcc3f20d1c1f85b0b7347207ca663d7a05ad680ca048e2",
+    "preparation_sha256": "sha256:5bc33323c3e4c78f53905ff16cd1122e12e599cefda8239a308be5cdbb27a681",
+    "opened_scientific_originals": 11,
+    "unopened_protected_sha256s": [
+      "sha256:9afeda5361d1b71818893e104da017f547d06b3e344aad601388ca59e5c6afcf"
+    ],
+    "conditional_decision": "WITHIN_TOLERANCE",
+    "scope": "GeoLean reopened the retained development archive only, checked its historical and portable selection and review relation, and staged byte-identical comparison proof source. This does not run the SciCert publisher, execute Lean or confer adopted candidate authority."
+  },
+  "controls": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_reservoir_r01_publication.py",
+      "-v"
+    ],
+    "passed": 4,
+    "scopes": [
+      "closed object roster",
+      "resealed changed review",
+      "restricted assay before object reads",
+      "archive CLI proof staging and refusal of a withheld extra file"
+    ]
+  },
+  "remaining": [
+    "Supply the adopted candidate execution, original issue and custody, independently released reference and compatible original W38, W48 and W51 handoffs.",
+    "Prove the dated rate, exposure, fit-support and forecast derivation and run the selected candidate proof with its named audits.",
+    "Publish the accepted formal return for GEOLEAN-IN-PILOT-RESERVOIR_FORMATION-R01."
+  ]
+}
