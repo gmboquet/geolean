@@ -25,7 +25,7 @@ _SOURCES = (
 _MAIN = b"from tools.replay_scicert_oil_publication import main\nraise SystemExit(main())\n"
 
 
-def package(project, output, python):
+def package(project, output, python, *, sources=_SOURCES, entrypoint=_MAIN):
     """Write the selected source closure without its build path or timestamps."""
     interpreter = str(python)
     if (not python.is_absolute() or not interpreter.isascii() or any(ch.isspace() for ch in interpreter)
@@ -36,8 +36,8 @@ def package(project, output, python):
         raise ValueError("Python executable path exceeds the portable shebang limit")
     data = BytesIO(prefix)
     data.seek(0, os.SEEK_END)
-    sources = {name: (project / name).read_bytes() for name in _SOURCES}
-    entries = {"__main__.py": _MAIN, "tools/__init__.py": b"", **sources}
+    entries = {"__main__.py": entrypoint, "tools/__init__.py": b"",
+               **{name: (project / name).read_bytes() for name in sources}}
     with ZipFile(data, "w", compression=ZIP_STORED) as archive:
         for name, raw in sorted(entries.items()):
             member = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
