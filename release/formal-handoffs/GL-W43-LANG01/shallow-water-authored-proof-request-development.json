@@ -1,0 +1,76 @@
+{
+  "format": "geolean-scoped-development-replay/1",
+  "task": "GL-W43-LANG01-HANDOFF",
+  "status": "EXACT_SCOPED_SOURCE_REPORT_REQUEST_BOUND",
+  "scicert_request_source_revision": "f1f2dc609",
+  "predecessor": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/nonlinear-shallow-water-authored-source-development-audit.json",
+    "bytes": 34108,
+    "sha256": "sha256:cd7404df803f1367e492c9570846bb78469c4f00a7b34599826e75aec041496a"
+  },
+  "source": [
+    {
+      "path": "tools/render_scicert_shallow_water_input.py",
+      "bytes": 12234,
+      "sha256": "sha256:0d1170043923c3e67d98e797c56aae230f1bc0fa15879c9d788b363d802c26b8"
+    },
+    {
+      "path": "tests/test_shallow_water_prepared_source.py",
+      "bytes": 5321,
+      "sha256": "sha256:1d65bbd3294cee4af6483892de37ff2840b709e37f1e53e28fe5107092e9f0e0"
+    }
+  ],
+  "request_format": "scicert-w43-shallow-water-source-report-proof-request/1",
+  "development_selection": {
+    "publication_sha256": "sha256:0a747c2fa549d49da44f604911720f287e8987b0afe21ca1ce1278c62c593b99",
+    "request_sha256": "sha256:ede9453fa2a9800e9170fcd905aa0b6cbc2ad11b6879d6555c55ed63e87c9dbe",
+    "rendered_proof_source_sha256": "sha256:f8ac56c89178ad2b2443aa9d188348bef1ec4d5918ac696576749f029dad7812",
+    "audits": [
+      "W43ShallowWaterOriginalInput.originalShallowWaterSourceReport",
+      "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero",
+      "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed",
+      "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals",
+      "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound"
+    ]
+  },
+  "commands": {
+    "render": [
+      "python3",
+      "-B",
+      "-m",
+      "tools.render_scicert_shallow_water_input",
+      "--prepared-request",
+      "<selected-request>",
+      "--prepared-request-sha256",
+      "<request-pin>",
+      "--publication",
+      "<selected-publication>",
+      "--publication-sha256",
+      "<publication-pin>",
+      "--output",
+      "Proof.lean"
+    ],
+    "controls": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_shallow_water_prepared_source.py"
+    ]
+  },
+  "observed": "The two GeoLean controls passed. CLI and direct prepared ingress reproduced the earlier kernel-checked development source byte for byte. Changed statement text with corrected hashes, source role substitution, and a report-only request refused before the objects opened.",
+  "remaining": [
+    "Obtain the genuine installed SciCert original publication and exact prepared request, then replay the named source and four flux audits in the selected verified environment.",
+    "Candidate approval, matched independent scientific evidence and the wider W43 physical language obligations remain assigned to their registered tasks."
+  ],
+  "replacement": [
+    "GEOLEAN-IN-W43-LANG01",
+    "W43-LANG01-T01-RUN",
+    "W43-LANG01-T02-RUN",
+    "W43-LANG01-T03-RUN"
+  ]
+}

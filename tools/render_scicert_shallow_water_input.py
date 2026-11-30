@@ -20,6 +20,9 @@ MODULE = "GeoLean.Dynamics.ShallowWaterOriginals"
 NAMESPACE = "W43ShallowWaterOriginalInput"
 FLUX_MODULE = "GeoLean.Dynamics.ShallowWaterFlux"
 PUBLICATION = "scicert-physical-shallow-water-originals/1"
+FORMAL_REQUEST = "scicert-w43-shallow-water-source-report-proof-request/1"
+FORMAL_STATEMENT = "scicert-w43-shallow-water-source-report-statement/1"
+DECLARATION = NAMESPACE + ".originalShallowWaterSourceReport"
 PROFILE = "cartesian-fully-wet-shallow-water-rusanov/v1"
 INPUTS = ("source", "model", "request", "mesh", "witness")
 EXPECTATIONS = {
@@ -88,9 +91,7 @@ theorem {name} :
     return result
 
 
-def render_publication(path, publication_pin, expectation="exact-report"):
-    """Select the exact six-role SciCert publication and replay its report."""
-    require(expectation in ("exact-report", "source-report"), _CODE + "_EXPECTATION")
+def _publication(path, publication_pin):
     path = Path(path)
     root = path.parent.resolve(strict=True)
     raw = read_original(root / path.name, _ARCHIVE_LIMITS.bytes, _CODE)
@@ -105,6 +106,11 @@ def render_publication(path, publication_pin, expectation="exact-report"):
     roles = manifest["roles"]
     require(type(roles) is dict and set(roles) == {*INPUTS, "report"}
             and type(manifest["files"]) is dict, _CODE + "_ROLE")
+    return root, manifest
+
+
+def _render_publication(root, manifest, expectation):
+    roles = manifest["roles"]
     originals, pins, closure = {}, {}, {}
     for role, selected in roles.items():
         require(type(selected) is dict and set(selected) == {"path", "sha256", "bytes"}, _CODE + "_ROLE", role)
@@ -130,6 +136,45 @@ def render_publication(path, publication_pin, expectation="exact-report"):
     return render(originals, pins, expectation)
 
 
+def render_publication(path, publication_pin, expectation="exact-report"):
+    """Select the exact six-role SciCert publication and replay its report."""
+    require(expectation in ("exact-report", "source-report"), _CODE + "_EXPECTATION")
+    root, manifest = _publication(path, publication_pin)
+    return _render_publication(root, manifest, expectation)
+
+
+def render_prepared_request(path, request_pin, publication, publication_pin):
+    """Use SciCert's exact source-report request only with the selected six originals."""
+    code = _CODE + "_PREPARED_REQUEST"
+    path = Path(path)
+    raw = read_original(path.parent.resolve(strict=True) / path.name, _ARCHIVE_LIMITS.bytes, code)
+    require(raw_digest(raw) == request_pin and request_pin != publication_pin, code)
+    request = decode(raw, _ARCHIVE_LIMITS)
+    require(type(request) is dict and canonical(request, _ARCHIVE_LIMITS) == raw
+            and Path(publication).name == "shallow-water-originals.json", code)
+    root, manifest = _publication(publication, publication_pin)
+    roles = manifest["roles"]
+    require(all(type(entry) is dict and set(entry) == {"path", "sha256", "bytes"}
+                and type(entry["sha256"]) is str and _PIN.fullmatch(entry["sha256"]) for entry in roles.values()), code)
+    statement = {
+        "format": FORMAL_STATEMENT, "declaration": DECLARATION, "publication_sha256": publication_pin,
+        "profile": PROFILE, "model": manifest["model"], "physical_model_digest": manifest["model_digest"],
+        "local_decision": manifest["status"], "original_sha256": {role: entry["sha256"] for role, entry in roles.items()},
+        "condition": "The admitted closed SI source matches the typed model and the finite-volume calculation matches the original report.",
+    }
+    expected = {
+        "format": FORMAL_REQUEST, "task_id": "GL-W43-LANG01-HANDOFF", "status": "EXACT_SOURCE_REPORT_INPUTS_SELECTED",
+        "publication_sha256": publication_pin, "originals": roles,
+        "statement": statement, "statement_sha256": raw_digest(canonical(statement, _ARCHIVE_LIMITS)),
+        "replay": {"renderer": "tools/render_scicert_shallow_water_input.py", "expectation": "source-report",
+                   "required_named_axiom_audits": [DECLARATION, *(FLUX_MODULE + "." + lemma for lemma in AUDITS)]},
+        "native_proof_established": False, "continuous_dynamics_enclosure_established": False,
+        "field_qualification_established": False,
+    }
+    require(raw == canonical(expected, _ARCHIVE_LIMITS), code)
+    return _render_publication(root, manifest, "source-report")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in (*INPUTS, "report"):
@@ -137,17 +182,26 @@ def main(argv=None):
         parser.add_argument("--" + name + "-sha256")
     parser.add_argument("--publication", type=Path)
     parser.add_argument("--publication-sha256")
-    parser.add_argument("--expect", choices=EXPECTATIONS, default="exact-report")
+    parser.add_argument("--prepared-request", type=Path)
+    parser.add_argument("--prepared-request-sha256")
+    parser.add_argument("--expect", choices=EXPECTATIONS)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         require((args.publication is None) == (args.publication_sha256 is None), _CODE + "_ROLE")
+        require((args.prepared_request is None) == (args.prepared_request_sha256 is None), _CODE + "_ROLE")
         selected = {role: (getattr(args, role), getattr(args, role + "_sha256")) for role in (*INPUTS, "report")}
-        if args.publication is not None:
+        expectation = args.expect or "exact-report"
+        if args.prepared_request is not None:
+            require(args.publication is not None and args.expect in (None, "source-report")
+                    and all(pair == (None, None) for pair in selected.values()), _CODE + "_ROLE")
+            proof = render_prepared_request(args.prepared_request, args.prepared_request_sha256,
+                                            args.publication, args.publication_sha256)
+        elif args.publication is not None:
             require(all(pair == (None, None) for pair in selected.values()), _CODE + "_ROLE")
-            proof = render_publication(args.publication, args.publication_sha256, args.expect)
+            proof = render_publication(args.publication, args.publication_sha256, expectation)
         else:
-            roles = INPUTS if args.expect == "refused-input" else (*INPUTS, "report")
+            roles = INPUTS if expectation == "refused-input" else (*INPUTS, "report")
             require(all((role in roles) == (path is not None) == (pin is not None)
                         for role, (path, pin) in selected.items()), _CODE + "_ROLE")
             originals, pins = {}, {}
@@ -155,7 +209,7 @@ def main(argv=None):
                 path, pins[role] = selected[role]
                 path = path.parent.resolve(strict=True) / path.name
                 originals[role] = read_original(path, _limits(role).bytes, _CODE)
-            proof = render(originals, pins, args.expect)
+            proof = render(originals, pins, expectation)
         with args.output.open("xb") as stream:
             stream.write(proof)
     except (OSError, ValueError, VerificationError) as error:
