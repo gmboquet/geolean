@@ -1,0 +1,656 @@
+{
+  "format": "geolean-time-geology-fit-chronology-development/1",
+  "task": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+  "continuation": "GL-L-TIME-GEOLOGY-BIND-REQUEST-02",
+  "status": "DEVELOPMENT_ORIGINAL_FIT_CHRONOLOGIES_REPLAYED_CANDIDATE_OPEN",
+  "source": {
+    "path": "lean/GeoLean/Coupling/TimeGeologyFitChronology.lean",
+    "bytes": 7877,
+    "sha256": "sha256:59fe3866cd9d93fc97e6806da18d35fdabb38db04473b263a48ebc8edb22ddb1"
+  },
+  "renderer": {
+    "path": "tools/render_time_geology_fit_chronology.py",
+    "bytes": 7625,
+    "sha256": "sha256:1f1f43a86e5f504dd09393b29a36b1fa95a5e8464e5ec72510b370e57923e386"
+  },
+  "scicert_publication_source_revision": "de91690adc200bad30136469bb475e526024a7bc",
+  "dependencies": {
+    "receiver_replay_revision": "ff1c8f6dff608edbf75727db0cd697f5e0e26dd6",
+    "methods": [
+      {
+        "path": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+        "bytes": 37184,
+        "sha256": "sha256:3627dd99cd602749e0428bfe207e836aa49a73a68a38f67257f0cfb1f52f0187"
+      },
+      {
+        "path": "lean/GeoLean/UQ/AffinePolygonMoments.lean",
+        "bytes": 14654,
+        "sha256": "sha256:72dad5827072157bc1b957bf0d470edcde8b355fdfcdb92880b7d0e02cd0d429"
+      }
+    ],
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "artifacts": {
+    "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/fit-chronology-development-artifacts.tar.gz",
+    "bytes": 340316,
+    "sha256": "sha256:1ef8b00d96b97f481f936d9b7fd1c6fb3bbf33418f13d58f3bdb1fdc83406beb",
+    "members": {
+      "GeoLean/Coupling/TimeGeologyFitChronology.olean": {
+        "bytes": 623888,
+        "sha256": "sha256:b28330733cd717f79e95476d059fc2eb00f73f9967a2f22ef204434a35e00051"
+      },
+      "positive/publication/objects/033dbbd888075fca1cc4b915d114bc961108d4f33b77c803c4ba1dc07617dc5b": {
+        "bytes": 192,
+        "sha256": "sha256:033dbbd888075fca1cc4b915d114bc961108d4f33b77c803c4ba1dc07617dc5b"
+      },
+      "positive/publication/objects/0b24f46747e67242263a770ed7d042daa3d93bafe7702237d51ce78ed58a91ba": {
+        "bytes": 2623,
+        "sha256": "sha256:0b24f46747e67242263a770ed7d042daa3d93bafe7702237d51ce78ed58a91ba"
+      },
+      "positive/publication/objects/0dffa691e7ba3d4f7bd5df754f7228e60b22aa59498af8f161bfb123078b3a0a": {
+        "bytes": 2600,
+        "sha256": "sha256:0dffa691e7ba3d4f7bd5df754f7228e60b22aa59498af8f161bfb123078b3a0a"
+      },
+      "positive/publication/objects/0f6f225b7e550f0e043b28bf32c026a41040b3f269278130945bd8eb1d7254a4": {
+        "bytes": 2639,
+        "sha256": "sha256:0f6f225b7e550f0e043b28bf32c026a41040b3f269278130945bd8eb1d7254a4"
+      },
+      "positive/publication/objects/15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891": {
+        "bytes": 6851,
+        "sha256": "sha256:15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891"
+      },
+      "positive/publication/objects/353b059c97ca6e67d5fe92010a6e4240957d0ba6c08ab775591e53ba715fdf4c": {
+        "bytes": 950,
+        "sha256": "sha256:353b059c97ca6e67d5fe92010a6e4240957d0ba6c08ab775591e53ba715fdf4c"
+      },
+      "positive/publication/objects/39148451950e6b18a5d0bdc73348436e11f257aa8be071fa86ce4e4e5d7cd6ca": {
+        "bytes": 658,
+        "sha256": "sha256:39148451950e6b18a5d0bdc73348436e11f257aa8be071fa86ce4e4e5d7cd6ca"
+      },
+      "positive/publication/objects/41c615a4f9f288d19d65f858e99183fd913015b60073b1bd0018ae7cb95e1ad9": {
+        "bytes": 4218,
+        "sha256": "sha256:41c615a4f9f288d19d65f858e99183fd913015b60073b1bd0018ae7cb95e1ad9"
+      },
+      "positive/publication/objects/48e32314f08d57e92ff09d5f98331eb5b992264b556016febfc62f44b7ba7c90": {
+        "bytes": 2621,
+        "sha256": "sha256:48e32314f08d57e92ff09d5f98331eb5b992264b556016febfc62f44b7ba7c90"
+      },
+      "positive/publication/objects/4fe7570e7eabdb33a279feecb74440d670adfb0cf9c9d4ad917347d4fc23acac": {
+        "bytes": 658,
+        "sha256": "sha256:4fe7570e7eabdb33a279feecb74440d670adfb0cf9c9d4ad917347d4fc23acac"
+      },
+      "positive/publication/objects/52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4": {
+        "bytes": 12223,
+        "sha256": "sha256:52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4"
+      },
+      "positive/publication/objects/5db0f1ff0f06b5d86c86b4bb256a8cfd9dd89e2580b2e8c73bde2947013a3e3f": {
+        "bytes": 2600,
+        "sha256": "sha256:5db0f1ff0f06b5d86c86b4bb256a8cfd9dd89e2580b2e8c73bde2947013a3e3f"
+      },
+      "positive/publication/objects/747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1": {
+        "bytes": 84,
+        "sha256": "sha256:747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1"
+      },
+      "positive/publication/objects/75c14fe95e12c442503f62030b04d35f825d85b333c068055e3b97abccf35dde": {
+        "bytes": 4218,
+        "sha256": "sha256:75c14fe95e12c442503f62030b04d35f825d85b333c068055e3b97abccf35dde"
+      },
+      "positive/publication/objects/78de5c2089677e856455c5f82435927678f1b0ea1872d28b563d030cec6f6451": {
+        "bytes": 2623,
+        "sha256": "sha256:78de5c2089677e856455c5f82435927678f1b0ea1872d28b563d030cec6f6451"
+      },
+      "positive/publication/objects/7b04a16833bf323612681a6ad77502bc265e2c328f4f809c5bc25058ea06dcaf": {
+        "bytes": 2128,
+        "sha256": "sha256:7b04a16833bf323612681a6ad77502bc265e2c328f4f809c5bc25058ea06dcaf"
+      },
+      "positive/publication/objects/7b60a328fcc1f47cafc71aea45f12cac1f96c1d4e56ec8ee34e13bcbb3e40514": {
+        "bytes": 4216,
+        "sha256": "sha256:7b60a328fcc1f47cafc71aea45f12cac1f96c1d4e56ec8ee34e13bcbb3e40514"
+      },
+      "positive/publication/objects/8fe40d33dddfd0ee6879045bc2bea411ab9b48c1b779784f36ba995fe4aaac9b": {
+        "bytes": 4220,
+        "sha256": "sha256:8fe40d33dddfd0ee6879045bc2bea411ab9b48c1b779784f36ba995fe4aaac9b"
+      },
+      "positive/publication/objects/9b8be76d4056f4509aaaafead59e31e2e594e96edcc95424d4411b8341e307a3": {
+        "bytes": 2621,
+        "sha256": "sha256:9b8be76d4056f4509aaaafead59e31e2e594e96edcc95424d4411b8341e307a3"
+      },
+      "positive/publication/objects/a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb": {
+        "bytes": 113,
+        "sha256": "sha256:a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb"
+      },
+      "positive/publication/objects/a89961c63cf577e297f5e9efbbbc47c9155cc14567446041b60145eb9aefbda1": {
+        "bytes": 823,
+        "sha256": "sha256:a89961c63cf577e297f5e9efbbbc47c9155cc14567446041b60145eb9aefbda1"
+      },
+      "positive/publication/objects/aa762b8f9c9c0901a2f512078fa6f12c8592652fa60baba7be40365cd3a30bed": {
+        "bytes": 230,
+        "sha256": "sha256:aa762b8f9c9c0901a2f512078fa6f12c8592652fa60baba7be40365cd3a30bed"
+      },
+      "positive/publication/objects/c26d9e64ef4d7b1a70c30983057d2f08e8a96cfb53b80c717532deb2fcbbe262": {
+        "bytes": 2639,
+        "sha256": "sha256:c26d9e64ef4d7b1a70c30983057d2f08e8a96cfb53b80c717532deb2fcbbe262"
+      },
+      "positive/publication/objects/e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991": {
+        "bytes": 114,
+        "sha256": "sha256:e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991"
+      },
+      "positive/publication/objects/f163266596652e0555c6ea6831fc983562d3e791b86de12a0d624624b312ec48": {
+        "bytes": 933,
+        "sha256": "sha256:f163266596652e0555c6ea6831fc983562d3e791b86de12a0d624624b312ec48"
+      },
+      "positive/publication/objects/f1c4179f57a36a7e2f2faf3798a4b54dd59d832eb992f27c86c90ae603483c54": {
+        "bytes": 1048,
+        "sha256": "sha256:f1c4179f57a36a7e2f2faf3798a4b54dd59d832eb992f27c86c90ae603483c54"
+      },
+      "positive/publication/objects/f223d79496e78212dc10606ff0c316ab0af111e66076db77db63e2fafba0adc5": {
+        "bytes": 932,
+        "sha256": "sha256:f223d79496e78212dc10606ff0c316ab0af111e66076db77db63e2fafba0adc5"
+      },
+      "positive/publication/objects/fbe073c314f9b47205d103cff048a99bc927a32c9b2dfef925463459c8d1e8e5": {
+        "bytes": 932,
+        "sha256": "sha256:fbe073c314f9b47205d103cff048a99bc927a32c9b2dfef925463459c8d1e8e5"
+      },
+      "positive/publication/time-geology-originals.json": {
+        "bytes": 13445,
+        "sha256": "sha256:94946e217531aeeacd875ba7328a492690c06ca7a8d7da1c50439d42bead9aab"
+      },
+      "positive/Proof.lean": {
+        "bytes": 344770,
+        "sha256": "sha256:b0bcc504997e41b74c0e804b6699a736e19549821806ac70df35e81b25b00b59"
+      },
+      "positive/proof.log": {
+        "bytes": 558,
+        "sha256": "sha256:b0ae2553057421a03f5bcd0649bc470846fc7a37e977de0eee1da937e4ae122c"
+      },
+      "lost-fit-endpoint/publication/objects/033dbbd888075fca1cc4b915d114bc961108d4f33b77c803c4ba1dc07617dc5b": {
+        "bytes": 192,
+        "sha256": "sha256:033dbbd888075fca1cc4b915d114bc961108d4f33b77c803c4ba1dc07617dc5b"
+      },
+      "lost-fit-endpoint/publication/objects/03788ec0a00b54a6b75a4d21385318b832b26d010bd7b2b04f54855cdf238329": {
+        "bytes": 2621,
+        "sha256": "sha256:03788ec0a00b54a6b75a4d21385318b832b26d010bd7b2b04f54855cdf238329"
+      },
+      "lost-fit-endpoint/publication/objects/0f6f225b7e550f0e043b28bf32c026a41040b3f269278130945bd8eb1d7254a4": {
+        "bytes": 2639,
+        "sha256": "sha256:0f6f225b7e550f0e043b28bf32c026a41040b3f269278130945bd8eb1d7254a4"
+      },
+      "lost-fit-endpoint/publication/objects/15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891": {
+        "bytes": 6851,
+        "sha256": "sha256:15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891"
+      },
+      "lost-fit-endpoint/publication/objects/353b059c97ca6e67d5fe92010a6e4240957d0ba6c08ab775591e53ba715fdf4c": {
+        "bytes": 950,
+        "sha256": "sha256:353b059c97ca6e67d5fe92010a6e4240957d0ba6c08ab775591e53ba715fdf4c"
+      },
+      "lost-fit-endpoint/publication/objects/39148451950e6b18a5d0bdc73348436e11f257aa8be071fa86ce4e4e5d7cd6ca": {
+        "bytes": 658,
+        "sha256": "sha256:39148451950e6b18a5d0bdc73348436e11f257aa8be071fa86ce4e4e5d7cd6ca"
+      },
+      "lost-fit-endpoint/publication/objects/40aa36eb46a5b0023eea87c2e5c3b2c045a2c807eac9153cc0bd55db5342221f": {
+        "bytes": 1048,
+        "sha256": "sha256:40aa36eb46a5b0023eea87c2e5c3b2c045a2c807eac9153cc0bd55db5342221f"
+      },
+      "lost-fit-endpoint/publication/objects/41c615a4f9f288d19d65f858e99183fd913015b60073b1bd0018ae7cb95e1ad9": {
+        "bytes": 4218,
+        "sha256": "sha256:41c615a4f9f288d19d65f858e99183fd913015b60073b1bd0018ae7cb95e1ad9"
+      },
+      "lost-fit-endpoint/publication/objects/4fe7570e7eabdb33a279feecb74440d670adfb0cf9c9d4ad917347d4fc23acac": {
+        "bytes": 658,
+        "sha256": "sha256:4fe7570e7eabdb33a279feecb74440d670adfb0cf9c9d4ad917347d4fc23acac"
+      },
+      "lost-fit-endpoint/publication/objects/52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4": {
+        "bytes": 12223,
+        "sha256": "sha256:52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4"
+      },
+      "lost-fit-endpoint/publication/objects/55afe83983063883b8bb77dfbf6fb6013fa5854b7cfa8eb24c6e3eb32608bbcf": {
+        "bytes": 2600,
+        "sha256": "sha256:55afe83983063883b8bb77dfbf6fb6013fa5854b7cfa8eb24c6e3eb32608bbcf"
+      },
+      "lost-fit-endpoint/publication/objects/5877c93f49a316e4f366c1ee46c8024dcd97b11e79e0581e272852f489fa503a": {
+        "bytes": 2623,
+        "sha256": "sha256:5877c93f49a316e4f366c1ee46c8024dcd97b11e79e0581e272852f489fa503a"
+      },
+      "lost-fit-endpoint/publication/objects/5db0f1ff0f06b5d86c86b4bb256a8cfd9dd89e2580b2e8c73bde2947013a3e3f": {
+        "bytes": 2600,
+        "sha256": "sha256:5db0f1ff0f06b5d86c86b4bb256a8cfd9dd89e2580b2e8c73bde2947013a3e3f"
+      },
+      "lost-fit-endpoint/publication/objects/727e9ae27e086d247b9b5a30742fed5113cf4c621da289a77383f6b9ee224629": {
+        "bytes": 4220,
+        "sha256": "sha256:727e9ae27e086d247b9b5a30742fed5113cf4c621da289a77383f6b9ee224629"
+      },
+      "lost-fit-endpoint/publication/objects/747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1": {
+        "bytes": 84,
+        "sha256": "sha256:747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1"
+      },
+      "lost-fit-endpoint/publication/objects/78de5c2089677e856455c5f82435927678f1b0ea1872d28b563d030cec6f6451": {
+        "bytes": 2623,
+        "sha256": "sha256:78de5c2089677e856455c5f82435927678f1b0ea1872d28b563d030cec6f6451"
+      },
+      "lost-fit-endpoint/publication/objects/7b60a328fcc1f47cafc71aea45f12cac1f96c1d4e56ec8ee34e13bcbb3e40514": {
+        "bytes": 4216,
+        "sha256": "sha256:7b60a328fcc1f47cafc71aea45f12cac1f96c1d4e56ec8ee34e13bcbb3e40514"
+      },
+      "lost-fit-endpoint/publication/objects/9b8be76d4056f4509aaaafead59e31e2e594e96edcc95424d4411b8341e307a3": {
+        "bytes": 2621,
+        "sha256": "sha256:9b8be76d4056f4509aaaafead59e31e2e594e96edcc95424d4411b8341e307a3"
+      },
+      "lost-fit-endpoint/publication/objects/a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb": {
+        "bytes": 113,
+        "sha256": "sha256:a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb"
+      },
+      "lost-fit-endpoint/publication/objects/a89961c63cf577e297f5e9efbbbc47c9155cc14567446041b60145eb9aefbda1": {
+        "bytes": 823,
+        "sha256": "sha256:a89961c63cf577e297f5e9efbbbc47c9155cc14567446041b60145eb9aefbda1"
+      },
+      "lost-fit-endpoint/publication/objects/aa762b8f9c9c0901a2f512078fa6f12c8592652fa60baba7be40365cd3a30bed": {
+        "bytes": 230,
+        "sha256": "sha256:aa762b8f9c9c0901a2f512078fa6f12c8592652fa60baba7be40365cd3a30bed"
+      },
+      "lost-fit-endpoint/publication/objects/b69e4c720199297ff3a210ce7dde6c9a93ebcc450bcfc54bd3bd0705721d0a73": {
+        "bytes": 2128,
+        "sha256": "sha256:b69e4c720199297ff3a210ce7dde6c9a93ebcc450bcfc54bd3bd0705721d0a73"
+      },
+      "lost-fit-endpoint/publication/objects/c8e1e9d5b112b5cb8c7136760cbb9b83769b81d0b09b6a2fa881a24a5901e042": {
+        "bytes": 2639,
+        "sha256": "sha256:c8e1e9d5b112b5cb8c7136760cbb9b83769b81d0b09b6a2fa881a24a5901e042"
+      },
+      "lost-fit-endpoint/publication/objects/e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991": {
+        "bytes": 114,
+        "sha256": "sha256:e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991"
+      },
+      "lost-fit-endpoint/publication/objects/f163266596652e0555c6ea6831fc983562d3e791b86de12a0d624624b312ec48": {
+        "bytes": 933,
+        "sha256": "sha256:f163266596652e0555c6ea6831fc983562d3e791b86de12a0d624624b312ec48"
+      },
+      "lost-fit-endpoint/publication/objects/f223d79496e78212dc10606ff0c316ab0af111e66076db77db63e2fafba0adc5": {
+        "bytes": 932,
+        "sha256": "sha256:f223d79496e78212dc10606ff0c316ab0af111e66076db77db63e2fafba0adc5"
+      },
+      "lost-fit-endpoint/publication/objects/f7c1b94e748b513bc8594140a474ad2228baf802a58a9ff301328749c8042ae2": {
+        "bytes": 4222,
+        "sha256": "sha256:f7c1b94e748b513bc8594140a474ad2228baf802a58a9ff301328749c8042ae2"
+      },
+      "lost-fit-endpoint/publication/objects/fbe073c314f9b47205d103cff048a99bc927a32c9b2dfef925463459c8d1e8e5": {
+        "bytes": 932,
+        "sha256": "sha256:fbe073c314f9b47205d103cff048a99bc927a32c9b2dfef925463459c8d1e8e5"
+      },
+      "lost-fit-endpoint/publication/time-geology-originals.json": {
+        "bytes": 13445,
+        "sha256": "sha256:4f2db998ae61fe245cbacd56925901e8d0c294bbdece4c04a8a140b1bf7d4d89"
+      },
+      "lost-fit-endpoint/Proof.lean": {
+        "bytes": 345182,
+        "sha256": "sha256:f933b872a9d5fd6a0ba40b7f2ed05652352c0325e551407a3d667958cbb4c05e"
+      },
+      "lost-fit-endpoint/proof.log": {
+        "bytes": 565,
+        "sha256": "sha256:bfecafffc3ebd45ad83f933026f6f833ccc771aa3a483aaf0b1201b443a5e17a"
+      },
+      "shifted-event-ages/publication/objects/033dbbd888075fca1cc4b915d114bc961108d4f33b77c803c4ba1dc07617dc5b": {
+        "bytes": 192,
+        "sha256": "sha256:033dbbd888075fca1cc4b915d114bc961108d4f33b77c803c4ba1dc07617dc5b"
+      },
+      "shifted-event-ages/publication/objects/0467a948fdb00e0065dc0dbe6776680c9dc9e472b2d2cdd731cead216b446584": {
+        "bytes": 2600,
+        "sha256": "sha256:0467a948fdb00e0065dc0dbe6776680c9dc9e472b2d2cdd731cead216b446584"
+      },
+      "shifted-event-ages/publication/objects/05bc4bf7cc487dd1f58f6601d878c7be4262e6902098078568d36d2f999fd0f6": {
+        "bytes": 4218,
+        "sha256": "sha256:05bc4bf7cc487dd1f58f6601d878c7be4262e6902098078568d36d2f999fd0f6"
+      },
+      "shifted-event-ages/publication/objects/0f6f225b7e550f0e043b28bf32c026a41040b3f269278130945bd8eb1d7254a4": {
+        "bytes": 2639,
+        "sha256": "sha256:0f6f225b7e550f0e043b28bf32c026a41040b3f269278130945bd8eb1d7254a4"
+      },
+      "shifted-event-ages/publication/objects/15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891": {
+        "bytes": 6851,
+        "sha256": "sha256:15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891"
+      },
+      "shifted-event-ages/publication/objects/353b059c97ca6e67d5fe92010a6e4240957d0ba6c08ab775591e53ba715fdf4c": {
+        "bytes": 950,
+        "sha256": "sha256:353b059c97ca6e67d5fe92010a6e4240957d0ba6c08ab775591e53ba715fdf4c"
+      },
+      "shifted-event-ages/publication/objects/39148451950e6b18a5d0bdc73348436e11f257aa8be071fa86ce4e4e5d7cd6ca": {
+        "bytes": 658,
+        "sha256": "sha256:39148451950e6b18a5d0bdc73348436e11f257aa8be071fa86ce4e4e5d7cd6ca"
+      },
+      "shifted-event-ages/publication/objects/41c615a4f9f288d19d65f858e99183fd913015b60073b1bd0018ae7cb95e1ad9": {
+        "bytes": 4218,
+        "sha256": "sha256:41c615a4f9f288d19d65f858e99183fd913015b60073b1bd0018ae7cb95e1ad9"
+      },
+      "shifted-event-ages/publication/objects/4fe7570e7eabdb33a279feecb74440d670adfb0cf9c9d4ad917347d4fc23acac": {
+        "bytes": 658,
+        "sha256": "sha256:4fe7570e7eabdb33a279feecb74440d670adfb0cf9c9d4ad917347d4fc23acac"
+      },
+      "shifted-event-ages/publication/objects/52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4": {
+        "bytes": 12223,
+        "sha256": "sha256:52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4"
+      },
+      "shifted-event-ages/publication/objects/5db0f1ff0f06b5d86c86b4bb256a8cfd9dd89e2580b2e8c73bde2947013a3e3f": {
+        "bytes": 2600,
+        "sha256": "sha256:5db0f1ff0f06b5d86c86b4bb256a8cfd9dd89e2580b2e8c73bde2947013a3e3f"
+      },
+      "shifted-event-ages/publication/objects/6314440b5b0c34f28efa7fcfae21d9f488a660bb5dcd63d06c9371841a86a087": {
+        "bytes": 2639,
+        "sha256": "sha256:6314440b5b0c34f28efa7fcfae21d9f488a660bb5dcd63d06c9371841a86a087"
+      },
+      "shifted-event-ages/publication/objects/747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1": {
+        "bytes": 84,
+        "sha256": "sha256:747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1"
+      },
+      "shifted-event-ages/publication/objects/78de5c2089677e856455c5f82435927678f1b0ea1872d28b563d030cec6f6451": {
+        "bytes": 2623,
+        "sha256": "sha256:78de5c2089677e856455c5f82435927678f1b0ea1872d28b563d030cec6f6451"
+      },
+      "shifted-event-ages/publication/objects/7b0a60252c6c912729558521edadf4efd7c65b11e8508dafc925d89c5bf54784": {
+        "bytes": 1048,
+        "sha256": "sha256:7b0a60252c6c912729558521edadf4efd7c65b11e8508dafc925d89c5bf54784"
+      },
+      "shifted-event-ages/publication/objects/7b2ffce8af166f91acf71a342acb590a7bbd32633d3fb2deab92e2752706cbe2": {
+        "bytes": 2128,
+        "sha256": "sha256:7b2ffce8af166f91acf71a342acb590a7bbd32633d3fb2deab92e2752706cbe2"
+      },
+      "shifted-event-ages/publication/objects/7b60a328fcc1f47cafc71aea45f12cac1f96c1d4e56ec8ee34e13bcbb3e40514": {
+        "bytes": 4216,
+        "sha256": "sha256:7b60a328fcc1f47cafc71aea45f12cac1f96c1d4e56ec8ee34e13bcbb3e40514"
+      },
+      "shifted-event-ages/publication/objects/9b8be76d4056f4509aaaafead59e31e2e594e96edcc95424d4411b8341e307a3": {
+        "bytes": 2621,
+        "sha256": "sha256:9b8be76d4056f4509aaaafead59e31e2e594e96edcc95424d4411b8341e307a3"
+      },
+      "shifted-event-ages/publication/objects/a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb": {
+        "bytes": 113,
+        "sha256": "sha256:a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb"
+      },
+      "shifted-event-ages/publication/objects/a89961c63cf577e297f5e9efbbbc47c9155cc14567446041b60145eb9aefbda1": {
+        "bytes": 823,
+        "sha256": "sha256:a89961c63cf577e297f5e9efbbbc47c9155cc14567446041b60145eb9aefbda1"
+      },
+      "shifted-event-ages/publication/objects/aa762b8f9c9c0901a2f512078fa6f12c8592652fa60baba7be40365cd3a30bed": {
+        "bytes": 230,
+        "sha256": "sha256:aa762b8f9c9c0901a2f512078fa6f12c8592652fa60baba7be40365cd3a30bed"
+      },
+      "shifted-event-ages/publication/objects/e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991": {
+        "bytes": 114,
+        "sha256": "sha256:e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991"
+      },
+      "shifted-event-ages/publication/objects/f163266596652e0555c6ea6831fc983562d3e791b86de12a0d624624b312ec48": {
+        "bytes": 933,
+        "sha256": "sha256:f163266596652e0555c6ea6831fc983562d3e791b86de12a0d624624b312ec48"
+      },
+      "shifted-event-ages/publication/objects/f223d79496e78212dc10606ff0c316ab0af111e66076db77db63e2fafba0adc5": {
+        "bytes": 932,
+        "sha256": "sha256:f223d79496e78212dc10606ff0c316ab0af111e66076db77db63e2fafba0adc5"
+      },
+      "shifted-event-ages/publication/objects/f24b198d49a75d49a78902ed9141776d1b32b1e5ddfcfedcb31f22430cb3060c": {
+        "bytes": 4220,
+        "sha256": "sha256:f24b198d49a75d49a78902ed9141776d1b32b1e5ddfcfedcb31f22430cb3060c"
+      },
+      "shifted-event-ages/publication/objects/f5668f671ae284234266251f690eff4bf372124ac8dc88c6e1bf9ec208688888": {
+        "bytes": 2623,
+        "sha256": "sha256:f5668f671ae284234266251f690eff4bf372124ac8dc88c6e1bf9ec208688888"
+      },
+      "shifted-event-ages/publication/objects/fade1ba7892a42b437e93cb316b14304176c1687880fd03bdef9ee877eff3be7": {
+        "bytes": 2621,
+        "sha256": "sha256:fade1ba7892a42b437e93cb316b14304176c1687880fd03bdef9ee877eff3be7"
+      },
+      "shifted-event-ages/publication/objects/fbe073c314f9b47205d103cff048a99bc927a32c9b2dfef925463459c8d1e8e5": {
+        "bytes": 932,
+        "sha256": "sha256:fbe073c314f9b47205d103cff048a99bc927a32c9b2dfef925463459c8d1e8e5"
+      },
+      "shifted-event-ages/publication/time-geology-originals.json": {
+        "bytes": 13445,
+        "sha256": "sha256:78cad49d7fcffb7333b9bf2e430571b751d37e226de7e5f920b4f49938ffc65b"
+      },
+      "shifted-event-ages/Proof.lean": {
+        "bytes": 342348,
+        "sha256": "sha256:a8a85d1b02ac0c745c27d2f72a917bc80cb288eac6827bae5e6a383fee491c84"
+      },
+      "shifted-event-ages/proof.log": {
+        "bytes": 565,
+        "sha256": "sha256:bfecafffc3ebd45ad83f933026f6f833ccc771aa3a483aaf0b1201b443a5e17a"
+      },
+      "sealed-alias/publication/objects/033dbbd888075fca1cc4b915d114bc961108d4f33b77c803c4ba1dc07617dc5b": {
+        "bytes": 192,
+        "sha256": "sha256:033dbbd888075fca1cc4b915d114bc961108d4f33b77c803c4ba1dc07617dc5b"
+      },
+      "sealed-alias/publication/objects/15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891": {
+        "bytes": 6851,
+        "sha256": "sha256:15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891"
+      },
+      "sealed-alias/publication/objects/193581f68625ddb2403010dda9c3e913e4910f76ee03c7ba338ed85bcf9d2e39": {
+        "bytes": 2621,
+        "sha256": "sha256:193581f68625ddb2403010dda9c3e913e4910f76ee03c7ba338ed85bcf9d2e39"
+      },
+      "sealed-alias/publication/objects/357abc16b17f43b5d79103c8acb2c3fc71a494191c110f53dca7ee0d5cb8b97c": {
+        "bytes": 1048,
+        "sha256": "sha256:357abc16b17f43b5d79103c8acb2c3fc71a494191c110f53dca7ee0d5cb8b97c"
+      },
+      "sealed-alias/publication/objects/39148451950e6b18a5d0bdc73348436e11f257aa8be071fa86ce4e4e5d7cd6ca": {
+        "bytes": 658,
+        "sha256": "sha256:39148451950e6b18a5d0bdc73348436e11f257aa8be071fa86ce4e4e5d7cd6ca"
+      },
+      "sealed-alias/publication/objects/40896f56c55b9d990fcb7ac1e9e679d32cf1d624e9325d0db5f2edfde957a18c": {
+        "bytes": 4218,
+        "sha256": "sha256:40896f56c55b9d990fcb7ac1e9e679d32cf1d624e9325d0db5f2edfde957a18c"
+      },
+      "sealed-alias/publication/objects/4fe7570e7eabdb33a279feecb74440d670adfb0cf9c9d4ad917347d4fc23acac": {
+        "bytes": 658,
+        "sha256": "sha256:4fe7570e7eabdb33a279feecb74440d670adfb0cf9c9d4ad917347d4fc23acac"
+      },
+      "sealed-alias/publication/objects/5060642b8d1152ff53e06f093f4953e61a142646dea0647283ace5a3be5c2d00": {
+        "bytes": 2623,
+        "sha256": "sha256:5060642b8d1152ff53e06f093f4953e61a142646dea0647283ace5a3be5c2d00"
+      },
+      "sealed-alias/publication/objects/50b0ade01cdf6bad63bc1fb880c8f4d74da4382bbb5af9a6a0aa70ae157604d2": {
+        "bytes": 2600,
+        "sha256": "sha256:50b0ade01cdf6bad63bc1fb880c8f4d74da4382bbb5af9a6a0aa70ae157604d2"
+      },
+      "sealed-alias/publication/objects/52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4": {
+        "bytes": 12223,
+        "sha256": "sha256:52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4"
+      },
+      "sealed-alias/publication/objects/63f9cedc0428674c60bd61666ba8fc8f176e7114af6bf9332b7d0a7a6808b48e": {
+        "bytes": 2621,
+        "sha256": "sha256:63f9cedc0428674c60bd61666ba8fc8f176e7114af6bf9332b7d0a7a6808b48e"
+      },
+      "sealed-alias/publication/objects/6845e56b638192bcc1d053e7d40d79ea0a71c8a40f60e70a761ed8a4418caef8": {
+        "bytes": 933,
+        "sha256": "sha256:6845e56b638192bcc1d053e7d40d79ea0a71c8a40f60e70a761ed8a4418caef8"
+      },
+      "sealed-alias/publication/objects/6ecf1e7cb694a6f9fa505c4d7d3a5d8472865fe68d6413d1381c9849c80a0c14": {
+        "bytes": 2128,
+        "sha256": "sha256:6ecf1e7cb694a6f9fa505c4d7d3a5d8472865fe68d6413d1381c9849c80a0c14"
+      },
+      "sealed-alias/publication/objects/72f71f1f70d8759a964a1ba5767a21d4adb73de4ee50567f092606ff9fe4f574": {
+        "bytes": 2639,
+        "sha256": "sha256:72f71f1f70d8759a964a1ba5767a21d4adb73de4ee50567f092606ff9fe4f574"
+      },
+      "sealed-alias/publication/objects/747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1": {
+        "bytes": 84,
+        "sha256": "sha256:747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1"
+      },
+      "sealed-alias/publication/objects/843a2013327c9b391ec76192181ca5c749c5e68c70038ff4bc7ba3ba9df260e1": {
+        "bytes": 932,
+        "sha256": "sha256:843a2013327c9b391ec76192181ca5c749c5e68c70038ff4bc7ba3ba9df260e1"
+      },
+      "sealed-alias/publication/objects/a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb": {
+        "bytes": 113,
+        "sha256": "sha256:a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb"
+      },
+      "sealed-alias/publication/objects/a7390abfebc0855637f36a159f3c0742a84068bcf3084ffc86c1ad2b6a08fe1d": {
+        "bytes": 2623,
+        "sha256": "sha256:a7390abfebc0855637f36a159f3c0742a84068bcf3084ffc86c1ad2b6a08fe1d"
+      },
+      "sealed-alias/publication/objects/a7f3d8fdc5783a54bb733dfb032565d2141bdd91089f53b1855b433cb1e42530": {
+        "bytes": 4216,
+        "sha256": "sha256:a7f3d8fdc5783a54bb733dfb032565d2141bdd91089f53b1855b433cb1e42530"
+      },
+      "sealed-alias/publication/objects/a89961c63cf577e297f5e9efbbbc47c9155cc14567446041b60145eb9aefbda1": {
+        "bytes": 823,
+        "sha256": "sha256:a89961c63cf577e297f5e9efbbbc47c9155cc14567446041b60145eb9aefbda1"
+      },
+      "sealed-alias/publication/objects/aa762b8f9c9c0901a2f512078fa6f12c8592652fa60baba7be40365cd3a30bed": {
+        "bytes": 230,
+        "sha256": "sha256:aa762b8f9c9c0901a2f512078fa6f12c8592652fa60baba7be40365cd3a30bed"
+      },
+      "sealed-alias/publication/objects/afaeb1ad4ab711b4096dea4dbecbb5456f38e79d5ad0040643b31e8fc072293d": {
+        "bytes": 4220,
+        "sha256": "sha256:afaeb1ad4ab711b4096dea4dbecbb5456f38e79d5ad0040643b31e8fc072293d"
+      },
+      "sealed-alias/publication/objects/be990d187da7dc9a75c1ca7093243246994376f21cf092a3e0a16f57253c123f": {
+        "bytes": 4218,
+        "sha256": "sha256:be990d187da7dc9a75c1ca7093243246994376f21cf092a3e0a16f57253c123f"
+      },
+      "sealed-alias/publication/objects/c5c1a16a4232ce4e60ec9c2f827605b9e416cf1c426c233b74f1b036ba557b8b": {
+        "bytes": 950,
+        "sha256": "sha256:c5c1a16a4232ce4e60ec9c2f827605b9e416cf1c426c233b74f1b036ba557b8b"
+      },
+      "sealed-alias/publication/objects/d0dd09144e01aa74902a2b4db5c40f368b71ad68f500f8545fa1c5e8cf166bc0": {
+        "bytes": 2639,
+        "sha256": "sha256:d0dd09144e01aa74902a2b4db5c40f368b71ad68f500f8545fa1c5e8cf166bc0"
+      },
+      "sealed-alias/publication/objects/e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991": {
+        "bytes": 114,
+        "sha256": "sha256:e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991"
+      },
+      "sealed-alias/publication/objects/ee65347381d2818bab2d0d76e59f02d9b7bfa0b47776b5be07ee9818b527e2d2": {
+        "bytes": 2600,
+        "sha256": "sha256:ee65347381d2818bab2d0d76e59f02d9b7bfa0b47776b5be07ee9818b527e2d2"
+      },
+      "sealed-alias/publication/objects/fbe073c314f9b47205d103cff048a99bc927a32c9b2dfef925463459c8d1e8e5": {
+        "bytes": 932,
+        "sha256": "sha256:fbe073c314f9b47205d103cff048a99bc927a32c9b2dfef925463459c8d1e8e5"
+      },
+      "sealed-alias/publication/time-geology-originals.json": {
+        "bytes": 13445,
+        "sha256": "sha256:2496e2990ccd530985513af2b6fed45eec5ef01a8f50408024f37f1fa7b78dd4"
+      }
+    }
+  },
+  "stand_in": {
+    "label": "Development fixtures for both selected chronology request originals, original age-depth models, shared calibration and fitted dated control, and all twelve corresponding receiver inputs.",
+    "producer_task": "L-TIME-GEOLOGY-INPUTS",
+    "producer_owner": "SciCert PP01/PP04 and the registered original result owners",
+    "replacement_task": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+    "validation_task": "L-TIME-GEOLOGY-RUN",
+    "cases": {
+      "positive": {
+        "manifest": {
+          "path": "positive/publication/time-geology-originals.json",
+          "bytes": 13445,
+          "sha256": "sha256:94946e217531aeeacd875ba7328a492690c06ca7a8d7da1c50439d42bead9aab"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 14200376,
+          "sha256": "sha256:f8c475dfdd6482dc58adb8d7d5e57171685d8b811001a3a85c9b73aab71f6209"
+        },
+        "axioms": [
+          "'TimeGeologyReceiverInput.receiverRegistrationRoster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverOriginalIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverArmProjection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverRegimeAliasRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyFitChronologyInput.receiverFitChronology' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "lost-fit-endpoint": {
+        "manifest": {
+          "path": "lost-fit-endpoint/publication/time-geology-originals.json",
+          "bytes": 13445,
+          "sha256": "sha256:4f2db998ae61fe245cbacd56925901e8d0c294bbdece4c04a8a140b1bf7d4d89"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 14220576,
+          "sha256": "sha256:6ca61c459e12c7ab4916659caaa0bc6ea8b498df723b730b6e85901f36db7bbe"
+        },
+        "axioms": [
+          "'TimeGeologyReceiverInput.receiverRegistrationRoster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverOriginalIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverArmProjection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverRegimeAliasRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyFitChronologyInput.receiverFitChronologyRefused' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "shifted-event-ages": {
+        "manifest": {
+          "path": "shifted-event-ages/publication/time-geology-originals.json",
+          "bytes": 13445,
+          "sha256": "sha256:78cad49d7fcffb7333b9bf2e430571b751d37e226de7e5f920b4f49938ffc65b"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 14076288,
+          "sha256": "sha256:494345bb8e33937eb9683186e9f571baed34f9d808f2e8057f3fe97cdd1c92ff"
+        },
+        "axioms": [
+          "'TimeGeologyReceiverInput.receiverRegistrationRoster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverOriginalIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverArmProjection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverRegimeAliasRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyFitChronologyInput.receiverFitChronologyRefused' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    }
+  },
+  "observed": {
+    "shared_support": "One fitted control imposes equal calibration and deposition coordinates in two distinct curve intervals. Both surviving histories keep both exact line cells. The third declared history stays in each arm with empty support.",
+    "event_ages": "The kernel reconstructed both signed older and younger affine ages and exact elapsed duration from the two original model arms in every receiver. The fixture first history has baseline oldest and youngest event bases 100 and 30 and changed bases 116 and 32, all on calendar-year-BP1950.",
+    "lost_endpoint": "Replace the final changed-arm vertex (2,2) by (3/2,3/2) consistently in all receivers and recalculate the matching ages and payload pins. Existing receiver claims pass and original fit reconstruction refuses the truncated line.",
+    "shifted_event_ages": "Shift both changed-arm ages by one year in the first history without changing its fitted vertices or elapsed burial duration. All receiver claims pass. Original age-depth replay rejects the shifted absolute ages.",
+    "sealed_alias": {
+      "manifest": {
+        "path": "sealed-alias/publication/time-geology-originals.json",
+        "bytes": 13445,
+        "sha256": "sha256:2496e2990ccd530985513af2b6fed45eec5ef01a8f50408024f37f1fa7b78dd4"
+      },
+      "control": "Both declared withheld roles are pointed at the selected receiver registration. Trace records exactly the manifest, transfer plan and two request envelopes opened before refusal. The prohibited registration stayed unopened."
+    }
+  },
+  "reproduction": {
+    "stage_argv": [
+      "python3",
+      "-B",
+      "tools/render_time_geology_fit_chronology.py",
+      "--publication",
+      "<selected-publication>",
+      "--publication-sha256",
+      "<pinned-manifest-sha256>",
+      "--output",
+      "<new-proof-directory>"
+    ],
+    "method_argv": [
+      "<lean>",
+      "-o",
+      "<build>/GeoLean/Coupling/TimeGeologyFitChronology.olean",
+      "lean/GeoLean/Coupling/TimeGeologyFitChronology.lean"
+    ],
+    "proof_argv": [
+      "<lean>",
+      "-o",
+      "<proof-directory>/Proof.olean",
+      "<proof-directory>/Proof.lean"
+    ],
+    "imports": "Use the pinned compiler and GeoLean and dependency directories on LEAN_PATH with the newly compiled method. After staging an adverse fixture, use its retained Proof.lean to require the bad selected fit or event mismatch.",
+    "expected": "Each replay compiles and reports the named audits. Positive proves receiverFitChronology. Both coherent receiver controls prove receiverArmProjection and receiverFitChronologyRefused. Staging refuses sealed-alias before opening its registered control selection."
+  },
+  "candidate_open": {
+    "next": "Replay the actual adopted original closure with the independently authorized proof environment and named candidate selection. Bind this result and the material law through review and the current SciCert intake contract.",
+    "still_needed": "Adopted observed records, mature physical support and error enclosure, verification of model intervention scope, independent producer and reviewer authority, and scientific acceptance.",
+    "binding": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+    "handoff": "GL-L-TIME-GEOLOGY-HANDOFF",
+    "intake": "GEOLEAN-IN-L-TIME-GEOLOGY"
+  }
+}
