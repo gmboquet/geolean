@@ -192,5 +192,39 @@
   "remaining": [
     "Reopen the actual adopted PILOT-RESERVOIR_FORMATION-R01-WITNESS with the independently approved original thermal report and compatible W38/W48/W51 handoffs.",
     "Prove completeness of maturity-fit clipping and combine the dose enclosure with the rate-independent conversion and observable enclosure on the same original forecast."
-  ]
+  ],
+  "scicert_development_archive_replay": {
+    "source_repository": "SciCert",
+    "source_revision": "a00b19b30f4b039f03c1a9b2aeab72165a08d2f1",
+    "archive_path": "release/pilot-runs/reservoir_formation/delivery/reservoir-r01-geolean-thermal-development-replay.tar.gz",
+    "archive_sha256": "sha256:9af7027444865fc71b5d794216a980ed1f3e1fd7a503fdee023fe5408b931b17",
+    "publication_sha256": "sha256:019006b3041ed2128b2546355a27202af4de844e0c1098929c2435b5084d2df6",
+    "thermal_report_sha256": "sha256:4639fa7d683f3bb40bb23e04dbbc3931c2ef5127e5261c462fbc05e5debb13bc",
+    "result_sha256": "sha256:ae9770b3ad7a728794545504d3368a4da97615458272340b78e04a669482a91d",
+    "conditional_comparison": "WITHIN_TOLERANCE",
+    "opened_scientific_originals": 11,
+    "unopened_protected_sha256s": [
+      "sha256:9afeda5361d1b71818893e104da017f547d06b3e344aad601388ca59e5c6afcf"
+    ],
+    "prep_entry": "tools.prepare_scicert_reservoir_r01_publication",
+    "compiler_flags": [
+      "-j",
+      "1",
+      "-M",
+      "4096"
+    ],
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "declaration": "GeoLean.SciCertReservoirR01Rates.exact_original_rates",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axiom_log_sha256": "sha256:5efe48e0ad7c27f8e0cf9cae51044773e57a2cbe475405e9017a0493de26e6e1",
+    "proof_source_sha256": "sha256:c6bb9f32589bd23d1f145927298e862dd0e8ad99da88edf49b75ecfde7a0848b",
+    "object_sha256": "sha256:395c0705056eaafeadba92f994e23a2f6186a4d4da0f4f375dd1360b6692d31d",
+    "elapsed_ns": 7809653208,
+    "process_peak_rss_bytes": 4295917568,
+    "scope": "GeoLean staged and compiled the named rate theorem directly from the retained SciCert-produced controlled comparison and fit-only thermal report. The compiler completed under its explicit memory option, with the whole-process resident peak recorded separately. Output object and audit hashes were measured in a fresh temporary directory. Adopted-candidate validation and upstream original handoffs remain open."
+  }
 }
