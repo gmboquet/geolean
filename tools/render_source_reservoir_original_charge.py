@@ -19,6 +19,7 @@ from tools.render_time_geology_receiver_input import MAX_GENERATED, MAX_STAGED, 
 LIMITS = Limits(bytes=4_194_304, depth=32, nodes=250_000, string_chars=8192)
 MODULE = "GeoLean.Coupling.SourceReservoirOriginalCharge"
 FITTED_MODULE = "GeoLean.Coupling.SourceReservoirFittedEvents"
+KINETICS_MODULE = "GeoLean.Coupling.SourceReservoirKinetics"
 NAMESPACE = "SourceReservoirOriginalChargeInput"
 LINK = "L-SOURCE-TO-RESERVOIR"
 PROOF_REQUEST = "sha256:bdc876bf695957dbcaf6b980acb14298f8ee1d4c31fa120736bcd47d52145332"
@@ -59,7 +60,7 @@ def _published_roster(manifest, request, mapping, full):
                 raise ValueError(f"Publication map and proof request disagree: {task}")
 
 
-def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_events):
+def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_events, kinetics):
     full = manifest_name == PUBLISHED
     if (manifest["format"], manifest["status"]) != PROFILES[manifest_name] or manifest["link_id"] != LINK:
         raise ValueError("Unexpected Source-to-Reservoir publication profile")
@@ -81,6 +82,8 @@ def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_even
     source = f"import {MODULE}\n"
     if fitted_events:
         source += f"import {FITTED_MODULE}\n"
+    if kinetics:
+        source += f"import {KINETICS_MODULE}\n"
     source += "import GeoLean.Wire.DocumentAssembly\n"
     source += ("set_option maxRecDepth 100000\nset_option maxHeartbeats 200000000\n"
                f"namespace {NAMESPACE}\nopen GeoLean.Coupling.TimeGeologyReceiverInput (Original)\nopen {MODULE}\n"
@@ -202,6 +205,9 @@ def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_even
                 raise ValueError("Published endpoint anchors differ from the finite roles")
 
     document("law", protocol["law_sha256"])
+    if kinetics:
+        for arm in ARMS:
+            document(arm + "Heat", protocol["heat"][arm])
     for arm in ARMS:
         selected = document(arm + "Supply", protocol["supply"][arm])
         document(arm + "River", selected["river_source_sha256"])
@@ -229,12 +235,20 @@ def fittedCharge :=
 theorem checkedFittedEvents : fittedCharge.isSome = true := by decide +kernel
 #print axioms checkedFittedEvents
 """
+    if kinetics:
+        source += f"""
+def kineticCharge := {KINETICS_MODULE}.replay selected ⟨baselineHeat, changedHeat⟩
+
+theorem checkedKineticCharge : kineticCharge.isSome = true := by decide +kernel
+#print axioms checkedKineticCharge
+#print axioms {KINETICS_MODULE}.rounds_outward
+"""
     source += f"end {NAMESPACE}\n"
     staged["Proof.lean"] = source.encode("utf-8")
     return staged
 
 
-def select_replay_files(directory, manifest_name, publication_pin, *, fitted_events=False):
+def select_replay_files(directory, manifest_name, publication_pin, *, fitted_events=False, kinetics=False):
     if manifest_name not in PROFILES:
         raise ValueError("Unknown Source-to-Reservoir manifest name")
     root = _open_directory(directory)
@@ -242,7 +256,8 @@ def select_replay_files(directory, manifest_name, publication_pin, *, fitted_eve
         manifest = decode(_read(root, manifest_name, publication_pin), LIMITS)
         objects = _open_directory("objects", root)
         try:
-            return _originals(manifest, manifest_name, publication_pin, objects, fitted_events=fitted_events)
+            return _originals(manifest, manifest_name, publication_pin, objects,
+                              fitted_events=fitted_events or kinetics, kinetics=kinetics)
         finally:
             os.close(objects)
     finally:
@@ -256,8 +271,10 @@ def main():
     parser.add_argument("--manifest", choices=tuple(PROFILES), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--fitted-events", action="store_true", help="Reconstruct original fit-only event ages and cells.")
+    parser.add_argument("--kinetics", action="store_true", help="Reconstruct fitted events and geological charge bands.")
     args = parser.parse_args()
-    files = select_replay_files(args.publication, args.manifest, args.publication_sha256, fitted_events=args.fitted_events)
+    files = select_replay_files(args.publication, args.manifest, args.publication_sha256,
+                               fitted_events=args.fitted_events, kinetics=args.kinetics)
     args.output.mkdir()
     for filename, raw in files.items():
         with (args.output / filename).open("xb") as stream:

@@ -1,0 +1,247 @@
+{
+  "format": "geolean-source-reservoir-kinetic-charge-development/1",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+  "continuation": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST-02",
+  "status": "DEVELOPMENT_KINETIC_CHARGE_BANDS_REPLAYED_CANDIDATE_OPEN",
+  "sources": [
+    {
+      "path": "lean/GeoLean/Coupling/SourceReservoirKinetics.lean",
+      "bytes": 13003,
+      "sha256": "sha256:c64e683ec970321c85a68f5b4f1fe18a50bb40370ab1d6ca5dc5c395e6ef0859"
+    },
+    {
+      "path": "tools/render_source_reservoir_original_charge.py",
+      "bytes": 15887,
+      "sha256": "sha256:de6bb5bd0547abddec021f513ef7678836da2d2d79e5f18c6554f71478af2099"
+    }
+  ],
+  "predecessor": {
+    "revision": "6b78dd1207c70a3d9aafc1a8ae38fd3087590108",
+    "fitted_event_record": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/fitted-events-development-replay.json",
+      "bytes": 11141,
+      "sha256": "sha256:7ff07a406abffe78b5c76a07b2637071914fbf56348afc4815583b08ba189029"
+    },
+    "producer_publication_source": "0e371a501b0839ae6610ee3f4c2857c926f3940b",
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "reciprocal_taylor_method": {
+      "path": "lean/GeoLean/Statistics/PoissonCountBounds.lean",
+      "bytes": 12548,
+      "sha256": "sha256:b3992ad359bec9b53e90ccd081882876f2bf275ccc4c83f650d21763cc64359e"
+    }
+  },
+  "artifacts": {
+    "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/kinetic-charge-development-originals.tar.gz",
+    "bytes": 543722,
+    "sha256": "sha256:78e194ff8dc0c5e395d0606be3f52426347ce347b4f765d9b64a69a880cfa707",
+    "members": {
+      "positive-v1/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:f241c0109b4a892227cd3671a71bed2f03e982ad96d248e4b51b29dccc4fba76"
+      },
+      "positive-v1/Proof.lean": {
+        "bytes": 448470,
+        "sha256": "sha256:6cba90ffc0c9eaad28a261a7e9e51cb5c530de294c545589e664ecd76a7cb425"
+      },
+      "positive-v1/proof.log": {
+        "bytes": 599,
+        "sha256": "sha256:e3c280e143a6e04e71ef6fd2cb80808e6f9650689c9b69ea66939fa056d7a9b8"
+      },
+      "positive-v2/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20211,
+        "sha256": "sha256:dbd7099d9381ee3fdc18d2dcfe1e68a53d09339f7f03a3e2b0c3aba18af699e0"
+      },
+      "positive-v2/Proof.lean": {
+        "bytes": 590865,
+        "sha256": "sha256:318667bddef5f3b9c42ac3738128edfdbcc74d32c126bfb6c56adfd2caf684a8"
+      },
+      "positive-v2/proof.log": {
+        "bytes": 599,
+        "sha256": "sha256:e3c280e143a6e04e71ef6fd2cb80808e6f9650689c9b69ea66939fa056d7a9b8"
+      },
+      "retained-inflation/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:99104d86aff5ea201014914facf146a5b7e658a8a532d7a9c17a478c260b7bb7"
+      },
+      "retained-inflation/Proof.lean": {
+        "bytes": 448470,
+        "sha256": "sha256:5c869cfcff66239592c95c8a17f479af96d18da7fb169c35f9d885a93caab833"
+      },
+      "retained-inflation/proof.log": {
+        "bytes": 599,
+        "sha256": "sha256:7886c5164ff5ddd545d1b397b299213b44457ec8cb9ff60fd8ac133e844ed0b2"
+      },
+      "subcell-fabrication/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20211,
+        "sha256": "sha256:f2ce8b6b91f6bf9e8ebeb6029c2ba2cfffdeefc18a9be8d9e31f6f26a299aa9c"
+      },
+      "subcell-fabrication/Proof.lean": {
+        "bytes": 592012,
+        "sha256": "sha256:20305f65940014082fbfbf19d9b5f240283f32b7230bf0b8ed6646367c74cbca"
+      },
+      "subcell-fabrication/proof.log": {
+        "bytes": 599,
+        "sha256": "sha256:7886c5164ff5ddd545d1b397b299213b44457ec8cb9ff60fd8ac133e844ed0b2"
+      },
+      "sealed-heat-alias/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20280,
+        "sha256": "sha256:2c430756bcd3f640a8342db114f8ee37d083558183c4988e1aad3b0435c0d1c6"
+      }
+    }
+  },
+  "stand_in": {
+    "label": "GeoLean development fixture for the selected original fit and heat records, oil and gas charge-law bands, and finite receiver results. Only the proof request and map use the exact committed SciCert property originals. The fixture is conditional on its selected models and rate inputs.",
+    "producer_task": "L-SOURCE-TO-RESERVOIR-INPUTS",
+    "producer_owner": "SciCert PP01/PP04 and the eight mapped native case owners",
+    "replacement_task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "validation_task": "L-SOURCE-TO-RESERVOIR-RUN",
+    "cases": {
+      "positive-v1": {
+        "manifest": {
+          "path": "positive-v1/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20205,
+          "sha256": "sha256:f241c0109b4a892227cd3671a71bed2f03e982ad96d248e4b51b29dccc4fba76"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 16973624,
+          "sha256": "sha256:4e65924851bf423336ce0293a7e166cab2e07ec06e58aba8b898efd1ecafa3ef"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedFittedEvents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedKineticCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirKinetics.rounds_outward' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "positive-v2": {
+        "manifest": {
+          "path": "positive-v2/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20211,
+          "sha256": "sha256:dbd7099d9381ee3fdc18d2dcfe1e68a53d09339f7f03a3e2b0c3aba18af699e0"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 22702744,
+          "sha256": "sha256:b2556a990f011c461378241d1721477621f0de9473e06fd28de9794d5360ecb4"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedFittedEvents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedKineticCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirKinetics.rounds_outward' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "retained-inflation": {
+        "manifest": {
+          "path": "retained-inflation/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20205,
+          "sha256": "sha256:99104d86aff5ea201014914facf146a5b7e658a8a532d7a9c17a478c260b7bb7"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 16973760,
+          "sha256": "sha256:c134e7483b41a0e53c1b57e62d4693bf528dfc308e96957b5d934c77001e02f7"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedFittedEvents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.kineticChargeRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirKinetics.rounds_outward' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "subcell-fabrication": {
+        "manifest": {
+          "path": "subcell-fabrication/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20211,
+          "sha256": "sha256:f2ce8b6b91f6bf9e8ebeb6029c2ba2cfffdeefc18a9be8d9e31f6f26a299aa9c"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 22727992,
+          "sha256": "sha256:2fe56a4905f79673b64996dfdefcfb89369c9f9eecdebfa3283ad0fb29078d1e"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.checkedFittedEvents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SourceReservoirOriginalChargeInput.kineticChargeRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirKinetics.rounds_outward' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    }
+  },
+  "observed": {
+    "rates": "Check the exact baseline and one changed heat input per component and fixed stage laws. The fitted event claim remains present. Zero, positive unscaled, halved and saturated doses all occur.",
+    "bands": "Recompute the exact 192-bit outward arithmetic with the existing reciprocal Taylor bounds, remaining source, generated and expelled oil and gas, migration and bypass, finite trap capacity and spill, carry-over, escaped and checkpoint-retained mass, and the intersection of the direct and residual loss bands.",
+    "refinement": "The v2 preparation has four ordered subcells on the same fitted ordinate from -1/5 to 2/5. The proof recomputes affine duration and supplied-carbon endpoints, each generated and retained band, and the whole-cell envelope from those subcells.",
+    "retained_inflation": "The baseline oil checkpoint-retention band grows by one kg-C in the finite result and both repinned receiver records. Both prior proof scopes still pass. The exact kinetic proof refuses the modified output.",
+    "subcell_fabrication": "The age scenario reports an altered oil generation lower endpoint in its first refined subcell, with the same published overall hull. Both prior proof scopes still pass. Kinetic replay refuses the modified local endpoint.",
+    "sealed_heat_alias": {
+      "manifest": {
+        "path": "sealed-heat-alias/publication/source-reservoir-prepared-originals.json",
+        "bytes": 20280,
+        "sha256": "sha256:2c430756bcd3f640a8342db114f8ee37d083558183c4988e1aad3b0435c0d1c6"
+      },
+      "finding": "The pending well protocol is pointed to a selected heat input. The staging trace records only the manifest and two chronology envelopes, then refusal before opening the contested heat input or any well record."
+    },
+    "legacy_compatibility": "The preceding fitted-event scope generated identical proof source without the new switch."
+  },
+  "reproduction": {
+    "stage_argv": [
+      "python3",
+      "-B",
+      "tools/render_source_reservoir_original_charge.py",
+      "--publication",
+      "<selected-publication>",
+      "--publication-sha256",
+      "<pinned-manifest-sha256>",
+      "--manifest",
+      "source-reservoir-prepared-originals.json",
+      "--kinetics",
+      "--output",
+      "<new-proof-dir>"
+    ],
+    "build_argv": [
+      "<lean>",
+      "-o",
+      "<build>/GeoLean/Coupling/SourceReservoirKinetics.olean",
+      "lean/GeoLean/Coupling/SourceReservoirKinetics.lean"
+    ],
+    "proof_argv": [
+      "<lean>",
+      "-o",
+      "<proof-dir>/Proof.olean",
+      "<proof-dir>/Proof.lean"
+    ],
+    "imports": "Use the measured compiler and selected GeoLean and package roots for all predecessor modules and the new method. The archive contains the exact negative sources and named diagnostics. Rebuild proof objects under the selected environment.",
+    "expected": "Positive wires produce the named original, fitted, kinetic and outward-rounding audits. The two controls retain the original and fitted claims and prove kineticChargeRefused. The heat alias exits before opening the selected input."
+  },
+  "candidate_open": {
+    "binding": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "handoff": "GL-L-SOURCE-TO-RESERVOIR-HANDOFF",
+    "intake": "GEOLEAN-IN-L-SOURCE-TO-RESERVOIR",
+    "still_needed": "The adopted native publication, matching independent W43 and W44 handoffs, current proof-environment approval and signed replay attestations. Reconstruct inherited material from its adopted laws, establish physical rate and migration premises, and separately prove the modern and released-well scopes."
+  }
+}
