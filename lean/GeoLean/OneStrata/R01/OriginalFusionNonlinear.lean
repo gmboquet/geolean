@@ -62,4 +62,12 @@ def replay (selected : Selection) (registration trace : Value) (materials : Orig
     return (⟨logitValue, logValue, probabilityValue⟩ : Cell)
   checkRows layout.bins fusedAllowance probabilityAllowance layout.positions cells
 
+/-- A nonlinear replay also establishes the represented fusion checks on its exact originals. -/
+theorem replayTrace_of_replay (selected : Selection) (registration trace : Value) (materials : OriginalWords)
+    (accepted : replay selected registration trace materials = some ()) :
+    replayTrace selected registration trace materials = some () := by
+  cases checked : checkedLayout selected registration trace materials with
+  | none => simp [replay, checked] at accepted
+  | some _ => simp [replayTrace, checked]
+
 end GeoLean.OneStrata.R01.OriginalFusionNonlinear

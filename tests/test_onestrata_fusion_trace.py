@@ -14,7 +14,7 @@ from tools.render_onestrata_fusion_trace import (
 
 
 def _packet(*, wrong_scale=False, wrong_product=False, wrong_output=False, wrong_axis=False, protected=None,
-            nonlinear=False, log_shift=0.0, probability_shift=0.0):
+            nonlinear=False, log_shift=0.0, probability_shift=0.0, age_values=(100, 110)):
     originals = {}
     types = [1, 2, 2]
     axes = ["batch", "context_position", "age_bin"]
@@ -59,7 +59,8 @@ def _packet(*, wrong_scale=False, wrong_product=False, wrong_output=False, wrong
         "fused_logits": tensor(fused),
         "fused_log_probability": tensor(normalized),
         "learned_probabilities": tensor(probabilities),
-        "working_age_grid_ma": tensor(pack("<2f", 100, 110), shape=[2], directions=["row" if wrong_axis else "age_bin"]),
+        "working_age_grid_ma": tensor(pack("<2f", *age_values), shape=[2],
+                                      directions=["row" if wrong_axis else "age_bin"]),
         "fusion_scale": tensor(pack("<d", 0.5), "float64", [], []),
     }
     learned = raw_digest(b"unrelated captured output") if wrong_output else outputs["learned_probabilities"]["sha256"]
@@ -149,3 +150,4 @@ class FusionTraceTest(TestCase):
                                               read=lambda pin, _: materials[pin]))
             self.assertIn(b"theorem registeredFusionProbabilities", prepared)
             self.assertIn(b"OriginalFusionNonlinear.replay selection", prepared)
+            self.assertIn(b"#print axioms GeoLean.OneStrata.R01.OriginalFusionNonlinear.replayTrace_of_replay", prepared)

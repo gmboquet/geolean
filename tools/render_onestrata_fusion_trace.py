@@ -189,8 +189,11 @@ def render(trace_raw, registration_raw, capture_raw, *, read, blocked=frozenset(
         "    GeoLean.Wire.Grammar.ByteDocument chosenTraceBytes chosenTraceValue ∧",
         f"    {entry_point} selection chosenRegistrationValue chosenTraceValue selectedWords = {result} := by",
         "  exact ⟨chosenRegistrationValid, chosenTraceValid, by decide +kernel⟩",
-        f"#print axioms {claim}", f"end {NAMESPACE}", "",
+        f"#print axioms {claim}",
     ))
+    if nonlinear:
+        sections.append(f"#print axioms {NONLINEAR_MODULE}.replayTrace_of_replay")
+    sections.extend((f"end {NAMESPACE}", ""))
     raw = "\n".join(sections).encode("utf-8")
     require(len(raw) <= _MAX_SOURCE, _CODE + "_SOURCE_BUDGET")
     return raw
@@ -256,7 +259,7 @@ def main(argv=None):
         parser.add_argument(f"--{role}-sha256")
     parser.add_argument("--originals", type=Path)
     parser.add_argument("--blocked-sha256", action="append", default=[])
-    parser.add_argument("--nonlinear", action="store_true", help="check the original log and probability tensors")
+    parser.add_argument("--nonlinear", action="store_true", help="check represented arithmetic and original nonlinear tensors")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:

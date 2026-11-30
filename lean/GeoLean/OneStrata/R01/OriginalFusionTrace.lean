@@ -88,6 +88,17 @@ private def tensor (outputs : Object) (name : String) (dtype : DType) (shape : L
   guard (actualShape = shape ∧ actualAxes = axes ∧ count = shape.foldl Nat.mul 1 * dtype.byteWidth ∧
     material.bytes.length = count)
 
+/-- Read the represented age coordinates in order and reject nonfinite or repeated bins. -/
+def checkAgeGrid (dtype : DType) (bins : Nat) (bytes : List UInt8) : Option Unit := do
+  let first :: rest ← words dtype bins bytes | none
+  let finite (word : Nat) : Option ℚ := IEEE.decode dtype.format word >>= (·.rational)
+  let initial ← finite first
+  let _ ← rest.foldlM (fun (previous : ℚ) word => do
+    let age ← finite word
+    guard (previous < age)
+    return age) initial
+  return ()
+
 structure CheckedLayout where
   globalType : DType
   outputType : DType
@@ -149,6 +160,7 @@ def checkedLayout (selected : Selection) (registration trace : Value) (materials
     materials.scaledLocal, materials.fusedLogits, materials.fusedLogProbability, materials.learnedProbabilities,
     materials.ageGrid, materials.scale]
   guard ((checked.map fun member => member.bytes.length).sum ≤ maximum)
+  checkAgeGrid axisType bins materials.ageGrid.bytes
   replay ⟨globalType, localType, outputType⟩ count scale (scaleText.startsWith "-") ⟨
     materials.globalProbability.bytes, materials.globalFloor.bytes, materials.globalLog.bytes,
     materials.localLogits.bytes, materials.scaledLocal.bytes, materials.fusedLogits.bytes, materials.scale.bytes⟩

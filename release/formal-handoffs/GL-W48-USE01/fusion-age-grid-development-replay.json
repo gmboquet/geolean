@@ -1,0 +1,718 @@
+{
+  "format": "geolean-scoped-development-replay/1",
+  "task": "GL-W48-USE01-HANDOFF",
+  "status": "DEVELOPMENT_ORIGINAL_AGE_AXIS_KERNEL_CHECKED",
+  "predecessor": {
+    "path": "release/formal-handoffs/GL-W48-USE01/fusion-probabilities-development-replay.json",
+    "bytes": 12714,
+    "sha256": "sha256:0dbc69c1e61eb0d7532282def38e4ddf6c2b812bae2383aa782b4436484ae13f"
+  },
+  "source": [
+    {
+      "path": "lean/GeoLean/OneStrata/R01/OriginalFusionTrace.lean",
+      "bytes": 8074,
+      "sha256": "sha256:7540fe6ff1660068a4a5291df9d60ec0a98bbdbe451ba98eecf044c9f15e1bcc"
+    },
+    {
+      "path": "lean/GeoLean/OneStrata/R01/OriginalFusionNonlinear.lean",
+      "bytes": 3826,
+      "sha256": "sha256:42ba93238950075bc7b71156f0ef682624f7d92fcd51b1c0e0f267f3b2c79789"
+    },
+    {
+      "path": "tools/render_onestrata_fusion_trace.py",
+      "bytes": 16217,
+      "sha256": "sha256:8ee753646fad3c97f2273d0724d781b89ee9a5ecb16c33438b75e98b70f75e79"
+    },
+    {
+      "path": "tests/test_onestrata_fusion_trace.py",
+      "bytes": 8999,
+      "sha256": "sha256:71a320b2a392dfbd30fd57ee82d64433966feedaa6cb22eb6706b8e5fd69893a"
+    }
+  ],
+  "archive": {
+    "path": "release/formal-handoffs/GL-W48-USE01/fusion-age-grid-development-artifacts.tar.gz",
+    "bytes": 2106981,
+    "sha256": "sha256:bb1c30a12ba2def993347295e4690a114082774a9e2e6d7090b35f78dfccac02"
+  },
+  "compiler": {
+    "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+  },
+  "locked_compiler_environment": {
+    "path": "darwin-arm64-9df586dcc594/manifest.json",
+    "bytes": 9399755,
+    "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+  },
+  "built_objects": [
+    {
+      "path": "GeoLean/OneStrata/R01/OriginalFusionTrace.olean",
+      "bytes": 844128,
+      "sha256": "sha256:1a075b134f7df641ca6f8693eaea3fe738e2c43b6188bc99fe3995977ed73836"
+    },
+    {
+      "path": "GeoLean/OneStrata/R01/OriginalFusionNonlinear.olean",
+      "bytes": 225104,
+      "sha256": "sha256:9dfa0bfa9778e45249e64c547c3bca76d5cdbad2e3974ec0615ac007c41e2382"
+    }
+  ],
+  "measured_predecessor_imports": [
+    {
+      "path": "GeoLean/OneStrata/R01/FusionExponential.olean",
+      "bytes": 475424,
+      "sha256": "sha256:9ef766de6a3863acade127798667198c81845f22d2f65d7f747f92756c74a2e4"
+    },
+    {
+      "path": "GeoLean/OneStrata/R01/FusionProbabilities.olean",
+      "bytes": 555440,
+      "sha256": "sha256:cad207c1bdfb89df9827c693aaf9542069da2b9fd7a678f97a10f21a286d6628"
+    },
+    {
+      "path": "GeoLean/OneStrata/R01/OriginalFusionWords.olean",
+      "bytes": 444008,
+      "sha256": "sha256:139fad7dd9ef830affda12b853e27095f6fa70ad1bb916c304a8a68e2c9f130d"
+    },
+    {
+      "path": "GeoLean/Proof/OneStrataDecimal.olean",
+      "bytes": 635608,
+      "sha256": "sha256:97692f4582e80817a27445175169bff6ee76253d471ead1a28f55fa9e023680c"
+    }
+  ],
+  "cases": [
+    {
+      "case": "exact",
+      "original_change": "Finite original age grid increases, and the normalized probabilities satisfy registered allowances.",
+      "represented_arithmetic": "ACCEPTED",
+      "composed_replay": "ACCEPTED",
+      "return_code": 0,
+      "originals": [
+        {
+          "path": "exact/registration.json",
+          "bytes": 632,
+          "sha256": "sha256:7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f"
+        },
+        {
+          "path": "exact/trace.json",
+          "bytes": 3220,
+          "sha256": "sha256:54bfb89927667ba5a7c3ba317a84a353e989a4833f2b1f335fd72044da2b0cdd"
+        },
+        {
+          "path": "exact/capture.json",
+          "bytes": 601,
+          "sha256": "sha256:718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7"
+        },
+        {
+          "path": "exact/pins.json",
+          "bytes": 270,
+          "sha256": "sha256:0fe5faaba9b6d197c9dbc752011bb92227d9b12117ba507c3200639a14dfa8ea"
+        }
+      ],
+      "tensor_originals": [
+        {
+          "path": "exact/originals/1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1",
+          "bytes": 16,
+          "sha256": "sha256:1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1"
+        },
+        {
+          "path": "exact/originals/1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+          "bytes": 16,
+          "sha256": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13"
+        },
+        {
+          "path": "exact/originals/4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+          "bytes": 8,
+          "sha256": "sha256:4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed"
+        },
+        {
+          "path": "exact/originals/6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a",
+          "bytes": 16,
+          "sha256": "sha256:6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a"
+        },
+        {
+          "path": "exact/originals/851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906",
+          "bytes": 16,
+          "sha256": "sha256:851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906"
+        },
+        {
+          "path": "exact/originals/8944d41f9c1280b584ce5731ccab395fb041f41d229ba87a6f1b4d1e0bcce773",
+          "bytes": 8,
+          "sha256": "sha256:8944d41f9c1280b584ce5731ccab395fb041f41d229ba87a6f1b4d1e0bcce773"
+        },
+        {
+          "path": "exact/originals/d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01",
+          "bytes": 16,
+          "sha256": "sha256:d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01"
+        },
+        {
+          "path": "exact/originals/e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb",
+          "bytes": 16,
+          "sha256": "sha256:e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb"
+        },
+        {
+          "path": "exact/originals/ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6",
+          "bytes": 16,
+          "sha256": "sha256:ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6"
+        }
+      ],
+      "observed_proof": [
+        {
+          "path": "exact/Staged.lean",
+          "bytes": 26168,
+          "sha256": "sha256:8e18975896e40d596ca3b9fbadec891982d02eda3ee9f47b355f83e5067ec1ad"
+        },
+        {
+          "path": "exact/Staged.olean",
+          "bytes": 1289976,
+          "sha256": "sha256:0b36d135632ba425ca85d94bfedf1deae2307ece14e13fafc3152e307dbc16ee"
+        },
+        {
+          "path": "exact/Staged.log",
+          "bytes": 362,
+          "sha256": "sha256:d83492efb2bc24ed9e29a234f2c60b2c60133102db0e19fbec3e57f24ee1cc04"
+        }
+      ]
+    },
+    {
+      "case": "altered-product",
+      "original_change": "Changed an original scaled local word, while retaining the observed normalized probability words.",
+      "represented_arithmetic": "REFUSED",
+      "composed_replay": "REFUSED",
+      "return_code": 0,
+      "originals": [
+        {
+          "path": "altered-product/registration.json",
+          "bytes": 632,
+          "sha256": "sha256:7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f"
+        },
+        {
+          "path": "altered-product/trace.json",
+          "bytes": 3220,
+          "sha256": "sha256:1a5810edf0a3e7505ea740423341a22cbc4730051bc386b4062c6e9761c391e7"
+        },
+        {
+          "path": "altered-product/capture.json",
+          "bytes": 601,
+          "sha256": "sha256:718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7"
+        },
+        {
+          "path": "altered-product/pins.json",
+          "bytes": 270,
+          "sha256": "sha256:5df88c68225b748aa2ec8d27bac47c91d92ab638dcabf14dff1fb0418c371526"
+        }
+      ],
+      "tensor_originals": [
+        {
+          "path": "altered-product/originals/12b0829d9643d551adc3b168fb883364632983ba4f2fc1a7a8e11170e9b3e1b6",
+          "bytes": 16,
+          "sha256": "sha256:12b0829d9643d551adc3b168fb883364632983ba4f2fc1a7a8e11170e9b3e1b6"
+        },
+        {
+          "path": "altered-product/originals/1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1",
+          "bytes": 16,
+          "sha256": "sha256:1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1"
+        },
+        {
+          "path": "altered-product/originals/1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+          "bytes": 16,
+          "sha256": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13"
+        },
+        {
+          "path": "altered-product/originals/4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+          "bytes": 8,
+          "sha256": "sha256:4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed"
+        },
+        {
+          "path": "altered-product/originals/851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906",
+          "bytes": 16,
+          "sha256": "sha256:851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906"
+        },
+        {
+          "path": "altered-product/originals/8944d41f9c1280b584ce5731ccab395fb041f41d229ba87a6f1b4d1e0bcce773",
+          "bytes": 8,
+          "sha256": "sha256:8944d41f9c1280b584ce5731ccab395fb041f41d229ba87a6f1b4d1e0bcce773"
+        },
+        {
+          "path": "altered-product/originals/d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01",
+          "bytes": 16,
+          "sha256": "sha256:d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01"
+        },
+        {
+          "path": "altered-product/originals/e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb",
+          "bytes": 16,
+          "sha256": "sha256:e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb"
+        },
+        {
+          "path": "altered-product/originals/ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6",
+          "bytes": 16,
+          "sha256": "sha256:ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6"
+        }
+      ],
+      "observed_proof": [
+        {
+          "path": "altered-product/Staged.lean",
+          "bytes": 26160,
+          "sha256": "sha256:fc977378e5fd41e6bfa68660a63358d3b227afab69373bc373b494581878a75b"
+        },
+        {
+          "path": "altered-product/Staged.olean",
+          "bytes": 1288928,
+          "sha256": "sha256:04427a86a1e4b09fd0c9fbe7d03c9a59358aafcffd8740180d789c3fd1cebb7a"
+        },
+        {
+          "path": "altered-product/Staged.log",
+          "bytes": 362,
+          "sha256": "sha256:d83492efb2bc24ed9e29a234f2c60b2c60133102db0e19fbec3e57f24ee1cc04"
+        }
+      ]
+    },
+    {
+      "case": "reversed-age-grid",
+      "original_change": "Rebound a descending physical age grid with unchanged probability words.",
+      "represented_arithmetic": "REFUSED",
+      "composed_replay": "REFUSED",
+      "return_code": 0,
+      "originals": [
+        {
+          "path": "reversed-age-grid/registration.json",
+          "bytes": 632,
+          "sha256": "sha256:7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f"
+        },
+        {
+          "path": "reversed-age-grid/trace.json",
+          "bytes": 3220,
+          "sha256": "sha256:fe4e64fe453b3438713300b3832fb44116951e4451c67cf8775912ba787d265d"
+        },
+        {
+          "path": "reversed-age-grid/capture.json",
+          "bytes": 601,
+          "sha256": "sha256:718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7"
+        },
+        {
+          "path": "reversed-age-grid/pins.json",
+          "bytes": 270,
+          "sha256": "sha256:994b1e2c89ef83fd97185aa0471648ba8c994f063a8e9d4dcfb5e9b07451a919"
+        }
+      ],
+      "tensor_originals": [
+        {
+          "path": "reversed-age-grid/originals/1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1",
+          "bytes": 16,
+          "sha256": "sha256:1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1"
+        },
+        {
+          "path": "reversed-age-grid/originals/1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+          "bytes": 16,
+          "sha256": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13"
+        },
+        {
+          "path": "reversed-age-grid/originals/4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+          "bytes": 8,
+          "sha256": "sha256:4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed"
+        },
+        {
+          "path": "reversed-age-grid/originals/6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a",
+          "bytes": 16,
+          "sha256": "sha256:6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a"
+        },
+        {
+          "path": "reversed-age-grid/originals/851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906",
+          "bytes": 16,
+          "sha256": "sha256:851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906"
+        },
+        {
+          "path": "reversed-age-grid/originals/b92874665471f5d8628ee9268b78effd8e0629a071eb8ea007f4b28461bec26e",
+          "bytes": 8,
+          "sha256": "sha256:b92874665471f5d8628ee9268b78effd8e0629a071eb8ea007f4b28461bec26e"
+        },
+        {
+          "path": "reversed-age-grid/originals/d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01",
+          "bytes": 16,
+          "sha256": "sha256:d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01"
+        },
+        {
+          "path": "reversed-age-grid/originals/e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb",
+          "bytes": 16,
+          "sha256": "sha256:e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb"
+        },
+        {
+          "path": "reversed-age-grid/originals/ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6",
+          "bytes": 16,
+          "sha256": "sha256:ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6"
+        }
+      ],
+      "observed_proof": [
+        {
+          "path": "reversed-age-grid/Staged.lean",
+          "bytes": 26159,
+          "sha256": "sha256:71dd89429a38fd7102bdcb316b8c863545495469aa21705f5b86b1b4be274e64"
+        },
+        {
+          "path": "reversed-age-grid/Staged.olean",
+          "bytes": 1289880,
+          "sha256": "sha256:7db62c1748829d29b88730a4ab6543687f939e4f71c4436d8d1995a92c201a07"
+        },
+        {
+          "path": "reversed-age-grid/Staged.log",
+          "bytes": 362,
+          "sha256": "sha256:d83492efb2bc24ed9e29a234f2c60b2c60133102db0e19fbec3e57f24ee1cc04"
+        }
+      ]
+    },
+    {
+      "case": "duplicate-age-grid",
+      "original_change": "Rebound a grid with repeated physical age but valid wire shape and original pin.",
+      "represented_arithmetic": "REFUSED",
+      "composed_replay": "REFUSED",
+      "return_code": 0,
+      "originals": [
+        {
+          "path": "duplicate-age-grid/registration.json",
+          "bytes": 632,
+          "sha256": "sha256:7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f"
+        },
+        {
+          "path": "duplicate-age-grid/trace.json",
+          "bytes": 3220,
+          "sha256": "sha256:3616b2bde042048316023a0f5caa1617e5971d23311e11b6a5573ff51ebcd7e3"
+        },
+        {
+          "path": "duplicate-age-grid/capture.json",
+          "bytes": 601,
+          "sha256": "sha256:718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7"
+        },
+        {
+          "path": "duplicate-age-grid/pins.json",
+          "bytes": 270,
+          "sha256": "sha256:22dbd069f7c65e706acb62010d1f43a3125a6aa6d4955407fde4edea1ce6d1a7"
+        }
+      ],
+      "tensor_originals": [
+        {
+          "path": "duplicate-age-grid/originals/1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1",
+          "bytes": 16,
+          "sha256": "sha256:1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1"
+        },
+        {
+          "path": "duplicate-age-grid/originals/1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+          "bytes": 16,
+          "sha256": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13"
+        },
+        {
+          "path": "duplicate-age-grid/originals/4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+          "bytes": 8,
+          "sha256": "sha256:4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed"
+        },
+        {
+          "path": "duplicate-age-grid/originals/6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a",
+          "bytes": 16,
+          "sha256": "sha256:6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a"
+        },
+        {
+          "path": "duplicate-age-grid/originals/851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906",
+          "bytes": 16,
+          "sha256": "sha256:851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906"
+        },
+        {
+          "path": "duplicate-age-grid/originals/c9bcef673e9be03ece8ed3359f17ec5ac041dd98577832b4f8fe084a8b0d2340",
+          "bytes": 8,
+          "sha256": "sha256:c9bcef673e9be03ece8ed3359f17ec5ac041dd98577832b4f8fe084a8b0d2340"
+        },
+        {
+          "path": "duplicate-age-grid/originals/d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01",
+          "bytes": 16,
+          "sha256": "sha256:d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01"
+        },
+        {
+          "path": "duplicate-age-grid/originals/e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb",
+          "bytes": 16,
+          "sha256": "sha256:e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb"
+        },
+        {
+          "path": "duplicate-age-grid/originals/ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6",
+          "bytes": 16,
+          "sha256": "sha256:ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6"
+        }
+      ],
+      "observed_proof": [
+        {
+          "path": "duplicate-age-grid/Staged.lean",
+          "bytes": 26159,
+          "sha256": "sha256:ab5c23a0e11ee93eed549e428a5b92fe5564f6280b5c155a3b0ac4614afe46bb"
+        },
+        {
+          "path": "duplicate-age-grid/Staged.olean",
+          "bytes": 1288920,
+          "sha256": "sha256:8b31b8de07fea3d63af1df50f9923626e1f71c13908d8b88ae5841004f73da93"
+        },
+        {
+          "path": "duplicate-age-grid/Staged.log",
+          "bytes": 362,
+          "sha256": "sha256:d83492efb2bc24ed9e29a234f2c60b2c60133102db0e19fbec3e57f24ee1cc04"
+        }
+      ]
+    },
+    {
+      "case": "nonfinite-age-grid",
+      "original_change": "Rebound one finite age word to positive infinity with a valid floating representation.",
+      "represented_arithmetic": "REFUSED",
+      "composed_replay": "REFUSED",
+      "return_code": 0,
+      "originals": [
+        {
+          "path": "nonfinite-age-grid/registration.json",
+          "bytes": 632,
+          "sha256": "sha256:7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f"
+        },
+        {
+          "path": "nonfinite-age-grid/trace.json",
+          "bytes": 3220,
+          "sha256": "sha256:1dea0238bdc7df7e58b9cad797f654db1d07a1b6969815c356a860e1bb19337b"
+        },
+        {
+          "path": "nonfinite-age-grid/capture.json",
+          "bytes": 601,
+          "sha256": "sha256:718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7"
+        },
+        {
+          "path": "nonfinite-age-grid/pins.json",
+          "bytes": 270,
+          "sha256": "sha256:4bde557f989c937192d50e6cefc28029d2dce3db3030288725c5cf2e3e5a492b"
+        }
+      ],
+      "tensor_originals": [
+        {
+          "path": "nonfinite-age-grid/originals/1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1",
+          "bytes": 16,
+          "sha256": "sha256:1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1"
+        },
+        {
+          "path": "nonfinite-age-grid/originals/1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+          "bytes": 16,
+          "sha256": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13"
+        },
+        {
+          "path": "nonfinite-age-grid/originals/4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+          "bytes": 8,
+          "sha256": "sha256:4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed"
+        },
+        {
+          "path": "nonfinite-age-grid/originals/56b09130280b4a7b11970607cba4172d401464ec37f9dc78545ce5f9edd7aa17",
+          "bytes": 8,
+          "sha256": "sha256:56b09130280b4a7b11970607cba4172d401464ec37f9dc78545ce5f9edd7aa17"
+        },
+        {
+          "path": "nonfinite-age-grid/originals/6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a",
+          "bytes": 16,
+          "sha256": "sha256:6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a"
+        },
+        {
+          "path": "nonfinite-age-grid/originals/851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906",
+          "bytes": 16,
+          "sha256": "sha256:851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906"
+        },
+        {
+          "path": "nonfinite-age-grid/originals/d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01",
+          "bytes": 16,
+          "sha256": "sha256:d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01"
+        },
+        {
+          "path": "nonfinite-age-grid/originals/e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb",
+          "bytes": 16,
+          "sha256": "sha256:e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb"
+        },
+        {
+          "path": "nonfinite-age-grid/originals/ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6",
+          "bytes": 16,
+          "sha256": "sha256:ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6"
+        }
+      ],
+      "observed_proof": [
+        {
+          "path": "nonfinite-age-grid/Staged.lean",
+          "bytes": 26160,
+          "sha256": "sha256:e6dc8566520f7112c9ad9c9a760de40c69c1057830f64f68a29c5aae1752758f"
+        },
+        {
+          "path": "nonfinite-age-grid/Staged.olean",
+          "bytes": 1290392,
+          "sha256": "sha256:a292d56369afb66b06000dd556147fdf83088937348cdfea485d7072418e2421"
+        },
+        {
+          "path": "nonfinite-age-grid/Staged.log",
+          "bytes": 362,
+          "sha256": "sha256:d83492efb2bc24ed9e29a234f2c60b2c60133102db0e19fbec3e57f24ee1cc04"
+        }
+      ]
+    },
+    {
+      "case": "altered-probability",
+      "original_change": "Rebound one learned probability outside its registered allowance; the separately checked represented operands still agree.",
+      "represented_arithmetic": "ACCEPTED",
+      "composed_replay": "REFUSED",
+      "return_code": 0,
+      "originals": [
+        {
+          "path": "altered-probability/registration.json",
+          "bytes": 632,
+          "sha256": "sha256:7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f"
+        },
+        {
+          "path": "altered-probability/trace.json",
+          "bytes": 3220,
+          "sha256": "sha256:1060e015dde507da9934a190c629d3faa6322d60001440865ec333ffe9458750"
+        },
+        {
+          "path": "altered-probability/capture.json",
+          "bytes": 601,
+          "sha256": "sha256:9c767d2aa44f978faf3f1b0e52f0d2be2dc7b13dd189556c40cecf12888c5a77"
+        },
+        {
+          "path": "altered-probability/pins.json",
+          "bytes": 270,
+          "sha256": "sha256:2e7fee5f5c1c10b4d6f15272a7a13e24b5c302d64c9c8829bcd91123b0bfab87"
+        }
+      ],
+      "tensor_originals": [
+        {
+          "path": "altered-probability/originals/1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+          "bytes": 16,
+          "sha256": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13"
+        },
+        {
+          "path": "altered-probability/originals/4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+          "bytes": 8,
+          "sha256": "sha256:4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed"
+        },
+        {
+          "path": "altered-probability/originals/6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a",
+          "bytes": 16,
+          "sha256": "sha256:6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a"
+        },
+        {
+          "path": "altered-probability/originals/851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906",
+          "bytes": 16,
+          "sha256": "sha256:851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906"
+        },
+        {
+          "path": "altered-probability/originals/8944d41f9c1280b584ce5731ccab395fb041f41d229ba87a6f1b4d1e0bcce773",
+          "bytes": 8,
+          "sha256": "sha256:8944d41f9c1280b584ce5731ccab395fb041f41d229ba87a6f1b4d1e0bcce773"
+        },
+        {
+          "path": "altered-probability/originals/d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01",
+          "bytes": 16,
+          "sha256": "sha256:d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01"
+        },
+        {
+          "path": "altered-probability/originals/e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb",
+          "bytes": 16,
+          "sha256": "sha256:e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb"
+        },
+        {
+          "path": "altered-probability/originals/ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6",
+          "bytes": 16,
+          "sha256": "sha256:ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6"
+        },
+        {
+          "path": "altered-probability/originals/f4a78eabf2b94ce3fa73f0f064bf0b44233c1eef129e652e3411b42aab4467e7",
+          "bytes": 16,
+          "sha256": "sha256:f4a78eabf2b94ce3fa73f0f064bf0b44233c1eef129e652e3411b42aab4467e7"
+        }
+      ],
+      "observed_proof": [
+        {
+          "path": "altered-probability/Staged.lean",
+          "bytes": 26161,
+          "sha256": "sha256:caef67e3b8070d7920893beb6ca2710078e033495c63cfad987865da3d74ade4"
+        },
+        {
+          "path": "altered-probability/Staged.olean",
+          "bytes": 1295960,
+          "sha256": "sha256:e9a8a4692aed74822db72c1232614260df2e2a8292f7e786d61074dd572c1656"
+        },
+        {
+          "path": "altered-probability/Staged.log",
+          "bytes": 362,
+          "sha256": "sha256:d83492efb2bc24ed9e29a234f2c60b2c60133102db0e19fbec3e57f24ee1cc04"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "artifacts": [
+      {
+        "path": "Audit.lean",
+        "bytes": 135,
+        "sha256": "sha256:b991b2fa307cb455e93270bf7c29b87adf1a5cfdb348a2266e4939974495f2a9"
+      },
+      {
+        "path": "Audit.olean",
+        "bytes": 37624,
+        "sha256": "sha256:361fa521b8de2ba2679108cf6467fec1abe0de7fbe4233d2650a1b9e85f95c32"
+      },
+      {
+        "path": "Audit.log",
+        "bytes": 131,
+        "sha256": "sha256:1840a62973d0e3d62b86765a78b35f12264884d509124292c93963f7d3839bfb"
+      }
+    ],
+    "named_declarations": {
+      "GeoLean.OneStrata.R01.OriginalFusionNonlinear.replayTrace_of_replay": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OneStrataOriginalFusionInput.registeredFusionProbabilities": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "commands": {
+    "build": [
+      [
+        "lean",
+        "-j",
+        "1",
+        "-o",
+        "<object>",
+        "lean/GeoLean/OneStrata/R01/OriginalFusionTrace.lean"
+      ],
+      [
+        "lean",
+        "-j",
+        "1",
+        "-o",
+        "<object>",
+        "lean/GeoLean/OneStrata/R01/OriginalFusionNonlinear.lean"
+      ]
+    ],
+    "case": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "Staged.olean",
+      "Staged.lean"
+    ],
+    "reference_test": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_onestrata_fusion_trace.py"
+    ],
+    "reference_test_count": 4
+  },
+  "scope": "The coherent captured fusion tensor input must carry a finite strictly increasing represented age axis. Successful nonlinear replay includes the original represented floor, scaling and addition checks on the same tensor inputs. The proof of this implication does not repeat the executable replay.",
+  "remaining": [
+    "The retained controls are manufactured, with no current installed OneStrata model or checkpoint observation. The independent fusion publication and installed original-byte composition remain candidate-specific evidence.",
+    "Exact equality of the captured axis and model export coordinates, source lowering, authority and scientific dating assumptions remain separately bound premises."
+  ]
+}
