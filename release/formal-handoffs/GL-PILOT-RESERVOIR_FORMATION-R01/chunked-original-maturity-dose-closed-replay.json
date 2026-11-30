@@ -1,0 +1,231 @@
+{
+  "schema": "geolean-task-handoff/1",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R01-BIND-REQUEST",
+  "status": "OPEN_WITH_CLOSED_ORIGINAL_DOSE_DEVELOPMENT_PROOF",
+  "source_parent": "ccce46dc",
+  "previous_evaluation": {
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R01/original-maturity-dose-development-replay.json",
+    "bytes": 11635,
+    "sha256": "sha256:afac4a4a96733f4104c654299ac96cb0914697b35e7460c91c4d08d5025f38c1"
+  },
+  "scicert_request_sha256": "sha256:167626bdf38053557cd48a902364aa757a3ece7386abeb9ee0379dc9f19bb847",
+  "sources": [
+    {
+      "path": "lean/GeoLean/ReservoirFormation/R01/MaturityDose.lean",
+      "bytes": 22457,
+      "sha256": "sha256:58e04886a368d993ef79a06b9a46f920ed0aa961a1c5a86a54cebb9f859c6d35"
+    },
+    {
+      "path": "geolean/core/reservoir_r01_dose_proof.py",
+      "bytes": 7024,
+      "sha256": "sha256:7e8d05bc8228ca855666b81e0650f67a176fbc0afafed79b7cb318708039cf38"
+    },
+    {
+      "path": "tests/test_reservoir_r01_dose_proof.py",
+      "bytes": 9392,
+      "sha256": "sha256:8f1bb3a95fa07b1f9ad5512b8e4267bfdd65ee75f308b80ed1324df675a433b8"
+    }
+  ],
+  "proof": "Compute each original document's exact Wire.Value equality independently. Compose the nine decoded equalities and selected digest inventory with the independently checked bounded recurrence. Use structural traversal for dated cells and band sorting. The final exact_original_dose theorem is equality for the same original-byte replay entry point, including refusal on both negative controls.",
+  "verification": {
+    "lean": "4.24.0 arm64-apple-darwin23.6.0, 797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "command": "Compile MaturityDose.lean in the selected GeoLean package roots. Set GEOLEAN_R01_LEAN and LEAN_PATH, then run python3 -m unittest discover -s tests -p test_reservoir_r01_dose_proof.py -v.",
+    "measured_compile": "lean -j 1 -M 4096 -o <proof-object> <absolute-proof-source>",
+    "lean_memory_limit_mib": 4096,
+    "watchdog_wall_s": 55,
+    "watchdog_rss_bytes": 4294967296,
+    "results": {
+      "shared": {
+        "result": "some (): final dose [3/4, 23/18]",
+        "wall_s": "12.770",
+        "peak_rss_bytes": 3736616960,
+        "artifacts": {
+          "ReservoirR01DoseProof.lean": {
+            "bytes": 19411,
+            "sha256": "sha256:91f09593b50b258489e2f9afbb72c38f968c0b558c8a3d90843f986ebc127c06"
+          },
+          "ReservoirR01DoseProof.log": {
+            "bytes": 846,
+            "sha256": "sha256:40008dccc6abffadc195c2970a8bf72337aeb8f9d3a01f2bee50025d0422fe97"
+          },
+          "ReservoirR01DoseProof.olean": {
+            "bytes": 989064,
+            "sha256": "sha256:1ef55481f18d319751bc95c8a1f587fe861498b96d0452d618d933516669deec"
+          },
+          "dated-request.json": {
+            "bytes": 704,
+            "sha256": "sha256:6ed7241cd5aeb83db3e2703203d7361771cbafe6584794658141d893c37ce3ff"
+          },
+          "dating-0.json": {
+            "bytes": 519,
+            "sha256": "sha256:fc34343dcc2d2f9d72be220fda34021b7d83efb7e38e7f83057171b3e022c7fc"
+          },
+          "dating-1.json": {
+            "bytes": 166,
+            "sha256": "sha256:eeda8caf458ad9066759b1aee678c8f49c09334501613701529dbab164cc6a1b"
+          },
+          "dating-2.json": {
+            "bytes": 225,
+            "sha256": "sha256:dfb0647c82d114464059b8419e246e7684d21dc815788453959b43eaaf528634"
+          },
+          "dose-preparation.json": {
+            "bytes": 1440,
+            "sha256": "sha256:91fbc7a19ddf31153193273c280a88ca1548cb9245b93d6f87dfc3d801637576"
+          },
+          "forecast.json": {
+            "bytes": 663,
+            "sha256": "sha256:567a683ca39ec7b6ea9e04038b571ef1de63fe07c30c50a594bfde3af697f640"
+          },
+          "registration.json": {
+            "bytes": 1176,
+            "sha256": "sha256:23f2015e9b98c940500676e839ded37e0e32ec49040c4dc29de0531a46c02c9a"
+          },
+          "thermal-model.json": {
+            "bytes": 1094,
+            "sha256": "sha256:56899dc1c5d5139d56266e0be13347713e7f0e24d34cf186f757701dd2403267"
+          },
+          "thermal-report.json": {
+            "bytes": 2872,
+            "sha256": "sha256:119e1c24a018e433960b77d83ba7aa1ca0d8f6eb5596f8ccfcc0580144eb1584"
+          },
+          "thermal-request.json": {
+            "bytes": 469,
+            "sha256": "sha256:23b0ff27d8491e7f64b6f8ad5be14a2314f5d120d6d48b530ce2e1a23d63a5b4"
+          }
+        }
+      },
+      "mixed": {
+        "result": "none: resealed report mixed independent durations",
+        "wall_s": "5.323",
+        "peak_rss_bytes": 3718758400,
+        "artifacts": {
+          "ReservoirR01DoseProof.lean": {
+            "bytes": 19406,
+            "sha256": "sha256:66aac77edc73f29fb5f88b10b09208598844f212543fc9d4f2ba965d42b8dc52"
+          },
+          "ReservoirR01DoseProof.log": {
+            "bytes": 846,
+            "sha256": "sha256:40008dccc6abffadc195c2970a8bf72337aeb8f9d3a01f2bee50025d0422fe97"
+          },
+          "ReservoirR01DoseProof.olean": {
+            "bytes": 991736,
+            "sha256": "sha256:4dd3c687c15f6d0ffdb1cb730c10371ec8afbbdcb636f1dbd49acce377f966b6"
+          },
+          "dated-request.json": {
+            "bytes": 704,
+            "sha256": "sha256:6ed7241cd5aeb83db3e2703203d7361771cbafe6584794658141d893c37ce3ff"
+          },
+          "dating-0.json": {
+            "bytes": 519,
+            "sha256": "sha256:fc34343dcc2d2f9d72be220fda34021b7d83efb7e38e7f83057171b3e022c7fc"
+          },
+          "dating-1.json": {
+            "bytes": 166,
+            "sha256": "sha256:eeda8caf458ad9066759b1aee678c8f49c09334501613701529dbab164cc6a1b"
+          },
+          "dating-2.json": {
+            "bytes": 225,
+            "sha256": "sha256:dfb0647c82d114464059b8419e246e7684d21dc815788453959b43eaaf528634"
+          },
+          "dose-preparation.json": {
+            "bytes": 1440,
+            "sha256": "sha256:12e66019ccf0d092989fa748ab94812a9df6c5832600b25fad790e5188d8ed2b"
+          },
+          "forecast.json": {
+            "bytes": 663,
+            "sha256": "sha256:567a683ca39ec7b6ea9e04038b571ef1de63fe07c30c50a594bfde3af697f640"
+          },
+          "registration.json": {
+            "bytes": 1176,
+            "sha256": "sha256:23f2015e9b98c940500676e839ded37e0e32ec49040c4dc29de0531a46c02c9a"
+          },
+          "thermal-model.json": {
+            "bytes": 1094,
+            "sha256": "sha256:56899dc1c5d5139d56266e0be13347713e7f0e24d34cf186f757701dd2403267"
+          },
+          "thermal-report.json": {
+            "bytes": 2873,
+            "sha256": "sha256:3556e5b92699e9d91c36b82235f635805c73a5c4f8bfe1ebc8c8e109c28d02b2"
+          },
+          "thermal-request.json": {
+            "bytes": 469,
+            "sha256": "sha256:23b0ff27d8491e7f64b6f8ad5be14a2314f5d120d6d48b530ce2e1a23d63a5b4"
+          }
+        }
+      },
+      "divergent": {
+        "result": "none: resealed thermal report changed the forecast projection",
+        "wall_s": "5.324",
+        "peak_rss_bytes": 3746283520,
+        "artifacts": {
+          "ReservoirR01DoseProof.lean": {
+            "bytes": 19405,
+            "sha256": "sha256:7338f9a00f7d53cd8da3baaf69bc8f0d0a338d008c0d3170853b9a00b4a0e2d7"
+          },
+          "ReservoirR01DoseProof.log": {
+            "bytes": 846,
+            "sha256": "sha256:40008dccc6abffadc195c2970a8bf72337aeb8f9d3a01f2bee50025d0422fe97"
+          },
+          "ReservoirR01DoseProof.olean": {
+            "bytes": 996008,
+            "sha256": "sha256:3e18a984e2cf935f27316572b51ce5cc61e0f9173239402825b5de0b49491b75"
+          },
+          "dated-request.json": {
+            "bytes": 704,
+            "sha256": "sha256:6ed7241cd5aeb83db3e2703203d7361771cbafe6584794658141d893c37ce3ff"
+          },
+          "dating-0.json": {
+            "bytes": 519,
+            "sha256": "sha256:fc34343dcc2d2f9d72be220fda34021b7d83efb7e38e7f83057171b3e022c7fc"
+          },
+          "dating-1.json": {
+            "bytes": 166,
+            "sha256": "sha256:eeda8caf458ad9066759b1aee678c8f49c09334501613701529dbab164cc6a1b"
+          },
+          "dating-2.json": {
+            "bytes": 225,
+            "sha256": "sha256:dfb0647c82d114464059b8419e246e7684d21dc815788453959b43eaaf528634"
+          },
+          "dose-preparation.json": {
+            "bytes": 1440,
+            "sha256": "sha256:8f4ba4a307d1c57fef8325d4a392fe6c3145bb72a8d33472a61be9077bf7d850"
+          },
+          "forecast.json": {
+            "bytes": 663,
+            "sha256": "sha256:567a683ca39ec7b6ea9e04038b571ef1de63fe07c30c50a594bfde3af697f640"
+          },
+          "registration.json": {
+            "bytes": 1176,
+            "sha256": "sha256:23f2015e9b98c940500676e839ded37e0e32ec49040c4dc29de0531a46c02c9a"
+          },
+          "thermal-model.json": {
+            "bytes": 1094,
+            "sha256": "sha256:56899dc1c5d5139d56266e0be13347713e7f0e24d34cf186f757701dd2403267"
+          },
+          "thermal-report.json": {
+            "bytes": 2872,
+            "sha256": "sha256:6859631026270106215d87f5133e7be0a281b7deb5406d46a4d0da46f97c76e6"
+          },
+          "thermal-request.json": {
+            "bytes": 469,
+            "sha256": "sha256:23b0ff27d8491e7f64b6f8ad5be14a2314f5d120d6d48b530ce2e1a23d63a5b4"
+          }
+        }
+      }
+    },
+    "audited_declarations": [
+      "GeoLean.ReservoirFormation.R01.MaturityDose.elapsed_at",
+      "GeoLean.ReservoirFormation.R01.MaturityDose.nonnegative_elapsed_on_support",
+      "GeoLean.ReservoirFormation.R01.MaturityDose.add_stage_sound",
+      "GeoLean.ReservoirFormation.R01.MaturityDose.accumulate_sound",
+      "GeoLean.ReservoirFormation.R01.MaturityDose.matches_original_eq",
+      "GeoLean.ReservoirFormation.R01.MaturityDose.replay_from_decoded",
+      "GeoLean.SciCertReservoirR01Dose.exact_original_dose"
+    ],
+    "unit_tests": "Two GeoLean tests passed, including three closed dose proofs and the existing exact comparison proof on shared forecast bytes. No SciCert code ran."
+  },
+  "remaining": [
+    "Use the actual adopted PILOT-RESERVOIR_FORMATION-R01-WITNESS and compatible authenticated W38/W48/W51 returns in candidate replay.",
+    "Complete independent stage-rate and maturity-fit clipping evidence and prove the dose-to-conversion and observable enclosure."
+  ]
+}

@@ -1,5 +1,7 @@
 """Stage the selected R01 execution report and original chronology for Lean."""
 
+import json
+
 from .codec import canonical, decode
 from .errors import require
 from .reservoir_r01_request import PREPARATION, _fields, _LIMITS, _pin, _pinned
@@ -10,18 +12,49 @@ NAMESPACE = "GeoLean.SciCertReservoirR01Dose"
 PROOF = "ReservoirR01DoseProof.lean"
 AUDIT = tuple(METHOD + "." + name for name in (
     "elapsed_at", "nonnegative_elapsed_on_support", "add_stage_sound", "accumulate_sound",
+    "matches_original_eq", "replay_from_decoded",
 ))
 _CODE = "RESERVOIR_R01_DOSE_PROOF"
 
 
-def _render(inputs, dating):
-    def original(value):
-        path, pin = value
-        return f'original "{pin}" (include_str "{path}")'
+def _literal(value):
+    if value is None:
+        return ".null"
+    if type(value) is bool:
+        return "(.bool true)" if value else "(.bool false)"
+    if type(value) is int:
+        return f"(.integer ({value}))"
+    if type(value) is str:
+        return f"(.string {json.dumps(value)})"
+    if type(value) is list:
+        return f"(.array [{', '.join(map(_literal, value))}])"
+    fields = ", ".join(f"({json.dumps(key)}, {_literal(item)})" for key, item in value.items())
+    return f"(.object [{fields}])"
 
-    objects = "\n  ".join(f"{key} := {original(value)}" for key, value in inputs.items())
-    attachments = ",\n    ".join(map(original, dating))
-    pins = ", ".join(f'"{pin}"' for _, pin in (*inputs.values(), *dating))
+
+def _render(inputs, dating, raw):
+    selections = tuple(inputs.values()) + tuple(dating)
+    sources = "\n".join(f'private def source_{index} := original "{pin}" (include_str "{path}")'
+                        for index, (path, pin) in enumerate(selections))
+    objects = "\n  ".join(f"{key} := source_{index}" for index, key in enumerate(inputs))
+    dating_indexes = range(len(inputs), len(selections))
+    attachments = ", ".join(f"source_{index}" for index in dating_indexes)
+    pins = ", ".join(f'"{pin}"' for _, pin in selections)
+    values = "\n\n".join(f"private def expected_{index} : GeoLean.Wire.Value := {_literal(decode(raw[path], _LIMITS))}"
+                         for index, (path, _) in enumerate(selections))
+    expected = "\n  ".join(f"{key} := expected_{index}" for index, key in enumerate(inputs))
+    dated_values = ", ".join(f"(source_{index}.digest, expected_{index})" for index in dating_indexes)
+    checks = "\n\n".join(f'''private theorem checked_{index} :
+    matchesOriginal wireLimits source_{index} expected_{index} = true := by
+  decide +kernel
+
+private theorem decoded_{index} : readOriginal wireLimits source_{index} = some expected_{index} :=
+  matches_original_eq checked_{index}''' for index in range(len(selections)))
+    dates = "(show readDating wireLimits [] = some [] from rfl)"
+    for index in reversed(dating_indexes):
+        dates = f"(read_dating_cons decoded_{index} {dates})"
+    assembled = " ".join(f"decoded_{index}" for index in range(len(inputs)))
+
     audits = "\n".join(f"#print axioms {name}" for name in (*AUDIT, "exact_original_dose"))
     return f'''import {METHOD}
 
@@ -34,6 +67,8 @@ set_option maxHeartbeats 60000000
 private def original (digest contents : String) : GeoLean.ReservoirFormation.R01.MaturityComparison.Original :=
   ⟨digest, contents.toUTF8.data.toList⟩
 
+{sources}
+
 private def originals : Inputs where
   {objects}
   dating := [{attachments}]
@@ -41,8 +76,29 @@ private def originals : Inputs where
 private def selected : Selected := ⟨[{pins}]⟩
 private def wireLimits : GeoLean.Wire.Limits := ⟨{_LIMITS.bytes}, {_LIMITS.depth}, {_LIMITS.nodes}, {_LIMITS.string_chars}⟩
 
-theorem exact_original_dose : (replay selected originals wireLimits).isSome = true := by
+-- Kernel checks of the original documents and the resulting recurrence.
+{values}
+
+private def expected : Documents where
+  {expected}
+  dating := [{dated_values}]
+
+{checks}
+
+private theorem decodedDating : readDating wireLimits originals.dating = some expected.dating :=
+  {dates}
+
+private theorem exactDocuments : readDocuments wireLimits originals = some expected :=
+  read_documents_assembled {assembled} decodedDating
+
+private theorem exactPins : checkPins selected originals = true := by
   decide +kernel
+
+private theorem exactRecurrence : replayDecoded originals expected = some () := by
+  decide +kernel
+
+theorem exact_original_dose : replay selected originals wireLimits = some () :=
+  replay_from_decoded exactPins exactDocuments exactRecurrence
 
 {audits}
 end {NAMESPACE}
@@ -81,4 +137,4 @@ def stage_dose(preparation, measured, report_raw, report_sha256, *, unavailable=
     binding = {"format": "geolean-reservoir-r01-dose-proof-preparation/1", "status": "OPEN_ACTUAL_WITNESS_AND_RATE_PROOF_REQUIRED",
                "selection_sha256": preparation["selection_sha256"], "proof_request_sha256": preparation["proof_request_sha256"],
                "candidate": preparation["candidate"], "originals": {path: pin for path, pin in (*inputs.values(), *dating)}}
-    return {**raw, "dose-preparation.json": canonical(binding, _LIMITS), PROOF: _render(inputs, dating)}
+    return {**raw, "dose-preparation.json": canonical(binding, _LIMITS), PROOF: _render(inputs, dating, raw)}

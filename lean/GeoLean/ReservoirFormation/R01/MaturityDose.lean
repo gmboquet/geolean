@@ -9,7 +9,7 @@ Rate enclosure and completeness of maturity-fit clipping remain premises. -/
 namespace GeoLean.ReservoirFormation.R01.MaturityDose
 
 open GeoLean.Wire GeoLean.Wire.Fields
-open GeoLean.Statistics.ChronologyOriginals (reconstruct History Cell)
+open GeoLean.Statistics.ChronologyOriginals (reconstructValues History Cell)
 open GeoLean.UQ.AffinePolygonMoments (Point Polygon Form clip rectangle)
 open GeoLean.ReservoirFormation.R01.MaturityComparison (Original Band)
 
@@ -105,6 +105,64 @@ def Inputs.pins (inputs : Inputs) : List String :=
 structure Selected where
   pins : List String
 
+structure Documents where
+  registration : Value
+  forecast : Value
+  thermalRequest : Value
+  thermalModel : Value
+  datedRequest : Value
+  provenanceReport : Value
+  dating : List (String × Value)
+
+def checkPins (selected : Selected) (inputs : Inputs) : Bool :=
+  decide (inputs.pins = selected.pins ∧ selected.pins.Nodup ∧ selected.pins.all Graph.digestSyntax = true)
+
+def readOriginal (limits : Limits) (original : Original) : Option Value :=
+  decodeBytes some original.bytes limits
+
+def matchesOriginal (limits : Limits) (original : Original) (expected : Value) : Bool :=
+  match readOriginal limits original with
+  | none => false
+  | some decoded => Canonical.valueEq decoded expected
+
+theorem matches_original_eq {limits : Limits} {original : Original} {expected : Value}
+    (checked : matchesOriginal limits original expected = true) : readOriginal limits original = some expected := by
+  unfold matchesOriginal at checked
+  cases read : readOriginal limits original with
+  | none => simp [read] at checked
+  | some actual =>
+    simp only [read] at checked
+    rw [(Canonical.valueEq_iff _ _).mp checked]
+
+def readDating (limits : Limits) : List Original → Option (List (String × Value))
+  | [] => some []
+  | original :: rest => do
+    return (original.digest, ← readOriginal limits original) :: (← readDating limits rest)
+
+theorem read_dating_cons {limits : Limits} {original : Original} {rest : List Original}
+    {expected : Value} {later : List (String × Value)}
+    (read : readOriginal limits original = some expected) (tail : readDating limits rest = some later) :
+    readDating limits (original :: rest) = some ((original.digest, expected) :: later) := by
+  simp [readDating, read, tail]
+
+def readDocuments (limits : Limits) (inputs : Inputs) : Option Documents := do
+  return ⟨← readOriginal limits inputs.registration, ← readOriginal limits inputs.forecast,
+    ← readOriginal limits inputs.thermalRequest, ← readOriginal limits inputs.thermalModel,
+    ← readOriginal limits inputs.datedRequest, ← readOriginal limits inputs.provenanceReport,
+    ← readDating limits inputs.dating⟩
+
+theorem read_documents_assembled {limits : Limits} {inputs : Inputs} {docs : Documents}
+    (registration : readOriginal limits inputs.registration = some docs.registration)
+    (forecast : readOriginal limits inputs.forecast = some docs.forecast)
+    (thermalRequest : readOriginal limits inputs.thermalRequest = some docs.thermalRequest)
+    (thermalModel : readOriginal limits inputs.thermalModel = some docs.thermalModel)
+    (datedRequest : readOriginal limits inputs.datedRequest = some docs.datedRequest)
+    (provenanceReport : readOriginal limits inputs.provenanceReport = some docs.provenanceReport)
+    (dating : readDating limits inputs.dating = some docs.dating) :
+    readDocuments limits inputs = some docs := by
+  cases docs
+  simp [readDocuments, registration, forecast, thermalRequest, thermalModel, datedRequest, provenanceReport, dating]
+
 private abbrev Object := List (String × Value)
 
 private def keyed? : Value → Option Object
@@ -159,6 +217,7 @@ private def assignCells (polygons : List Polygon) (cells : List Cell) : Bool :=
   | _ :: _, [] => false
   | shape :: shapes, cell :: rest =>
     if withinDatedCell shape cell then assignCells shapes rest else assignCells polygons rest
+termination_by structural cells
 
 private def eventAge (history : History) (id : String) : Option Affine := do
   let age ← history.events.find? (fun event => event.location.name == id)
@@ -182,8 +241,13 @@ private def mergeOrdered (last : Band) : List Band → List Band
     if band.lower ≤ last.upper then mergeOrdered ⟨last.lower, max last.upper band.upper⟩ tail
     else last :: mergeOrdered band tail
 
+private def insertBand (band : Band) : List Band → List Band
+  | [] => [band]
+  | next :: rest =>
+    if band.lower ≤ next.lower then band :: next :: rest else next :: insertBand band rest
+
 private def mergeBands (bands : List Band) : List Band :=
-  match bands.mergeSort (fun a b => decide (a.lower ≤ b.lower)) with
+  match bands.foldr insertBand [] with
   | [] => []
   | head :: tail => mergeOrdered head tail
 
@@ -305,26 +369,25 @@ private def keyInputs (registration forecast request model report : Object) (inp
   guard (2 ≤ timeline.length ∧ timeline.length ≤ 25 ∧ timeline.Nodup)
   return timeline
 
-/-- Replay the original dated stages, paired rate/duration recurrence and the
-complete reported dose unions. The selected comparison consumes the same
-original forecast that is linked here to this thermal report. -/
-def replay (selected : Selected) (inputs : Inputs) (limits : Limits) : Option Unit := do
-  guard (inputs.pins = selected.pins ∧ selected.pins.Nodup ∧ selected.pins.all Graph.digestSyntax = true)
-  let registration ← decodeBytes (object? ["format", "formation", "checkpoint", "target", "issued_at_s",
-    "maximum_absolute_error", "thermal_request_sha256", "fit_originals", "fit_exposure"]) inputs.registration.bytes limits
-  let forecast ← decodeBytes (object? ["format", "registration_sha256", "thermal_request_sha256", "formation",
-    "checkpoint", "target", "issued_at_s", "scenarios"]) inputs.forecast.bytes limits
-  let request ← decodeBytes (object? ["format", "request_id", "formation", "chronology", "checkpoints_oldest_first",
-    "model", "observations"]) inputs.thermalRequest.bytes limits
-  let model ← decodeBytes (object? ["format", "law", "formation", "initial_unconverted_fraction", "observable",
-    "observation_method", "initial_organic_potential_kg_per_tonne", "histories"]) inputs.thermalModel.bytes limits
-  let report ← decodeBytes (object? ["format", "status", "resolution", "request_id", "request_sha256", "formation",
+/-- Replay the paired dose recurrence and the complete reported dose unions
+on checked wire values. The original-byte entry point obtains these values
+from precisely the same pinned receipts. -/
+def replayDecoded (inputs : Inputs) (docs : Documents) : Option Unit := do
+  let registration ← object? ["format", "formation", "checkpoint", "target", "issued_at_s",
+    "maximum_absolute_error", "thermal_request_sha256", "fit_originals", "fit_exposure"] docs.registration
+  let forecast ← object? ["format", "registration_sha256", "thermal_request_sha256", "formation",
+    "checkpoint", "target", "issued_at_s", "scenarios"] docs.forecast
+  let request ← object? ["format", "request_id", "formation", "chronology", "checkpoints_oldest_first",
+    "model", "observations"] docs.thermalRequest
+  let model ← object? ["format", "law", "formation", "initial_unconverted_fraction", "observable",
+    "observation_method", "initial_organic_potential_kg_per_tonne", "histories"] docs.thermalModel
+  let report ← object? ["format", "status", "resolution", "request_id", "request_sha256", "formation",
     "chronology", "chronology_resolution", "burial_chronology_support", "timeline_events", "model", "source_digests",
     "scenarios", "observable", "observations", "shared_fit_or_tuned_heldout_families", "heldout_families_disjoint",
     "numerics", "initial_organic_potential_kg_per_tonne", "physical_law_calibration_established", "native_kernel_checked",
     "charge_migration_established", "organic_facies_deposition_established", "source_rock_presence_established",
-    "trap_seal_preservation_established", "reservoir_presence_established", "production_established", "qualification_status"])
-    inputs.provenanceReport.bytes limits
+    "trap_seal_preservation_established", "reservoir_presence_established", "production_established", "qualification_status"]
+    docs.provenanceReport
   let timeline ← keyInputs registration forecast request model report inputs
   let checkpoint ← field? registration "checkpoint" >>= text?
   guard (timeline.tail.contains checkpoint)
@@ -334,23 +397,36 @@ def replay (selected : Selected) (inputs : Inputs) (limits : Limits) : Option Un
     let fields ← keyed? original
     return (← field? fields "id" >>= text?, original)
   guard (models.map Prod.fst).Nodup
-  let dated ← decodeBytes (object? ["format", "request_id", "model", "calibration", "controls", "events", "contrasts"])
-    inputs.datedRequest.bytes limits
+  let dated ← object? ["format", "request_id", "model", "calibration", "controls", "events", "contrasts"] docs.datedRequest
   let .array controls ← field? dated "controls" | none
   for control in controls do
     let fields ← object? ["id", "source", "role"] control
     let role ← field? fields "role" >>= text?
     guard (role = "fit" ∨ role = "tuned")
-  let reconstructed ← reconstruct inputs.datedRequest.bytes (inputs.dating.map fun file => (file.digest, file.bytes)) [] none
+  let reconstructed ← reconstructValues docs.datedRequest docs.dating [] none
   let names := reconstructed.histories.map History.name
   let outputs ← field? report "scenarios" >>= object? names
   let published ← field? forecast "scenarios" >>= object? names
   for history in reconstructed.histories do
     checkHistory history timeline checkpoint models (← outputs.lookup history.name) (← published.lookup history.name)
 
+/-- The digest inventory is selected by the host. The kernel proof of this
+entry point can compose separate original decoding and dose checks. -/
+def replay (selected : Selected) (inputs : Inputs) (limits : Limits) : Option Unit := do
+  guard (checkPins selected inputs)
+  replayDecoded inputs (← readDocuments limits inputs)
+
+theorem replay_from_decoded {selected : Selected} {inputs : Inputs} {limits : Limits} {docs : Documents}
+    {result : Option Unit}
+    (pins : checkPins selected inputs = true) (decoded : readDocuments limits inputs = some docs)
+    (recurrence : replayDecoded inputs docs = result) : replay selected inputs limits = result := by
+  simp [replay, pins, decoded, recurrence]
+
 #print axioms elapsed_at
 #print axioms nonnegative_elapsed_on_support
 #print axioms add_stage_sound
 #print axioms accumulate_sound
+#print axioms matches_original_eq
+#print axioms replay_from_decoded
 
 end GeoLean.ReservoirFormation.R01.MaturityDose
