@@ -1,0 +1,136 @@
+{
+  "format": "geolean-w39-development-handoff/1",
+  "task": "GL-W39-LANG02-HANDOFF",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "candidate": {
+    "build_digest": "sha256:e200393128892bc5a48b2bd77f1f3bc8e5f20fca7a2dc25444ba2059e833fa81",
+    "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+    "source_digest": "sha256:1502c0292aa96e8c1421a2c31eacf998218842982ab9392465b98b9067df0d92"
+  },
+  "original_binding": {
+    "path": "release/formal-handoffs/GL-W39-LANG02/macos-frozen-scicert-originals/request-binding.json",
+    "bytes": 18828,
+    "sha256": "sha256:2b213b2af1035ba933c6a107968cb1e3b0369b18b7170e8210f83040a901b4a5"
+  },
+  "portable_capture": {
+    "path": "release/formal-handoffs/GL-W39-LANG02/clocked-return/capture-originals.tar.gz",
+    "bytes": 16500920,
+    "sha256": "sha256:234c3898002c8c2a24be0eb51ad92ad2ad16fbf6166cc77a362c77bff4ae4274"
+  },
+  "originals": [
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG02/clocked-return/capture.json",
+      "bytes": 471,
+      "sha256": "sha256:33060c22b65fd540a981092cffd9f9157e5be525f2ac7300bec53f8e085732e4"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG02/clocked-return/checked-replay.json",
+      "bytes": 4501,
+      "sha256": "sha256:249469f0e8780aaf459d5837200199f1c8203e461021db4c098423bbbc089fb9"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG02/clocked-return/compiler-measurement.json",
+      "bytes": 2814,
+      "sha256": "sha256:2f0d2c6c5a76579bd861f0b327d696bcd145bb6485269ba5026309ab9135f4a7"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-LANG02/clocked-return/owned-imports.json",
+      "bytes": 2729,
+      "sha256": "sha256:eb23d076ad96363089424f97444b764ab2ac9524b2f5111deeb071cb7df1649e"
+    }
+  ],
+  "retained_replay": {
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "claims": {
+      "changed_request_success": {
+        "declaration": "GeoLean.LoopFailureEvidence.changed_request_succeeds",
+        "statement_sha256": "sha256:e8a459ebf5c2aad34e74083dccdeff06400070bba6c603824a0990d596d9641e"
+      },
+      "division_failure": {
+        "declaration": "GeoLean.LoopFailureEvidence.division_failure_trace",
+        "statement_sha256": "sha256:2ad1000fa50dcce881dcda1393105032712bd08010135ec5e85fa70ca5da2a3c"
+      },
+      "loop_exhaustion": {
+        "declaration": "GeoLean.LoopFailureEvidence.while_limit_failure_trace",
+        "statement_sha256": "sha256:b60cefc43647421689e0606bb89aa46dcd7b2b26d87bd8d9f4a68275e192c577"
+      },
+      "no_failure_value": {
+        "declaration": "GeoLean.LoopFailureEvidence.parallel_failures_do_not_project_to_legacy_results",
+        "statement_sha256": "sha256:428ef91a279a957a971637ff52662ab4cb79bc2d3e2df520c420ba854417d091"
+      },
+      "profile_rejection": {
+        "declaration": "GeoLean.LoopFailureEvidence.profile_rejection_has_no_runtime_diagnostic",
+        "statement_sha256": "sha256:2e7bd35a59e630cec4d1562d8fe736d1fd3bfd4859c095024c303a14a06abfc2"
+      }
+    },
+    "proof_object_sha256": "sha256:ee4e8535fce484095af715f66110be3196892ae5fd0bfcc0e1125f5f80c2e56a",
+    "named_axiom_audits": {
+      "changed_request_success": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "division_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "loop_exhaustion": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "no_failure_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "profile_rejection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "development_placeholder": {
+    "scope": "Formal handoff dependency for implementation",
+    "record": {
+      "path": "release/formal-handoffs/GL-W39-LANG02/clocked-return/checked-replay.json",
+      "bytes": 4501,
+      "sha256": "sha256:249469f0e8780aaf459d5837200199f1c8203e461021db4c098423bbbc089fb9"
+    },
+    "qualification_evidence_established": false
+  },
+  "post_gate": {
+    "owner": "SciCert PP02",
+    "gate": "IMPLEMENTATION-READY",
+    "intake": "GEOLEAN-IN-W39-LANG02",
+    "tasks": [
+      "W39-LANG02-T01-RUN",
+      "W39-LANG02-T02-RUN",
+      "W39-LANG02-T03-RUN"
+    ],
+    "required": "Current candidate original-byte replay, measured positive and adverse executions, and comparison with the registered empirical reference."
+  }
+}
