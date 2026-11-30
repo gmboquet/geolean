@@ -5,9 +5,11 @@ from pathlib import Path
 from struct import pack, unpack
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError
+from tools import replay_scicert_onestrata_fusion as runner
 from tools.render_onestrata_fusion_trace import (
     CAPTURE, MANIFEST, PUBLICATION, REGISTRATION, TRACE, render, render_publication, select_materials,
 )
@@ -151,3 +153,68 @@ class FusionTraceTest(TestCase):
             self.assertIn(b"theorem registeredFusionProbabilities", prepared)
             self.assertIn(b"OriginalFusionNonlinear.replay selection", prepared)
             self.assertIn(b"#print axioms GeoLean.OneStrata.R01.OriginalFusionNonlinear.replayTrace_of_replay", prepared)
+
+    def test_approved_runner_measures_the_exact_rendered_source_and_rejects_rebound_inputs(self):
+        with TemporaryDirectory(prefix="fusion-runner-") as temporary:
+            root = Path(temporary).resolve()
+            package = root / "publication"
+            package.mkdir()
+            marker, publication, _ = _publication(package, nonlinear=True)
+            environment = root / "approved-environment"
+            environment.mkdir()
+
+            def original(path, raw):
+                path.write_bytes(raw)
+                return {"sha256": raw_digest(raw), "path": path.relative_to(root).as_posix()}
+
+            marker_pin = raw_digest(marker.read_bytes())
+            selected = {
+                "format": runner.REQUEST, "task_id": runner.HANDOFF, "audit_declarations": list(runner.CLAIMS.values()),
+                "publication": {"sha256": marker_pin, "path": marker.relative_to(root).as_posix()},
+                "proof_environment": original(root / "environment.json", b"fixture environment"),
+                "import_inventory": original(root / "imports.json", b"fixture import inventory"),
+                "compiler_sha256": raw_digest(b"fixture compiler"),
+                "proof_source_sha256": raw_digest(render_publication(marker, marker_pin, nonlinear=True)),
+            }
+            request = root / "request.json"
+            request_pin = original(request, canonical(selected))["sha256"]
+            proof, log = b"fixture proof object", b"fixture named audit log"
+
+            def compile_original(chosen, paths, supplied_environment, path, source, **kwargs):
+                self.assertEqual(chosen, selected)
+                self.assertEqual(supplied_environment, environment)
+                self.assertEqual(raw_digest(source), selected["proof_source_sha256"])
+                self.assertEqual(path.read_bytes(), source)
+                self.assertEqual(kwargs["imports_format"], runner.IMPORTS)
+                path.with_suffix(".olean").write_bytes(proof)
+                return proof, log
+
+            with patch.object(runner, "compile_approved", side_effect=compile_original):
+                output = root / "replay"
+                report = runner.replay(request, request_pin, output, environment)
+                self.assertEqual(report, decode((output / "report.json").read_bytes()))
+                self.assertEqual(report["fusion_receipt_sha256"], publication["fusion_receipt_sha256"])
+                self.assertEqual(report["proof_object_sha256"], raw_digest(proof))
+                self.assertEqual(report["audit_declarations"], list(runner.CLAIMS.values()))
+                self.assertTrue(report["kernel_checked"])
+                self.assertFalse(report["observer_signature_reauthenticated"])
+
+            stale = {**selected, "proof_source_sha256": raw_digest(b"stale rendered proof")}
+            stale_pin = original(request, canonical(stale))["sha256"]
+            with patch.object(runner, "compile_approved") as compiler, self.assertRaisesRegex(VerificationError, "_PROOF_SOURCE"):
+                runner.replay(request, stale_pin, root / "stale", environment)
+            compiler.assert_not_called()
+            self.assertFalse((root / "stale").exists())
+
+            original(request, canonical(selected))
+            trace = package / publication["roles"]["trace"]["path"]
+
+            def replace_after_compile(*args, **kwargs):
+                artifacts = compile_original(*args, **kwargs)
+                trace.write_bytes(trace.read_bytes() + b" ")
+                return artifacts
+
+            with (patch.object(runner, "compile_approved", side_effect=replace_after_compile),
+                  self.assertRaisesRegex(VerificationError, "_SELECTION_CHANGED")):
+                runner.replay(request, request_pin, root / "changed", environment)
+            self.assertFalse((root / "changed").exists())

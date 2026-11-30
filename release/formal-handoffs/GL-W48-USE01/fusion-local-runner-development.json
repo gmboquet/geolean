@@ -1,0 +1,80 @@
+{
+  "format": "geolean-one-strata-fusion-local-replay-development/1",
+  "task": "GL-W48-USE01-HANDOFF",
+  "status": "SCOPED_LOCAL_RUNNER_PREPARED",
+  "previous": {
+    "path": "release/formal-handoffs/GL-W48-USE01/fusion-age-grid-development-replay.json",
+    "bytes": 29015,
+    "sha256": "sha256:cc8033a17051686052e0f66ce1a9c8cd93536da35cf2de13c01a5618d33016ed"
+  },
+  "source": [
+    {
+      "path": "tools/replay_scicert_onestrata_fusion.py",
+      "bytes": 7220,
+      "sha256": "sha256:79cb3b23ec7102c060f834cc5f4c915e2417054b50c6944c2efbbbfb08d7d3c4"
+    },
+    {
+      "path": "tools/approved_publication_replay.py",
+      "bytes": 8657,
+      "sha256": "sha256:74e649f1ca25fc7d1ad44b6599da46bc350a56cc6703f76a94f69312a8210132"
+    },
+    {
+      "path": "tools/render_onestrata_fusion_trace.py",
+      "bytes": 16217,
+      "sha256": "sha256:8ee753646fad3c97f2273d0724d781b89ee9a5ecb16c33438b75e98b70f75e79"
+    },
+    {
+      "path": "tests/test_onestrata_fusion_trace.py",
+      "bytes": 12970,
+      "sha256": "sha256:8352c19963204e82d4791ba1912db8d86a620002ae5f7b5651a11d8756c7d642"
+    }
+  ],
+  "request_format": "scicert-onestrata-r01-fusion-replay-request/1",
+  "import_inventory_format": "scicert-onestrata-r01-fusion-replay-imports/1",
+  "report_format": "geolean-onestrata-r01-original-fusion-replay/1",
+  "input_roles": [
+    "publication",
+    "proof_environment",
+    "import_inventory",
+    "compiler_sha256",
+    "proof_source_sha256"
+  ],
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "tools.replay_scicert_onestrata_fusion",
+    "--request",
+    "<request>",
+    "--request-sha256",
+    "<request-pin>",
+    "--proof-environment",
+    "<unpacked-selected-environment>",
+    "--output-directory",
+    "<fresh-output>"
+  ],
+  "observed_wrapper_controls": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_onestrata_fusion_trace.py"
+    ],
+    "tests_passed": 5,
+    "scope": "The new runner control substitutes only the compiler boundary. It checks source selection, exact report lineage, rejection of a stale proof source before compilation, and rejection of a changed selected original before publication."
+  },
+  "measurements": "At runtime the approved compiler rereads the environment inventory, measures the exact loaded GeoLean imports and both named axiom reports, and retains source, object, original publication marker, compiler observations and report. The positive runner only accepts a selected WITHIN publication. It rechecks every input hash before publishing the report.",
+  "named_audits": [
+    "OneStrataOriginalFusionInput.registeredFusionProbabilities",
+    "GeoLean.OneStrata.R01.OriginalFusionNonlinear.replayTrace_of_replay"
+  ],
+  "remaining": [
+    "Run the exact independently selected current proof environment and import inventory against a genuine observer-bound fusion publication. The earlier retained exact and changed-input Lean controls remain scoped to development.",
+    "The installed SciCert consumer must independently authenticate the observer and bind the fusion report to the original source-to-report graph and case score. Keep local replay and field qualification distinct."
+  ]
+}
