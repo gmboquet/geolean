@@ -1,0 +1,158 @@
+{
+  "format": "geolean-gc038-original-output-agreement-audit/1",
+  "task": "GL-W52-LANG01-HANDOFF",
+  "scope": "Exact typed balance and held comparison from the original JSON input and independently selected runtime output projection.",
+  "source_candidate": "66aab7aa73c2a21ec9ed6f4c207e4e03ed258276",
+  "materials": [
+    {
+      "path": "lean/GeoLean/Language/V1/CatchmentBudgetOutput.lean",
+      "bytes": 4368,
+      "sha256": "sha256:f03b0ad024297672b1bb299ff495c0ca4eed31377d288e1e16a11d433349f4c2"
+    },
+    {
+      "path": "lean/GeoLean/Language/V1/CatchmentBudgetOriginals.lean",
+      "bytes": 8716,
+      "sha256": "sha256:dba57c400b768e23918dddca0dcfbd14ea755104b94594880d2487646b08c10e"
+    },
+    {
+      "path": "tools/render_scicert_catchment_budget_input.py",
+      "bytes": 8762,
+      "sha256": "sha256:6231ea4a2cfd8f0e2cf92c89a4ad0b7f648352f4b5539496e8e906a76c94990e"
+    }
+  ],
+  "reference": {
+    "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-expected.json",
+    "bytes": 318092,
+    "sha256": "sha256:043940b33826ada38d42ec0ad023566da999560dc3574f19a541bf975d337e1d"
+  },
+  "replay": {
+    "toolchain": "Lean 4.24.0, 797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "declaration": "GC038CatchmentBudgetInput.originalOutputAgreement",
+    "approved_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cases": {
+      "Balanced": {
+        "original_input": {
+          "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-zero-residual-and-held-volume.inputs.json",
+          "bytes": 12665,
+          "sha256": "sha256:0f9b29568b5653c150c66edcec3e05ff6dec263e407287a5188615662e2e121e"
+        },
+        "generated_proof": {
+          "bytes": 50407,
+          "sha256": "sha256:cb683a486149cb0c12d3672e4d8cff667b21043f48f1263706ae30a522a2164f"
+        },
+        "compiler_log": {
+          "bytes": 111,
+          "sha256": "sha256:b6b0b336fb8dab4f4c6ec3145edaeca90819f2365f809cde632b434b1fbd6ec6"
+        },
+        "result": "CHECKED",
+        "proof_object": {
+          "bytes": 2682760,
+          "sha256": "sha256:6c626294e1c0529650a5d56ffbf8c5aaf535ecc4a178ab5dbe78c42f2b957d11"
+        }
+      },
+      "SignedResidual": {
+        "original_input": {
+          "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-signed-unadjusted-residual.inputs.json",
+          "bytes": 12665,
+          "sha256": "sha256:bd72a51c42b9ea1aac7af0f74b1592d059b28b1e783cd487dd28712a5d57307c"
+        },
+        "generated_proof": {
+          "bytes": 51029,
+          "sha256": "sha256:ffc0cfe481d7b6a24072b11620d8109bf523c250e497bc168539145410b01a38"
+        },
+        "compiler_log": {
+          "bytes": 111,
+          "sha256": "sha256:b6b0b336fb8dab4f4c6ec3145edaeca90819f2365f809cde632b434b1fbd6ec6"
+        },
+        "result": "CHECKED",
+        "proof_object": {
+          "bytes": 2716768,
+          "sha256": "sha256:e09933e5555508999b73d1f7233b1690eabf2bbc048525f915a5ac0188c3c790"
+        }
+      },
+      "SensorGap": {
+        "original_input": {
+          "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-one-sensor-gap-not-a-zero.inputs.json",
+          "bytes": 12179,
+          "sha256": "sha256:fc0f7feb9f3af9c16221568f5dde9a60d6d9e6bd26ce7527a1a2adf93694bb58"
+        },
+        "generated_proof": {
+          "bytes": 47422,
+          "sha256": "sha256:34ea252f8b6657a61182052edec9bb850c9e591c1cb4e12d6bdc5f444cff738d"
+        },
+        "compiler_log": {
+          "bytes": 111,
+          "sha256": "sha256:b6b0b336fb8dab4f4c6ec3145edaeca90819f2365f809cde632b434b1fbd6ec6"
+        },
+        "result": "CHECKED",
+        "proof_object": {
+          "bytes": 2523120,
+          "sha256": "sha256:c9d6be58fae51e1a880aa6fc02779d161110709115b3330dc40059a9e9f0269f"
+        }
+      },
+      "Missing": {
+        "original_input": {
+          "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-missing-original-withdrawals.inputs.json",
+          "bytes": 12524,
+          "sha256": "sha256:02fc520b2b000d9f427c8c41b507300d8ee6206ec968c3d009b61ddc58f7da2b"
+        },
+        "generated_proof": {
+          "bytes": 48546,
+          "sha256": "sha256:bcaabd2b697cfa770f5cc03e77100ce4fa7e985b01e00afb8d8deb878cd55d59"
+        },
+        "compiler_log": {
+          "bytes": 111,
+          "sha256": "sha256:b6b0b336fb8dab4f4c6ec3145edaeca90819f2365f809cde632b434b1fbd6ec6"
+        },
+        "result": "CHECKED",
+        "proof_object": {
+          "bytes": 2593544,
+          "sha256": "sha256:d7c8d6b76bd79d6104d4c825108000638ede544b14f45afb46d464c605d344f5"
+        }
+      },
+      "ChangedCondition": {
+        "original_input": {
+          "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-changed-operating-condition.inputs.json",
+          "bytes": 12670,
+          "sha256": "sha256:504acae3ecee4ece1e73b072853079a525a3e92f6245806c434af00c9300259a"
+        },
+        "generated_proof": {
+          "bytes": 43965,
+          "sha256": "sha256:bea2e795f97e45b4d8c8244700384ed134aa9284dccef35f231fe3a9857c62d0"
+        },
+        "compiler_log": {
+          "bytes": 111,
+          "sha256": "sha256:b6b0b336fb8dab4f4c6ec3145edaeca90819f2365f809cde632b434b1fbd6ec6"
+        },
+        "result": "CHECKED",
+        "proof_object": {
+          "bytes": 2350800,
+          "sha256": "sha256:e4e32e2f3c93f4a7d041e34b7327b1aa2824c4a287df255ed9add5a610ee7f3d"
+        }
+      },
+      "InventedResidual": {
+        "original_input": {
+          "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-signed-unadjusted-residual.inputs.json",
+          "bytes": 12665,
+          "sha256": "sha256:bd72a51c42b9ea1aac7af0f74b1592d059b28b1e783cd487dd28712a5d57307c"
+        },
+        "generated_proof": {
+          "bytes": 51345,
+          "sha256": "sha256:f5a90411d1e3f69215ff769ba678ff9f1bfe93d5b3e8f83739516d1a01b2f2e8"
+        },
+        "compiler_log": {
+          "bytes": 2562,
+          "sha256": "sha256:835b5dabfafbf3ac678fc1fe104e51ff505a4ea4869ed49b4fd14c99b60b2cb7"
+        },
+        "result": "REJECTED",
+        "output_change": "Replaced the published reference residual -3/1 with 0/1."
+      }
+    }
+  },
+  "publication_preflight": "Stand-in metadata with the exact retained input and reference value reconstructed the same proof. The same manifest with one appended byte in the value object was refused.",
+  "remaining": "Publish the original current installed workflow after SciCert implementation readiness. Bind the adopted candidate, original formal environment and supervised evidence before the named handoff is complete."
+}
