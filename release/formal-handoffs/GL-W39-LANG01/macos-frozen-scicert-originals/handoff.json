@@ -1,0 +1,105 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task": "GL-W39-LANG01-BIND-REQUEST",
+  "requested_handoff": "GL-W39-LANG01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W39-LANG01",
+  "status": "ORIGINAL_CANDIDATE_KERNEL_REPLAY_COMPLETE_INDEPENDENT_BINDING_OPEN",
+  "geolean_source_revision": "7ed656f6b5fa5fb08dc8a17fb9ccb056e7ec98b6",
+  "scicert_publication": {
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG01-PUBLISH-INPUTS.json",
+    "bytes": 16846,
+    "sha256": "sha256:bd8e490bc18299336e14c0514dd14bf10f5d781bf32962e343ef1a22d9c6c020",
+    "repository": "SciCert",
+    "revision": "78169577998b6c24cacf862bd0481ad3a98c6bb6",
+    "publication_sha256": "sha256:683445e2e7b7cf5aeff3515eaaa617858109a6bd17d1d16295566f3ba8562300",
+    "public_check_sha256": "sha256:3419558d7f05da60738693d79c193ace2b301e487674886196f09004044a5107",
+    "proof_request_sha256": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74",
+    "source_commit": "1455d06aa8b20a9fd7e3406d6ddd3b288a41be02",
+    "candidate": {
+      "build_digest": "sha256:3895c7ca888acd1790956e5b4427fded8a70b5757d41617a383a1e82aa5aa1fd",
+      "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+      "source_digest": "sha256:1faf95c6cd48821988ae0a86faf970fc7321b442596a3dbf659b931756cccc1e"
+    }
+  },
+  "statement_scope": "The exact original relativity module and its selected logic provider produce the original linked declaration and binding types for this bounded fragment. The retained installed checker observation carries the source-located scientific-input refusal.",
+  "proof_input": {
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG01-PUBLISH-INPUTS/geolean-preparation/LinkedTypesInput.lean",
+    "bytes": 61420,
+    "sha256": "sha256:ed0bf1fea997915c02ebeaae70693226abe07d372bd28535696232310d5a133b"
+  },
+  "kernel_result": {
+    "path": "release/formal-handoffs/GL-W39-LANG01/macos-frozen-scicert-originals/kernel-replay.json",
+    "bytes": 41705,
+    "sha256": "sha256:38e531aa21d64ed088f5b4fe468477828440e44baa5965b378bd8cbd3764a08b"
+  },
+  "kernel_object": {
+    "archive": {
+      "path": "release/formal-handoffs/GL-W39-LANG01/macos-frozen-scicert-originals/LinkedTypesInput.olean.gz",
+      "bytes": 854539,
+      "sha256": "sha256:822dd27dc11951dbae7fdfa67856e968db3d2dbbe93f4b62e5c34504433e6d49"
+    },
+    "encoding": "gzip",
+    "original_bytes": 3674160,
+    "original_sha256": "sha256:f9d55a909cb004ceb46442812aa4c1d5f74005644de587485a42c4ff04bdde42"
+  },
+  "owned_library_manifest": {
+    "path": "release/formal-handoffs/GL-W39-LANG01/macos-frozen-scicert-originals/owned-library-manifest.json",
+    "bytes": 39670,
+    "sha256": "sha256:69237cd9d424bb2c72b90c7a3ece1e374973c5cd741a3ffa947ae6196cb4a91d"
+  },
+  "compiler_measurements": {
+    "path": "release/formal-handoffs/GL-W39-LANG01/macos-frozen-scicert-originals/compiler-measurements.json",
+    "bytes": 90704,
+    "sha256": "sha256:f44fd194223d99fd897303375c3025a9892f6f4e07207446bd98a38efde47dd7"
+  },
+  "input_process": {
+    "execution_sha256": "sha256:bccef1319158804f7e450b05cd35ca896bde68ece0053004aac1987199c12219",
+    "peak_memory_bytes": 15452225536,
+    "wall_nanoseconds": 34246012333,
+    "exit_code": 0
+  },
+  "proof_environment": {
+    "local_bundle": ".lake/environment-exports/darwin-arm64-9df586dcc594",
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "authority": "Measured local replay. Candidate-bound independent approval remains open."
+  },
+  "local_library_and_objects_store": ".lake/w39-original-replays/7ed656f6b5fa5fb08dc8a17fb9ccb056e7ec98b6-linked-types/store",
+  "reproduction": {
+    "preparation": [
+      "python3",
+      "-B",
+      "<GeoLean>/tools/prepare_scicert_syntax_publication.py",
+      "--publication",
+      "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG01-PUBLISH-INPUTS/publication/w39-syntax-originals.json",
+      "--publication-sha256",
+      "sha256:683445e2e7b7cf5aeff3515eaaa617858109a6bd17d1d16295566f3ba8562300",
+      "--request-sha256",
+      "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74",
+      "--linked-types",
+      "--protocol-schema-publication",
+      "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG01-PUBLISH-INPUTS/schema/w39-protocol-schema-originals.json",
+      "--protocol-schema-publication-sha256",
+      "sha256:3419558d7f05da60738693d79c193ace2b301e487674886196f09004044a5107",
+      "--scicert-return-context",
+      "--output",
+      "<new formal preparation>"
+    ],
+    "runner": "geolean.core.owned_kernel.check_owned_source",
+    "owned_module": "GeoLean.Language.V1.ProviderFunctionSource",
+    "named_method_audits": [
+      "GeoLean.Language.V1.Parser.hostView_sound",
+      "GeoLean.Language.V1.Parser.parseBytes_sound"
+    ],
+    "named_input_audits": [
+      "GeoLean.W39PublishedLinkedTypes.original_linked_types"
+    ],
+    "timeout_per_invocation_seconds": 270,
+    "run_budget_seconds": 850
+  },
+  "remaining": [
+    "Independently select GL-W06 and GL-W07-A01 roots matching this syntax candidate and its original premises.",
+    "Obtain independent environment approval and signed origin and review records for the return to SciCert.",
+    "The specific adopted scientific evidence values referenced by the installed checker refusal remain open."
+  ]
+}
