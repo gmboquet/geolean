@@ -1,7 +1,8 @@
 """Exercise the original fusion trace preflight and exact input staging."""
 
+from math import exp, log
 from pathlib import Path
-from struct import pack
+from struct import pack, unpack
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
@@ -12,7 +13,8 @@ from tools.render_onestrata_fusion_trace import (
 )
 
 
-def _packet(*, wrong_scale=False, wrong_product=False, wrong_output=False, wrong_axis=False, protected=None):
+def _packet(*, wrong_scale=False, wrong_product=False, wrong_output=False, wrong_axis=False, protected=None,
+            nonlinear=False, log_shift=0.0, probability_shift=0.0):
     originals = {}
     types = [1, 2, 2]
     axes = ["batch", "context_position", "age_bin"]
@@ -35,6 +37,18 @@ def _packet(*, wrong_scale=False, wrong_product=False, wrong_output=False, wrong
             "global_log": "0.000001", "fused_log_probability": "0.000001", "learned_probabilities": "0.000001",
         },
     })
+    fused = pack("<4I", 0xBE45C860, 0xBF98B90C, 0xBF98B90C, 0xBE45C860)
+    normalized = pack("<4f", -0.31, -1.31, -1.31, -0.31)
+    probabilities = pack("<4f", 0.73, 0.27, 0.27, 0.73)
+    if nonlinear:
+        preferred, other, _, _ = unpack("<4f", fused)
+        normalizer = log(1 + exp(other - preferred))
+        first = -normalizer
+        second = other - preferred - normalizer
+        normalized = pack("<4f", first + log_shift, second, second, first)
+        emitted = [exp(value) for value in unpack("<4f", normalized)]
+        emitted[0] += probability_shift
+        probabilities = pack("<4f", *emitted)
     outputs = {
         "global_probabilities": tensor(pack("<4I", *([0x3F000000] * 4))),
         "global_floor": tensor(pack("<4I", *([0x3F000000] * 4))),
@@ -42,9 +56,9 @@ def _packet(*, wrong_scale=False, wrong_product=False, wrong_output=False, wrong
         "local_logits": tensor(pack("<4I", 0x3F800000, 0xBF800000, 0xBF800000, 0x3F800000)),
         "scaled_local": tensor(pack("<4I", 0x3F400000 if wrong_product else 0x3F000000, 0xBF000000,
                                     0xBF000000, 0x3F000000), pin=protected),
-        "fused_logits": tensor(pack("<4I", 0xBE45C860, 0xBF98B90C, 0xBF98B90C, 0xBE45C860)),
-        "fused_log_probability": tensor(pack("<4f", -0.31, -1.31, -1.31, -0.31)),
-        "learned_probabilities": tensor(pack("<4f", 0.73, 0.27, 0.27, 0.73)),
+        "fused_logits": tensor(fused),
+        "fused_log_probability": tensor(normalized),
+        "learned_probabilities": tensor(probabilities),
         "working_age_grid_ma": tensor(pack("<2f", 100, 110), shape=[2], directions=["row" if wrong_axis else "age_bin"]),
         "fusion_scale": tensor(pack("<d", 0.5), "float64", [], []),
     }
@@ -71,8 +85,8 @@ def _packet(*, wrong_scale=False, wrong_product=False, wrong_output=False, wrong
     return trace, registration, capture, originals
 
 
-def _publication(directory):
-    trace, registration, capture, materials = _packet()
+def _publication(directory, **packet_options):
+    trace, registration, capture, materials = _packet(**packet_options)
     data = {"trace": trace, "registration": registration, "capture": capture}
     roots = {name: raw_digest(raw) for name, raw in data.items()}
     originals = {**materials, **{roots[role]: raw for role, raw in data.items()}}
@@ -126,3 +140,12 @@ class FusionTraceTest(TestCase):
             path.write_bytes(canonical(publication))
             with self.assertRaisesRegex(VerificationError, "_CLOSURE"):
                 render_publication(path, raw_digest(path.read_bytes()))
+
+    def test_publication_nonlinear_check_uses_the_same_selected_originals(self):
+        with TemporaryDirectory(prefix="fusion-originals-") as temporary:
+            path, _, (trace, registration, capture, materials) = _publication(Path(temporary).resolve(), nonlinear=True)
+            prepared = render_publication(path, raw_digest(path.read_bytes()), nonlinear=True)
+            self.assertEqual(prepared, render(trace, registration, capture, nonlinear=True,
+                                              read=lambda pin, _: materials[pin]))
+            self.assertIn(b"theorem registeredFusionProbabilities", prepared)
+            self.assertIn(b"OriginalFusionNonlinear.replay selection", prepared)

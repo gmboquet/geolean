@@ -19,8 +19,10 @@ from tools.approved_publication_replay import read_original
 
 
 MODULE = "GeoLean.OneStrata.R01.OriginalFusionTrace"
+NONLINEAR_MODULE = "GeoLean.OneStrata.R01.OriginalFusionNonlinear"
 NAMESPACE = "OneStrataOriginalFusionInput"
 CLAIM = NAMESPACE + ".registeredFusionWords"
+NONLINEAR_CLAIM = NAMESPACE + ".registeredFusionProbabilities"
 REGISTRATION = "scicert-onestrata-r01-fusion-registration/1"
 TRACE = "onestrata-fit-inference-trace/1"
 CAPTURE = "onestrata-single-context-forward-capture/2"
@@ -157,7 +159,7 @@ def select_materials(trace_raw, registration_raw, capture_raw, *, read, blocked=
     return (*meta, observed), data
 
 
-def render(trace_raw, registration_raw, capture_raw, *, read, blocked=frozenset(), reject=False):
+def render(trace_raw, registration_raw, capture_raw, *, read, blocked=frozenset(), reject=False, nonlinear=False):
     selected, data = select_materials(trace_raw, registration_raw, capture_raw, read=read, blocked=blocked)
     sections = [
         f"import {WIRE_MODULE}", f"import {MODULE}", "set_option maxRecDepth 60000",
@@ -166,6 +168,8 @@ def render(trace_raw, registration_raw, capture_raw, *, read, blocked=frozenset(
         render_document("chosenTrace", trace_raw, limits=_LIMITS, source_limit=_MAX_SOURCE),
         "def selection : Selection := ⟨" + ", ".join(map(json.dumps, selected)) + "⟩",
     ]
+    if nonlinear:
+        sections.insert(2, f"import {NONLINEAR_MODULE}")
     for index, (pin, raw) in enumerate(data.values()):
         chunks = []
         for offset in range(0, len(raw), 512):
@@ -177,20 +181,22 @@ def render(trace_raw, registration_raw, capture_raw, *, read, blocked=frozenset(
     sections.append("def selectedWords : OriginalWords := ⟨" +
                     ", ".join(f"tensor{index}" for index in range(len(data))) + "⟩")
     result = "none" if reject else "some ()"
+    claim = (NONLINEAR_CLAIM if nonlinear else CLAIM).rsplit(".", 1)[1]
+    entry_point = f"{NONLINEAR_MODULE}.replay" if nonlinear else "replayTrace"
     sections.extend((
-        "theorem registeredFusionWords :",
+        f"theorem {claim} :",
         "    GeoLean.Wire.Grammar.ByteDocument chosenRegistrationBytes chosenRegistrationValue ∧",
         "    GeoLean.Wire.Grammar.ByteDocument chosenTraceBytes chosenTraceValue ∧",
-        f"    replayTrace selection chosenRegistrationValue chosenTraceValue selectedWords = {result} := by",
+        f"    {entry_point} selection chosenRegistrationValue chosenTraceValue selectedWords = {result} := by",
         "  exact ⟨chosenRegistrationValid, chosenTraceValid, by decide +kernel⟩",
-        "#print axioms registeredFusionWords", f"end {NAMESPACE}", "",
+        f"#print axioms {claim}", f"end {NAMESPACE}", "",
     ))
     raw = "\n".join(sections).encode("utf-8")
     require(len(raw) <= _MAX_SOURCE, _CODE + "_SOURCE_BUDGET")
     return raw
 
 
-def render_publication(path, pin, *, blocked=frozenset()):
+def render_publication(path, pin, *, blocked=frozenset(), nonlinear=False):
     """Open the exact observer-bound closure prepared by the installed publisher."""
     path = Path(path).absolute()
     require(path.name == MANIFEST, _CODE + "_PUBLICATION")
@@ -240,7 +246,7 @@ def render_publication(path, pin, *, blocked=frozenset()):
     selected_outputs = trace["stages"][registration["stage"]]["outputs"]
     require(all(selected_outputs[role]["sha256"] == digest for role, digest in members.items()),
             _CODE + "_CLOSURE")
-    return render(traced, registered, captured, read=selected, blocked=blocked)
+    return render(traced, registered, captured, read=selected, blocked=blocked, nonlinear=nonlinear)
 
 
 def main(argv=None):
@@ -250,6 +256,7 @@ def main(argv=None):
         parser.add_argument(f"--{role}-sha256")
     parser.add_argument("--originals", type=Path)
     parser.add_argument("--blocked-sha256", action="append", default=[])
+    parser.add_argument("--nonlinear", action="store_true", help="check the original log and probability tensors")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
@@ -259,7 +266,8 @@ def main(argv=None):
                   args.capture, args.capture_sha256, args.originals)
         if args.publication is not None:
             require(all(value is None for value in manual), _CODE + "_SELECTION")
-            source = render_publication(args.publication, args.publication_sha256, blocked=blocked)
+            source = render_publication(args.publication, args.publication_sha256, blocked=blocked,
+                                        nonlinear=args.nonlinear)
         else:
             require(args.publication_sha256 is None and all(value is not None for value in manual), _CODE + "_SELECTION")
             root = args.originals.absolute()
@@ -268,7 +276,7 @@ def main(argv=None):
                 _selected_raw(getattr(args, name), getattr(args, name + "_sha256"), blocked)
                 for name in ("trace", "registration", "capture")
             )
-            source = render(traced, registered, captured, blocked=blocked,
+            source = render(traced, registered, captured, blocked=blocked, nonlinear=args.nonlinear,
                             read=lambda pin, size: read_original(root / pin[7:], size, _CODE + "_WORDS"))
         with args.output.open("xb") as stream:
             stream.write(source)

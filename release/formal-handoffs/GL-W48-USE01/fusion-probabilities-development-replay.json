@@ -1,0 +1,325 @@
+{
+  "format": "geolean-onestrata-fusion-probabilities-development-replay/1",
+  "task": "GL-W48-USE01-HANDOFF",
+  "status": "DEVELOPMENT_NONLINEAR_FUSION_KERNEL_CHECKED",
+  "scicert_publication_source": "c12f7ce2d",
+  "source": [
+    {
+      "path": "lean/GeoLean/OneStrata/R01/FusionExponential.lean",
+      "bytes": 6731,
+      "sha256": "sha256:aa0c0832d3e636904038c4ca1ad0bcb00bc4df7e8616368f396370ac863613b4"
+    },
+    {
+      "path": "lean/GeoLean/OneStrata/R01/FusionProbabilities.lean",
+      "bytes": 12917,
+      "sha256": "sha256:cc0069cf97cb1f55320ffa49fb0882cf646f1499a03d2ce9329d3f189ad43797"
+    },
+    {
+      "path": "lean/GeoLean/OneStrata/R01/OriginalFusionTrace.lean",
+      "bytes": 7518,
+      "sha256": "sha256:2ade855e2650e0f8e8c1c9d0fb66a6791e65a7c3fdb981a00962d00f40dd52f3"
+    },
+    {
+      "path": "lean/GeoLean/OneStrata/R01/OriginalFusionNonlinear.lean",
+      "bytes": 3310,
+      "sha256": "sha256:aa900ce443e3b73c86859a053273e132e70eb41e8476542b7f319c5279f8208a"
+    },
+    {
+      "path": "tools/render_onestrata_fusion_trace.py",
+      "bytes": 16081,
+      "sha256": "sha256:c39b44e2eadcb31d129aa3bbd070c511f751c8705dc256f281523bb0dfe629d3"
+    },
+    {
+      "path": "tests/test_onestrata_fusion_trace.py",
+      "bytes": 8813,
+      "sha256": "sha256:8054208d7ae0ab68db65e8ee27c4056ad414c0ded495465639dc67d6ab61b590"
+    }
+  ],
+  "archive": {
+    "path": "release/formal-handoffs/GL-W48-USE01/fusion-probabilities-development-artifacts.tar.gz",
+    "bytes": 2397500,
+    "sha256": "sha256:a9468294756de710a559d21185a8c5fee93f0e943e735aa9fbc2bb3edac64de6"
+  },
+  "compiler": {
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "executable": {
+      "path": "toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "base_manifest": {
+      "path": "darwin-arm64-9df586dcc594/manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "checked_objects": [
+      {
+        "path": "GeoLean/OneStrata/R01/FusionExponential.olean",
+        "bytes": 475424,
+        "sha256": "sha256:9ef766de6a3863acade127798667198c81845f22d2f65d7f747f92756c74a2e4"
+      },
+      {
+        "path": "GeoLean/OneStrata/R01/FusionProbabilities.olean",
+        "bytes": 555440,
+        "sha256": "sha256:cad207c1bdfb89df9827c693aaf9542069da2b9fd7a678f97a10f21a286d6628"
+      },
+      {
+        "path": "GeoLean/OneStrata/R01/OriginalFusionTrace.olean",
+        "bytes": 788096,
+        "sha256": "sha256:e634e2494bcef4295e414831f3c73cad268d8ce6a3f85369c550b0204ede0d50"
+      },
+      {
+        "path": "GeoLean/OneStrata/R01/OriginalFusionNonlinear.olean",
+        "bytes": 205440,
+        "sha256": "sha256:371129429c889c077b884ca9164201119b71680c139db1654da758145db23c0e"
+      },
+      {
+        "path": "GeoLean/OneStrata/R01/OriginalFusionWords.olean",
+        "bytes": 444008,
+        "sha256": "sha256:139fad7dd9ef830affda12b853e27095f6fa70ad1bb916c304a8a68e2c9f130d"
+      },
+      {
+        "path": "GeoLean/Proof/OneStrataDecimal.olean",
+        "bytes": 635608,
+        "sha256": "sha256:97692f4582e80817a27445175169bff6ee76253d471ead1a28f55fa9e023680c"
+      }
+    ],
+    "candidate_environment_qualified": false
+  },
+  "staging": {
+    "command": "python3 -B tools/render_onestrata_fusion_trace.py --publication FUSION_MANIFEST --publication-sha256 PIN --nonlinear --output Staged.lean",
+    "local_check": "lean -o correct/Staged.olean correct/Staged.lean",
+    "unit_command": "python3 -B -m unittest discover -s tests -p test_onestrata_fusion_trace.py",
+    "unit_result": "4 passed",
+    "command_source_matches_direct_staging": true
+  },
+  "mathematical_audits": {
+    "exponential": {
+      "claim": "GeoLean.OneStrata.R01.FusionExponential.expBand_sound",
+      "receipt": "Included in the checked dependency of the row theorem."
+    },
+    "probabilities": {
+      "log": {
+        "path": "FusionProbabilities.log",
+        "bytes": 601,
+        "sha256": "sha256:8a143b5b4d54b5215c3550c9c6b066b1d11dae2285041b24a85878d566b6130e"
+      },
+      "claims": {
+        "GeoLean.OneStrata.R01.FusionProbabilities.checkLog_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.OneStrata.R01.FusionProbabilities.checkEmitted_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.OneStrata.R01.FusionProbabilities.checkGlobalLog_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.OneStrata.R01.FusionProbabilities.ratio_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.OneStrata.R01.FusionProbabilities.checkRow_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "case": "correct",
+      "deviation": "Two reference rows reconstructed from the represented logits.",
+      "publication": {
+        "path": "correct/fusion-replay-inputs.json",
+        "bytes": 5344,
+        "sha256": "sha256:e880639c17136b0b625b1aa54f1cfd576db677ec9ee28e0cc8a4cccaacd95e8e"
+      },
+      "ordinary_exit_code": 0,
+      "ordinary_source": {
+        "path": "correct/Staged.lean",
+        "bytes": 25734,
+        "sha256": "sha256:b2a968f88b6bf46ad7c3538f56ab531032e8254c3de140e51440d7eb26b17c16"
+      },
+      "ordinary_log": {
+        "path": "correct/Staged.log",
+        "bytes": 120,
+        "sha256": "sha256:7f0731686bee6072b1ce5b4210100e9d0050761f4f02ff9f340c4a9e1d4670f0"
+      },
+      "checked_outcome": "ACCEPTED",
+      "exact_theorem_source": {
+        "path": "correct/Staged.lean",
+        "bytes": 25734,
+        "sha256": "sha256:b2a968f88b6bf46ad7c3538f56ab531032e8254c3de140e51440d7eb26b17c16"
+      },
+      "exact_theorem_object": {
+        "path": "correct/Staged.olean",
+        "bytes": 1288272,
+        "sha256": "sha256:18b61fdd03fd2537ebcaaf04fbfcb39e5e4692dabbaf71fb5e5c263b8569ba8e"
+      },
+      "exact_theorem_log": {
+        "path": "correct/Staged.log",
+        "bytes": 120,
+        "sha256": "sha256:7f0731686bee6072b1ce5b4210100e9d0050761f4f02ff9f340c4a9e1d4670f0"
+      },
+      "named_axiom_audit": {
+        "OneStrataOriginalFusionInput.registeredFusionProbabilities": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "case": "shifted_log",
+      "deviation": "First normalized log shifted by 0.02 and its probability regenerated from that shifted log.",
+      "publication": {
+        "path": "shifted_log/fusion-replay-inputs.json",
+        "bytes": 5344,
+        "sha256": "sha256:4cd6841f0aefbecd4f4c228d9bbf2080ae3b34b74acb1149f7bf7e3f091007ff"
+      },
+      "ordinary_exit_code": 1,
+      "ordinary_source": {
+        "path": "shifted_log/Staged.lean",
+        "bytes": 25735,
+        "sha256": "sha256:45f9f1b7acf1f5a2f7b01951a762750deec79679c6a4295b47c3ad648093c6df"
+      },
+      "ordinary_log": {
+        "path": "shifted_log/Staged.log",
+        "bytes": 958,
+        "sha256": "sha256:27c5ea46a62efa637207f7aebfb09d1dc6f6c2bde8d503e583555adc585eb2d9"
+      },
+      "checked_outcome": "REFUSED_BY_KERNEL",
+      "exact_theorem_source": {
+        "path": "shifted_log/Refusal.lean",
+        "bytes": 25732,
+        "sha256": "sha256:947c5c66fac5f8ec1e4a92a324dc79974abcd9fc3b67c9583531134505c7e4ef"
+      },
+      "exact_theorem_object": {
+        "path": "shifted_log/Refusal.olean",
+        "bytes": 1299152,
+        "sha256": "sha256:37dd2095ae6cdece04fbc04bf4ebd280fd6da495c818612af81737efe5ec49f2"
+      },
+      "exact_theorem_log": {
+        "path": "shifted_log/Refusal.log",
+        "bytes": 120,
+        "sha256": "sha256:7f0731686bee6072b1ce5b4210100e9d0050761f4f02ff9f340c4a9e1d4670f0"
+      },
+      "named_axiom_audit": {
+        "OneStrataOriginalFusionInput.registeredFusionProbabilities": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "represented_stage_control": {
+        "source": {
+          "path": "shifted_log/Represented.lean",
+          "bytes": 25625,
+          "sha256": "sha256:45c2668ea93df7baf8ea2b499778cff2ec4025e2acb650f18711142e730494b0"
+        },
+        "object": {
+          "path": "shifted_log/Represented.olean",
+          "bytes": 1295024,
+          "sha256": "sha256:cc29d8634a38ed9323aea01280a9efbb37029030b5b38b941c9d11131e197f64"
+        },
+        "log": {
+          "path": "shifted_log/Represented.log",
+          "bytes": 112,
+          "sha256": "sha256:4d0d1ab81b00b49abbeafebafdd9348bda84f41710ffc9faf55fc7fa757206f0"
+        },
+        "named_axiom_audit": {
+          "OneStrataOriginalFusionInput.registeredFusionWords": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "case": "shifted_probability",
+      "deviation": "First emitted probability shifted by 0.02 with normalized logs preserved.",
+      "publication": {
+        "path": "shifted_probability/fusion-replay-inputs.json",
+        "bytes": 5344,
+        "sha256": "sha256:90f43376fc245afa332bf7529ffd75eb4eed3572fd16d506a6d4bc712ff22b2b"
+      },
+      "ordinary_exit_code": 1,
+      "ordinary_source": {
+        "path": "shifted_probability/Staged.lean",
+        "bytes": 25733,
+        "sha256": "sha256:694b64d3ae455eacc4833c06b9149f0c9681925a9e57e57743f6fd9e70d0cf32"
+      },
+      "ordinary_log": {
+        "path": "shifted_probability/Staged.log",
+        "bytes": 966,
+        "sha256": "sha256:851628a7081fda3f0bb53b261e3fd4c08751a3258861c2810e4461f8135639fe"
+      },
+      "checked_outcome": "REFUSED_BY_KERNEL",
+      "exact_theorem_source": {
+        "path": "shifted_probability/Refusal.lean",
+        "bytes": 25730,
+        "sha256": "sha256:b4b9b8b01cf0955e6dec8d0a34db64ccf641fffe2d2f88588dd05e74df0eb4c1"
+      },
+      "exact_theorem_object": {
+        "path": "shifted_probability/Refusal.olean",
+        "bytes": 1293464,
+        "sha256": "sha256:2914200458a3c3eb514868a3ecee952159bdfb9bb852343a7557690e73c87f6b"
+      },
+      "exact_theorem_log": {
+        "path": "shifted_probability/Refusal.log",
+        "bytes": 120,
+        "sha256": "sha256:7f0731686bee6072b1ce5b4210100e9d0050761f4f02ff9f340c4a9e1d4670f0"
+      },
+      "named_axiom_audit": {
+        "OneStrataOriginalFusionInput.registeredFusionProbabilities": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "represented_stage_control": {
+        "source": {
+          "path": "shifted_probability/Represented.lean",
+          "bytes": 25623,
+          "sha256": "sha256:845c7a7d5dcf39a36f54fc0ced4330e266e66684dca8d466475faac82fdf19f5"
+        },
+        "object": {
+          "path": "shifted_probability/Represented.olean",
+          "bytes": 1289336,
+          "sha256": "sha256:35b452b27724ce69b1b63cb54eee1ec8c21910c4d0104f6959b062ee12a0fb39"
+        },
+        "log": {
+          "path": "shifted_probability/Represented.log",
+          "bytes": 112,
+          "sha256": "sha256:4d0d1ab81b00b49abbeafebafdd9348bda84f41710ffc9faf55fc7fa757206f0"
+        },
+        "named_axiom_audit": {
+          "OneStrataOriginalFusionInput.registeredFusionWords": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    }
+  ],
+  "scope": [
+    "The fixture reconstructs global logs from represented floors, checks every finite normalized fused log against the stabilized original row, and compares emitted probabilities with the exponential of the recorded log.",
+    "Masked bins contribute zero weight and require a masked normalized log and zero emitted probability. Nonlinear arguments outside the proved interval [-256, 1] are refused by the exponential checker.",
+    "The selected registration supplies all three exact nonnegative absolute allowances. The observed output tensor is bound by its original digest before kernel replay.",
+    "Evidence uses constructed reference inputs and the local Darwin compiler. The change controls have all affected content identities regenerated. Both still pass represented floor, scaling and addition."
+  ],
+  "remaining": [
+    "Replay the genuine observer-bound fit-only original tensors in the approved candidate environment and establish production-shape feasibility.",
+    "Bind the original checkpoint-derived heads and source-to-report case graph before publishing the full GL-W48-USE01 handoff."
+  ]
+}

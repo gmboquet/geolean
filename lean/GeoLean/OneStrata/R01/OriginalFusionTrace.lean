@@ -88,9 +88,17 @@ private def tensor (outputs : Object) (name : String) (dtype : DType) (shape : L
   guard (actualShape = shape ∧ actualAxes = axes ∧ count = shape.foldl Nat.mul 1 * dtype.byteWidth ∧
     material.bytes.length = count)
 
-/-- Match all ten tensor descriptions, discover the arithmetic parameters from the
-original registration and check the represented floor, scaling and addition. -/
-def replayTrace (selected : Selection) (registration trace : Value) (materials : OriginalWords) : Option Unit := do
+structure CheckedLayout where
+  globalType : DType
+  outputType : DType
+  positions : Nat
+  bins : Nat
+  allowances : Value
+
+/-- Match all ten original tensor descriptions and check the represented floor,
+scaling and addition before exposing the registered nonlinear layout. -/
+def checkedLayout (selected : Selection) (registration trace : Value) (materials : OriginalWords) :
+    Option CheckedLayout := do
   let spec ← Fields.object? [
     "format", "stage", "checkpoint_sha256", "config_sha256", "runtime_registration_sha256", "shape",
     "global_dtype", "local_dtype", "axis_dtype", "output_dtype", "scale", "max_bytes", "absolute_allowances"] registration
@@ -109,6 +117,7 @@ def replayTrace (selected : Selection) (registration trace : Value) (materials :
   let scaleText ← textAt spec "scale"
   let scale ← GeoLean.Proof.OneStrataDecimal.decimalText? scaleText
   let maximum ← Fields.field? spec "max_bytes" >>= Fields.natural? (512 * 1024 * 1024)
+  let allowances ← Fields.field? spec "absolute_allowances"
   let manifest ← Fields.object? [
     "format", "release_id", "source_tree_sha256", "code_git_commit", "entry_point", "branch", "originals", "stages"] trace
   expect manifest "format" "onestrata-fit-inference-trace/1"
@@ -143,5 +152,10 @@ def replayTrace (selected : Selection) (registration trace : Value) (materials :
   replay ⟨globalType, localType, outputType⟩ count scale (scaleText.startsWith "-") ⟨
     materials.globalProbability.bytes, materials.globalFloor.bytes, materials.globalLog.bytes,
     materials.localLogits.bytes, materials.scaledLocal.bytes, materials.fusedLogits.bytes, materials.scale.bytes⟩
+  return ⟨globalType, outputType, positions, bins, allowances⟩
+
+def replayTrace (selected : Selection) (registration trace : Value) (materials : OriginalWords) : Option Unit := do
+  let _ ← checkedLayout selected registration trace materials
+  return ()
 
 end GeoLean.OneStrata.R01.OriginalFusionTrace
