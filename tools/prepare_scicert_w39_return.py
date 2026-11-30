@@ -5,6 +5,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 from time import time_ns
@@ -13,6 +14,7 @@ from geolean.core import owned_library, proof_environment
 from geolean.core.budget import Budget, Limits
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError, require
+from geolean.core.identity import CONFIGURATION, ROOT as CHECKER_ROOT
 from geolean.core.lean_bridge import LeanInstallation
 from geolean.core.owned_kernel import check_owned_source
 from geolean.core.store import ContentStore
@@ -25,6 +27,7 @@ ORIGIN_CONTEXT = "geolean-w39-return-origin-context/1"
 LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 MAX_ORIGINAL = 64 * 1024 * 1024
 CODE = "W39_RETURN_PREPARATION"
+SHA256 = re.compile(r"sha256:[0-9a-f]{64}")
 REVISION = re.compile(r"[0-9a-f]{40}")
 CLAIMS = {
     "W39-LANG01": {"linked_types": "GeoLean.W39PublishedLinkedTypes.original_linked_types"},
@@ -59,6 +62,18 @@ def _reference(root, ref, maximum=MAX_ORIGINAL):
     raw = _read(root / path, ref["sha256"], ref["bytes"])
     require(len(raw) == ref["bytes"], CODE + "_SIZE", str(path))
     return raw
+
+
+def _check_revision(root, revision):
+    require(root == CHECKER_ROOT.resolve(), CODE + "_REVISION")
+    git = ["git", "-C", str(root)]
+    files = ("geolean", "lean", *CONFIGURATION)
+    committed = subprocess.run([*git, "diff", "--quiet", revision, "--", *files],
+                               capture_output=True, timeout=15, check=False)
+    untracked = subprocess.run([*git, "ls-files", "--others", "--exclude-standard", "--", *files],
+                               capture_output=True, timeout=15, check=False)
+    require(committed.returncode == untracked.returncode == 0 and not untracked.stdout,
+            CODE + "_REVISION")
 
 
 def _owned_materials(binding, source_store, retained_store, cohort, selected_pin):
@@ -115,6 +130,7 @@ def capture(args):
             and context["publication_sha256"] == binding["scicert_publication"]["sha256"]
             and REVISION.fullmatch(args.geolean_revision), CODE + "_BINDING")
     root = args.geolean.resolve(strict=True)
+    _check_revision(root, args.geolean_revision)
     scicert = args.scicert.resolve(strict=True)
     environment = args.environment.resolve(strict=True)
     target = args.destination.absolute()
@@ -182,6 +198,7 @@ def capture(args):
             Budget(Limits(seconds=args.seconds)), source_limit=LIMITS.bytes,
         )
         finished = time_ns() // 1_000_000_000
+        _check_revision(root, args.geolean_revision)
         measured, = installation.compiler_measurements
         audits = result["input_audits"]
         require(0 < started <= finished and result["owned_library"]["origin"] == "host-pinned-import"
@@ -288,7 +305,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         result = capture(args) if args.command == "capture" else prepare_origin(args)
-    except (VerificationError, OSError, ValueError, KeyError, TypeError) as error:
+    except (VerificationError, OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(result, sort_keys=True))
 
