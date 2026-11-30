@@ -1,0 +1,52 @@
+{
+  "format": "geolean-gc038-ec155-realization-audit/1",
+  "task": "GL-W52-LANG01-HANDOFF",
+  "status": "DEVELOPMENT_MIXTURE_REALIZATION_KERNEL_CHECKED",
+  "predecessor": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/catchment-transit-development-replay.json",
+    "bytes": 18536,
+    "sha256": "sha256:376855f100ebf8aff4cb57b2a07c19530114719caf4243375a8673b4602abaa2"
+  },
+  "predecessor_revision": "6c911cac",
+  "source": {
+    "path": "lean/GeoLean/Language/V1/CatchmentTransitOriginals.lean",
+    "bytes": 24849,
+    "sha256": "sha256:c01a943e04cf55abbd88cf83889498db7ed9a67b5d932e75a8b4dfaddb68d386"
+  },
+  "kernel_command": "lean -o CatchmentTransitOriginals.olean lean/GeoLean/Language/V1/CatchmentTransitOriginals.lean",
+  "exit_code": 0,
+  "object": {
+    "path": "CatchmentTransitOriginals.olean",
+    "bytes": 2274504,
+    "sha256": "sha256:32f97763591b6148d3136cd636c3fe3eae338161394f7944dedcc39b9a98a915"
+  },
+  "audit_log": {
+    "path": "axioms.log",
+    "bytes": 395,
+    "sha256": "sha256:a05084cb99af384bbb74020a904fe58a79b6c8d6aa8a6ad3efc4cc6ea0e44946"
+  },
+  "named_axioms": {
+    "GeoLean.Language.V1.CatchmentTransitOriginals.heldSupport_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Language.V1.CatchmentTransitOriginals.tracerRealization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Language.V1.CatchmentTransitOriginals.heldSupport_realization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/catchment-transit-realization-proof.tar.gz",
+    "bytes": 643323,
+    "sha256": "sha256:5dd639dd6f7d05e7b2a34c83cbd5e96be164eb4016b76f9df64f95e8bf62b361"
+  },
+  "scope": "For any proposed fraction in [0,1] and ordered source and observation bands, retained support is exactly existence of one source concentration per path whose weighted blend lies in the observed band at the same fraction, together with the declared age constraint. The separate source ranges form a rectangle. A degenerate concentration range is admitted only at its exact value.",
+  "remaining": "Actual conservative transport, source band coverage and field independence remain scientific premises. The current candidate needs installed source and observed evidence before the W52 handoff can close."
+}
