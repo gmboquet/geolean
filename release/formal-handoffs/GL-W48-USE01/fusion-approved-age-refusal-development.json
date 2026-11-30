@@ -1,0 +1,104 @@
+{
+  "format": "geolean-one-strata-fusion-local-replay-development/1",
+  "task": "GL-W48-USE01-HANDOFF",
+  "status": "LOCAL_RUNNER_REJECTED_REBOUND_DESCENDING_AGE_GRID",
+  "previous": {
+    "path": "release/formal-handoffs/GL-W48-USE01/fusion-approved-replay-development.json",
+    "bytes": 9664,
+    "sha256": "sha256:d32e540185c3c313f796ce37117d5603c7f09d0940a2d7850e08b796dd1f7c33"
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W48-USE01/fusion-approved-age-refusal-development-artifacts.tar.gz",
+    "bytes": 3831,
+    "sha256": "sha256:10f32c2d45682a10def718c24773462af0b4e32f08cf66c1058b62946a8680d3"
+  },
+  "retained": [
+    {
+      "path": "reversed-age-runner-refusal.log",
+      "bytes": 1137,
+      "sha256": "sha256:f866b5a7d79690a6bb0d4b4802086d9e95f71b2457c31bf4b36dc38a55264871"
+    },
+    {
+      "path": "selection/reversed-age-publication/fusion-replay-inputs.json",
+      "bytes": 5344,
+      "sha256": "sha256:f226d8b3af41c086b6b4f9b95990c9fb805747916bfe7d8920603f75da93f04f"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1",
+      "bytes": 16,
+      "sha256": "sha256:1a14d5b41517dcea412fb34c34a8db585742351607fabb68a1357089506f13e1"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13",
+      "bytes": 16,
+      "sha256": "sha256:1dc5c8e021c663cd8f7ecf1fb0c6d4112bc8d7f3c9e0095cd26bd7af7b8d7f13"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+      "bytes": 8,
+      "sha256": "sha256:4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a",
+      "bytes": 16,
+      "sha256": "sha256:6bbde09c235b6873a3fa8c932b8ef6a25a99fd1915b950d0cda4a1fd242ff05a"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7",
+      "bytes": 601,
+      "sha256": "sha256:718190d37ea63e18cab2806440ae2d0b56c1aa16d2a07c40bd6f0f81295d71d7"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f",
+      "bytes": 632,
+      "sha256": "sha256:7dfeb75e3ee2353d70557e0066139a65ccb0030acb4804771163d7bfbb809f4f"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906",
+      "bytes": 16,
+      "sha256": "sha256:851046924c92eb7b9a2fdc8eee8fede2e0d1e18d5941c845aa5ec6a1194b3906"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/b92874665471f5d8628ee9268b78effd8e0629a071eb8ea007f4b28461bec26e",
+      "bytes": 8,
+      "sha256": "sha256:b92874665471f5d8628ee9268b78effd8e0629a071eb8ea007f4b28461bec26e"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01",
+      "bytes": 16,
+      "sha256": "sha256:d13696974031bbfd03c2d8c50f10051e0af0e21d600ae70e55eccdeb4a4d0d01"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb",
+      "bytes": 16,
+      "sha256": "sha256:e24e0de3b72aa934a3f836f8a37c6bd159bffe65bd4a870cf1cae93bb3abb6cb"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6",
+      "bytes": 16,
+      "sha256": "sha256:ee819427a897ceb256c3b4009eba95ffdc90886d127bc08a0d2a40ba33d421f6"
+    },
+    {
+      "path": "selection/reversed-age-publication/objects/fe4e64fe453b3438713300b3832fb44116951e4451c67cf8775912ba787d265d",
+      "bytes": 3220,
+      "sha256": "sha256:fe4e64fe453b3438713300b3832fb44116951e4451c67cf8775912ba787d265d"
+    },
+    {
+      "path": "selection/reversed-age-request.json",
+      "bytes": 849,
+      "sha256": "sha256:dd12642412165df5f454f0abad3985ab71f527088a7feef60fca03856da57c7c"
+    }
+  ],
+  "observation": {
+    "exit_code": 2,
+    "diagnostic": "ONESTRATA_ORIGINAL_FUSION_REPLAY_COMPILER",
+    "output_created": false,
+    "request_sha256": "sha256:dd12642412165df5f454f0abad3985ab71f527088a7feef60fca03856da57c7c",
+    "proof_environment_sha256": "sha256:692e7b9e04af44aa1705e036ab4a8a72ac2d5b796436b3ea21e451bb4c6ad26e",
+    "import_inventory_sha256": "sha256:f0e2fe987b4d8fa8cef4a6cf369499f3e74b06a0d8ebfb8382d97c16356c90a3",
+    "publication_sha256": "sha256:f226d8b3af41c086b6b4f9b95990c9fb805747916bfe7d8920603f75da93f04f",
+    "requested_proof_source_sha256": "sha256:52f7558c6ce85d03553a04cd9a5fa013b78cb501f7f2a398a5c3aa7b86064a32"
+  },
+  "scope": "The production-shaped replay command used the same selected measured environment and original probability words as the positive manufactured publication. The trace, age tensor, publication, request and generated proof hashes were coherently rebound to ages 110 and 100. The actual compiler refused the positive declaration and the runner published no proof receipt.",
+  "remaining": "Replace the manufactured corpus with the exact approved SciCert observer-bound publication and run the installed positive and changed-input controls under the registered validation tasks."
+}
