@@ -1,0 +1,250 @@
+{
+  "format": "geolean-source-reservoir-original-charge-development/1",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+  "continuation": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST-02",
+  "status": "DEVELOPMENT_ORIGINAL_CHARGE_ROLES_REPLAYED_CANDIDATE_OPEN",
+  "source": {
+    "path": "lean/GeoLean/Coupling/SourceReservoirOriginalCharge.lean",
+    "bytes": 14327,
+    "sha256": "sha256:acd40521cfbeac4e96c2c1cf46b6d731a55d28a3ea41e80a8593e290f606e01b"
+  },
+  "renderer": {
+    "path": "tools/render_source_reservoir_original_charge.py",
+    "bytes": 13873,
+    "sha256": "sha256:338c84a511d8e2eeb125df0cc6ae8d9baec981581150677aa9819e64cc275050"
+  },
+  "scicert": {
+    "preparation_source": "6f5447b4fd22dbb8a55dd00e8ccc081fc47b8cbd",
+    "publication_source": "0e371a501b0839ae6610ee3f4c2857c926f3940b",
+    "proof_request_sha256": "sha256:bdc876bf695957dbcaf6b980acb14298f8ee1d4c31fa120736bcd47d52145332",
+    "map_sha256": "sha256:9325c89611ca95c886808ce605dfee81273ac33de7335725381b46a87804642b"
+  },
+  "audit": {
+    "task": "GL-L-SOURCE-TO-RESERVOIR-AUDIT",
+    "record": {
+      "path": "prior-audit/local-dated-charge-audit.json",
+      "bytes": 18366,
+      "sha256": "sha256:8c4621749c906813bc0fab2f295327e4a015b579607caf82d5b9556901c61e50"
+    },
+    "source": {
+      "path": "lean/GeoLean/Coupling/SourceReservoirCharge.lean",
+      "bytes": 7125,
+      "sha256": "sha256:c721d07eec8b90f720b9594bae4f6ddcf30942570c284cc940ce8822d34a67d5"
+    },
+    "reused": "SourceReservoirCharge.Ages.Ordered carries original geological before-present ordering into the current wire. New conservation uses exact source shares and is limited to the first allocation stage."
+  },
+  "environment": {
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "artifacts": {
+    "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/original-charge-development-artifacts.tar.gz",
+    "bytes": 838313,
+    "sha256": "sha256:1fa2511c51f394e16efd7bdbbf0335d8d43ab17c5fee023caaad18021e80edd2",
+    "members": {
+      "prior-audit/local-dated-charge-audit.json": {
+        "bytes": 18366,
+        "sha256": "sha256:8c4621749c906813bc0fab2f295327e4a015b579607caf82d5b9556901c61e50"
+      },
+      "GeoLean/Coupling/SourceReservoirCharge.olean": {
+        "bytes": 880992,
+        "sha256": "sha256:c38812a31d807b6549c8fff7e6f0c3a1473017463ef7f3b88f4b0cd7d42648b7"
+      },
+      "GeoLean/Coupling/SourceReservoirOriginalCharge.olean": {
+        "bytes": 1161424,
+        "sha256": "sha256:e77e68bc4da13841bb3d5e776832d136f338e2b42714ada34b6971e2b12993aa"
+      },
+      "positive-v1/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:a64bfe6f853ade5fd83cbd9440b956ea14c2932dc305d285a0c9ea982d979b7d"
+      },
+      "positive-v1/Proof.lean": {
+        "bytes": 322084,
+        "sha256": "sha256:cb5e718c90b7665e8ef2ebdae7986c2ad834614455c0488597581509b7923ee1"
+      },
+      "positive-v1/proof.log": {
+        "bytes": 249,
+        "sha256": "sha256:9352974c0f7daf557ede56b70316221cbd613ba8413083e0546e686e410f3c26"
+      },
+      "positive-v2/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:9eacd4b1919d90bf9ae41557ebeaefaf063a7da44edbe0617c7a70287a33815b"
+      },
+      "positive-v2/Proof.lean": {
+        "bytes": 337243,
+        "sha256": "sha256:f0ed15bc5cfa421ab40bbbabd6542e248891ae60061a2a36ca619f2a2715c819"
+      },
+      "positive-v2/proof.log": {
+        "bytes": 249,
+        "sha256": "sha256:9352974c0f7daf557ede56b70316221cbd613ba8413083e0546e686e410f3c26"
+      },
+      "charge-before-seal/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:71ff076c8d2ecbbe321da7af2b2dd719c4c6832aad5f0ea8d82d32c44ac477f5"
+      },
+      "charge-before-seal/Proof.lean": {
+        "bytes": 338375,
+        "sha256": "sha256:e3b887e3c8809168bc5c4ba3f5fcb095cc20a694d0d634608e41c01e3a6a40bc"
+      },
+      "charge-before-seal/proof.log": {
+        "bytes": 249,
+        "sha256": "sha256:775de724a1833abf06d6cff79a80ff0e361cd846642a41f711f4b5c84e4c7f1c"
+      },
+      "inflated-allocation/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20205,
+        "sha256": "sha256:35679ce36c4166047e1cdbbd4186fee8c951699e5e6ea50791c61ddea56f78b6"
+      },
+      "inflated-allocation/Proof.lean": {
+        "bytes": 339527,
+        "sha256": "sha256:1bb9379496964f471db85b85baeae090dae2c1908ebdad2cadf0eb81fa3241d5"
+      },
+      "inflated-allocation/proof.log": {
+        "bytes": 249,
+        "sha256": "sha256:775de724a1833abf06d6cff79a80ff0e361cd846642a41f711f4b5c84e4c7f1c"
+      },
+      "sealed-well-alias/publication/source-reservoir-prepared-originals.json": {
+        "bytes": 20274,
+        "sha256": "sha256:76ea315c0b10a36b529b158b4938704b9fb126acf86af81c55c703ab489d3dba"
+      }
+    }
+  },
+  "stand_in": {
+    "label": "Measured GeoLean development preparation for original fit-request envelopes, supply, component law, shared finite result and both receiver records in each perturbation. Only the proof request and map are the committed SciCert originals.",
+    "producer_task": "L-SOURCE-TO-RESERVOIR-INPUTS",
+    "producer_owner": "SciCert PP01/PP04 and the eight mapped native endpoint owners",
+    "replacement_task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "validation_task": "L-SOURCE-TO-RESERVOIR-RUN",
+    "cases": {
+      "positive-v1": {
+        "manifest": {
+          "path": "positive-v1/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20205,
+          "sha256": "sha256:a64bfe6f853ade5fd83cbd9440b956ea14c2932dc305d285a0c9ea982d979b7d"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 12576448,
+          "sha256": "sha256:dd47660c7e4837e8ab02ff37d07a123977a408c386b3b10e761ea79604690232"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]"
+        ]
+      },
+      "positive-v2": {
+        "manifest": {
+          "path": "positive-v2/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20205,
+          "sha256": "sha256:9eacd4b1919d90bf9ae41557ebeaefaf063a7da44edbe0617c7a70287a33815b"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 13284480,
+          "sha256": "sha256:d947083f889bc3abedd3b92a675efb9200b7cfd91fb79a90c60f871d40724461"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.checkedOriginalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]"
+        ]
+      },
+      "charge-before-seal": {
+        "manifest": {
+          "path": "charge-before-seal/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20205,
+          "sha256": "sha256:71ff076c8d2ecbbe321da7af2b2dd719c4c6832aad5f0ea8d82d32c44ac477f5"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 13345696,
+          "sha256": "sha256:3814fc7818a1ff3ec61ee0a31c2e75fef1e4772930c91a23bb2405fd39b29dda"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.originalChargeRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]"
+        ]
+      },
+      "inflated-allocation": {
+        "manifest": {
+          "path": "inflated-allocation/publication/source-reservoir-prepared-originals.json",
+          "bytes": 20205,
+          "sha256": "sha256:35679ce36c4166047e1cdbbd4186fee8c951699e5e6ea50791c61ddea56f78b6"
+        },
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 13377248,
+          "sha256": "sha256:47496aafedce3d20b97d027ec991c18838257eab65bf6cc5f1ee859711ddca93"
+        },
+        "axioms": [
+          "'SourceReservoirOriginalChargeInput.originalChargeRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]"
+        ]
+      }
+    }
+  },
+  "observed": {
+    "positive": "Both supported protocol and result versions check all four variant identities, two receiver cases per variant and every paired reported fit vertex. Before-present ordering, maturation duration, supplied carbon and sediment, oil and gas potential and unallocated carbon match the selected original records.",
+    "charge_before_seal": "Both receiver roles and the finite report are repinned consistently while the baseline charge is moved to 86 BP1950 years, before the unchanged seal at 85. The kernel refuses the source clock.",
+    "inflated_allocation": "The same supplied carbon is raised by one kg-C in the supply scenario output and both receiver records, with internally consistent proportional potential. Kernel replay refuses the band computed from untouched inherited carbon and the original organic supply multiplier.",
+    "sealed_well_alias": {
+      "manifest": {
+        "path": "sealed-well-alias/publication/source-reservoir-prepared-originals.json",
+        "bytes": 20274,
+        "sha256": "sha256:76ea315c0b10a36b529b158b4938704b9fb126acf86af81c55c703ab489d3dba"
+      },
+      "finding": "The changed pending well protocol names the selected law file. A host trace records exactly the manifest and the two chronology request envelopes, then rejection before opening the law or any well original."
+    }
+  },
+  "reproduction": {
+    "stage_argv": [
+      "python3",
+      "-B",
+      "tools/render_source_reservoir_original_charge.py",
+      "--publication",
+      "<selected-publication>",
+      "--publication-sha256",
+      "<pinned-manifest-sha256>",
+      "--manifest",
+      "source-reservoir-prepared-originals.json",
+      "--output",
+      "<new-proof-dir>"
+    ],
+    "method_argv": [
+      "<lean>",
+      "-o",
+      "<build>/GeoLean/Coupling/SourceReservoirOriginalCharge.olean",
+      "lean/GeoLean/Coupling/SourceReservoirOriginalCharge.lean"
+    ],
+    "proof_argv": [
+      "<lean>",
+      "-o",
+      "<proof-dir>/Proof.olean",
+      "<proof-dir>/Proof.lean"
+    ],
+    "imports": "Use the measured compiler and the staged GeoLean and package paths on LEAN_PATH. Compile the audited charge method before the new one. Use the retained adverse proof source to confirm refusal.",
+    "expected": "Exit zero and the two recorded axioms for either positive and each named Lean refusal. Staging exits early on the protected well alias."
+  },
+  "candidate_open": {
+    "binding": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+    "handoff": "GL-L-SOURCE-TO-RESERVOIR-HANDOFF",
+    "intake": "GEOLEAN-IN-L-SOURCE-TO-RESERVOIR",
+    "needed": "Adopted full publication with exact native and authorized field originals, compatible GL-W43-PIL01 and GL-W44-PIL01 original handoffs, and independently approved candidate environment and attestations.",
+    "remaining_formal_scope": "Reconstruct all five event affines and fit support from original model and calibration, rederive stage-dependent nonlinear conversion, migration, coarse and refined loss enclosures and modern retention, and bind the independently released well comparison. Identity checks on the extra receiver fields only preserve their published contents."
+  }
+}
