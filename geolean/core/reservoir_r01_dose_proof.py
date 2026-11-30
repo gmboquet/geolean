@@ -10,10 +10,17 @@ from .reservoir_r01_request import PREPARATION, _fields, _LIMITS, _pin, _pinned
 METHOD = "GeoLean.ReservoirFormation.R01.MaturityDose"
 NAMESPACE = "GeoLean.SciCertReservoirR01Dose"
 PROOF = "ReservoirR01DoseProof.lean"
+RATE_PROOF = "ReservoirR01RateProof.lean"
+RATE_NAMESPACE = "GeoLean.SciCertReservoirR01Rates"
 AUDIT = tuple(METHOD + "." + name for name in (
     "elapsed_at", "nonnegative_elapsed_on_support", "add_stage_sound", "accumulate_sound",
     "matches_original_eq", "replay_from_decoded",
 ))
+_RATE_METHOD = "GeoLean.ReservoirFormation.R01.ThermalRateOutward"
+RATE_AUDIT = (
+    _RATE_METHOD + ".survival_sound", _RATE_METHOD + ".rate_band_sound", _RATE_METHOD + ".checked_rate_sound",
+    METHOD + ".original_rate_roster_sound", METHOD + ".replay_rates_from_decoded", METHOD + ".replay_rate_evidence",
+)
 _CODE = "RESERVOIR_R01_DOSE_PROOF"
 
 
@@ -32,7 +39,7 @@ def _literal(value):
     return f"(.object [{fields}])"
 
 
-def _render(inputs, dating, raw):
+def _render(inputs, dating, raw, *, rates=False):
     selections = tuple(inputs.values()) + tuple(dating)
     sources = "\n".join(f'private def source_{index} := original "{pin}" (include_str "{path}")'
                         for index, (path, pin) in enumerate(selections))
@@ -55,10 +62,23 @@ private theorem decoded_{index} : readOriginal wireLimits source_{index} = some 
         dates = f"(read_dating_cons decoded_{index} {dates})"
     assembled = " ".join(f"decoded_{index}" for index in range(len(inputs)))
 
-    audits = "\n".join(f"#print axioms {name}" for name in (*AUDIT, "exact_original_dose"))
+    if rates:
+        namespace = RATE_NAMESPACE
+        declarations = (*RATE_AUDIT, "exact_original_rates")
+        claim = '''private theorem exactRates : checkRateEnclosures expected = some () := by
+  decide +kernel
+
+theorem exact_original_rates : replayWithRates selected originals wireLimits = some () :=
+  replay_rates_from_decoded exactPins exactDocuments exactRecurrence exactRates'''
+    else:
+        namespace = NAMESPACE
+        declarations = (*AUDIT, "exact_original_dose")
+        claim = '''theorem exact_original_dose : replay selected originals wireLimits = some () :=
+  replay_from_decoded exactPins exactDocuments exactRecurrence'''
+    audits = "\n".join(f"#print axioms {name}" for name in declarations)
     return f'''import {METHOD}
 
-namespace {NAMESPACE}
+namespace {namespace}
 open {METHOD}
 
 set_option maxRecDepth 65536
@@ -97,11 +117,10 @@ private theorem exactPins : checkPins selected originals = true := by
 private theorem exactRecurrence : replayDecoded originals expected = some () := by
   decide +kernel
 
-theorem exact_original_dose : replay selected originals wireLimits = some () :=
-  replay_from_decoded exactPins exactDocuments exactRecurrence
+{claim}
 
 {audits}
-end {NAMESPACE}
+end {namespace}
 '''.encode("utf-8")
 
 
@@ -137,4 +156,5 @@ def stage_dose(preparation, measured, report_raw, report_sha256, *, unavailable=
     binding = {"format": "geolean-reservoir-r01-dose-proof-preparation/1", "status": "OPEN_ACTUAL_WITNESS_AND_RATE_PROOF_REQUIRED",
                "selection_sha256": preparation["selection_sha256"], "proof_request_sha256": preparation["proof_request_sha256"],
                "candidate": preparation["candidate"], "originals": {path: pin for path, pin in (*inputs.values(), *dating)}}
-    return {**raw, "dose-preparation.json": canonical(binding, _LIMITS), PROOF: _render(inputs, dating, raw)}
+    return {**raw, "dose-preparation.json": canonical(binding, _LIMITS), PROOF: _render(inputs, dating, raw),
+            RATE_PROOF: _render(inputs, dating, raw, rates=True)}
