@@ -104,39 +104,38 @@ class ReservoirDoseTests(unittest.TestCase):
             stage_dose(binding, originals, raw + b" ", raw_digest(raw))
 
     @unittest.skipUnless(os.environ.get("GEOLEAN_R01_LEAN"), "Needs the selected GeoLean proof environment")
-    def test_lean_rejects_independent_duration_mix_and_divergent_forecast(self):
+    def test_kernel_checks_originals_and_rejects_mixed_durations_and_divergent_forecast(self):
         binding, originals, review, report = fixture()
         raw = canonical(report)
         positive = stage_dose(binding, originals, raw, raw_digest(raw))
 
-        def restage():
+        def rejected():
             original = canonical(report)
-            return stage_dose(binding, originals, original, raw_digest(original))
+            artifacts = stage_dose(binding, originals, original, raw_digest(original))
+            proof = artifacts[PROOF]
+            recurrence = proof.replace(b"replayDecoded originals expected = some ()", b"replayDecoded originals expected = none")
+            artifacts[PROOF] = recurrence.replace(b"replay selected originals wireLimits = some ()",
+                                                  b"replay selected originals wireLimits = none")
+            return artifacts
 
         end = report["scenarios"]["chrono"]["warm"]["predictions_after_fit"]["end"]
         end["dose"] = [["7/12", "29/18"]]  # Wrongly selects independent y for each stage.
-        mixed = restage()
+        mixed = rejected()
         end["dose"] = [["3/4", "23/18"]]
         end["observed_index"] = [["1/2", "2/3"]]  # Resealed thermal report selects a different forecast.
-        divergent = restage()
-        cases = (("combined", {**stage(binding, originals, review), **positive}, "true"),
-                 ("mixed", mixed, "false"), ("divergent", divergent, "false"))
+        divergent = rejected()
+        cases = (("combined", {**stage(binding, originals, review), **positive}, (PROOF, COMPARISON)),
+                 ("mixed", mixed, (PROOF,)), ("divergent", divergent, (PROOF,)))
         with TemporaryDirectory() as tmp:
-            for label, materials, expected in cases:
+            for label, materials, proofs in cases:
                 root = Path(tmp) / label
                 root.mkdir()
                 for name, data in materials.items():
                     (root / name).write_bytes(data)
-                # Run the owned checker with Lean's evaluator for the multi-document fixture.
-                source = materials[PROOF].decode("utf-8")
-                start, audit = source.index("theorem exact_original_dose"), source.index("#print axioms")
-                probe = source[:start] + "#eval (replay selected originals wireLimits).isSome\n\n" + source[audit:]
-                probe = probe.replace("#print axioms exact_original_dose\n", "")
-                (root / "Evaluate.lean").write_text(probe, encoding="utf-8")
-                for proof in ("Evaluate.lean", COMPARISON) if label == "combined" else ("Evaluate.lean",):
-                    result = subprocess.run([os.environ["GEOLEAN_R01_LEAN"], str(root / proof)], cwd=root,
-                                            capture_output=True, text=True, timeout=60)
+                for proof in proofs:
+                    argv = [os.environ["GEOLEAN_R01_LEAN"], "-j", "1", "-M", "4096", str(root / proof)]
+                    result = subprocess.run(argv, cwd=root, capture_output=True, text=True, timeout=60)
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     self.assertNotIn("sorryAx", result.stdout)
-                    if proof == "Evaluate.lean":
-                        self.assertIn(expected, result.stdout.splitlines())
+                    self.assertNotIn("Lean.ofReduceBool", result.stdout)
+                    self.assertIn("exact_original_dose" if proof == PROOF else "exact_original_comparison", result.stdout)
