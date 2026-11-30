@@ -1,0 +1,46 @@
+{
+  "format": "geolean-gc038-measured-return-development/1",
+  "task": "GL-W52-LANG01-HANDOFF",
+  "acceptance": "DEVELOPMENT_STAND_IN",
+  "scope": "GC038_ORIGINAL_FINITE_WATER_BUDGET_AND_HELD_COMPARISON",
+  "source": {
+    "path": "tools/replay_scicert_catchment_budget_publication.py",
+    "sha256": "sha256:17cba65d4d90e4bdb92ada7a76151ee345d081544acbab6f8bd5801bbe7a2ab7"
+  },
+  "replay": {
+    "command": "python3 -m tools.replay_scicert_catchment_budget_publication --request <pinned request> --request-sha256 <request digest> --proof-environment <measured environment> --output-directory <new result directory>",
+    "request_revision": "19d674cfbfd67dc48a4804929fcfdfdcb7aa909e",
+    "report_sha256": "sha256:d8c61e2930258714e4a22c1a9557227b6dc1584db920215aa33dba2c4e325501",
+    "reference_case": "GC038-water-budget-signed-unadjusted-residual.inputs.json",
+    "artifact_pins": {
+      "axiom_log": "sha256:b6b0b336fb8dab4f4c6ec3145edaeca90819f2365f809cde632b434b1fbd6ec6",
+      "import_inventory": "sha256:0a99694ca49936bf730ecb98f0875c20a51cca4137423fb90ec82e4852faa251",
+      "proof_environment": "sha256:f3c6f8ed7829ea6d621268764f7f17758881873e854d9f5156a321b028a551c4",
+      "proof_object": "sha256:4472fe210f8963823dcf11ef90835ef0b76a4a9d8a92fbcc883b43ffb845560b",
+      "proof_source": "sha256:ffc0cfe481d7b6a24072b11620d8109bf523c250e497bc168539145410b01a38",
+      "publication": "sha256:5cc41c7740534ec8c7e3de71357ed17e21522d86cf85f55c43717ab31f6a6737",
+      "request": "sha256:16beb0b7ecf4a0b6695045b7fa29e891310564cfd78e56c16328048453fec8f7"
+    },
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "owned_modules": 22,
+    "measured_import_originals": 44,
+    "named_axiom_audits": {
+      "GC038CatchmentBudgetInput.originalOutputAgreement": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "adverse": {
+    "change": "Replace the generated proof source pin in a newly pinned replay request.",
+    "diagnostic": "GC038_CATCHMENT_APPROVED_REPLAY_PROOF_SOURCE",
+    "result_directory_created": false
+  },
+  "limits": "The publication metadata was a development stand-in over retained reference bytes. Candidate publication must be generated and replayed after SciCert implementation readiness under the selected environment. The development replay carries no installed SciCert or field authority."
+}
