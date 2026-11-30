@@ -1,0 +1,286 @@
+{
+  "format": "geolean-gc038-catchment-original-replay/1",
+  "task": "GL-W52-LANG01-HANDOFF",
+  "status": "DEVELOPMENT_REFERENCE_REPLAYED",
+  "scope": "Exact original finite water balance, filed and held correspondence, signed residual, and explicit missing or changed fitness of observations.",
+  "scicert_authored_source": {
+    "path": "examples/scientific-language/earth/GC038/study.sci",
+    "bytes": 7503,
+    "sha256": "sha256:cc78af5c4792df96bd4fb8c1efc35f6b170a06f78a92e8145f8f52fdb065798c",
+    "revision": "346e52fe9075e47e801470372da4e4636b5f701a"
+  },
+  "owned_sources": [
+    {
+      "path": "lean/GeoLean/Language/V1/CatchmentBudgetOriginals.lean",
+      "bytes": 8706,
+      "sha256": "sha256:0b2b495954f0fdb5077d970654bc17c081c82e8476b7b25dda3fcfbc817661a1"
+    },
+    {
+      "path": "tools/render_scicert_catchment_budget_input.py",
+      "bytes": 2880,
+      "sha256": "sha256:a0962c54de0f827417e75daf3d84076c830d519ecb5b2d9f5333bb3503e7e56d"
+    }
+  ],
+  "compiler": {
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "executable": {
+      "path": "toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "base_toolchain_export_manifest": {
+      "path": "darwin-arm64-9df586dcc594/manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "direct_dependency_objects": [
+      {
+        "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/lib/lean/Init.olean",
+        "bytes": 23648,
+        "sha256": "sha256:1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640"
+      },
+      {
+        "path": "GeoLean/Language/V1/CatchmentBudgetOriginals.olean",
+        "bytes": 1377968,
+        "sha256": "sha256:67defb9b6fa35bb244f4ce664b9e9ad69c2fbdae2e5ee800bbee294090f5b7ea"
+      },
+      {
+        "path": "GeoLean/Wire/DocumentAssembly.olean",
+        "bytes": 392840,
+        "sha256": "sha256:ffabbbc01fd91b30a2b08af891ad395636ff2d6be4eff15df723c6971699a6de"
+      },
+      {
+        "path": "GeoLean/Wire/Fields.olean",
+        "bytes": 263752,
+        "sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9"
+      }
+    ],
+    "installed_candidate_environment_qualified": false
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/catchment-budget-development-artifacts.tar.gz",
+    "bytes": 2039541,
+    "sha256": "sha256:71c843df546ab9b600c268f689f174355922a3fc35b1115d5e38bd6bbfbebcdd"
+  },
+  "results": [
+    {
+      "case": "zero-residual-and-held-volume",
+      "registered_input": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-zero-residual-and-held-volume.inputs.json",
+        "bytes": 12665,
+        "sha256": "sha256:0f9b29568b5653c150c66edcec3e05ff6dec263e407287a5188615662e2e121e",
+        "revision": "346e52fe9075e47e801470372da4e4636b5f701a"
+      },
+      "proof_source": {
+        "path": "zero-residual-and-held-volume/Proof.lean",
+        "bytes": 32245,
+        "sha256": "sha256:e14c6e2a11669e99f5653306538407d489942f0e1362f23f8a03c90ae412e2ec"
+      },
+      "diagnostics": {
+        "path": "zero-residual-and-held-volume/audit.log",
+        "bytes": 111,
+        "sha256": "sha256:09c6e226b7ece14af39a81218b1c95e5d55643878ba435da2956ab8dba30e141"
+      },
+      "exit_code": 0,
+      "proof_object": {
+        "path": "zero-residual-and-held-volume/Proof.olean",
+        "bytes": 1801152,
+        "sha256": "sha256:677cf779d22077367a15bd57cf4d9ad353d57452515e51770bd7b4eeabb63d70"
+      },
+      "named_audit": {
+        "GC038CatchmentBudgetInput.originalWaterAssessment": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "exact_outcome": ".assessed (.unadjusted 112 0 true) (.compared (.compared 112 111 114 (-2) 1 true) (.compared 20 18 22 (-2) 2 true))"
+    },
+    {
+      "case": "signed-unadjusted-residual",
+      "registered_input": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-signed-unadjusted-residual.inputs.json",
+        "bytes": 12665,
+        "sha256": "sha256:bd72a51c42b9ea1aac7af0f74b1592d059b28b1e783cd487dd28712a5d57307c",
+        "revision": "346e52fe9075e47e801470372da4e4636b5f701a"
+      },
+      "proof_source": {
+        "path": "signed-unadjusted-residual/Proof.lean",
+        "bytes": 32246,
+        "sha256": "sha256:d172f7c5fe28abdb73004c4cf32ddbd9ecc3c9ac24823d187a6f6fe0f2e91181"
+      },
+      "diagnostics": {
+        "path": "signed-unadjusted-residual/audit.log",
+        "bytes": 111,
+        "sha256": "sha256:09c6e226b7ece14af39a81218b1c95e5d55643878ba435da2956ab8dba30e141"
+      },
+      "exit_code": 0,
+      "proof_object": {
+        "path": "signed-unadjusted-residual/Proof.olean",
+        "bytes": 1804992,
+        "sha256": "sha256:2c3aca29dbafbb200f8cf44b886c5e89b342f8012a053c3c94524cba2f331742"
+      },
+      "named_audit": {
+        "GC038CatchmentBudgetInput.originalWaterAssessment": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "exact_outcome": ".assessed (.unadjusted 112 (-3) true) (.compared (.compared 115 111 114 1 4 false) (.compared 20 18 22 (-2) 2 true))"
+    },
+    {
+      "case": "one-sensor-gap-not-a-zero",
+      "registered_input": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-one-sensor-gap-not-a-zero.inputs.json",
+        "bytes": 12179,
+        "sha256": "sha256:fc0f7feb9f3af9c16221568f5dde9a60d6d9e6bd26ce7527a1a2adf93694bb58",
+        "revision": "346e52fe9075e47e801470372da4e4636b5f701a"
+      },
+      "proof_source": {
+        "path": "one-sensor-gap-not-a-zero/Proof.lean",
+        "bytes": 31186,
+        "sha256": "sha256:568d4b8aa021afd929d19af538f86957e2502e3b4adc05b19ec3640228968b31"
+      },
+      "diagnostics": {
+        "path": "one-sensor-gap-not-a-zero/audit.log",
+        "bytes": 111,
+        "sha256": "sha256:09c6e226b7ece14af39a81218b1c95e5d55643878ba435da2956ab8dba30e141"
+      },
+      "exit_code": 0,
+      "proof_object": {
+        "path": "one-sensor-gap-not-a-zero/Proof.olean",
+        "bytes": 1740120,
+        "sha256": "sha256:08ac29ea4df43c9dc06cf9826cf51960524ee49a999705c9e6ff1f696880b9e4"
+      },
+      "named_audit": {
+        "GC038CatchmentBudgetInput.originalWaterAssessment": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "exact_outcome": ".assessed (.unadjusted 112 (-3) true) (.compared .sensorGap (.compared 20 18 22 (-2) 2 true))"
+    },
+    {
+      "case": "missing-original-withdrawals",
+      "registered_input": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-missing-original-withdrawals.inputs.json",
+        "bytes": 12524,
+        "sha256": "sha256:02fc520b2b000d9f427c8c41b507300d8ee6206ec968c3d009b61ddc58f7da2b",
+        "revision": "346e52fe9075e47e801470372da4e4636b5f701a"
+      },
+      "proof_source": {
+        "path": "missing-original-withdrawals/Proof.lean",
+        "bytes": 31952,
+        "sha256": "sha256:59cdb1527018ca72d56228bf234e6882dbdd58bb0cb4b64612c2f53b5ee8dd3d"
+      },
+      "diagnostics": {
+        "path": "missing-original-withdrawals/audit.log",
+        "bytes": 111,
+        "sha256": "sha256:09c6e226b7ece14af39a81218b1c95e5d55643878ba435da2956ab8dba30e141"
+      },
+      "exit_code": 0,
+      "proof_object": {
+        "path": "missing-original-withdrawals/Proof.olean",
+        "bytes": 1786536,
+        "sha256": "sha256:6e743582d465280f467df84802e4906042c4057af315e7690f46da64d34f74f5"
+      },
+      "named_audit": {
+        "GC038CatchmentBudgetInput.originalWaterAssessment": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "exact_outcome": ".assessed (.missingFluxes [\"withdrawals\"]) (.compared (.compared 115 111 114 1 4 false) (.compared 20 18 22 (-2) 2 true))"
+    },
+    {
+      "case": "changed-operating-condition",
+      "registered_input": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-changed-operating-condition.inputs.json",
+        "bytes": 12670,
+        "sha256": "sha256:504acae3ecee4ece1e73b072853079a525a3e92f6245806c434af00c9300259a",
+        "revision": "346e52fe9075e47e801470372da4e4636b5f701a"
+      },
+      "proof_source": {
+        "path": "changed-operating-condition/Proof.lean",
+        "bytes": 32518,
+        "sha256": "sha256:09f471b224227d4474093f7090e54987d5a7cd34a10eac97c72e708b0d8529cc"
+      },
+      "diagnostics": {
+        "path": "changed-operating-condition/audit.log",
+        "bytes": 111,
+        "sha256": "sha256:09c6e226b7ece14af39a81218b1c95e5d55643878ba435da2956ab8dba30e141"
+      },
+      "exit_code": 0,
+      "proof_object": {
+        "path": "changed-operating-condition/Proof.olean",
+        "bytes": 1802376,
+        "sha256": "sha256:9d05135b2819f8367fb1bd36cc3ec952d923150d077cd0c79912975a35b0c644"
+      },
+      "named_audit": {
+        "GC038CatchmentBudgetInput.originalWaterAssessment": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "exact_outcome": ".assessed (.unadjusted 112 (-3) true) .changedCondition"
+    },
+    {
+      "case": "invented-zero",
+      "registered_input": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-water-budget-signed-unadjusted-residual.inputs.json",
+        "bytes": 12665,
+        "sha256": "sha256:bd72a51c42b9ea1aac7af0f74b1592d059b28b1e783cd487dd28712a5d57307c",
+        "revision": "346e52fe9075e47e801470372da4e4636b5f701a"
+      },
+      "proof_source": {
+        "path": "invented-zero/Proof.lean",
+        "bytes": 32245,
+        "sha256": "sha256:e47867280d01f405fa08213653c9ed4a7555afe71c3657918d62b48ba3d1c20b"
+      },
+      "diagnostics": {
+        "path": "invented-zero/audit.log",
+        "bytes": 2597,
+        "sha256": "sha256:cdbb33ebf863d1683953f7ccebce5409f2b03709480b5aaad77fcc20f48f1ef5"
+      },
+      "exit_code": 1,
+      "expected_rejection": "A nonzero signed residual must not be certified as zero.",
+      "proof_object_published": false
+    }
+  ],
+  "remaining": [
+    {
+      "owner": "SciCert PP10",
+      "task": "GEOLEAN-IN-W52-LANG01",
+      "evidence": "Use adopted source/IR correspondence and field originals, the current candidate, approved replay environment, and scoped independent reference."
+    },
+    {
+      "owner": "GeoLean PP10",
+      "task": "GL-W52-LANG01-HANDOFF",
+      "evidence": "Verify the candidate-specific proof and full request binding. This development replay establishes the five registered finite fixture outcomes only."
+    }
+  ]
+}
