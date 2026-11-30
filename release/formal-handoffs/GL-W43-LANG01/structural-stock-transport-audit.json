@@ -1,0 +1,151 @@
+{
+  "format": "geolean-structural-stock-transport-audit/1",
+  "task": "GL-W43-LANG01-HANDOFF",
+  "status": "SCOPED_DEVELOPMENT_PROOF_KERNEL_CHECKED",
+  "scicert_preparation_revision": "06a5d0050001d761af96c23e78aa9e8dbc46e2cb",
+  "scicert_development_originals": [
+    {
+      "path": "release/parallel-runs/PP04/2026-11-23-task-register/W43-moving-box-intended-use/discrepancy.json",
+      "bytes": 1006,
+      "sha256": "sha256:b6f0cfc9a54383f2394521b773d89a94bd8558b3db6a564a949e98f70106bc06"
+    },
+    {
+      "path": "release/parallel-runs/PP04/2026-11-23-task-register/W43-moving-box-intended-use/reference.json",
+      "bytes": 633,
+      "sha256": "sha256:c0c75a6a23f4fdba2d4951cc1a8fa347618484e19e26816c6e7a6901cab5edc3"
+    },
+    {
+      "path": "release/parallel-runs/PP04/2026-11-23-task-register/W43-moving-box-intended-use/report.json",
+      "bytes": 2410,
+      "sha256": "sha256:88cdaeddf5d5e2e5c3894dede5bec462bec61871ef0116d435a0035e2f71acfa"
+    },
+    {
+      "path": "release/parallel-runs/PP04/2026-11-23-task-register/W43-moving-box-intended-use/request.json",
+      "bytes": 1024,
+      "sha256": "sha256:056fae04fb5104cc3ced75558bac9575931dfc22fb97e15b73aadc6a13899767"
+    },
+    {
+      "path": "release/parallel-runs/PP04/2026-11-23-task-register/W43-moving-box-intended-use/study.sci",
+      "bytes": 487,
+      "sha256": "sha256:f8bbc9371e3d431c152bebac220f2840a051f1e179af0b4c4cb25c40f2abb06b"
+    },
+    {
+      "path": "release/parallel-runs/PP04/2026-11-23-task-register/W43-moving-box-intended-use/unresolved-event-redistribution.json",
+      "bytes": 820,
+      "sha256": "sha256:0a319492e297decf5ed166f42c1c26b688a1198c9e7cf88e0de3a9d42f557763"
+    },
+    {
+      "path": "release/parallel-runs/PP04/2026-11-23-task-register/W43-moving-box-intended-use/unresolved-interface-mixing.json",
+      "bytes": 822,
+      "sha256": "sha256:14cd56aaea4b77b8cdb9922d5c7e856b93a4a3d6441ca90e045a5c6a595eb142"
+    }
+  ],
+  "source": {
+    "path": "lean/GeoLean/Validation/StructuralStockTransport.lean",
+    "bytes": 5770,
+    "sha256": "sha256:d59adcb3c7822e313b96bb43ee345a9397ef83d1cfe74bd2b66cc8982a959068"
+  },
+  "fixture": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/fixtures/StructuralStockTransportControls.lean",
+    "bytes": 1518,
+    "sha256": "sha256:0454b147fe821090bf9dc3635ee7a12e4f9a0ba7a2bc0cd9bc13bfbbaa555548"
+  },
+  "compiler": {
+    "path": "toolchain/bin/lean",
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "selected_local_environment_manifest": {
+      "path": "manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "commands": [
+    [
+      "lean",
+      "-o",
+      "StructuralStockTransport.olean",
+      "lean/GeoLean/Validation/StructuralStockTransport.lean"
+    ],
+    [
+      "lean",
+      "-o",
+      "StructuralStockTransportControls.olean",
+      "release/formal-handoffs/GL-W43-LANG01/fixtures/StructuralStockTransportControls.lean"
+    ]
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "named_axioms": {
+    "GeoLean.Validation.StructuralStockTransport.Band.holds_plus_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Validation.StructuralStockTransport.combined_holds_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Validation.StructuralStockTransport.projected_holds_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Validation.StructuralStockTransport.width_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "StructuralStockTransportControls.original_report_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "StructuralStockTransportControls.registered_width_separates_controls": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "StructuralStockTransportControls.tighter_band_inadequate_under_same_premises": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/structural-stock-transport-evidence.tar.gz",
+    "bytes": 143285,
+    "sha256": "sha256:4fceb8edda1e6098238b7d6df6d4b92e14c3e17dedb511218c9b608d9ed47c96"
+  },
+  "members": [
+    {
+      "path": "StructuralStockTransport.olean",
+      "bytes": 340584,
+      "sha256": "sha256:65027b4f42fcebab1f94f5f8b28dea82d6ba7b61a3272c94d5a327f5e030b2d8"
+    },
+    {
+      "path": "StructuralStockTransportControls.olean",
+      "bytes": 114032,
+      "sha256": "sha256:e5099a35dde3b5a12cff80082d992f41ca1ec2dcdd3e47644992ef284c67bd39"
+    },
+    {
+      "path": "fixture-axioms.log",
+      "bytes": 392,
+      "sha256": "sha256:fb226b041cdce72ce0da6b4ec763a82600cb0c7e99e91cc61cd39752e0bc79e4"
+    },
+    {
+      "path": "method-axioms.log",
+      "bytes": 499,
+      "sha256": "sha256:2a2a43f0f85cf7c771248467a36d1ccfe419f0b488a283a2ce8818a56c01697d"
+    }
+  ],
+  "scope": [
+    "Every point in the exact selected interval can be realized when the candidate/reference intervals and mechanism shifts may be chosen independently inside the declared rectangle. Any reported band enclosing every such choice must be at least as wide.",
+    "The controlled original stock example uses the same receiver and terminal stock in both histories. Its exact transported range meets the 6/5 kilogram limit. A one kilogram bound cannot enclose all values allowed by these same premises."
+  ],
+  "remaining": "The fixture only instantiates the admitted controlled interval values. Physical structural premises, installed current-candidate proof replay, and actual method and validation handoffs remain open."
+}
