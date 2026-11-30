@@ -1,0 +1,386 @@
+{
+  "checked": {
+    "independent_proof_return_approved": false,
+    "preparation_argv": [
+      "env",
+      "PYTHONPATH=.",
+      "python3",
+      "-B",
+      "tools/prepare_scicert_compiler_publication.py",
+      "--publication",
+      "/Users/grantboquet/git/scicert/release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG02-PUBLISH-INPUTS/publication/w39-terminal-originals.json",
+      "--publication-sha256",
+      "sha256:a8d87363ed057e021736ed3acc775afd524a496afe848d744b3a5112ca310873",
+      "--request-sha256",
+      "sha256:ee24c6d2d2530fa7121e78953472676d31c5598bcaeb10eaa5930bcbb74614a1",
+      "--terminal-traces",
+      "--proof-output",
+      "<unused-output-directory>"
+    ],
+    "proof_recompiled_for_this_binding": false,
+    "published_preparation_reproduced_byte_for_byte": true,
+    "published_proof_source_reproduced_byte_for_byte": true,
+    "retained_named_kernel_result_verified_against_inputs": true
+  },
+  "compiler_and_environment": {
+    "approval": "Previously measured Darwin ARM64 bundle selected for local replay. Current independent host approval is open.",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "local_bundle": ".lake/environment-exports/darwin-arm64-9df586dcc594",
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+  },
+  "declared_original_roles": {
+    "acceptance_findings": {
+      "bytes": 11307,
+      "sha256": "sha256:2990bfb13a8a69c0e51948fbeb7b49d3d645301b277338e88b801085cdc61406"
+    },
+    "division_failure.compilation": {
+      "bytes": 33059,
+      "sha256": "sha256:878cd1b01506553d2a52b36bb399a0c0044a93bc4fa68f7517a0a1c569a2515b"
+    },
+    "division_failure.execution_plan": {
+      "bytes": 611,
+      "sha256": "sha256:26b831ddab0304ea83db2c972c850053810ac15642ee01f6a1e343c21945ae0e"
+    },
+    "division_failure.execution_receipt": {
+      "bytes": 4620,
+      "sha256": "sha256:cd36c87a1896bdafa5a23a491d5cac03f495895f938e4983a8d6dddcef84f57c"
+    },
+    "division_failure.expected_result": {
+      "bytes": 588,
+      "sha256": "sha256:9663dead2294ace312247be3bc09247956b84e4cae28355936484b27a45a43ec"
+    },
+    "division_failure.module_lock": {
+      "bytes": 1837,
+      "sha256": "sha256:a5aea36d51f88aba2f971c71e57dcbe8aefd5582de00a906695a072eddc1b3e1"
+    },
+    "division_failure.positioned_trace": {
+      "bytes": 758,
+      "sha256": "sha256:fe234294eddae5502e147e3aa5437747eeb1b5885b602aa5777b1103cb219d06"
+    },
+    "division_failure.source_trace": {
+      "bytes": 1862,
+      "sha256": "sha256:e7dd4924f0f8bed81c3465c8f328bbc289c8cd820173b315fddaefec4f81a55f"
+    },
+    "division_failure.typed_ir": {
+      "bytes": 5128,
+      "sha256": "sha256:6f8e67b95169dcd3bc4e4cd5e819cbdca70d063452cbd7a28c0cd8044acbba35"
+    },
+    "division_failure.worker_lowered_rows": {
+      "bytes": 1436,
+      "sha256": "sha256:8d459c841d2900099c77b6b024bf936d6679e4dcb120a5e093c3955ece5b1464"
+    },
+    "division_failure.worker_preparation": {
+      "bytes": 37799,
+      "sha256": "sha256:e6a92db1c75d6349c5a3abed3456d8e41947c56e2d9ae5702366c47bc9a9533e"
+    },
+    "division_failure.worker_source_rows": {
+      "bytes": 886,
+      "sha256": "sha256:60e1a2ee25dd4f4d752f528fe7bb4d117634b2555c135d23d8aa4c3622c5cfd4"
+    },
+    "division_original": {
+      "bytes": 371,
+      "sha256": "sha256:7d950d4e2566c1cdcb0f1418444c7ff8c96cae2d707c4de752953541100020b7"
+    },
+    "failure_request": {
+      "bytes": 46,
+      "sha256": "sha256:9361b55024444adaf49dd861b927021b7a0783fd24e156c63f027bb8e3f41a73"
+    },
+    "proof_request": {
+      "bytes": 7789,
+      "sha256": "sha256:ee24c6d2d2530fa7121e78953472676d31c5598bcaeb10eaa5930bcbb74614a1"
+    },
+    "selection": {
+      "bytes": 541,
+      "sha256": "sha256:b7e8d3888062f4c66ffc04bf6b29b839d7deb9de30d90f74336c6a3124888851"
+    },
+    "success.compilation": {
+      "bytes": 33059,
+      "sha256": "sha256:878cd1b01506553d2a52b36bb399a0c0044a93bc4fa68f7517a0a1c569a2515b"
+    },
+    "success.execution_plan": {
+      "bytes": 611,
+      "sha256": "sha256:26b831ddab0304ea83db2c972c850053810ac15642ee01f6a1e343c21945ae0e"
+    },
+    "success.execution_receipt": {
+      "bytes": 5824,
+      "sha256": "sha256:b0e67b7fd6e65d79dad3734dbbc5e092f5bdf6607dfe21899142eece7d2d9a4f"
+    },
+    "success.expected_result": {
+      "bytes": 85,
+      "sha256": "sha256:2ba67459200610032787974140f04c50b3aefe8dd86ed5ec1c222b2868770270"
+    },
+    "success.module_lock": {
+      "bytes": 1837,
+      "sha256": "sha256:a5aea36d51f88aba2f971c71e57dcbe8aefd5582de00a906695a072eddc1b3e1"
+    },
+    "success.positioned_trace": {
+      "bytes": 1074,
+      "sha256": "sha256:32855ac271ffe9923daa01a6c725c3949186a49fbf9a0763c12f8a2562e4f5aa"
+    },
+    "success.source_trace": {
+      "bytes": 2914,
+      "sha256": "sha256:c88bb97ff9b66d6aae5d45607501e8e2b61062ee895fea4a808c09c8dffd77ee"
+    },
+    "success.typed_ir": {
+      "bytes": 5128,
+      "sha256": "sha256:6f8e67b95169dcd3bc4e4cd5e819cbdca70d063452cbd7a28c0cd8044acbba35"
+    },
+    "success.worker_lowered_rows": {
+      "bytes": 1436,
+      "sha256": "sha256:8d459c841d2900099c77b6b024bf936d6679e4dcb120a5e093c3955ece5b1464"
+    },
+    "success.worker_preparation": {
+      "bytes": 38455,
+      "sha256": "sha256:50d80f4139cd28f0d39d321e4623a0187677c9376fdf3343e5dfb9c32c08e470"
+    },
+    "success.worker_source_rows": {
+      "bytes": 886,
+      "sha256": "sha256:60e1a2ee25dd4f4d752f528fe7bb4d117634b2555c135d23d8aa4c3622c5cfd4"
+    },
+    "success_request": {
+      "bytes": 46,
+      "sha256": "sha256:c2f592d72f426b39e6cd06379be21674153a385bf9fe8e3fddd445169251a986"
+    },
+    "while_exhaustion.compilation": {
+      "bytes": 33906,
+      "sha256": "sha256:ed0d61a8197ea6e5dc19ab78096beae37f95a9c5ed89fd17dbe66c6a3f994e55"
+    },
+    "while_exhaustion.execution_plan": {
+      "bytes": 611,
+      "sha256": "sha256:bcf3f82a95b35f4b5cc350129c152b7721c178f61767e0049bb703178ad1be07"
+    },
+    "while_exhaustion.execution_receipt": {
+      "bytes": 5490,
+      "sha256": "sha256:39496fe25627eecd2cde060a28a44b7f17afc732577ccf42a80e849997327442"
+    },
+    "while_exhaustion.expected_result": {
+      "bytes": 594,
+      "sha256": "sha256:e5950ca8964c44e183771408dd267d6942e91c8dc7413f33b74ecc6df13f168c"
+    },
+    "while_exhaustion.module_lock": {
+      "bytes": 1837,
+      "sha256": "sha256:b270a40ff7c5250ed5010f6c880514ef7c06daa5b42600ed14aa156b822691b2"
+    },
+    "while_exhaustion.positioned_trace": {
+      "bytes": 1068,
+      "sha256": "sha256:6bca4ea4d0883eebeb60d227f1cee17618f8feaaef109b5e755e96cb141b5c06"
+    },
+    "while_exhaustion.source_trace": {
+      "bytes": 2724,
+      "sha256": "sha256:94750db395f1d6f0d22bf5ca32ed985276c31ebc7a6b15d31a9372661c5cf8c9"
+    },
+    "while_exhaustion.typed_ir": {
+      "bytes": 5975,
+      "sha256": "sha256:5016a981e640db9e34936864080f7a6e3fb615dfb0f211ef668a4e4b29239f3e"
+    },
+    "while_exhaustion.worker_lowered_rows": {
+      "bytes": 1971,
+      "sha256": "sha256:a1b57d3e257615981fec2839fa0c1c063d321a2617d492dbd2fbc250ba44be4c"
+    },
+    "while_exhaustion.worker_preparation": {
+      "bytes": 39868,
+      "sha256": "sha256:4518218b8bcd43402900d0fe005b296130f131484c33da757e130c2e4e03bcc3"
+    },
+    "while_exhaustion.worker_source_rows": {
+      "bytes": 1194,
+      "sha256": "sha256:e6e2b2b4116baa72334497c60da0cc95628bce9f03b79a286b500c83d236c78c"
+    },
+    "while_limit_original": {
+      "bytes": 430,
+      "sha256": "sha256:341dbcd6ec228f32afa3c73052aff8b00946d158e25ca98cd448a19ed4fdfe77"
+    }
+  },
+  "format": "geolean-formal-task-handoff/1",
+  "matched_upstream": {
+    "GL-W06-HANDOFF": {
+      "compatible_scope": "Request-to-source correspondence is scoped to the selected bytes and proposition. The worker preparation independently checks this candidate input and never reuses the upstream numerical example.",
+      "declaration": "GeoLean.General.ConfirmedMethodRequest.sound",
+      "handoff": {
+        "bytes": 27874,
+        "path": "release/formal-handoffs/GL-W06/confirmed-method-current-handoff.json",
+        "sha256": "sha256:99083391e75c41563756d6b8dcca94fa877b7861467d06e9311b51f4c7a226c0"
+      },
+      "proof_archive": {
+        "bytes": 1552496,
+        "path": "release/formal-handoffs/GL-W06/confirmed-method-native-evidence.tar.gz",
+        "sha256": "sha256:46b1f01c02b21bccff725e215a04e9e7329dd2795df081fbacd10a641378a753"
+      },
+      "proof_archive_member": "SourceCorrespondence.olean",
+      "proof_root_bytes": 1505576,
+      "proof_root_sha256": "sha256:996ce41e59c629f504ce1b2b6cbafb15c41729c334b9abaeccbd4ccd10f05684",
+      "remaining_premises": [
+        "The verifier must independently approve the runtime and measure the actual graph preimages.",
+        "Detached attachment custody, installed execution and empirical authority require separate evidence."
+      ]
+    },
+    "GL-W07-A01-HANDOFF": {
+      "compatible_scope": "The accepted execution or diagnostic preserves its operational scope and conveys no physical or empirical authority.",
+      "declaration": "GeoLean.General.AuthorityOperation.path_retains_empirical_scope",
+      "handoff": {
+        "bytes": 31579,
+        "path": "release/formal-handoffs/GL-W07-A01/authority-path-handoff.json",
+        "sha256": "sha256:40a7876147535c597ca1499163b7acf1266cbb8eade5e028270cd847fd109616"
+      },
+      "proof_archive": {
+        "bytes": 2801791,
+        "path": "release/formal-handoffs/GL-W07-A01/authority-path-native-evidence.tar.gz",
+        "sha256": "sha256:f5b7d398e38a2692caf0478ede3ed42159e3cf8b426e7af38ce0310997cd5eb2"
+      },
+      "proof_archive_member": "objects/GeoLean.General.AuthorityEffects.olean",
+      "proof_root_bytes": 4453272,
+      "proof_root_sha256": "sha256:74e3f867faae474d5bd3ed9bfd1378b43c948b1c5d5142ef8df10d97247d334e",
+      "remaining_premises": [
+        "The selected world satisfies every retained assumption.",
+        "The verifier independently approves the environment and measures SHA-256 on whole original graph preimages.",
+        "Authority transport requires a valid original receipt and evidence admitting each operation. An empirical application still requires authorized, supported original premises."
+      ]
+    }
+  },
+  "named_statements": {
+    "GeoLean.LoopFailureEvidence.changed_request_succeeds": {
+      "named_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "original_statement_text": "replayDetailed success.limits success.original success.syntaxRows success.marks success.inputBytes =\n      some success.expected",
+      "statement_text_sha256": "sha256:e8a459ebf5c2aad34e74083dccdeff06400070bba6c603824a0990d596d9641e"
+    },
+    "GeoLean.LoopFailureEvidence.division_failure_trace": {
+      "named_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "original_statement_text": "replayDetailed division_failure.limits division_failure.original division_failure.syntaxRows\n      division_failure.marks division_failure.inputBytes = some division_failure.expected",
+      "statement_text_sha256": "sha256:2ad1000fa50dcce881dcda1393105032712bd08010135ec5e85fa70ca5da2a3c"
+    },
+    "GeoLean.LoopFailureEvidence.parallel_failures_do_not_project_to_legacy_results": {
+      "named_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "original_statement_text": "executeValue division_failure.limits division_failure.lowered division_failure.request = none \u2227\n    executeValue while_exhaustion.limits while_exhaustion.lowered while_exhaustion.request = none",
+      "statement_text_sha256": "sha256:428ef91a279a957a971637ff52662ab4cb79bc2d3e2df520c420ba854417d091"
+    },
+    "GeoLean.LoopFailureEvidence.profile_rejection_has_no_runtime_diagnostic": {
+      "named_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "original_statement_text": "executeDetailed division_failure.limits\n      (division_failure.lowered.map fun row =>\n        match row.op with\n        | .parallelCollect index collected _ => { row with op",
+      "statement_text_sha256": "sha256:2e7bd35a59e630cec4d1562d8fe736d1fd3bfd4859c095024c303a14a06abfc2"
+    },
+    "GeoLean.LoopFailureEvidence.while_limit_failure_trace": {
+      "named_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "original_statement_text": "replayDetailed while_exhaustion.limits while_exhaustion.original while_exhaustion.syntaxRows\n      while_exhaustion.marks while_exhaustion.inputBytes = some while_exhaustion.expected",
+      "statement_text_sha256": "sha256:b60cefc43647421689e0606bb89aa46dcd7b2b26d87bd8d9f4a68275e192c577"
+    }
+  },
+  "next": "GL-W39-LANG02-HANDOFF",
+  "observed_kernel_replay": {
+    "bytes": 33432,
+    "path": "release/formal-handoffs/GL-W39-LANG02/macos-frozen-scicert-originals/kernel-replay.json",
+    "sha256": "sha256:15100bcecb2fe782ca648730e583790a8dee6100289ce4e88adcc2179e86de40"
+  },
+  "owned_library_manifest": {
+    "bytes": 33834,
+    "path": "release/formal-handoffs/GL-W39-LANG02/macos-frozen-scicert-originals/owned-library-manifest.json",
+    "sha256": "sha256:669e3a7bae3a283f76171262ecca43211e97e042cb6777cc68d3dc61ff639d2f"
+  },
+  "proof_input": {
+    "bytes": 18703,
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG02-PUBLISH-INPUTS/geolean-preparation/WorkerTerminalInput.lean",
+    "sha256": "sha256:104bde983113f7e5186ffc5e594301fd9105e3b895b3431c0fab7398c77cae21"
+  },
+  "proof_object": {
+    "archive": {
+      "bytes": 363898,
+      "path": "release/formal-handoffs/GL-W39-LANG02/macos-frozen-scicert-originals/WorkerTerminalInput.olean.gz",
+      "sha256": "sha256:089366b00ebe207b8839a1e3313991801f1cc906cfed037ff7068c7f5d1b9e22"
+    },
+    "encoding": "gzip",
+    "original_bytes": 1568352,
+    "original_sha256": "sha256:ee4e8535fce484095af715f66110be3196892ae5fd0bfcc0e1125f5f80c2e56a"
+  },
+  "release_handoff_open": [
+    "The independent reviewer must select the proof environment and statement and record a signed review. A distinct authorized origin issuer must sign the exact formal return before SciCert intake.",
+    "The signed transport must retain the original compiler, import inventory and objects under the selected authority and obtain the independently observed replay chronology required by the SciCert handoff."
+  ],
+  "request_proposition": {
+    "formal_requirements": [
+      "requirement_or_profile",
+      "input_and_request_identity",
+      "exact_proposition_and_remaining_premises",
+      "geolean_source_revision_and_proof_input",
+      "compiler_import_environment_and_object_identity",
+      "named_axiom_audit",
+      "actual_replay_outcome",
+      "fixture_and_command",
+      "known_limits"
+    ],
+    "interface": "Use the original-byte BoundedIterationRequests.replayDetailed and the accepted execution semantics to bind the same selected execution and complete trace, including abort and never-started rows.",
+    "premises": [
+      "Preserve lexical scope, checked rational division, exact indexed workers and canonical input names.",
+      "Keep the typed distinction between rejected checker input, operational failure and exhausted declared runtime loop budget.",
+      "Retain successes preceding the failure, the failed attempt and every later never-started task identity. A failed collection cannot return a scientific result."
+    ],
+    "source": "Replay the original bounded worker declarations and original rational input request under the adopted run limits.",
+    "target": "One source-bound typed execution observation with success, failure or resource outcome, original diagnostic span, completed steps, and ordered call and scheduler events. Retain never-started indices."
+  },
+  "scicert_publication": {
+    "bytes": 6943,
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG02-PUBLISH-INPUTS/publication/w39-terminal-originals.json",
+    "sha256": "sha256:a8d87363ed057e021736ed3acc775afd524a496afe848d744b3a5112ca310873"
+  },
+  "scicert_request": {
+    "bytes": 7789,
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/PROOF-REQUEST-W39-LANG02.json",
+    "sha256": "sha256:ee24c6d2d2530fa7121e78953472676d31c5598bcaeb10eaa5930bcbb74614a1"
+  },
+  "scicert_return_context": {
+    "candidate": {
+      "build_digest": "sha256:e200393128892bc5a48b2bd77f1f3bc8e5f20fca7a2dc25444ba2059e833fa81",
+      "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+      "source_digest": "sha256:1502c0292aa96e8c1421a2c31eacf998218842982ab9392465b98b9067df0d92"
+    },
+    "check_id": "W39-LANG02",
+    "execution_sha256": "sha256:9e0b386fd51d8abdc3210a1697ec79898dc277d1160bbefc39f70e4e073d83d9",
+    "original_inventory_sha256": "sha256:d735b4c673f9f1bd2d32ebb9d457c0a45ee4e2ba7175366aaeafec8a901c7423",
+    "profile": "canonical-bounded-workers/1",
+    "proof_request_sha256": "sha256:ee24c6d2d2530fa7121e78953472676d31c5598bcaeb10eaa5930bcbb74614a1",
+    "publication_sha256": "sha256:a8d87363ed057e021736ed3acc775afd524a496afe848d744b3a5112ca310873",
+    "source_commit": "5d99297ed066d98796695e1aeaab1c0828341f25"
+  },
+  "scope": "Replays reproduce original division failure, loop-budget exhaustion and changed-request success with source-located events. Failed workers have no result, and the exact never-started indices are preserved.",
+  "source_publication_handoff": {
+    "bytes": 24401,
+    "candidate": {
+      "build_digest": "sha256:e200393128892bc5a48b2bd77f1f3bc8e5f20fca7a2dc25444ba2059e833fa81",
+      "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+      "source_digest": "sha256:1502c0292aa96e8c1421a2c31eacf998218842982ab9392465b98b9067df0d92"
+    },
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG02-PUBLISH-INPUTS.json",
+    "proof_request_sha256": "sha256:ee24c6d2d2530fa7121e78953472676d31c5598bcaeb10eaa5930bcbb74614a1",
+    "publication_sha256": "sha256:a8d87363ed057e021736ed3acc775afd524a496afe848d744b3a5112ca310873",
+    "repository": "SciCert",
+    "revision": "76a23ea7f9d1b321620decf8e888a237b9284fdd",
+    "sha256": "sha256:8f0fd1b6e13c197b2cbbc7d9f7c464c2a8baf7892740e972315498e90cbe4ecc",
+    "source_commit": "5d99297ed066d98796695e1aeaab1c0828341f25"
+  },
+  "source_revision": "a80671092c94a9b3ee436019a5558fce2089635e",
+  "standalone_audit": {
+    "bytes": 15515,
+    "completion_commit": "3c6a1c301a6beb587ea5d9f5f0512ab6affd8ea4",
+    "path": "release/formal-handoffs/GL-W39-LANG02/local-runtime-audit.json",
+    "sha256": "sha256:f370e1a50ca9d69ad65567c724226daf89a959807a3ce0d399452ebdfeef4e3d"
+  },
+  "status": "ORIGINAL_REQUEST_MATCHED_TO_CHECKED_PROOF",
+  "task": "GL-W39-LANG02-BIND-REQUEST"
+}
