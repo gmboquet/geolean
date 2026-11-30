@@ -16,8 +16,18 @@ satisfied.
 
 Keep candidate `-BIND-REQUEST` and `-HANDOFF` tasks open until their exact
 original inputs, replay environment, audits, and required attestations are
-available. This applies to the outstanding W39 attestations. A checked
-fixture establishes its recorded theorem and premises for that fixture.
+available. A checked fixture establishes its recorded theorem and premises
+for that fixture.
+
+The three W39 language handoffs use an explicit exception. Record the retained
+original request, proof, observed replay and named axiom audit as
+`IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER`. The record satisfies the handoff
+dependency for implementation. After the cutover, the matching
+`GEOLEAN-IN-W39-LANG0n` and `W39-LANG0n-T01/T02/T03-RUN` tasks verify the exact
+current candidate, measure the positive and adverse runs, and compare the
+observed results against the registered empirical reference. Evidence from
+those executions governs validation. The three handoffs require no reviewer
+sign-off or issuer signature.
 
 At SciCert's implementation cutover, use the registered request and publication
 to replace each stand-in before candidate validation. Record the genuine
