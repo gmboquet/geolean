@@ -1,0 +1,109 @@
+{
+  "format": "geolean-clockless-strict-affine-audit/1",
+  "task": "GL-W43-LANG01-HANDOFF",
+  "status": "SCOPED_STRICT_BALANCE_PROOF_KERNEL_CHECKED",
+  "scicert_handoff": {
+    "path": "release/parallel-runs/PP04/2026-11-23-task-register/W43-LANG01-READY-clockless-typed-affine-partial.json",
+    "bytes": 3583,
+    "sha256": "sha256:0a5b66462295d6365af0dd75c6b739aed8b4c5c499b597d46ffbd9c94c5437eb",
+    "revision": "830ec6b51c27e8d4cfd9fb34d858132a95c618ac"
+  },
+  "source": {
+    "path": "lean/GeoLean/Validation/StrictBalanceFeasibility.lean",
+    "bytes": 3889,
+    "sha256": "sha256:5f37f5799e088926ab1cf773fb11fec3cabf21c36f6515fff293f391c47b2dbe"
+  },
+  "fixture": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/fixtures/ClocklessInventoryStrictSlack.lean",
+    "bytes": 1958,
+    "sha256": "sha256:4d51be1973b1cc3ddbd5318dc9d88156f8b1bfb01c038e4d0e72a81603410e01"
+  },
+  "compiler": {
+    "path": "toolchain/bin/lean",
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "environment_manifest": {
+      "path": "manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "commands": [
+    [
+      "lean",
+      "-o",
+      "StrictBalanceFeasibility.olean",
+      "lean/GeoLean/Validation/StrictBalanceFeasibility.lean"
+    ],
+    [
+      "lean",
+      "-o",
+      "ClocklessInventoryStrictSlack.olean",
+      "release/formal-handoffs/GL-W43-LANG01/fixtures/ClocklessInventoryStrictSlack.lean"
+    ]
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "named_axioms": {
+    "GeoLean.Validation.StrictBalanceFeasibility.holds_iff_positive_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Validation.StrictBalanceFeasibility.infeasible_of_nonpositive_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClocklessInventoryStrictSlack.closed_fixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClocklessInventoryStrictSlack.zero_slack_ceiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClocklessInventoryStrictSlack.strict_fixture_infeasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/clockless-strict-affine-evidence.tar.gz",
+    "bytes": 139259,
+    "sha256": "sha256:0424dc1ea3cebf1f9021052d7ebd304e3e6e9cca011ac12938a4018f2a2656b9"
+  },
+  "members": [
+    {
+      "path": "ClocklessInventoryStrictSlack.olean",
+      "bytes": 225752,
+      "sha256": "sha256:57b7ae48846a677c45b2f5d32ca250379ede4bd5f0f62645211df05c3dff4a4b"
+    },
+    {
+      "path": "StrictBalanceFeasibility.olean",
+      "bytes": 205912,
+      "sha256": "sha256:1a47d3012b548773a1668805fbffd02b38375f6cb52f3f5164dc989106da27ca"
+    },
+    {
+      "path": "fixture-axioms.log",
+      "bytes": 333,
+      "sha256": "sha256:aae527617b85c4a404ab15ef80a2cc3000813e4c8d39aedd3f8d44cdb974e4d8"
+    },
+    {
+      "path": "method-axioms.log",
+      "bytes": 271,
+      "sha256": "sha256:c232703d03131ec9039fe9cfd7f985610513d16e062fa22dc9adc81b7099ecdb"
+    }
+  ],
+  "scope": [
+    "For a finite list of mixed strict and closed bounds at any state, original feasibility is equivalent to a feasible common positive slack on the closed relaxation. An upper bound of zero on the slack proves that the original system has no point.",
+    "The controlled closed inventory allows states 4 kg and 2 kg and throughflow 1 kg/s. The exact same equations and a strict 4 kg cap imply zero possible slack. The witnessed closed point supplies no strict feasible state."
+  ],
+  "remaining": "The current installed authored model, typed conversion, named projection certificate and independent reference remain separate exact candidate validations. This archive verifies the mathematical rule and controlled fixture."
+}
