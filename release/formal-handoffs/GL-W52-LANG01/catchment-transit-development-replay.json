@@ -1,0 +1,415 @@
+{
+  "format": "geolean-gc038-ec155-development-replay/1",
+  "task": "GL-W52-LANG01-HANDOFF",
+  "status": "DEVELOPMENT_ORIGINAL_TRANSIT_KERNEL_CHECKED",
+  "scicert_selected_binding": {
+    "path": "release/parallel-runs/PP10/earth-language/GC038/EARTH-GC038-EC155-BIND.json",
+    "bytes": 56816,
+    "sha256": "sha256:f6a4620d15b934536f312106883a7947292d20403ed885bb9206aaa4852267b4"
+  },
+  "scicert_binding_revision": "0f5d4ce066fc867a23b442d502907cf14ba62c05",
+  "registered_sources": {
+    "source": {
+      "path": "examples/scientific-language/earth/GC038/transit_time_support.sci",
+      "bytes": 14033,
+      "sha256": "sha256:190912043d2bd0bcb9b28f3ece66584ac11e730534e14ff1385774ed901034c4"
+    },
+    "dependency": {
+      "path": "examples/scientific-language/earth/GC038/study.sci",
+      "bytes": 7503,
+      "sha256": "sha256:cc78af5c4792df96bd4fb8c1efc35f6b170a06f78a92e8145f8f52fdb065798c"
+    }
+  },
+  "geolean_sources": [
+    {
+      "path": "lean/GeoLean/Language/V1/CatchmentBudgetOriginals.lean",
+      "bytes": 8716,
+      "sha256": "sha256:dba57c400b768e23918dddca0dcfbd14ea755104b94594880d2487646b08c10e"
+    },
+    {
+      "path": "lean/GeoLean/Language/V1/CatchmentTransitOriginals.lean",
+      "bytes": 19934,
+      "sha256": "sha256:ba69f07e1a5d6a47f96be0273fba5e55dd17aac9e646f2adf929d06d5fa8b0a6"
+    },
+    {
+      "path": "lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+      "bytes": 3057,
+      "sha256": "sha256:1e245006a724b0f2aebf5e832c633f3c8fbd9dd4e877fc9db7668fad2f93ef56"
+    },
+    {
+      "path": "tools/render_scicert_catchment_uncertainty_input.py",
+      "bytes": 5150,
+      "sha256": "sha256:5a5d4fc46b600915fd858cecf4f65ca6c6f81be5ca5f5e0d9ff916d80977a5f8"
+    }
+  ],
+  "compiler": {
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "executable": {
+      "path": "toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "export_manifest": {
+      "path": "darwin-arm64-9df586dcc594/manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "proof_module_objects": [
+      {
+        "path": "GeoLean/Language/V1/CatchmentBudgetOriginals.olean",
+        "bytes": 1376040,
+        "sha256": "sha256:b7da334fbb1afc8214c2438c4c1630f48f130a76fa7d757cdf5c1b3016313d06"
+      },
+      {
+        "path": "GeoLean/Language/V1/CatchmentTransitOriginals.olean",
+        "bytes": 2107584,
+        "sha256": "sha256:0afe0b82c3855de0e081c3ff6f9b5c73f8f55feb638cd9c6ad0c26e7e7786ec1"
+      }
+    ],
+    "candidate_environment_qualified": false
+  },
+  "stage_command": "python3 -B tools/render_scicert_catchment_uncertainty_input.py --scicert-root SCICERT --binding-sha256 PIN --component EC155 --case CASE --output Proof.lean",
+  "kernel_command": "lean -o Proof.olean Proof.lean",
+  "command_source_matches_direct_staging": true,
+  "predecessor_EC031_stage_source_unchanged": true,
+  "cross_component_selector_refused": true,
+  "general_theorem_log": {
+    "path": "CatchmentTransitOriginals.log",
+    "bytes": 127,
+    "sha256": "sha256:f18e9c7803e542131ead6558183524c5e24e8d60f3021ecafc30a239df6f7df4"
+  },
+  "general_theorem_axioms": {
+    "GeoLean.Language.V1.CatchmentTransitOriginals.heldSupport_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/catchment-transit-development-artifacts.tar.gz",
+    "bytes": 8127997,
+    "sha256": "sha256:a39f46ea3893f0a128ada827ad071a8347358b054fe3b02f835f563508713b5e"
+  },
+  "registered_cases": [
+    {
+      "case": "wet-separate-tracer-and-age-distinguish-pathways",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec155-wet-separate-tracer-and-age-distinguish-pathways.inputs.json",
+        "bytes": 39643,
+        "sha256": "sha256:cd971f2865345744d7b72f26b5eb17d4b6570fc680dd2273a52beea84f3569f6",
+        "selector": "/"
+      },
+      "original": {
+        "path": "EC155/wet-separate-tracer-and-age-distinguish-pathways/original.json",
+        "bytes": 39643,
+        "sha256": "sha256:cd971f2865345744d7b72f26b5eb17d4b6570fc680dd2273a52beea84f3569f6"
+      },
+      "expected": {
+        "path": "EC155/wet-separate-tracer-and-age-distinguish-pathways/expected.json",
+        "bytes": 3550,
+        "sha256": "sha256:264117e952f0282ce557cd49ae7ba9315fd65ed22a641195a4fafcfd3bc559aa"
+      },
+      "source": {
+        "path": "EC155/wet-separate-tracer-and-age-distinguish-pathways/Proof.lean",
+        "bytes": 93844,
+        "sha256": "sha256:18add36466a8e599009a2ec6ca58320864f4e2f431062d11bc96a76812678c01"
+      },
+      "object": {
+        "path": "EC155/wet-separate-tracer-and-age-distinguish-pathways/Proof.olean",
+        "bytes": 4915960,
+        "sha256": "sha256:16ea30b2bfba805ba277b6adecca255f5cda9125ea3a735559ab2a48f2986c47"
+      },
+      "log": {
+        "path": "EC155/wet-separate-tracer-and-age-distinguish-pathways/Proof.log",
+        "bytes": 114,
+        "sha256": "sha256:c27cc4ff958863e51a0a2741dd2ebad5547cb2da0a000ea99218e3ed9f82e5a8"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GC038CatchmentTransitInput.originalTransitAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "Both issues file 20 m^3 and the independent outlet band is [18,22] m^3. In units of 1/100000 kg/m^3, allowed tracer concentration at young fraction p is [4p,2+4p]. The positive held tracer band [9/2,5] forces p >= 5/8. The separate held age fraction narrows the pathway support to [2/3,7/10]. The tracer-free support [1/4,1/2] cannot reach the tracer band."
+    },
+    {
+      "case": "dry-nondetect-preserves-equivalence",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec155-dry-nondetect-preserves-equivalence.inputs.json",
+        "bytes": 34482,
+        "sha256": "sha256:553b9ff658ee5fb0407422cf898a1ad67abbba040150f082dc65bbae3365b05e",
+        "selector": "/"
+      },
+      "original": {
+        "path": "EC155/dry-nondetect-preserves-equivalence/original.json",
+        "bytes": 34482,
+        "sha256": "sha256:553b9ff658ee5fb0407422cf898a1ad67abbba040150f082dc65bbae3365b05e"
+      },
+      "expected": {
+        "path": "EC155/dry-nondetect-preserves-equivalence/expected.json",
+        "bytes": 3741,
+        "sha256": "sha256:9cf5a4c6f68e6277f568ab6e423203d5c6b1b85ab749ac0eca75b4e3c918422f"
+      },
+      "source": {
+        "path": "EC155/dry-nondetect-preserves-equivalence/Proof.lean",
+        "bytes": 80926,
+        "sha256": "sha256:77c7dbde4d02036a2191b03bc5531490c3302b753955bf79e4e84f386a4ef844"
+      },
+      "object": {
+        "path": "EC155/dry-nondetect-preserves-equivalence/Proof.olean",
+        "bytes": 4266056,
+        "sha256": "sha256:3cb14e4a6f4256109f2ec54234b9deddedd56a7ae4265578c02f3eb2cfd35fa0"
+      },
+      "log": {
+        "path": "EC155/dry-nondetect-preserves-equivalence/Proof.log",
+        "bytes": 114,
+        "sha256": "sha256:c27cc4ff958863e51a0a2741dd2ebad5547cb2da0a000ea99218e3ed9f82e5a8"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GC038CatchmentTransitInput.originalTransitAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "The detection limit 5/2 gives 4p <= 5/2, so the pathway support becomes [1/2,5/8] and the tracer-free support stays [1/4,1/2]. No age measurement is available. Both issues have the same independently compatible discharge and remain admissible."
+    },
+    {
+      "case": "intervention-separate-margins-no-common-fraction",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec155-intervention-separate-margins-no-common-fraction.inputs.json",
+        "bytes": 39828,
+        "sha256": "sha256:cffb38461061a6602232fd351e89f27dbf6f87170b4eb3d7128cc1a6687cab97",
+        "selector": "/"
+      },
+      "original": {
+        "path": "EC155/intervention-separate-margins-no-common-fraction/original.json",
+        "bytes": 39828,
+        "sha256": "sha256:cffb38461061a6602232fd351e89f27dbf6f87170b4eb3d7128cc1a6687cab97"
+      },
+      "expected": {
+        "path": "EC155/intervention-separate-margins-no-common-fraction/expected.json",
+        "bytes": 3372,
+        "sha256": "sha256:c55beabfd6e7919823d4d3aa330304bf386f9a5f064a70a4606df028aecd8735"
+      },
+      "source": {
+        "path": "EC155/intervention-separate-margins-no-common-fraction/Proof.lean",
+        "bytes": 92358,
+        "sha256": "sha256:9f9a778cadf084afdf382c7af03702956e18d665b633ca09602b2907c60c3f85"
+      },
+      "object": {
+        "path": "EC155/intervention-separate-margins-no-common-fraction/Proof.olean",
+        "bytes": 4831288,
+        "sha256": "sha256:eea57158a150fbf46e0cffb177d01809176febdb45629a50fcf913ba239d6ea0"
+      },
+      "log": {
+        "path": "EC155/intervention-separate-margins-no-common-fraction/Proof.log",
+        "bytes": 114,
+        "sha256": "sha256:c27cc4ff958863e51a0a2741dd2ebad5547cb2da0a000ea99218e3ed9f82e5a8"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GC038CatchmentTransitInput.originalTransitAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "Held tracer requires p >= 5/8. The independently held age fraction ends at 3/5. The pathway issue intersects each held projection separately, while neither original issue can satisfy both with the same mixture."
+    },
+    {
+      "case": "held-age-reuses-tracer-lineage",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec155-held-age-reuses-tracer-lineage.inputs.json",
+        "bytes": 39646,
+        "sha256": "sha256:3cfa20e8166aae4ebcb5b218f93cfe44642fbe48a80edd8f4d371f6df0b0f2ca",
+        "selector": "/"
+      },
+      "original": {
+        "path": "EC155/held-age-reuses-tracer-lineage/original.json",
+        "bytes": 39646,
+        "sha256": "sha256:3cfa20e8166aae4ebcb5b218f93cfe44642fbe48a80edd8f4d371f6df0b0f2ca"
+      },
+      "expected": {
+        "path": "EC155/held-age-reuses-tracer-lineage/expected.json",
+        "bytes": 81,
+        "sha256": "sha256:c79176eec03e903651c6a116a6225a6f28bb7f4f03eebc731e0ab621a41650b1"
+      },
+      "source": {
+        "path": "EC155/held-age-reuses-tracer-lineage/Proof.lean",
+        "bytes": 74311,
+        "sha256": "sha256:071bc191b7b9cc9d2fd10f3d8c391ff22147e841160cd6b2a261ee4472248b7a"
+      },
+      "object": {
+        "path": "EC155/held-age-reuses-tracer-lineage/Proof.olean",
+        "bytes": 3911176,
+        "sha256": "sha256:64a1d0ae78b0f09c3d96db83c68f9d2c5434dec9c894b1362aebdf5ed44bed94"
+      },
+      "log": {
+        "path": "EC155/held-age-reuses-tracer-lineage/Proof.log",
+        "bytes": 114,
+        "sha256": "sha256:c27cc4ff958863e51a0a2741dd2ebad5547cb2da0a000ea99218e3ed9f82e5a8"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GC038CatchmentTransitInput.originalTransitAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "The held age record reuses the tracer lineage even though its method label differs. Reject that reference without intersecting the held bands."
+    },
+    {
+      "case": "held-campaign-reused-in-pathway-fit",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec155-held-campaign-reused-in-pathway-fit.inputs.json",
+        "bytes": 39739,
+        "sha256": "sha256:0cca771e55cef1300570f28588b60fe9b4344a6d6d3926175851547cbd0c4d1a",
+        "selector": "/"
+      },
+      "original": {
+        "path": "EC155/held-campaign-reused-in-pathway-fit/original.json",
+        "bytes": 39739,
+        "sha256": "sha256:0cca771e55cef1300570f28588b60fe9b4344a6d6d3926175851547cbd0c4d1a"
+      },
+      "expected": {
+        "path": "EC155/held-campaign-reused-in-pathway-fit/expected.json",
+        "bytes": 76,
+        "sha256": "sha256:6009623176fe5e53846845b1fd7d65666211d97127a9d3ce1c67caeb6c076f75"
+      },
+      "source": {
+        "path": "EC155/held-campaign-reused-in-pathway-fit/Proof.lean",
+        "bytes": 74479,
+        "sha256": "sha256:eac71e0448a6d1d29f9ae955cf0450aea95efd6f606ae37ed740872e5ad2db14"
+      },
+      "object": {
+        "path": "EC155/held-campaign-reused-in-pathway-fit/Proof.olean",
+        "bytes": 3919560,
+        "sha256": "sha256:8688cd5bb4dd32e3e3d85891249103ac1a1c9dd2216cbcc740a9cbdc22fb67ac"
+      },
+      "log": {
+        "path": "EC155/held-campaign-reused-in-pathway-fit/Proof.log",
+        "bytes": 114,
+        "sha256": "sha256:c27cc4ff958863e51a0a2741dd2ebad5547cb2da0a000ea99218e3ed9f82e5a8"
+      },
+      "exit_code": 0,
+      "named_axioms": {
+        "GC038CatchmentTransitInput.originalTransitAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "The held tracer campaign appears among the pathway training groups. Equal discharge and compatible individual intervals do not qualify it as independent evidence."
+    }
+  ],
+  "altered_claim_controls": [
+    {
+      "case": "invented-joint-fraction",
+      "change": "Claim that the managed intervention admits a shared fraction where independently registered constraints are disjoint.",
+      "original": {
+        "path": "EC155/invented-joint-fraction/original.json",
+        "bytes": 39828,
+        "sha256": "sha256:cffb38461061a6602232fd351e89f27dbf6f87170b4eb3d7128cc1a6687cab97"
+      },
+      "altered_projection": {
+        "path": "EC155/invented-joint-fraction/expected.json",
+        "bytes": 3566,
+        "sha256": "sha256:a552f88b3595c98a9cd094a5975e7c8ed011047ce73499ab2277690ee46911ea"
+      },
+      "ordinary_source": {
+        "path": "EC155/invented-joint-fraction/Proof.lean",
+        "bytes": 93866,
+        "sha256": "sha256:fec32d6279bebb242410c9e0907fc6c38c4531ca932a2dd4e01d83eaf0afd937"
+      },
+      "ordinary_log": {
+        "path": "EC155/invented-joint-fraction/Proof.log",
+        "bytes": 617,
+        "sha256": "sha256:2f266d9dedacf5fb705fe00b814c6dc1d74d2a5d20a02a653d06b1444713b122"
+      },
+      "ordinary_exit_code": 1,
+      "refusal_source": {
+        "path": "EC155/invented-joint-fraction/Refusal.lean",
+        "bytes": 93867,
+        "sha256": "sha256:a60ae1c5f38f77be737913f02530dae35cd45d1e2ddf4a3b2211acda932bf33c"
+      },
+      "refusal_object": {
+        "path": "EC155/invented-joint-fraction/Refusal.olean",
+        "bytes": 4913784,
+        "sha256": "sha256:08acb649306567cddbea8e7067bcfcd5be13820ca5ecd41c6483a3aac588e8e3"
+      },
+      "refusal_log": {
+        "path": "EC155/invented-joint-fraction/Refusal.log",
+        "bytes": 114,
+        "sha256": "sha256:c27cc4ff958863e51a0a2741dd2ebad5547cb2da0a000ea99218e3ed9f82e5a8"
+      },
+      "refusal_axioms": {
+        "GC038CatchmentTransitInput.originalTransitAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "case": "tracer-mass-declared-volume",
+      "change": "Replace the tracer-mass lower endpoint's mass dimension with volume while preserving its value.",
+      "original": {
+        "path": "EC155/tracer-mass-declared-volume/original.json",
+        "bytes": 39643,
+        "sha256": "sha256:cd971f2865345744d7b72f26b5eb17d4b6570fc680dd2273a52beea84f3569f6"
+      },
+      "altered_projection": {
+        "path": "EC155/tracer-mass-declared-volume/expected.json",
+        "bytes": 3550,
+        "sha256": "sha256:692164a4a34b9d80f361a2baecc0c513a5c6126c4742b5443863528e997002f8"
+      },
+      "ordinary_source": {
+        "path": "EC155/tracer-mass-declared-volume/Proof.lean",
+        "bytes": 93843,
+        "sha256": "sha256:22ee330182928f8788de313f140b14615958cfff25661ef0c9c6d7c642b65601"
+      },
+      "ordinary_log": {
+        "path": "EC155/tracer-mass-declared-volume/Proof.log",
+        "bytes": 256,
+        "sha256": "sha256:4c25e30a2db825fbd9e57e87ca80938e70c5aa6a130d51ec509aba4fac255944"
+      },
+      "ordinary_exit_code": 1,
+      "refusal_source": {
+        "path": "EC155/tracer-mass-declared-volume/Refusal.lean",
+        "bytes": 93844,
+        "sha256": "sha256:d75f1ae6fc5e1a73390567edd909e6da28ff40510421cd451c84333b2a0a0aef"
+      },
+      "refusal_object": {
+        "path": "EC155/tracer-mass-declared-volume/Refusal.olean",
+        "bytes": 4915920,
+        "sha256": "sha256:78523194cbb316c876025b12714350da61018a016a1536e5324f7083b99324b0"
+      },
+      "refusal_log": {
+        "path": "EC155/tracer-mass-declared-volume/Refusal.log",
+        "bytes": 114,
+        "sha256": "sha256:c27cc4ff958863e51a0a2741dd2ebad5547cb2da0a000ea99218e3ed9f82e5a8"
+      },
+      "refusal_axioms": {
+        "GC038CatchmentTransitInput.originalTransitAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "scope": [
+    "The kernel reopens the selected original outlook, source water, issue and holdout records. It retains wet, dry and managed outcomes, checks group separation and computes exact complementary fractions and banded ages, concentrations and masses.",
+    "The kernel confirms the same shared young fraction must satisfy both tracer constraints and the independent age constraint. A nondetect is the registered closed interval from zero to the positive detection limit.",
+    "The host verifies exact original source and dependency digests in the selected component binding. The proof checks the finite wire arithmetic and matching declared identities. Installed language compiler correspondence, producer and observation authenticity, and empirical assumptions remain separate."
+  ],
+  "remaining": [
+    "Supply the genuine installed source-to-certificate comparison for the adopted catchment and prospectively filed cases. Use the verified dry, wet and intervention outcomes only within their measured scope.",
+    "Complete remaining GeoLean language and Earth method bindings for the W52 handoff and validate against the current SciCert candidate after implementation readiness."
+  ]
+}

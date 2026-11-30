@@ -29,7 +29,7 @@ def variant? (name : String) (value : Value) : Option (String × List Value) := 
   expect wrapper "type" name
   return (← textAt wrapper "case", ← Fields.field? wrapper "values" >>= Fields.array? some)
 
-private def quantity? (unit : String) (value : Value) : Option Rat := do
+def quantity? (unit : String) (value : Value) : Option Rat := do
   let wrapper ← Fields.object? ["kind", "unit", "value"] value
   expect wrapper "kind" "quantity"
   expect wrapper "unit" unit
@@ -46,7 +46,7 @@ def string? (value : Value) : Option String := do
 def stringAt (rows : Object) (key : String) : Option String :=
   Fields.field? rows key >>= string?
 
-private def boolAt (rows : Object) (key : String) : Option Bool := do
+def boolAt (rows : Object) (key : String) : Option Bool := do
   let wrapper ← Fields.field? rows key >>= Fields.object? ["kind", "value"]
   expect wrapper "kind" "bool"
   let .bool flag ← Fields.field? wrapper "value" | none
