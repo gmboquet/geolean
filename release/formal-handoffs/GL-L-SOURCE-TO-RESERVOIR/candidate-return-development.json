@@ -1,0 +1,216 @@
+{
+  "format": "geolean-source-reservoir-return-preparation-development/1",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+  "handoff": "GL-L-SOURCE-TO-RESERVOIR-HANDOFF",
+  "status": "RETURN_PACKAGER_IMPLEMENTED_UNSIGNED_DEVELOPMENT_CHECKED_CANDIDATE_OPEN",
+  "source": {
+    "path": "tools/prepare_scicert_source_reservoir_return.py",
+    "bytes": 17925,
+    "sha256": "sha256:c44a624a11e2f2aaedbcefdda5a5be4eae14f6dff5f9eb22d9a898b42010536b"
+  },
+  "predecessor": {
+    "revision": "c3482514b804fcf6afe437bf5668de067154720f",
+    "candidate_composition": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/candidate-composition-development-replay.json",
+      "bytes": 15460,
+      "sha256": "sha256:954ae7592429930914ae8c1cff3fd325adc7864dab1e40b5f2bb845d0ea86df8"
+    }
+  },
+  "approved_execution": {
+    "runner_project_command": [
+      "python3",
+      "-B",
+      "tools/package_source_reservoir_replay_runner.py",
+      "--output",
+      "<new-approved-runner>"
+    ],
+    "selection": "The host independently pins the packaged runner, its exact approval, the proof environment and the audit import inventory. Run the approved executable and retain the original result directory and observed start and completion times.",
+    "custody": "The receipt clock starts at or after the archived well release attestation. The preparation checks that ordering from the pinned publication manifest and preserves historical trust through the original approval and report."
+  },
+  "prepare": {
+    "argv": [
+      "python3",
+      "-B",
+      "tools/prepare_scicert_source_reservoir_return.py",
+      "prepare-handoff",
+      "--approval",
+      "<approved-replay-input>",
+      "--approval-sha256",
+      "<approval-pin>",
+      "--runner",
+      "<approved-runner>",
+      "--runner-sha256",
+      "<approved-runner-pin>",
+      "--replay",
+      "<original-replay-output-directory>",
+      "--report-sha256",
+      "<observed-original-report-pin>",
+      "--started-at",
+      "<observed-start>",
+      "--completed-at",
+      "<observed-completion>",
+      "--origin-id",
+      "<enrolled-origin>",
+      "--reviewer-id",
+      "<independent-enrolled-reviewer>",
+      "--output",
+      "<new-preparation-directory>"
+    ],
+    "manifest": "source-reservoir-geolean-return-preparation.json",
+    "signing_requests": "signing-requests.json",
+    "object_path": "objects/<digest without sha256:>",
+    "closure": [
+      "approval",
+      "runner",
+      "local replay report",
+      "proof environment manifest",
+      "import inventory",
+      "proof source",
+      "proof object",
+      "axiom log",
+      "nine named statements",
+      "two W43 and W44 handoffs and their proof roots",
+      "receipt",
+      "two unsigned role payloads"
+    ],
+    "handoff_format": "scicert-source-reservoir-geolean-handoff/1",
+    "receipt_fields": [
+      "approval_sha256",
+      "axiom_log_sha256",
+      "claims",
+      "compiler_sha256",
+      "completed_at",
+      "context",
+      "format",
+      "geolean_revision",
+      "import_inventory_sha256",
+      "origin_id",
+      "proof_environment_sha256",
+      "proof_object_sha256",
+      "proof_source_sha256",
+      "remaining_premises",
+      "report_sha256",
+      "reviewer_id",
+      "runner_sha256",
+      "started_at",
+      "task_id",
+      "upstream"
+    ]
+  },
+  "signature_return": {
+    "payload_format": "geolean-source-reservoir-attestation/1",
+    "roles": {
+      "origin": {
+        "purpose": "origin",
+        "issuer_receipt_field": "origin_id"
+      },
+      "review": {
+        "purpose": "review",
+        "issuer_receipt_field": "reviewer_id"
+      }
+    },
+    "subject": "The exact original receipt SHA-256. Each signer uses the role-specific canonical payload from signing-requests.json.",
+    "signature": "The normal detached Ed25519 envelope uses the scicert-attestation/0.2 domain terminated by one NUL byte. Canonical signed fields are subject, purpose, signer_id, issued_at, and payload_sha256. Each signer returns their exact envelope and their original 64-byte detached signature through the host.",
+    "timing": "Replay completion precedes or coincides with origin attestation. Review follows or coincides with origin. Both precede or coincide with host evaluation."
+  },
+  "assemble": {
+    "argv": [
+      "python3",
+      "-B",
+      "tools/prepare_scicert_source_reservoir_return.py",
+      "assemble-return",
+      "--preparation",
+      "<original-preparation-directory>",
+      "--preparation-sha256",
+      "<approved-preparation-manifest-pin>",
+      "--origin-attestation",
+      "<returned-origin-envelope>",
+      "--origin-attestation-sha256",
+      "<returned-origin-envelope-pin>",
+      "--origin-signature",
+      "<returned-origin-signature>",
+      "--origin-public-key",
+      "<host-selected-origin-key>",
+      "--review-attestation",
+      "<returned-review-envelope>",
+      "--review-attestation-sha256",
+      "<returned-review-envelope-pin>",
+      "--review-signature",
+      "<returned-review-signature>",
+      "--review-public-key",
+      "<host-selected-review-key>",
+      "--evaluation-time",
+      "<current-host-clock>",
+      "--output",
+      "<new-return-directory>"
+    ],
+    "manifest": "source-reservoir-geolean-return.json",
+    "manifest_format": "geolean-source-reservoir-return/1",
+    "manifest_fields": [
+      "format",
+      "task_id",
+      "receipt_sha256",
+      "origin_attestation_sha256",
+      "review_attestation_sha256",
+      "originals"
+    ],
+    "file_inventory": "Every object key selects one canonical path, SHA-256 and positive byte count. Both detached envelopes, both payloads and both signature originals are retained separately.",
+    "authority": "The packager verifies the two independently supplied public keys and original Ed25519 bytes. SciCert intake owns current enrollment, restrictions, withdrawn authority and authenticated external acceptance."
+  },
+  "development": {
+    "label": "Synthetic replay metadata with the previously retained measured development proof and axiom log. No signatures or genuine well inputs were created, opened or credited.",
+    "observed": [
+      "Prepared and reopened exact 24-file unsigned closure and two distinct signing bodies.",
+      "Retained adverse burial and two component verdicts.",
+      "Refused a pre-release replay start and duplicate signer roles before any package was written.",
+      "Missing independent envelope stopped assembly with no signed return.",
+      "Altered proof source refused even with the retained report and audit log."
+    ],
+    "unsigned_inventory_count": 24,
+    "unsigned_manifest": {
+      "path": "source-reservoir-geolean-return-preparation.json",
+      "bytes": 6300,
+      "sha256": "sha256:afa8ded9e9ffdf739d8a7324633ae700853b3ffc3c2a51585918b9118dc9c42e"
+    },
+    "unsigned_receipt": {
+      "bytes": 8066,
+      "path": "objects/ad10d9c43bab451395b33c93a557ec266b36b8f0360ae2cca9a05fa28ad31d5a",
+      "sha256": "sha256:ad10d9c43bab451395b33c93a557ec266b36b8f0360ae2cca9a05fa28ad31d5a"
+    },
+    "signing_roles": {
+      "origin": {
+        "payload": {
+          "bytes": 203,
+          "path": "objects/19d8c662bc665d420360a1b99f8838fa01b68d55dcb3201c9f6e05a3f0982d82",
+          "sha256": "sha256:19d8c662bc665d420360a1b99f8838fa01b68d55dcb3201c9f6e05a3f0982d82"
+        },
+        "purpose": "origin",
+        "signer_id": "development-origin",
+        "subject": "sha256:ad10d9c43bab451395b33c93a557ec266b36b8f0360ae2cca9a05fa28ad31d5a"
+      },
+      "review": {
+        "payload": {
+          "bytes": 203,
+          "path": "objects/aca24ff5bbb56b9f77ea4d7a43d6310a7f425372b8b2a575fe20cde780232245",
+          "sha256": "sha256:aca24ff5bbb56b9f77ea4d7a43d6310a7f425372b8b2a575fe20cde780232245"
+        },
+        "purpose": "review",
+        "signer_id": "development-reviewer",
+        "subject": "sha256:ad10d9c43bab451395b33c93a557ec266b36b8f0360ae2cca9a05fa28ad31d5a"
+      }
+    },
+    "conditional_link_status": "REJECTED",
+    "well_decisions": {
+      "burial_m": "OUTSIDE_TOLERANCE",
+      "gas_kg_c": "WITHIN_TOLERANCE",
+      "oil_kg_c": "WITHIN_TOLERANCE"
+    },
+    "signed_return_exercised": false
+  },
+  "remaining": {
+    "intake": "GEOLEAN-IN-L-SOURCE-TO-RESERVOIR",
+    "validation": "L-SOURCE-TO-RESERVOIR-RUN",
+    "external_inputs": "Actual adopted publication, both independent prerequisite handoffs, measured installed environment, exact replay execution evidence, and independently returned enrolled origin and review signatures.",
+    "candidate_exit_established": false
+  }
+}
