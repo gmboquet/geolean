@@ -9,6 +9,7 @@ import unittest
 from geolean.core import reservoir_r01_publication as publication
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError
+from geolean.core.reservoir_r01_dose_proof import PROOF as DOSE_PROOF
 from test_reservoir_r01_request import Study
 from tools.prepare_scicert_reservoir_r01_publication import main
 
@@ -63,6 +64,19 @@ class Package:
                      "candidate": self.study.candidate, "trust_sha256": self.study.trust, "original": self.read}
         return publication.bind(raw, **{**arguments, **options})
 
+    def cli_arguments(self, archive, staged):
+        (archive / "objects").mkdir(parents=True)
+        for pin, original in self.objects.items():
+            (archive / "objects" / pin[7:]).write_bytes(original)
+        raw = canonical(self.manifest)
+        manifest = archive / publication.MANIFEST
+        manifest.write_bytes(raw)
+        args = ["--publication", str(manifest), "--publication-sha256", raw_digest(raw), "--proof-request-sha256",
+                self.manifest["proof_request_sha256"], "--trust-sha256", self.study.trust, "--proof-output", str(staged)]
+        for key, pin in self.study.candidate.items():
+            args += ["--" + key.replace("_", "-"), pin]
+        return args
+
 
 class ReservoirPublicationTests(unittest.TestCase):
     def test_closed_archive_reopens_and_keeps_unselected_original_sealed(self):
@@ -94,18 +108,8 @@ class ReservoirPublicationTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             archive = root / "archive"
-            (archive / "objects").mkdir(parents=True)
-            for pin, original in fixture.objects.items():
-                (archive / "objects" / pin[7:]).write_bytes(original)
-            raw = canonical(fixture.manifest)
-            manifest = archive / publication.MANIFEST
-            manifest.write_bytes(raw)
             staged = root / "prepared"
-            args = ["--publication", str(manifest), "--publication-sha256", raw_digest(raw), "--proof-request-sha256",
-                    fixture.manifest["proof_request_sha256"], "--trust-sha256", fixture.study.trust,
-                    "--proof-output", str(staged)]
-            for key, pin in fixture.study.candidate.items():
-                args += ["--" + key.replace("_", "-"), pin]
+            args = fixture.cli_arguments(archive, staged)
             with redirect_stdout(StringIO()):
                 self.assertEqual(main(args), 0)
             self.assertEqual((staged / "assay.json").read_bytes(), fixture.objects[fixture.manifest["original_roles"]["assay"]])
@@ -113,3 +117,23 @@ class ReservoirPublicationTests(unittest.TestCase):
             with redirect_stderr(StringIO()) as failure, self.assertRaises(SystemExit):
                 main(args)
             self.assertIn("RESERVOIR_R01_PUBLICATION_DIRECTORY", failure.getvalue())
+
+    def test_archived_cli_stages_the_dose_against_the_same_forecast(self):
+        fixture = Package()
+        roles = fixture.manifest["original_roles"]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            staged = root / "prepared"
+            args = fixture.cli_arguments(root / "archive", staged)
+            with redirect_stderr(StringIO()) as failure, self.assertRaises(SystemExit):
+                main(args + ["--thermal-report", str(root / "never-opened"), "--thermal-report-sha256", fixture.study.withheld])
+            self.assertIn("RESERVOIR_R01_PUBLICATION_THERMAL_REPORT", failure.getvalue())
+            self.assertFalse(staged.exists())
+            raw = canonical({"format": "scicert-basin-thermal-history-result/1", "request_sha256": roles["thermal_request"]})
+            report = root / "report.json"
+            report.write_bytes(raw)
+            with redirect_stdout(StringIO()):
+                self.assertEqual(main(args + ["--thermal-report", str(report), "--thermal-report-sha256", raw_digest(raw)]), 0)
+            self.assertEqual((staged / "thermal-report.json").read_bytes(), raw)
+            self.assertEqual((staged / "forecast.json").read_bytes(), fixture.objects[roles["forecast"]])
+            self.assertTrue((staged / DOSE_PROOF).is_file())
