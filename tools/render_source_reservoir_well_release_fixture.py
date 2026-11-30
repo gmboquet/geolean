@@ -55,19 +55,23 @@ def stage_fixture(directory, publication_pin, selection_pin):
 
         objects = _open_directory("objects", root)
         try:
-            return _render(objects, finite, originals, attestations, instants)
+            return render_release_sources(objects, finite, originals, attestations, instants)
         finally:
             os.close(objects)
     finally:
         os.close(root)
 
 
-def _render(objects, finite, originals, attestations, instants):
-    # Only the selected development release makes the two payloads readable.
-    # This fixture renderer has no authority or signature verification role.
+def render_release_sources(objects, finite, originals, attestations, instants, *, read_object=None,
+                           authorize_release=None):
+    # Candidate callers authorize the exact pinned release before either
+    # payload is opened. Fixture callers only stage synthetic material.
+    namespace = ("SourceReservoirDevelopmentWellInput" if authorize_release is None
+                 else "SourceReservoirCandidateWellInput")
     source = (f"import Proof\nimport {MODULE}\nset_option maxRecDepth 100000\nset_option maxHeartbeats 200000000\n"
-              "namespace SourceReservoirDevelopmentWellInput\n"
+              f"namespace {namespace}\n"
               "open GeoLean.Coupling.TimeGeologyReceiverInput (Original)\n")
+    read_object = read_object or _read
     total = 0
     staged = {}
 
@@ -79,7 +83,7 @@ def _render(objects, finite, originals, attestations, instants):
         if (ref["path"] != "objects/" + filename or ref["sha256"] != pin or type(ref["bytes"]) is not int
                 or not 0 < ref["bytes"] <= LIMITS.bytes or total + ref["bytes"] > MAX_STAGED):
             raise ValueError(f"Invalid inventory bounds for development role {role}")
-        raw = _read(objects, filename, pin, ref["bytes"])
+        raw = read_object(objects, filename, pin, ref["bytes"])
         total += len(raw)
         document = role.replace("_calibration", "Calibration") + "Document"
         source += render_document(document, raw, limits=LIMITS, source_limit=MAX_GENERATED - len(source))
@@ -102,7 +106,11 @@ def _render(objects, finite, originals, attestations, instants):
          release["forecast_attestation_sha256"], release["observation_sha256"], release["worksheet_sha256"]) !=
         ("scicert-source-reservoir-well-release/1", finite["transfer"]["request_sha256"], originals["well"],
          attestations[1], originals["observation"], originals["worksheet"])):
-        raise ValueError("Development release does not select both protected fixture payloads")
+        if authorize_release is None:
+            raise ValueError("Development release does not select both protected fixture payloads")
+        raise ValueError("Selected release does not bind both protected originals")
+    if authorize_release is not None:
+        authorize_release(well)
     for role in ("observation", "worksheet", "review"):
         stage(role)
 
@@ -118,7 +126,7 @@ def result := {MODULE}.replay {NAMESPACE}.selected selectedClock selectedRelease
 
 theorem checkedCalibratedWell : result.isSome = true := by decide +kernel
 #print axioms checkedCalibratedWell
-end SourceReservoirDevelopmentWellInput
+end {namespace}
 """
     staged["Well.lean"] = source.encode()
     return staged
