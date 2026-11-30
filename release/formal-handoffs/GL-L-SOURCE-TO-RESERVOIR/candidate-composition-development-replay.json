@@ -1,0 +1,377 @@
+{
+  "format": "geolean-source-reservoir-candidate-composition-development/1",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+  "continuation": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST-02",
+  "status": "ORIGINAL_COMPOSITION_SOURCE_IMPLEMENTED_DEVELOPMENT_REPLAYED_CANDIDATE_OPEN",
+  "closure": {
+    "selected_sources": [
+      {
+        "path": "tools/replay_scicert_source_reservoir_publication.py",
+        "bytes": 23652,
+        "sha256": "sha256:bcb0c52f8c750dbf2c24928e59bb6e5a0a71dd4df86cdf61e6e38c94cd40aeb8"
+      },
+      {
+        "path": "tools/package_source_reservoir_replay_runner.py",
+        "bytes": 1482,
+        "sha256": "sha256:dc84c46c9a578314e5ed708ab68e4a55983c41690246cc82caad940070e0bf73"
+      },
+      {
+        "path": "tools/render_source_reservoir_original_charge.py",
+        "bytes": 19953,
+        "sha256": "sha256:f50afe4ba978d6b23041f31d62fc03464dfd5619f683e9e8dcf9e5fc4ca2eabb"
+      },
+      {
+        "path": "tools/render_source_reservoir_well_release_fixture.py",
+        "bytes": 7495,
+        "sha256": "sha256:a0400d088fb86f5e24dff18d1af11b7e4c4de9aa8ea41d0f54be12bdc0b982b0"
+      }
+    ],
+    "factored_well_and_finite_checks": "22204a3dde6d11b03c6cecabcdd09d4505485c62",
+    "publication_source": "0e371a501b0839ae6610ee3f4c2857c926f3940b",
+    "prior_replay": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/well-forecast-development-replay.json",
+      "bytes": 14471,
+      "sha256": "sha256:f086ddee6c88f0df54004329fac5a2bc1a8057a74dbf4429cdc22b46ee1685eb"
+    }
+  },
+  "execution_contract": {
+    "producer_publication_task": "L-SOURCE-TO-RESERVOIR-INPUTS",
+    "handoff": "GL-L-SOURCE-TO-RESERVOIR-HANDOFF",
+    "approval_format": "geolean-source-reservoir-replay-approval/1",
+    "import_inventory_format": "geolean-source-reservoir-imports/1",
+    "local_replay_report_format": "geolean-source-reservoir-local-replay/1",
+    "approval_selection": "The independent host pins the exact canonical approval bytes after authenticating the prospective release, adopted case roots and both independent prerequisite handoffs under current trust.",
+    "layout": "Store the approval, proof-environment.json and import-inventory.json alongside publication/source-reservoir-originals.json, publication/objects, and upstream/<task>/<role> files.",
+    "approval_roles": [
+      "candidate",
+      "compiler_sha256",
+      "endpoints",
+      "format",
+      "geolean_revision",
+      "import_inventory_sha256",
+      "map_sha256",
+      "proof_environment_sha256",
+      "proof_request_sha256",
+      "publication_sha256",
+      "task_id",
+      "trust_snapshot_sha256",
+      "upstream",
+      "well_originals"
+    ],
+    "well_roles": [
+      "well",
+      "method",
+      "partition",
+      "burial_calibration",
+      "oil_calibration",
+      "gas_calibration",
+      "release",
+      "observation",
+      "worksheet",
+      "review"
+    ],
+    "endpoint_roles": [
+      "scope_sha256",
+      "result_sha256",
+      "graph_sha256",
+      "charter_sha256"
+    ],
+    "upstream_roles": [
+      "handoff_sha256",
+      "proof_root_sha256"
+    ],
+    "compiler_inventory": "Use the exact transitive GeoLean modules imported by the composed proof. For each imported module supply the original source and object digests from the independently measured environment. The installed verifier verifies the complete environment and the observed import closure.",
+    "packaging_argv": [
+      "python3",
+      "-B",
+      "tools/package_source_reservoir_replay_runner.py",
+      "--output",
+      "<runner>"
+    ],
+    "candidate_argv": [
+      "<runner>",
+      "--approval",
+      "<approved-file>",
+      "--approval-sha256",
+      "<trusted-approval-pin>",
+      "--proof-environment",
+      "<independently-selected-root>",
+      "--output-directory",
+      "<empty-directory>"
+    ],
+    "outputs": [
+      "proof.lean",
+      "proof.olean",
+      "axioms.log",
+      "report.json",
+      "statements/<claim-role>"
+    ],
+    "pinned_scope": [
+      "exact source and environment",
+      "all eight typed native endpoints",
+      "well release and adverse verdicts",
+      "independent W43/W44 original artifact identities",
+      "nine named scientific axioms reports"
+    ]
+  },
+  "development": {
+    "label": "Synthetic full manifest and distinct synthetic well. Native graph roots, adoption and custody metadata simulate the wire only. Detached markers imitate original material shape without signatory authority.",
+    "archive": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/candidate-composition-development-artifacts.tar.gz",
+      "bytes": 378687,
+      "sha256": "sha256:23ad6decfe2ba3426fd4a333090ab8dd7c6ba2aa3ad57296e85745bcb4e2c1fc"
+    },
+    "approved_subset": {
+      "path": "invocation/approval.json",
+      "bytes": 5594,
+      "sha256": "sha256:58b1ef0960e86b72af320a713c2655724b79c9e60dce7fc6285d293d11aa255d"
+    },
+    "verified_original_count": 98,
+    "stager_trace": {
+      "path": "stage.log",
+      "bytes": 156,
+      "sha256": "sha256:c057fefa2054d56cca10a389cb77916329ac05cf68b9e216a3004de8eaa2d94e"
+    },
+    "proof": {
+      "path": "artifact/Proof.lean",
+      "bytes": 1346081,
+      "sha256": "sha256:55ee9c47a145f6ef13d8644f00bb353fac97873815b3e0357f94a3f7f35f5634"
+    },
+    "object": {
+      "path": "Proof.olean",
+      "bytes": 51673272,
+      "sha256": "sha256:fa0ca1ba14147d5b59bfc061eb4bd5538067805a2ab7a5db0284c0d008784683"
+    },
+    "log": {
+      "path": "artifact/proof.log",
+      "bytes": 1671,
+      "sha256": "sha256:d66f1c1874e9aac193d16f564251a9b4e8125a2de6d888f442689298bd4bc556"
+    },
+    "audits": {
+      "SourceReservoirOriginalChargeInput.checkedOriginalCharge": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "SourceReservoirOriginalChargeInput.checkedFittedEvents": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "SourceReservoirOriginalChargeInput.checkedKineticCharge": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "SourceReservoirOriginalChargeInput.checkedInheritedMaterial": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "SourceReservoirOriginalChargeInput.checkedPresentGeometry": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "SourceReservoirOriginalChargeInput.checkedPresentRetention": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "SourceReservoirOriginalChargeInput.checkedWholeWellForecast": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "SourceReservoirCandidateWellInput.checkedCalibratedWell": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "SourceReservoirCandidateInput.checkedSourceToReservoir": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.SourceReservoirOriginalCharge.allocation_conserves": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.SourceReservoirKinetics.rounds_outward": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.TimeGeologyMaterialLaw.inherited_exact": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.TimeGeologyMaterialLaw.continuation_exact": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Coupling.SourceReservoirPresent.component_conserves": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      }
+    },
+    "scope": {
+      "candidate": {
+        "build_digest": "sha256:23631af0ddce68db8d2aa93e59e50def904207cc54f56b1c5203ffc7b22936e3",
+        "registry_digest": "sha256:187afa750d12b2fefe8188ca81ef468363ceb8e52d98c842fe684b7f2739d588",
+        "source_digest": "sha256:d28dda1aeac45eaa3679bb1dbd593369f4f26bc90aa8a74b9b706bce02531f90"
+      },
+      "conditional_link_status": "REJECTED",
+      "endpoints": {
+        "PILOT-CARBON-R04-NATIVE": {
+          "charter_sha256": "sha256:913264272b3a937acd80532d04fefef971196f728ba644b62470660a48559a9b",
+          "graph_sha256": "sha256:4fdb254313410cc6bd4db3e19e340c2001823abba721d1d4e927788bffd7184e",
+          "result_sha256": "sha256:25ba69b169ca37c0bfbbb06cdc69ffdd869de8dd474d0a335a764db275aaffac",
+          "scope_sha256": "sha256:6b056cc111025fed0c881b972998f7bf86f6a61b2935415d62528684c492c92d"
+        },
+        "PILOT-OIL-R02-NATIVE": {
+          "charter_sha256": "sha256:acd85781ff417729d8d89dfc58c05f47f3c26a326e60fe821f898e57dca4e6df",
+          "graph_sha256": "sha256:5709856f3cee0ab804cb123962adb517d62b0f2c626165830c120875b6ec026f",
+          "result_sha256": "sha256:c67b0c7b9edf5af3eeb9116b435b037c16879ed624c929af8b00e3c8a78475ff",
+          "scope_sha256": "sha256:5a184d622fa8841d0dbef8c768788e2b79380162395ce70b2de6a44b78597e6e"
+        },
+        "PILOT-ONESTRATA-R04-NATIVE": {
+          "charter_sha256": "sha256:659a7023011e1e88ccc5d0cb2a2b5e60c2bfd7273eb4a03532353fae6e616883",
+          "graph_sha256": "sha256:5c6bd72fa361f54ff5d337c50b82a5c23bb0993771bd5e10b28b9e8e78c01e1e",
+          "result_sha256": "sha256:acf9226075876ad80ea534e3dd922ed56d14182ae4f2b4ae500b7edcd5c5671e",
+          "scope_sha256": "sha256:64dae6ea8f57de0f944048dc51c340002473c3fd3f660412e167f0dfa3677bdb"
+        },
+        "PILOT-RESERVOIR_FORMATION-R01-NATIVE": {
+          "charter_sha256": "sha256:a0fbb0a294178d60d37b0f75350c5eb7ee6f8fdda4959cfc8afd7af9c253b382",
+          "graph_sha256": "sha256:6b0d4bf366c475f42cb608557af484904ea5c310e58f26670bfb0d6a5d1317b1",
+          "result_sha256": "sha256:19ef52ddb64bc68620226ea0012b9aeeb630e0396321846893aa8c1267ee7ecd",
+          "scope_sha256": "sha256:fd7eb2d90f9492eb56e775b13bb556ff29f695bca8e57f9991f8826d4bfc4f0d"
+        },
+        "PILOT-RESERVOIR_FORMATION-R02-NATIVE": {
+          "charter_sha256": "sha256:a0fbb0a294178d60d37b0f75350c5eb7ee6f8fdda4959cfc8afd7af9c253b382",
+          "graph_sha256": "sha256:396329f52bcdaf9cf3895856ffe0f848c449d096d134359aaddb3f25a726da0a",
+          "result_sha256": "sha256:2d49891cfdb7b6f69ca481a944cb026cad41d4f8de5a00ae8692576db0f8b7c4",
+          "scope_sha256": "sha256:3d67d6b2fe78ff0a117f8b3f2405c8180cee1156e921f8ab442ecfeb1309845e"
+        },
+        "PILOT-RESERVOIR_FORMATION-R03-NATIVE": {
+          "charter_sha256": "sha256:a0fbb0a294178d60d37b0f75350c5eb7ee6f8fdda4959cfc8afd7af9c253b382",
+          "graph_sha256": "sha256:5ebd2740f5aa8698b6cfe1e069f1a5dbd704f248acfe938b6965575a87ae5d3f",
+          "result_sha256": "sha256:9c13e99de4329dd5b8f3044e9dd997d529d5d5611d953345022e0bba9f3c647b",
+          "scope_sha256": "sha256:da48b8f1f9e7e8a9ac23e2604d3295190f19a456467607e562297916cf550d1b"
+        },
+        "PILOT-RESERVOIR_FORMATION-R04-NATIVE": {
+          "charter_sha256": "sha256:a0fbb0a294178d60d37b0f75350c5eb7ee6f8fdda4959cfc8afd7af9c253b382",
+          "graph_sha256": "sha256:d583de1e547bb71c0979307ded91ead945831f19350502255c2cc3c7538fcc11",
+          "result_sha256": "sha256:9aa6cf3a4f2d428412826e8d0fc5672c12c21f17e410ca973a2cb34491ea2064",
+          "scope_sha256": "sha256:3126eb67533ae3be26a90f82ace5710d221cc8390b6fede4bfa0fd2b49bb43b8"
+        },
+        "PILOT-RIVER_FORMATION-R02-NATIVE": {
+          "charter_sha256": "sha256:ac7a9bb7e3f18c6b5b11a5a576dece16d3fc2b2ec77239538edff728abe9e7e5",
+          "graph_sha256": "sha256:a6baaf80613c8ebd284c6a71811fd2e4c67ac9d9e2beb16b5b2ff70b44033127",
+          "result_sha256": "sha256:486cfe1177c7c031167b3f4a60ff1906f5ee210f65f7fd619ea1d548ac58556b",
+          "scope_sha256": "sha256:bbe3713c9e4c42fa9ed05cd901d3c23aca79618e0ed0de6204df3b5e256db5b4"
+        }
+      },
+      "map_sha256": "sha256:9325c89611ca95c886808ce605dfee81273ac33de7335725381b46a87804642b",
+      "proof_request_sha256": "sha256:bdc876bf695957dbcaf6b980acb14298f8ee1d4c31fa120736bcd47d52145332",
+      "publication_sha256": "sha256:3577b305a08fe31994ac894fe4e2481dbcfec05b146a123cbc498fa1de400bea",
+      "source_revision": "0e371a501b0839ae6610ee3f4c2857c926f3940b",
+      "transfer_request_sha256": "sha256:c0516769ffcf740a4e22393fefc5858934d92cc7d7c64f3a6572281ff77634b1",
+      "transfer_result_sha256": "sha256:27478f67e21e947c9cf7b7510df388a8e8319d8d3ad6c6f29f7d8f21e9fcb980",
+      "trust_snapshot_sha256": "sha256:f2665b07dc5eb24738bdbb83fce9b46fc8df0e079938c6271234e7e5c7a0adec",
+      "well_decisions": {
+        "burial_m": "OUTSIDE_TOLERANCE",
+        "gas_kg_c": "WITHIN_TOLERANCE",
+        "oil_kg_c": "WITHIN_TOLERANCE"
+      },
+      "well_release_sha256": "sha256:c948db00c2e903e595332853c48c9720a631c2b8345c87ad0edbdc2127d99940",
+      "well_review_sha256": "sha256:ccd7b36314e7df7de36d6354208b3f542c8343a4d2596800c63403a579aac291"
+    },
+    "environment": {
+      "compiler": {
+        "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+        "bytes": 49968,
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "lake_manifest": {
+        "path": "lake-manifest.json",
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      }
+    },
+    "runner": {
+      "path": "runner.pyz",
+      "bytes": 126880,
+      "sha256": "sha256:d2be433ed5309254e862c101dd0c26deca7cc043b2d28d89fac32393481c6e29"
+    },
+    "reproduce": "Extract the archive, call prepare_candidate with the selected synthetic approval from invocation/approval.json, and check the retained Proof.lean under the measured local dependencies. The development run composes the proof without substituting for the independent installed environment gate."
+  },
+  "remaining": {
+    "validate": "L-SOURCE-TO-RESERVOIR-RUN",
+    "intake": "GEOLEAN-IN-L-SOURCE-TO-RESERVOIR",
+    "evidence": "Actual adopted native publication, signed W43/W44 handoffs, current authenticated well selection, installed proof environment, and independent review and witnesses of the exact replay artifact.",
+    "genuine_heldout_read": false,
+    "candidate_exit_established": false
+  }
+}

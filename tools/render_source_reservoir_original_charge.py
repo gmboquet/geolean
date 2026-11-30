@@ -64,7 +64,7 @@ def _published_roster(manifest, request, mapping, full):
 
 
 def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_events, kinetics, inherited_material,
-               present_retention, well_forecast):
+               present_retention, well_forecast, read_object):
     full = manifest_name == PUBLISHED
     if (manifest["format"], manifest["status"]) != PROFILES[manifest_name] or manifest["link_id"] != LINK:
         raise ValueError("Unexpected Source-to-Reservoir publication profile")
@@ -111,7 +111,7 @@ def _originals(manifest, manifest_name, publication_pin, objects, *, fitted_even
             if (ref["path"] != "objects/" + name or ref["sha256"] != pin or type(ref["bytes"]) is not int
                     or not 0 < ref["bytes"] <= LIMITS.bytes or total + ref["bytes"] > MAX_STAGED):
                 raise ValueError("Original differs from the selected publication inventory")
-            opened[pin] = _read(objects, name, pin, ref["bytes"])
+            opened[pin] = read_object(objects, name, pin, ref["bytes"])
             total += ref["bytes"]
         return opened[pin]
 
@@ -306,7 +306,8 @@ theorem checkedWholeWellForecast : wellForecast.isSome = true := by decide +kern
 
 
 def select_replay_files(directory, manifest_name, publication_pin, *, fitted_events=False, kinetics=False,
-                        inherited_material=False, present_retention=False, well_forecast=False):
+                        inherited_material=False, present_retention=False, well_forecast=False,
+                        read_object=None):
     if manifest_name not in PROFILES:
         raise ValueError("Unknown Source-to-Reservoir manifest name")
     root = _open_directory(directory)
@@ -320,7 +321,7 @@ def select_replay_files(directory, manifest_name, publication_pin, *, fitted_eve
             return _originals(manifest, manifest_name, publication_pin, objects,
                               fitted_events=fitted_events or selected_kinetics, kinetics=selected_kinetics,
                               inherited_material=selected_material, present_retention=selected_present,
-                              well_forecast=well_forecast)
+                              well_forecast=well_forecast, read_object=read_object or _read)
         finally:
             os.close(objects)
     finally:
