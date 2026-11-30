@@ -1,0 +1,156 @@
+{
+  "format": "geolean-gc038-conservative-realization-audit/1",
+  "task": "GL-W52-LANG01-HANDOFF",
+  "status": "SCOPED_DEVELOPMENT_PROOF_KERNEL_CHECKED",
+  "previous": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/catchment-transit-realization-audit.json",
+    "bytes": 2389,
+    "sha256": "sha256:b26aaf23d5079c14ce3054511be9074a8ba788028cad8d54baf199e2ddcd0e4f"
+  },
+  "original_binding_evidence": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/catchment-transit-development-replay.json",
+    "bytes": 18536,
+    "sha256": "sha256:376855f100ebf8aff4cb57b2a07c19530114719caf4243375a8673b4602abaa2"
+  },
+  "registered_development_original": {
+    "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec155-wet-separate-tracer-and-age-distinguish-pathways.inputs.json",
+    "bytes": 39643,
+    "sha256": "sha256:cd971f2865345744d7b72f26b5eb17d4b6570fc680dd2273a52beea84f3569f6",
+    "selector": "/"
+  },
+  "source": {
+    "path": "lean/GeoLean/Language/V1/CatchmentTransitOriginals.lean",
+    "bytes": 28327,
+    "sha256": "sha256:2a57e40f31f7dc899eb925c38c8f9aa935a59bee3d6c3bc4576e6c17818f7336"
+  },
+  "fixture": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/fixtures/CatchmentWetConservativeRealization.lean",
+    "bytes": 2458,
+    "sha256": "sha256:7faeaf4dcef98949b0012726683c1658188d6ca5da5abaad23614f2eb283b0a1"
+  },
+  "compiler": {
+    "path": "toolchain/bin/lean",
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "selected_local_environment_manifest": {
+      "path": "manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "direct_import_objects": [
+    {
+      "path": "Init.olean",
+      "bytes": 23648,
+      "sha256": "sha256:1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640"
+    },
+    {
+      "path": "GeoLean/Language/V1/CatchmentBudgetOriginals.olean",
+      "bytes": 1376040,
+      "sha256": "sha256:b7da334fbb1afc8214c2438c4c1630f48f130a76fa7d757cdf5c1b3016313d06"
+    },
+    {
+      "path": "GeoLean/Validation/SharedSystematicConsistency.olean",
+      "bytes": 250008,
+      "sha256": "sha256:32ad14481cc921fdd1aa5df60e12b5c0bb9f740c9ca38e7c939c385259c78048"
+    },
+    {
+      "path": "Mathlib/Tactic/Ring.olean",
+      "bytes": 33704,
+      "sha256": "sha256:93cae5174a2f089f455b0a13e5bf7389e086200ce79550f9aa56e6e1639ad234"
+    }
+  ],
+  "commands": [
+    [
+      "lean",
+      "-o",
+      "CatchmentTransitOriginals.olean",
+      "lean/GeoLean/Language/V1/CatchmentTransitOriginals.lean"
+    ],
+    [
+      "lean",
+      "-o",
+      "CatchmentWetConservativeRealization.olean",
+      "release/formal-handoffs/GL-W52-LANG01/fixtures/CatchmentWetConservativeRealization.lean"
+    ]
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "named_axioms": {
+    "GeoLean.Language.V1.CatchmentTransitOriginals.heldSupport_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Language.V1.CatchmentTransitOriginals.tracerRealization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Language.V1.CatchmentTransitOriginals.heldSupport_realization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Language.V1.CatchmentTransitOriginals.heldSupport_conservativeRealization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.Language.V1.CatchmentTransitOriginals.meanAgeSupport_encloses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CatchmentWetConservativeRealization.retainedWet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CatchmentWetConservativeRealization.conservativeOutlet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CatchmentWetConservativeRealization.meanAgeWindow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/catchment-transit-conservative-realization.tar.gz",
+    "bytes": 725727,
+    "sha256": "sha256:4f514ea120bfe9651ee9852b5df01671e2a92fe897098e932e4f4168246272dc"
+  },
+  "members": [
+    {
+      "path": "CatchmentTransitOriginals.olean",
+      "bytes": 2357688,
+      "sha256": "sha256:53bf4dd2bb1581330099c5db60144e8154d145f7b87fd0d2a73c47460cea8c10"
+    },
+    {
+      "path": "CatchmentWetConservativeRealization.olean",
+      "bytes": 171312,
+      "sha256": "sha256:5e5f8fb6e6a20522c66dd264af9669c575b806c558057433a2afb609e4b2d841"
+    },
+    {
+      "path": "fixture-axioms.log",
+      "bytes": 336,
+      "sha256": "sha256:328d5365ec1b33828ad7e23382148795f5c6b6f5fb71edd0762275a059c4885a"
+    },
+    {
+      "path": "method-axioms.log",
+      "bytes": 673,
+      "sha256": "sha256:5673ac100319adbd5aea045efc85fc470e4552791566679234974b27036cbf0b"
+    }
+  ],
+  "scope": [
+    "Any retained fraction in the admitted interval yields a conservative two-path water partition and tracer mixture under the ordered rectangular concentration bands and positive outlet discharge. The separate held age condition constrains that same fraction.",
+    "For ordered, disjoint path age bands, the report encloses the mean age at that fraction. The pinned wet fixture has a conserved outlet of 20 cubic metres, retained fractions between 2/3 and 7/10, and a filed mean age interval of 9/2 to 12 seconds."
+  ],
+  "remaining": "The installed study and independent evidence of conservative transport, path model adequacy, reference lineage, and compatible current candidate originals remain open for the formal handoff."
+}

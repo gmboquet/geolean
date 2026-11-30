@@ -182,6 +182,33 @@ theorem heldSupport_realization_iff (support old young measured : Band) (age : O
     nonnegative atMostOne]
   rfl
 
+/-- The same retained fraction realizes the held tracer band with nonnegative
+path volumes and conservative tracer mass. The age constraint still applies
+to that fraction. The underlying path and measurement premises are explicit. -/
+theorem heldSupport_conservativeRealization (support old young measured : Band) (age : Option Band)
+    (fraction discharge : ℝ) (oldOrdered : old.1 ≤ old.2) (youngOrdered : young.1 ≤ young.2)
+    (measuredOrdered : measured.1 ≤ measured.2) (nonnegative : 0 ≤ fraction) (atMostOne : fraction ≤ 1)
+    (positiveDischarge : 0 < discharge)
+    (retained : match heldSupport support old young (some measured) age with
+      | some band => fraction ∈ realBand band | none => False) :
+    ∃ older ∈ realBand old, ∃ younger ∈ realBand young,
+      let oldWater := discharge * (1 - fraction)
+      let youngWater := discharge * fraction
+      0 ≤ oldWater ∧ 0 ≤ youngWater ∧ oldWater + youngWater = discharge ∧
+      (older * oldWater + younger * youngWater) / discharge ∈ realBand measured ∧
+      (match age with | some band => fraction ∈ realBand band | none => True) := by
+  rcases (heldSupport_realization_iff support old young measured age fraction
+    oldOrdered youngOrdered measuredOrdered nonnegative atMostOne).mp retained with
+    ⟨_, ⟨older, oldBand, younger, youngBand, tracer⟩, ageReadout⟩
+  have mass : older * (discharge * (1 - fraction)) + younger * (discharge * fraction) =
+      blend older younger fraction * discharge := by unfold blend; ring
+  refine ⟨older, oldBand, younger, youngBand,
+    mul_nonneg positiveDischarge.le (sub_nonneg.mpr atMostOne),
+    mul_nonneg positiveDischarge.le nonnegative, by ring, ?_, ?_⟩
+  · rw [mass, mul_div_cancel_right₀ _ positiveDischarge.ne']
+    exact tracer
+  · cases age <;> exact ageReadout
+
 private def enumOf (shape : String) (cases : List String) (value : Value) : Option String := do
   let (name, []) ← variant? shape value | none
   guard (name ∈ cases)
@@ -350,13 +377,37 @@ structure Comparison where
 
 private def mix (old young fraction : ℚ) : ℚ := old + (young - old) * fraction
 
+def meanAgeSupport (old young fraction : Band) : Band :=
+  (mix old.1 young.1 fraction.2, mix old.2 young.2 fraction.1)
+
+private theorem blend_decreases {old young first last : ℝ} (ageOrder : young ≤ old)
+    (fractionOrder : first ≤ last) : blend old young last ≤ blend old young first := by
+  exact add_le_add_left (mul_le_mul_of_nonpos_left fractionOrder (sub_nonpos.mpr ageOrder)) _
+
+/-- Each physically admitted age pair has its mean in the reported interval
+using the very same young fraction as the tracer and water balance. -/
+theorem meanAgeSupport_encloses (old young fraction : Band) (older younger share : ℝ)
+    (olderIn : older ∈ realBand old) (youngerIn : younger ∈ realBand young)
+    (shareIn : share ∈ realBand fraction) (nonnegative : 0 ≤ share) (atMostOne : share ≤ 1)
+    (youngBeforeOld : young.2 ≤ old.1) : blend older younger share ∈ realBand (meanAgeSupport old young fraction) := by
+  have leftOrder : (young.1 : ℝ) ≤ old.1 :=
+    (youngerIn.1.trans youngerIn.2).trans (by exact_mod_cast youngBeforeOld)
+  have rightOrder : (young.2 : ℝ) ≤ old.2 :=
+    (by exact_mod_cast youngBeforeOld : (young.2 : ℝ) ≤ old.1).trans (olderIn.1.trans olderIn.2)
+  have lower := (blend_decreases leftOrder shareIn.2).trans
+    (blend_monotone olderIn.1 youngerIn.1 nonnegative atMostOne)
+  have upper := (blend_monotone olderIn.2 youngerIn.2 nonnegative atMostOne).trans
+    (blend_decreases rightOrder shareIn.1)
+  simpa only [realBand, Set.mem_Icc, meanAgeSupport, mix, Rat.cast_add, Rat.cast_sub, Rat.cast_mul, blend]
+    using And.intro lower upper
+
 private def compareIssue (target : Target) (inputs : TracerInputs) (claim : Issue)
     (tracer age : Option Band) : Comparison :=
   let f := claim.youngFraction
   let lo := min (mix inputs.old.1 inputs.young.1 f.1) (mix inputs.old.1 inputs.young.1 f.2)
   let hi := max (mix inputs.old.2 inputs.young.2 f.1) (mix inputs.old.2 inputs.young.2 f.2)
   ⟨f, (1 - f.2, 1 - f.1),
-    (mix target.old.ages.1 target.young.ages.1 f.2, mix target.old.ages.2 target.young.ages.2 f.1),
+    meanAgeSupport target.old.ages target.young.ages f,
     (lo, hi), (claim.water * lo, claim.water * hi), heldSupport f inputs.old inputs.young tracer age⟩
 
 inductive Outcome where
@@ -468,5 +519,7 @@ def agrees (original expected : Value) : Bool :=
 #print axioms heldSupport_exact
 #print axioms tracerRealization_iff
 #print axioms heldSupport_realization_iff
+#print axioms heldSupport_conservativeRealization
+#print axioms meanAgeSupport_encloses
 
 end GeoLean.Language.V1.CatchmentTransitOriginals
