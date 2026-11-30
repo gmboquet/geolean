@@ -1,0 +1,476 @@
+{
+  "format": "geolean-time-geology-material-law-development/1",
+  "task": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+  "continuation": "GL-L-TIME-GEOLOGY-BIND-REQUEST-02",
+  "status": "DEVELOPMENT_MATERIAL_LAWS_REPLAYED_CANDIDATE_OPEN",
+  "source": {
+    "path": "lean/GeoLean/Coupling/TimeGeologyMaterialLaw.lean",
+    "bytes": 8838,
+    "sha256": "sha256:57b93536fddb3f95531b3096eb0543c216a150d8e2752e02a10a092f14717ee5"
+  },
+  "renderer": {
+    "path": "tools/render_time_geology_material_law.py",
+    "bytes": 4316,
+    "sha256": "sha256:3d1909fd9eb804832d67f681d0f86a51af01f6a5aa939c518b74a5e1c871ec59"
+  },
+  "receiver_method_revision": "ff1c8f6dff608edbf75727db0cd697f5e0e26dd6",
+  "scicert_publication_source_revision": "de91690adc200bad30136469bb475e526024a7bc",
+  "environment": {
+    "compiler": {
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_git": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "bytes": 3530,
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "artifacts": {
+    "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/material-law-development-artifacts.tar.gz",
+    "bytes": 284591,
+    "sha256": "sha256:febd9e49c45d2ab3dddf2a52457a7a430e51d41d515b0dd6bba69b1237072fc7",
+    "members": {
+      "GeoLean/Coupling/TimeGeologyMaterialLaw.olean": {
+        "bytes": 552912,
+        "sha256": "sha256:4424482493e3c2b9fa4dfc18788b114e3dc4323ecb76b8ff80a2bb93f743700e"
+      },
+      "positive/publication/objects/03bf8eea0e2ccd60b09ee55d19f7d28f012ea72ae6fbb1b80322db3bc1f7581e": {
+        "bytes": 589,
+        "sha256": "sha256:03bf8eea0e2ccd60b09ee55d19f7d28f012ea72ae6fbb1b80322db3bc1f7581e"
+      },
+      "positive/publication/objects/0496a4bcba08bb1ab6a8a64982347d4b793a8c4e58a66cbe9df91fa6e1d9c81b": {
+        "bytes": 1682,
+        "sha256": "sha256:0496a4bcba08bb1ab6a8a64982347d4b793a8c4e58a66cbe9df91fa6e1d9c81b"
+      },
+      "positive/publication/objects/05bc853ae897fca5501f4603ef07a257a21a8f1723f73d87bef56cc49850c889": {
+        "bytes": 2534,
+        "sha256": "sha256:05bc853ae897fca5501f4603ef07a257a21a8f1723f73d87bef56cc49850c889"
+      },
+      "positive/publication/objects/12a855fdc9b3197c9c8258aeecb1b98ab995385d762259378c276ef4313d5c63": {
+        "bytes": 1048,
+        "sha256": "sha256:12a855fdc9b3197c9c8258aeecb1b98ab995385d762259378c276ef4313d5c63"
+      },
+      "positive/publication/objects/15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891": {
+        "bytes": 6851,
+        "sha256": "sha256:15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891"
+      },
+      "positive/publication/objects/3c088e0cfa2af06a7345c22544fcc99727f3004ef3e495d634b4506b1d69356d": {
+        "bytes": 1679,
+        "sha256": "sha256:3c088e0cfa2af06a7345c22544fcc99727f3004ef3e495d634b4506b1d69356d"
+      },
+      "positive/publication/objects/4823de0789d3a09bb30e86f35c146298e13d8fc5a2784cf57528db907a6add9d": {
+        "bytes": 98,
+        "sha256": "sha256:4823de0789d3a09bb30e86f35c146298e13d8fc5a2784cf57528db907a6add9d"
+      },
+      "positive/publication/objects/4b8813d00c0591c22d4b5be0b35133b8e5e328fc735926caa0a0a8a7edca3963": {
+        "bytes": 1702,
+        "sha256": "sha256:4b8813d00c0591c22d4b5be0b35133b8e5e328fc735926caa0a0a8a7edca3963"
+      },
+      "positive/publication/objects/4d7f2092d51cc2c5990adaabb7acd11092da7bbfef75f86b2b8ac54b85aaed8e": {
+        "bytes": 1718,
+        "sha256": "sha256:4d7f2092d51cc2c5990adaabb7acd11092da7bbfef75f86b2b8ac54b85aaed8e"
+      },
+      "positive/publication/objects/4ef6cd69bc77fe69980e90da05de9956ed94eb7365d8b70c5e223da8f7b203cc": {
+        "bytes": 603,
+        "sha256": "sha256:4ef6cd69bc77fe69980e90da05de9956ed94eb7365d8b70c5e223da8f7b203cc"
+      },
+      "positive/publication/objects/52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4": {
+        "bytes": 12223,
+        "sha256": "sha256:52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4"
+      },
+      "positive/publication/objects/66f1932b8c3fc8a6437686f9c1c12ac84417cd438288a1489af00306b5c8fb3a": {
+        "bytes": 97,
+        "sha256": "sha256:66f1932b8c3fc8a6437686f9c1c12ac84417cd438288a1489af00306b5c8fb3a"
+      },
+      "positive/publication/objects/68503450a96a400141dac37f844c22de0d03da523f536c0bb56f327531895e9f": {
+        "bytes": 2536,
+        "sha256": "sha256:68503450a96a400141dac37f844c22de0d03da523f536c0bb56f327531895e9f"
+      },
+      "positive/publication/objects/6ecf1e7cb694a6f9fa505c4d7d3a5d8472865fe68d6413d1381c9849c80a0c14": {
+        "bytes": 2128,
+        "sha256": "sha256:6ecf1e7cb694a6f9fa505c4d7d3a5d8472865fe68d6413d1381c9849c80a0c14"
+      },
+      "positive/publication/objects/747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1": {
+        "bytes": 84,
+        "sha256": "sha256:747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1"
+      },
+      "positive/publication/objects/95d2975970d88ba9ef22933eac8f4ed3c7c7e73c394de773603793ddb5eca70e": {
+        "bytes": 1703,
+        "sha256": "sha256:95d2975970d88ba9ef22933eac8f4ed3c7c7e73c394de773603793ddb5eca70e"
+      },
+      "positive/publication/objects/a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb": {
+        "bytes": 113,
+        "sha256": "sha256:a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb"
+      },
+      "positive/publication/objects/aff0a502715c32ca8b15cc9d73d26f46e06985ceb3f2cf111746f40b1a8c53d8": {
+        "bytes": 2540,
+        "sha256": "sha256:aff0a502715c32ca8b15cc9d73d26f46e06985ceb3f2cf111746f40b1a8c53d8"
+      },
+      "positive/publication/objects/b8dee49c40b7bad06e0b965be8fe8dc4539376b5cd6779c555b0ad476fe22010": {
+        "bytes": 798,
+        "sha256": "sha256:b8dee49c40b7bad06e0b965be8fe8dc4539376b5cd6779c555b0ad476fe22010"
+      },
+      "positive/publication/objects/c09c39e402f436f028292142436ecfb8268eb346f77a167aa4a323adcf18ad37": {
+        "bytes": 2538,
+        "sha256": "sha256:c09c39e402f436f028292142436ecfb8268eb346f77a167aa4a323adcf18ad37"
+      },
+      "positive/publication/objects/e2d3b6e8ab7cf0bad485839ae525751605c9c365fa50da9210f476378e8b440a": {
+        "bytes": 1721,
+        "sha256": "sha256:e2d3b6e8ab7cf0bad485839ae525751605c9c365fa50da9210f476378e8b440a"
+      },
+      "positive/publication/objects/e763e439409b6704001dc244c204bc53796faec2d0bc47df0089d079a25e3b1b": {
+        "bytes": 1700,
+        "sha256": "sha256:e763e439409b6704001dc244c204bc53796faec2d0bc47df0089d079a25e3b1b"
+      },
+      "positive/publication/objects/e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991": {
+        "bytes": 114,
+        "sha256": "sha256:e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991"
+      },
+      "positive/publication/objects/e97161bd0a4c0438e4569b8d9ded8aa3c0ecd6328782b276b43e1791723d267d": {
+        "bytes": 1705,
+        "sha256": "sha256:e97161bd0a4c0438e4569b8d9ded8aa3c0ecd6328782b276b43e1791723d267d"
+      },
+      "positive/publication/time-geology-originals.json": {
+        "bytes": 12135,
+        "sha256": "sha256:b9e1e7d64bb120cba132835984ba6788a01ef67c40b53284de35c7205f9981ad"
+      },
+      "positive/Proof.lean": {
+        "bytes": 285089,
+        "sha256": "sha256:6f06094f7e441d1b2d272a36a0ee244a2aeb39f573ec41365eec6be58af5bf6b"
+      },
+      "positive/proof.log": {
+        "bytes": 791,
+        "sha256": "sha256:45c1312e744ab0f68cf7f51720848c2762e0ee38424a094cd95c8ad61b0c92c9"
+      },
+      "common-carbon/publication/objects/036ff8bbdbe597f200d32334dfd9f8242707a9595567a064f566661dbac349c6": {
+        "bytes": 1048,
+        "sha256": "sha256:036ff8bbdbe597f200d32334dfd9f8242707a9595567a064f566661dbac349c6"
+      },
+      "common-carbon/publication/objects/03bf8eea0e2ccd60b09ee55d19f7d28f012ea72ae6fbb1b80322db3bc1f7581e": {
+        "bytes": 589,
+        "sha256": "sha256:03bf8eea0e2ccd60b09ee55d19f7d28f012ea72ae6fbb1b80322db3bc1f7581e"
+      },
+      "common-carbon/publication/objects/05bc853ae897fca5501f4603ef07a257a21a8f1723f73d87bef56cc49850c889": {
+        "bytes": 2534,
+        "sha256": "sha256:05bc853ae897fca5501f4603ef07a257a21a8f1723f73d87bef56cc49850c889"
+      },
+      "common-carbon/publication/objects/15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891": {
+        "bytes": 6851,
+        "sha256": "sha256:15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891"
+      },
+      "common-carbon/publication/objects/2cade34d5584641f347eafe1bc379cb34a6b2bfde066f4a77d19b15a8f6662bf": {
+        "bytes": 1682,
+        "sha256": "sha256:2cade34d5584641f347eafe1bc379cb34a6b2bfde066f4a77d19b15a8f6662bf"
+      },
+      "common-carbon/publication/objects/3c088e0cfa2af06a7345c22544fcc99727f3004ef3e495d634b4506b1d69356d": {
+        "bytes": 1679,
+        "sha256": "sha256:3c088e0cfa2af06a7345c22544fcc99727f3004ef3e495d634b4506b1d69356d"
+      },
+      "common-carbon/publication/objects/4823de0789d3a09bb30e86f35c146298e13d8fc5a2784cf57528db907a6add9d": {
+        "bytes": 98,
+        "sha256": "sha256:4823de0789d3a09bb30e86f35c146298e13d8fc5a2784cf57528db907a6add9d"
+      },
+      "common-carbon/publication/objects/4b8813d00c0591c22d4b5be0b35133b8e5e328fc735926caa0a0a8a7edca3963": {
+        "bytes": 1702,
+        "sha256": "sha256:4b8813d00c0591c22d4b5be0b35133b8e5e328fc735926caa0a0a8a7edca3963"
+      },
+      "common-carbon/publication/objects/4d7f2092d51cc2c5990adaabb7acd11092da7bbfef75f86b2b8ac54b85aaed8e": {
+        "bytes": 1718,
+        "sha256": "sha256:4d7f2092d51cc2c5990adaabb7acd11092da7bbfef75f86b2b8ac54b85aaed8e"
+      },
+      "common-carbon/publication/objects/4ef6cd69bc77fe69980e90da05de9956ed94eb7365d8b70c5e223da8f7b203cc": {
+        "bytes": 603,
+        "sha256": "sha256:4ef6cd69bc77fe69980e90da05de9956ed94eb7365d8b70c5e223da8f7b203cc"
+      },
+      "common-carbon/publication/objects/52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4": {
+        "bytes": 12223,
+        "sha256": "sha256:52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4"
+      },
+      "common-carbon/publication/objects/525b0d5d039b5da8165bc4f15d51dd95d99e0fdc1b2d74363c79810ff92362ce": {
+        "bytes": 2538,
+        "sha256": "sha256:525b0d5d039b5da8165bc4f15d51dd95d99e0fdc1b2d74363c79810ff92362ce"
+      },
+      "common-carbon/publication/objects/66f1932b8c3fc8a6437686f9c1c12ac84417cd438288a1489af00306b5c8fb3a": {
+        "bytes": 97,
+        "sha256": "sha256:66f1932b8c3fc8a6437686f9c1c12ac84417cd438288a1489af00306b5c8fb3a"
+      },
+      "common-carbon/publication/objects/68503450a96a400141dac37f844c22de0d03da523f536c0bb56f327531895e9f": {
+        "bytes": 2536,
+        "sha256": "sha256:68503450a96a400141dac37f844c22de0d03da523f536c0bb56f327531895e9f"
+      },
+      "common-carbon/publication/objects/747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1": {
+        "bytes": 84,
+        "sha256": "sha256:747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1"
+      },
+      "common-carbon/publication/objects/7be97073e2101f304aead42db42e5be7081ccd881ac913ca50d529588e1c5777": {
+        "bytes": 1705,
+        "sha256": "sha256:7be97073e2101f304aead42db42e5be7081ccd881ac913ca50d529588e1c5777"
+      },
+      "common-carbon/publication/objects/9a69f4901e1e4b10f201a8da0e2ad2e8f69e239ce8c31630789d87a5c4eb6f3a": {
+        "bytes": 1721,
+        "sha256": "sha256:9a69f4901e1e4b10f201a8da0e2ad2e8f69e239ce8c31630789d87a5c4eb6f3a"
+      },
+      "common-carbon/publication/objects/a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb": {
+        "bytes": 113,
+        "sha256": "sha256:a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb"
+      },
+      "common-carbon/publication/objects/b8dee49c40b7bad06e0b965be8fe8dc4539376b5cd6779c555b0ad476fe22010": {
+        "bytes": 798,
+        "sha256": "sha256:b8dee49c40b7bad06e0b965be8fe8dc4539376b5cd6779c555b0ad476fe22010"
+      },
+      "common-carbon/publication/objects/c5689531eacafac1506a090c4fbbda397b9f737e1f5ea8509ae9f285b58fc068": {
+        "bytes": 1703,
+        "sha256": "sha256:c5689531eacafac1506a090c4fbbda397b9f737e1f5ea8509ae9f285b58fc068"
+      },
+      "common-carbon/publication/objects/d774bf8ebc8696d03700cbe40cc29e31affb578760a74bc2692c0f7db4e2fea9": {
+        "bytes": 2540,
+        "sha256": "sha256:d774bf8ebc8696d03700cbe40cc29e31affb578760a74bc2692c0f7db4e2fea9"
+      },
+      "common-carbon/publication/objects/e763e439409b6704001dc244c204bc53796faec2d0bc47df0089d079a25e3b1b": {
+        "bytes": 1700,
+        "sha256": "sha256:e763e439409b6704001dc244c204bc53796faec2d0bc47df0089d079a25e3b1b"
+      },
+      "common-carbon/publication/objects/e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991": {
+        "bytes": 114,
+        "sha256": "sha256:e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991"
+      },
+      "common-carbon/publication/objects/f6b1d9f21adf08e8ec0fde97d49db37dd6cc213558d196f4757a8d1d1af7a021": {
+        "bytes": 2128,
+        "sha256": "sha256:f6b1d9f21adf08e8ec0fde97d49db37dd6cc213558d196f4757a8d1d1af7a021"
+      },
+      "common-carbon/publication/time-geology-originals.json": {
+        "bytes": 12135,
+        "sha256": "sha256:1e8803669d6bdc75356e6c7876eb2f09e1f94edb393f083edd71ed0ce8f8e00d"
+      },
+      "common-carbon/Proof.lean": {
+        "bytes": 285635,
+        "sha256": "sha256:8af9007dd95b999a7491634c6a18385d70e580319b6d1cad5ec3707b61c58a63"
+      },
+      "common-carbon/proof.log": {
+        "bytes": 798,
+        "sha256": "sha256:6110aa117e6fd797673f2a1d146471835c074bd24fea7b6d00bfd2f997603cbc"
+      },
+      "wrong-epoch/publication/objects/03bf8eea0e2ccd60b09ee55d19f7d28f012ea72ae6fbb1b80322db3bc1f7581e": {
+        "bytes": 589,
+        "sha256": "sha256:03bf8eea0e2ccd60b09ee55d19f7d28f012ea72ae6fbb1b80322db3bc1f7581e"
+      },
+      "wrong-epoch/publication/objects/0496a4bcba08bb1ab6a8a64982347d4b793a8c4e58a66cbe9df91fa6e1d9c81b": {
+        "bytes": 1682,
+        "sha256": "sha256:0496a4bcba08bb1ab6a8a64982347d4b793a8c4e58a66cbe9df91fa6e1d9c81b"
+      },
+      "wrong-epoch/publication/objects/151cad879ee68b3cfeb4f5d53bf6fc2c8d950cf5438459b1efc0122a74c3b642": {
+        "bytes": 2128,
+        "sha256": "sha256:151cad879ee68b3cfeb4f5d53bf6fc2c8d950cf5438459b1efc0122a74c3b642"
+      },
+      "wrong-epoch/publication/objects/15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891": {
+        "bytes": 6851,
+        "sha256": "sha256:15df7c13482609b5954cb9d75c4aafc10b75542328ce29e1b4a90bd355488891"
+      },
+      "wrong-epoch/publication/objects/3c088e0cfa2af06a7345c22544fcc99727f3004ef3e495d634b4506b1d69356d": {
+        "bytes": 1679,
+        "sha256": "sha256:3c088e0cfa2af06a7345c22544fcc99727f3004ef3e495d634b4506b1d69356d"
+      },
+      "wrong-epoch/publication/objects/4823de0789d3a09bb30e86f35c146298e13d8fc5a2784cf57528db907a6add9d": {
+        "bytes": 98,
+        "sha256": "sha256:4823de0789d3a09bb30e86f35c146298e13d8fc5a2784cf57528db907a6add9d"
+      },
+      "wrong-epoch/publication/objects/4b8813d00c0591c22d4b5be0b35133b8e5e328fc735926caa0a0a8a7edca3963": {
+        "bytes": 1702,
+        "sha256": "sha256:4b8813d00c0591c22d4b5be0b35133b8e5e328fc735926caa0a0a8a7edca3963"
+      },
+      "wrong-epoch/publication/objects/4d7f2092d51cc2c5990adaabb7acd11092da7bbfef75f86b2b8ac54b85aaed8e": {
+        "bytes": 1718,
+        "sha256": "sha256:4d7f2092d51cc2c5990adaabb7acd11092da7bbfef75f86b2b8ac54b85aaed8e"
+      },
+      "wrong-epoch/publication/objects/4ef6cd69bc77fe69980e90da05de9956ed94eb7365d8b70c5e223da8f7b203cc": {
+        "bytes": 603,
+        "sha256": "sha256:4ef6cd69bc77fe69980e90da05de9956ed94eb7365d8b70c5e223da8f7b203cc"
+      },
+      "wrong-epoch/publication/objects/522277457986e522cb4298faaff2956a7c3a720ef7362fa506a167ea49f92599": {
+        "bytes": 2536,
+        "sha256": "sha256:522277457986e522cb4298faaff2956a7c3a720ef7362fa506a167ea49f92599"
+      },
+      "wrong-epoch/publication/objects/52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4": {
+        "bytes": 12223,
+        "sha256": "sha256:52579d6aeda8e1e2ab9ec6d90cb370edfe8644bde1a4ba9ec0440f36cb727fc4"
+      },
+      "wrong-epoch/publication/objects/540a1a67018ea04571e15111fe81f7b6c84f7c62b89a591d5106d1521c2a5765": {
+        "bytes": 1048,
+        "sha256": "sha256:540a1a67018ea04571e15111fe81f7b6c84f7c62b89a591d5106d1521c2a5765"
+      },
+      "wrong-epoch/publication/objects/66f1932b8c3fc8a6437686f9c1c12ac84417cd438288a1489af00306b5c8fb3a": {
+        "bytes": 97,
+        "sha256": "sha256:66f1932b8c3fc8a6437686f9c1c12ac84417cd438288a1489af00306b5c8fb3a"
+      },
+      "wrong-epoch/publication/objects/747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1": {
+        "bytes": 84,
+        "sha256": "sha256:747e8d2287b6e5199693a1a7d2b290dd75b8d1c5c526aab2baf3b3c5d9dd2ea1"
+      },
+      "wrong-epoch/publication/objects/93d463088311fb009b46b6b103e5efeae00737f32635a1065c6c33e7108be8aa": {
+        "bytes": 2534,
+        "sha256": "sha256:93d463088311fb009b46b6b103e5efeae00737f32635a1065c6c33e7108be8aa"
+      },
+      "wrong-epoch/publication/objects/95d2975970d88ba9ef22933eac8f4ed3c7c7e73c394de773603793ddb5eca70e": {
+        "bytes": 1703,
+        "sha256": "sha256:95d2975970d88ba9ef22933eac8f4ed3c7c7e73c394de773603793ddb5eca70e"
+      },
+      "wrong-epoch/publication/objects/a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb": {
+        "bytes": 113,
+        "sha256": "sha256:a242474d20efc9a1204919d69cf44c707c8e28869a7472ac7599cdba1c90cacb"
+      },
+      "wrong-epoch/publication/objects/b8dee49c40b7bad06e0b965be8fe8dc4539376b5cd6779c555b0ad476fe22010": {
+        "bytes": 798,
+        "sha256": "sha256:b8dee49c40b7bad06e0b965be8fe8dc4539376b5cd6779c555b0ad476fe22010"
+      },
+      "wrong-epoch/publication/objects/c7662e69b5cffaae2f3bc42c90ca4ba4d3cb8c1432d098a5cb3c68f51b2fb416": {
+        "bytes": 2540,
+        "sha256": "sha256:c7662e69b5cffaae2f3bc42c90ca4ba4d3cb8c1432d098a5cb3c68f51b2fb416"
+      },
+      "wrong-epoch/publication/objects/c909052a706548829a3ec99ae53f95819da736f51506a3bca8da328926650fc1": {
+        "bytes": 2538,
+        "sha256": "sha256:c909052a706548829a3ec99ae53f95819da736f51506a3bca8da328926650fc1"
+      },
+      "wrong-epoch/publication/objects/e2d3b6e8ab7cf0bad485839ae525751605c9c365fa50da9210f476378e8b440a": {
+        "bytes": 1721,
+        "sha256": "sha256:e2d3b6e8ab7cf0bad485839ae525751605c9c365fa50da9210f476378e8b440a"
+      },
+      "wrong-epoch/publication/objects/e763e439409b6704001dc244c204bc53796faec2d0bc47df0089d079a25e3b1b": {
+        "bytes": 1700,
+        "sha256": "sha256:e763e439409b6704001dc244c204bc53796faec2d0bc47df0089d079a25e3b1b"
+      },
+      "wrong-epoch/publication/objects/e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991": {
+        "bytes": 114,
+        "sha256": "sha256:e841d7c566563a1e5e0be40143b5a3c84a6492e4bd67578e5b3b6b76193ce991"
+      },
+      "wrong-epoch/publication/objects/e97161bd0a4c0438e4569b8d9ded8aa3c0ecd6328782b276b43e1791723d267d": {
+        "bytes": 1705,
+        "sha256": "sha256:e97161bd0a4c0438e4569b8d9ded8aa3c0ecd6328782b276b43e1791723d267d"
+      },
+      "wrong-epoch/publication/time-geology-originals.json": {
+        "bytes": 12135,
+        "sha256": "sha256:d3c2b68a27fbd19cebd389e7d4ade28bbdb70d81cb2f830623551733295451b3"
+      },
+      "wrong-epoch/Proof.lean": {
+        "bytes": 285871,
+        "sha256": "sha256:a8cec9b6647fd990b0af6465dd1225d329b2fab54ec7b5be0824946762326bc6"
+      },
+      "wrong-epoch/proof.log": {
+        "bytes": 798,
+        "sha256": "sha256:6110aa117e6fd797673f2a1d146471835c074bd24fea7b6d00bfd2f997603cbc"
+      }
+    }
+  },
+  "fixtures": {
+    "label": "Synthetic development stand-ins for the selected materials, transport policy, transport assumptions, and the matched baseline and changed native receiver closures.",
+    "producer_task": "L-TIME-GEOLOGY-INPUTS",
+    "producer_owner": "SciCert PP01/PP04 and the registered native result owners",
+    "replacement_task": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+    "validation_task": "L-TIME-GEOLOGY-RUN",
+    "cases": {
+      "positive": {
+        "manifest": {
+          "path": "positive/publication/time-geology-originals.json",
+          "bytes": 12135,
+          "sha256": "sha256:b9e1e7d64bb120cba132835984ba6788a01ef67c40b53284de35c7205f9981ad"
+        },
+        "outcome": "Both arms and all six receivers reproduce the three exact inherited quantities and the selected present continuation. Distinct facies use positive fractional historical rates and signed fractional present rates.",
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 11380440,
+          "sha256": "sha256:864bc758bc759e1302312b0b85bbf693a63131425caecdef33992e97d5bdcfd4"
+        },
+        "axioms": [
+          "'TimeGeologyReceiverInput.receiverRegistrationRoster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverOriginalIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverArmProjection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverRegimeAliasRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.TimeGeologyMaterialLaw.inherited_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.TimeGeologyMaterialLaw.continuation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyMaterialLawInput.receiverMaterialLaw' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "common-carbon": {
+        "manifest": {
+          "path": "common-carbon/publication/time-geology-originals.json",
+          "bytes": 12135,
+          "sha256": "sha256:1e8803669d6bdc75356e6c7876eb2f09e1f94edb393f083edd71ed0ce8f8e00d"
+        },
+        "outcome": "Increase the same inherited carbon at a single baseline vertex in all six receiver inputs, and increase the corresponding present carbon for both present receivers. All byte roles and shared receiver projections still pass. The original historical material law rejects the consensus substitution.",
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 11404384,
+          "sha256": "sha256:f087b3f2c18068f33308e6988d40cd5d85fd097cc3256aeccfa36c86d50345f3"
+        },
+        "axioms": [
+          "'TimeGeologyReceiverInput.receiverRegistrationRoster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverOriginalIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverArmProjection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverRegimeAliasRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.TimeGeologyMaterialLaw.inherited_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.TimeGeologyMaterialLaw.continuation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyMaterialLawInput.receiverMaterialLawRefused' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "wrong-epoch": {
+        "manifest": {
+          "path": "wrong-epoch/publication/time-geology-originals.json",
+          "bytes": 12135,
+          "sha256": "sha256:d3c2b68a27fbd19cebd389e7d4ade28bbdb70d81cb2f830623551733295451b3"
+        },
+        "outcome": "Both present receivers switch the target from -1 to -2 BP1950 years and recompute their durations and signed amounts, while the original policy still selects -1. All receiver identity and projection checks pass before the exact policy epoch rejection.",
+        "proof_object": {
+          "path": "Proof.olean",
+          "bytes": 11417024,
+          "sha256": "sha256:cfdb5bad24b93078b351e9c7b9e274f325716c30797bcffb454455f49623eca0"
+        },
+        "axioms": [
+          "'TimeGeologyReceiverInput.receiverRegistrationRoster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverOriginalIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverArmProjection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyReceiverInput.receiverRegimeAliasRefused' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.TimeGeologyMaterialLaw.inherited_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GeoLean.Coupling.TimeGeologyMaterialLaw.continuation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'TimeGeologyMaterialLawInput.receiverMaterialLawRefused' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    }
+  },
+  "reproduction": {
+    "stage_argv": [
+      "python3",
+      "-B",
+      "tools/render_time_geology_material_law.py",
+      "--publication",
+      "<selected-publication>",
+      "--publication-sha256",
+      "<pinned-manifest-sha256>",
+      "--output",
+      "<new-proof-directory>"
+    ],
+    "method_argv": [
+      "<lean>",
+      "-o",
+      "<build>/GeoLean/Coupling/TimeGeologyMaterialLaw.olean",
+      "lean/GeoLean/Coupling/TimeGeologyMaterialLaw.lean"
+    ],
+    "proof_argv": [
+      "<lean>",
+      "-o",
+      "<proof-directory>/Proof.olean",
+      "<proof-directory>/Proof.lean"
+    ],
+    "imports": "Set LEAN_PATH to the pinned GeoLean and dependency import roots including the fresh TimeGeologyMaterialLaw object. For a control, use its retained Proof.lean alongside its measured staged originals.",
+    "expected": "Compiler exit zero on each fixture. The positive case proves receiverMaterialLaw. Each control proves the existing receiver projection and receiverMaterialLawRefused."
+  },
+  "other_observed_refusal": "Staging rejected the unchanged present assumptions object when the new manifest omitted its digest from the W52 original closure.",
+  "candidate_open": {
+    "next": "Rerun with the exact adopted material and transport originals and independently accepted proof environment, then bind the candidate-specific result to the selected claim and reviewed producer roots.",
+    "still_needed": "Independent changed chronology derivation, physical model and geometry/support, structural alternatives and error enclosure, evidence of law adoption and field correspondence.",
+    "binding": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+    "handoff": "GL-L-TIME-GEOLOGY-HANDOFF",
+    "intake": "GEOLEAN-IN-L-TIME-GEOLOGY"
+  }
+}
