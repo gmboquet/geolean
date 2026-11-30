@@ -21,8 +21,7 @@ NAMESPACE = "TimeGeologyMaterialLawInput"
 DECLARATION = NAMESPACE + ".receiverMaterialLaw"
 
 
-def _extend_selection(manifest, publication_pin, objects):
-    files = _selection(manifest, publication_pin, objects)
+def _extend_selection(manifest, objects, files, *, denied=frozenset(), audit_methods=True):
     plan = decode(files["transferPlan.json"], LIMITS)
     original_closure = manifest["w52"]["original_sha256s"]
     if type(original_closure) is not list:
@@ -38,6 +37,8 @@ def _extend_selection(manifest, publication_pin, objects):
         nonlocal total
         pin = _pin(pin)
         key = pin.removeprefix("sha256:")
+        if pin in denied:
+            raise ValueError(f"Withheld or tuned identity aliases a selected material original: {filename}")
         ref = manifest["files"][pin]
         if (pin in seen or pin not in closure_pins or ref["sha256"] != pin
                 or ref["path"] != "objects/" + key or type(ref["bytes"]) is not int):
@@ -57,13 +58,19 @@ def _extend_selection(manifest, publication_pin, objects):
         source += f'def {name} : Original := ⟨"{pin}", {name}DocumentBytes, {name}DocumentValue, {name}DocumentValid⟩\n'
         return decode(raw, LIMITS)
 
-    document("historicalMaterial", plan["materials_sha256"])
+    if denied & {plan["materials_sha256"], plan["present_transport_sha256"]}:
+        raise ValueError("Withheld or tuned identity aliases a selected material law")
     modern = "none"
     if plan["present_transport_sha256"] is not None:
         policy = document("presentTransport", plan["present_transport_sha256"])
         pin = policy["assumptions_sha256"]
         original(pin, "presentAssumptions.original")
         modern = f'(some ⟨presentTransport, "{pin}"⟩)'
+    document("historicalMaterial", plan["materials_sha256"])
+    method_audits = (
+        f"#print axioms {MODULE}.inherited_exact\n#print axioms {MODULE}.continuation_exact\n"
+        if audit_methods else ""
+    )
     source += f"""
 def checked : Option Unit := do
   let (plan, slots) ← TimeGeologyReceiverInput.registered
@@ -71,9 +78,7 @@ def checked : Option Unit := do
   {MODULE}.replay plan slots rows historicalMaterial {modern}
 
 theorem receiverMaterialLaw : checked = some () := by decide +kernel
-#print axioms {MODULE}.inherited_exact
-#print axioms {MODULE}.continuation_exact
-#print axioms receiverMaterialLaw
+{method_audits}#print axioms receiverMaterialLaw
 end {NAMESPACE}
 """
     files["Proof.lean"] = source.encode("utf-8")
@@ -86,7 +91,8 @@ def select_replay_files(directory, publication_pin):
         manifest = decode(_read(root, MANIFEST, publication_pin), LIMITS)
         objects = _open_directory("objects", root)
         try:
-            return _extend_selection(manifest, publication_pin, objects)
+            files = _selection(manifest, publication_pin, objects)
+            return _extend_selection(manifest, objects, files)
         finally:
             os.close(objects)
     finally:
