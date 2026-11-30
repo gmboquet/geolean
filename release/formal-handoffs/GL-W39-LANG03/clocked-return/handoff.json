@@ -60,5 +60,14 @@
     ],
     "formal_intake": "GEOLEAN-IN-W39-LANG03",
     "independent_approval_established": false
+  },
+  "portable_capture": {
+    "path": "release/formal-handoffs/GL-W39-LANG03/clocked-return/capture-originals.tar.gz",
+    "format": "ustar+gzip",
+    "bytes": 17028274,
+    "sha256": "sha256:9d24c68c40ccaeee631212a7357ea6d37f26a9877a62e2f9f3e0600f166ff129",
+    "member_count": 43,
+    "attachment_bytes": 57344245,
+    "extract_to": "An empty directory. Use that directory as --capture with the recorded capture SHA-256."
   }
 }
