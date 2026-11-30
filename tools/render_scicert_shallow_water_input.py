@@ -24,6 +24,8 @@ PROFILE = "cartesian-fully-wet-shallow-water-rusanov/v1"
 INPUTS = ("source", "model", "request", "mesh", "witness")
 EXPECTATIONS = {
     "exact-report": ("originalShallowWaterReport", "matchesReview pins modelValue requestValue meshValue witnessValue reportValue = true"),
+    "source-report": ("originalShallowWaterSourceReport", "(sourceMatches pins physicalSourceBytes modelValue && matchesReview pins modelValue requestValue meshValue witnessValue reportValue) = true"),
+    "refused-source": ("originalShallowWaterSourceRefused", "(!sourceMatches pins physicalSourceBytes modelValue && matchesReview pins modelValue requestValue meshValue witnessValue reportValue) = true"),
     "refused-input": ("originalShallowWaterInputRefused", "(assess pins modelValue requestValue meshValue witnessValue).isNone = true"),
     "report-mismatch": ("originalShallowWaterReportRefused", "matchesReview pins modelValue requestValue meshValue witnessValue reportValue = false"),
 }
@@ -64,6 +66,8 @@ namespace {NAMESPACE}
 open {MODULE}
 def pins : Pins := ⟨{pins}⟩
 """
+    if expectation in ("source-report", "refused-source"):
+        source += "def physicalSourceBytes : List UInt8 := [" + ", ".join(map(str, originals["source"])) + "]\n"
     documents = [role for role in roles if role != "source"]
     for role in documents:
         source += render_document(role, originals[role], limits=_limits(role), source_limit=_SOURCE_LIMIT - len(source))
@@ -84,8 +88,9 @@ theorem {name} :
     return result
 
 
-def render_publication(path, publication_pin):
+def render_publication(path, publication_pin, expectation="exact-report"):
     """Select the exact six-role SciCert publication and replay its report."""
+    require(expectation in ("exact-report", "source-report"), _CODE + "_EXPECTATION")
     path = Path(path)
     root = path.parent.resolve(strict=True)
     raw = read_original(root / path.name, _ARCHIVE_LIMITS.bytes, _CODE)
@@ -122,7 +127,7 @@ def render_publication(path, publication_pin):
             and report.get("request_sha256") == pins["request"]
             and report.get("status") == manifest["status"] and manifest["status"] in ("LOCAL_DECISION_VERIFIED", "REJECTED"),
             _CODE + "_REPORT")
-    return render(originals, pins)
+    return render(originals, pins, expectation)
 
 
 def main(argv=None):
@@ -139,9 +144,8 @@ def main(argv=None):
         require((args.publication is None) == (args.publication_sha256 is None), _CODE + "_ROLE")
         selected = {role: (getattr(args, role), getattr(args, role + "_sha256")) for role in (*INPUTS, "report")}
         if args.publication is not None:
-            require(all(pair == (None, None) for pair in selected.values()) and args.expect == "exact-report",
-                    _CODE + "_ROLE")
-            proof = render_publication(args.publication, args.publication_sha256)
+            require(all(pair == (None, None) for pair in selected.values()), _CODE + "_ROLE")
+            proof = render_publication(args.publication, args.publication_sha256, args.expect)
         else:
             roles = INPUTS if args.expect == "refused-input" else (*INPUTS, "report")
             require(all((role in roles) == (path is not None) == (pin is not None)
