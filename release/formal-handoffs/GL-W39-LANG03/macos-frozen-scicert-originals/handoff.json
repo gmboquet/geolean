@@ -1,0 +1,103 @@
+{
+  "format": "geolean-formal-task-handoff/1",
+  "task": "GL-W39-LANG03-BIND-REQUEST",
+  "requested_handoff": "GL-W39-LANG03-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W39-LANG03",
+  "status": "ORIGINAL_CANDIDATE_KERNEL_REPLAY_COMPLETE_INDEPENDENT_BINDING_OPEN",
+  "geolean_source_revision": "a80671092c94a9b3ee436019a5558fce2089635e",
+  "scicert_publication": {
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG03-PUBLISH-INPUTS.json",
+    "bytes": 12141,
+    "sha256": "sha256:1eb94c560ff5206a68a5407a27f7f2ea4eefad73201a0bb7ff149e5dee357283",
+    "repository": "SciCert",
+    "revision": "11471222738028f6329a6da8b6f039917176ba09",
+    "publication_sha256": "sha256:1f61109e6cf7d38b40d8746d5bbf1307a80aaaaa0a7ca84f34cf6b6f90baba49",
+    "proof_request_sha256": "sha256:52943d85a95d09f624035ef15ca5695b86230fdb47957817747fd106af7edb2a",
+    "source_commit": "5d99297ed066d98796695e1aeaab1c0828341f25",
+    "candidate": {
+      "build_digest": "sha256:e200393128892bc5a48b2bd77f1f3bc8e5f20fca7a2dc25444ba2059e833fa81",
+      "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+      "source_digest": "sha256:1502c0292aa96e8c1421a2c31eacf998218842982ab9392465b98b9067df0d92"
+    }
+  },
+  "statement_scope": "The original source and rational request reproduce the 1323-step, 54-event trace. Original source replay and execution of the selected lowered rows produce equal results.",
+  "proof_input": {
+    "path": "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG03-PUBLISH-INPUTS/geolean-preparation/WorkerCompilationInput.lean",
+    "bytes": 26027,
+    "sha256": "sha256:b554fba62a637137be738c03bbea4d8e24d15d53a783bb9a68b4ac8b4063c62f"
+  },
+  "kernel_result": {
+    "path": "release/formal-handoffs/GL-W39-LANG03/macos-frozen-scicert-originals/kernel-replay.json",
+    "bytes": 34228,
+    "sha256": "sha256:742c0580df0a6203f47fd067d455662f3fa74e9fa385c04c83bf97b23cce0e71"
+  },
+  "kernel_object": {
+    "encoding": "gzip",
+    "archive": {
+      "path": "release/formal-handoffs/GL-W39-LANG03/macos-frozen-scicert-originals/WorkerCompilationInput.olean.gz",
+      "bytes": 876269,
+      "sha256": "sha256:77d40aa519703ad76b92442447b3cd97bd0d8ad692d4495c8725bf237a8be026"
+    },
+    "original_bytes": 3782552,
+    "original_sha256": "sha256:490f1bc1a59045fe0a943d473c2fd8a5e2ddd24b56960d5030709d98a461acc4"
+  },
+  "owned_library_manifest": {
+    "path": "release/formal-handoffs/GL-W39-LANG03/macos-frozen-scicert-originals/owned-library-manifest.json",
+    "bytes": 33834,
+    "sha256": "sha256:669e3a7bae3a283f76171262ecca43211e97e042cb6777cc68d3dc61ff639d2f"
+  },
+  "proof_environment": {
+    "local_bundle": ".lake/environment-exports/darwin-arm64-9df586dcc594",
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "approval": "Previously measured Darwin ARM64 bundle selected for local replay. Current independent host approval is open."
+  },
+  "local_library_and_objects_store": ".lake/w39-original-replays/a80671092c94a9b3ee436019a5558fce2089635e/store",
+  "upstream_scoped_handoffs": {
+    "GL-W06-HANDOFF": {
+      "path": "release/formal-handoffs/GL-W06/confirmed-method-current-handoff.json",
+      "bytes": 27874,
+      "sha256": "sha256:99083391e75c41563756d6b8dcca94fa877b7861467d06e9311b51f4c7a226c0"
+    },
+    "GL-W07-A01-HANDOFF": {
+      "path": "release/formal-handoffs/GL-W07-A01/authority-path-handoff.json",
+      "bytes": 31579,
+      "sha256": "sha256:40a7876147535c597ca1499163b7acf1266cbb8eade5e028270cd847fd109616"
+    }
+  },
+  "reproduction": {
+    "published_input_reconstruction": [
+      "python3",
+      "-B",
+      "<GeoLean>/tools/prepare_scicert_compiler_publication.py",
+      "--publication",
+      "release/parallel-runs/PP02/2026-11-25-task-register/W39-LANG03-PUBLISH-INPUTS/publication/w39-compiler-originals.json",
+      "--publication-sha256",
+      "sha256:1f61109e6cf7d38b40d8746d5bbf1307a80aaaaa0a7ca84f34cf6b6f90baba49",
+      "--request-sha256",
+      "sha256:52943d85a95d09f624035ef15ca5695b86230fdb47957817747fd106af7edb2a",
+      "--proof-output",
+      "<new-formal-preparation>"
+    ],
+    "runner": "geolean.core.owned_kernel.check_owned_source",
+    "owned_module": "GeoLean.Language.Compilation.BoundedIterationRequests",
+    "named_method_audits": [
+      "GeoLean.Language.Compilation.BoundedIterationRequests.replayDetailed_uses_originals",
+      "GeoLean.Language.V1.CompilerIteration.translation_preserves"
+    ],
+    "named_input_audits": [
+      "GeoLean.CoupledTrajectoryEvidence.original_full_detailed_replay",
+      "GeoLean.CoupledTrajectoryEvidence.original_request",
+      "GeoLean.CoupledTrajectoryEvidence.original_source",
+      "GeoLean.CoupledTrajectoryEvidence.original_steps_and_events",
+      "GeoLean.CoupledTrajectoryEvidence.original_translation_preserves_execution"
+    ],
+    "timeout_per_invocation_seconds": 210,
+    "shared_run_budget_seconds": 640,
+    "notes": "Open one LeanInstallation with the recorded bundle and manifest. Replay LANG03 before LANG02 to reuse the measured locally built imports. Both original per-input proof objects are freshly compiled."
+  },
+  "remaining": [
+    "Select compatible current-candidate upstream roots for GL-W06 and GL-W07-A01 with exact scope and premises.",
+    "Independently approve the proof environment and statement, obtain the distinct producer and reviewer attestations and return the exact handoff to SciCert."
+  ]
+}
