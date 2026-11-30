@@ -1,0 +1,229 @@
+{
+  "format": "geolean-onestrata-bound-fusion-trace-development-replay/1",
+  "task": "GL-W48-USE01-HANDOFF",
+  "status": "DEVELOPMENT_ORIGINAL_TRACE_KERNEL_CHECKED",
+  "scicert_publication_source": "c12f7ce2d",
+  "source": [
+    {
+      "path": "lean/GeoLean/OneStrata/R01/OriginalFusionTrace.lean",
+      "bytes": 7066,
+      "sha256": "sha256:4d91a955deba99fca2437a1748e053c7768dfe0c889f9270ba0f5f69d8a15961"
+    },
+    {
+      "path": "tools/render_onestrata_fusion_trace.py",
+      "bytes": 15487,
+      "sha256": "sha256:7e986cc7f9b5ed6cbb1de9d0f3352a69267f22a13f88c4f2241b250ad70e47e5"
+    },
+    {
+      "path": "tests/test_onestrata_fusion_trace.py",
+      "bytes": 7460,
+      "sha256": "sha256:51d99d642a0ea016c9535272b5c232899fc182cc8d3ebea6950ed17c7fbd5a72"
+    }
+  ],
+  "compiler": {
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "executable": {
+      "path": "toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "base_manifest": {
+      "path": "darwin-arm64-9df586dcc594/manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "checked_imports": [
+      {
+        "path": "GeoLean/Proof/OneStrataDecimal.olean",
+        "bytes": 635608,
+        "sha256": "sha256:97692f4582e80817a27445175169bff6ee76253d471ead1a28f55fa9e023680c"
+      },
+      {
+        "path": "GeoLean/OneStrata/R01/OriginalFusionWords.olean",
+        "bytes": 444008,
+        "sha256": "sha256:139fad7dd9ef830affda12b853e27095f6fa70ad1bb916c304a8a68e2c9f130d"
+      },
+      {
+        "path": "GeoLean/OneStrata/R01/OriginalFusionTrace.olean",
+        "bytes": 705200,
+        "sha256": "sha256:26b745b97025c247e4c2bc67ed7a67d726e7a194d2787ca7a0d21990979095b7"
+      }
+    ],
+    "candidate_environment_qualified": false
+  },
+  "staging": {
+    "registered_command": "python3 -B tools/render_onestrata_fusion_trace.py --publication FUSION_MANIFEST --publication-sha256 PIN --output Proof.lean",
+    "publication": {
+      "path": "published/fusion-replay-inputs.json",
+      "bytes": 5344,
+      "sha256": "sha256:8309c7b494a23d9e924269a1fda0621203f563c4ddb109cb0f32db128cc53a21"
+    },
+    "closure_controls": "Protected tensor, changed output digest and changed axis rejected before tensor access; an unrelated extra file was refused.",
+    "unit_command": "python3 -B -m unittest discover -s tests -p test_onestrata_fusion_trace.py",
+    "unit_result": "3 passed"
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W48-USE01/selected-fusion-trace-development-artifacts.tar.gz",
+    "bytes": 1213008,
+    "sha256": "sha256:d7790a24eeb10b7b1a1239dbfca1f7ea8ebe6027ae0a4ca25dd06f745adb788d"
+  },
+  "results": [
+    {
+      "case": "published",
+      "approval_scope": "Constructed reference originals",
+      "ordinary_exit_code": 0,
+      "source": {
+        "path": "published/Proof.lean",
+        "bytes": 25622,
+        "sha256": "sha256:ecd5908299421f508ea25c3a28d2ada0ca99edb548ef6c9fde68314f60d755c3"
+      },
+      "observed_log": {
+        "path": "published/audit.log",
+        "bytes": 112,
+        "sha256": "sha256:4d0d1ab81b00b49abbeafebafdd9348bda84f41710ffc9faf55fc7fa757206f0"
+      },
+      "result": "ACCEPTED",
+      "proof_object": {
+        "path": "published/Proof.olean",
+        "bytes": 1284504,
+        "sha256": "sha256:1aca5a99e5a882cca0dbef5ddd8cfe52450230ed68f12ae5244f7b40f8e73fd3"
+      },
+      "named_axiom_audit": {
+        "OneStrataOriginalFusionInput.registeredFusionWords": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": "original",
+      "approval_scope": "Constructed reference originals",
+      "ordinary_exit_code": 0,
+      "source": {
+        "path": "original/Proof.lean",
+        "bytes": 25622,
+        "sha256": "sha256:ecd5908299421f508ea25c3a28d2ada0ca99edb548ef6c9fde68314f60d755c3"
+      },
+      "observed_log": {
+        "path": "original/audit.log",
+        "bytes": 112,
+        "sha256": "sha256:4d0d1ab81b00b49abbeafebafdd9348bda84f41710ffc9faf55fc7fa757206f0"
+      },
+      "result": "ACCEPTED",
+      "proof_object": {
+        "path": "original/Proof.olean",
+        "bytes": 1284504,
+        "sha256": "sha256:1aca5a99e5a882cca0dbef5ddd8cfe52450230ed68f12ae5244f7b40f8e73fd3"
+      },
+      "named_axiom_audit": {
+        "OneStrataOriginalFusionInput.registeredFusionWords": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": "changed-scale",
+      "approval_scope": "Constructed reference originals",
+      "ordinary_exit_code": 1,
+      "source": {
+        "path": "changed-scale/Proof.lean",
+        "bytes": 25624,
+        "sha256": "sha256:1c60e0668efe44e41a4e464d26143c9279134e1da36069c4b13540c53408f0fa"
+      },
+      "observed_log": {
+        "path": "changed-scale/audit.log",
+        "bytes": 830,
+        "sha256": "sha256:7fe834fae39dca64cac2c344ecde0f77b86fc8fecd98cfe15a8da37a5b8373b5"
+      },
+      "result": "REFUSED_BY_KERNEL",
+      "refusal_source": {
+        "path": "changed-scale/Refusal.lean",
+        "bytes": 25621,
+        "sha256": "sha256:8d407484f9e3fd473fff816f15ba4f5a6554aa233e7642ca0535c06d0ac7c967"
+      },
+      "refusal_object": {
+        "path": "changed-scale/Refusal.olean",
+        "bytes": 1284368,
+        "sha256": "sha256:eade10a63aa22f7a39627960aa104bcacadeff2f9b2c2ec1913ff785a402dffe"
+      },
+      "refusal_log": {
+        "path": "changed-scale/refusal-audit.log",
+        "bytes": 112,
+        "sha256": "sha256:4d0d1ab81b00b49abbeafebafdd9348bda84f41710ffc9faf55fc7fa757206f0"
+      },
+      "named_axiom_audit": {
+        "OneStrataOriginalFusionInput.registeredFusionWords": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": "changed-product",
+      "approval_scope": "Constructed reference originals",
+      "ordinary_exit_code": 1,
+      "source": {
+        "path": "changed-product/Proof.lean",
+        "bytes": 25623,
+        "sha256": "sha256:0d266ac7ded93af15ffe870e45e54ed45746893f2b540a2fdec955f5687cc867"
+      },
+      "observed_log": {
+        "path": "changed-product/audit.log",
+        "bytes": 832,
+        "sha256": "sha256:8a27832867a46944ff910c638d5e1256bcc08ddb40057ec1632c99e513ca2439"
+      },
+      "result": "REFUSED_BY_KERNEL",
+      "refusal_source": {
+        "path": "changed-product/Refusal.lean",
+        "bytes": 25620,
+        "sha256": "sha256:f1bdb2ee0a68413cb25658df6703e0f3a2d31543d46a66166a4bd44527e7d379"
+      },
+      "refusal_object": {
+        "path": "changed-product/Refusal.olean",
+        "bytes": 1283456,
+        "sha256": "sha256:21c8355bb4ce5c120cddcb6522c845ef9c47849dc789cbbf459bb782717b4bff"
+      },
+      "refusal_log": {
+        "path": "changed-product/refusal-audit.log",
+        "bytes": 112,
+        "sha256": "sha256:4d0d1ab81b00b49abbeafebafdd9348bda84f41710ffc9faf55fc7fa757206f0"
+      },
+      "named_axiom_audit": {
+        "OneStrataOriginalFusionInput.registeredFusionWords": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      }
+    }
+  ],
+  "scope": [
+    "The kernel reads exact registration and trace document bytes, all ten tensor layouts and represented floor, scale, product and addition words.",
+    "The host checks the original observation digest and tensor SHA-256 identities. The recorded workload is a constructed two-row reference.",
+    "The selected nonlinear log, normalization and exponentiation, original checkpoint-derived heads and full case composition remain independent proof obligations."
+  ],
+  "remaining": [
+    "Obtain the genuine adopted fit-only provider issue, reproduce the registered installed publication and use the approved candidate environment.",
+    "Complete the full original model stage and source-to-report graph proof for GL-W48-USE01-HANDOFF, then perform the registered SciCert intake."
+  ]
+}
