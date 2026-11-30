@@ -1,0 +1,245 @@
+{
+  "schema": "geolean-task-handoff/1",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R01-BIND-REQUEST",
+  "status": "OPEN_WITH_CLOSED_ORIGINAL_CONVERSION_DEVELOPMENT_PROOF",
+  "source_parent": "acc5e196",
+  "prior_rate_replay": {
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R01/original-outward-arrhenius-rate-development-replay.json",
+    "bytes": 11530,
+    "sha256": "sha256:f09d0ece3e4dd4978dd22b83f245555bbf65b7121bc110c5695dddc9f72d7d35"
+  },
+  "sources": [
+    {
+      "path": "lean/GeoLean/ReservoirFormation/R01/ThermalConversion.lean",
+      "bytes": 6515,
+      "sha256": "sha256:236d6128e55ee40544e9c411354426fbe448091d1d2b1a9dff1bde24900c640b"
+    },
+    {
+      "path": "lean/GeoLean/ReservoirFormation/R01/MaturityDose.lean",
+      "bytes": 29939,
+      "sha256": "sha256:006119b40e58fb9b8eb83554c7b03ee6bb6e3101f40ec389c4241624a9d88764"
+    },
+    {
+      "path": "geolean/core/reservoir_r01_dose_proof.py",
+      "bytes": 9593,
+      "sha256": "sha256:75df143836465c8c743d328029130ce5dcd16297070435f2856ebd89e3723974"
+    },
+    {
+      "path": "tests/test_reservoir_r01_dose_proof.py",
+      "bytes": 17074,
+      "sha256": "sha256:86e32f2667e7af07c1be63a0128ede27126187a5be8c055c01b808c4a622482a"
+    }
+  ],
+  "scope": "Compute each retained polygon's checked prefix dose and transform that interval through the modeled complement of Arrhenius survival before merging cells. Recover the exact converted and remaining fractions, both source-potentials, and the observed maturity index using original mass, intercept, slope, residual, and observable limits. Require the same issued forecast and previously checked timed rate inputs. Prove the continuous real enclosure for each projected component under the original rate, duration, mass and observation premises.",
+  "premises": [
+    "The admitted dose range encloses the shared original chronology and rate trajectory in the selected retained polygon.",
+    "The material follows the registered first-order Arrhenius conversion with nonnegative initial potential.",
+    "The independently adopted observed maturity index satisfies the registered affine residual and nonnegative support, with a unit interval bound for transformed fraction.",
+    "The report's maturity-fit polygons are admitted support. Completeness of fit clipping and empirical calibration are separate."
+  ],
+  "source_produced_development_archive": {
+    "repository": "SciCert",
+    "revision": "a00b19b30f4b039f03c1a9b2aeab72165a08d2f1",
+    "archive_path": "release/pilot-runs/reservoir_formation/delivery/reservoir-r01-geolean-thermal-development-replay.tar.gz",
+    "archive_sha256": "sha256:9af7027444865fc71b5d794216a980ed1f3e1fd7a503fdee023fe5408b931b17",
+    "publication_sha256": "sha256:019006b3041ed2128b2546355a27202af4de844e0c1098929c2435b5084d2df6",
+    "proof_request_sha256": "sha256:167626bdf38053557cd48a902364aa757a3ece7386abeb9ee0379dc9f19bb847",
+    "thermal_report_sha256": "sha256:4639fa7d683f3bb40bb23e04dbbc3931c2ef5127e5261c462fbc05e5debb13bc",
+    "comparison_result_sha256": "sha256:ae9770b3ad7a728794545504d3368a4da97615458272340b78e04a669482a91d",
+    "unopened_protected_sha256s": [
+      "sha256:9afeda5361d1b71818893e104da017f547d06b3e344aad601388ca59e5c6afcf"
+    ]
+  },
+  "verification": {
+    "lean": "Lean 4.24.0 arm64-apple-darwin23.6.0, 797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "command": "Use tools.prepare_scicert_reservoir_r01_publication with the selected archive and --thermal-report --thermal-report-sha256 --proof-output. With staged directory first in LEAN_PATH, compile ReservoirR01ConversionDocuments.lean to its .olean before compiling ReservoirR01ConversionProof.lean. Build ThermalConversion.lean and MaturityDose.lean first in the selected GeoLean package roots.",
+    "measured": "lean -j 1 -M 4096 -o <proof-object> <absolute-proof-source>",
+    "watchdog_wall_s": 55,
+    "watchdog_rss_bytes": 4294967296,
+    "original_document_audit": [
+      "GeoLean.SciCertReservoirR01Conversion.exactDocuments",
+      "GeoLean.SciCertReservoirR01Conversion.exactPins"
+    ],
+    "audited_declarations": [
+      "GeoLean.ReservoirFormation.R01.ThermalConversion.converted_fraction_sound",
+      "GeoLean.ReservoirFormation.R01.ThermalConversion.observed_index_sound",
+      "GeoLean.ReservoirFormation.R01.ThermalConversion.projection_sound",
+      "GeoLean.ReservoirFormation.R01.MaturityDose.replay_conversion_from_decoded",
+      "GeoLean.SciCertReservoirR01Conversion.exact_original_conversion"
+    ],
+    "reported_conversion_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cases": {
+      "exact-split": {
+        "expected": "some (): source-produced original thermal projections agree",
+        "inputs": {
+          "registration.json": {
+            "bytes": 1274,
+            "sha256": "sha256:633f3bdf7a20542f068f6e66608eb1e8fbc29ef8b7f8f6c198e5baddb3a84b6c"
+          },
+          "forecast.json": {
+            "bytes": 959,
+            "sha256": "sha256:3081832c1249fd12ab9c1717f28768c75728d90fcc3bc64915534c7694b7ca8f"
+          },
+          "thermal-request.json": {
+            "bytes": 500,
+            "sha256": "sha256:03b083f83336536ae56fcd81052b4f8e7373e5bb0cdb713135f55636a7742b27"
+          },
+          "thermal-model.json": {
+            "bytes": 1125,
+            "sha256": "sha256:c8a925388a450f05a79d5950c3f6479480dce5ebb8d0b12bd32c53a901830b22"
+          },
+          "dated-request.json": {
+            "bytes": 706,
+            "sha256": "sha256:eff6c04cbe16699bd95beaf70725bbe626c3c61dd07efc2059056eb0e7af620a"
+          },
+          "thermal-report.json": {
+            "bytes": 7126,
+            "sha256": "sha256:4639fa7d683f3bb40bb23e04dbbc3931c2ef5127e5261c462fbc05e5debb13bc"
+          },
+          "dating-0.json": {
+            "bytes": 566,
+            "sha256": "sha256:5bd6bfeea7e5d05111557f10db88018d13ef8953f574aa371fd4f9e6dfa9e68e"
+          },
+          "dating-1.json": {
+            "bytes": 187,
+            "sha256": "sha256:f7e11865059f883051b629b5fa36018359c09e58c377662ed367bebfdbd98a5d"
+          },
+          "dating-2.json": {
+            "bytes": 241,
+            "sha256": "sha256:b18db39041a7b339b24585bdcd9faecb43c0735fb810d6a3c20b78c7fbc01577"
+          }
+        },
+        "steps": {
+          "original_documents": {
+            "wall_s": "5.740",
+            "peak_rss_bytes": 4208918528,
+            "artifacts": {
+              "ReservoirR01ConversionDocuments.lean": {
+                "bytes": 23903,
+                "sha256": "sha256:3573057238118bd6f8eadf565e7b5e20fab5b68a1f7519d90bbd1a5ca2518bb2"
+              },
+              "ReservoirR01ConversionDocuments.olean": {
+                "bytes": 1156080,
+                "sha256": "sha256:816c86cf9344fe70b82b2e0c1936618164ee424ca3602f2ec95433af21db625c"
+              },
+              "ReservoirR01ConversionDocuments.log": {
+                "bytes": 283,
+                "sha256": "sha256:3bfe4aba5ea6018dce5a310abb23256de2b532164e1603232fdf7ab75faa710a"
+              }
+            }
+          },
+          "conversion": {
+            "wall_s": "3.405",
+            "peak_rss_bytes": 3167682560,
+            "artifacts": {
+              "ReservoirR01ConversionProof.lean": {
+                "bytes": 911,
+                "sha256": "sha256:af48270849871603fe1a51d7ce9f18f578d76e64728a025a6db4ad2d80799970"
+              },
+              "ReservoirR01ConversionProof.olean": {
+                "bytes": 42992,
+                "sha256": "sha256:4908222cdbc07e35c74f365b47b0d1584155b0ba65e80e816aecaf3a9730d50a"
+              },
+              "ReservoirR01ConversionProof.log": {
+                "bytes": 664,
+                "sha256": "sha256:5c77a3d9dddb13efae8e7e77d895f36db9d296a75fc693113c5878cf9d415fe3"
+              }
+            }
+          }
+        }
+      },
+      "inward-split": {
+        "expected": "none: revised reported remaining potential was narrowed to zero",
+        "inputs": {
+          "registration.json": {
+            "bytes": 1274,
+            "sha256": "sha256:633f3bdf7a20542f068f6e66608eb1e8fbc29ef8b7f8f6c198e5baddb3a84b6c"
+          },
+          "forecast.json": {
+            "bytes": 959,
+            "sha256": "sha256:3081832c1249fd12ab9c1717f28768c75728d90fcc3bc64915534c7694b7ca8f"
+          },
+          "thermal-request.json": {
+            "bytes": 500,
+            "sha256": "sha256:03b083f83336536ae56fcd81052b4f8e7373e5bb0cdb713135f55636a7742b27"
+          },
+          "thermal-model.json": {
+            "bytes": 1125,
+            "sha256": "sha256:c8a925388a450f05a79d5950c3f6479480dce5ebb8d0b12bd32c53a901830b22"
+          },
+          "dated-request.json": {
+            "bytes": 706,
+            "sha256": "sha256:eff6c04cbe16699bd95beaf70725bbe626c3c61dd07efc2059056eb0e7af620a"
+          },
+          "thermal-report.json": {
+            "bytes": 6897,
+            "sha256": "sha256:fcd17e844733b762bb58b5a4b6319e48f9fcd2ee7e1a79a02f2fe4adb6e77298"
+          },
+          "dating-0.json": {
+            "bytes": 566,
+            "sha256": "sha256:5bd6bfeea7e5d05111557f10db88018d13ef8953f574aa371fd4f9e6dfa9e68e"
+          },
+          "dating-1.json": {
+            "bytes": 187,
+            "sha256": "sha256:f7e11865059f883051b629b5fa36018359c09e58c377662ed367bebfdbd98a5d"
+          },
+          "dating-2.json": {
+            "bytes": 241,
+            "sha256": "sha256:b18db39041a7b339b24585bdcd9faecb43c0735fb810d6a3c20b78c7fbc01577"
+          }
+        },
+        "steps": {
+          "original_documents": {
+            "wall_s": "5.734",
+            "peak_rss_bytes": 4220829696,
+            "artifacts": {
+              "ReservoirR01ConversionDocuments.lean": {
+                "bytes": 23674,
+                "sha256": "sha256:3c45478fc0c9ef7f6ecd23eb9cdd9a44b912de316b2aff16a14b061824d507d6"
+              },
+              "ReservoirR01ConversionDocuments.olean": {
+                "bytes": 1148320,
+                "sha256": "sha256:685f09bff6bfd73e3d22a0dd4d288b218da252b41ae4737b8c8e51bb64b7f01f"
+              },
+              "ReservoirR01ConversionDocuments.log": {
+                "bytes": 283,
+                "sha256": "sha256:3bfe4aba5ea6018dce5a310abb23256de2b532164e1603232fdf7ab75faa710a"
+              }
+            }
+          },
+          "conversion": {
+            "wall_s": "3.399",
+            "peak_rss_bytes": 3157295104,
+            "artifacts": {
+              "ReservoirR01ConversionProof.lean": {
+                "bytes": 905,
+                "sha256": "sha256:79fb2209ebd6369b5cc2144f181a371675cf9341cb55980e118b603694d17f54"
+              },
+              "ReservoirR01ConversionProof.olean": {
+                "bytes": 42856,
+                "sha256": "sha256:4c4272b7c2850f983acf42f6b573a33d79e2aa578d99618814330c9c354608d9"
+              },
+              "ReservoirR01ConversionProof.log": {
+                "bytes": 664,
+                "sha256": "sha256:5c77a3d9dddb13efae8e7e77d895f36db9d296a75fc693113c5878cf9d415fe3"
+              }
+            }
+          }
+        }
+      }
+    },
+    "scicert_code_executed": false,
+    "regression": {
+      "command": "python3 -m unittest discover -s tests -p 'test_reservoir_r01*.py' -v",
+      "result": "16 GeoLean tests passed, including the independent rational conversion fixture, resealed potential refusal, and existing original rate, dose, comparison and archive routes."
+    }
+  },
+  "remaining": [
+    "Prove completeness and exact chronology correspondence of the original maturity-fit clipping from the frozen fit observations and operator constraints.",
+    "Use actual adopted PILOT-RESERVOIR_FORMATION-R01-WITNESS and compatible authenticated W38/W48/W51 original returns for candidate replay."
+  ]
+}
