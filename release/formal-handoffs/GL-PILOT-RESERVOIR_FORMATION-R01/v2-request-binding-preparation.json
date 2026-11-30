@@ -1,0 +1,62 @@
+{
+  "schema": "geolean-task-handoff/1",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R01-BIND-REQUEST",
+  "status": "OPEN_ACTUAL_WITNESS_AND_PROOF_REQUIRED",
+  "source_parent": "db5a215bb",
+  "scicert_request": {
+    "source_revision": "22e382b47",
+    "task": "PROOF-REQUEST-PILOT-RESERVOIR_FORMATION-R01",
+    "path": "release/pilot-runs/reservoir_formation/delivery/PROOF-REQUEST-PILOT-RESERVOIR_FORMATION-R01.json",
+    "bytes": 8094,
+    "sha256": "sha256:167626bdf38053557cd48a902364aa757a3ece7386abeb9ee0379dc9f19bb847",
+    "checker_source_sha256": "sha256:38c651d087526ede4e03ee025254f203998ee7da7f324c58752d5954979052af",
+    "registration_format": "scicert-reservoir-r01-maturity-registration/2"
+  },
+  "sources": [
+    {
+      "path": "geolean/core/reservoir_r01_request.py",
+      "bytes": 21683,
+      "sha256": "sha256:383b48e130425792122261693fbc2d2bda86742cba8f0d8abcea1c12b743c54d"
+    },
+    {
+      "path": "tools/prepare_scicert_reservoir_r01_request.py",
+      "bytes": 3302,
+      "sha256": "sha256:f8d425e6e205d1b9156614d19515058a5422c9bbb0eca1fdf16dfe186dbf12f4"
+    },
+    {
+      "path": "tests/test_reservoir_r01_request.py",
+      "bytes": 12686,
+      "sha256": "sha256:111cdba38956736e675c47c51ca81d5e8c1ec5f6295552851dc2a5d4dc174393"
+    }
+  ],
+  "preparation": "Bind independently selected SciCert installed selection and review files to the current request, candidate, trust digest and checker bytes. Reopen the exact fit closure, preserve protected inputs outside the authorized assay, bind the registered target, thermal model and all chronology/model alternatives, and reconstruct the finite interval-error projection before accepting the retained comparison.",
+  "checks_observed": {
+    "command": "python3 -m unittest discover -s tests -p test_reservoir_r01_request.py -v",
+    "result": "Five GeoLean checks passed on controlled fixtures. The CLI test left a separate protected original absent. Stale wire, foreign request pin, exposed fit, changed support, and resealed error controls were refused. A read-only GeoLean invocation measured and accepted the current SciCert request and checker source bytes. No SciCert code was executed.",
+    "fixture_scope": "Controlled metadata, original identities and endpoint wires exercise the binder. They stand in for no registered producer, custody, field observation or kernel proof."
+  },
+  "prior_scoped_local_audit": {
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R01/local-thermal-rate-audit.json",
+    "bytes": 23051,
+    "sha256": "sha256:7258a502ab1cfea3c846d819277fc8e92fa4e4642e37ea26faac2b22fcef9bbc",
+    "scope": "One stage with activation-to-temperature ratio at most one, from the original model and thermal report. Residence time is an external premise."
+  },
+  "open_obligations": [
+    {
+      "task": "PILOT-RESERVOIR_FORMATION-R01-WITNESS",
+      "required": "The candidate-specific original publication under the active request. Provide signed charter and independent partition; exact registration, fit closure and physical support map; original installed thermal report, issued forecast, execution and observer material; and released same-support assay, acquisition calibration, matched reference, custody and native witness."
+    },
+    {
+      "tasks": [
+        "GL-W38-PIL01-HANDOFF",
+        "GL-W48-PIL01-HANDOFF",
+        "GL-W51-PIL01-HANDOFF"
+      ],
+      "required": "Authenticate original upstream receipts on the exact candidate, common target, premises and observed execution."
+    },
+    {
+      "task": "GL-PILOT-RESERVOIR_FORMATION-R01-BIND-REQUEST",
+      "required": "Run the candidate proof on published bytes, extend the one-stage scoped proof to exact dated residence, all original rate and accumulated conversion alternatives, fit clipping, observable support and the exact comparison components. Audit the named declarations and bind the observed result to the upstream receipt roots."
+    }
+  ]
+}
