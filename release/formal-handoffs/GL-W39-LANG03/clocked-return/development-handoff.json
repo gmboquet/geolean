@@ -130,5 +130,14 @@
       "W39-LANG03-T03-RUN"
     ],
     "required": "Current candidate original-byte replay, measured positive and adverse executions, and comparison with the registered empirical reference."
+  },
+  "empirical_return_assembly": {
+    "format": "scicert-w39-compiler-geolean-empirical-approval/1",
+    "approval_sha256": "sha256:5d66764e5c7e8bbcdff82fb8fd07ff09821887c5883aa9465b18018314baf155",
+    "replay_sha256": "sha256:4024e6590e75278c955f9598992a1c7e3254a547ccd53bb452face6594625622",
+    "status": "EMPIRICAL_RETURN_ASSEMBLED",
+    "scope": "Retained development capture and original proof closure",
+    "restricted_replay_control": "Rejected before publishing",
+    "replacement_task": "GEOLEAN-IN-W39-LANG03"
   }
 }

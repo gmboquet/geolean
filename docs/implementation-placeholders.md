@@ -29,6 +29,15 @@ observed results against the registered empirical reference. Evidence from
 those executions governs validation. The three handoffs require no reviewer
 sign-off or issuer signature.
 
+Use `python3 -m tools.prepare_scicert_w39_return capture` to retain a measured
+proof from the selected request and owned Lean environment. Then pass the
+capture directory and its `capture.json` digest, the pinned host trust
+snapshot and evaluation time, and a fresh output directory to
+`python3 -m tools.assemble_scicert_w39_return assemble-empirical`. The
+command reports the approval digest and writes the original replay,
+compiler, input, import and audit closure under the output `store`.
+The host selects that digest for the matching SciCert intake.
+
 At SciCert's implementation cutover, use the registered request and publication
 to replace each stand-in before candidate validation. Record the genuine
 originals, observed replay, and accepted evidence under the existing task
