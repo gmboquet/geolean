@@ -1,0 +1,404 @@
+{
+  "format": "geolean-scoped-development-replay/1",
+  "task": "GL-W43-LANG01-HANDOFF",
+  "status": "MEASURED_SOURCE_REPORT_LOCAL_REPLAY_OBSERVED_ON_TWO_DEVELOPMENT_PUBLICATIONS",
+  "runner": {
+    "path": "tools/replay_scicert_shallow_water.py",
+    "bytes": 7618,
+    "sha256": "sha256:8cccfd09fb8aa248350f31a870ee5633e6be0ceacccd494fcd75539c203d9f2b"
+  },
+  "predecessor": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/shallow-water-authored-proof-request-development.json",
+    "bytes": 2974,
+    "sha256": "sha256:26799c883a0c3346ebc13fb87f686ac31c1b1a66f5f737ece53543a115101966"
+  },
+  "scicert_preparation_revision": "f1f2dc609",
+  "archive": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/shallow-water-source-report-approved-development-artifacts.tar.gz",
+    "bytes": 3039200,
+    "sha256": "sha256:c9fdad56ab5195b292cf8b360bddc6dfca35c23be39a4499e8ae30db72b326e4"
+  },
+  "environment": {
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "measured_inventory_entries": 16400,
+    "approved_geolean_imports": 24
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "tools.replay_scicert_shallow_water",
+    "--request",
+    "<selected-replay-request>",
+    "--request-sha256",
+    "<request-pin>",
+    "--proof-environment",
+    "<selected-environment>",
+    "--output-directory",
+    "<fresh-output>"
+  ],
+  "positive_and_adverse": {
+    "forward": {
+      "report": {
+        "audit_declarations": [
+          "W43ShallowWaterOriginalInput.originalShallowWaterSourceReport",
+          "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero",
+          "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed",
+          "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals",
+          "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound"
+        ],
+        "axiom_log_sha256": "sha256:d9dd326c326c936d129add28759bc413d62569856d241e2984a63493b5ab36a4",
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "continuous_dynamics_enclosure_established": false,
+        "exit_code": 0,
+        "field_qualification_established": false,
+        "format": "geolean-w43-shallow-water-source-report-replay/1",
+        "import_inventory_sha256": "sha256:6b873ea93bf8adc05188e2cc678eb00410dc1fa886d4b9ccc2a055b4f614e120",
+        "kernel_checked": true,
+        "local_decision": "LOCAL_DECISION_VERIFIED",
+        "original_sha256": {
+          "mesh": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda",
+          "model": "sha256:a0dbf106013adfb1990e8cea05d60e594f636ec4495ade7de530fd20edc57c16",
+          "report": "sha256:7d4625b3355ed75720ff5d0edf222cabfd50744a1fe167886be14c91a378600b",
+          "request": "sha256:fc7df244ff77c1f111548a08351e961592cc8a11aa12113a1c56f4b117c9ec6f",
+          "source": "sha256:67c9f14152bf8075724b9f6c44a6228b484b6e21d2ce68bd7fa3190f7cb8b366",
+          "witness": "sha256:7ecef0dac2ec829a2f865d5aedb21f3ef889258db7d161ff92f6fc85709b4a22"
+        },
+        "physical_model_digest": "sha256:a35038fa71eb0058c4e8b309ced7431d66553bb3a03ccdb0cd4be38dbdfa6583",
+        "prepared_request_sha256": "sha256:ede9453fa2a9800e9170fcd905aa0b6cbc2ad11b6879d6555c55ed63e87c9dbe",
+        "proof_environment_sha256": "sha256:d3cf5e030883b91524ca63cafb5f6f85f978aa7643d3e5bff8f43738a0b64ca1",
+        "proof_object_sha256": "sha256:8c115c970b7dfa82245dc70e34590e6321454ccda87c8fbe2a412c5a6c09e848",
+        "proof_source_sha256": "sha256:f8ac56c89178ad2b2443aa9d188348bef1ec4d5918ac696576749f029dad7812",
+        "publication_sha256": "sha256:0a747c2fa549d49da44f604911720f287e8987b0afe21ca1ce1278c62c593b99",
+        "replay_request_sha256": "sha256:197c8591e955b2497b1c6ef86097c2c5860efb945c58eefc83f765c662ab3d0d",
+        "statement_sha256": "sha256:16d32606550a4a4e60beb21ce37110d40ccc86ddad1b4929190a9c1f652bd89d",
+        "status": "COMPLETED",
+        "task_id": "GL-W43-LANG01-HANDOFF"
+      },
+      "report_sha256": "sha256:e0352dc7914f81f93c4a171f81984158f1ef35db91c8bcaa4583d3da453ad33f",
+      "audits": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceReport": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "artifacts": [
+        {
+          "path": "observed-forward/ShallowWaterSourceInput.lean",
+          "bytes": 44555,
+          "sha256": "sha256:f8ac56c89178ad2b2443aa9d188348bef1ec4d5918ac696576749f029dad7812"
+        },
+        {
+          "path": "observed-forward/ShallowWaterSourceInput.olean",
+          "bytes": 3218288,
+          "sha256": "sha256:8c115c970b7dfa82245dc70e34590e6321454ccda87c8fbe2a412c5a6c09e848"
+        },
+        {
+          "path": "observed-forward/axioms.log",
+          "bytes": 602,
+          "sha256": "sha256:d9dd326c326c936d129add28759bc413d62569856d241e2984a63493b5ab36a4"
+        },
+        {
+          "path": "observed-forward/import-inventory.json",
+          "bytes": 5401,
+          "sha256": "sha256:6b873ea93bf8adc05188e2cc678eb00410dc1fa886d4b9ccc2a055b4f614e120"
+        },
+        {
+          "path": "observed-forward/prepared-request.json",
+          "bytes": 3147,
+          "sha256": "sha256:ede9453fa2a9800e9170fcd905aa0b6cbc2ad11b6879d6555c55ed63e87c9dbe"
+        },
+        {
+          "path": "observed-forward/proof-environment.json",
+          "bytes": 3109290,
+          "sha256": "sha256:d3cf5e030883b91524ca63cafb5f6f85f978aa7643d3e5bff8f43738a0b64ca1"
+        },
+        {
+          "path": "observed-forward/replay-request.json",
+          "bytes": 1154,
+          "sha256": "sha256:197c8591e955b2497b1c6ef86097c2c5860efb945c58eefc83f765c662ab3d0d"
+        },
+        {
+          "path": "observed-forward/report.json",
+          "bytes": 2190,
+          "sha256": "sha256:e0352dc7914f81f93c4a171f81984158f1ef35db91c8bcaa4583d3da453ad33f"
+        },
+        {
+          "path": "observed-forward/shallow-water-originals.json",
+          "bytes": 2992,
+          "sha256": "sha256:0a747c2fa549d49da44f604911720f287e8987b0afe21ca1ce1278c62c593b99"
+        },
+        {
+          "path": "selection/forward/objects/67c9f14152bf8075724b9f6c44a6228b484b6e21d2ce68bd7fa3190f7cb8b366",
+          "bytes": 950,
+          "sha256": "sha256:67c9f14152bf8075724b9f6c44a6228b484b6e21d2ce68bd7fa3190f7cb8b366"
+        },
+        {
+          "path": "selection/forward/objects/728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "selection/forward/objects/7d4625b3355ed75720ff5d0edf222cabfd50744a1fe167886be14c91a378600b",
+          "bytes": 1379,
+          "sha256": "sha256:7d4625b3355ed75720ff5d0edf222cabfd50744a1fe167886be14c91a378600b"
+        },
+        {
+          "path": "selection/forward/objects/7ecef0dac2ec829a2f865d5aedb21f3ef889258db7d161ff92f6fc85709b4a22",
+          "bytes": 350,
+          "sha256": "sha256:7ecef0dac2ec829a2f865d5aedb21f3ef889258db7d161ff92f6fc85709b4a22"
+        },
+        {
+          "path": "selection/forward/objects/a0dbf106013adfb1990e8cea05d60e594f636ec4495ade7de530fd20edc57c16",
+          "bytes": 3226,
+          "sha256": "sha256:a0dbf106013adfb1990e8cea05d60e594f636ec4495ade7de530fd20edc57c16"
+        },
+        {
+          "path": "selection/forward/objects/fc7df244ff77c1f111548a08351e961592cc8a11aa12113a1c56f4b117c9ec6f",
+          "bytes": 463,
+          "sha256": "sha256:fc7df244ff77c1f111548a08351e961592cc8a11aa12113a1c56f4b117c9ec6f"
+        },
+        {
+          "path": "selection/forward/shallow-water-originals.json",
+          "bytes": 2992,
+          "sha256": "sha256:0a747c2fa549d49da44f604911720f287e8987b0afe21ca1ce1278c62c593b99"
+        }
+      ]
+    },
+    "honest-adverse": {
+      "report": {
+        "audit_declarations": [
+          "W43ShallowWaterOriginalInput.originalShallowWaterSourceReport",
+          "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero",
+          "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed",
+          "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals",
+          "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound"
+        ],
+        "axiom_log_sha256": "sha256:d9dd326c326c936d129add28759bc413d62569856d241e2984a63493b5ab36a4",
+        "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+        "continuous_dynamics_enclosure_established": false,
+        "exit_code": 0,
+        "field_qualification_established": false,
+        "format": "geolean-w43-shallow-water-source-report-replay/1",
+        "import_inventory_sha256": "sha256:6b873ea93bf8adc05188e2cc678eb00410dc1fa886d4b9ccc2a055b4f614e120",
+        "kernel_checked": true,
+        "local_decision": "REJECTED",
+        "original_sha256": {
+          "mesh": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda",
+          "model": "sha256:a0dbf106013adfb1990e8cea05d60e594f636ec4495ade7de530fd20edc57c16",
+          "report": "sha256:b1f0da068d0e66e9515c02ce2e7dd7442ac34faddbaf9dfd4883a6b5c2d7ec35",
+          "request": "sha256:7dec97b554daf8a46c4f33921cc4e631890fe000383ddea9abdec1ce0e0c4c25",
+          "source": "sha256:67c9f14152bf8075724b9f6c44a6228b484b6e21d2ce68bd7fa3190f7cb8b366",
+          "witness": "sha256:1e5beaa90aa2aea331fd96cf38a3fa1d1decb3ae9c00983a356ae8c13120062b"
+        },
+        "physical_model_digest": "sha256:a35038fa71eb0058c4e8b309ced7431d66553bb3a03ccdb0cd4be38dbdfa6583",
+        "prepared_request_sha256": "sha256:fe7030d97b2ff711bb1b524d97c3d6a6c934589ffe21bdbde1b193c3fa2e4175",
+        "proof_environment_sha256": "sha256:d3cf5e030883b91524ca63cafb5f6f85f978aa7643d3e5bff8f43738a0b64ca1",
+        "proof_object_sha256": "sha256:8296f51a8ab15ad59955903e91a7400983d51259231171d223387c08369a2088",
+        "proof_source_sha256": "sha256:97244cefc64945bc272438a4ae820a1c6649098f1f94fe9b9fa6c532a848068b",
+        "publication_sha256": "sha256:0342eeaf1b23c23a1c8324185edd68720902bf70f65bc41786db2d056fdca1a7",
+        "replay_request_sha256": "sha256:3b17e365133c5b1efc9bfdddb6b5c038d7c614828898b29f87744e40a5cd21f0",
+        "statement_sha256": "sha256:ab6390da59b0f1479cf6fb4f335d04c649d4c450ff9e04d59665092164036add",
+        "status": "COMPLETED",
+        "task_id": "GL-W43-LANG01-HANDOFF"
+      },
+      "report_sha256": "sha256:9f110f984dccfb081bdeef3fc6f0c6ca2db0f5758290bbcc3bea54c9a269c71b",
+      "audits": {
+        "W43ShallowWaterOriginalInput.originalShallowWaterSourceReport": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.ShallowWaterFlux.wallWaterFlux_zero": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.ShallowWaterFlux.wallMomentumFlux_signed": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.ShallowWaterFlux.inventory_of_zero_local_residuals": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Dynamics.ShallowWaterFlux.face_signal_sound": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      },
+      "artifacts": [
+        {
+          "path": "observed-honest-adverse/ShallowWaterSourceInput.lean",
+          "bytes": 45343,
+          "sha256": "sha256:97244cefc64945bc272438a4ae820a1c6649098f1f94fe9b9fa6c532a848068b"
+        },
+        {
+          "path": "observed-honest-adverse/ShallowWaterSourceInput.olean",
+          "bytes": 3266192,
+          "sha256": "sha256:8296f51a8ab15ad59955903e91a7400983d51259231171d223387c08369a2088"
+        },
+        {
+          "path": "observed-honest-adverse/axioms.log",
+          "bytes": 602,
+          "sha256": "sha256:d9dd326c326c936d129add28759bc413d62569856d241e2984a63493b5ab36a4"
+        },
+        {
+          "path": "observed-honest-adverse/import-inventory.json",
+          "bytes": 5401,
+          "sha256": "sha256:6b873ea93bf8adc05188e2cc678eb00410dc1fa886d4b9ccc2a055b4f614e120"
+        },
+        {
+          "path": "observed-honest-adverse/prepared-request.json",
+          "bytes": 3132,
+          "sha256": "sha256:fe7030d97b2ff711bb1b524d97c3d6a6c934589ffe21bdbde1b193c3fa2e4175"
+        },
+        {
+          "path": "observed-honest-adverse/proof-environment.json",
+          "bytes": 3109290,
+          "sha256": "sha256:d3cf5e030883b91524ca63cafb5f6f85f978aa7643d3e5bff8f43738a0b64ca1"
+        },
+        {
+          "path": "observed-honest-adverse/replay-request.json",
+          "bytes": 1168,
+          "sha256": "sha256:3b17e365133c5b1efc9bfdddb6b5c038d7c614828898b29f87744e40a5cd21f0"
+        },
+        {
+          "path": "observed-honest-adverse/report.json",
+          "bytes": 2175,
+          "sha256": "sha256:9f110f984dccfb081bdeef3fc6f0c6ca2db0f5758290bbcc3bea54c9a269c71b"
+        },
+        {
+          "path": "observed-honest-adverse/shallow-water-originals.json",
+          "bytes": 2977,
+          "sha256": "sha256:0342eeaf1b23c23a1c8324185edd68720902bf70f65bc41786db2d056fdca1a7"
+        },
+        {
+          "path": "selection/honest-adverse/objects/1e5beaa90aa2aea331fd96cf38a3fa1d1decb3ae9c00983a356ae8c13120062b",
+          "bytes": 351,
+          "sha256": "sha256:1e5beaa90aa2aea331fd96cf38a3fa1d1decb3ae9c00983a356ae8c13120062b"
+        },
+        {
+          "path": "selection/honest-adverse/objects/67c9f14152bf8075724b9f6c44a6228b484b6e21d2ce68bd7fa3190f7cb8b366",
+          "bytes": 950,
+          "sha256": "sha256:67c9f14152bf8075724b9f6c44a6228b484b6e21d2ce68bd7fa3190f7cb8b366"
+        },
+        {
+          "path": "selection/honest-adverse/objects/728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda",
+          "bytes": 80,
+          "sha256": "sha256:728dc658d7ddd2aea007b558dd9d7342c9cb8e80ca34aef5362256a15772cbda"
+        },
+        {
+          "path": "selection/honest-adverse/objects/7dec97b554daf8a46c4f33921cc4e631890fe000383ddea9abdec1ce0e0c4c25",
+          "bytes": 463,
+          "sha256": "sha256:7dec97b554daf8a46c4f33921cc4e631890fe000383ddea9abdec1ce0e0c4c25"
+        },
+        {
+          "path": "selection/honest-adverse/objects/a0dbf106013adfb1990e8cea05d60e594f636ec4495ade7de530fd20edc57c16",
+          "bytes": 3226,
+          "sha256": "sha256:a0dbf106013adfb1990e8cea05d60e594f636ec4495ade7de530fd20edc57c16"
+        },
+        {
+          "path": "selection/honest-adverse/objects/b1f0da068d0e66e9515c02ce2e7dd7442ac34faddbaf9dfd4883a6b5c2d7ec35",
+          "bytes": 1417,
+          "sha256": "sha256:b1f0da068d0e66e9515c02ce2e7dd7442ac34faddbaf9dfd4883a6b5c2d7ec35"
+        },
+        {
+          "path": "selection/honest-adverse/shallow-water-originals.json",
+          "bytes": 2977,
+          "sha256": "sha256:0342eeaf1b23c23a1c8324185edd68720902bf70f65bc41786db2d056fdca1a7"
+        }
+      ]
+    }
+  },
+  "foreign_proof_refusal": {
+    "exit_code": 2,
+    "diagnostic": "W43_SHALLOW_WATER_SOURCE_REPORT_REPLAY_PROOF_SOURCE",
+    "output_created": false,
+    "originals": [
+      {
+        "path": "selection/foreign-proof-source-request.json",
+        "bytes": 1154,
+        "sha256": "sha256:4182ff3d64a38d96bcbeaf4004543ecf7cd85852234664640839124b8c990b48"
+      },
+      {
+        "path": "foreign-proof-source.log",
+        "bytes": 105,
+        "sha256": "sha256:b5875ad6d63ab771ae3f20dec7062290bc85ac831ada7374e9c2488e68880ad1"
+      }
+    ]
+  },
+  "scope": "A measured local compiler and exact imported module selection replayed both manufactured original publications. The first retains an agreeing local stencil. The second retains a rejected local stencil with forged cell momentum and matched total momentum. Both formal replays completed with the actual authored source correspondence and exact finite disposition.",
+  "remaining": [
+    "Reopen the genuine installed SciCert originals, candidate-approved environment and independent signed return in GEOLEAN-IN-W43-LANG01.",
+    "Continuous accuracy and wider model and solver obligations remain on the registered W43 validations."
+  ]
+}
