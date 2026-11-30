@@ -181,3 +181,31 @@ def test_refuse_withdrawn_owned_proof(tmp_path):
     with pytest.raises(VerificationError, match="RESTRICTED"):
         assembly.prepare_review(args)
     assert not args.destination.exists()
+
+
+def test_emit_empirical_return_without_issuer_entries(tmp_path):
+    signed, _, _, owned_object_pin = _packet(tmp_path, "W39-LANG01")
+    capture_raw = (signed.capture / "capture.json").read_bytes()
+    replay_pin = decode(capture_raw)["replay_sha256"]
+    snapshot = tmp_path / "empty-trust.json"
+    trust = {"as_of": 101, "expires_at": 129, "issuers": {}}
+    args = SimpleNamespace(capture=signed.capture, capture_sha256=raw_digest(capture_raw),
+                           trust_snapshot=snapshot, trust_sha256=_put_json(snapshot, trust), evaluation_time=115,
+                           max_age=30, destination=tmp_path / "empirical")
+    result = assembly.assemble_empirical(args)
+    approval_raw = (args.destination / "approval.json").read_bytes()
+    approval = decode(approval_raw)
+    assert result["status"] == "EMPIRICAL_RETURN_ASSEMBLED"
+    assert result["approval_sha256"] == raw_digest(approval_raw)
+    assert approval["format"] == f"{assembly.WIRE}-empirical-approval/1"
+    assert approval["replay_sha256"] == replay_pin
+    assert "public_check_sha256" in approval
+    assert not {"handoff_sha256", "origin_attestation_sha256", "review_attestation_sha256"} & approval.keys()
+    store = ContentStore(args.destination / "store")
+    assert store.get_attachment(owned_object_pin) == b"Synthetic owned module object"
+
+    args.destination = tmp_path / "restricted"
+    args.trust_sha256 = _put_json(snapshot, trust | {"advisories": [replay_pin]})
+    with pytest.raises(VerificationError, match="RESTRICTED"):
+        assembly.assemble_empirical(args)
+    assert not args.destination.exists()

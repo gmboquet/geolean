@@ -23,6 +23,8 @@ from tools.approved_publication_replay import read_original
 
 WIRE = "scicert-w39-compiler-geolean"
 CAPTURE = "geolean-w39-return-capture/1"
+CAPTURE_STATUS = "CHECKED_REPLAY_RETAINED"
+CAPTURE_STATUSES = {CAPTURE_STATUS, "AWAITING_INDEPENDENT_ATTESTATIONS"}
 ORIGIN_CONTEXT = "geolean-w39-return-origin-context/1"
 LIMITS = Limits(bytes=4 * 1024 * 1024, depth=32, nodes=96_000)
 MAX_ORIGINAL = 64 * 1024 * 1024
@@ -230,7 +232,7 @@ def capture(args):
         replay_pin = store.put_attachment(canonical(replay, LIMITS))
         measurement_pin = store.put_attachment(canonical(measured, LIMITS))
         record = {
-            "format": CAPTURE, "task_id": f"GL-{check}-HANDOFF", "status": "AWAITING_INDEPENDENT_ATTESTATIONS",
+            "format": CAPTURE, "task_id": f"GL-{check}-HANDOFF", "status": CAPTURE_STATUS,
             "binding_sha256": args.binding_sha256, "replay_sha256": replay_pin,
             "compiler_measurement_sha256": measurement_pin, "observed_utc": {"started_at": started,
                                                                           "finished_at": finished},
@@ -246,7 +248,7 @@ def prepare_origin(args):
     root = args.capture.resolve(strict=True)
     raw = _read(root / "capture.json", args.capture_sha256, LIMITS.bytes)
     record = decode(raw, LIMITS)
-    require(record["format"] == CAPTURE and record["status"] == "AWAITING_INDEPENDENT_ATTESTATIONS"
+    require(record["format"] == CAPTURE and record["status"] in CAPTURE_STATUSES
             and args.origin_issuer and args.review_issuer and args.origin_issuer != args.review_issuer,
             CODE + "_ORIGIN")
     store = ContentStore(root / "store")

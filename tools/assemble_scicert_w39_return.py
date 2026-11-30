@@ -1,4 +1,4 @@
-"""Verify the two detached W39 attestations and stage the SciCert formal return."""
+"""Verify retained W39 proof originals and stage an empirical or signed SciCert return."""
 
 import argparse
 from pathlib import Path
@@ -91,47 +91,36 @@ def _signing_payload(handoff, pin, origin_attestation=None):
     return canonical(statement, LIMITS)
 
 
-def _load_packet(args, blocked, trust_identity):
-    capture = args.capture.resolve(strict=True)
-    origin = args.origin.resolve(strict=True)
-    meta = _checked(preparation._read(origin / "origin-context.json", args.origin_context_sha256, LIMITS.bytes), (
-        "format", "capture_sha256", "handoff_sha256", "origin_payload_sha256",
-    ), "ORIGIN")
-    require(meta["format"] == preparation.ORIGIN_CONTEXT, CODE + "_ORIGIN")
-    record = _checked(preparation._read(capture / "capture.json", meta["capture_sha256"], LIMITS.bytes), (
+def _load_replay(capture, capture_pin, blocked, evaluation_time):
+    record = _checked(preparation._read(capture / "capture.json", capture_pin, LIMITS.bytes), (
         "format", "task_id", "status", "binding_sha256", "replay_sha256", "compiler_measurement_sha256", "observed_utc",
     ), "CAPTURE")
-    handoff_pin = meta["handoff_sha256"]
-    handoff_raw = preparation._read(origin / "handoff.json", handoff_pin, LIMITS.bytes)
-    handoff = decode(handoff_raw, LIMITS)
-    require(type(handoff) is dict and type(handoff.get("check_id")) is str
-            and handoff["check_id"] in preparation.CLAIMS, CODE + "_HANDOFF")
-    check = handoff["check_id"]
+    require(record["format"] == preparation.CAPTURE and record["status"] in preparation.CAPTURE_STATUSES,
+            CODE + "_CAPTURE")
+    replay_pin = record["replay_sha256"]
+    replay_raw = _attachment(capture, replay_pin, LIMITS.bytes, blocked)
+    replay = decode(replay_raw, LIMITS)
+    require(type(replay) is dict and type(replay.get("check_id")) is str
+            and replay["check_id"] in preparation.CLAIMS, CODE + "_REPLAY")
+    check = replay["check_id"]
     syntax = ("public_check_sha256",) if check == "W39-LANG01" else ()
     context_fields = (*CONTEXT_FIELDS, *syntax)
-    _fields(handoff, ("format", "status", "task_id", "replay_sha256", "origin_issuer", "review_issuer",
-                     *context_fields, *PROOF_FIELDS), "HANDOFF")
-    require(handoff_raw == canonical(handoff, LIMITS) and handoff["format"] == f"{WIRE}-handoff/2"
-            and handoff["status"] == "COMPLETED" and handoff["task_id"] == f"GL-{check}-HANDOFF"
-            and all(type(handoff[name]) is str and handoff[name] for name in ("origin_issuer", "review_issuer"))
-            and all(type(handoff[name]) is str and preparation.REVISION.fullmatch(handoff[name])
-                    for name in ("source_commit", "geolean_revision")), CODE + "_HANDOFF")
-    require(record["format"] == preparation.CAPTURE and record["status"] == "AWAITING_INDEPENDENT_ATTESTATIONS"
-            and all(record[name] == handoff[name] for name in ("task_id", "replay_sha256")), CODE + "_CAPTURE")
-    context_pins = tuple(handoff[name] for name in ("proof_request_sha256", "original_inventory_sha256", "execution_sha256"))
-    require(all(map(_pin, (*context_pins, record["binding_sha256"]))), CODE + "_HANDOFF")
-    require(blocked.isdisjoint((*context_pins, record["binding_sha256"])), CODE + "_RESTRICTED")
-    replay_raw = _attachment(capture, handoff["replay_sha256"], LIMITS.bytes, blocked)
-    replay = _checked(replay_raw, ("format", "status", "exit_code", "started_at", "finished_at", "named_axiom_audits",
-                                  *context_fields, *PROOF_FIELDS), "REPLAY")
+    _fields(replay, ("format", "status", "exit_code", "started_at", "finished_at", "named_axiom_audits",
+                     *context_fields, *PROOF_FIELDS), "REPLAY")
     started, finished = replay["started_at"], replay["finished_at"]
-    require(replay["format"] == f"{WIRE}-checked-replay/2" and replay["status"] == "COMPLETED"
-            and type(replay["exit_code"]) is int and replay["exit_code"] == 0
-            and all(replay[name] == handoff[name] for name in (*context_fields, *PROOF_FIELDS))
-            and type(started) is type(finished) is int and 0 < started <= finished <= args.evaluation_time
-            and record["observed_utc"] == {"started_at": started, "finished_at": finished}, CODE + "_REPLAY")
-    origin_payload = preparation._read(origin / "origin-payload.json", meta["origin_payload_sha256"], LIMITS.bytes)
-    require(origin_payload == _signing_payload(handoff, handoff_pin), CODE + "_ORIGIN")
+    require(canonical(replay, LIMITS) == replay_raw and replay["format"] == f"{WIRE}-checked-replay/2"
+            and replay["status"] == "COMPLETED" and type(replay["exit_code"]) is int and replay["exit_code"] == 0
+            and type(started) is type(finished) is int and 0 < started <= finished <= evaluation_time
+            and record["observed_utc"] == {"started_at": started, "finished_at": finished}
+            and record["task_id"] == f"GL-{check}-HANDOFF"
+            and all(type(replay[name]) is str and preparation.REVISION.fullmatch(replay[name])
+                    for name in ("source_commit", "geolean_revision")), CODE + "_REPLAY")
+    return record, replay, replay_raw, context_fields
+
+
+def _protected_pins(handoff, record, blocked, *reserved):
+    check = handoff["check_id"]
+    syntax = ("public_check_sha256",) if check == "W39-LANG01" else ()
     candidate = _fields(handoff["candidate"], ("source_digest", "build_digest", "registry_digest"), "CANDIDATE")
     premises = handoff["remaining_premises"]
     require(type(premises) is list and 0 < len(premises) <= 128
@@ -146,15 +135,41 @@ def _load_packet(args, blocked, trust_identity):
     upstream = _fields(handoff["upstream"], preparation.UPSTREAM, "UPSTREAM")
     for row in upstream.values():
         _fields(row, ("handoff_sha256", "proof_root_sha256"), "UPSTREAM")
-    protected = (handoff_pin, trust_identity, handoff["publication_sha256"], handoff["proof_environment_sha256"],
+    protected = (*reserved, handoff["publication_sha256"], handoff["proof_environment_sha256"],
                  *dict.fromkeys((candidate["build_digest"], candidate["source_digest"])), candidate["registry_digest"],
                  *(handoff[field] for field in syntax), *owned.values(), *(row["statement_sha256"] for row in claims.values()),
                  *(pin for row in upstream.values() for pin in row.values()), handoff["replay_sha256"],
                  *(handoff[field] for field in PROOF_FIELDS))
-    require(all(map(_pin, protected)) and len(set(protected)) == len(protected), CODE + "_ALIAS")
-    require(blocked.isdisjoint(protected) and blocked.isdisjoint({meta["capture_sha256"], args.origin_context_sha256}),
-            CODE + "_RESTRICTED")
-    return capture, record, handoff, handoff_pin, handoff_raw, replay, replay_raw, origin_payload, set(protected)
+    context_pins = tuple(handoff[key] for key in ("proof_request_sha256", "original_inventory_sha256", "execution_sha256"))
+    retained_pins = (record["binding_sha256"], record["compiler_measurement_sha256"], *context_pins)
+    require(all(map(_pin, (*protected, *retained_pins))) and len(set(protected)) == len(protected), CODE + "_ALIAS")
+    require(blocked.isdisjoint((*protected, *retained_pins)), CODE + "_RESTRICTED")
+    return set(protected)
+
+
+def _load_packet(args, blocked, trust_identity):
+    capture = args.capture.resolve(strict=True)
+    origin = args.origin.resolve(strict=True)
+    meta = _checked(preparation._read(origin / "origin-context.json", args.origin_context_sha256, LIMITS.bytes), (
+        "format", "capture_sha256", "handoff_sha256", "origin_payload_sha256",
+    ), "ORIGIN")
+    require(meta["format"] == preparation.ORIGIN_CONTEXT, CODE + "_ORIGIN")
+    record, replay, replay_raw, context_fields = _load_replay(
+        capture, meta["capture_sha256"], blocked, args.evaluation_time
+    )
+    handoff_pin = meta["handoff_sha256"]
+    handoff_raw = preparation._read(origin / "handoff.json", handoff_pin, LIMITS.bytes)
+    handoff = _checked(handoff_raw, ("format", "status", "task_id", "replay_sha256", "origin_issuer", "review_issuer",
+                                    *context_fields, *PROOF_FIELDS), "HANDOFF")
+    require(handoff["format"] == f"{WIRE}-handoff/2" and handoff["status"] == "COMPLETED"
+            and all(type(handoff[name]) is str and handoff[name] for name in ("origin_issuer", "review_issuer"))
+            and all(record[name] == handoff[name] for name in ("task_id", "replay_sha256"))
+            and all(replay[name] == handoff[name] for name in (*context_fields, *PROOF_FIELDS)), CODE + "_HANDOFF")
+    origin_payload = preparation._read(origin / "origin-payload.json", meta["origin_payload_sha256"], LIMITS.bytes)
+    require(origin_payload == _signing_payload(handoff, handoff_pin), CODE + "_ORIGIN")
+    occupied = _protected_pins(handoff, record, blocked, handoff_pin, trust_identity,
+                               meta["capture_sha256"], args.origin_context_sha256)
+    return capture, record, handoff, handoff_pin, handoff_raw, replay, replay_raw, origin_payload, occupied
 
 
 def _proof_originals(capture, handoff, replay, replay_raw, record, occupied, blocked):
@@ -301,12 +316,33 @@ def assemble(args):
                 "review_attestation_sha256": args.review_attestation_sha256}
     if handoff["check_id"] == "W39-LANG01":
         approval["public_check_sha256"] = handoff["public_check_sha256"]
+    return _publish(args.destination, approval, originals, occupied, blocked,
+                    status="FORMAL_RETURN_ASSEMBLED", handoff_sha256=pin)
+
+
+def assemble_empirical(args):
+    """Stage the host-pinned replay closure from a checked capture without signer inputs."""
+    _, blocked, trust_identity = _trust(args.trust_snapshot, args.trust_sha256, args.evaluation_time, args.max_age)
+    capture = args.capture.resolve(strict=True)
+    record, replay, replay_raw, _ = _load_replay(capture, args.capture_sha256, blocked, args.evaluation_time)
+    handoff = {**replay, "replay_sha256": record["replay_sha256"]}
+    occupied = _protected_pins(handoff, record, blocked, trust_identity, args.capture_sha256)
+    originals = _proof_originals(capture, handoff, replay, replay_raw, record, occupied, blocked)
+    approval = {"format": f"{WIRE}-empirical-approval/1", "replay_sha256": record["replay_sha256"],
+                **{key: replay[key] for key in APPROVAL_FIELDS}}
+    if replay["check_id"] == "W39-LANG01":
+        approval["public_check_sha256"] = replay["public_check_sha256"]
+    return _publish(args.destination, approval, originals, occupied, blocked,
+                    status="EMPIRICAL_RETURN_ASSEMBLED", replay_sha256=record["replay_sha256"])
+
+
+def _publish(destination, approval, originals, occupied, blocked, *, status, **identity):
     raw = canonical(approval, LIMITS)
     approval_pin = raw_digest(raw)
     require(approval_pin not in occupied, CODE + "_ALIAS")
     require(approval_pin not in blocked, CODE + "_RESTRICTED")
     require(len(raw) + sum(map(len, originals.values())) <= MAX_TOTAL, CODE + "_LIMIT")
-    target = args.destination.absolute()
+    target = destination.absolute()
     require(not target.exists() and not target.is_symlink(), CODE + "_OUTPUT_EXISTS")
     with TemporaryDirectory(prefix=".w39-formal-", dir=target.parent) as temporary:
         bundle = Path(temporary) / "formal"
@@ -316,28 +352,36 @@ def assemble(args):
         (bundle / "approval.json").write_bytes(raw)
         require(not target.exists() and not target.is_symlink(), CODE + "_OUTPUT_EXISTS")
         bundle.rename(target)
-    return {"status": "FORMAL_RETURN_ASSEMBLED", "check_id": handoff["check_id"], "handoff_sha256": pin,
-            "approval_sha256": approval_pin, "intake_directory": f"w39/formal/{handoff['check_id'].lower()}"}
+    return {"status": status, "check_id": approval["check_id"], **identity,
+            "approval_sha256": approval_pin, "intake_directory": f"w39/formal/{approval['check_id'].lower()}"}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("prepare-review", "assemble"):
+    for name in ("prepare-review", "assemble", "assemble-empirical"):
         command = commands.add_parser(name)
-        for key in ("capture", "origin", "trust-snapshot", "origin-attestation", "origin-signature", "destination"):
+        for key in ("capture", "trust-snapshot", "destination"):
             command.add_argument(f"--{key}", type=Path, required=True)
-        for key in ("origin-context-sha256", "trust-sha256", "origin-attestation-sha256"):
-            command.add_argument(f"--{key}", required=True)
+        command.add_argument("--trust-sha256", required=True)
         for key in ("evaluation-time", "max-age"):
             command.add_argument(f"--{key}", type=int, required=True)
+        if name == "assemble-empirical":
+            command.add_argument("--capture-sha256", required=True)
+            command.set_defaults(operation=assemble_empirical)
+        else:
+            for key in ("origin", "origin-attestation", "origin-signature"):
+                command.add_argument(f"--{key}", type=Path, required=True)
+            for key in ("origin-context-sha256", "origin-attestation-sha256"):
+                command.add_argument(f"--{key}", required=True)
+            command.set_defaults(operation=prepare_review if name == "prepare-review" else assemble)
         if name == "assemble":
             command.add_argument("--review-attestation", type=Path, required=True)
             command.add_argument("--review-attestation-sha256", required=True)
             command.add_argument("--review-signature", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
-        result = prepare_review(args) if args.command == "prepare-review" else assemble(args)
+        result = args.operation(args)
     except (VerificationError, OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         parser.exit(1, f"{error}\n")
     print(canonical(result, LIMITS).decode("ascii"))
