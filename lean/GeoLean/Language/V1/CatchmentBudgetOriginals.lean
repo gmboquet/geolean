@@ -5,7 +5,7 @@ The host selects the original source, registered chart, and custody originals. -
 namespace GeoLean.Language.V1.CatchmentBudgetOriginals
 open GeoLean.Wire
 
-private abbrev Object := List (String × Value)
+abbrev Object := List (String × Value)
 
 private def text? : Value → Option String
   | .string value => some value
@@ -17,13 +17,13 @@ private def textAt (rows : Object) (key : String) : Option String :=
 private def expect (rows : Object) (key label : String) : Option Unit :=
   Fields.field? rows key >>= Fields.literal? label
 
-private def record? (name : String) (keys : List String) (value : Value) : Option Object := do
+def record? (name : String) (keys : List String) (value : Value) : Option Object := do
   let wrapper ← Fields.object? ["kind", "type", "fields"] value
   expect wrapper "kind" "record"
   expect wrapper "type" name
   Fields.field? wrapper "fields" >>= Fields.object? keys
 
-private def variant? (name : String) (value : Value) : Option (String × List Value) := do
+def variant? (name : String) (value : Value) : Option (String × List Value) := do
   let wrapper ← Fields.object? ["kind", "type", "case", "values"] value
   expect wrapper "kind" "enum"
   expect wrapper "type" name
@@ -35,15 +35,15 @@ private def quantity? (unit : String) (value : Value) : Option Rat := do
   expect wrapper "unit" unit
   Fields.field? wrapper "value" >>= Fields.rational? 192
 
-private def quantityAt (rows : Object) (key unit : String) : Option Rat :=
+def quantityAt (rows : Object) (key unit : String) : Option Rat :=
   Fields.field? rows key >>= quantity? unit
 
-private def string? (value : Value) : Option String := do
+def string? (value : Value) : Option String := do
   let wrapper ← Fields.object? ["kind", "value"] value
   expect wrapper "kind" "string"
   textAt wrapper "value"
 
-private def stringAt (rows : Object) (key : String) : Option String :=
+def stringAt (rows : Object) (key : String) : Option String :=
   Fields.field? rows key >>= string?
 
 private def boolAt (rows : Object) (key : String) : Option Bool := do
@@ -52,13 +52,13 @@ private def boolAt (rows : Object) (key : String) : Option Bool := do
   let .bool flag ← Fields.field? wrapper "value" | none
   return flag
 
-private def recordAt (rows : Object) (key name : String) (fields : List String) : Option Object :=
+def recordAt (rows : Object) (key name : String) (fields : List String) : Option Object :=
   Fields.field? rows key >>= record? name fields
 
 private def ids := ["catchment_id", "boundary_id", "storage_definition_id", "outlet_id",
   "input_vintage_id", "clock_id", "condition_id"]
 
-private structure Window where
+structure Window where
   identifiers : List String
   condition : String
   track : String
@@ -75,10 +75,10 @@ private def window? (value : Value) : Option Window := do
   return ⟨identifiers, ← stringAt rows "condition_id", track, ← quantityAt rows "issue_at" "s",
     ← quantityAt rows "start_at" "s", ← quantityAt rows "end_at" "s"⟩
 
-private def windowAt (rows : Object) (name : String) : Option Window :=
+def windowAt (rows : Object) (name : String) : Option Window :=
   Fields.field? rows name >>= window?
 
-private def volume? (value : Value) : Option (Option Rat) := do
+def volume? (value : Value) : Option (Option Rat) := do
   match ← variant? "ReportedVolume" value with
   | ("Missing", []) => return none
   | ("Known", [amount]) => return some (← quantity? "m^3" amount)
@@ -105,7 +105,7 @@ inductive Outcome where
   | invalidSelection | unqualifiedIssue
   deriving DecidableEq, Repr
 
-private def fluxRoles : List (String × Rat) :=
+def fluxRoles : List (String × Rat) :=
   [("precipitation", 1), ("evapotranspiration", -1), ("discharge", -1),
     ("withdrawals", -1), ("net_boundary_inflow", 1)]
 
@@ -138,16 +138,22 @@ private def compareReadout (target : Window) (amount : Option Rat) (rows : Objec
     return .compared filed lo hi (filed - hi) (filed - lo) (decide (lo ≤ filed ∧ filed ≤ hi))
   | _ => none
 
+def filedKeys : List String := ["target", "release_id", "fit_lineage", "original_issue",
+  "latest_input_at", "published_at", "opening_storage", "closing_storage", "fluxes"]
+
+def heldKeys : List String := ["target", "actual_condition_id", "closing_storage", "discharge"]
+
+def readoutKeys : List String := ["target", "lineage", "measurement_class_id", "custody_at", "evidence"]
+
 private def compareHeld (target : Window) (fitLineage : String) (closing : Rat) (discharge : Option Rat)
     (value : Value) : Option Held := do
-  let held ← record? "HeldCatchment" ["target", "actual_condition_id", "closing_storage", "discharge"] value
+  let held ← record? "HeldCatchment" heldKeys value
   let support ← windowAt held "target"
   if support ≠ target then return .unmatchedCatchment
   let condition ← stringAt held "actual_condition_id"
   if condition ≠ target.condition then return .changedCondition
-  let keys := ["target", "lineage", "measurement_class_id", "custody_at", "evidence"]
-  let storage ← recordAt held "closing_storage" "HeldReadout" keys
-  let outlet ← recordAt held "discharge" "HeldReadout" keys
+  let storage ← recordAt held "closing_storage" "HeldReadout" readoutKeys
+  let outlet ← recordAt held "discharge" "HeldReadout" readoutKeys
   let a ← stringAt storage "lineage"
   let b ← stringAt outlet "lineage"
   if a = "" || b = "" || a = b || a = fitLineage || b = fitLineage then return .reusedMeasurement
@@ -159,8 +165,7 @@ def assess (value : Value) : Option Outcome := do
   let target ← windowAt inputs "selected"
   if target.identifiers.any (· == "") || !(decide (target.issue < target.start ∧ target.start < target.finish)) then
     return .invalidSelection
-  let filed ← recordAt inputs "filed" "FiledWaterBudget" ["target", "release_id", "fit_lineage", "original_issue",
-    "latest_input_at", "published_at", "opening_storage", "closing_storage", "fluxes"]
+  let filed ← recordAt inputs "filed" "FiledWaterBudget" filedKeys
   let filedTarget ← windowAt filed "target"
   let releaseId ← stringAt filed "release_id"
   let lineage ← stringAt filed "fit_lineage"

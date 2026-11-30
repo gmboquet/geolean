@@ -1,0 +1,406 @@
+{
+  "format": "geolean-gc038-ec031-development-replay/1",
+  "task": "GL-W52-LANG01-HANDOFF",
+  "status": "DEVELOPMENT_ORIGINAL_UNCERTAINTY_KERNEL_CHECKED",
+  "scicert_selected_binding": {
+    "path": "release/parallel-runs/PP10/earth-language/GC038/EARTH-GC038-EC031-BIND.json",
+    "bytes": 28388,
+    "sha256": "sha256:5d656bccf09f80a9270c29747142df16810c3555925fb404aa3ff702e412b73a"
+  },
+  "scicert_binding_revision": "03e5807c2c36b9d909c05a5294b21e1c826f18c7",
+  "registered_source": {
+    "source": {
+      "path": "examples/scientific-language/earth/GC038/budget_uncertainty.sci",
+      "bytes": 10187,
+      "sha256": "sha256:e610fec05181b8125bc7dc9e1a329fcd9924e3b58dc648f418f3daab26344982"
+    },
+    "dependency": {
+      "path": "examples/scientific-language/earth/GC038/study.sci",
+      "bytes": 7503,
+      "sha256": "sha256:cc78af5c4792df96bd4fb8c1efc35f6b170a06f78a92e8145f8f52fdb065798c"
+    }
+  },
+  "geo_sources": [
+    {
+      "path": "lean/GeoLean/Language/V1/CatchmentBudgetOriginals.lean",
+      "bytes": 8732,
+      "sha256": "sha256:c419b7b93f9e30e7fafbcaa7d576dea01c786cfabba488ab6679b904ca401dae"
+    },
+    {
+      "path": "lean/GeoLean/Language/V1/CatchmentUncertaintyOriginals.lean",
+      "bytes": 15306,
+      "sha256": "sha256:aea706c2f051333f707dce607f88a2a76b35371a49da5b06fefab026734b9e60"
+    },
+    {
+      "path": "lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+      "bytes": 3057,
+      "sha256": "sha256:1e245006a724b0f2aebf5e832c633f3c8fbd9dd4e877fc9db7668fad2f93ef56"
+    },
+    {
+      "path": "tools/render_scicert_catchment_uncertainty_input.py",
+      "bytes": 4414,
+      "sha256": "sha256:29254c6c7e4f882341fcd195bc4d3792f988f9e9a4a6be0a9835514ca232256a"
+    }
+  ],
+  "compiler": {
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "executable": {
+      "path": "toolchain/bin/lean",
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "export_manifest": {
+      "path": "darwin-arm64-9df586dcc594/manifest.json",
+      "bytes": 9399755,
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "proof_module_objects": [
+      {
+        "path": "GeoLean/Language/V1/CatchmentBudgetOriginals.olean",
+        "bytes": 1376032,
+        "sha256": "sha256:ee43efbafbc615714e9ffd7f04e4e9ff03076252e5a8d229802a6dadf108a823"
+      },
+      {
+        "path": "GeoLean/Language/V1/CatchmentUncertaintyOriginals.olean",
+        "bytes": 1394624,
+        "sha256": "sha256:4c455798eea95323f43b402adee854bfc442244a1a933ce5a21b4856e31d4534"
+      }
+    ],
+    "candidate_environment_qualified": false
+  },
+  "stage_command": "python3 -B tools/render_scicert_catchment_uncertainty_input.py --scicert-root SCICERT --binding-sha256 PIN --case CASE --output Proof.lean",
+  "kernel_command": "lean -o Proof.olean Proof.lean",
+  "command_source_matches_direct_staging": true,
+  "general_theorem_log": {
+    "path": "CatchmentUncertaintyOriginals.log",
+    "bytes": 133,
+    "sha256": "sha256:4fd4adfaf911b72e6d1472b05962b42860b8f45f37771e9b6c8c5d5651fd174d"
+  },
+  "general_theorem_axioms": {
+    "GeoLean.Language.V1.CatchmentUncertaintyOriginals.sharedSupport_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/catchment-uncertainty-development-artifacts.tar.gz",
+    "bytes": 5324216,
+    "sha256": "sha256:f6c093661edaf91b89d0fad4951088e83c55df563b9f38f0ebda4e94c1bdc5c8"
+  },
+  "results": [
+    {
+      "case": "shared-loading-cancels-without-reconciliation",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec031-shared-loading-cancels-without-reconciliation.inputs.json",
+        "bytes": 23102,
+        "sha256": "sha256:3336184c9570915badf3726ed280ae573832061a4a0e150ea59d6c7107226047",
+        "selector": "/"
+      },
+      "original": {
+        "path": "shared-loading-cancels-without-reconciliation/original.json",
+        "bytes": 23102,
+        "sha256": "sha256:3336184c9570915badf3726ed280ae573832061a4a0e150ea59d6c7107226047"
+      },
+      "expected_typed_projection": {
+        "path": "shared-loading-cancels-without-reconciliation/expected.json",
+        "bytes": 1156,
+        "sha256": "sha256:1c550d4e778adbb17050c7f6a08fa9f55c55595ce34a91b06a04709cbd01f18b"
+      },
+      "source": {
+        "path": "shared-loading-cancels-without-reconciliation/Proof.lean",
+        "bytes": 56647,
+        "sha256": "sha256:6ef6b376f8365fbe5f2ac799282ceeca839b466d7727b285b82bc8c9bce20e2d"
+      },
+      "proof_object": {
+        "path": "shared-loading-cancels-without-reconciliation/Proof.olean",
+        "bytes": 3023088,
+        "sha256": "sha256:30214650e49ae5def5952b3ae9ec0e3c732036434f690ec3634d2c1759bb2979"
+      },
+      "log": {
+        "path": "shared-loading-cancels-without-reconciliation/Proof.log",
+        "bytes": 130,
+        "sha256": "sha256:8f03ca0f3f85a585e60265e00018f6c93c683bdaa9294dd6e195412adb2497bb"
+      },
+      "exit_code": 0,
+      "axiom_audit": {
+        "GC038CatchmentUncertaintyInput.originalSharedCalibrationAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "The original residual is -3 m^3 and the shared mode cancels because 4+2-4-2=0. The signed local error spans [-2,5], so the unchanged residual has support [-5,2]. Closing storage and discharge share a feasible mode in [-1,0]. This is support, with no adjustment to any original term."
+    },
+    {
+      "case": "individually-feasible-but-no-shared-sensor-mode",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec031-individually-feasible-but-no-shared-sensor-mode.inputs.json",
+        "bytes": 23102,
+        "sha256": "sha256:c3037c38cae2ef08333d666bdac8b6bc720359d3a7e331c40af287d8795f1f68",
+        "selector": "/"
+      },
+      "original": {
+        "path": "individually-feasible-but-no-shared-sensor-mode/original.json",
+        "bytes": 23102,
+        "sha256": "sha256:c3037c38cae2ef08333d666bdac8b6bc720359d3a7e331c40af287d8795f1f68"
+      },
+      "expected_typed_projection": {
+        "path": "individually-feasible-but-no-shared-sensor-mode/expected.json",
+        "bytes": 964,
+        "sha256": "sha256:d0c5a891d3b52f6ad158ddcff895462960532db19a6e197726dffe2c275e2164"
+      },
+      "source": {
+        "path": "individually-feasible-but-no-shared-sensor-mode/Proof.lean",
+        "bytes": 55510,
+        "sha256": "sha256:9f848cedec6928c23419180cf131039211e4e8e2545d208f3fc821c26626fb06"
+      },
+      "proof_object": {
+        "path": "individually-feasible-but-no-shared-sensor-mode/Proof.olean",
+        "bytes": 2965824,
+        "sha256": "sha256:479130b9f0cd97383503649260141ab8584d52b9158347558da7b45964423226"
+      },
+      "log": {
+        "path": "individually-feasible-but-no-shared-sensor-mode/Proof.log",
+        "bytes": 130,
+        "sha256": "sha256:8f03ca0f3f85a585e60265e00018f6c93c683bdaa9294dd6e195412adb2497bb"
+      },
+      "exit_code": 0,
+      "axiom_audit": {
+        "GC038CatchmentUncertaintyInput.originalSharedCalibrationAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "The storage interval requires mode at most -1/2. The outlet interval requires mode at least 1/2. Both intervals can match separately, while no one shared mode satisfies both."
+    },
+    {
+      "case": "gravimetry-only-additional-total-storage",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec031-gravimetry-only-additional-total-storage.inputs.json",
+        "bytes": 23100,
+        "sha256": "sha256:41d654a15d1b33013242d2112544e4ffabd29812822a5abd4cb0eb9d51c24788",
+        "selector": "/"
+      },
+      "original": {
+        "path": "gravimetry-only-additional-total-storage/original.json",
+        "bytes": 23100,
+        "sha256": "sha256:41d654a15d1b33013242d2112544e4ffabd29812822a5abd4cb0eb9d51c24788"
+      },
+      "expected_typed_projection": {
+        "path": "gravimetry-only-additional-total-storage/expected.json",
+        "bytes": 1167,
+        "sha256": "sha256:6ddf2f9a50a70cc5823e4d77204dca4f32dd60097b0bc69afcb84113f66b0904"
+      },
+      "source": {
+        "path": "gravimetry-only-additional-total-storage/Proof.lean",
+        "bytes": 56667,
+        "sha256": "sha256:0e317671e8a330773ad7f3d94067235bb1dd291d107035c2e19507c16f432e32"
+      },
+      "proof_object": {
+        "path": "gravimetry-only-additional-total-storage/Proof.olean",
+        "bytes": 3023104,
+        "sha256": "sha256:42c639737b30d68ffff9cea5049285300264c44fe6b9ee126b543a6435d72d2b"
+      },
+      "log": {
+        "path": "gravimetry-only-additional-total-storage/Proof.log",
+        "bytes": 130,
+        "sha256": "sha256:8f03ca0f3f85a585e60265e00018f6c93c683bdaa9294dd6e195412adb2497bb"
+      },
+      "exit_code": 0,
+      "axiom_audit": {
+        "GC038CatchmentUncertaintyInput.originalSharedCalibrationAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "The same matched coarse gravimetric volume provides an additional constraint on total storage, distinct from independent compartment evidence."
+    },
+    {
+      "case": "gravimetric-total-cannot-validate-groundwater",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec031-gravimetric-total-cannot-validate-groundwater.inputs.json",
+        "bytes": 23118,
+        "sha256": "sha256:98d67e330c6ae80bd566ed37644310a3aaa1b2de639f1404baf2682f951596c6",
+        "selector": "/"
+      },
+      "original": {
+        "path": "gravimetric-total-cannot-validate-groundwater/original.json",
+        "bytes": 23118,
+        "sha256": "sha256:98d67e330c6ae80bd566ed37644310a3aaa1b2de639f1404baf2682f951596c6"
+      },
+      "expected_typed_projection": {
+        "path": "gravimetric-total-cannot-validate-groundwater/expected.json",
+        "bytes": 903,
+        "sha256": "sha256:242486920473f74beb5a7d12e04b05e590aa2f20e8570693d0d5e9ff06e17294"
+      },
+      "source": {
+        "path": "gravimetric-total-cannot-validate-groundwater/Proof.lean",
+        "bytes": 54886,
+        "sha256": "sha256:39cd05cc6455505c1d38d06033526ed3fbb3aa311c2fcf8b26fc5cfbfa567ece"
+      },
+      "proof_object": {
+        "path": "gravimetric-total-cannot-validate-groundwater/Proof.olean",
+        "bytes": 2931040,
+        "sha256": "sha256:cb6f98be5ce631d44aa00c387c9e1b4e231cc228ad06874615c1598e4dd52615"
+      },
+      "log": {
+        "path": "gravimetric-total-cannot-validate-groundwater/Proof.log",
+        "bytes": 130,
+        "sha256": "sha256:8f03ca0f3f85a585e60265e00018f6c93c683bdaa9294dd6e195412adb2497bb"
+      },
+      "exit_code": 0,
+      "axiom_audit": {
+        "GC038CatchmentUncertaintyInput.originalSharedCalibrationAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "A gravimetric total footprint cannot validate the declared groundwater compartment. Preserve the original numerical budget and its separate enclosure."
+    },
+    {
+      "case": "held-outlet-sensor-class-reused",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec031-held-outlet-sensor-class-reused.inputs.json",
+        "bytes": 23196,
+        "sha256": "sha256:52a01cd9cca9b287ffa407f616cff5665521734500d8f4327362493995742489",
+        "selector": "/"
+      },
+      "original": {
+        "path": "held-outlet-sensor-class-reused/original.json",
+        "bytes": 23196,
+        "sha256": "sha256:52a01cd9cca9b287ffa407f616cff5665521734500d8f4327362493995742489"
+      },
+      "expected_typed_projection": {
+        "path": "held-outlet-sensor-class-reused/expected.json",
+        "bytes": 80,
+        "sha256": "sha256:ff6abc154000e49811814ec24eb566dba5c04ac3f13e2f93c6da32fba335e167"
+      },
+      "source": {
+        "path": "held-outlet-sensor-class-reused/Proof.lean",
+        "bytes": 48730,
+        "sha256": "sha256:8518740b2502c27df2b4b6039af93ea7d26693982f15f1bccaa7e5f518d0b9b4"
+      },
+      "proof_object": {
+        "path": "held-outlet-sensor-class-reused/Proof.olean",
+        "bytes": 2605320,
+        "sha256": "sha256:67d9a16f4ad0dbd7b773ccc75a84a6611316076e6e20488b8fdb1519b8967c6f"
+      },
+      "log": {
+        "path": "held-outlet-sensor-class-reused/Proof.log",
+        "bytes": 130,
+        "sha256": "sha256:8f03ca0f3f85a585e60265e00018f6c93c683bdaa9294dd6e195412adb2497bb"
+      },
+      "exit_code": 0,
+      "axiom_audit": {
+        "GC038CatchmentUncertaintyInput.originalSharedCalibrationAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "Fitting on a held outlet sensor class invalidates the reserved comparison at class level."
+    },
+    {
+      "case": "unphysical-opening-stock-envelope",
+      "registered_original": {
+        "path": "release/parallel-runs/PP10/earth-language/GC038/reference/GC038-ec031-unphysical-opening-stock-envelope.inputs.json",
+        "bytes": 23104,
+        "sha256": "sha256:5402fcd9bc51b216fa38dfb1836c2ada8842f82bb7a70f28aae75611f237c0dc",
+        "selector": "/"
+      },
+      "original": {
+        "path": "unphysical-opening-stock-envelope/original.json",
+        "bytes": 23104,
+        "sha256": "sha256:5402fcd9bc51b216fa38dfb1836c2ada8842f82bb7a70f28aae75611f237c0dc"
+      },
+      "expected_typed_projection": {
+        "path": "unphysical-opening-stock-envelope/expected.json",
+        "bytes": 85,
+        "sha256": "sha256:eb94f418449e5f1daef47e376e6c6d30ce586cd03706da3f7a036c137a244c3a"
+      },
+      "source": {
+        "path": "unphysical-opening-stock-envelope/Proof.lean",
+        "bytes": 48843,
+        "sha256": "sha256:b6ba3323ac12f65ee8a2c14c570e1783b7bf7b264c8bad24b9467b70af9d67c3"
+      },
+      "proof_object": {
+        "path": "unphysical-opening-stock-envelope/Proof.olean",
+        "bytes": 2611088,
+        "sha256": "sha256:262b1f696aac1f1b24f4b7ab29b7357f28426814f4eace1c782d8ae5e60a24f1"
+      },
+      "log": {
+        "path": "unphysical-opening-stock-envelope/Proof.log",
+        "bytes": 130,
+        "sha256": "sha256:8f03ca0f3f85a585e60265e00018f6c93c683bdaa9294dd6e195412adb2497bb"
+      },
+      "exit_code": 0,
+      "axiom_audit": {
+        "GC038CatchmentUncertaintyInput.originalSharedCalibrationAssessment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "registered_calculation": "The declared mode would permit opening storage 100-135=-35 m^3. An invalid physical enclosure cannot qualify the uncertainty comparison."
+    }
+  ],
+  "fabricated_joint_success_control": {
+    "change": "Splice the compatible report into the original where storage and flow have disjoint calibration constraints.",
+    "original": {
+      "path": "invented-joint-agreement/original.json",
+      "bytes": 23102,
+      "sha256": "sha256:c3037c38cae2ef08333d666bdac8b6bc720359d3a7e331c40af287d8795f1f68"
+    },
+    "substituted_report": {
+      "path": "invented-joint-agreement/expected.json",
+      "bytes": 1156,
+      "sha256": "sha256:1c550d4e778adbb17050c7f6a08fa9f55c55595ce34a91b06a04709cbd01f18b"
+    },
+    "ordinary_source": {
+      "path": "invented-joint-agreement/Proof.lean",
+      "bytes": 56647,
+      "sha256": "sha256:8086fe4c683ae9f2b6273a35ccce0fc12336b4d48e08f0721189d2c6f3f3b842"
+    },
+    "ordinary_log": {
+      "path": "invented-joint-agreement/Proof.log",
+      "bytes": 631,
+      "sha256": "sha256:f9192b449d428d8445bec13a4067a25dd53b7197cecd96ce2a4ce1602c6aca8d"
+    },
+    "ordinary_exit_code": 1,
+    "refusal_source": {
+      "path": "invented-joint-agreement/Refusal.lean",
+      "bytes": 56648,
+      "sha256": "sha256:7fd9a27648d6e451177a118ea1f22241a702440ebe18b3a7248b1dff62b8a5c3"
+    },
+    "refusal_object": {
+      "path": "invented-joint-agreement/Refusal.olean",
+      "bytes": 3023192,
+      "sha256": "sha256:8dc225be8b55a280793e4ba5e7dac977633ada8a7e3778e16b77e79478f7b6e1"
+    },
+    "refusal_log": {
+      "path": "invented-joint-agreement/Refusal.log",
+      "bytes": 130,
+      "sha256": "sha256:8f03ca0f3f85a585e60265e00018f6c93c683bdaa9294dd6e195412adb2497bb"
+    },
+    "refusal_axioms": {
+      "GC038CatchmentUncertaintyInput.originalSharedCalibrationAssessment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "scope": [
+    "Each proof reopens exact registered reference input bytes and the corresponding selected typed result. The host verifies the original authored source and its sole dependency by the binding digests.",
+    "The kernel recomputes the signed nominal residual, correlated affine propagation and shared-mode intersection. Proof of shared support uses one real calibration mode for both separate local-error existential witnesses.",
+    "The fixtures are constructed. The proof covers finite original-wire arithmetic and matching held-group metadata. The two domain-language source files are pinned; installed compiler correspondence, actual field custody and sampling remain separate obligations."
+  ],
+  "remaining": [
+    "Prove EC155 transit and pathway comparison from original registered inputs, including jointly feasible mixing fractions and independent tracer and age lineage.",
+    "Supply candidate-bound evidence for the remaining GeoLean language and Earth-method obligations and replace the registered development probes after SciCert implementation readiness."
+  ]
+}
