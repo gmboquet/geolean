@@ -1,0 +1,489 @@
+{
+  "authority": "MEASURED_LOCAL_KERNEL_REPLAY",
+  "candidate": {
+    "build_digest": "sha256:3895c7ca888acd1790956e5b4427fded8a70b5757d41617a383a1e82aa5aa1fd",
+    "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+    "source_digest": "sha256:1faf95c6cd48821988ae0a86faf970fc7321b442596a3dbf659b931756cccc1e"
+  },
+  "geolean_revision": "7ed656f6b5fa5fb08dc8a17fb9ccb056e7ec98b6",
+  "independent_approval_established": false,
+  "proof": {
+    "accepted": true,
+    "checker_build": "sha256:273db91966b5b89637ecf4164aa73ce4b8b42db1124a2f9c3cf42332c2aaf9bb",
+    "checker_stack_kib": 65536,
+    "checker_threads": 1,
+    "compiler_execution_sha256": "sha256:bccef1319158804f7e450b05cd35ca896bde68ece0053004aac1987199c12219",
+    "elapsed_seconds": 89.756,
+    "helper_sources": {
+      "geolean/core/lean_audit.py": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13",
+      "geolean/core/lean_bridge.py": "sha256:b8f3dc9cfe62b8ac36eafe71619d530e85cc5bb77de04db81567c435313eff39",
+      "geolean/core/owned_kernel.py": "sha256:bdbf3fcc43c24afb2fb8b93615855f0407d365626d74a8667ffedfdd7b66bab1",
+      "geolean/core/owned_library.py": "sha256:84176a70d3f1acbbef7f51779834ec25e7d824f28bc318aadac6ebfa1869c195"
+    },
+    "input_audits": {
+      "GeoLean.W39PublishedLinkedTypes.original_linked_types": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "input_command": {
+      "arguments": [
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "<proof-object>",
+        "<proof-source>"
+      ],
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "returncode": 0
+    },
+    "input_diagnostics": "'GeoLean.W39PublishedLinkedTypes.original_linked_types' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "kernel_checked": true,
+    "method_audits": {
+      "GeoLean.Language.V1.Parser.hostView_sound": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.V1.Parser.parseBytes_sound": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "method_compilations": [
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Wire.StrictJson",
+        "object_sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+        "source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Wire.FormalGrammar",
+        "object_sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+        "source_sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "'GeoLean.Wire.Grammar.integer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Wire.Grammar.members_unique' depends on axioms: [propext, Quot.sound]\n'GeoLean.Wire.Grammar.character_printable' depends on axioms: [propext, Quot.sound]\n'GeoLean.Wire.Grammar.stringToken_printable' depends on axioms: [propext, Quot.sound]\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Wire.GrammarLemmas",
+        "object_sha256": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+        "source_sha256": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "'GeoLean.Wire.Grammar.integer_sound' depends on axioms: [propext, Quot.sound]\n'GeoLean.Wire.Grammar.hex_sound' depends on axioms: [propext]\n'GeoLean.Wire.Grammar.escape_sound' depends on axioms: [propext]\n'GeoLean.Wire.Grammar.stringLoop_sound' depends on axioms: [propext, Quot.sound]\n'GeoLean.Wire.Grammar.string_token_sound' depends on axioms: [propext, Quot.sound]\n'GeoLean.Wire.Grammar.decoded_string_invariants' depends on axioms: [propext, Quot.sound]\n'GeoLean.Wire.Grammar.consumeWord_sound' depends on axioms: [propext]\n'GeoLean.Wire.Grammar.consumeWord_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Wire.Grammar.ws_prefix' depends on axioms: [propext]\nGeoLean.Wire.Grammar.integer_sound {input : List Char} {value : Int} {rest : List Char}\n  (success : integer input = Except.ok (value, rest)) : \u2203 token, input = token ++ rest \u2227 IntegerToken token value\nGeoLean.Wire.Grammar.escape_sound {input : List Char} {c : Char} {rest : List Char}\n  (success : escape input = Except.ok (c, rest)) : \u2203 token, input = token ++ rest \u2227 Character ('\\\\' :: token) c\nGeoLean.Wire.Grammar.stringLoop_sound {limit fuel : Nat} {input acc : List Char} {count : Nat} {value : String}\n  {rest : List Char} (initialBound : count \u2264 limit)\n  (success : stringLoop limit fuel input acc count = Except.ok (value, rest)) :\n  \u2203 token chars,\n    input = token ++ '\\\"' :: rest \u2227\n      Characters token chars \u2227 value = { data := acc.reverse ++ chars } \u2227 count + chars.length \u2264 limit\nGeoLean.Wire.Grammar.string_token_sound {limit fuel : Nat} {input : List Char} {value : String} {rest : List Char}\n  (success : stringLoop limit fuel input [] 0 = Except.ok (value, rest)) :\n  \u2203 token, input = token ++ '\\\"' :: rest \u2227 StringToken ('\\\"' :: (token ++ ['\\\"'])) value \u2227 value.length \u2264 limit\nGeoLean.Wire.Grammar.decoded_string_invariants {limit fuel : Nat} {input : List Char} {value : String}\n  {rest : List Char} (success : stringLoop limit fuel input [] 0 = Except.ok (value, rest)) :\n  value.length \u2264 limit \u2227 \u2200 (c : Char), c \u2208 value.toList \u2192 AsciiPrintable c\nGeoLean.Wire.Grammar.consumeWord_sound {expected input rest : List Char}\n  (success : consumeWord expected input = some rest) : input = expected ++ rest\nGeoLean.Wire.Grammar.consumeWord_complete (expected rest : List Char) :\n  consumeWord expected (expected ++ rest) = some rest\nGeoLean.Wire.Grammar.ws_prefix (input : List Char) : \u2203 token, input = token ++ ws input \u2227 White token\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Wire.ParserSoundness",
+        "object_sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+        "source_sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "'GeoLean.Wire.Grammar.recursive_syntax_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Wire.Grammar.parseValue_syntax_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Wire.Grammar.parseArray_syntax_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Wire.Grammar.parseObject_syntax_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Wire.Grammar.parseBytes_grammar_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Wire.Grammar.decoded_object_keys_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\nGeoLean.Wire.Grammar.parseValue_syntax_sound {limits : Limits} {fuel depth nodes : Nat} {input : List Char}\n  {result : Parsed} (success : parseValue limits fuel depth nodes input = Except.ok result) : ValuePrefix input result\nGeoLean.Wire.Grammar.parseArray_syntax_sound {limits : Limits} {fuel depth nodes : Nat} {input : List Char}\n  {acc : List Value} {result : Parsed} (success : parseArray limits fuel depth nodes input acc = Except.ok result) :\n  ArrayPrefix input acc result\nGeoLean.Wire.Grammar.parseObject_syntax_sound {limits : Limits} {fuel depth nodes : Nat} {input : List Char}\n  {acc : List (String \u00d7 Value)} {result : Parsed}\n  (success : parseObject limits fuel depth nodes input acc = Except.ok result) : ObjectPrefix input acc result\nGeoLean.Wire.Grammar.parseBytes_grammar_sound {bytes : List UInt8} {limits : Limits} {value : Value}\n  (success : parseBytes bytes limits = Except.ok value) : ByteDocument bytes value\nGeoLean.Wire.Grammar.decoded_object_keys_unique {bytes : List UInt8} {limits : Limits} {fields : List (String \u00d7 Value)}\n  (success : parseBytes bytes limits = Except.ok (Value.object fields)) : (List.map Prod.fst fields).Nodup\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Wire.RecursiveSoundness",
+        "object_sha256": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+        "source_sha256": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "'GeoLean.Wire.Grammar.recursive_resources_sound' depends on axioms: [propext, Quot.sound]\n'GeoLean.Wire.Grammar.parseValue_resources_sound' depends on axioms: [propext, Quot.sound]\n'GeoLean.Wire.Grammar.parseBytes_resources_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Wire.Grammar.decoder_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\nGeoLean.Wire.Grammar.parseValue_resources_sound {limits : Limits} {fuel depth nodes : Nat} {input : List Char}\n  {result : Parsed} (success : parseValue limits fuel depth nodes input = Except.ok result) :\n  \u2203 n d c, Shape result.value n d c \u2227 n + result.nodesLeft = nodes \u2227 depth + d \u2264 limits.depth \u2227 c \u2264 limits.stringChars\nGeoLean.Wire.Grammar.parseBytes_resources_sound {bytes : List UInt8} {limits : Limits} {value : Value}\n  (success : parseBytes bytes limits = Except.ok value) : Admissible limits bytes value\nGeoLean.Wire.Grammar.decoder_sound : DecoderSound\ndef GeoLean.Wire.Grammar.DecoderSound : Prop :=\n\u2200 (bytes : List UInt8) (limits : Limits) (v : Value),\n  parseBytes bytes limits = Except.ok v \u2192 ByteDocument bytes v \u2227 Admissible limits bytes v\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Wire.ResourceSoundness",
+        "object_sha256": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+        "source_sha256": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "GeoLean/Wire/RationalText.lean:176:32: warning: This simp argument is unused:\n  slash\n\nHint: Omit it from the simp argument list.\n  simp only [splitSlashLoop,s\u0335l\u0335a\u0335s\u0335h\u0335,\u0335 \u0332ih, \u0332List.reverse_cons]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nGeoLean/Wire/RationalText.lean:192:47: warning: This simp argument is unused:\n  head\n\nHint: Omit it from the simp argument list.\n  simp only [List.cons_append, \u0332splitSlashLoop,\u0335h\u0335e\u0335a\u0335d\u0335]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Wire.RationalText",
+        "object_sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+        "source_sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "GeoLean/Language/V1/Parser.lean:610:4: warning: unused variable `fuel`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nGeoLean/Language/V1/Parser.lean:1100:17: warning: unused variable `rest`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.Parser",
+        "object_sha256": "sha256:ce4d108e7ef265a06d1cd94e2fd3d00397dcf5d3922f07197116d890c06cf039",
+        "source_sha256": "sha256:78ac5b57e73923250b13cd0a55784599702ccd37fd9960ca640aaa75af4417ba"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "GeoLean/Language/V1/ParserSoundness.lean:43:4: warning: unused variable `fuel`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nGeoLean/Language/V1/ParserSoundness.lean:429:11: warning: unused variable `rest`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'GeoLean.Language.V1.Parser.parseBytes_sound' depends on axioms: [propext]\n'GeoLean.Language.V1.Parser.parseHostBytes_result_sound' depends on axioms: [propext]\n'GeoLean.Language.V1.Parser.hostView_sound' depends on axioms: [propext]\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.ParserSoundness",
+        "object_sha256": "sha256:6c91412034e77d0206bb902a1320bbe3c0c5b73cf05c6837495938202dd96ca3",
+        "source_sha256": "sha256:5fed3fa81211c098e7ad1efa575d85c43192ab91627d6e7de3f20bb81b933c50"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Units",
+        "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+        "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "GeoLean/Scientific/Measures.lean:81:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'GeoLean.Scientific.Measures.quantity_roundtrip' does not depend on any axioms\n'GeoLean.Scientific.Measures.point_difference_translation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Scientific.Measures.from_to_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Scientific.Measures.to_from_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Scientific.Measures.convert_preserves_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Scientific.Measures.convert_composes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Scientific.Measures.rational_conversion_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Scientific.Measures.reference_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Scientific.Measures.error_scales' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Scientific.Measures.operation_rational_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Scientific.Measures.infer_complete' depends on axioms: [propext]\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Scientific.Measures",
+        "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+        "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "'GeoLean.Language.TypedIR.positive_boolean_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.positive_conditional_denotation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.negative_comparison_type' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_conditional_type' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_conditional_effect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.inferComparison_quantity_indices' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.checkPure_retains_typing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.checkPure_comparison_indices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.checkPure_comparison_foreign_time_refused' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.TypedIR.SourcedExpr.checked_comparison_context' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.TypedIR.inferInterval_quantity_indices' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.checkPure_interval_indices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.SourcedExpr.checked_interval_context' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.TypedIR.positive_array_type' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.positive_affine_denotation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.positive_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.positive_identified_set' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.positive_probability_effects' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_dimension' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_affine_addition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.negative_affine_multiplication' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.negative_shape' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_duplicate_field' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_unknown_field' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_missing_field' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_missing_arithmetic' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_interval_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.TypedIR.negative_opaque_effect' depends on axioms: [propext]\n'GeoLean.Language.TypedIR.negative_hidden_effect' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.Types",
+        "object_sha256": "sha256:840d3263ccb3ccee064d4104440b2d449fd3b34afb91c3f956de0abd55fe5d66",
+        "source_sha256": "sha256:1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "'GeoLean.Language.V1.ModulesNative.native_contract' depends on axioms: [propext]\n'GeoLean.Language.V1.ModulesNative.cycle_rejected' depends on axioms: [propext]\n'GeoLean.Language.V1.ModulesNative.ambiguous_namespace_rejected' depends on axioms: [propext]\n'GeoLean.Language.V1.ModulesNative.stale_order_rejected' depends on axioms: [propext]\n'GeoLean.Language.V1.ModulesNative.tampered_digest_rejected' depends on axioms: [propext]\n'GeoLean.Language.V1.ModulesNative.unknown_export_rejected' does not depend on any axioms\n'GeoLean.Language.V1.ModulesNative.namespace_resolution_deterministic' does not depend on any axioms\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.ModulesNative",
+        "object_sha256": "sha256:c6ad431f13d439376727e5684cc36a8ad33ab56e9a55e0a279fcce1fceb72663",
+        "source_sha256": "sha256:eabeaaab51ceeeb982b55b5bf956325aaeb8d0c7b8c176b2d2b48c5dd2b63f0a"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "'GeoLean.Language.V1.ImportSource.matchesEdge_sound' depends on axioms: [propext]\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.ImportSource",
+        "object_sha256": "sha256:a470a063790d6dadc260cf8613ae7bae798959000c74b7910fe18988ef510346",
+        "source_sha256": "sha256:a147d59edd71cf5bdeaef335089269ac84a1a33814f042a9643ef14dbb60d7ea"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.ProviderEnumSource",
+        "object_sha256": "sha256:7f83f579601a41e944c893f1e4ee9f8aa46f536dbba7f1b3eb23af6bd6e38b1c",
+        "source_sha256": "sha256:b8ef6f52095e3a661677bbd59fbf59d028d2b030d9bf925cdffa4f57b39a7272"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.RecordSource",
+        "object_sha256": "sha256:92137bc0e07f5827bbc173f3d48a68a2544e5f64ce33793ee67b716377fdf2da",
+        "source_sha256": "sha256:f0ce3ddcab448ddd2661161a52806b8b05a4474a137ee152ad4944428b480733"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.FunctionHeaderSource",
+        "object_sha256": "sha256:bdab9a94e49c999bd4913df76c8d9b54ee2f0750308a5c293b2839996fbe002e",
+        "source_sha256": "sha256:b6e2c8eedd39d60f60228bfb261eed057fc96f344a059704c999706fe451cad9"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.ProviderRecordSource",
+        "object_sha256": "sha256:e60e32bf5334733eb295f1f62ef5333ecace51f380d95effcc173bdf9ad9c280",
+        "source_sha256": "sha256:c7a6856d55976d51cd441426cbcd933b43699c1d808f040a1f78f7390ee21350"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "'GeoLean.Language.V1.CompilerNative.identifier_keyword_reservation' depends on axioms: [propext]\n'GeoLean.Language.V1.CompilerNative.module_binding_reservation' depends on axioms: [propext]\n'GeoLean.Language.V1.CompilerNative.local_binding_reservation' depends on axioms: [propext]\n'GeoLean.Language.V1.CompilerNative.lexical_scope_controls' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.annotation_controls' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.power_type_controls' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.power_evaluation_controls' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.widening_preserves_evaluation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.declaration_translation_preserves' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.evalSource_evalIR' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.irSpan_translate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.translation_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.changed_ir_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.changed_source_bytes_rejected' does not depend on any axioms\n'GeoLean.Language.V1.CompilerNative.changed_unit_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.unit_grouping_controls' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.unit_limit_controls' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.exhausted_budget_is_resource' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.division_failure_is_not_success' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.changed_failure_status_rejected' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.changed_trace_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.CompilerNative",
+        "object_sha256": "sha256:e479e1518a04c79e534ebaca6e56a1458b60a4c9e337208dcdcba7856d0f526f",
+        "source_sha256": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.FunctionBodySource",
+        "object_sha256": "sha256:6eba4b6ec83adb238139e5fdc002bf9ccc1b8bf6f19f2c87e3029e58780d73fa",
+        "source_sha256": "sha256:e06d4af9f5665a97516573178ff657be3121fe4a0a45f07bba1000c2db11e4dd"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.SecondFunctionSource",
+        "object_sha256": "sha256:b9e776426de1c235f7e49005d0a776f6a087b812e3a5ad822ec5aea22d917bef",
+        "source_sha256": "sha256:3c4f1ce5bddaff27f20364d83b1f59ec02c427ffb580c5d25cf77ef2c6b34561"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.TypedLetSource",
+        "object_sha256": "sha256:1f4a0541435b2e182c9ce4d16303626d06d4f670ef7a51ce8c8613324c847a4f",
+        "source_sha256": "sha256:1336e1e08ab90f57dcf96e9c526520b1479a6820755c422f439df5c2662b53e6"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.CallLetSource",
+        "object_sha256": "sha256:55460435217fb7023492755a023edda9fb0a01677b2ac6d33e86b50b29337c8c",
+        "source_sha256": "sha256:f8d84910141e5d129ac34cabf3f3c205ad6733980a0e3ad46fffdebfe57ea83a"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.EqualityLetSource",
+        "object_sha256": "sha256:e027393ccbd11b2d2480b0069bb5be9197db126104452d3f3265642e02d13be6",
+        "source_sha256": "sha256:6d45801935f9435479551ea88714e2393b2d55ee0b09bae0cb3d0c6eac804193"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.ConjunctionLetSource",
+        "object_sha256": "sha256:614fdfb47dc2d132aebd4ecf887b3338e6d80a22916bcdc0970dcbc71b20fdd8",
+        "source_sha256": "sha256:9088391fe4451aa7f10c5eafd1183f83fdaf79167a83789542d7ca22ef8d392f"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.EvidenceInputSource",
+        "object_sha256": "sha256:fc7d6ccbfba1d9ad1d0b27d99ab36727acb0313e8e067f03d36db49e9135daf8",
+        "source_sha256": "sha256:6fa83a4f37ef1d6077c84d408a6861d404e5cc7f55557490ce2a9cf187c3b4de"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.ClaimSource",
+        "object_sha256": "sha256:b427f162af809f349ec418701988c391bce8d6137caa48efcecda57350444f49",
+        "source_sha256": "sha256:a895eef93871580612954ad9c2b2e00651b95e80aeb57cc762dcc7aaa225a903"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.StudySource",
+        "object_sha256": "sha256:727a531bbf8575c6d7bcd55b40c72e3ae94866e4ca06fad5d8f29a454e702651",
+        "source_sha256": "sha256:377b0103e9f113990164c2bc5e98aec1f83b8b41c852f4a8f91074e1e7e71c94"
+      },
+      {
+        "accepted": true,
+        "compilation_origin": "fresh-local-build",
+        "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "diagnostics": "",
+        "exit_code": 0,
+        "freshly_compiled": true,
+        "module": "GeoLean.Language.V1.ProviderFunctionSource",
+        "object_sha256": "sha256:4b8a731d3c92892ffa5622de7bbed9f2841e732c3910d3d6572891e875227bf6",
+        "source_sha256": "sha256:75b3d986a5eaad7cb59564e5a2b9f0dc50457827c384cac5df25384030b849ff"
+      }
+    ],
+    "method_sources": {
+      "GeoLean/Language/Types.lean": "sha256:1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b",
+      "GeoLean/Language/V1/CallLetSource.lean": "sha256:f8d84910141e5d129ac34cabf3f3c205ad6733980a0e3ad46fffdebfe57ea83a",
+      "GeoLean/Language/V1/ClaimSource.lean": "sha256:a895eef93871580612954ad9c2b2e00651b95e80aeb57cc762dcc7aaa225a903",
+      "GeoLean/Language/V1/CompilerNative.lean": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f",
+      "GeoLean/Language/V1/ConjunctionLetSource.lean": "sha256:9088391fe4451aa7f10c5eafd1183f83fdaf79167a83789542d7ca22ef8d392f",
+      "GeoLean/Language/V1/EqualityLetSource.lean": "sha256:6d45801935f9435479551ea88714e2393b2d55ee0b09bae0cb3d0c6eac804193",
+      "GeoLean/Language/V1/EvidenceInputSource.lean": "sha256:6fa83a4f37ef1d6077c84d408a6861d404e5cc7f55557490ce2a9cf187c3b4de",
+      "GeoLean/Language/V1/FunctionBodySource.lean": "sha256:e06d4af9f5665a97516573178ff657be3121fe4a0a45f07bba1000c2db11e4dd",
+      "GeoLean/Language/V1/FunctionHeaderSource.lean": "sha256:b6e2c8eedd39d60f60228bfb261eed057fc96f344a059704c999706fe451cad9",
+      "GeoLean/Language/V1/ImportSource.lean": "sha256:a147d59edd71cf5bdeaef335089269ac84a1a33814f042a9643ef14dbb60d7ea",
+      "GeoLean/Language/V1/ModulesNative.lean": "sha256:eabeaaab51ceeeb982b55b5bf956325aaeb8d0c7b8c176b2d2b48c5dd2b63f0a",
+      "GeoLean/Language/V1/Parser.lean": "sha256:78ac5b57e73923250b13cd0a55784599702ccd37fd9960ca640aaa75af4417ba",
+      "GeoLean/Language/V1/ParserSoundness.lean": "sha256:5fed3fa81211c098e7ad1efa575d85c43192ab91627d6e7de3f20bb81b933c50",
+      "GeoLean/Language/V1/ProviderEnumSource.lean": "sha256:b8ef6f52095e3a661677bbd59fbf59d028d2b030d9bf925cdffa4f57b39a7272",
+      "GeoLean/Language/V1/ProviderFunctionSource.lean": "sha256:75b3d986a5eaad7cb59564e5a2b9f0dc50457827c384cac5df25384030b849ff",
+      "GeoLean/Language/V1/ProviderRecordSource.lean": "sha256:c7a6856d55976d51cd441426cbcd933b43699c1d808f040a1f78f7390ee21350",
+      "GeoLean/Language/V1/RecordSource.lean": "sha256:f0ce3ddcab448ddd2661161a52806b8b05a4474a137ee152ad4944428b480733",
+      "GeoLean/Language/V1/SecondFunctionSource.lean": "sha256:3c4f1ce5bddaff27f20364d83b1f59ec02c427ffb580c5d25cf77ef2c6b34561",
+      "GeoLean/Language/V1/StudySource.lean": "sha256:377b0103e9f113990164c2bc5e98aec1f83b8b41c852f4a8f91074e1e7e71c94",
+      "GeoLean/Language/V1/TypedLetSource.lean": "sha256:1336e1e08ab90f57dcf96e9c526520b1479a6820755c422f439df5c2662b53e6",
+      "GeoLean/Scientific/Measures.lean": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e",
+      "GeoLean/Units.lean": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2",
+      "GeoLean/Wire/FormalGrammar.lean": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+      "GeoLean/Wire/GrammarLemmas.lean": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36",
+      "GeoLean/Wire/ParserSoundness.lean": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+      "GeoLean/Wire/RationalText.lean": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+      "GeoLean/Wire/RecursiveSoundness.lean": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640",
+      "GeoLean/Wire/ResourceSoundness.lean": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72",
+      "GeoLean/Wire/StrictJson.lean": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+    },
+    "owned_library": {
+      "binding_sha256": "sha256:12f8954b0379e8c5ce37a163fc7be8704c397204718da7924a56564dc3125a27",
+      "build_origin": "fresh-local-build",
+      "compiled_imports_in_tcb": true,
+      "compiler_execution_sha256s": [
+        "sha256:7d073c440b0f867eaaf3c4408f1d6944568ba811d56799430a6d7c2fe48dbe0d",
+        "sha256:ef035254a1cfe32d668216befc1bdba6b3de21766723714afc781d2360a24afe",
+        "sha256:e7b470389ae67924f872079119907fb2bb93b687247bcf51a87abc17b0fa6607",
+        "sha256:95f317512897c8046030b3c08555b2deacf0452f91b3d8fc0754131531507303",
+        "sha256:102898ae1facbb077dae4e7914ddbae628f430744a7f7d21e9e1f07931fec084",
+        "sha256:890400d0a82c1a07ebb25c638d826f6eb6d5feb04fb24151acea4bbb83a6bf13",
+        "sha256:b159c2d526b945e9deaa25f0d19d1e3c4c3b5e8165ceac91ee72b3cb862ebf8e",
+        "sha256:198c9bd7281d85aad3bdefae5f2de8c46e7aafbab0c3aafcf54e4f891c9e6551",
+        "sha256:af4989ba1862b669bdb737c0141c8b0acb2c1c6823723534221f848ea0155bad",
+        "sha256:c6ab6aad1cf03e27fa5f3449d16d23d2dfbd1d0377b2b056135644cd180a53d8",
+        "sha256:4f292b9a6ec7430106c426f8e264fe6b27dc398b721bd47ac873c2cc1f91854a",
+        "sha256:384374c3ec42c4fb59d93004f27e60ca2eda57c96476e9de66d761b14de9fb33",
+        "sha256:01503a5daa001c107cd5cd847e8e1a9e92ba063988d365792860fd414c6c2ef5",
+        "sha256:f44993351ad55c7c1cf50a2cb197483b3e93f77b5cd081eb1e8a18ca798643ce",
+        "sha256:0f6e2d1bcbf0aa80ac6937de4b14da95a379d73674c25f1e69a48c9b9aa4df7c",
+        "sha256:91e17d4a2fa6eda7d542e6319435be26343cb52debed3bd3e01685222d1d8521",
+        "sha256:9372444cfb7ce8e0524377b388ead85a7d8795f53fc1d835c58a146c269ad187",
+        "sha256:d1cedbddca0d2b25896bb6e81abc8e8e63b74ebd28488c2a88a5485842b5cc97",
+        "sha256:c000a46822885f41bedf81529774628fad1db280ab7ee6564ab4c2a5e33d577f",
+        "sha256:0993dd9bb244ad7c41a51e307fb353538e723aa716660f160262159ff41034e9",
+        "sha256:f8fd1df8c31ba37368497f4812749a36bf4c4f71838c1e7e0e572fa811f6f713",
+        "sha256:6cdefe7d4b975698d0270a4b807100ca5641d571a2873fd6d4b6ab442a5032b1",
+        "sha256:c1de9f15f8271b7dd541915460fa06590526d62bfe717bd53e5f1c4cf3749add",
+        "sha256:a2e08ac8c83b872f782699dadb27a20a8f33f80541053beba4d741b7803d95f9",
+        "sha256:ef6222f8975aa115bdf6b2962ec3d97ec569bffc4c0d1046fa2606491e51cf87",
+        "sha256:11fc11e5e013eccdc844b81482ea9dfa7614c931a14223a7704790a451cf81e8",
+        "sha256:ed6793a40f52d5aab769302bbcb6240216b5633209feff4bfd8370c6365532e5",
+        "sha256:bc8a000be9dc17238867370ed1bf17ec23a68309c163e3eb034ebdaf9841e5d4",
+        "sha256:38248ee3efc62756d415a293a23180740d3350ad3fbc2905ab68a8b5ed8647c9"
+      ],
+      "format": "geolean-owned-library/0.1",
+      "fresh_compilations": 29,
+      "host_pin": null,
+      "input_proof_reused": false,
+      "manifest_sha256": "sha256:69237cd9d424bb2c72b90c7a3ece1e374973c5cd741a3ffa947ae6196cb4a91d",
+      "modules": 29,
+      "origin": "fresh-local-build",
+      "requested_binding_sha256": "sha256:12f8954b0379e8c5ce37a163fc7be8704c397204718da7924a56564dc3125a27",
+      "requested_modules": 29
+    },
+    "package_origin": "/Users/grantboquet/git/geolean/geolean",
+    "per_input_kernel_proof": true,
+    "proof_environment": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 4866252655,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 46422,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "platform": {
+        "machine": "arm64",
+        "system": "Darwin"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    },
+    "proof_object_sha256": "sha256:f9d55a909cb004ceb46442812aa4c1d5f74005644de587485a42c4ff04bdde42",
+    "proof_source_sha256": "sha256:ed0bf1fea997915c02ebeaae70693226abe07d372bd28535696232310d5a133b",
+    "registry": "sha256:002d5544a2cc4afce267861437f718a67244003b7cddf3a44ac59c7022beb76f"
+  },
+  "public_check_publication": "sha256:3419558d7f05da60738693d79c193ace2b301e487674886196f09004044a5107",
+  "publication": "sha256:683445e2e7b7cf5aeff3515eaaa617858109a6bd17d1d16295566f3ba8562300",
+  "request": "sha256:df53c800a07763db672f7555808a1bf8fe50673824e91925daded39922624c74"
+}
