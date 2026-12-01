@@ -1,0 +1,37 @@
+{
+  "audit": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "passed": true,
+    "theorem": "GeoLean.Proof.ControlledStudyRefinedRoot.Checked.certified"
+  },
+  "checked_object": {
+    "bytes": 502600,
+    "sha256": "sha256:827dbd570223505e389e473787a4317cfc42974c99a6bf297033c2f4f719c3c2"
+  },
+  "compiler": {
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+  },
+  "format": "geolean-task-progress/1",
+  "known_statistical_handoff": {
+    "commit": "9767a22e2a3ee89ed6d41c75cf3b5d796a48c24d",
+    "sha256": "sha256:7d1c25a758c2e5fa93190a201dee7e8b42b3c44a605b32b8db89d4b67cfdd09c"
+  },
+  "platform": "Darwin arm64",
+  "remaining": [
+    "SciCert must publish the exact selected W48 request and eight compatible original branches.",
+    "Replay the final root and preserve the resulting original-byte scope and audits."
+  ],
+  "scope": "Binds the original graph, request, and ordered branches to the actual refined full-gain statistics. It matches the declared law before replay and compares the published report with the requested coverage minimum.",
+  "source": {
+    "bytes": 7091,
+    "path": "lean/GeoLean/Proof/ControlledStudyRefinedRoot.lean",
+    "sha256": "sha256:9d28eee0e3755be92796bf4f8c2b9e96d315b3aa1e0557eef423bcac501d1c5e"
+  },
+  "status": "REFINED_ROOT_THEOREM_CHECKED",
+  "task": "GL-W48-E2E01-BIND-REQUEST"
+}
