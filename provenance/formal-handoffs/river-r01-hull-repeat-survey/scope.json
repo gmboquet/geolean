@@ -1,0 +1,98 @@
+{
+  "adverse_control": "A wrong closing SHA-256 was rejected with no output. The unchanged predictor remains nominally adverse on all 17 central medians.",
+  "attribution": "Pauline Delorme, Brendan J. Murphy and Stuart J. McLelland (2024), NERC Environmental Information Data Centre",
+  "case": "RIVER_FORMATION",
+  "license": "Open Government Licence",
+  "native": {
+    "axiom_audit": {
+      "bytes": 447,
+      "path": "provenance/formal-handoffs/river-r01-hull-repeat-survey/named-axioms.txt",
+      "sha256": "sha256:739fb9cddcdb42831a213081c747bcb7521885c78ec238e2d7a284fbdaa43c80"
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "driver": {
+      "bytes": 5471,
+      "path": "provenance/formal-handoffs/river-r01-hull-repeat-survey/OriginalHullRepeatSurvey.lean",
+      "sha256": "sha256:af60c577838f792148b576c40fd198a6c069e1f7f62f19a0f98ebd8b75551585"
+    },
+    "environment": "Lean 4.24.0 arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "method": "Compile RepeatSurvey.lean into a matching GeoLean import tree and run lean -M 2300 on OriginalHullRepeatSurvey.lean with compatible pinned imports. The finite lane uses kernel decision reduction.",
+    "module": {
+      "bytes": 2002,
+      "path": "lean/GeoLean/RiverFormation/R01/RepeatSurvey.lean",
+      "sha256": "sha256:25f0f1c51b2b3624a2fc91539a93c6345eb5bbc7a890cbadb4aef4ef27752252"
+    },
+    "theorems": [
+      "OriginalHullRepeatSurvey.opening_trough_count",
+      "OriginalHullRepeatSurvey.closing_trough_count",
+      "OriginalHullRepeatSurvey.first_trough_observation_refused",
+      "OriginalHullRepeatSurvey.nominal_persistence_refused"
+    ]
+  },
+  "native_projection_boundary": "The GeoLean source projector hashes and reads the two exact CSV byte strings and renders the band medians as exact rationals. Lean kernel-checks four declarations on that typed projection. CSV extraction, geometry acquisition and uncertainty remain outside the kernel.",
+  "observed": "The original XYZ_0 and XYZ_1 survey pair replays on the frozen sections and bands. Of 102000 selected locations, 101923 are valid at both scans. The recorded elevations differ at every paired location. Both flanks stand above the centre on 17 opening sections and 3 closing sections. All 17 centre medians change at the published precision.",
+  "opening_support_projection": {
+    "bytes": 14514,
+    "path": "provenance/formal-handoffs/river-r01-hull-repeat-survey/opening-support.json",
+    "sha256": "sha256:41b8b4b536a36ea8f5fc28d35666ffa2ad3df51876971c4a14e9db3b4ba3ee93"
+  },
+  "physical_interpretation": "The selected diagnostic already shows a trough throughout the opening support. This pair does not supply the required initially unchannelized heads. A band-based trough diagnostic at two epochs does not establish connected channel topology, first physical onset, or changes during the interval.",
+  "positive_control": "A second projector run reproduced repeat-survey.json byte for byte and generated the checked Lean source.",
+  "projection": {
+    "bytes": 34477,
+    "path": "provenance/formal-handoffs/river-r01-hull-repeat-survey/repeat-survey.json",
+    "sha256": "sha256:0f7b98a7e27148ce42f649a6598c1a9074484c37d766eb3f24fb79fc31231ccd"
+  },
+  "projector": {
+    "bytes": 9596,
+    "path": "tools/replay_river_hull_repeat_survey.py",
+    "sha256": "sha256:600e44d994dd57288192ddd6c1a150ac26d9f760ad485da332b560c34e1b3559"
+  },
+  "provider_record": "https://doi.org/10.5285/7b2071d6-da02-4f48-a87e-ccab19a737bd",
+  "reference": "The reference carries each opening elevation forward on the same location. The four Lean declarations reconstruct the nominal band-median decisions, including the adverse comparison of exact nominal persistence. A physical unchanged decision requires independently fixed error bounds.",
+  "regime": "channel_initiation_and_no_change_controls",
+  "remaining_required_originals": [
+    "An independently classified unchannelized initial head and a matched no-change control on the same fixed support, before any initiation forecast.",
+    "Original interval-local runoff and geometry needed for the model and independently calibrated critical unit power, work thresholds and measurement bounds.",
+    "An original onset or no-crossing observation with accepted spatiotemporal coverage, associated producer witness and exact candidate-bound upstream receipt selection."
+  ],
+  "replay": "Inflate xyz_0.csv.gz and xyz_1.csv.gz into an empty directory. Run python3 -B tools/replay_river_hull_repeat_survey.py --selection <selection.json> --opening-support <opening-support.json> --opening-scan <xyz_0.csv> --closing-scan <xyz_1.csv> --closing-sha256 sha256:8d2b9b21d0366c4b6e0b91171a12eb7c9bbb6e61f3c1047c0e1a43c43d5711fe --output <new.json> --lean-output <new.lean>. Compare the results with the retained projection and driver.",
+  "schema": "geolean-local-formal-task/1",
+  "selected_support_freeze": "38e7a848",
+  "selection": {
+    "bytes": 2236,
+    "path": "provenance/formal-handoffs/river-r01-hull-repeat-survey/selection.json",
+    "sha256": "sha256:df8035b8df5e6c108f59c0eeb20ffb56000f6f9743b4f69be05ca39cb162b851"
+  },
+  "source_clock_projection": {
+    "bytes": 983,
+    "path": "provenance/formal-handoffs/river-r01-hull-inlet/hull-clock-original.json",
+    "sha256": "sha256:b493e51928ab74863e287093d3865dc24f7ee7ce39213a08e50e7dd25692e18b"
+  },
+  "source_originals": [
+    {
+      "bytes": 26980103,
+      "provider_url": "https://catalogue.ceh.ac.uk/datastore/eidchub/7b2071d6-da02-4f48-a87e-ccab19a737bd/xyz_0.csv",
+      "retained_gzip": {
+        "bytes": 9101554,
+        "path": "provenance/formal-handoffs/river-r01-hull-repeat-survey/xyz_0.csv.gz",
+        "sha256": "sha256:588467957a61a8e2563bdf51d24876bba3fc092fd4c0f725b3390cc56c1c06c5"
+      },
+      "role": "opening",
+      "sha256": "sha256:d463cccad59569d2053ef6d8f5bbd6ea11553e62ed708804517be8b0e29f71bd"
+    },
+    {
+      "bytes": 26936452,
+      "provider_url": "https://catalogue.ceh.ac.uk/datastore/eidchub/7b2071d6-da02-4f48-a87e-ccab19a737bd/xyz_1.csv",
+      "retained_gzip": {
+        "bytes": 9219555,
+        "path": "provenance/formal-handoffs/river-r01-hull-repeat-survey/xyz_1.csv.gz",
+        "sha256": "sha256:3a9cb9131f116434166d09fc1d8cf220955afcd58ef26a2a52916fc6aae716a1"
+      },
+      "role": "closing",
+      "sha256": "sha256:8d2b9b21d0366c4b6e0b91171a12eb7c9bbb6e61f3c1047c0e1a43c43d5711fe"
+    }
+  ],
+  "status": "OPEN_WITH_MEASURED_REPEAT_SURVEY_AND_CHECKED_NOMINAL_COMPARISON",
+  "task": "GL-PILOT-RIVER_FORMATION-R01-BIND-REQUEST"
+}
