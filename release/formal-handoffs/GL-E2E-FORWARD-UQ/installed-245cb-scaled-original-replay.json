@@ -1,0 +1,263 @@
+{
+  "environment": {
+    "archived_environment_only_replay": "Stopped before the input proof because Mathlib.Analysis.ODE.Gronwall.olean was absent.",
+    "compiler": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "lean_args": [
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-M=6144"
+    ],
+    "lean_release_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "local_mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "memory_note": "Lean option only. Observed whole-process RSS exceeded 6 GiB.",
+    "observed_import_scope": "The map-pinned method was rebuilt against measured supplemental local project objects and the local mathlib cache. The supplemental objects are outside the exported proof-environment selection.",
+    "platform": "Darwin arm64",
+    "supplemental_gronwall_object": {
+      "bytes": 586576,
+      "sha256": "sha256:4dcf2410e0ff221030eb766719a5c80616022b283f7969cfe373688ce745260b"
+    }
+  },
+  "evidence": {
+    "bytes": 630527,
+    "members": {
+      "E2EForwardPublication.lean": {
+        "bytes": 23851,
+        "sha256": "sha256:998e183904247372186979577609c5b9d35c59f63ef10f20118b948665bc04f2"
+      },
+      "E2EForwardPublication.olean": {
+        "bytes": 1802176,
+        "sha256": "sha256:eaf437f83ae05f8d5248e5cb3bf9a454b7b5f7300d8c5bc808cb27842b2b7612"
+      },
+      "Proof.lean": {
+        "bytes": 73062,
+        "sha256": "sha256:5e3b6ad3c8230d51a410e9438c9afa75beb0be63c4f8d26c36dfcf3aab6c7983"
+      },
+      "Proof.olean": {
+        "bytes": 242616,
+        "sha256": "sha256:321cd78c60a8a86ea0e64c816a2a74f0aa4c4b67d7e460f38cfd9b9cbf9adf0d"
+      },
+      "archived-environment-rebuild-measurements.json": {
+        "bytes": 151975,
+        "sha256": "sha256:5c0c4658405efbd3dd265a9a5495f30bf02bf80418a332fe6f3a46860f402f7f"
+      },
+      "archived-environment-rebuild.stderr": {
+        "bytes": 1999,
+        "sha256": "sha256:be2bdef67f657240110e50dda2e2c4eb36b0a7fe6ce5f5769f12bbb560a7d1af"
+      },
+      "input.json": {
+        "bytes": 989,
+        "sha256": "sha256:730dbb86370f6980286d8d5c990bc2bb678d65f7aa5cc12c73d95ce218685515"
+      },
+      "input.log": {
+        "bytes": 972,
+        "sha256": "sha256:51f3dceb1ac8381f946a3e6cfc0099ef39aa79f7094dc00a5a80daead32b0a95"
+      },
+      "local-imports-and-proof.json": {
+        "bytes": 15072,
+        "sha256": "sha256:17fa43beb2a77a57599be32c48bde108ecb40aec13559a0036e0127e50c5587a"
+      },
+      "method.json": {
+        "bytes": 1334,
+        "sha256": "sha256:b730fee48b55f36153d5e63ffa366bdd05f6f92a68e98175cb38dc4e185fc610"
+      },
+      "method.log": {
+        "bytes": 484,
+        "sha256": "sha256:aed30865c07d5705ec51800d950cc5ebdf5901776513bb64e2d9458d5220682f"
+      },
+      "replay-forward-local.py": {
+        "bytes": 4808,
+        "sha256": "sha256:b096523e3e477325fcc85c8a5a78423bf9ce7d3cc37a635fce978493271551e4"
+      }
+    },
+    "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/installed-245cb-scaled-replay/observed-scaled-original-replay.tar.gz",
+    "sha256": "sha256:9b74d70f124b341f25ee775b4e9ac6876be9416a88de7a6c4315388ea73d9344"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "method": {
+    "audits": {
+      "GeoLean.Dynamics.E2EForwardPublication.Consequences.realized": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.E2EForwardPublication.forcedTerminal_eq_integral": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "revision": "af537b9287a33d7b4cf42fa0cde952de74151e16",
+    "source": {
+      "bytes": 23851,
+      "sha256": "sha256:998e183904247372186979577609c5b9d35c59f63ef10f20118b948665bc04f2"
+    },
+    "theorem": "GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound"
+  },
+  "proof": {
+    "audits": {
+      "RegisteredForwardInput.accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredForwardInput.certified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "effective_gain": "1/25000",
+    "independent_rational_series_endpoint_cases": 8,
+    "object": {
+      "bytes": 242616,
+      "sha256": "sha256:321cd78c60a8a86ea0e64c816a2a74f0aa4c4b67d7e460f38cfd9b9cbf9adf0d"
+    },
+    "original_law": "scaled-centered-fem-forcing-to-reservoir/v1",
+    "peak_rss_bytes": 11438686208,
+    "source": {
+      "bytes": 73062,
+      "sha256": "sha256:5e3b6ad3c8230d51a410e9438c9afa75beb0be63c4f8d26c36dfcf3aab6c7983"
+    },
+    "terminal_histories": [
+      "history_gradual",
+      "history_pulsed"
+    ],
+    "theorem": "RegisteredForwardInput.certified",
+    "wall_seconds": 25.687401042028796
+  },
+  "remaining": [
+    "Select compatible GeoLean coupled-dynamics and chronology handoffs and evaluate W45-A01 compatibility.",
+    "Publish the coupled-law forward original for shift-registered-forcing-by-candidate-offset/v1 from the exact registered case, alignment, ordered candidates and FEM originals. The archive has a scaled report; the identification report names the coupled law but contains no coupled terminal report.",
+    "Check the original coupled report, fit and release composition, then issue the candidate-bound handoff. The standalone scaled proof establishes no statistical coverage, field support or portfolio acceptance."
+  ],
+  "scicert_publication": {
+    "candidate_sha256": "sha256:cc0edaa7a4d3ebb830984d5761e1601cd4af209494b7ae04991336123f34b434",
+    "execution_protocol_identity": "sha256:620d5c61b84c363401cd28a4e1fc69f3d4bd15ae5b0886e94fc22a24a169a179",
+    "files": {
+      "execution": {
+        "bytes": 17204,
+        "path": "execution-protocol.json",
+        "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+      },
+      "numerical": {
+        "bytes": 25153,
+        "path": "numerical_result.json",
+        "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+      },
+      "publication": {
+        "bytes": 3058,
+        "path": "forward_uq.json",
+        "sha256": "sha256:7efa489d0e876481f85abfbb9cf16a015439da7ca9c7ba1d12a5e217104d49e3"
+      },
+      "registration": {
+        "bytes": 473,
+        "path": "inputs/upstream-fem-forcing.json",
+        "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+      },
+      "request": {
+        "bytes": 1030,
+        "path": "numerical_request.json",
+        "sha256": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3"
+      },
+      "source": {
+        "bytes": 17203,
+        "path": "source-protocol.json",
+        "sha256": "sha256:5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531"
+      }
+    },
+    "inventory_sha256": "sha256:477a66a3c1c7fdcedd922e8e875c09598b50aa772c5ebcc7d61da14dddf5af16",
+    "proof_request_sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb",
+    "published_predecessors": {
+      "forward-selection.json": {
+        "bytes": 1033,
+        "sha256": "sha256:a9546bf3c1776d66dd7a7860040205eeb18e5589c6495093cb12dfe8066a8dc7"
+      },
+      "requests/forward-proof-request.json": {
+        "bytes": 3492,
+        "sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb"
+      },
+      "requests/forward-source-map.json": {
+        "bytes": 3481,
+        "sha256": "sha256:d801e831f54861bd0f9bd10274b6994c7c43a2e47a98775d9e8adffe316b7606"
+      },
+      "upstream/captured-inverse-originals.json": {
+        "bytes": 25515,
+        "sha256": "sha256:b30845d1270009f4e9a138eefc57cf7b875f74cca8cb817e7e228e942538d271"
+      },
+      "upstream/chronology-originals.json": {
+        "bytes": 3130,
+        "sha256": "sha256:f319840b14000917cecb68d4125b463ddc87492ce2773b95cc5434c7c9697d2c"
+      },
+      "upstream/controlled-study-pre-native-capture.json": {
+        "bytes": 1392,
+        "sha256": "sha256:80efc1558fbf47dbb426e462f760a5443f2d9c7b81bbe9f950db42d183628e25"
+      },
+      "upstream/coupled-dynamics-originals.json": {
+        "bytes": 3011,
+        "sha256": "sha256:80589962a02588bae8dbeb59836863aff086a3126577ebf334232bb3d858b18d"
+      },
+      "upstream/solver-fem-originals.json": {
+        "bytes": 2794,
+        "sha256": "sha256:4112f15366126637d3f03080183ea3b6afcbccd7d58e66d0fa95421cb4d35dc4"
+      }
+    },
+    "revision": "425d471cf9fbe0e2bb10e21b13f4cf9a3800bfb2",
+    "source_commit": "21f34dbab115e207359aaf1378acea761de60a8c",
+    "source_map_sha256": "sha256:d801e831f54861bd0f9bd10274b6994c7c43a2e47a98775d9e8adffe316b7606",
+    "task": "E2E-FORWARD-UQ-PUBLISH-INPUTS"
+  },
+  "shared_fem": {
+    "bounds": {
+      "coordinateRadius": "1/6",
+      "discreteOutput": "1/12",
+      "lower": "-47/24",
+      "upper": "49/24"
+    },
+    "exact_roles": [
+      "source",
+      "execution",
+      "numerical",
+      "request",
+      "registration",
+      "fem_packet"
+    ],
+    "solver_fem_handoff": {
+      "bytes": 16419,
+      "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/registered-candidate-handoff.json",
+      "revision": "7d7890ecfdbdfd5f28d4a2b2314f449c2299d411",
+      "sha256": "sha256:4d62162a8fda28dc778c950c6ca9baa0b9e9415f76e34c91949f6b3f48f3edbd"
+    }
+  },
+  "status": "SCALED_ORIGINAL_KERNEL_REPLAY_CHECKED_BINDING_OPEN",
+  "task": "GL-E2E-FORWARD-UQ-BIND-REQUEST"
+}
