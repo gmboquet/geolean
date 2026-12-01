@@ -1,0 +1,354 @@
+{
+  "count_target_mcd": "6686/25",
+  "effort_total": 17260,
+  "focal_total": 0,
+  "format": "geolean-onestrata-ohrid-focal-count-reference/1",
+  "law": "Shared Laplace-smoothed binomial for both arms, conditional on the reported 43-column effort.",
+  "missing_or_zero_fit_depths_mcd": [],
+  "occurrences_used": [
+    {
+      "depth_mcd": "20203/100",
+      "focal": 0,
+      "reported_effort": 281
+    },
+    {
+      "depth_mcd": "20331/100",
+      "focal": 0,
+      "reported_effort": 296
+    },
+    {
+      "depth_mcd": "20459/100",
+      "focal": 0,
+      "reported_effort": 292
+    },
+    {
+      "depth_mcd": "20587/100",
+      "focal": 0,
+      "reported_effort": 264
+    },
+    {
+      "depth_mcd": "4143/20",
+      "focal": 0,
+      "reported_effort": 281
+    },
+    {
+      "depth_mcd": "20843/100",
+      "focal": 0,
+      "reported_effort": 204
+    },
+    {
+      "depth_mcd": "20971/100",
+      "focal": 0,
+      "reported_effort": 258
+    },
+    {
+      "depth_mcd": "21099/100",
+      "focal": 0,
+      "reported_effort": 291
+    },
+    {
+      "depth_mcd": "21227/100",
+      "focal": 0,
+      "reported_effort": 280
+    },
+    {
+      "depth_mcd": "4271/20",
+      "focal": 0,
+      "reported_effort": 269
+    },
+    {
+      "depth_mcd": "21483/100",
+      "focal": 0,
+      "reported_effort": 279
+    },
+    {
+      "depth_mcd": "21611/100",
+      "focal": 0,
+      "reported_effort": 285
+    },
+    {
+      "depth_mcd": "21739/100",
+      "focal": 0,
+      "reported_effort": 243
+    },
+    {
+      "depth_mcd": "21867/100",
+      "focal": 0,
+      "reported_effort": 234
+    },
+    {
+      "depth_mcd": "4399/20",
+      "focal": 0,
+      "reported_effort": 199
+    },
+    {
+      "depth_mcd": "22123/100",
+      "focal": 0,
+      "reported_effort": 264
+    },
+    {
+      "depth_mcd": "22251/100",
+      "focal": 0,
+      "reported_effort": 241
+    },
+    {
+      "depth_mcd": "22379/100",
+      "focal": 0,
+      "reported_effort": 259
+    },
+    {
+      "depth_mcd": "22507/100",
+      "focal": 0,
+      "reported_effort": 221
+    },
+    {
+      "depth_mcd": "4527/20",
+      "focal": 0,
+      "reported_effort": 254
+    },
+    {
+      "depth_mcd": "22763/100",
+      "focal": 0,
+      "reported_effort": 247
+    },
+    {
+      "depth_mcd": "22891/100",
+      "focal": 0,
+      "reported_effort": 207
+    },
+    {
+      "depth_mcd": "11509/50",
+      "focal": 0,
+      "reported_effort": 261
+    },
+    {
+      "depth_mcd": "23147/100",
+      "focal": 0,
+      "reported_effort": 203
+    },
+    {
+      "depth_mcd": "931/4",
+      "focal": 0,
+      "reported_effort": 227
+    },
+    {
+      "depth_mcd": "23403/100",
+      "focal": 0,
+      "reported_effort": 241
+    },
+    {
+      "depth_mcd": "23531/100",
+      "focal": 0,
+      "reported_effort": 221
+    },
+    {
+      "depth_mcd": "23659/100",
+      "focal": 0,
+      "reported_effort": 184
+    },
+    {
+      "depth_mcd": "23787/100",
+      "focal": 0,
+      "reported_effort": 240
+    },
+    {
+      "depth_mcd": "4783/20",
+      "focal": 0,
+      "reported_effort": 255
+    },
+    {
+      "depth_mcd": "24043/100",
+      "focal": 0,
+      "reported_effort": 244
+    },
+    {
+      "depth_mcd": "24171/100",
+      "focal": 0,
+      "reported_effort": 141
+    },
+    {
+      "depth_mcd": "24299/100",
+      "focal": 0,
+      "reported_effort": 229
+    },
+    {
+      "depth_mcd": "24427/100",
+      "focal": 0,
+      "reported_effort": 226
+    },
+    {
+      "depth_mcd": "4911/20",
+      "focal": 0,
+      "reported_effort": 272
+    },
+    {
+      "depth_mcd": "24683/100",
+      "focal": 0,
+      "reported_effort": 275
+    },
+    {
+      "depth_mcd": "24811/100",
+      "focal": 0,
+      "reported_effort": 287
+    },
+    {
+      "depth_mcd": "24939/100",
+      "focal": 0,
+      "reported_effort": 264
+    },
+    {
+      "depth_mcd": "25067/100",
+      "focal": 0,
+      "reported_effort": 289
+    },
+    {
+      "depth_mcd": "5039/20",
+      "focal": 0,
+      "reported_effort": 248
+    },
+    {
+      "depth_mcd": "25323/100",
+      "focal": 0,
+      "reported_effort": 278
+    },
+    {
+      "depth_mcd": "25451/100",
+      "focal": 0,
+      "reported_effort": 260
+    },
+    {
+      "depth_mcd": "25579/100",
+      "focal": 0,
+      "reported_effort": 273
+    },
+    {
+      "depth_mcd": "25707/100",
+      "focal": 0,
+      "reported_effort": 282
+    },
+    {
+      "depth_mcd": "5167/20",
+      "focal": 0,
+      "reported_effort": 283
+    },
+    {
+      "depth_mcd": "25963/100",
+      "focal": 0,
+      "reported_effort": 282
+    },
+    {
+      "depth_mcd": "6526/25",
+      "focal": 0,
+      "reported_effort": 272
+    },
+    {
+      "depth_mcd": "6558/25",
+      "focal": 0,
+      "reported_effort": 243
+    },
+    {
+      "depth_mcd": "1318/5",
+      "focal": 0,
+      "reported_effort": 269
+    },
+    {
+      "depth_mcd": "6622/25",
+      "focal": 0,
+      "reported_effort": 260
+    },
+    {
+      "depth_mcd": "6654/25",
+      "focal": 0,
+      "reported_effort": 292
+    },
+    {
+      "depth_mcd": "6718/25",
+      "focal": 0,
+      "reported_effort": 171
+    },
+    {
+      "depth_mcd": "270",
+      "focal": 0,
+      "reported_effort": 289
+    },
+    {
+      "depth_mcd": "6782/25",
+      "focal": 0,
+      "reported_effort": 280
+    },
+    {
+      "depth_mcd": "6814/25",
+      "focal": 0,
+      "reported_effort": 249
+    },
+    {
+      "depth_mcd": "6846/25",
+      "focal": 0,
+      "reported_effort": 277
+    },
+    {
+      "depth_mcd": "6878/25",
+      "focal": 0,
+      "reported_effort": 278
+    },
+    {
+      "depth_mcd": "1382/5",
+      "focal": 0,
+      "reported_effort": 276
+    },
+    {
+      "depth_mcd": "6942/25",
+      "focal": 0,
+      "reported_effort": 148
+    },
+    {
+      "depth_mcd": "6974/25",
+      "focal": 0,
+      "reported_effort": 275
+    },
+    {
+      "depth_mcd": "7006/25",
+      "focal": 0,
+      "reported_effort": 279
+    },
+    {
+      "depth_mcd": "7038/25",
+      "focal": 0,
+      "reported_effort": 270
+    },
+    {
+      "depth_mcd": "1414/5",
+      "focal": 0,
+      "reported_effort": 259
+    },
+    {
+      "depth_mcd": "7102/25",
+      "focal": 0,
+      "reported_effort": 267
+    },
+    {
+      "depth_mcd": "7134/25",
+      "focal": 0,
+      "reported_effort": 235
+    },
+    {
+      "depth_mcd": "7166/25",
+      "focal": 0,
+      "reported_effort": 259
+    },
+    {
+      "depth_mcd": "7198/25",
+      "focal": 0,
+      "reported_effort": 282
+    },
+    {
+      "depth_mcd": "1446/5",
+      "focal": 0,
+      "reported_effort": 216
+    }
+  ],
+  "p": "1/17262",
+  "reserve_opened": false,
+  "selection_sha256": "6aa040bdcce73eaf2374f5f64760ce81f945512a19dfa0304f44e76e3b7ee91e",
+  "taxon_age_response_identified": false
+}
