@@ -1,0 +1,149 @@
+{
+  "candidate": {
+    "execution_protocol_identity": "sha256:620d5c61b84c363401cd28a4e1fc69f3d4bd15ae5b0886e94fc22a24a169a179",
+    "source_revision": "21f34dbab115e207359aaf1378acea761de60a8c"
+  },
+  "consumer": "GEOLEAN-IN-E2E-IDENTIFICATION",
+  "format": "geolean-e2e-identification-candidate-binding/1",
+  "observed": {
+    "original_combined_checker_accepted": true,
+    "point_warrant": null,
+    "retained_histories": [
+      "history_gradual"
+    ]
+  },
+  "original_archive": {
+    "bytes": 1220439,
+    "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-IDENTIFICATION-PUBLISH-INPUTS-21f34dba/identification-originals.tar.gz",
+    "revision": "6fb3170f41d3ef38eea1a621d2fbad25d430b9b5",
+    "sha256": "sha256:ce93e03b504b206b85d71a2fc8b2a16d6d739216211b86e1bd01a3cd80d19ff0"
+  },
+  "original_publication": {
+    "bytes": 15255,
+    "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-IDENTIFICATION-PUBLISH-INPUTS.json",
+    "revision": "6fb3170f41d3ef38eea1a621d2fbad25d430b9b5",
+    "sha256": "sha256:034cc956d93f0304b9b1bed31826a107bc1051fa1f5382344c1654a36d45d924"
+  },
+  "required_consumer_validation": [
+    "Select the installed candidate and exact original science outputs separately from the verifier environment.",
+    "Verify the candidate theorem and its measured premise before applying its scoped result.",
+    "Retain the independent applicability, confirmation and causal premises for qualification."
+  ],
+  "scope": {
+    "admission_premise_observed_in_lean_runtime": true,
+    "conditional_theorem_kernel_checked": true,
+    "covered_shared_forward_gain_equivalence": false,
+    "field_causal_or_empirical_authority": false,
+    "full_candidate_kernel_reduction": false,
+    "scaled_forward_original": true,
+    "separate_coupled_forward_handoff_retained_as_upstream": true,
+    "shared_fem_and_registered_originals": true
+  },
+  "scoped_compatibility": {
+    "forward": "The independently checked scaled forward report and inverse share four exact original file roles and registered continuum FEM bounds and history order. The separately certified full-gain forward report is retained without substituting it for the original scaled report in this calculation.",
+    "historical_method": "The prior authority handoff provides conditional set and point warrant rules. The present report makes its own conditioned assessment with no point warrant.",
+    "inverse": "The exact registered fitted trajectory histories, cells, original count observations and inverse report are checked by the same input replay in the combined calculation."
+  },
+  "selected_original_roles": {
+    "forward_inventory": {
+      "bytes": 2395,
+      "sha256": "sha256:477a66a3c1c7fdcedd922e8e875c09598b50aa772c5ebcc7d61da14dddf5af16"
+    },
+    "forward_request": {
+      "bytes": 3492,
+      "sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb"
+    },
+    "four_common_original_roles": {
+      "execution-protocol.json": {
+        "bytes": 17204,
+        "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+      },
+      "inputs/upstream-fem-forcing.json": {
+        "bytes": 473,
+        "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+      },
+      "numerical_request.json": {
+        "bytes": 1030,
+        "sha256": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3"
+      },
+      "numerical_result.json": {
+        "bytes": 25153,
+        "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+      }
+    },
+    "identification_original": {
+      "bytes": 77073,
+      "sha256": "sha256:11ce56ef6edb05727aa4ff0b230f1c62ad0db3809b87097c56b030efde6f9571"
+    },
+    "inverse_inventory": {
+      "bytes": 3545,
+      "sha256": "sha256:d2066aa6bef13a5b323ef86a58d42a4c1146052292be9866360b5a53b252387e"
+    },
+    "inverse_request": {
+      "bytes": 8489,
+      "sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+    },
+    "original_forward_report": {
+      "bytes": 3058,
+      "sha256": "sha256:7efa489d0e876481f85abfbb9cf16a015439da7ca9c7ba1d12a5e217104d49e3"
+    }
+  },
+  "selected_request": {
+    "bytes": 9512,
+    "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-IDENTIFICATION-PUBLISH-INPUTS-21f34dba/selected-identification-proof-request.json",
+    "revision": "6fb3170f41d3ef38eea1a621d2fbad25d430b9b5",
+    "sha256": "sha256:0e7d19d73827a5e8444108eb6f689eca1ec9c56fbbedc60e6944eb7d3f528f78"
+  },
+  "selected_run": {
+    "bytes": 8076,
+    "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/registered-study-replay-change04.json",
+    "revision": "1659f01973523db6e09bb26275561820be826142",
+    "sha256": "sha256:e20b2ab25609f04d7a661873aabd47c7cb31282deddc5ce7706c303ee23cb0ae"
+  },
+  "statement": {
+    "admission_premise": "SharedStudyCandidateInput.result.isSome = true",
+    "compiled_candidate_theorem": "SharedStudyCandidateInput.certified",
+    "method": "GeoLean.Historical.E2EIdentificationSource.compatible_histories_preserve_outer_support",
+    "premises": [
+      "Replayed forward, inverse and identification receipts select the same candidate execution bytes, physical FEM quantity, ordered histories and registered observation operator.",
+      "Open the two actual fitted trajectory/cell runs, checked fitted-only inverse support, probability bands and original positive normalizer before making a singleton claim.",
+      "Match the inverse posterior to the exact raw and canonical identification originals and preserve fitted-only support separately from held-out evidence.",
+      "A distinguishing confirmation record was registered separately from fit and calibration. It requires original provenance and independently reviewed applicability.",
+      "Physical adequacy, empirical confirmation and causal authority require separately adopted evidence."
+    ],
+    "registered_history_order": [
+      "history_gradual",
+      "history_pulsed"
+    ],
+    "requested": "At the same registered FEM observable and fitted shared-age study, retain the ordered support of both compatible histories when both remain possible. A point needs an independently registered exclusion and an attained, nonzero-evidence surviving history.",
+    "target": "registered_continuum_fem_qoi"
+  },
+  "status": "BOUND_ORIGINAL_STUDY_CONSERVATIVE_SUPPORT",
+  "task": "GL-E2E-IDENTIFICATION-BIND-REQUEST",
+  "upstream": {
+    "GL-E2E-FORWARD-UQ-HANDOFF": {
+      "bytes": 49514,
+      "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/registered-candidate-handoff.json",
+      "revision": "b022c1df",
+      "sha256": "sha256:fff970c7c2cc970bd75187c36b2d78d4ab7284d190abe9e1586d447fab9c5f5e"
+    },
+    "GL-E2E-IDENTIFICATION-AUDIT": {
+      "bytes": 24389,
+      "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/local-identification-audit.json",
+      "revision": "7a8b5f5f",
+      "sha256": "sha256:a7d74f2482d65f29482bf4eae44f557a1b7d9e2804fd0442a3c880209d13c3fd"
+    },
+    "GL-E2E-INVERSE-UQ-HANDOFF": {
+      "bytes": 8758,
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-candidate-handoff.json",
+      "revision": "f6a35f7b",
+      "sha256": "sha256:3c86744ff29992af684183e2307f60a28b29756d3b985b95a51e78658d6dfc2f"
+    },
+    "GL-W47-A02-HANDOFF": {
+      "bytes": 1299600,
+      "path": "release/formal-handoffs/GL-W47-A02/linux-identification-warrants-handoff.json",
+      "revision": "7a8b5f5f",
+      "sha256": "sha256:ac77ef3740afd3a7663d3fe7e3ec7634fe4a3c611b85ab44e16ea5e715892998"
+    }
+  }
+}
