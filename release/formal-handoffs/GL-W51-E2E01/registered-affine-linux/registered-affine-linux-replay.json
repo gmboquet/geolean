@@ -1,0 +1,248 @@
+{
+  "format": "geolean-w51-affine-linux-handoff/1",
+  "task": "GL-W51-E2E01-CHANGE-04",
+  "depends_on": [
+    "GL-W51-E2E01-CHANGE-03"
+  ],
+  "consumer_task": "GEOLEAN-IN-W51-E2E01",
+  "status": "CURRENT_LINUX_AFFINE_POSITIVE_AND_CHANGED_MICROSTEP_REPLAYED",
+  "scicert": {
+    "capture_revision": "695035230d684fbed4fed1495bc03d0460f11b14",
+    "capture": {
+      "path": "release/parallel-runs/PP10/2026-11-25-task-register/GEOLEAN-IN-W51-E2E01-f8ca606e-registered-affine.partial.json",
+      "bytes": 13219,
+      "sha256": "sha256:96f3b62d81a6c7282a4901ef91c01f8a0a7e728e801a046660b561f31a8e58c1"
+    },
+    "candidate": {
+      "source_commit": "f8ca606e292e6e91c7f95fd5995a367f16f3c701",
+      "source_tree": "990723da26e02f39de6acd29fe2ae4ce823309a5",
+      "wheel_sha256": "sha256:2b21c290ebce4b84b4127d9477c6da7cb1a69a9e7d22e9df4bbd2a49811695cf",
+      "checker_identity": "sha256:ad50025b4d39c4711e086ffc42a30ff8fb0c758b71aad986a8998e5b93a95ad8",
+      "registry_identity": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+      "package_version": "0.2.0.dev0",
+      "installation_observation": {
+        "path": "release/parallel-runs/PP09/2026-11-25-task-register/linux-installed-f8ca606e/checked-install.json",
+        "bytes": 1268,
+        "sha256": "sha256:a14d3819bd628b1aadde55907685bdf7918b9c1330d0301e87f88b8a6d636ed9"
+      }
+    },
+    "publication_manifest": {
+      "path": "publication/w51-e2e-producer-originals.json",
+      "bytes": 5493,
+      "sha256": "sha256:1e1c13bc357fb510a745625e07230d93ea3c3d860e042bb593e4c4cd5cc83d44"
+    },
+    "proof_input_sha256": "sha256:782b70ea49740fc1debbf0b4e74e9d57c3011deaddce268a5766a59f6a48a772"
+  },
+  "geolean": {
+    "method_revision": "8e0b29015cf2b6fe81d64a4f092c14073cfe5e6c",
+    "runner": {
+      "path": "tools/replay_registered_affine_producer_linux.py",
+      "bytes": 10469,
+      "sha256": "sha256:71dcfc66f187bf3c89310a41d9c9d780eb07e2b0a81f4bb9d273d8c2128f064b"
+    },
+    "proof_report": {
+      "member": "report.json",
+      "bytes": 7744,
+      "sha256": "sha256:23acb9ac66c5f81933c0f6ee975d59930fd8adab18d42b0f773f1a17b3d87465"
+    },
+    "retained_evidence": {
+      "path": "release/formal-handoffs/GL-W51-E2E01/registered-affine-linux/replay-evidence.tar.gz",
+      "bytes": 6681294,
+      "sha256": "sha256:c3b753af67756e8f0c6478b3ff0f5a65365e113111fcd5fa991e845b6da92ae0"
+    },
+    "generated_sources": {
+      "RegisteredProducerSyntax.lean": {
+        "bytes": 611138,
+        "sha256": "sha256:b672f5156ac0bfa960ad16de6836c8064695b44fa2c02659acb2cfad96b4d59a"
+      },
+      "RegisteredProducerInput.lean": {
+        "bytes": 2122,
+        "sha256": "sha256:4c8b62f391e95a064a60d2822702160415f1ab51553ea2743b1967a8f78376b7"
+      }
+    },
+    "named_axiom_audit": {
+      "GeoLean.Dynamics.RegisteredAffineProducer.Comparison.compared_readout_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "GeoLean.Dynamics.RegisteredAffineProducer",
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegisteredAffineProducer.ProducerCheck.stage_chain": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "GeoLean.Dynamics.RegisteredAffineProducer",
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegisteredAffineProducer.original_comparison": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "GeoLean.Dynamics.RegisteredAffineProducer",
+        "passed": true,
+        "printed": true
+      },
+      "W51RegisteredAffineProducerInput.changedMicrostepRejected": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "RegisteredProducerInput",
+        "passed": true,
+        "printed": true
+      },
+      "W51RegisteredAffineProducerInput.changedMicrostepStillDecodes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "RegisteredProducerInput",
+        "passed": true,
+        "printed": true
+      },
+      "W51RegisteredAffineProducerInput.originalExecutionValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "RegisteredProducerSyntax",
+        "passed": true,
+        "printed": true
+      },
+      "W51RegisteredAffineProducerInput.originalProducerValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "RegisteredProducerSyntax",
+        "passed": true,
+        "printed": true
+      },
+      "W51RegisteredAffineProducerInput.originalReferenceValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "RegisteredProducerSyntax",
+        "passed": true,
+        "printed": true
+      },
+      "W51RegisteredAffineProducerInput.originalSourceValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "RegisteredProducerSyntax",
+        "passed": true,
+        "printed": true
+      },
+      "W51RegisteredAffineProducerInput.registeredComparisonAccepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "RegisteredProducerInput",
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "observed": {
+    "platform": {
+      "system": "Linux",
+      "machine": "aarch64"
+    },
+    "network_interfaces": [
+      "lo"
+    ],
+    "toolchain_version": "Lean 4.24.0",
+    "toolchain_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "proof_environment": {
+      "compiler": {
+        "bytes": 13824,
+        "sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b"
+      },
+      "verified": {
+        "entries": 86498,
+        "file_bytes": 9839811649,
+        "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+        "passed": true
+      }
+    },
+    "loaded_imports": {
+      "bytes": 2133712,
+      "modules": 4832,
+      "path": "imports.json",
+      "sha256": "sha256:99dcc003c8ca193fedccf8fe38f1c08b56b005b329b6b1dc10e395f821b163e4"
+    },
+    "limits": {
+      "memory_mib": 24576,
+      "seconds_per_compiler_command": 900,
+      "threads": 1
+    },
+    "command_measurements": {
+      "GeoLean.Dynamics.ProducerWitness": {
+        "elapsed_seconds": 1.634,
+        "peak_rss_kib": 3149192
+      },
+      "GeoLean.Dynamics.ProducerWitnessSource": {
+        "elapsed_seconds": 1.626,
+        "peak_rss_kib": 3203696
+      },
+      "GeoLean.Dynamics.RegisteredAffineProducer": {
+        "elapsed_seconds": 1.624,
+        "peak_rss_kib": 3193260
+      },
+      "GeoLean.Dynamics.RegisteredAffineReference": {
+        "elapsed_seconds": 1.421,
+        "peak_rss_kib": 3202072
+      },
+      "RegisteredProducerInput": {
+        "elapsed_seconds": 108.444,
+        "peak_rss_kib": 15631656
+      },
+      "RegisteredProducerSyntax": {
+        "elapsed_seconds": 140.47,
+        "peak_rss_kib": 4054120
+      },
+      "audit": {
+        "elapsed_seconds": 2.838,
+        "peak_rss_kib": 3197296
+      }
+    },
+    "reconstructed_exactly": [
+      "execution_protocol",
+      "affine_source",
+      "producer_output",
+      "reference_output"
+    ],
+    "positive": {
+      "macro_steps": 32,
+      "micro_steps_per_macro_step": 4,
+      "readouts_within_registered_tolerances": 4,
+      "final_model_time": "3/4"
+    },
+    "changed_microstep_control": {
+      "wire_decoder_accepts": true,
+      "producer_replay_rejects": true
+    }
+  },
+  "remaining": {
+    "next_task": "GL-W51-E2E01-CHANGE-05",
+    "obligation": "Authenticate this candidate-scoped replay with the applicable upstream provenance and host's independent approval before SciCert acceptance. The original affine execution only supplies its nominal forcing wrapper, so the upstream FEM forcing enclosure and independent process attestation are separate premises.",
+    "accepted_scicert_intake": false,
+    "field_or_production_qualification_established": false
+  }
+}
