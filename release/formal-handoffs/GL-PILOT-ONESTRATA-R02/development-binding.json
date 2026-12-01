@@ -1,0 +1,86 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-ONESTRATA-R02-BIND",
+      "PILOT-ONESTRATA-R02-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-ONESTRATA-R02",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-audit.json",
+      "revision": "e77c50742f0594db3f6719e77206c149d7c1cedd",
+      "sha256": "sha256:2bb76c06e8be99a7ce5abcf7cb6b1526e5b2fbdd24d42580287aa914b554bec4",
+      "task": "GL-PILOT-ONESTRATA-R02-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-fixture-negative.json",
+      "revision": "529e8bcbedc2a339778e8d6460ecbeadcb769ed3",
+      "sha256": "sha256:ac0cfff06318f59e428fa87eae63c690203cd1ca7902c5f27d737c611d072c11",
+      "task": "GL-PILOT-ONESTRATA-R02-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-fixture-positive.json",
+      "revision": "cf6dff598564ba3f6fd404d879270f305e4e0465",
+      "sha256": "sha256:07a8052237390b26d064a428736576c66330ea11d4166766fd512b657eefe8d2",
+      "task": "GL-PILOT-ONESTRATA-R02-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-replay-negative.json",
+      "revision": "0c16bf90e8574bdf737e3d66c094e88248c3d544",
+      "sha256": "sha256:ae309d76585921a97f0e3baeeac0d16931610e2e7b2d17696fb2da5a9c8bad9b",
+      "task": "GL-PILOT-ONESTRATA-R02-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-replay-positive.json",
+      "revision": "3f5abaf16196816a6c16a2b8440f88fba9e45d51",
+      "sha256": "sha256:6c9ed57296760446ebd02407464afc86586620e6b54d123936e5a89894110c1a",
+      "task": "GL-PILOT-ONESTRATA-R02-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-scope.json",
+      "revision": "d5b349b2e1b6685e6fe8c3fb55a0afdd3ead8faa",
+      "sha256": "sha256:a73b366636bbf4970a9468adce510bbf9aaa268cad2d4b8223e718c8880feb97",
+      "task": "GL-PILOT-ONESTRATA-R02-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the verifier-owned Lean evidence required by the adopted ONESTRATA regime hiatus_reworking_and_preservation. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "PILOT-ONESTRATA-R02-WITNESS"
+    ],
+    "request": "PROOF-REQUEST-PILOT-ONESTRATA-R02"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-ONESTRATA-R02-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W38-PIL01": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+      "revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    "GL-W48-PIL01": {
+      "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603",
+      "task": "GL-W48-PIL01-HANDOFF",
+      "task_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3"
+    },
+    "GL-W51-PIL01": {
+      "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f",
+      "task": "GL-W51-PIL01-HANDOFF",
+      "task_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a"
+    }
+  }
+}
