@@ -1,0 +1,19 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "L-RIVER-NUTRIENT-HAB-BIND"
+    ],
+    "intake": "GEOLEAN-IN-L-RIVER-NUTRIENT-HAB",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-L-RIVER-NUTRIENT-HAB/development-binding.json",
+    "revision": "9f812d24dc5253c2e2ea5f09d4b88724ed0cc1bf",
+    "sha256": "sha256:04b34e0a16e952d6707d751c6e7c5981cb55840973a75446217bb3c0d998708d",
+    "task": "GL-L-RIVER-NUTRIENT-HAB-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-L-RIVER-NUTRIENT-HAB-HANDOFF"
+}
