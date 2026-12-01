@@ -1,0 +1,186 @@
+{
+  "format": "geolean-gc038-current-candidate-formal-handoff/1",
+  "task_id": "GL-W52-LANG01-HANDOFF",
+  "consumer_task": "GEOLEAN-IN-W52-LANG01",
+  "status": "CANDIDATE_BOUND_SCOPED_FORMAL_RESULT",
+  "scope": "GC038_ORIGINAL_FINITE_WATER_BUDGET_AND_HELD_COMPARISON",
+  "candidate": {
+    "build_digest": "sha256:ad50025b4d39c4711e086ffc42a30ff8fb0c758b71aad986a8998e5b93a95ad8",
+    "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+    "source_digest": "sha256:ad50025b4d39c4711e086ffc42a30ff8fb0c758b71aad986a8998e5b93a95ad8"
+  },
+  "scicert_source_revision": "f8ca606e292e6e91c7f95fd5995a367f16f3c701",
+  "installed_candidate": {
+    "shared_linux_build_commit": "8afcb0b96",
+    "bytes": 11502155,
+    "path": "/dev/shm/scicert-cutover-f8ca606e/dist/scicert-0.2.0.dev0-py3-none-any.whl",
+    "sha256": "sha256:2b21c290ebce4b84b4127d9477c6da7cb1a69a9e7d22e9df4bbd2a49811695cf",
+    "interpreter": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+    "selected_host": "geolean-handoff-linux"
+  },
+  "geolean_revision": "356560cac5fcb5da4774b9176299c05dc468dbd6",
+  "upstream_handoffs": {
+    "GL-W39-LANG03-HANDOFF": "6b69dde35944a9b0a1938eb5e05f96cf81eb0a3a",
+    "GL-W48-A05-HANDOFF": "6efec5332e858a4891a7d9d1f268056dc7ca55c4",
+    "GL-W52-LANG01-AUDIT": "7590a25184c9912b19e9726ccac552aa561bdf7d"
+  },
+  "originals": {
+    "approval": {
+      "archive_member": "approval.json",
+      "bytes": 783,
+      "sha256": "sha256:e2f398ca48c61b10f97d6a64fb26dbaa42e980df222cc9b1f62460c554ad3c06"
+    },
+    "trust": {
+      "archive_member": "trust.json",
+      "bytes": 57,
+      "sha256": "sha256:9accc47b48d82050943aaf005b5676e2d2638f2481980880b69d5867e1495dc3"
+    },
+    "publication": {
+      "archive_member": "publication/gc038-catchment-geolean-inputs.json",
+      "bytes": 3029,
+      "sha256": "sha256:422c4507c04a2ccf34092c75989db615d74d1d41be7d569d5e7c3d80bd8227cb"
+    },
+    "observed_replay": {
+      "archive_member": "return/report.json",
+      "bytes": 14427,
+      "sha256": "sha256:7ef323bb361c184207d99b0d7d24383a447557b44a66841dd004823424b55e9b"
+    },
+    "request": {
+      "archive_member": "return/replay-request.json",
+      "bytes": 869,
+      "sha256": "sha256:d80ecf59f6e20a09d57cc2f708281e0e921916a05f8949635f388ef4b6f4f32d"
+    },
+    "proof_source": {
+      "archive_member": "return/CatchmentBudgetInput.lean",
+      "bytes": 51029,
+      "sha256": "sha256:ffc0cfe481d7b6a24072b11620d8109bf523c250e497bc168539145410b01a38"
+    },
+    "proof_object": {
+      "archive_member": "return/CatchmentBudgetInput.olean",
+      "bytes": 2716768,
+      "sha256": "sha256:4472fe210f8963823dcf11ef90835ef0b76a4a9d8a92fbcc883b43ffb845560b"
+    },
+    "proof_environment": {
+      "archive_member": "return/proof-environment.json",
+      "bytes": 2365068,
+      "sha256": "sha256:2a09a1214ade28816df626cb7b97ee36ee6a5efd7d2e6dcde09dd686087432a3"
+    },
+    "import_inventory": {
+      "archive_member": "return/import-inventory.json",
+      "bytes": 4977,
+      "sha256": "sha256:dc115041d41f20319861ff7033381192b78b22ff7eabc7f05b4d88c39b12f918"
+    },
+    "axiom_log": {
+      "archive_member": "return/axioms.log",
+      "bytes": 111,
+      "sha256": "sha256:b6b0b336fb8dab4f4c6ec3145edaeca90819f2365f809cde632b434b1fbd6ec6"
+    },
+    "scientific_fixture_lock": {
+      "archive_member": "sci-cert-input-lock.json",
+      "bytes": 8175,
+      "sha256": "sha256:a7a230d831e9f836141add552294c4450c0eec4ce1fc0957f2dc79dc02b9c7e8"
+    },
+    "installed_observations": {
+      "archive_member": "installed-observations.tar.gz",
+      "bytes": 786977,
+      "sha256": "sha256:48ecd6e84ce81085d243ca677c0260b64807e5bd9dcd2993e9fb6af757156008"
+    }
+  },
+  "workflow_identity": "sha256:305ac2aff94c5dcbb8d211bfacc76390a0733c5cc98de1c3671cf45233ce6a10",
+  "typed_compilation_identity": "sha256:d55e08bf3ee81dcacd180084b5ef4c7151585fa920b52f1a3f92787f95664335",
+  "original_roles": {
+    "inputs": "sha256:bd72a51c42b9ea1aac7af0f74b1592d059b28b1e783cd487dd28712a5d57307c",
+    "reference": "sha256:043940b33826ada38d42ec0ad023566da999560dc3574f19a541bf975d337e1d",
+    "selection": "sha256:5c52f56b09388cda50cfaedf6984ef6865bed219c4fc51b73a7ea93e5c11e6da",
+    "source": "sha256:cc78af5c4792df96bd4fb8c1efc35f6b170a06f78a92e8145f8f52fdb065798c",
+    "value": "sha256:b2e679450954b5a5780161df4943f4bfcecf65117b6c00d05109553eb1aa6193",
+    "workflow": "sha256:678885241834e914424620e42ddd6df78b56d6a793e21544a1de053af07e39bd"
+  },
+  "reference_case": "GC038-water-budget-signed-unadjusted-residual.inputs.json",
+  "proposition": {
+    "declaration": "GC038CatchmentBudgetInput.originalOutputAgreement",
+    "statement": "ByteDocument suppliedBytes suppliedValue \u2227 ByteDocument emittedBytes emittedValue \u2227 (assess suppliedValue).isSome = true \u2227 assess suppliedValue = project? emittedValue",
+    "premises": [
+      "Use the exact archived request, typed workflow output, selected finite support and registered independent reference.",
+      "The check relies on the measured Lean compiler and owned import closure recorded in the package."
+    ]
+  },
+  "actual_kernel_result": {
+    "kernel_checked": true,
+    "exit_code": 0,
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "named_axiom_audits": {
+      "GC038CatchmentBudgetInput.originalOutputAgreement": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "owned_modules": 22
+  },
+  "observed_commands": {
+    "publication": [
+      "/dev/shm/scicert-cutover-f8ca606e/installed/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "scicert.evidence.w52_catchment_geolean_publication",
+      "--selection",
+      "/dev/shm/gc038-current.Xy3L08/candidate-selection.json",
+      "--selection-sha256",
+      "sha256:5c52f56b09388cda50cfaedf6984ef6865bed219c4fc51b73a7ea93e5c11e6da",
+      "--trust",
+      "/dev/shm/gc038-current.Xy3L08/trust.json",
+      "--trust-sha256",
+      "sha256:9accc47b48d82050943aaf005b5676e2d2638f2481980880b69d5867e1495dc3",
+      "--evaluation-time",
+      "1796088246",
+      "--max-age",
+      "3600",
+      "--output",
+      "/dev/shm/gc038-current.Xy3L08/current-publication"
+    ],
+    "replay": [
+      "python3",
+      "-B",
+      "-m",
+      "tools.replay_scicert_catchment_budget_publication",
+      "--request",
+      "current-request.json",
+      "--request-sha256",
+      "sha256:d80ecf59f6e20a09d57cc2f708281e0e921916a05f8949635f388ef4b6f4f32d",
+      "--proof-environment",
+      "<measured runtime root>",
+      "--output-directory",
+      "current-return"
+    ]
+  },
+  "candidate_diagnostics": {
+    "source_compilations": 3,
+    "standalone_exact_matches": 5,
+    "imported_site_INPUT_TYPE": 11,
+    "installed_intake": {
+      "diagnostic": "DEPTH_LIMIT",
+      "trace": {
+        "archive_member": "frozen-intake-refusal.txt",
+        "bytes": 2114,
+        "sha256": "sha256:6903617695e9a78258eb553d81e50c59961d0981b897eae6d478976589f30d73"
+      },
+      "source": "The frozen intake reads the present public workflow with an envelope depth of 32 while the bounded emitted workflow has depth 49."
+    }
+  },
+  "archive": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/gc038-current-candidate-artifacts.tar.gz",
+    "bytes": 6707615,
+    "sha256": "sha256:eb7f3c11138b9ed91cce3275cea689d3ad2a1773f5e184b3b43f0c03540ecde3"
+  },
+  "limits": [
+    "The scope proves the returned finite authored budget arithmetic and held comparison only.",
+    "Installed intake depth, imported EC031/EC155 runs, and whole GC038 and W52 qualification remain open.",
+    "Actual field measurements, independent physical holdouts and signed domain adoption were unavailable and are outside this formal result."
+  ]
+}
