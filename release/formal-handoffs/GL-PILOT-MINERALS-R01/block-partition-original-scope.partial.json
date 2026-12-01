@@ -1,0 +1,146 @@
+{
+  "format": "geolean-minerals-r01-scoped-block-partition/1",
+  "lean_control": {
+    "bytes": 2222,
+    "path": "tests/lean/support/MineralsR01BlockPartition.lean",
+    "sha256": "sha256:ed819052635ce608acb59ed33562ec57a3338849ae313eec78ec57bbe2877e2a"
+  },
+  "observed_first_alternative": {
+    "commodity_tonnes": [
+      "1/2",
+      "7/5"
+    ],
+    "coverage_m3": "3",
+    "dry_rock_tonnes": [
+      "2",
+      "4"
+    ],
+    "missing_volume": "rejected",
+    "overlap_compensating_for_gap": "rejected"
+  },
+  "previous": {
+    "bytes": 2035,
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R01/local-r01-grade-tonnage-source.json",
+    "sha256": "sha256:7972812b94de82d663d229fb5e134a564a70acbea7ac149fbffb32055403f198"
+  },
+  "remaining": [
+    "Prove the exact sorted weighted-grade scan and replay original registration, block model and published result bytes together.",
+    "Tie finite coverage to the adopted physical volume and calibrated assay and density premises.",
+    "Execute and publish the exact installed Minerals R01 witness with original measurements and compatible upstream roots before recording the base binding."
+  ],
+  "replay": {
+    "control_argv": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "--root=.",
+      "tests/lean/support/MineralsR01BlockPartition.lean"
+    ],
+    "lean": "4.24.0",
+    "lean_path": "The selected GeoLean objects and the project-pinned Mathlib and dependency objects.",
+    "method_argv": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "--root=lean",
+      "-o",
+      "<selected-build>/GeoLean/Minerals/R01/BlockPartition.olean",
+      "lean/GeoLean/Minerals/R01/BlockPartition.lean"
+    ],
+    "named_axioms": {
+      "GeoLean.Minerals.R01.BlockPartition.Block.project_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.Box.intersection_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.Box.no_intersection_disjoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.FrozenControl.clips_all_three_axes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.FrozenControl.equal_volume_with_overlap_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.FrozenControl.exact_contributions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.FrozenControl.exact_tonnes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.FrozenControl.outside_block_still_checks_density": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.FrozenControl.uncovered_target_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.checked_partition_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartition.tonnes_encloses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scicert_control_command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_language_case_minerals.py::test_mineral_r01_clips_support_and_bounds_density_weighted_grade",
+      "tests/test_language_case_minerals.py::test_mineral_r01_refuses_compensating_overlap_and_gap",
+      "tests/test_language_case_minerals.py::test_mineral_r01_refuses_foreign_survey_and_changed_original"
+    ],
+    "scicert_controls_passed": 3
+  },
+  "scicert": {
+    "control": {
+      "bytes": 23878,
+      "path": "tests/test_language_case_minerals.py",
+      "sha256": "sha256:bd6b61f639a4bab3f1067a6b631b392af25233a571df29fb0ecabef6cf7c4483"
+    },
+    "producer": {
+      "bytes": 7504,
+      "path": "examples/pilots/minerals/delivery/block_grade_r01.py",
+      "sha256": "sha256:301baf0a8aac992deddefd69698a38d2b750f77ae7f879cd5e3229e0b5a7c9ca"
+    },
+    "request": {
+      "bytes": 8004,
+      "path": "release/pilot-runs/minerals/delivery/PROOF-REQUEST-PILOT-MINERALS-R01.json",
+      "sha256": "sha256:6069ab5090ac8e72a528e34759204b833a90a5fdd34702ff3752e111f594acef"
+    },
+    "revision": "a4bdf8fe2d5a611754fa07f8866a0923b92531f8"
+  },
+  "scope": "For exactly clipped axis-aligned boxes, retain positive volume, disjoint interiors and the target volume sum. Given the source density and grade enclosure premises, enclose each contribution and the aggregate dry and commodity masses in tonnes.",
+  "source": {
+    "bytes": 8008,
+    "path": "lean/GeoLean/Minerals/R01/BlockPartition.lean",
+    "sha256": "sha256:46e82859ef5ccc13225bb55fc59ff8b93bc9770f442715ce6d55db3b53215332"
+  },
+  "status": "SCOPED_MODEL_AND_CONTROL_KERNEL_CHECKED",
+  "task": "GL-PILOT-MINERALS-R01-BIND-REQUEST"
+}
