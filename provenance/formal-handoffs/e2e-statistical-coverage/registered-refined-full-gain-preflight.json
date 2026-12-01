@@ -1,0 +1,245 @@
+{
+  "compiled_check": {
+    "argv": [
+      "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "/dev/shm/geolean-refined-coverage-preflight.cjfXL6/imports/RegisteredRefinedCoveragePreflight.olean",
+      "/dev/shm/geolean-refined-coverage-preflight.cjfXL6/RegisteredRefinedCoveragePreflight.lean"
+    ],
+    "exit_code": 0,
+    "log_sha256": "sha256:50257db39a744fb078951f8f851f19ae08c3869de888bf0c4c4f86ce34308a74",
+    "named_audits": {
+      "RegisteredRefinedCoveragePreflight.prospective_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:03695b9cbcb51959219b2208c15af6c76ed15ff8ea7b849b34fc4a192232d03b",
+    "peak_rss_kib": 3418652,
+    "source_sha256": "sha256:2b167d78f3ba987fc9a582abcfaff09407870e668ffcc8e8fcc142394f83f543",
+    "wall_nanoseconds": 1950566183
+  },
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "coverage_established": false,
+  "format": "geolean-e2e-refined-full-gain-preflight/1",
+  "named_audits": {
+    "RegisteredRefinedCoveragePreflight.prospective_checked": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "native_observation": {
+    "argv": [
+      "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "--run",
+      "/dev/shm/geolean-refined-coverage-preflight.cjfXL6/ObserveRefinedCoveragePreflight.lean"
+    ],
+    "coarse_cell_count": 4,
+    "exit_code": 0,
+    "history_order": [
+      "history_gradual",
+      "history_pulsed"
+    ],
+    "log_sha256": "sha256:21884b6f26cf8e593c0928466a25c05d0e3b72e0f5efa5efa675024e95a6a4d0",
+    "named_audits": {},
+    "observed": true,
+    "outcomes_accessed": false,
+    "peak_rss_kib": 3598236,
+    "per_draw_error": "1/20000",
+    "posterior_transport": "1/20000",
+    "procedure_bytes": 625454,
+    "prospective_slot_count": 256,
+    "risk_per_target": "1/80",
+    "source_sha256": "sha256:6d73acefff3923be89a0ff07b0e70a2640e827e512d5ebb117a2f95e37441fef",
+    "typed_checkpoint": true,
+    "wall_nanoseconds": 17835701333
+  },
+  "outcomes_accessed": false,
+  "predecessor_objects": {
+    "CoupledForwardOriginalInterface.olean": "sha256:4ddb3ebb587b26327b0573dd0259b887d5f7ced4900bf94c467dda6d2c216f64",
+    "InverseCandidateObserved.olean": "sha256:92203a0b3ba0b89d4f81f227c16dfb7bef92e56aa63803990f59d90bd2990602",
+    "RegisteredCoupledTerminalRefinement.olean": "sha256:acd9da8b850079f3ec0fbedf38f3c6c8e85440d4376579d8e8f24e03ad35d52a",
+    "RegisteredMixedSquareRefinement.olean": "sha256:bc80b9fb7956f8442a87ac235d2de96e18472c56bd5221d5e659a83b5bb3cc40"
+  },
+  "preflight_sha256": "sha256:93be43929d244d143a809db34cf2598571e0dd8eb4dc69287f173eec207d1b3f",
+  "procedure_sha256": "sha256:5941a651a6ec903147e70c246e070eeb70daa58354ae540d26386374c752674d",
+  "proof_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "source_roles": {
+    "coupled_publication": {
+      "bytes": 4721,
+      "sha256": "sha256:e6ecd81145f7e76631f0a802acb6102958beac0cf209ae282b9e705dba203de8"
+    },
+    "coupled_report": {
+      "bytes": 3937,
+      "sha256": "sha256:d321d73c0989af1f2173a88b5d9e64793fb52439956fed4f438903cb857a42e7"
+    },
+    "execution": {
+      "bytes": 17204,
+      "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+    },
+    "fem_refinement": {
+      "bytes": 4950,
+      "sha256": "sha256:baddc8037e82b4b1e937e23904bb88be7bcc4f6a69de62ae5d487368b656eeba"
+    },
+    "forward_inventory": {
+      "bytes": 2395,
+      "sha256": "sha256:477a66a3c1c7fdcedd922e8e875c09598b50aa772c5ebcc7d61da14dddf5af16"
+    },
+    "identification": {
+      "bytes": 77073,
+      "sha256": "sha256:11ce56ef6edb05727aa4ff0b230f1c62ad0db3809b87097c56b030efde6f9571"
+    },
+    "identification_inventory": {
+      "bytes": 3190,
+      "sha256": "sha256:610eee0889bc7500ed8c9207b5d3546f7b32bbfd908d86303ac8e71641a81097"
+    },
+    "identification_publication": {
+      "bytes": 8109,
+      "sha256": "sha256:c941721469f8ed6bb7188a71df0d95661434e845b77982ea79e44bd5a9dadcbc"
+    },
+    "inverse_inventory": {
+      "bytes": 3545,
+      "sha256": "sha256:d2066aa6bef13a5b323ef86a58d42a4c1146052292be9866360b5a53b252387e"
+    },
+    "inverse_request": {
+      "bytes": 8489,
+      "sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+    },
+    "procedure": {
+      "bytes": 625454,
+      "sha256": "sha256:5941a651a6ec903147e70c246e070eeb70daa58354ae540d26386374c752674d"
+    },
+    "producer": {
+      "bytes": 246708,
+      "sha256": "sha256:fd0bdca89b4fc8fbed1e6d10540fc3b6873aaea5e673d07239d226c9aaed1280"
+    },
+    "proof_request": {
+      "bytes": 8196,
+      "sha256": "sha256:e25e0dd4ca212be5567ddbd9ec115d175e0feb0063accaba7faa2f7619acf648"
+    },
+    "source_registration": {
+      "bytes": 17203,
+      "sha256": "sha256:5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531"
+    },
+    "terminal_refinement": {
+      "bytes": 11480,
+      "sha256": "sha256:7e8ef5803310a1df47c1f85bd4796515cd81e27304d61aa3fe2feb4cda44de32"
+    }
+  },
+  "stages": {
+    "CoupledStudyCoverage": {
+      "log_sha256": "sha256:d00758cdbae6b3814fdf1ff7b3bdb9490754446427401595fd6b7d15567a9559",
+      "named_audits": {
+        "GeoLean.Proof.CoupledStudyCoverage.Endpoint.encloses": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.CoupledStudyCoverage.preparePublished_wrong_law_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:e13f82041c732bf3770dfeed41a185e577ee17e0325858bee550403705c1f482",
+      "reused_from_current_stage": true,
+      "source_sha256": "sha256:af007eebfd0911c9a2ec50f3772f3aa1fae777b00a7b4ff08ae2ffcdee4397e1"
+    },
+    "ObserveRefinedCoveragePreflight": {
+      "argv": [
+        "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "--run",
+        "/dev/shm/geolean-refined-coverage-preflight.cjfXL6/ObserveRefinedCoveragePreflight.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "sha256:21884b6f26cf8e593c0928466a25c05d0e3b72e0f5efa5efa675024e95a6a4d0",
+      "named_audits": {},
+      "peak_rss_kib": 3598236,
+      "source_sha256": "sha256:6d73acefff3923be89a0ff07b0e70a2640e827e512d5ebb117a2f95e37441fef",
+      "wall_nanoseconds": 17835701333
+    },
+    "RefinedCoupledStudyCoverage": {
+      "log_sha256": "sha256:b7c09eaa48e61ccc34a5009982e78be4f307489bbdbc7afb1abc0053b4f30ec8",
+      "named_audits": {
+        "GeoLean.Proof.RefinedCoupledStudyCoverage.Ready.design_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.RefinedCoupledStudyCoverage.checkDesign_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:79c6f13801c7d4590ae3d33d3ec29f675fa81f4530b4e2ca6bde99956db689f0",
+      "reused_from_current_stage": true,
+      "source_sha256": "sha256:2c52a71a46a8f5f99e169f700f721eaf883cc56bcfebd718d31332ecfa6c454a"
+    },
+    "RegisteredRefinedCoveragePreflight": {
+      "argv": [
+        "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "/dev/shm/geolean-refined-coverage-preflight.cjfXL6/imports/RegisteredRefinedCoveragePreflight.olean",
+        "/dev/shm/geolean-refined-coverage-preflight.cjfXL6/RegisteredRefinedCoveragePreflight.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "sha256:50257db39a744fb078951f8f851f19ae08c3869de888bf0c4c4f86ce34308a74",
+      "named_audits": {
+        "RegisteredRefinedCoveragePreflight.prospective_checked": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:03695b9cbcb51959219b2208c15af6c76ed15ff8ea7b849b34fc4a192232d03b",
+      "peak_rss_kib": 3418652,
+      "source_sha256": "sha256:2b167d78f3ba987fc9a582abcfaff09407870e668ffcc8e8fcc142394f83f543",
+      "wall_nanoseconds": 1950566183
+    }
+  },
+  "status": "NATIVE_READY",
+  "theorem": "RegisteredRefinedCoveragePreflight.prospective_checked"
+}
