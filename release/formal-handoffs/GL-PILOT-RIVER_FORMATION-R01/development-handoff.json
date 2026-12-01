@@ -1,0 +1,20 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-RIVER_FORMATION-R01-BIND",
+      "PILOT-RIVER_FORMATION-R01-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R01",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R01/development-binding.json",
+    "revision": "1b85fb039c692d4b88dcdba19ab5a78aa3a7f34c",
+    "sha256": "sha256:ffbb7161349b5cea7d0392d312f77a1b369df81c1f9e26e1bb679d43ee37bbad",
+    "task": "GL-PILOT-RIVER_FORMATION-R01-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-RIVER_FORMATION-R01-HANDOFF"
+}
