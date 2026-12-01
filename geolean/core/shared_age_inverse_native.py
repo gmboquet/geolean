@@ -14,6 +14,7 @@ from .registered_fem_native import _verify_custody
 
 MODULE = "GeoLean.Dynamics.SharedAgeInverseInputs"
 THEOREM = "SharedAgeCandidateInput.certified"
+OBSERVED_MODULE = "InverseCandidateObserved"
 INVENTORY_FORMAT = "scicert-e2e-shared-age-original-inputs/1"
 INVERSE_REPORT_FORMAT = "scicert-e2e-shared-age-inverse-uq/1"
 ALIGNMENT_FORMAT = "scicert-e2e-shared-bp-acquisition-alignment/8"
@@ -412,15 +413,27 @@ end SharedAgeCandidateInput
     return source, measured
 
 
-def render_candidate(inventory, expected, expected_request, *, budget, proof_request=None,
-                     forward_inventory=None, expected_forward_inventory=None):
-    """Measure the file inventory and generate an exact input proposition."""
+def _render_candidate(inventory, expected, expected_request, *, budget, proof_request,
+                      forward_inventory, expected_forward_inventory, observed_interface):
     declarations, measured = candidate_declarations(
         inventory, expected, expected_request, budget=budget, proof_request=proof_request,
         forward_inventory=forward_inventory, expected_forward_inventory=expected_forward_inventory,
     )
     limits = budget.limits
     bits = min(4096, limits.input_integer_bits)
+    admission = ""
+    premise = " (accepted : result.isSome = true)"
+    admission_audit = ""
+    if not observed_interface:
+        admission = """theorem accepted : result.isSome = true := by
+  try decide +kernel
+  all_goals
+    have denied : ¬ (result.isSome = true) := by decide +kernel
+    fail "INVERSE_REPORT_REPLAY: kernel verified the negation"
+
+"""
+        premise = ""
+        admission_audit = "#print axioms accepted\n"
     source = f"""import {MODULE}
 
 {declarations}
@@ -431,13 +444,7 @@ set_option maxHeartbeats 360000000
 
 def result := replay wireLimits {bits} {min(16384, limits.arithmetic_bits)} custody original witnesses
 
-theorem accepted : result.isSome = true := by
-  try decide +kernel
-  all_goals
-    have denied : ¬ (result.isSome = true) := by decide +kernel
-    fail "INVERSE_REPORT_REPLAY: kernel verified the negation"
-
-theorem certified : ∃ checked, result = some checked ∧
+{admission}theorem certified{premise} : ∃ checked, result = some checked ∧
     Grammar.ByteDocument original.inverse.inverse checked.result.document ∧
     Grammar.Admissible wireLimits original.inverse.inverse checked.result.document ∧
     GeoLean.Statistics.E2EObservationReplay.FromOriginal custody.observations original.inverse.protocol
@@ -448,13 +455,41 @@ theorem certified : ∃ checked, result = some checked ∧
   have found : result = some checked := Option.eq_some_of_isSome accepted
   exact ⟨checked, found, replay_sound found⟩
 
-#print axioms accepted
-#print axioms certified
+{admission_audit}#print axioms certified
 end SharedAgeCandidateInput
 """
     require(len(source.encode("utf-8")) <= min(_MAX_SOURCE, limits.bytes), "KERNEL_SOURCE_BYTE_LIMIT")
     budget.tick()
     return source, measured
+
+
+def render_candidate(inventory, expected, expected_request, *, budget, proof_request=None,
+                     forward_inventory=None, expected_forward_inventory=None):
+    """Measure the file inventory and generate an exact input proposition."""
+    return _render_candidate(
+        inventory, expected, expected_request, budget=budget, proof_request=proof_request,
+        forward_inventory=forward_inventory, expected_forward_inventory=expected_forward_inventory,
+        observed_interface=False,
+    )
+
+
+def render_observed_candidate(inventory, expected, expected_request, *, budget, proof_request,
+                              forward_inventory=None, expected_forward_inventory=None):
+    """Emit the conditional proof and a separate observer of the exact compiled input."""
+    require(proof_request is not None, "INVERSE_PROOF_REQUEST")
+    source, measured = _render_candidate(
+        inventory, expected, expected_request, budget=budget, proof_request=proof_request,
+        forward_inventory=forward_inventory, expected_forward_inventory=expected_forward_inventory,
+        observed_interface=True,
+    )
+    observer = f"""import {OBSERVED_MODULE}
+
+def main : IO Unit := do
+  unless SharedAgeCandidateInput.result.isSome do
+    throw (IO.userError "INVERSE_REPORT_REPLAY: original input was refused")
+  IO.println "SharedAgeCandidateInput.result.isSome = true"
+"""
+    return source, observer, measured
 
 
 def replay(inventory, expected, expected_request, installation, proof_source, *, budget=None, proof_request=None,
