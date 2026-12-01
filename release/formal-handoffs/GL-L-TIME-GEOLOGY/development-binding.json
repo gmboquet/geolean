@@ -1,0 +1,84 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "L-TIME-GEOLOGY-BIND"
+    ],
+    "intake": "GEOLEAN-IN-L-TIME-GEOLOGY",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-audit.json",
+      "revision": "be184520892233b4d3968c8c25680167e43da3de",
+      "sha256": "sha256:f3bf5838adaa300cc85bd4d1e87c602928a129cfc7e2cfab9d65f69c00a3acbe",
+      "task": "GL-L-TIME-GEOLOGY-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-negative-fixture.json",
+      "revision": "981999cc300c181b29b312ed6169ddb423ca00b4",
+      "sha256": "sha256:9f2dbd315f38cf935f6cb2cd9a22c0cd9f69d0bd8db51ae36fc6daeb7218914a",
+      "task": "GL-L-TIME-GEOLOGY-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-positive-fixture.json",
+      "revision": "d6336f76599ef2d6f8124f53a188b1ccffd70bbf",
+      "sha256": "sha256:6871d3d366cbdadde227c0890ac1a78bf1a8c06e68e5e5a6db38cce30d04429d",
+      "task": "GL-L-TIME-GEOLOGY-FIXTURE-POSITIVE"
+    },
+    "fixture_positive_selected_by_replay": {
+      "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-positive-fixture.json",
+      "revision": "65d98fdf1b6b7261a5a67c2733d34b5696fa920d",
+      "sha256": "sha256:c1337bba36ffd555704846a9a2616b452f4d8a3d6eba92c77cdd96ca286ead6b"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-replay-negative.json",
+      "revision": "383ac6eaedaea70a26ab2a3af97c19d3c72db64b",
+      "sha256": "sha256:50c24ce03549f6a4df01a28e55b9e06d1afe02b98bdabbf6cf52a20976b04c9d",
+      "task": "GL-L-TIME-GEOLOGY-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-replay-positive.json",
+      "revision": "642053dad5241061ef5b81f4f679c29f66bc02d3",
+      "sha256": "sha256:3b4a0fa2ffa8ccc48fdcb8b121680470f3295a41585ef283473e55938029683b",
+      "task": "GL-L-TIME-GEOLOGY-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-scope.json",
+      "revision": "d19fd78230246185d95ee3ab499519cf0aab077b",
+      "sha256": "sha256:812f675a88045e5c2bdbf04800938aab78c1d2f865f5c3301328a24528760120",
+      "task": "GL-L-TIME-GEOLOGY-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Uncertain chronology, facies/structure and burial history -> inherited geometry/material/stock histories; geological-to-present extrapolation remains an explicit assumption."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "L-TIME-GEOLOGY-INPUTS"
+    ],
+    "request": "PROOF-REQUEST-L-TIME-GEOLOGY"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-L-TIME-GEOLOGY-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W43-PIL01": {
+      "path": "release/formal-handoffs/GL-W43-PIL01/linux-two-reservoir-transit-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:0b36d360094760917f1a2df732c786b478640861278c70cebd757a7436299d27",
+      "task": "GL-W43-PIL01-HANDOFF",
+      "task_revision": "640a9f2f7799efec1e9b762a8c577e6428a5c239"
+    },
+    "GL-W44-PIL01": {
+      "path": "release/formal-handoffs/GL-W44-PIL01/linux-pilot-endpoint-risk-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:0a174ec5c950bf6b36533b314c8e298f82ad91790857ea10e1d4e2856dc7b682",
+      "task": "GL-W44-PIL01-HANDOFF",
+      "task_revision": "da04f804095f7c95fcbc2d4c29ea80efe1ffbf55"
+    }
+  }
+}
