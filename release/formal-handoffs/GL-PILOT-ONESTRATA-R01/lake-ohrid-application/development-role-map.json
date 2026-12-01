@@ -1,0 +1,340 @@
+{
+  "deferred_validation": {
+    "existing_tasks": [
+      "GEOLEAN-IN-PILOT-ONESTRATA-R01",
+      "PILOT-ONESTRATA-R01-BIND",
+      "PILOT-ONESTRATA-R01-NATIVE"
+    ],
+    "expected": "Reopen a selected deployed candidate request and witness, verify all named originals and proof environment roles, and retain the empirical positive and negative outcomes.",
+    "owner": "SciCert pilot/application intake",
+    "replacement_originals": [
+      "PROOF-REQUEST-PILOT-ONESTRATA-R01",
+      "PILOT-ONESTRATA-R01-WITNESS"
+    ],
+    "scientific_premises": [
+      "Historical checkpoint training exposure is unverified.",
+      "Nominal radiometric calibration and the cross-site eruption-to-deposition tie remain explicit assumptions.",
+      "The scope is one core and its retrospective public releases. Field and portfolio qualification require separate evidence."
+    ]
+  },
+  "development_recheck": {
+    "command": "python3 tools/verify_onestrata_ohrid_application.py --controls",
+    "evidence": "application",
+    "expected_refusals": [
+      "CHART_SUPPORT",
+      "COLD_OCCURRENCE_ROLE",
+      "OBSERVATION_OPERATOR",
+      "RELEASE_ROLE"
+    ],
+    "expected_scope": "EXACT_LOCAL_W38_W48_W51_APPLICATION"
+  },
+  "external_request": {
+    "development_objects": [
+      "source_selection",
+      "chart",
+      "application"
+    ],
+    "historical_pending_request": {
+      "bytes": 6167,
+      "path": "release/pilot-runs/onestrata/delivery/PROOF-REQUEST-PILOT-ONESTRATA-R01.json",
+      "publication_status": "OPEN",
+      "publication_task": "PILOT-ONESTRATA-R01-WITNESS",
+      "revision": "554bef4c3e3b235ccea292af7721fa418c804713",
+      "sha256": "sha256:d68f350751a1987eee2a71fa6613ed81e8785384a32b2c4d71a310e6944ba850",
+      "status": "PENDING_ORIGINALS"
+    },
+    "placeholder_scope": "Exact named role and interface mapping using the verified GeoLean local selection.",
+    "task": "PROOF-REQUEST-PILOT-ONESTRATA-R01"
+  },
+  "external_witness": {
+    "placeholder_scope": "Exact original local source and measured proof objects mapped to each recorded witness role.",
+    "publication_roles": {
+      "chronology_anchor": {
+        "comparison_report": [
+          "date_comparison_report",
+          "application"
+        ],
+        "comparison_request": [
+          "date_comparison_protocol",
+          "conditioned_date_selection"
+        ],
+        "dated_controls": [
+          "fit_controls"
+        ],
+        "dating_worksheets": [
+          "fit_controls",
+          "date_archive",
+          "original_release_proof"
+        ],
+        "reference_report": [
+          "date_reference",
+          "conditioned_forecast"
+        ],
+        "registration": [
+          "source_selection",
+          "date_comparison_protocol",
+          "fit_procedure",
+          "conditioned_date_selection",
+          "custody"
+        ],
+        "release": [
+          "date_archive",
+          "custody",
+          "original_release_proof"
+        ]
+      },
+      "producer_execution": {
+        "checkpoint": [
+          "checkpoint_selection",
+          "cold_observation"
+        ],
+        "measured_workload_report": [
+          "cold_observation",
+          "fused_forecast",
+          "conditioned_forecast",
+          "fitted_marginal_proof"
+        ],
+        "metadata": [
+          "checkpoint_selection",
+          "cold_observation"
+        ],
+        "original_input": [
+          "section_request",
+          "fit_census",
+          "source_selection"
+        ],
+        "producer_observer_attestation": [
+          "cold_observation",
+          "custody"
+        ],
+        "section": [
+          "source_selection",
+          "chart"
+        ],
+        "section_request": [
+          "section_request",
+          "chart"
+        ]
+      },
+      "proxy_predictions": {
+        "candidate_report": [
+          "conditioned_forecast",
+          "focal_comparison",
+          "fitted_marginal_proof"
+        ],
+        "heldout_acquisitions": [
+          "fossil_archive",
+          "chart",
+          "original_release_proof"
+        ],
+        "reference_report": [
+          "focal_reference",
+          "conditioned_forecast",
+          "focal_comparison"
+        ],
+        "release": [
+          "fossil_archive",
+          "custody",
+          "original_release_proof"
+        ]
+      }
+    },
+    "role_limits": {
+      "chronology_anchor.registration": "Study-local freeze and registration. The V5 and census publications were public before the study.",
+      "producer_execution.checkpoint": "Selected weight digest and actual measured execution. The checkpoint weight bytes are not embedded in the handoff.",
+      "producer_execution.metadata": "The observed capture checked the raw provider metadata pin. The mapped object retains the pin and run evidence.",
+      "producer_execution.producer_observer_attestation": "Separately launched local execution with recorded access denials supplies the development observation. External trust and admission are downstream.",
+      "proxy_predictions.reference_report": "The measured focal comparison uses a shared conditional count law and gives zero score difference. Taxon-age discrimination remains unestablished."
+    },
+    "task": "PILOT-ONESTRATA-R01-WITNESS"
+  },
+  "format": "geolean-onestrata-r01-implementation-role-map/1",
+  "objects": {
+    "application": {
+      "bytes": 9129,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-application/verified-local-application.json",
+      "sha256": "sha256:1a9e80bb6d1c85b71ce9a9d8b924148a5ce5bb733d89fc83bbe771ab661fa801"
+    },
+    "chart": {
+      "bytes": 12609,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-chart-and-observation.partial.json",
+      "sha256": "sha256:dd61e149cf406a0759fb91b4502659bc5d7d39064d035cd74a9db8b2d80f697a"
+    },
+    "checkpoint_selection": {
+      "bytes": 2795,
+      "path": "provenance/onestrata-r01/lake-ohrid/checkpoint-selection.json",
+      "sha256": "sha256:f4db9bc599d3830eff4abbd37afcec13c63b287855d9f3832a2691e1994ac741"
+    },
+    "cold_observation": {
+      "bytes": 11851,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-cold-observed-runtime.partial.json",
+      "sha256": "sha256:0f2f54b487787e6b691d622f33f8063501c3bd056fc6af3d15612e1497505cab"
+    },
+    "conditioned_date_selection": {
+      "bytes": 1562,
+      "path": "provenance/onestrata-r01/lake-ohrid/conditioned-date-forecast-selection.json",
+      "sha256": "sha256:9e2ca8f114fb2887224f638ea3271c572d84d6e4aac8f3ddeba44fc5e077d7a1"
+    },
+    "conditioned_forecast": {
+      "bytes": 3492,
+      "path": "provenance/onestrata-r01/lake-ohrid/fit-conditioned/forecast.json",
+      "sha256": "sha256:b22192170a7ae9de0994bd2432fae5e5865f13beb950008f0d1b30ca2e15363e"
+    },
+    "custody": {
+      "bytes": 2431,
+      "path": "provenance/onestrata-r01/lake-ohrid/approved-linux/custody-replay.json",
+      "sha256": "sha256:85a53e857742294c234e1a1a807a7a83252248f8c65b1aa7a341455149a41204"
+    },
+    "date_archive": {
+      "bytes": 2333,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/reserved-v5-lab.tab.gz",
+      "sha256": "sha256:a1c866f472b4aab1b94e9171c9e3d127e07b24c091302f8841b95a3a4ea1d278"
+    },
+    "date_comparison_protocol": {
+      "bytes": 2135,
+      "path": "provenance/onestrata-r01/lake-ohrid/date-comparison-protocol.json",
+      "sha256": "sha256:37144122cf380cfe6401f9bd8f070c6460648f657d4b185e8777f765def6a061"
+    },
+    "date_comparison_report": {
+      "bytes": 3094,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/conditioned-date-score.json",
+      "sha256": "sha256:e095955cda4417dde466530369585384e923855984bfa1e62decc295ec511725"
+    },
+    "date_reference": {
+      "bytes": 947,
+      "path": "provenance/onestrata-r01/lake-ohrid/date-only-reference.json",
+      "sha256": "sha256:8c19ae3ba3ed2232dcf9c73fe64cf55b6f4b4cfceaf6c80c705195d4cc0cdd7c"
+    },
+    "fit_census": {
+      "bytes": 39250,
+      "path": "provenance/onestrata-r01/lake-ohrid/checkpoint-forward/fit-only-census.json",
+      "sha256": "sha256:b14a01476c7ca77e8b091087cc7079ea402b527bb65fb88a64a240ed824d798d"
+    },
+    "fit_controls": {
+      "bytes": 2479,
+      "path": "provenance/onestrata-r01/lake-ohrid/fit-control-observations.json",
+      "sha256": "sha256:e1e417493d66769c96653ee8fa0a0ed43c7e6a029e224e9b1e31f2cde91d1e40"
+    },
+    "fit_procedure": {
+      "bytes": 1740,
+      "path": "provenance/onestrata-r01/lake-ohrid/fit-conditioned/procedure.json",
+      "sha256": "sha256:c0af8a3569e3b7c40f305f3cbd385b02cf2e43067f5cb06b54157775e02d1ec0"
+    },
+    "fitted_marginal_proof": {
+      "bytes": 3428,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-fitted-marginal/observation.json",
+      "sha256": "sha256:86f056e81b3654b1cd18e3a1939567b723aa17a40b6d280536f20270b705561d"
+    },
+    "focal_comparison": {
+      "bytes": 652,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/focal-count-score.json",
+      "sha256": "sha256:82f7f6c895014cdbed9eb2eb8f1d73d0e4366e1bc48bf483cb47ddd1daeb96f3"
+    },
+    "focal_reference": {
+      "bytes": 6678,
+      "path": "provenance/onestrata-r01/lake-ohrid/focal-count-reference.json",
+      "sha256": "sha256:6890f317dc550eb05322bd84788853b3c5f51548e5e27a726e4475efa676cbd4"
+    },
+    "fossil_archive": {
+      "bytes": 10014,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/diatom-counts.tab.gz",
+      "sha256": "sha256:3248c79fcdc7b7f2c17562931310fa0fd1c94054c0d4b812ff0e91fc87f6e6cc"
+    },
+    "fused_forecast": {
+      "bytes": 466580,
+      "path": "provenance/onestrata-r01/lake-ohrid/checkpoint-forward/unwindowed-checkpoint-marginals.json",
+      "sha256": "sha256:9c46216175071a29f0aeb80a32ff74dd3eff03b0ff5eb6f3717cddff9b3e5ebb"
+    },
+    "original_release_proof": {
+      "bytes": 6324,
+      "path": "provenance/onestrata-r01/lake-ohrid/approved-linux/replay.json",
+      "sha256": "sha256:6d5424d386c1e8b19b3e855522506f81fb2919b9991f0bdbf8eb370a0f1208b9"
+    },
+    "section_request": {
+      "bytes": 1990,
+      "path": "provenance/onestrata-r01/lake-ohrid/checkpoint-forward/forecast-inputs.json",
+      "sha256": "sha256:3e98e1e09a75b1972c65f69ef396e69223666bad6d24ef8cdd3b3a066d3cc7d6"
+    },
+    "source_selection": {
+      "bytes": 3423,
+      "path": "provenance/onestrata-r01/lake-ohrid/source-selection.json",
+      "sha256": "sha256:6aa040bdcce73eaf2374f5f64760ce81f945512a19dfa0304f44e76e3b7ee91e"
+    },
+    "upstream_interfaces": {
+      "bytes": 20185,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-application/upstream-interfaces.tar.gz",
+      "sha256": "sha256:18947ee696c215e02ca86b36e7a57793030be366b444ddee2c0a1c406cf5f2ea"
+    }
+  },
+  "scope": "GeoLean local implementation role correspondence for the user-authorized Lake Ohrid public-data development case.",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "study": {
+    "chart": "metres composite depth (mcd)",
+    "local_application_revision": "8f6fa85eb19429e17de36301e5abdb88ed9eb4c2",
+    "pilot": "ONESTRATA",
+    "regime": "dated_sections_and_collection_holdouts",
+    "section": "ICDP5045-1 (DEEP)",
+    "targets": {
+      "date_target": {
+        "depth_mcd": "13346745999999999/50000000000000",
+        "forecast_sha256": "sha256:b22192170a7ae9de0994bd2432fae5e5865f13beb950008f0d1b30ca2e15363e",
+        "observation_kind": "argon_v5_age_band",
+        "occurrence_words_sha256": "sha256:20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5",
+        "released_source_sha256": "sha256:bb27a7cc6b4d876a4ce983cf9a297838f70c0bd57cc5260d4a741f81634680f9"
+      },
+      "fossil_target": {
+        "depth_mcd": "6686/25",
+        "forecast_sha256": "sha256:b22192170a7ae9de0994bd2432fae5e5865f13beb950008f0d1b30ca2e15363e",
+        "observation_kind": "planktic_focal_count",
+        "occurrence_words_sha256": "sha256:20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5",
+        "released_source_sha256": "sha256:05c714e75f8cfa9c3c75cd6e820f912dfef73aa1c40c3c140352c23900c1b794"
+      }
+    },
+    "verified_scope": "EXACT_LOCAL_W38_W48_W51_APPLICATION"
+  },
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W38-PIL01-HANDOFF": {
+      "exact_retained_transport": {
+        "member": "W38.json",
+        "object": "upstream_interfaces"
+      },
+      "local_application": "custody",
+      "original_scope": "Ordered availability roster, common selected clock, and issue before target.",
+      "publication": {
+        "bytes": 23400,
+        "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+        "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369"
+      },
+      "publication_revision": "803a5357b167280f38a5279fed9b5bb7cee86424"
+    },
+    "GL-W48-PIL01-HANDOFF": {
+      "exact_retained_transport": {
+        "member": "W48.json",
+        "object": "upstream_interfaces"
+      },
+      "local_application": "application",
+      "original_scope": "Flooding R03 fixture checks original observation support and the exact predecessor edge.",
+      "publication": {
+        "bytes": 18852,
+        "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+        "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603"
+      },
+      "publication_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3"
+    },
+    "GL-W51-PIL01-HANDOFF": {
+      "exact_retained_transport": {
+        "member": "W51.json",
+        "object": "upstream_interfaces"
+      },
+      "local_application": "cold_observation",
+      "original_scope": "Flooding R03 fixture checks measured original producer, input and output lineage.",
+      "publication": {
+        "bytes": 48049,
+        "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+        "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f"
+      },
+      "publication_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a"
+    }
+  }
+}
