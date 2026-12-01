@@ -1,0 +1,19 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "L-TIME-GEOLOGY-BIND"
+    ],
+    "intake": "GEOLEAN-IN-L-TIME-GEOLOGY",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/development-binding.json",
+    "revision": "f8b0f1852d7d617ebdf095cdfffcf26fd41ac42b",
+    "sha256": "sha256:71b4296f64a0a3b4628afc8a90a010121de65971c3eee78b441b558afb42a307",
+    "task": "GL-L-TIME-GEOLOGY-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-L-TIME-GEOLOGY-HANDOFF"
+}
