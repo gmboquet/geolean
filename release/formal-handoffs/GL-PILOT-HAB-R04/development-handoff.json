@@ -1,0 +1,20 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-HAB-R04-BIND",
+      "PILOT-HAB-R04-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-HAB-R04",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-PILOT-HAB-R04/development-binding.json",
+    "revision": "9ccddb99ea6bd21bd58971a05702cb20641ddc8f",
+    "sha256": "sha256:a0dc61098172aaf251442381a052990d34de0759670fb6c4b3a5508faded4862",
+    "task": "GL-PILOT-HAB-R04-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-HAB-R04-HANDOFF"
+}
