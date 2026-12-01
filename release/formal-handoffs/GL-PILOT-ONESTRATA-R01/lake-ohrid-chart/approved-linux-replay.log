@@ -1,0 +1,34 @@
+/var/tmp/geolean-linux-handoff/restored/bundle/manifest.json: OK
+/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean: OK
+Linux aarch64
+Lean (version 4.24.0, aarch64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'GeoLean.OneStrata.R01.LakeOhridChart.chart_inverse_and_orientation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.LakeOhridChart.same_datum_distinct_roles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.LakeOhridChart.exact_producer_target_heights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.LakeOhridChart.observed_encoding_preserves_distinct_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.LakeOhridChart.original_support_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.LakeOhridChart.original_unique_nearby_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.LakeOhridChart.fit_age_units_and_checkpoint_spacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.LakeOhridChart.admit_exact_refuse_substituted_observation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+real 1.36
+user 1.12
+sys 0.25
+1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640  /var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/lib/lean/Init.olean
+f622d27f848ba45eb8cdccd44bc51f1613154056902868593cdbdf4ffe6ba48f  /var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Rat/Defs.olean
+2a2bea5f573f67fc75cca3ecdd4d9075427d61ee64e1f8ab9260cae201025005  /var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean
+49a0265cdcd346168063cbaf20e203cb6f0d8c3a77eea077d5eea2a6f568ada4  LakeOhridChart.lean
+20a87c1aa094308023e8514236c66ddfba8bc4fed36c8f0c08a2c4a9226fdc2b  LakeOhridChart.olean

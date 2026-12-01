@@ -1,0 +1,280 @@
+{
+  "completion_credit": false,
+  "fit_controls": {
+    "record": {
+      "bytes": 2479,
+      "path": "provenance/onestrata-r01/lake-ohrid/fit-control-observations.json",
+      "sha256": "sha256:e1e417493d66769c96653ee8fa0a0ed43c7e6a029e224e9b1e31f2cde91d1e40"
+    },
+    "revision": "0476a221b48c6d5e4ba7792a375a0451231a1203"
+  },
+  "formal_replay": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "direct_imports": {
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Rat/Defs.olean": "sha256:f622d27f848ba45eb8cdccd44bc51f1613154056902868593cdbdf4ffe6ba48f",
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean": "sha256:2a2bea5f573f67fc75cca3ecdd4d9075427d61ee64e1f8ab9260cae201025005",
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/lib/lean/Init.olean": "sha256:1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640"
+    },
+    "elapsed_seconds": 1.36,
+    "environment_manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "exit_status": 0,
+    "named_axioms": {
+      "GeoLean.OneStrata.R01.LakeOhridChart.admit_exact_refuse_substituted_observation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.LakeOhridChart.chart_inverse_and_orientation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.LakeOhridChart.exact_producer_target_heights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.LakeOhridChart.fit_age_units_and_checkpoint_spacing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.LakeOhridChart.observed_encoding_preserves_distinct_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.LakeOhridChart.original_support_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.LakeOhridChart.original_unique_nearby_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.LakeOhridChart.same_datum_distinct_roles": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "bytes": 842848,
+      "path": "LakeOhridChart.olean",
+      "sha256": "sha256:20a87c1aa094308023e8514236c66ddfba8bc4fed36c8f0c08a2c4a9226fdc2b"
+    },
+    "object_archive": {
+      "bytes": 228303,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-chart/approved-linux-object.tar.gz",
+      "sha256": "sha256:7adce4aa8788a47a04024f9d21c9c2fa3f1f6d61cc48a89c53ec4e7123f05554"
+    },
+    "platform": "Linux aarch64, loopback-only namespace",
+    "raw_transcript": {
+      "bytes": 2068,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-chart/approved-linux-replay.log",
+      "sha256": "sha256:f02672c5d3cf52421b18dd6dec9dbcedfe28daa95e0e824ee3d731f972d8b3ad"
+    },
+    "renderer": {
+      "bytes": 12536,
+      "path": "tools/replay_onestrata_ohrid_chart.py",
+      "sha256": "sha256:64484d9595cdff2f6c2b99112af81f17a6114536f97adba98d7a65eca1d71258"
+    },
+    "runner": {
+      "bytes": 974,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-chart/replay-approved-linux.sh",
+      "sha256": "sha256:37284ee42255788761965b3ea3b2ba1bae29f1a4a676f935c4e1fd61016a2d99"
+    },
+    "source": {
+      "bytes": 7972,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-chart/LakeOhridChart.lean",
+      "sha256": "sha256:49a0265cdcd346168063cbaf20e203cb6f0d8c3a77eea077d5eea2a6f568ada4"
+    }
+  },
+  "format": "geolean-task-handoff/1",
+  "observed_chart": {
+    "captured_forecast_supports": {
+      "date_target": {
+        "height_m": "-266.93491999999998",
+        "height_word_as_decimal_m": "-266.9349060058594",
+        "input_occurrences": 22,
+        "mask_position_one_based": 10
+      },
+      "fossil_target": {
+        "height_m": "-267.44",
+        "height_word_as_decimal_m": "-267.44000244140625",
+        "input_occurrences": 22,
+        "mask_position_one_based": 10
+      }
+    },
+    "checkpoint_spacing": {
+      "Ma": "1/10",
+      "ka": "100"
+    },
+    "datum": "metres composite depth (mcd)",
+    "exact_depths_mcd": {
+      "census": "267.44",
+      "dating": "266.93491999999998"
+    },
+    "exact_separation_m": "25254000000001/50000000000000",
+    "observed_binary32": {
+      "date_target": {
+        "exact_metres": "-8746923/32768",
+        "word": "c38577ab"
+      },
+      "fossil_target": {
+        "exact_metres": "-4381737/16384",
+        "word": "c385b852"
+      }
+    },
+    "one_based_single_mask_index": 10,
+    "original_census_depths_checked": 350,
+    "original_workbook_heading": "Position of isochrone (mcd)",
+    "proved_encoding_error_bound_metres_exclusive": "1/50000",
+    "scope_premise": "Published DEEP composite datum and selected physical ties. Survey geometry and date uncertainty remain scientific premises.",
+    "section": "ICDP5045-1 (DEEP)",
+    "shared_nonmask_context_occurrences": 21
+  },
+  "producer_forecast": {
+    "checkpoint": "ones_260722_ckpt25200_v11",
+    "checkpoint_selection_sha256": "sha256:f4db9bc599d3830eff4abbd37afcec13c63b287855d9f3832a2691e1994ac741",
+    "checkpoint_training_exposure": "unverified",
+    "mode": "local deterministic CPU checkpoint forward",
+    "observed_forward_arguments": [
+      "attention_mask",
+      "compute_time",
+      "height",
+      "input_ids",
+      "return_logits"
+    ],
+    "originals": {
+      "observed/forecast-observation.json": {
+        "bytes": 858,
+        "path": "observed/forecast-observation.json",
+        "sha256": "sha256:ed59cde4501e3b21ba73049a807fb8d187b559dc74878f1673d5ad27dd624f39"
+      },
+      "observed/unwindowed-checkpoint-marginals.json": {
+        "bytes": 466580,
+        "path": "observed/unwindowed-checkpoint-marginals.json",
+        "sha256": "sha256:9c46216175071a29f0aeb80a32ff74dd3eff03b0ff5eb6f3717cddff9b3e5ebb"
+      },
+      "sealed/forecast-inputs.json": {
+        "bytes": 1990,
+        "path": "sealed/forecast-inputs.json",
+        "sha256": "sha256:3e98e1e09a75b1972c65f69ef396e69223666bad6d24ef8cdd3b3a066d3cc7d6"
+      }
+    },
+    "scope": "Original capture binds inputs, coordinates and outputs. Candidate admission and signed outcome-release authority remain separate roles."
+  },
+  "registered_observation_roles": {
+    "census": "Named Aulacoseira granulata planktic valve count and planktic effort at the separately selected census depth.",
+    "census_contextual_age": "The PANGAEA Age [ka BP] field carries contextual chronology. The held count operator selects depth, count and effort.",
+    "dating": "OH-DP-2669/IENLE001E at the measured DEEP isochrone. The external Montalbano Jonico V5 lab age requires the selected glass/eruption correlation and release.",
+    "request": "PROOF-REQUEST-PILOT-ONESTRATA-R01",
+    "witness": "PILOT-ONESTRATA-R01-WITNESS"
+  },
+  "remaining": [
+    "Authenticate the original V5 lab reduction and glass correlation against their exact scientific premises and the selected geologic support.",
+    "Bind the frozen fit-conditioned comparison and the original census and V5 observations to the recorded forecast issue and authorized release originals.",
+    "Publish the complete candidate witness and formal request with matching Ohrid W38, W48 and W51 roles."
+  ],
+  "scope": "Lake Ohrid DEEP composite-depth chart, named original observation roles, actual frozen forecast support and age unit conversion.",
+  "source_selection": {
+    "original_roles": {
+      "checkpoint_configuration": {
+        "bytes": 1752,
+        "file": "config.json",
+        "sha256": "a95ed9c59c53161cb2afa8286d18fa35da6ddab33ad2ab25bcf749d1bdf361db"
+      },
+      "checkpoint_vocabulary": {
+        "bytes": 2413714,
+        "file": "vocab.txt",
+        "sha256": "7d3679c2ec32b0000219d304ed2c2e0e284d6d1d669a896509a54eddeb3f9518"
+      },
+      "diatom_counts": {
+        "bytes": 48730,
+        "file": "diatom-counts.tab",
+        "sha256": "05c714e75f8cfa9c3c75cd6e820f912dfef73aa1c40c3c140352c23900c1b794",
+        "source": "https://doi.pangaea.de/10.1594/PANGAEA.934402?format=textfile"
+      },
+      "tephra_overview": {
+        "archive_member": "2007-1_TephraOverviewOhrid.xlsx",
+        "bytes": 21915,
+        "file": "original-tephra-overview.xlsx",
+        "sha256": "27463c8bd14cdfed3e50853a66e2030113915c60f2f11321db2c3cd7b94d3f45",
+        "source": "https://doi.org/10.26022/IEDA/112007"
+      },
+      "v5_core_glass": {
+        "bytes": 14884,
+        "file": "reference-glass.tab",
+        "sha256": "412ee8b9775982bded1786384a2d89c123f0e6fc94659746e8cc1d3a77df0b66",
+        "source": "https://doi.pangaea.de/10.1594/PANGAEA.902219?format=textfile"
+      },
+      "v5_laboratory": {
+        "bytes": 6505,
+        "file": "reserved-v5-lab.tab",
+        "sha256": "bb27a7cc6b4d876a4ce983cf9a297838f70c0bd57cc5260d4a741f81634680f9",
+        "source": "https://doi.pangaea.de/10.1594/PANGAEA.901053?format=textfile"
+      }
+    },
+    "record": {
+      "bytes": 3423,
+      "path": "provenance/onestrata-r01/lake-ohrid/source-selection.json",
+      "sha256": "sha256:6aa040bdcce73eaf2374f5f64760ce81f945512a19dfa0304f44e76e3b7ee91e"
+    },
+    "revision": "cc0fd1d5ed55eaf93ffd3568f72a1318fb9e80b2"
+  },
+  "status": "OPEN_WITH_EXACT_ORIGINAL_CHART_AND_CAPTURED_FORECAST_SUPPORT",
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "upstream_exact_scopes": [
+    {
+      "ohrid_application_open": "Bind Ohrid availability timestamps and both exact release roles to the measured issue and forecast.",
+      "publication": {
+        "bytes": 23400,
+        "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+        "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369"
+      },
+      "publication_revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "supporting_scope": "Ordered availability roster, common selected clock, and issue before target.",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    {
+      "ohrid_application_open": "Select the original V5 age and independent focal census releases under their separate Ohrid supports and observation operators.",
+      "proof_candidate_revision": "57594e3cab4c61ebde8bbf66544159b90a8fe3ba",
+      "publication": {
+        "bytes": 18852,
+        "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+        "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603"
+      },
+      "publication_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3",
+      "supporting_scope": "Flooding R03 fixture checks original observation support and the exact predecessor edge.",
+      "task": "GL-W48-PIL01-HANDOFF"
+    },
+    {
+      "ohrid_application_open": "Admit the scoped Ohrid runtime with checkpoint, exact requests, observed outputs and authenticated custody.",
+      "proof_candidate_revision": "3db1e93752be1c5f2c3d3f7f12564027a47ddeec",
+      "publication": {
+        "bytes": 48049,
+        "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+        "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f"
+      },
+      "publication_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a",
+      "supporting_scope": "Flooding R03 fixture checks measured original producer, input and output lineage.",
+      "task": "GL-W51-PIL01-HANDOFF"
+    },
+    {
+      "ohrid_application_open": "Apply the chart and release interface to separate Ohrid candidate bytes.",
+      "proof_candidate_revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+      "publication": {
+        "bytes": 39936,
+        "path": "release/formal-handoffs/GL-W48-USE01/linux-onestrata-meishan-handoff.json",
+        "sha256": "sha256:2f83661d66042c041fe70ec6a0602619f2b31ecbcaccc90c354fc5d2c33211ae"
+      },
+      "publication_revision": "d89e30e7a189c7a8c73256dfefee718a64746db9",
+      "supporting_scope": "Supplementary archived OneStrata graph. All three matched Meishan ages were input markers. The independent dated-bed count is zero.",
+      "task": "GL-W48-USE01-HANDOFF"
+    }
+  ]
+}
