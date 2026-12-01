@@ -1,0 +1,58 @@
+{
+  "application": {
+    "coverage": "Conditional simultaneous coverage under the registered word law and the exact physical and posterior premises.",
+    "design": "Uses the original execution and the exact procedure accepted at preflight as type indices.",
+    "fitted_law": "Transfers the confirmed statistics to the original inverse fit and physical histories using both typed full-gain terminal enclosures."
+  },
+  "format": "geolean-task-progress/1",
+  "remaining": [
+    "Observe the exact full-gain preflight and release the new prospectively registered campaign.",
+    "Authenticate and replay the original registered outcomes, transcript, and statistics against the same exact preflight.",
+    "Bind the candidate request and supply the installed original-input handoff."
+  ],
+  "source": [
+    {
+      "bytes": 26695,
+      "path": "lean/GeoLean/Proof/CoupledStudyCoverage.lean",
+      "sha256": "sha256:a724bbbb63c88d6a3a8259d7567341407901ce31c22a78e5a4544fefcf4ec401"
+    },
+    {
+      "bytes": 16239,
+      "path": "lean/GeoLean/Proof/RefinedCoupledStudyCoverage.lean",
+      "sha256": "sha256:2c52a71a46a8f5f99e169f700f721eaf883cc56bcfebd718d31332ecfa6c454a"
+    },
+    {
+      "bytes": 5583,
+      "path": "lean/GeoLean/Proof/RefinedCoupledStudyCoverageCompletion.lean",
+      "sha256": "sha256:e9bf8acdc7f31540ea7d42331f5f50d42c98b23f04b2b6f121984a7298bfef7a"
+    },
+    {
+      "bytes": 13205,
+      "path": "lean/GeoLean/Proof/ControlledStudyCoupledRoot.lean",
+      "sha256": "sha256:32cd8e17c6f85fc514f5bcccc93d8973e7b09125b169f44c63d9940f1a2ed8c7"
+    }
+  ],
+  "status": "REFINED_COMPLETION_THEOREM_CHECKED",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST",
+  "verification": {
+    "audited_statements": [
+      "GeoLean.Proof.RefinedCoupledStudyCoverage.Checked.design_sound",
+      "GeoLean.Proof.RefinedCoupledStudyCoverage.Checked.coverage",
+      "GeoLean.Proof.ControlledStudyCoupledRoot.Checked.certified"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compiled_modules": {
+      "ControlledStudyCoupledRoot": "sha256:138df3906c23f4346daf43951290b8f2327369c1acd5235ea2453bfa5c822f08",
+      "CoupledStudyCoverage": "sha256:2c7373495d4f248dd3a6d06e7accd5a7fc535bfb871342b320e30b3d501f4c7a",
+      "RefinedCoupledStudyCoverage": "sha256:41b237be7ba180ef7fca090fb00bcc73f01becab0c4c1630e089a25588e80075",
+      "RefinedCoupledStudyCoverageCompletion": "sha256:8c49f7af6e55badb9650dbefc13580693fd7b2ae7ec71fc355d307ee28924ac4"
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "confirmation_outcomes_accessed": false,
+    "toolchain": "Lean 4.24.0, Darwin arm64"
+  }
+}

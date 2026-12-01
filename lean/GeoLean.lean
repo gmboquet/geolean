@@ -11,6 +11,7 @@ import GeoLean.Proof.ControlledStudyRootWire
 import GeoLean.Proof.ControlledStudyRootIntake
 import GeoLean.Proof.ControlledStudyCoverage
 import GeoLean.Proof.CoupledStudyCoverage
+import GeoLean.Proof.RefinedCoupledStudyCoverageCompletion
 import GeoLean.Proof.ControlledStudyTerminal
 import GeoLean.Dynamics.E2ECoupledForwardTerminals
 import GeoLean.Proof.Replay

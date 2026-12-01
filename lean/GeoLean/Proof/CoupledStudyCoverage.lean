@@ -241,13 +241,13 @@ theorem PublishedStudy.published_reference {forwardPins forwardRaw}
   exact published.publication.sameProjection.trans
     (congrArg (reference published.checked.study.forward.projection) model)
 
-def FittedCoverageAt
-    (checked : Checked limits bits resultBits pins raw witnesses statistical witness anchors identification)
-    (forward : E2EForwardPublication.Projection)
+def FittedCoverageFor
+    (study : Prepared limits bits resultBits pins raw witnesses statistical.execution anchors)
+    (statistics : StatisticalReplay) (forward : E2EForwardPublication.Projection)
     (prior : List (String × ℚ))
-    (retain : Words checked.statistics.result.fitted.design → Fin checked.statistics.result.fitted.design.params.count → Bool) :
+    (retain : Words statistics.fitted.design → Fin statistics.fitted.design.params.count → Bool) :
     Prop :=
-  let inverse := checked.study.inverse
+  let inverse := study.inverse
   let ctx := inverse.inputs.context
   let histories := inverse.inputs.histories
   let counts := inverse.inputs.counts witnesses
@@ -256,10 +256,18 @@ def FittedCoverageAt
     (fun roster first second left right =>
       let readouts := pairedLikelihood histories.first.name histories.second.name roster first second left right
       let posterior := inverse.result.projection.posterior
-      let weight := posteriorWeight histories counts prior readouts checked.statistics.result.fitted.first
+      let weight := posteriorWeight histories counts prior readouts statistics.fitted.first
       SharedAgePosteriorPublication.PosteriorFor histories counts prior posterior readouts ∧
       0 < SharedAgePosteriorPublication.normalizer histories counts prior readouts ∧
-      SimultaneousAt checked.statistics.result forward weight left right retain)
+      SimultaneousAt statistics forward weight left right retain)
+
+def FittedCoverageAt
+    (checked : Checked limits bits resultBits pins raw witnesses statistical witness anchors identification)
+    (forward : E2EForwardPublication.Projection)
+    (prior : List (String × ℚ))
+    (retain : Words checked.statistics.result.fitted.design →
+      Fin checked.statistics.result.fitted.design.params.count → Bool) : Prop :=
+  FittedCoverageFor checked.study checked.statistics.result forward prior retain
 
 abbrev FittedCoverage
     (checked : Checked limits bits resultBits pins raw witnesses statistical witness anchors identification)
@@ -267,6 +275,98 @@ abbrev FittedCoverage
     (retain : Words checked.statistics.result.fitted.design → Fin checked.statistics.result.fitted.design.params.count → Bool) :
     Prop :=
   FittedCoverageAt checked (reference checked.study.forward.projection checked.statistics.ready.model) prior retain
+
+/-- The statistical calculation is shared by the two forward enclosures.
+Each caller supplies the registered terminal rows and their physical soundness. -/
+theorem Prepared.coverage_of_endpoints
+    (study : Prepared limits bits resultBits pins raw witnesses statistical.execution anchors)
+    {statistics : StatisticalReplay} (evidence : StatisticalEvidence witness statistical limits statistics)
+    (forecast : E2EForwardPublication.Projection)
+    (matched : SharedStudyCoverage.Matches statistics.fitted forecast study.inverse.result.projection.posterior)
+    (firstBox secondBox : Box)
+    (terminals : forecast.terminals =
+      [(study.forward.projection.firstName, firstBox.slow, firstBox.fast),
+       (study.forward.projection.secondName, secondBox.slow, secondBox.fast)])
+    (firstEnclosure :
+      let input := study.inverse.inputs
+      let ctx := input.context
+      ∀ {candidate solution},
+        decodeOriginalHistory ctx.bits ctx.resultBits input.histories.first.trajectory = some candidate →
+        TrajectoryAt input.trajectory.registration input.trajectory.input candidate
+          (FEMReservoirSampling.physicalOutput ctx.packet) solution →
+        (⟨firstBox.slow.1, firstBox.slow.2⟩ : Band).Contains (solution (forecast.terminalTime : ℝ)).1 ∧
+        (⟨firstBox.fast.1, firstBox.fast.2⟩ : Band).Contains (solution (forecast.terminalTime : ℝ)).2)
+    (secondEnclosure :
+      let input := study.inverse.inputs
+      let ctx := input.context
+      ∀ {candidate solution},
+        decodeOriginalHistory ctx.bits ctx.resultBits input.histories.second.trajectory = some candidate →
+        TrajectoryAt input.trajectory.registration input.trajectory.input candidate
+          (FEMReservoirSampling.physicalOutput ctx.packet) solution →
+        (⟨secondBox.slow.1, secondBox.slow.2⟩ : Band).Contains (solution (forecast.terminalTime : ℝ)).1 ∧
+        (⟨secondBox.fast.1, secondBox.fast.2⟩ : Band).Contains (solution (forecast.terminalTime : ℝ)).2)
+    (retain : Words statistics.fitted.design → Fin statistics.fitted.design.params.count → Bool) :
+    statistics.published = expectedStatistics statistics.fitted.design statistics.counts ∧
+    (19/20 : ℚ) ≤ statistics.published.coverage ∧
+    ∃ prior, let ctx := study.inverse.inputs.context
+      likelihoodPrior ctx.bits ctx.protocol ctx.alignment = some prior ∧
+      FittedCoverageFor study statistics forecast prior retain := by
+  let inverse := study.inverse
+  let input := inverse.inputs
+  let ctx := input.context
+  let fit := statistics.fitted
+  let forward := study.forward.projection
+  have source := SharedAgeInverseInputs.replay_sources study.accepted
+  have posteriorProof := (SharedAgeInverseInputs.replay_sound study.accepted).2.2.2.posterior
+  obtain ⟨prior, priorRead, pair⟩ := posteriorProof.2.2
+  have ⟨distinct, _, _, probabilities, rows, _⟩ := matched
+  rw [terminals] at rows
+  have order : forward.firstName = fit.first ∧ forward.secondName = fit.second := by
+    have sameNames := congrArg (List.map Prod.fst) rows
+    simpa [fittedTerminals, forward, fit] using sameNames
+  have firstNamed : fit.first ∈ input.histories.names := by
+    have same : input.histories.first.name = fit.first := study.order.1.symm.trans order.1
+    rw [← same]
+    simp [SharedAgePosteriorPublication.Histories.names]
+  obtain ⟨base, first, second, roster, baseRead, firstRead, secondRead, groups, existsPair, posterior⟩ := pair
+  have sameBase : base = input.trajectory.input := Option.some.inj (baseRead.symm.trans source.trajectory.original)
+  subst base
+  refine ⟨evidence.published_exact, evidence.minimum, prior, priorRead,
+    _, first, second, roster, baseRead, firstRead, secondRead, groups, existsPair, ?_⟩
+  intro left right leftLaw rightLaw
+  have leftTrace : TrajectoryAt input.trajectory.registration input.trajectory.input first
+      (FEMReservoirSampling.physicalOutput ctx.packet) left := by
+    simpa only [source.sameRegistration] using leftLaw
+  have rightTrace : TrajectoryAt input.trajectory.registration input.trajectory.input second
+      (FEMReservoirSampling.physicalOutput ctx.packet) right := by
+    simpa only [source.sameRegistration] using rightLaw
+  have leftBound := firstEnclosure firstRead leftTrace
+  have rightBound := secondEnclosure secondRead rightTrace
+  let readouts := pairedLikelihood input.histories.first.name input.histories.second.name roster first second left right
+  have posteriorFor : SharedAgePosteriorPublication.PosteriorFor input.histories
+      (input.counts witnesses) prior inverse.result.projection.posterior readouts := posterior left right leftLaw rightLaw
+  have posteriorRow : (fittedWeights fit).lookup fit.first =
+      some (SharedStudyCoverage.Band.endpoints fit.design.posterior) := by
+    simp [fittedWeights, SharedStudyCoverage.Band.endpoints]
+  have positive := (posteriorWeight_in_row posteriorFor probabilities firstNamed posteriorRow).1
+  refine ⟨posteriorFor, positive, ?_⟩
+  let time := (forecast.terminalTime : ℝ)
+  let weight := posteriorWeight input.histories (input.counts witnesses) prior readouts fit.first
+  apply SharedStudyCoverage.coverage_of_matches evidence matched weight (left time).1 (left time).2
+    (right time).1 (right time).2
+  · exact fun _ selected _ row => (posteriorWeight_in_row posteriorFor selected firstNamed row).2
+  · intro slow fast member
+    simp only [terminals, List.mem_cons,
+      List.not_mem_nil, or_false, Prod.mk.injEq] at member
+    rcases member with ⟨_, rfl, rfl⟩ | ⟨wrong, _, _⟩
+    · exact leftBound
+    · exact (distinct (wrong.trans order.2)).elim
+  · intro slow fast member
+    simp only [terminals, List.mem_cons,
+      List.not_mem_nil, or_false, Prod.mk.injEq] at member
+    rcases member with ⟨wrong, _, _⟩ | ⟨_, rfl, rfl⟩
+    · exact (distinct (wrong.trans order.1).symm).elim
+    · exact rightBound
 
 theorem Checked.coverage
     (checked : Checked limits bits resultBits pins raw witnesses statistical witness anchors identification)
@@ -276,61 +376,12 @@ theorem Checked.coverage
     (19/20 : ℚ) ≤ checked.statistics.result.published.coverage ∧
     ∃ prior, let ctx := checked.study.inverse.inputs.context
       likelihoodPrior ctx.bits ctx.protocol ctx.alignment = some prior ∧ FittedCoverage checked prior retain := by
-  let inverse := checked.study.inverse
-  let input := inverse.inputs
-  let ctx := input.context
-  let fit := checked.statistics.result.fitted
-  let forward := checked.study.forward.projection
-  have source := SharedAgeInverseInputs.replay_sources checked.study.accepted
-  have posteriorProof := (SharedAgeInverseInputs.replay_sound checked.study.accepted).2.2.2.posterior
-  obtain ⟨prior, priorRead, pair⟩ := posteriorProof.2.2
-  obtain ⟨distinct, _, _, probabilities, rows, _⟩ := checked.statistics.matches
-  have order : forward.firstName = fit.first ∧ forward.secondName = fit.second := by
-    have sameNames := congrArg (List.map Prod.fst) rows
-    simpa [CoupledForwardCoverage.reference, reference, Projection.rows, fittedTerminals, forward, fit] using sameNames
-  have firstNamed : fit.first ∈ input.histories.names := by
-    have same : input.histories.first.name = fit.first := checked.study.order.1.symm.trans order.1
-    rw [← same]
-    simp [SharedAgePosteriorPublication.Histories.names]
-  have fem : QoI ctx.packet input.claim.lower input.claim.upper := source.fem.enclosures.continuumOutput
-  obtain ⟨base, first, second, roster, baseRead, firstRead, secondRead, groups, existsPair, posterior⟩ := pair
-  have sameBase : base = input.trajectory.input := Option.some.inj (baseRead.symm.trans source.trajectory.original)
-  subst base
-  refine ⟨checked.statistics.evidence.published_exact, checked.statistics.evidence.minimum, prior, priorRead,
-    _, first, second, roster, baseRead, firstRead, secondRead, groups, existsPair, ?_⟩
-  intro left right leftLaw rightLaw
-  have leftTrace : TrajectoryAt input.trajectory.registration input.trajectory.input first
-      (FEMReservoirSampling.physicalOutput ctx.packet) left := by
-    simpa only [source.sameRegistration] using leftLaw
-  have rightTrace : TrajectoryAt input.trajectory.registration input.trajectory.input second
-      (FEMReservoirSampling.physicalOutput ctx.packet) right := by
-    simpa only [source.sameRegistration] using rightLaw
-  have leftBound := checked.study.first.encloses fem firstRead leftTrace
-  have rightBound := checked.study.second.encloses fem secondRead rightTrace
-  let readouts := pairedLikelihood input.histories.first.name input.histories.second.name roster first second left right
-  have posteriorFor : SharedAgePosteriorPublication.PosteriorFor input.histories
-      (input.counts witnesses) prior inverse.result.projection.posterior readouts := posterior left right leftLaw rightLaw
-  have posteriorRow : (fittedWeights fit).lookup fit.first =
-      some (SharedStudyCoverage.Band.endpoints fit.design.posterior) := by
-    simp [fittedWeights, SharedStudyCoverage.Band.endpoints]
-  have positive := (posteriorWeight_in_row posteriorFor probabilities firstNamed posteriorRow).1
-  refine ⟨posteriorFor, positive, ?_⟩
-  let time := (input.trajectory.result.final.time : ℝ)
-  let weight := posteriorWeight input.histories (input.counts witnesses) prior readouts fit.first
-  apply checked.statistics.coverage weight (left time).1 (left time).2 (right time).1 (right time).2
-  · exact fun _ selected _ row => (posteriorWeight_in_row posteriorFor selected firstNamed row).2
-  · intro slow fast member
-    simp only [CoupledForwardCoverage.reference, reference, Projection.rows, List.map_cons, List.map_nil, List.mem_cons,
-      List.not_mem_nil, or_false, Prod.mk.injEq] at member
-    rcases member with ⟨_, rfl, rfl⟩ | ⟨wrong, _, _⟩
-    · exact leftBound
-    · exact (distinct (wrong.trans order.2)).elim
-  · intro slow fast member
-    simp only [CoupledForwardCoverage.reference, reference, Projection.rows, List.map_cons, List.map_nil, List.mem_cons,
-      List.not_mem_nil, or_false, Prod.mk.injEq] at member
-    rcases member with ⟨wrong, _, _⟩ | ⟨_, rfl, rfl⟩
-    · exact (distinct (wrong.trans order.1).symm).elim
-    · exact rightBound
+  let projection := checked.study.forward.projection
+  let fem := (SharedAgeInverseInputs.replay_sources checked.study.accepted).fem.enclosures.continuumOutput
+  exact checked.study.coverage_of_endpoints checked.statistics.evidence
+    (reference projection checked.statistics.ready.model) checked.statistics.matches
+    projection.first.bounds projection.second.bounds rfl
+    (checked.study.first.encloses fem) (checked.study.second.encloses fem) retain
 
 def PublishedStudy.Coverage {forwardPins forwardRaw}
     (published : PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
