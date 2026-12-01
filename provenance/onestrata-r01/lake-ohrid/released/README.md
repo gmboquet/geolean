@@ -36,3 +36,20 @@ The remaining empirical premises include calibration harmonization,
 tephra-to-deposition transfer, checkpoint exposure and applicability beyond
 this single historical core. This record supplies the original held date and
 count roles for the exact GeoLean candidate replay.
+
+## Reproduce the original checks
+
+From the GeoLean checkout, use the original byte projections and the approved
+Linux environment. Run the kernel command in an isolated network namespace.
+
+```sh
+packet=provenance/onestrata-r01/lake-ohrid
+python3 -B tools/render_onestrata_ohrid_release.py --output /tmp/ohrid-release.lean
+cmp /tmp/ohrid-release.lean "$packet/released/OhridReleaseOriginals.lean"
+python3 -B tools/render_onestrata_ohrid_custody.py --output /tmp/ohrid-custody.lean
+cmp /tmp/ohrid-custody.lean "$packet/OhridStudyCustody.lean"
+sh "$packet/approved-linux/replay-originals.sh" APPROVED_ENVIRONMENT FRESH_OUTPUT_DIRECTORY
+```
+
+Named kernel results and original object identities are retained in
+`approved-linux/replay.json` and `approved-linux/custody-replay.json`.
