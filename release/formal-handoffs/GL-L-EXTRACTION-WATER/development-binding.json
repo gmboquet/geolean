@@ -1,0 +1,79 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "L-EXTRACTION-WATER-BIND"
+    ],
+    "intake": "GEOLEAN-IN-L-EXTRACTION-WATER",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-audit.json",
+      "revision": "e92d6f190114918f51a1709355b98b8af90a5bee",
+      "sha256": "sha256:482501ca6136188c9260b1ce4954d4ebb81aa4b73000ec5c1859552c6dfec525",
+      "task": "GL-L-EXTRACTION-WATER-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-negative-fixture.json",
+      "revision": "14f4f40c3fe57123d30f0d4c4c5b4ed4979f4daf",
+      "sha256": "sha256:2ac031a6c3b976f65b4a53820b90c94419a797232fb1eedb5612a866839c631d",
+      "task": "GL-L-EXTRACTION-WATER-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-positive-fixture.json",
+      "revision": "cd848bce62bda68c4db83b10e80e14bb5bab0091",
+      "sha256": "sha256:177691614e8f043720ef57eba03e145c50fb1ee3f378d77bc0d8df9eb68e587d",
+      "task": "GL-L-EXTRACTION-WATER-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-negative-replay.json",
+      "revision": "fd588ea13f1ae9e8ff5cced679a678c2ed3bef98",
+      "sha256": "sha256:2a69032db77ca18d99757449bfa9ce0468db0d69086b01e4dbb5d8176e6598ce",
+      "task": "GL-L-EXTRACTION-WATER-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-positive-replay.json",
+      "revision": "3d42fb1ffdd644436d0bb647cbc5eb269079fd3f",
+      "sha256": "sha256:d05ba9773ad5249864f1b7481d95d5d8a4854cdf4113e9bb6cace0346915775f",
+      "task": "GL-L-EXTRACTION-WATER-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-scope.json",
+      "revision": "2f48930de985ec192a96a9e6770ee3509d95099a",
+      "sha256": "sha256:b5ea16e005c0b8bbfe0e0fef24302c1fe386083358eca4c7e2701bf21bd2637c",
+      "task": "GL-L-EXTRACTION-WATER-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Production/injection/excavation and dewatering -> pressure, subsidence, drainage/contaminant and carbon consequences; changing boundary conditions feed back to operations."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "L-EXTRACTION-WATER-INPUTS"
+    ],
+    "request": "PROOF-REQUEST-L-EXTRACTION-WATER"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-L-EXTRACTION-WATER-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W43-PIL01": {
+      "path": "release/formal-handoffs/GL-W43-PIL01/linux-two-reservoir-transit-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:0b36d360094760917f1a2df732c786b478640861278c70cebd757a7436299d27",
+      "task": "GL-W43-PIL01-HANDOFF",
+      "task_revision": "640a9f2f7799efec1e9b762a8c577e6428a5c239"
+    },
+    "GL-W44-PIL01": {
+      "path": "release/formal-handoffs/GL-W44-PIL01/linux-pilot-endpoint-risk-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:0a174ec5c950bf6b36533b314c8e298f82ad91790857ea10e1d4e2856dc7b682",
+      "task": "GL-W44-PIL01-HANDOFF",
+      "task_revision": "da04f804095f7c95fcbc2d4c29ea80efe1ffbf55"
+    }
+  }
+}
