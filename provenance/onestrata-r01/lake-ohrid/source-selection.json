@@ -1,0 +1,85 @@
+{
+  "format": "geolean-onestrata-r01-source-selection/1",
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "status": "SOURCE_SELECTION_ONLY",
+  "section": "ICDP5045-1 (DEEP)",
+  "depth_datum": "metres composite depth (mcd)",
+  "originals": {
+    "tephra_overview": {
+      "file": "original-tephra-overview.xlsx",
+      "archive_member": "2007-1_TephraOverviewOhrid.xlsx",
+      "source": "https://doi.org/10.26022/IEDA/112007",
+      "bytes": 21915,
+      "sha256": "27463c8bd14cdfed3e50853a66e2030113915c60f2f11321db2c3cd7b94d3f45"
+    },
+    "v5_core_glass": {
+      "file": "reference-glass.tab",
+      "source": "https://doi.pangaea.de/10.1594/PANGAEA.902219?format=textfile",
+      "bytes": 14884,
+      "sha256": "412ee8b9775982bded1786384a2d89c123f0e6fc94659746e8cc1d3a77df0b66"
+    },
+    "v5_laboratory": {
+      "file": "reserved-v5-lab.tab",
+      "source": "https://doi.pangaea.de/10.1594/PANGAEA.901053?format=textfile",
+      "bytes": 6505,
+      "sha256": "bb27a7cc6b4d876a4ce983cf9a297838f70c0bd57cc5260d4a741f81634680f9"
+    },
+    "diatom_counts": {
+      "file": "diatom-counts.tab",
+      "source": "https://doi.pangaea.de/10.1594/PANGAEA.934402?format=textfile",
+      "bytes": 48730,
+      "sha256": "05c714e75f8cfa9c3c75cd6e820f912dfef73aa1c40c3c140352c23900c1b794"
+    },
+    "checkpoint_vocabulary": {
+      "file": "vocab.txt",
+      "bytes": 2413714,
+      "sha256": "7d3679c2ec32b0000219d304ed2c2e0e284d6d1d669a896509a54eddeb3f9518"
+    },
+    "checkpoint_configuration": {
+      "file": "config.json",
+      "bytes": 1752,
+      "sha256": "a95ed9c59c53161cb2afa8286d18fa35da6ddab33ad2ab25bcf749d1bdf361db"
+    }
+  },
+  "fit_date_controls": [
+    {
+      "horizon": "OH-DP-2010",
+      "sample": "IENLE0016",
+      "depth_mcd": "201.04900000000001",
+      "eruption": "Sabatini Fall A2",
+      "age_source": "https://doi.org/10.1016/j.quascirev.2014.04.010"
+    },
+    {
+      "horizon": "OH-DP-2898",
+      "sample": "IENLE001H",
+      "depth_mcd": "289.83",
+      "eruption": "Sulmona SUL2-22",
+      "age_source": "https://doi.org/10.1093/gji/ggu287"
+    }
+  ],
+  "date_target": {
+    "horizon": "OH-DP-2669",
+    "sample": "IENLE001E",
+    "depth_mcd": "266.93491999999998",
+    "eruption": "Montalbano Jonico V5",
+    "correlation_source": "https://doi.org/10.1038/s41597-021-01013-7"
+  },
+  "fossil_target": {
+    "support_selection": "Unique original census depth nearest to the measured tephra isochrone in mcd.",
+    "depth_mcd": "267.44",
+    "effort": "Sum of the 43 reported planktic valve counts in the selected row after authorized opening.",
+    "focal_column": "A. granulata [#] (Planktonic, Widespread, Present)",
+    "focal_token": "Aulacoseira+granulata",
+    "focal_token_id": 7559,
+    "second_exact_token": "Ulnaria+capitata",
+    "second_exact_token_id": 100429,
+    "observed_values": null
+  },
+  "checkpoint_age_step_ma": "0.1",
+  "remaining": [
+    "Extract the original fit-only date determinations and their calibration uncertainties at the selected horizons.",
+    "Freeze both same-input arm predictions at the two separate target depths on the exact checkpoint grid before opening the selected count row and V5 lab reduction.",
+    "Verify V5 lab concordance and the glass correlation and carry eruption-to-deposition uncertainty separately.",
+    "Bind the actual registered original witness and named compatible upstream handoffs to the audited proof."
+  ]
+}

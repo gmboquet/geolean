@@ -1,0 +1,19 @@
+# Lake Ohrid R01 source selection
+
+The Lake Ohrid DEEP composite core, ICDP5045-1, supports two distinct R01 targets on the same measured depth datum. The dating target is tephra OH-DP-2669, IGSN IENLE001E, at 266.93492 mcd. Its independent laboratory measurements come from the geographically separate Montalbano Jonico V5 deposit. Published glass geochemistry links the two deposits. The fossil target is the unique nearest census sample at 267.44 mcd, approximately 0.50508 m away. Forecast each endpoint at its own recorded depth. [Lake Ohrid tephra geometry and correlation](https://doi.org/10.26022/IEDA/112007), [V5 tie and external laboratory measurements](https://doi.org/10.1594/PANGAEA.896848), [Original DEEP planktic diatom census](https://doi.org/10.1594/PANGAEA.934402).
+
+The selected fit anchors are the younger Sabatini Fall A2 (OH-DP-2010, IENLE0016) and older Sulmona SUL2-22 (OH-DP-2898, IENLE001H). Their measured isochrones bracket both targets. Use their separately dated eruptions and original measurement uncertainties in both arms. Shared radiometric standards can introduce covariance, and the chemical cross-site correlations and primary deposition remain geological premises. Keep V5 and all measurements of that eruption in the reserve. Treat the composite age model and its modelled-age columns as publication context because the publisher's reconstruction incorporated V5. [Fall A measurements](https://doi.org/10.1016/j.quascirev.2014.04.010), [Sulmona measurements](https://doi.org/10.1093/gji/ggu287), [Published source chronology](https://doi.org/10.1038/s41586-019-1529-0).
+
+The census records 350 sampled depths and 43 planktic count columns. Select *Aulacoseira granulata* as the focal endpoint using the smaller checkpoint token index of the two exact tested species names. Use the sum of the published planktic columns as the denominator for the focal planktic fraction. The counting protocol used random slide transects, and a sample's planktic total is distinct from its entire microscope tally. Freeze fit samples and the focal count law before scoring the reserve. Preserve count, effort and physical depth separately. [Census and counting method](https://doi.org/10.1594/PANGAEA.934402).
+
+The selected checkpoint uses 0.1 Ma age steps. Preserve the unrounded laboratory age and uncertainty. Any comparison must explain how a laboratory interval finer than the checkpoint grid relates to the discrete probability bands. Stage a separate fit-only projection for the predictor and keep the mixed public source files outside its input directory. The source selection used measured geometry, source identity and exact vocabulary, and publicly accessible papers already discuss the V5 age. This can support a held-out input protocol, with the checkpoint's training exposure unresolved.
+
+## Recheck the original source selection
+
+Download the three PANGAEA tab exports identified in `source-selection.json` and save each under its listed filename. Obtain the EarthChem publication archive and use its original `2007-1_TephraOverviewOhrid.xlsx` member as `original-tephra-overview.xlsx`. Keep the original OneStrata checkpoint's `vocab.txt` and `config.json` together in a separate directory. Run the following from the GeoLean repository.
+
+```text
+python3 tools/check_onestrata_ohrid_source_selection.py /path/to/ohrid-originals /path/to/checkpoint
+```
+
+The check authenticates sizes and digests and verifies the selected workbook sample IDs and depths, bracketing geometry, unique nearest census depth, taxon token identities and age step. It reads measurement files only for byte identity and uses depth and column metadata to check the census selection. `GL-PILOT-ONESTRATA-R01-BIND-REQUEST` still needs the registered producer witness, exact evaluated release and compatible W38, W48 and W51 handoffs.
