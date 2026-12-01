@@ -1,0 +1,5 @@
+'RegisteredCouplingInput.registrationValid' depends on axioms: [propext, Quot.sound]
+'RegisteredCouplingInput.affineSourceValid' depends on axioms: [propext, Quot.sound]
+'RegisteredCouplingInput.historyValid' depends on axioms: [propext, Quot.sound]
+'RegisteredCouplingInput.publicationValid' depends on axioms: [propext, Quot.sound]
+'RegisteredCouplingInput.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
