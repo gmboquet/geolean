@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "/dev/shm/geolean-identification-original.RyXP6r/IdentificationIncompleteControl.olean",
+    "/dev/shm/geolean-identification-original.RyXP6r/IdentificationIncompleteControl.lean"
+  ],
+  "audits": {
+    "SharedStudyCandidateInput.incompleteInSelectedStudyRefused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "log_sha256": "sha256:9e252e8a5e815f87045aaad55601fb3d10d3e0b15bdeea78d37990afd7eb387f",
+  "object_sha256": "sha256:93bc78957e6ad1167691284c225282b3b541bb38d3b01b686177a74e71c8753b",
+  "original_compiled_object": "sha256:72a84b0babd9535172f138909d730d61712591df8cf8c224dd2ce488c9f98f69",
+  "source_sha256": "sha256:1d1f6d7bebe34893017c3eae1d5806e6d91ea8f83ab08a88a72576a60cb432b1",
+  "wall_nanoseconds": 8341798163
+}

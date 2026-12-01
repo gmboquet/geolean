@@ -1,0 +1,8 @@
+{
+  "alternate_noncanonical_transport_sha256": "sha256:86eafa704ebe07da7bc77c0a332f119d5f19a829b765a37687a68efad3499310",
+  "exact_incomplete_replacement_sha256": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "observer_sha256": "sha256:ff0e7516c2b98a58dafe58b4f67319d63d04fbbac8b580c8c691bcd3d0acba62",
+  "original_identification_sha256": "sha256:11ce56ef6edb05727aa4ff0b230f1c62ad0db3809b87097c56b030efde6f9571",
+  "original_source_sha256": "sha256:ce5169be2693a7c8ac10deb6495305868292d61d8d9ca40b2ad0316ed6f887eb",
+  "refusal": "IDENTIFICATION_ORIGINAL_DIGEST"
+}

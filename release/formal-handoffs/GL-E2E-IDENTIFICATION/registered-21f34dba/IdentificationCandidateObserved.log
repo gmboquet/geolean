@@ -1,0 +1,3 @@
+'SharedStudyCandidateInput.sameOriginals' does not depend on any axioms
+'SharedStudyCandidateInput.sameFEMBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedStudyCandidateInput.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
