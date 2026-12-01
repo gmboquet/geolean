@@ -9,6 +9,7 @@ from inspect import signature
 import json
 from pathlib import Path
 import platform
+from struct import pack
 import sys
 
 from check_onestrata_ohrid_source_selection import SELECTION, census_depths, read_original, require
@@ -85,7 +86,7 @@ def prepare(data_directory, output):
     })
 
 
-def capture(inputs, expected, source_root, checkpoint, metadata_path, output):
+def capture(inputs, expected, source_root, checkpoint, metadata_path, output, retain_occurrence_words=False):
     started = datetime.now(timezone.utc).isoformat()
     input_pin = digest(inputs)
     require(input_pin == expected, "Changed sealed fit-only producer input")
@@ -128,6 +129,7 @@ def capture(inputs, expected, source_root, checkpoint, metadata_path, output):
             for name, tensor in loaded.items()), "Loaded state differs from the original saved tensors")
 
     targets = {}
+    occurrence_words = {}
     require(set(request["requests"]) == {"date_target", "fossil_target"}, "Changed split request roster")
     fit_roster = None
     for role, part in sorted(request["requests"].items()):
@@ -157,16 +159,28 @@ def capture(inputs, expected, source_root, checkpoint, metadata_path, output):
             "mask_position_one_based": index + 1, "input_occurrences": len(fossils),
             "probability": [repr(value) for value in rows[index].tolist()],
         }
+        if retain_occurrence_words:
+            values = rows.flatten().tolist()
+            occurrence_words[role] = pack(f"<{len(values)}f", *values)
 
     grid = model.time_centers.detach().cpu()
     require(grid.shape == (metadata["num_time_bins"],) and (grid[1:] > grid[:-1]).all(), "Invalid original age grid")
     output.mkdir()
+    factor_artifacts = {}
+    for role, words in occurrence_words.items():
+        key = sha256(words).hexdigest()
+        path = output / f"occurrences-{key}.f32le"
+        if not path.exists():
+            with path.open("xb") as stream:
+                stream.write(words)
+        factor_artifacts[role] = {"file": path.name, "sha256": digest(path), "bytes": len(words),
+                                  "rows": targets[role]["input_occurrences"], "columns": grid.numel()}
     marginals = output / "unwindowed-checkpoint-marginals.json"
     write_json(marginals, {
         "format": "geolean-onestrata-r01-unwindowed-checkpoint-marginals/1", "input_sha256": input_pin,
         "grid_centers_ma": [repr(value) for value in grid.tolist()], "targets": targets,
     })
-    write_json(output / "forecast-observation.json", {
+    observation = {
         "format": "geolean-onestrata-r01-local-forecast-observation/1", "input_sha256": input_pin,
         "marginals_sha256": digest(marginals), "checkpoint_selection_sha256": digest(CHECKPOINT_SELECTION),
         "launcher_sha256": digest(Path(__file__)), "loaded_state_members_checked": len(loaded),
@@ -174,7 +188,10 @@ def capture(inputs, expected, source_root, checkpoint, metadata_path, output):
         "forward_arguments": sorted(model_inputs), "release": selection["release_id"],
         "started_at": started, "completed_at": datetime.now(timezone.utc).isoformat(),
         "checkpoint_training_exposure": "unverified", "execution": "local deterministic CPU checkpoint forward",
-    })
+    }
+    if retain_occurrence_words:
+        observation["occurrence_factors"] = factor_artifacts
+    write_json(output / "forecast-observation.json", observation)
 
 
 def main():
@@ -185,13 +202,15 @@ def main():
         prep.add_argument(name, type=Path)
     run = commands.add_parser("capture")
     run.add_argument("--expected-input-digest", required=True)
+    run.add_argument("--retain-occurrence-words", action="store_true")
     for name in ("inputs", "source_root", "checkpoint", "metadata", "output"):
         run.add_argument(name, type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.data_directory, args.output)
     else:
-        capture(args.inputs, args.expected_input_digest, args.source_root, args.checkpoint, args.metadata, args.output)
+        capture(args.inputs, args.expected_input_digest, args.source_root, args.checkpoint, args.metadata,
+                args.output, args.retain_occurrence_words)
 
 
 if __name__ == "__main__":
