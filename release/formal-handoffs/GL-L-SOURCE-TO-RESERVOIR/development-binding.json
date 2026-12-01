@@ -1,0 +1,79 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "L-SOURCE-TO-RESERVOIR-BIND"
+    ],
+    "intake": "GEOLEAN-IN-L-SOURCE-TO-RESERVOIR",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/local-dated-charge-audit.json",
+      "revision": "5f09f7d33c2ff7c2d82e4b03e6e1153cfb570786",
+      "sha256": "sha256:8c4621749c906813bc0fab2f295327e4a015b579607caf82d5b9556901c61e50",
+      "task": "GL-L-SOURCE-TO-RESERVOIR-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/local-dated-charge-negative-fixture.json",
+      "revision": "0a0beda3cc1410e113889e8d5538b059dee9ffea",
+      "sha256": "sha256:64b73e6b1a622a75a0e258e30a1037b39d89c5e24f86f801684d1b311ae92de0",
+      "task": "GL-L-SOURCE-TO-RESERVOIR-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/local-dated-charge-positive-fixture.json",
+      "revision": "cab3965fc735cb475831c7c52b977bed324c8f5c",
+      "sha256": "sha256:40255b28cf73e78b2b8923a19a184381a15da347b75ce0f74ed02c814385201c",
+      "task": "GL-L-SOURCE-TO-RESERVOIR-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/local-dated-charge-negative-replay.json",
+      "revision": "97c5e6e167c4f3fe0a8fb5ee102770ca53cd355d",
+      "sha256": "sha256:0b6680a5d03561fa79a2cbedbf066e2000af500dde6d94313ad6964b78fae2fb",
+      "task": "GL-L-SOURCE-TO-RESERVOIR-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/local-dated-charge-positive-replay.json",
+      "revision": "f6cf3bf6d1af89d47533827a5db81da47bd78b3c",
+      "sha256": "sha256:d7de3301882f07a18c7051f6f45482f6d07837b8c5fd4348d9448d0794a97f8c",
+      "task": "GL-L-SOURCE-TO-RESERVOIR-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/local-dated-charge-scope.json",
+      "revision": "30a7303c7639dd33f38be0a409e86fdc2bbbe149",
+      "sha256": "sha256:af6d64580833d5ebc8a69a7ed6b70d4679f96dd2a9189f0fea3c13c275a49155",
+      "task": "GL-L-SOURCE-TO-RESERVOIR-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Uncertain chronology, sediment/facies and organic burial -> reservoir/source rock, maturation/migration/trap history -> present reservoir geometry, fluids and uncertainty consumed by extraction."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "L-SOURCE-TO-RESERVOIR-INPUTS"
+    ],
+    "request": "PROOF-REQUEST-L-SOURCE-TO-RESERVOIR"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W43-PIL01": {
+      "path": "release/formal-handoffs/GL-W43-PIL01/linux-two-reservoir-transit-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:0b36d360094760917f1a2df732c786b478640861278c70cebd757a7436299d27",
+      "task": "GL-W43-PIL01-HANDOFF",
+      "task_revision": "640a9f2f7799efec1e9b762a8c577e6428a5c239"
+    },
+    "GL-W44-PIL01": {
+      "path": "release/formal-handoffs/GL-W44-PIL01/linux-pilot-endpoint-risk-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:0a174ec5c950bf6b36533b314c8e298f82ad91790857ea10e1d4e2856dc7b682",
+      "task": "GL-W44-PIL01-HANDOFF",
+      "task_revision": "da04f804095f7c95fcbc2d4c29ea80efe1ffbf55"
+    }
+  }
+}
