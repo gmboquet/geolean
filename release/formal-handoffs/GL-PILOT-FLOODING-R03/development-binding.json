@@ -1,0 +1,86 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-FLOODING-R03-BIND",
+      "PILOT-FLOODING-R03-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-FLOODING-R03",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-PILOT-FLOODING-R03/local-final-depth-control-audit.json",
+      "revision": "d36cd1f7885565c1c05af088100728cd25571998",
+      "sha256": "sha256:2779512b42147d2ef173a8ff476fe6cae7f406b76d031f72755d9737957915c7",
+      "task": "GL-PILOT-FLOODING-R03-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-FLOODING-R03/local-final-depth-control-fixture-negative.json",
+      "revision": "0eb52fa9dae69d2ca1faf0fc6d16c33cc5a98cae",
+      "sha256": "sha256:b7672bee6bae363b0d10832903c3fe164d3a9fe2c37c74f6fccc5a2ab75f6f8d",
+      "task": "GL-PILOT-FLOODING-R03-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-FLOODING-R03/local-final-depth-control-fixture-positive.json",
+      "revision": "5eb088d8d332806d7cace1a2d812534f6cecd400",
+      "sha256": "sha256:3502965256e2ecd9c31795038032a60a89a1a2854abd88829016cb13bf83ccf0",
+      "task": "GL-PILOT-FLOODING-R03-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-FLOODING-R03/local-final-depth-control-replay-negative.json",
+      "revision": "2b3c11e58bc903513b17f23a107a579fbb43ac65",
+      "sha256": "sha256:8a9fd907d204cc1573a00dfa84cf26f14bb04197d91c8319a50eec845ee39a0d",
+      "task": "GL-PILOT-FLOODING-R03-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-FLOODING-R03/local-final-depth-control-replay-positive.json",
+      "revision": "f51bbe45de3e1b33b47af1f513b770b7368a3882",
+      "sha256": "sha256:b9fcfd9d082976465b5f34a99ea92b3cc9726fc335c92f6b861489f51a45156e",
+      "task": "GL-PILOT-FLOODING-R03-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-PILOT-FLOODING-R03/local-final-depth-control-scope.json",
+      "revision": "578bdc263956910b177178bbc22abef6dd1a0134",
+      "sha256": "sha256:c79fe0d16932b0adfd8d8ae7c5ce6dc205d045b6206ebde5fd788af568a0e462",
+      "task": "GL-PILOT-FLOODING-R03-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the verifier-owned Lean evidence required by the adopted FLOODING regime wet_dry_shocks_structures_and_sediment. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "PILOT-FLOODING-R03-WITNESS"
+    ],
+    "request": "PROOF-REQUEST-PILOT-FLOODING-R03"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-FLOODING-R03-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W38-PIL01": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+      "revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    "GL-W48-PIL01": {
+      "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603",
+      "task": "GL-W48-PIL01-HANDOFF",
+      "task_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3"
+    },
+    "GL-W51-PIL01": {
+      "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f",
+      "task": "GL-W51-PIL01-HANDOFF",
+      "task_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a"
+    }
+  }
+}
