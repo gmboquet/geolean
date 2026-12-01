@@ -1,0 +1,57 @@
+{
+  "format": "geolean-onestrata-r01-fit-control-observations/1",
+  "source_selection": "source-selection.json",
+  "role": "fit-only",
+  "age_unit": "Ma",
+  "depth_unit": "mcd",
+  "controls": [
+    {
+      "horizon": "OH-DP-2010",
+      "depth": "201.04900000000001",
+      "sample": "CR6-B",
+      "eruption": "Sabatini Fall A2",
+      "nominal_age": "0.496",
+      "reported_two_sigma_radius": "0.009",
+      "reference_mineral_age": "Fish Canyon sanidine, 28.201 Ma",
+      "decay_constants": "Min et al. (2000)",
+      "reference": "https://doi.org/10.1016/j.quascirev.2014.04.010",
+      "source_locator": "Marra et al., Table 2, CR6-B, 14 of 14 sanidine single crystals, MSWD 0.97"
+    },
+    {
+      "horizon": "OH-DP-2898",
+      "depth": "289.83",
+      "sample": "SUL2-22",
+      "eruption": "Sulmona SUL2-22",
+      "nominal_age": "0.7919",
+      "reported_two_sigma_radius": "0.0019",
+      "reference_mineral_age": "Alder Creek Sanidine, 1.194 Ma",
+      "decay_constants": "Steiger and Jäger (1977)",
+      "reference": "https://doi.org/10.1093/gji/ggu287",
+      "source_locator": "Sagnotti et al., combined weighted mean of the Gif and Berkeley labs; Giaccio et al., Table DR1",
+      "tabulation_original": {
+        "source": "https://discovery.ucl.ac.uk/id/eprint/1473577/1/G36677-Giaccio-exstyled%20%5Bcombined%20ms%5D.pdf",
+        "page": 22,
+        "bytes": 1698012,
+        "sha256": "da80d529717a118b5f90d47e86d8e82151b0b35626b8bc876033bd321b4b90c7"
+      }
+    }
+  ],
+  "linear_nominal_diagnostic": {
+    "rule": "Interpolate the two published nominal means by exact composite depth. Propagate both reported two-sigma ranges by the same nonnegative weights. This bounds linear combinations of values inside the two reported intervals.",
+    "date_target": {
+      "age": "63531019727999986163/88780999999999990000",
+      "lower": "1579994518999999651/2219524999999999750",
+      "upper": "31931129347999993143/44390499999999995000"
+    },
+    "fossil_target": {
+      "age": "63680472899999992081/88780999999999990000",
+      "lower": "633528199999999921/887809999999999900",
+      "upper": "32004062899999996031/44390499999999995000"
+    }
+  },
+  "open_for_producer": [
+    "Harmonize published radiometric calibrations or carry their systematic effects in the fit protocol.",
+    "Include the cross-site horizon and depth-support uncertainty explicitly.",
+    "Specify a likelihood and grid treatment for the much finer reported date bands."
+  ]
+}
