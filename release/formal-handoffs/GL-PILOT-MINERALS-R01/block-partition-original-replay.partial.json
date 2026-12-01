@@ -1,0 +1,165 @@
+{
+  "candidate_producer": {
+    "builder": {
+      "bytes": 7504,
+      "path": "examples/pilots/minerals/delivery/block_grade_r01.py",
+      "sha256": "sha256:301baf0a8aac992deddefd69698a38d2b750f77ae7f879cd5e3229e0b5a7c9ca"
+    },
+    "fixture_definition": {
+      "bytes": 23878,
+      "path": "tests/test_language_case_minerals.py",
+      "sha256": "sha256:bd6b61f639a4bab3f1067a6b631b392af25233a571df29fb0ecabef6cf7c4483"
+    },
+    "revision": "a56711e7c3c9e5b9274e9e1f0a62968702661adc"
+  },
+  "format": "geolean-minerals-r01-original-replay-handoff/1",
+  "proof_modules": [
+    {
+      "bytes": 8008,
+      "path": "lean/GeoLean/Minerals/R01/BlockPartition.lean",
+      "sha256": "sha256:46e82859ef5ccc13225bb55fc59ff8b93bc9770f442715ce6d55db3b53215332"
+    },
+    {
+      "bytes": 26349,
+      "path": "lean/GeoLean/Minerals/R01/WeightedGrade.lean",
+      "sha256": "sha256:cdddc5c11f19403413eb51a178a11b284aa59c09fb1b2e9e0a67a3721536fdca"
+    },
+    {
+      "bytes": 9145,
+      "path": "lean/GeoLean/Minerals/R01/BlockPartitionOriginals.lean",
+      "sha256": "sha256:baf071da0d7400eec6b9021e440dd299da6077dd435d05231ac373668101ba9a"
+    }
+  ],
+  "remaining": [
+    "Select an actual measured and independently referenced physical volume, with dry density and calibrated assay supported over the same original block geometry.",
+    "Publish the governed installed outcome and original file roster with compatible W38, W48 and W51 premises. Replay those selected originals before crediting the candidate binding."
+  ],
+  "replay_inputs": {
+    "changed-grade": {
+      "bytes": 2033,
+      "path": "tests/fixtures/minerals_r01_block_partition_originals/changed-grade.json",
+      "sha256": "sha256:12b9155f98b896636617b9389e58e7b4d1915020f0d233df551b40b45a7a1555"
+    },
+    "changed-volume": {
+      "bytes": 2033,
+      "path": "tests/fixtures/minerals_r01_block_partition_originals/changed-volume.json",
+      "sha256": "sha256:5b104d23b50e21ef60d1be08e458a5f920af6deddab829a223dc271c8764d6f1"
+    },
+    "model": {
+      "bytes": 1082,
+      "path": "tests/fixtures/minerals_r01_block_partition_originals/model.json",
+      "sha256": "sha256:eb9cb34ad787e99ca506f86776a15038a5426de67ca43e084b612385214fd0fd"
+    },
+    "registration": {
+      "bytes": 445,
+      "path": "tests/fixtures/minerals_r01_block_partition_originals/registration.json",
+      "sha256": "sha256:c59e761ea57e5dc737df009c020a1b6c0c87215e86aa37bf1a88c125c7187983"
+    },
+    "report": {
+      "bytes": 2033,
+      "path": "tests/fixtures/minerals_r01_block_partition_originals/report.json",
+      "sha256": "sha256:a6389743480f2ff6c9f9cfb83c7429e4f5870483d97c1488fa066a238191f364"
+    }
+  },
+  "replay_source": {
+    "bytes": 2296,
+    "path": "tests/fixtures/minerals_r01_block_partition_originals/Replay.lean",
+    "sha256": "sha256:68bc9932e56126764db04e935967e308426eaa9dd6c242bb8c699c9138461a12"
+  },
+  "scope": "Recompute target coverage, block clipping, every dry and commodity contribution, both tonnage ranges and attained weighted-grade endpoints for each decoded alternative. Require the exact selected scope and unchanged original-report declarations.",
+  "status": "SCOPED_ORIGINAL_DEVELOPMENT_REPLAY_PASSED",
+  "task": "GL-PILOT-MINERALS-R01-BIND-REQUEST",
+  "verification": {
+    "axioms": {
+      "GeoLean.Minerals.R01.BlockPartitionOriginals.FrozenControl.confirmed_new_pin_still_refuses_invented_volume": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartitionOriginals.FrozenControl.confirmed_new_pin_still_refuses_invented_weighted_grade": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartitionOriginals.FrozenControl.old_pin_refuses_changed_report": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartitionOriginals.FrozenControl.original_report_matches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.BlockPartitionOriginals.checked_originals": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.changed_facies_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.compute_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.compute_encloses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.manufactured_control_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.prefixMeans_exact": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.uniform_endpoints_do_not_enclose": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "compile_argv_template": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "--root=lean",
+      "-o",
+      "<selected-root>/<module>.olean",
+      "lean/<module>.lean"
+    ],
+    "controls": [
+      "Refuse the modified contribution under the original selected report digest.",
+      "Refuse the same changed contribution under its newly selected digest.",
+      "Refuse the changed weighted-grade lower bound under its newly selected digest."
+    ],
+    "driver_argv": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "--root=.",
+      "tests/fixtures/minerals_r01_block_partition_originals/Replay.lean"
+    ],
+    "lean": "4.24.0",
+    "observed_weighted_grade": {
+      "different-facies": [
+        "2/15",
+        "1/3"
+      ],
+      "first": [
+        "1/5",
+        "2/5"
+      ]
+    },
+    "result": "PASSED"
+  }
+}

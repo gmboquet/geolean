@@ -315,28 +315,28 @@ private theorem keyLe_iff (grade tieLower tieUpper : ι → K) (a b : ι) :
   simp [keyLe, key, Prod.Lex.toLex_le_toLex]
 
 private def ordered (grade tieLower tieUpper : ι → K) (rows : List ι) : List ι :=
-  rows.mergeSort (keyLe grade tieLower tieUpper)
+  -- The registered roster is bounded. Stable insertion sort reduces in the kernel.
+  rows.insertionSort (fun a b => keyLe grade tieLower tieUpper a b = true)
 
 omit [Field K] [IsStrictOrderedRing K] in
 private theorem ordered_perm (grade tieLower tieUpper : ι → K) (rows : List ι) :
-    (ordered grade tieLower tieUpper rows).Perm rows := List.mergeSort_perm _ _
+    (ordered grade tieLower tieUpper rows).Perm rows := List.perm_insertionSort _ _
 
 omit [Field K] [IsStrictOrderedRing K] in
 private theorem ordered_sorted (grade tieLower tieUpper : ι → K) (rows : List ι) :
     (ordered grade tieLower tieUpper rows).Pairwise (fun a b => grade a ≤ grade b) := by
   unfold ordered
   let order := keyLe_iff grade tieLower tieUpper
+  letI : IsTrans ι (fun a b => keyLe grade tieLower tieUpper a b = true) :=
+    ⟨fun a b c ab bc => (order a c).mpr (le_trans ((order a b).mp ab) ((order b c).mp bc))⟩
+  letI : IsTotal ι (fun a b => keyLe grade tieLower tieUpper a b = true) :=
+    ⟨fun a b => (le_total (key grade tieLower tieUpper a) (key grade tieLower tieUpper b)).imp
+      (order a b).mpr (order b a).mpr⟩
   apply List.Pairwise.imp (R := fun a b => keyLe grade tieLower tieUpper a b = true)
   · intro a b h
     exact Prod.Lex.monotone_fst (key grade tieLower tieUpper a)
       (key grade tieLower tieUpper b) ((order a b).mp h)
-  apply List.sorted_mergeSort
-  · intro a b c ab bc
-    exact (order a c).mpr (le_trans ((order a b).mp ab) ((order b c).mp bc))
-  · intro a b
-    rcases le_total (key grade tieLower tieUpper a) (key grade tieLower tieUpper b) with h | h
-    · simp [(order a b).mpr h]
-    · simp [(order b a).mpr h]
+  exact List.sorted_insertionSort _ rows
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem mean_perm {before after : List ι} (same : before.Perm after)
@@ -497,13 +497,13 @@ private def changedFacies (right : Bool) : Block ℚ :=
 
 theorem manufactured_control_bounds :
     compute [false, true] controlBlocks = (1 / 5, 2 / 5) := by
-  norm_num [compute, lowerRows, upperRows, ordered, keyLe, List.mergeSort,
+  norm_num [compute, lowerRows, upperRows, ordered, keyLe, List.insertionSort, List.orderedInsert,
     minimumOn, maximumOn, minimumFrom, firstMean, prefixMeans, initial, scan,
     raiseWeight, Totals.mean, min_def, max_def, controlBlocks]
 
 theorem changed_facies_bounds :
     compute [false, true] changedFacies = (2 / 15, 1 / 3) := by
-  norm_num [compute, lowerRows, upperRows, ordered, keyLe, List.mergeSort,
+  norm_num [compute, lowerRows, upperRows, ordered, keyLe, List.insertionSort, List.orderedInsert,
     minimumOn, maximumOn, minimumFrom, firstMean, prefixMeans, initial, scan,
     raiseWeight, Totals.mean, min_def, max_def, changedFacies, controlBlocks]
 
