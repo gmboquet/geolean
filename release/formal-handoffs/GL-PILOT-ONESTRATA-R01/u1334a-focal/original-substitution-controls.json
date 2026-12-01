@@ -1,0 +1,16 @@
+[
+  {
+    "original": "PANGAEA.967480.tab",
+    "mutation": "one count 9 to 8",
+    "diagnostic": "changed original: PANGAEA.967480.tab",
+    "exit_status": 1,
+    "proof_source_emitted": false
+  },
+  {
+    "original": "focal-count-forecast.json",
+    "mutation": "added newline",
+    "diagnostic": "changed original: focal-count-forecast.json",
+    "exit_status": 1,
+    "proof_source_emitted": false
+  }
+]

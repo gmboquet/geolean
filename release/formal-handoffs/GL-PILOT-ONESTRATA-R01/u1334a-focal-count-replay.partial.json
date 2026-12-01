@@ -1,0 +1,214 @@
+{
+  "completion_credit": false,
+  "format": "geolean-task-handoff/1",
+  "observed": {
+    "checkpoint_probability_percent_increase_approx": "1.89648457397806900",
+    "eligible_effort": 10,
+    "exact_checkpoint_to_magnetic_ratio": "80896996986649426147254424316760532201425059369131107160104549488615365685977792995484469081988736135828992875704267140787454060201239361074913104021400/79391352238376032031850536937604147380114793556748750231438622399694643001828841763536156961673764117755971116459914830586928360883729400885688841657251",
+    "exact_count_point_probabilities": {
+      "checkpoint": "18960233668745959253262755699240749734708998289640103240649503788669454372900560343708203125000/122302917882690216078434367450249999999999999999999999999999999910474264109870761830586043026417",
+      "magnetic_fit_only": "1860734818086938250746496959475097204221440473986298833549342713854901082195002278379314453125/12230291788269021607843436745024999999999999999999999999999999998532364985407717407058787590597"
+    },
+    "field_qualification_established": false,
+    "fit_band_boundary_ma": "2869/125",
+    "fit_counts_by_band": [
+      [
+        14,
+        3
+      ],
+      [
+        24,
+        23
+      ]
+    ],
+    "frozen_weights_and_affine_means": {
+      "checkpoint": {
+        "expected_focal_fraction": "157736723501504318411189748936697919959422475182822663532533296795375/232749999999999999999999999999999999999999999999999999999999999829627",
+        "older_mass": "100051063455752621495424042551161846309913556989143601797948857962/249999999999999999999999999999999999999999999999999999999999999817",
+        "younger_mass": "149948936544247378504575957448838153690086443010856398202051141855/249999999999999999999999999999999999999999999999999999999999999817"
+      },
+      "magnetic_fit_only": {
+        "expected_focal_fraction": "31390622107017219033512312534715793371597852249583410479540825768199/46549999999999999999999999999999999999999999999999999999999999994414",
+        "older_mass": "412259837921752382037514420406477432954011365416660732343013402107/999999999999999999999999999999999999999999999999999999999999999880",
+        "younger_mass": "587740162078247617962485579593522567045988634583339267656986597773/999999999999999999999999999999999999999999999999999999999999999880"
+      }
+    },
+    "independent_dating_established": false,
+    "named_axioms": {
+      "GeoLean.OneStrata.R01.U1334AFocalOriginal.exact_likelihood_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.U1334AFocalOriginal.exact_observed_probabilities": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.U1334AFocalOriginal.exact_probability_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.U1334AFocalOriginal.frozen_affine_mixtures": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.U1334AFocalOriginal.negative_log_score_difference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.U1334AFocalOriginal.observed_counts": []
+    },
+    "proved_negative_log_score_difference_interval": [
+      "-19/1000",
+      "-18/1000"
+    ],
+    "public_census": {
+      "depth_csf_m": "90.505",
+      "other_focal_count": 1,
+      "sample_id": "320-U1334A-10H-5,30-31",
+      "sample_mass_g": "6.478",
+      "status": "OBSERVED_FOCAL_COUNTS",
+      "successes": 9
+    },
+    "smoothed_focal_rates_by_band": [
+      "15/19",
+      "25/49"
+    ]
+  },
+  "original_archive": {
+    "bytes": 140090,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/u1334a-focal/originals.tar.gz",
+    "sha256": "sha256:22ae310a1732e105d3e0cbc451f3320f9d95ac7b3eb0d8faa97e453b565b10ea"
+  },
+  "originals": {
+    "PANGAEA.967480.tab": {
+      "bytes": 118557,
+      "path": "originals/PANGAEA.967480.tab",
+      "sha256": "sha256:5136a320e65a98dcc500c914e93f7345be80b34c6e59e08b0d53ff6feb33f3eb"
+    },
+    "fit-sensitivity.json": {
+      "bytes": 548850,
+      "path": "originals/fit-sensitivity.json",
+      "sha256": "sha256:228be07a4102db42b78d5139c8dde968099b3e5035ecfeba062e95dd28c82b66"
+    },
+    "focal-census-fit.csv": {
+      "bytes": 448,
+      "path": "originals/focal-census-fit.csv",
+      "sha256": "sha256:934826f365fe0bb4217ec2ae4d65178b8efc19f4eb3a9b0034ba57ebf9eb03b8"
+    },
+    "focal-count-comparison.json": {
+      "bytes": 1452,
+      "path": "originals/focal-count-comparison.json",
+      "sha256": "sha256:440417759fc5baeccf96bb51c479b0a12c7e7eef2d834c7d83e51befce121e3b"
+    },
+    "focal-count-forecast.json": {
+      "bytes": 1843,
+      "path": "originals/focal-count-forecast.json",
+      "sha256": "sha256:ecdabf6060a4809250b156269062fb9ea1889fbeea412f4f89d9011a9c35aa9c"
+    },
+    "magnetic-fit-transcription.csv": {
+      "bytes": 188,
+      "path": "originals/magnetic-fit-transcription.csv",
+      "sha256": "sha256:32c1aa1325ade4ea8856cac3f829d2d49344c58d9d694c66475be8bcb82e94bd"
+    },
+    "window-free-proxy-request.json": {
+      "bytes": 578,
+      "path": "originals/window-free-proxy-request.json",
+      "sha256": "sha256:bd55e967d97e9d39d961c2203e2fd5aa4130ac92db0a3a38386ceb99b9ebb380"
+    },
+    "witness-selection.partial.json": {
+      "bytes": 8066,
+      "path": "originals/witness-selection.partial.json",
+      "sha256": "sha256:814d192cc29021b4b492ed2679880a7fce8f866e3ed79c76e54405baa07f3c94"
+    }
+  },
+  "references": {
+    "frozen_focal_forecast_revision": "3c7b015849cbe3fca12b11cd0db9fe2e714ce7a5",
+    "frozen_order": "Forecast and installed source marginals precede the published count score by repository ancestry. These repository records carry no independent external exposure attestation.",
+    "installed_held_marginals_publication_revision": "012aa59a8bc8d278f8251783ebb57e975e79f16a",
+    "installed_marginal_member": "fossil_depth/fit-sensitivity.json",
+    "installed_marginals_archive_path": "release/pilot-runs/onestrata/data/iodp-u1334a-r01/installed-fit-only-forecasts.tar.gz",
+    "published_comparison_revision": "16ee3a9b6b15ffde27641fdfa0ce46d79fb76fd0",
+    "sci_cert_task": "PROOF-REQUEST-PILOT-ONESTRATA-R01",
+    "selected_precise_census_source": "https://doi.pangaea.de/10.1594/PANGAEA.967480",
+    "source": "release/pilot-runs/onestrata/data/iodp-u1334a-r01"
+  },
+  "remaining": [
+    "The conditional point likelihood uses the frozen age partition, common fitted rates and binomial sampling law. Physical sampling, preservation, central-age assignment and event comparability are scientific premises.",
+    "The census is a public historical measurement. Fit exclusion is checked. Historical checkpoint exposure and an independently dated same-support comparison remain unresolved.",
+    "The complete candidate request still needs same-scope W38 forecast custody, W48 observation and W51 exact installed runtime originals, their authenticated handoffs and an independent dating witness."
+  ],
+  "replay": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "compiler_version": "4.24.0",
+    "direct_import_objects": {
+      "/dev/shm/geolean-u1334a-focal/objects/GeoLean/OneStrata/R01/FocalCountLikelihood.olean": "sha256:2db5c804e62b5dcb14cafe1dbb4cc00aa706463fb06007c09c1fa21cc9f7d5fb",
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean": "sha256:26799c19a2039c9028b0918247e583bb131c72123f19c0bcd2791a0049ea4859",
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/Choose/Basic.olean": "sha256:76366896e43bdc08bd6c501d766dccfecae2e50dae891b7b9d55ee104f5bb2b8",
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean": "sha256:2a2bea5f573f67fc75cca3ecdd4d9075427d61ee64e1f8ab9260cae201025005",
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "sha256:2cb74662b6bfe266c737bb3b2a556afd7a8a964f4b7fa3f0c92bf5b9bdf365dd",
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean": "sha256:93cae5174a2f089f455b0a13e5bf7389e086200ce79550f9aa56e6e1639ad234",
+      "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/lib/lean/Init.olean": "sha256:1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640"
+    },
+    "environment_manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "generated_proof_source": {
+      "bytes": 5665,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/u1334a-focal/U1334AFocalOriginal.lean",
+      "sha256": "sha256:84543578e53bfb203ebfbb74aab0737d89fde15f87bc9e7b37eb908b6283777f"
+    },
+    "observed_exact_replay_elapsed_seconds": 1.2,
+    "observed_exit_status": 0,
+    "observed_objects": {
+      "objects/GeoLean/OneStrata/R01/FocalCountLikelihood.olean": {
+        "bytes": 154800,
+        "path": "objects/GeoLean/OneStrata/R01/FocalCountLikelihood.olean",
+        "sha256": "sha256:2db5c804e62b5dcb14cafe1dbb4cc00aa706463fb06007c09c1fa21cc9f7d5fb"
+      },
+      "objects/U1334AFocalOriginal.olean": {
+        "bytes": 162920,
+        "path": "objects/U1334AFocalOriginal.olean",
+        "sha256": "sha256:06f24f3560bfc0af7089672ae1fd2357231a61b26f2f6b5d04b3bc46ac2ee39b"
+      }
+    },
+    "observed_objects_archive": {
+      "bytes": 101283,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/u1334a-focal/approved-linux-objects.tar.gz",
+      "sha256": "sha256:bacbac19e4b9b15f1245d3dc56b8dd16c6fef116fdee4fa08976300d61fead2c"
+    },
+    "observed_owner_elapsed_seconds": 0.87,
+    "original_substitution_controls": {
+      "bytes": 408,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/u1334a-focal/original-substitution-controls.json",
+      "sha256": "sha256:a53961440d1e5a85b81a99676e35a83d2138627cd92552d7f8adbd008488c4d3"
+    },
+    "platform": "Linux aarch64, loopback-only namespace",
+    "proof_owner": {
+      "bytes": 1761,
+      "path": "lean/GeoLean/OneStrata/R01/FocalCountLikelihood.lean",
+      "sha256": "sha256:b552dbc4a3a7e5bb009d2b6b7857528251b3ed4c47123c58427fa0dbbf246ebd"
+    },
+    "renderer": {
+      "bytes": 11569,
+      "path": "tools/replay_onestrata_u1334a_focal.py",
+      "sha256": "sha256:988efed2c82c6bb83b0d35e97c5cae46387898eeda9be39974b338339b1888a4"
+    },
+    "runner": {
+      "bytes": 1386,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/u1334a-focal/replay-approved-linux.sh",
+      "sha256": "sha256:9a08811735ccb9ae462dfcdee208d04478d313807bbc0b89e695686a55b7902e"
+    },
+    "transcript": {
+      "bytes": 2756,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/u1334a-focal/approved-linux-replay.log",
+      "sha256": "sha256:d9d16f5d1663e4b84846e33d729b3e607d2fbd126c061d0ba1a7810f0ff69f2d"
+    }
+  },
+  "scope": "Observed focal count and candidate-versus-magnetic conditional point likelihood on the exact released U1334A 90.505 m CSF-A sample. This proof covers the age-weighted binomial score under the frozen law.",
+  "status": "OPEN_WITH_COMPILED_EXACT_U1334A_PROXY_SCORE",
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST"
+}

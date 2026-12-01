@@ -1,0 +1,36 @@
+/var/tmp/geolean-linux-handoff/restored/bundle/manifest.json: OK
+/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean: OK
+Linux aarch64
+Lean (version 4.24.0, aarch64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+real 0.87
+user 0.65
+sys 0.22
+'GeoLean.OneStrata.R01.U1334AFocalOriginal.frozen_affine_mixtures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.U1334AFocalOriginal.observed_counts' does not depend on any axioms
+'GeoLean.OneStrata.R01.U1334AFocalOriginal.exact_observed_probabilities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.U1334AFocalOriginal.exact_likelihood_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.U1334AFocalOriginal.exact_probability_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.U1334AFocalOriginal.negative_log_score_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+real 1.20
+user 0.98
+sys 0.22
+1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640  /var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/lib/lean/Init.olean
+26799c19a2039c9028b0918247e583bb131c72123f19c0bcd2791a0049ea4859  /var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean
+76366896e43bdc08bd6c501d766dccfecae2e50dae891b7b9d55ee104f5bb2b8  /var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/Choose/Basic.olean
+2a2bea5f573f67fc75cca3ecdd4d9075427d61ee64e1f8ab9260cae201025005  /var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean
+93cae5174a2f089f455b0a13e5bf7389e086200ce79550f9aa56e6e1639ad234  /var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean
+1385bebe46eb1353b63655ad3a6aec55cb2f27c7cb2b1b6dba6385505b60f640  /var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/lib/lean/Init.olean
+2db5c804e62b5dcb14cafe1dbb4cc00aa706463fb06007c09c1fa21cc9f7d5fb  /dev/shm/geolean-u1334a-focal/objects/GeoLean/OneStrata/R01/FocalCountLikelihood.olean
+2cb74662b6bfe266c737bb3b2a556afd7a8a964f4b7fa3f0c92bf5b9bdf365dd  /var/tmp/geolean-linux-handoff/restored/bundle/data/project/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean
+2db5c804e62b5dcb14cafe1dbb4cc00aa706463fb06007c09c1fa21cc9f7d5fb  objects/GeoLean/OneStrata/R01/FocalCountLikelihood.olean
+06f24f3560bfc0af7089672ae1fd2357231a61b26f2f6b5d04b3bc46ac2ee39b  objects/U1334AFocalOriginal.olean
