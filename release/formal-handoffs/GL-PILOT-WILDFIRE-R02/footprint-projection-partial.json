@@ -1,0 +1,160 @@
+{
+  "schema": "geolean-local-formal-task/1",
+  "task": "GL-PILOT-WILDFIRE-R02-BIND-REQUEST",
+  "status": "OPEN",
+  "implemented_scope": "The exact R02 area-grid proposition now has a native proof for all admissible completions. The projection checks the selected registration, increasing coordinate edges, grid shape, candidate and reference roles, common target, clock ordering, observation mask and distinct source roots. It independently derives both reports and all four frozen threshold decisions. The selecting verifier must supply independently measured original byte digests.",
+  "source": {
+    "comparison_source": {
+      "path": "lean/GeoLean/Wildfire/R02/FootprintBounds.lean",
+      "bytes": 11265,
+      "sha256": "sha256:6dab33ad579705be146ac427707f1bc45980157f45f4c470b4d319cb74c30cb9"
+    },
+    "original_mask_projection": {
+      "path": "lean/GeoLean/Wildfire/R02/FootprintProjection.lean",
+      "bytes": 9861,
+      "sha256": "sha256:cbdc469bf1ca502ab53d4e00005bd6dc3cc9eff06a540dc04d5f39e099b27ca1"
+    },
+    "control_fixture": {
+      "path": "tests/lean/support/wildfire_r02_footprint/FootprintFixture.lean",
+      "bytes": 6335,
+      "sha256": "sha256:5e600a6d6fa6714fd19c23b5f8981f50cde53eb6e77603fe6d1bd361c3d4ba57"
+    }
+  },
+  "scicert_request": {
+    "path": "release/pilot-runs/wildfire/delivery/PROOF-REQUEST-PILOT-WILDFIRE-R02.json",
+    "bytes": 7103,
+    "sha256": "sha256:dfb0dd91a9512a52b1b8ab7ac5ed23a3ab9648f4e1893ccec8cf8a34181d44b8",
+    "revision": "980500b266e5da6cfb5f0b13260ed646c1a93545"
+  },
+  "scicert_candidate_screened": {
+    "path": "release/parallel-runs/PP09/2026-11-25-task-register/CANDIDATE-INSTALLED-febb501f.json",
+    "bytes": 4720,
+    "sha256": "sha256:443b704053e7d3898a009890c4d5a2a8e4f86bcec83c9e3e3b683cbcdc016892",
+    "revision": "46d83074bff529bcf1b63e6e9eff2d6d05fefb7d",
+    "execution": "No SciCert run was performed or credited."
+  },
+  "development_fixture": {
+    "path": "release/pilot-runs/wildfire/producer/R02-footprint-location-adverse-fixture.json",
+    "bytes": 7228,
+    "sha256": "sha256:2c79b6b37799eb4bcac11e0905c9c3464245ef062665a6b73dbdfedcce4a0bd9",
+    "revision": "e412a7aa2b879bb62ed9205bfe523b78cf198113",
+    "classification": "MANUFACTURED_LOCATION_CONTROL",
+    "originals": {
+      "registration": "sha256:796ce1c7a991520494fc2b938ea96da67e064e71bc3a7283dd1b1704e6268b70",
+      "grid": "sha256:28651d15a29e0d95f52dd03b89d03230a45968159fe83accfeb65f540e1ca2c7",
+      "candidate": "sha256:1e53500ac582771eebc9e1d5f92af790f021a8efa4cca5a6f4aafdb2c169b505",
+      "reference": "sha256:ad2e6523273f80cfaa035e07779d56bb4ea9557426aaf0656294b9bd77b88541",
+      "observation": "sha256:017e1d09847f76a21235acfd2e4eaec00106eb25e35e1ca95cfeecc34d15d446"
+    },
+    "candidate_result": {
+      "iou": [
+        "1/3",
+        "1/3"
+      ],
+      "missed_m2": [
+        "1/1",
+        "1/1"
+      ],
+      "extra_m2": [
+        "1/1",
+        "1/1"
+      ],
+      "unresolved_m2": "0/1",
+      "decision": "OUTSIDE_TOLERANCE"
+    },
+    "reference_result": {
+      "iou": [
+        "1/1",
+        "1/1"
+      ],
+      "missed_m2": [
+        "0/1",
+        "0/1"
+      ],
+      "extra_m2": [
+        "0/1",
+        "0/1"
+      ],
+      "unresolved_m2": "0/1",
+      "decision": "WITHIN_TOLERANCE"
+    },
+    "changed_candidate": {
+      "mutation": "Replace only the original candidate role literal with reference.",
+      "sha256": "sha256:49a4e8757ef995d86e08596c61b35a1120bb6584a8ce838e2cdf9354616e6849",
+      "original_pin_decision": "originalMismatch",
+      "reselected_pin_decision": "scopeRejected"
+    }
+  },
+  "validation": {
+    "lean_version": "4.24.0",
+    "lean_compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "platform": "Darwin arm64",
+    "memory_limit_mib": 3072,
+    "commands": [
+      "lean -M 3072 --root=lean -o <isolated object root>/GeoLean/Wildfire/R02/FootprintBounds.olean lean/GeoLean/Wildfire/R02/FootprintBounds.lean",
+      "lean -M 3072 --root=lean -o <isolated object root>/GeoLean/Wildfire/R02/FootprintProjection.olean lean/GeoLean/Wildfire/R02/FootprintProjection.lean",
+      "lean -M 3072 tests/lean/support/wildfire_r02_footprint/FootprintFixture.lean"
+    ],
+    "lean_path": "An isolated object directory for these modules, with retained Wire and pinned Mathlib library objects.",
+    "named_axioms": {
+      "GeoLean.Wildfire.R02.FootprintBounds.compare_encloses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WildfireFootprintFixture.exact_displaced_forecast_is_adverse": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WildfireFootprintFixture.exact_comparator_agrees": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WildfireFootprintFixture.old_digest_refuses_substituted_candidate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WildfireFootprintFixture.resealed_reference_role_refused_as_candidate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "status": "FIVE_NAMED_DECLARATIONS_CHECKED"
+  },
+  "archival_source_screening": [
+    {
+      "role": "OBSERVATION_CANDIDATE",
+      "source": "Retained Park Fire WFIGS infrared progression archive and NOAA issue weather",
+      "scicert_revision": "52dfc1a01",
+      "remaining": "Independent matched original forecast grids, measured burned/clear/unknown support, exact availability clocks and calibrated frame error."
+    },
+    {
+      "role": "OPERATING_FORECAST_CANDIDATE",
+      "source": "https://data.pyrecast.org/fire_spread_forecast/",
+      "license": "https://data.pyrecast.org/License/LICENSE.txt",
+      "observed": "The rolling index provides dated ELMFIRE directories. The Park Fire July 2024 issue was absent.",
+      "remaining": "Separate same-issue reference and an independent timed observation. Public redistribution of original forecasts requires permission under the posted terms."
+    },
+    {
+      "role": "OPERATIONAL_REFERENCE_SCREENING",
+      "source": "https://doi.org/10.1071/WF22128",
+      "observed": "The authors identify the paired operational forecast datasets as classified."
+    }
+  ],
+  "requires": {
+    "PILOT-WILDFIRE-R02-WITNESS": "Exact permitted same-issue candidate and independent reference forecast originals, approved chart and calibrated observation masks, independently observed file identities, and completed installed producer record.",
+    "GL-W38-PIL01-HANDOFF": "Select the registered Wildfire issue and observation clocks and target original. Existing handoff 803a5357b alone has a forecast-chronology scope.",
+    "GL-W48-PIL01-HANDOFF": "Require the Wildfire original selection, custody and exact role closure. Existing handoff 720d29947 has Flooding R03 composition scope.",
+    "GL-W51-PIL01-HANDOFF": "Require applicability to the Wildfire finite area, mask and error premises. Existing handoff 6030efb5f has Flooding R03 hydraulic applicability scope."
+  },
+  "remaining_application_premises": [
+    "Verify source clocks, approved coordinate transform and distortion bounds, full detector/observer support and disjoint scientific role choices in the host producer.",
+    "Retain actual forecast and observation originals, measured SHA-256 and signed registry evidence in the installed publication. Run the new native projection on this exact scope.",
+    "The weighted proof assumes each reported membership admits the physical state. Timing, heat, fuel, physical spotting, regime qualification and installed full-grid resource qualification remain open."
+  ]
+}
