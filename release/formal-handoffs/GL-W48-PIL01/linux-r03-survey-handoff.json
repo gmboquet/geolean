@@ -1,0 +1,396 @@
+{
+  "adverse_control": {
+    "all_other_bytes_preserved": true,
+    "changed": "sha256:5c0438568844a9a9d6730bf64009d9efb3e847ba56f05eabba4580d011c03306",
+    "field": "nodes[survey].dependencies[survey-endpoints].claim_sha256",
+    "mutated_graph_sha256": "sha256:0d44d27a9fc9000bfe431f54c08a16f11c0558284a6c6cf8769af41f75d8dfbe",
+    "original": "sha256:90f5d80c974a7adeee8c7ebd7624f7c764d65098a4fa033e35dd6d5f0b82a01d",
+    "positive_graph_sha256": "sha256:1eda73feb1652bfb1a36fdffe1f0843a09fd41a4a563c99da6577122f8689a2a"
+  },
+  "audit": {
+    "bytes": 47724,
+    "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+    "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b"
+  },
+  "candidate_revision": "57594e3cab4c61ebde8bbf66544159b90a8fe3ba",
+  "comparison": {
+    "absolute_error_m": [
+      "1/4",
+      "1/4"
+    ],
+    "cell": "channel",
+    "model_depth_m": [
+      "3/4",
+      "3/4"
+    ],
+    "source": "Independently recomputed from the archived original witness, survey and registered threshold with exact rational arithmetic.",
+    "survey_depth_m": [
+      "1/2",
+      "1/2"
+    ],
+    "threshold_m": "1/4"
+  },
+  "consumer_task": "GEOLEAN-IN-W48-PIL01",
+  "depends_on": [
+    "GL-W48-PIL01-AUDIT",
+    "GL-W39-A04-HANDOFF",
+    "GL-W41-A01-HANDOFF",
+    "GL-W44-A01-HANDOFF"
+  ],
+  "exact_sci_cert_source_contract": {
+    "files": {
+      "scicert/core/native_evidence_graph.py": "sha256:0c3660de7ba001cb5a4b6198dd7593c1f5c127156d3178b8c138fa5e20d57ea6",
+      "scicert/evidence/pilot_flood_wet_dry_field.py": "sha256:0caf26b173ead4f436f1df72036a04db2e2f52a6723c7e539fba880fd7b7c84b",
+      "scicert/evidence/pilot_flood_wet_dry_field_graph.py": "sha256:866d05e002f4d2d892cba8e3c558f010cbbca856433edf8ec82ff9431b50656a"
+    },
+    "source_revision": "51274a03983f88b11254809a3ab0818d6a668778"
+  },
+  "format": "geolean-w48-pil01-linux-scope/1",
+  "input_contract": {
+    "endpoint_claim": "scicert-native-flood-wet-dry-endpoints-claim/1",
+    "graph": "scicert-native-evidence-graph/0.1",
+    "profile": "flooding/wet-dry-survey/v1",
+    "relation": "uses-wet-dry-endpoints/v1",
+    "scope": "The independently authenticated graph, claim, report, field request, survey and endpoint inventory identities and matching release provenance are host premises. The same measured hydraulic run inputs must satisfy the existing W51 certificate. The graph checker compares the retained edge and fixed inventory to that selection and generates a conditional original-byte depth comparison.",
+    "survey_claim": "scicert-native-flood-wet-dry-field-comparison-claim/1",
+    "survey_release": "scicert-flood-wet-dry-survey/1",
+    "survey_request": "scicert-flood-wet-dry-field-comparison-request/1"
+  },
+  "input_originals": {
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/endpoint-claim.json": {
+      "bytes": 249,
+      "sha256": "sha256:90f5d80c974a7adeee8c7ebd7624f7c764d65098a4fa033e35dd6d5f0b82a01d"
+    },
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/graph-foreign-edge.json": {
+      "bytes": 1786,
+      "sha256": "sha256:0d44d27a9fc9000bfe431f54c08a16f11c0558284a6c6cf8769af41f75d8dfbe"
+    },
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/graph.json": {
+      "bytes": 1786,
+      "sha256": "sha256:1eda73feb1652bfb1a36fdffe1f0843a09fd41a4a563c99da6577122f8689a2a"
+    },
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/survey-claim.json": {
+      "bytes": 253,
+      "sha256": "sha256:a463cc3706418814ff1599222a76d1456b86058334160855a48bce543acc1d84"
+    },
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/survey-request.json": {
+      "bytes": 417,
+      "sha256": "sha256:a64302a5f195d63b52d5daa825527af0d22860820dba6e2a67b4c009e14b37ef"
+    },
+    "release/formal-handoffs/GL-W48-PIL01/fixtures/survey.json": {
+      "bytes": 363,
+      "sha256": "sha256:b81cd924349a844b8bb082478f7ed669e57b4de4386e3ec3431f681b64e9c214"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/endpoint.json": {
+      "bytes": 533,
+      "sha256": "sha256:811ba463fefb1f36f7abce3771b7fdba7ad217cecb4af92926a72f2fbcdb909e"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/observer.json": {
+      "bytes": 1427,
+      "sha256": "sha256:7e6e5f565f1545fe1e0f089f909d679de021310fd7ab1e2cd02c72abefa7af2e"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/registered.json": {
+      "bytes": 1191,
+      "sha256": "sha256:eb9311d90839d66e6dac6560d2fc49e635064e1875de1dae3fa1c7d17e97105d"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/witness-v2.json": {
+      "bytes": 955,
+      "sha256": "sha256:eedd314dac6edceb55a2bfc7987a55877cb754e10d80a41af5c39639b4a9d948"
+    },
+    "tests/lean/accept/FloodingR03SurveyGraph.lean": {
+      "bytes": 636,
+      "sha256": "sha256:79f910660d4ddff9ebe994cd972a22c44da492f9d8378c551471cb8844a2be20"
+    },
+    "tests/lean/accept/FloodingR03SurveyGraphFixture.lean": {
+      "bytes": 4424,
+      "sha256": "sha256:cc88dfa3a6d1f7e08f2c2eb6fe22d33f3c25b29f610c23c614e11697db0a554e"
+    },
+    "tests/lean/accept/FloodingR03SurveyGraphNegative.lean": {
+      "bytes": 643,
+      "sha256": "sha256:3c21992669d32a79eb0ea24921816bb2472a2a1b98d3ab3a0eecfdb51826d30e"
+    }
+  },
+  "linux_environment": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "isolation": {
+      "interfaces": [
+        "lo"
+      ],
+      "machine_id_sha256": "sha256:3552e6d9281ebc618b89d136f41cbc59372e4c397bebc18fd87ed546fbedf4bd",
+      "namespace": "net:[4026532411]",
+      "platform": "aarch64",
+      "routes": {
+        "-4": [],
+        "-6": []
+      }
+    },
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "review_selection": {
+      "bytes": 17378,
+      "path": "release/formal-handoffs/GL-ENV-LINUX/linux-environment-handoff.json",
+      "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794"
+    }
+  },
+  "named_theorems": {
+    "GeoLean.Proof.FloodingR03SurveyGraph.Checked.depth_comparison_sound": "For real model and observed depths in the selected original cell bands, the local within verdict implies absolute discrepancy at most the selected tolerance and an adverse verdict implies it strictly exceeds that tolerance.",
+    "GeoLean.Proof.FloodingR03SurveyGraph.Checked.exact_graph_edge": "The bounded original graph decodes to the exact independently selected canonical two-node graph and mandatory endpoint dependency, including the selected environment and attachment inventory."
+  },
+  "proof_scope": "Prove one selected original final-depth cell comparison through the Flooding R03 endpoint-to-survey graph. Bind the exact selected endpoint request, claim and report, the applicable measured producer witness, survey request, release and claim, attested proof environment and the exact mandatory predecessor edge. Reopen the original endpoint depth and survey depth before applying the owned conditional comparison theorem.",
+  "remaining": [
+    "Adopted model, physically justified depth enclosures, independently released authenticated survey and native reports for the same current installed candidate, trusted observer and build/environment authority.",
+    "The scope is one final-depth comparison in the fixed two-node R03 graph. Other endpoints, all six case obligations, all seven cross-pilot links, scientific and portfolio qualification, training authority and genuine handoff remain open.",
+    "GEOLEAN-IN-PILOT-FLOODING-R03 still needs the prospectively signed scope, measured adopted model and equations, mesh and target map, original endpoint and field report bytes, independent survey release and signed observed baseline, reference and changed runs on the same approved installed SciCert candidate.",
+    "The historical local report hashes are fixture commitments. The consumer must bind actual report bytes and authorization to the installed proof and exact native lineage."
+  ],
+  "replay": {
+    "archive": {
+      "bytes": 4718146,
+      "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-replay.tar.gz",
+      "sha256": "sha256:32d009564e0f39993e30e6b017977585104dbf22915aef55e0847de7224bc559"
+    },
+    "archive_receipt": {
+      "bytes": 26712,
+      "member": "results/receipt.json",
+      "sha256": "sha256:5e568447f7c9547b4d2601851263032987582310972d5c2dd63220fea711a309"
+    },
+    "named_fixture_audits": {
+      "negative": {
+        "GeoLean.FloodingR03SurveyGraphNegativeProofFixture.surrogate_predecessor_is_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "positive": {
+        "GeoLean.FloodingR03SurveyGraphProofFixture.exact_edge_composes_depth_comparison": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "named_source_audit": {
+      "GeoLean.Proof.FloodingR03SurveyGraph.Checked.depth_comparison_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Proof.FloodingR03SurveyGraph.Checked.exact_graph_edge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_imports": {
+      "files_with_sidecars": 8510,
+      "inventory": {
+        "bytes": 2039649,
+        "sha256": "sha256:293b16ddf5b803847a05488cb6e06609ce65bc74aba50cb217f4a630a4e1c3d1"
+      },
+      "modules": 5046,
+      "probe": {
+        "command": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "--root=/var/tmp/geolean-w48pil01.j56E3RNH/results",
+          "/var/tmp/geolean-w48pil01.j56E3RNH/results/ImportOrigins.lean"
+        ],
+        "diagnostics": {
+          "bytes": 860329,
+          "path": "import-origins.log",
+          "sha256": "sha256:1208e491c56add4cfe55593147d2cc06c86aba489894491940105dd3a8538296"
+        },
+        "exit": 0
+      },
+      "selected_external_objects": 31,
+      "selected_historical_geo_objects": 77
+    },
+    "observed": {
+      "negative": "Typed graphMismatch refusal after a single changed dependency claim pin",
+      "positive": "WITHIN_TOLERANCE with absolute depth discrepancy [1/4,1/4]"
+    },
+    "proofs": {
+      "GeoLean.Flooding.R03.ChangedInputSource": {
+        "compiled_proof": {
+          "bytes": 1644448,
+          "member": "overlay-upper/GeoLean/Flooding/R03/ChangedInputSource.olean",
+          "sha256": "sha256:772c27b4ec3ffe41d19f78f33253ee1a4abb197e519901eedcb380fd48c8c06e"
+        },
+        "diagnostics": {
+          "bytes": 360,
+          "member": "results/GeoLean.Flooding.R03.ChangedInputSource.log",
+          "sha256": "sha256:981e5e946a3a9370e8072b1ac4345639982bb755e8fbfdc0fb802992239fb0f0"
+        },
+        "source": {
+          "bytes": 14335,
+          "member": "source/lean/GeoLean/Flooding/R03/ChangedInputSource.lean",
+          "sha256": "sha256:2771e99ebb3108ddf82ed68a879a5514955fe86a39bc88290fa4cd9df2d4f79c"
+        }
+      },
+      "GeoLean.Foundation.HydraulicWitnessApplicability": {
+        "compiled_proof": {
+          "bytes": 2296072,
+          "member": "overlay-upper/GeoLean/Foundation/HydraulicWitnessApplicability.olean",
+          "sha256": "sha256:cfa1223fbbacda17fc99e9ea6b43275ff7827df7f8ac218c64585b98b0bf4c27"
+        },
+        "diagnostics": {
+          "bytes": 424,
+          "member": "results/GeoLean.Foundation.HydraulicWitnessApplicability.log",
+          "sha256": "sha256:b55a6aca47f1205ca314014dca07239a0171d29e189dd6fe2bd8affbb0c232dc"
+        },
+        "source": {
+          "bytes": 14989,
+          "member": "source/lean/GeoLean/Foundation/HydraulicWitnessApplicability.lean",
+          "sha256": "sha256:340659024681704f2fc986a06ddb2af1f90f621a501084f4f4d69f641ca5d191"
+        }
+      },
+      "GeoLean.Proof.FloodingR03SurveyGraph": {
+        "compiled_proof": {
+          "bytes": 824240,
+          "member": "overlay-upper/GeoLean/Proof/FloodingR03SurveyGraph.olean",
+          "sha256": "sha256:0f021b2364ab0d973f0a7602f5fdbd0c3258124a2b9b212ff7cccb7687615078"
+        },
+        "diagnostics": {
+          "bytes": 256,
+          "member": "results/GeoLean.Proof.FloodingR03SurveyGraph.log",
+          "sha256": "sha256:678cebe2ae64f20d011a16b5fe4779d0602c6bf1d59a9dfb469d5f5307724f65"
+        },
+        "source": {
+          "bytes": 12045,
+          "member": "source/lean/GeoLean/Proof/FloodingR03SurveyGraph.lean",
+          "sha256": "sha256:cd5ea968c6a60e8fcb453f4a1a22f6c2890ebb2a7cf195a51f691d243116a3a5"
+        }
+      },
+      "GeoLean.Proof.FloodingR03SurveyGraphFixture": {
+        "compiled_proof": {
+          "bytes": 234208,
+          "member": "overlay-upper/GeoLean/Proof/FloodingR03SurveyGraphFixture.olean",
+          "sha256": "sha256:90b9b5595390b19c6c087541d0b26e7965075fc4f866b333656c794916c12543"
+        },
+        "diagnostics": {
+          "bytes": 0,
+          "member": "results/GeoLean.Proof.FloodingR03SurveyGraphFixture.log",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "source": {
+          "bytes": 4424,
+          "member": "source/tests/lean/accept/FloodingR03SurveyGraphFixture.lean",
+          "sha256": "sha256:cc88dfa3a6d1f7e08f2c2eb6fe22d33f3c25b29f610c23c614e11697db0a554e"
+        }
+      },
+      "negative": {
+        "compiled_proof": {
+          "bytes": 43872,
+          "member": "results/negative.olean",
+          "sha256": "sha256:6eb4d6b812edc151cfcde8af44e87458e6a803297cc4804779777a86631b4666"
+        },
+        "diagnostics": {
+          "bytes": 147,
+          "member": "results/negative.log",
+          "sha256": "sha256:8f9a3513f3f299cccc1aed570e3d5e85f0e354bc3f11fb3c600c07c3023808c7"
+        },
+        "source": {
+          "bytes": 643,
+          "member": "source/tests/lean/accept/FloodingR03SurveyGraphNegative.lean",
+          "sha256": "sha256:3c21992669d32a79eb0ea24921816bb2472a2a1b98d3ab3a0eecfdb51826d30e"
+        }
+      },
+      "positive": {
+        "compiled_proof": {
+          "bytes": 45648,
+          "member": "results/positive.olean",
+          "sha256": "sha256:32332ecdd029da288ea31edea2eca751f11323b8f3bd60bdbf4c0fbc4d2043ea"
+        },
+        "diagnostics": {
+          "bytes": 143,
+          "member": "results/positive.log",
+          "sha256": "sha256:40a442accf886ba9f9ef005a0fc037db87ae115e4c97f6ab89750c8a4d5ecc6a"
+        },
+        "source": {
+          "bytes": 636,
+          "member": "source/tests/lean/accept/FloodingR03SurveyGraph.lean",
+          "sha256": "sha256:79f910660d4ddff9ebe994cd972a22c44da492f9d8378c551471cb8844a2be20"
+        }
+      }
+    }
+  },
+  "scientific_and_installed_qualification": false,
+  "scope": {
+    "bytes": 3277,
+    "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-scope.json",
+    "sha256": "sha256:2b04915dd46b86fa471f4fcd0eac3e94a1980fc75349a40190182e6e56b01320"
+  },
+  "status": "published_scoped_linux",
+  "task": "GL-W48-PIL01-HANDOFF",
+  "upstream_correspondence": {
+    "GL-W39-A04-HANDOFF": {
+      "base_handoff": {
+        "bytes": 59528,
+        "path": "release/formal-handoffs/GL-W39-A04/composed-root-handoff.json",
+        "revision": "e19b53f1cf6f465c9dbcab7cbb3e4d97fe414acd",
+        "sha256": "sha256:b076e42342984a9fe0acd4001889f245853229b936fda5a5eabf8e574db63106"
+      },
+      "published_same_environment": {
+        "bytes": 21236,
+        "path": "release/formal-handoffs/GL-W39-A04/linux-composed-root-handoff.json",
+        "recorded_by_commit": "05014eb7",
+        "sha256": "sha256:7924226e05a03ca903379c9128fedfedcfb5703ec722ebf492c7321f20e590b6"
+      },
+      "scope": "Original composed solver and bounded-IID root provides the source-bound composition contract. The exact R03 survey selection only uses its own measured graph.",
+      "shared_modules": 5005,
+      "shared_owned_modules": 37,
+      "shared_roster_sha256": "sha256:088085f6ff69a4d44eb1b98d0d5e3e4becf745db4bc5cc433c445ed76b8b3585"
+    },
+    "GL-W41-A01-HANDOFF": {
+      "published_same_environment": {
+        "bytes": 17902,
+        "path": "release/formal-handoffs/GL-W41-A01/linux-requested-solver-handoff.json",
+        "recorded_by_commit": "d43f0f69",
+        "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a"
+      },
+      "scope": "Original numerical enclosure proof remains conditional on its solver/operator and residual premises. Its scoped fixture does not stand in for the actual R03 hydraulic solver.",
+      "shared_modules": 4977,
+      "shared_owned_modules": 9,
+      "shared_roster_sha256": "sha256:870e7c8876bfde3806ae9ffc0710ff1986b7e46d5a0d7d6ff7c63e8e709b7a66"
+    },
+    "GL-W44-A01-HANDOFF": {
+      "exact_baseline_candidate": "1e36689e6a8c0760da6a859ad0cc92304cb3107b",
+      "exact_baseline_import_roster": {
+        "bytes": 2655159,
+        "path": "output/w44-a01-resolved-imports.json",
+        "sha256": "sha256:f38b1a46c4f70884714416bbcb92dab5a43cf204b93c8bfac5f2eed8f5ca7daf"
+      },
+      "exact_baseline_receipt": {
+        "bytes": 65636,
+        "member": "output/receipt.json",
+        "sha256": "sha256:564d7a11c3cd61f3ffedf589e1fc5193b6370a1df3e1ba1ccfd8077c0c2aae60"
+      },
+      "published_same_environment": {
+        "bytes": 613542,
+        "path": "release/formal-handoffs/GL-W44-A01/linux-statistical-family-handoff.json",
+        "recorded_by_commit": "dacbe155e4695a88ab78e0aa6420616ae98e282c",
+        "sha256": "sha256:c7e2c0486df993255df06be1cde5bb9ac05cee4192f739dad669eed949774388"
+      },
+      "scope": "The original request-selected statistical family receipts preserve typed conditional authority. This single survey depth comparison contributes no population or intended-use conclusion.",
+      "shared_modules": 5008,
+      "shared_owned_modules": 40,
+      "shared_owned_sources": 40,
+      "shared_roster_sha256": "sha256:42e25841fbe44694581550ae8abc5d3754ea0e20996a883536f7604ef910f10f"
+    },
+    "GL-W51-PIL01-HANDOFF": {
+      "published_same_environment": {
+        "bytes": 48049,
+        "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+        "recorded_by_commit": "6030efb5",
+        "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f"
+      },
+      "scope": "Actual proof code used by this fixture. Directly matches the committed original protocol, endpoint, witness and observer and the rebuilt HydraulicWitnessApplicability proof object. The scientific run and witness identities in these archived fixtures are synthetic.",
+      "shared_modules": 2365,
+      "shared_owned_modules": 25,
+      "shared_roster_sha256": "sha256:c8d3577f7233aeeb33e3d90c2e534d88073aafab8dc7c5a01864fba0fe6cb92a"
+    }
+  }
+}
