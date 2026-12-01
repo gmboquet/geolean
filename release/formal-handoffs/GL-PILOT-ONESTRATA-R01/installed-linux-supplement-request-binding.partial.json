@@ -1,0 +1,73 @@
+{
+  "schema": "geolean-task-handoff/1",
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "status": "OPEN_WITH_INSTALLED_ORIGINAL_SUPPLEMENT_BINDING",
+  "source_parent": "8b9e48ee096ae30363e0eb659b9acbf7bb8836b0",
+  "scicert": {
+    "revision": "611104e68d1c13a0f6bb5a07425159feda899e7a",
+    "witness_update": {
+      "path": "release/pilot-runs/onestrata/producer/cerro-las-lajas-public-r01/installed-linux-supplement-control.partial.json",
+      "bytes": 10242,
+      "sha256": "sha256:278835b627617f97dd093b45e14f014290c6389e5a8c9ecbe30b90009f383c8d"
+    },
+    "archive": {
+      "path": "release/pilot-runs/onestrata/producer/cerro-las-lajas-public-r01/installed-linux-supplement-control.tar.gz",
+      "bytes": 973428,
+      "sha256": "sha256:7c770a5d82dd75357c6d2116b3e92b53b44df3e27b31739e62d0fbc1554994e4"
+    },
+    "proof_request": {
+      "path": "release/pilot-runs/onestrata/delivery/PROOF-REQUEST-PILOT-ONESTRATA-R01.json",
+      "sha256": "sha256:d68f350751a1987eee2a71fa6613ed81e8785384a32b2c4d71a310e6944ba850",
+      "bytes": 6167
+    },
+    "current_candidate": {
+      "source_commit": "f8ca606e292e6e91c7f95fd5995a367f16f3c701",
+      "source_tree": "990723da26e02f39de6acd29fe2ae4ce823309a5",
+      "wheel_sha256": "sha256:2b21c290ebce4b84b4127d9477c6da7cb1a69a9e7d22e9df4bbd2a49811695cf",
+      "checker_identity": "sha256:ad50025b4d39c4711e086ffc42a30ff8fb0c758b71aad986a8998e5b93a95ad8",
+      "registry_identity": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+      "package_version": "0.2.0.dev0",
+      "installation_observation": {
+        "path": "release/parallel-runs/PP09/2026-11-25-task-register/linux-installed-f8ca606e/checked-install.json",
+        "bytes": 1268,
+        "sha256": "sha256:a14d3819bd628b1aadde55907685bdf7918b9c1330d0301e87f88b8a6d636ed9"
+      }
+    }
+  },
+  "independent_comparison": {
+    "installed_report_sha256": "sha256:daacb665d834b47957c10276c513b37a89d7f180173452f7316a26151e424a8d",
+    "window_comparison_sha256": "sha256:29b79e202cf4894fe12ed3bc3e7623f8031ad16dc6d361cf1f34e30f74f9f9d3",
+    "interval_review_sha256": "sha256:661265ac9b34bdc6ef621d582abd76ac1445d8e8f803f573b908b7a92bd2d26e",
+    "independent_report_sha256": "sha256:3062ff37cbf62c75aca01ae65396e94b78d2e53b5c9066f756cbd60a48778e8d",
+    "fit_originals": {
+      "request_sha256": "sha256:4a13de594fb9155778b6f16da65a3c8bb8509665bef8080be3bcfb8a5f8efd35",
+      "export_sha256": "sha256:4e25f51b09a5c1d8bfcc6f4152e04c71cb6717e0e59294055af69b9577baf6bf",
+      "metadata_sha256": "sha256:9afbe6e5e104c46644dd13e5e61ea818ef79bf65047f573dfe824f2a8b493a7a"
+    },
+    "all_enclosed_bins": 7000,
+    "mean_enclosed_by_independent_result": true,
+    "observed_mean_ma": "291.0907180165852577588892786826692387213883079868102222961632806",
+    "interval_ma": [
+      "266.25",
+      "323.0500183105469"
+    ],
+    "nominal_mass": "0.99",
+    "fixed_unary_window_law_equal": true
+  },
+  "scope": {
+    "registered_regime": "dated_sections_and_collection_holdouts",
+    "original_control": "Observed local historical checkpoint's 5 \u00d7 7000 pre-window vector and the fitted 107 m Cerro Las Lajas target.",
+    "installed": "The exact approved Linux wheel computed the 64-digit report; all 7,000 masses and target mean fell within the existing 60-digit independent directed enclosures on the same original rows. Reopening the interval required the exact original report, request, export and metadata.",
+    "window": "Within the fixed-input supplement law the whole-domain constraint is neutral. The separate observed prior-screen intervention changes the target means and cannot justify treating full 0\u2013700 Ma input windows as absent across the full producer.",
+    "adverse": "The installed verifier refused a self-consistently repinned changed target mean. The matching original applicable native interval attempt encountered an allocation failure within the 4 GiB guest process limit.",
+    "field_qualification_established": false,
+    "native_kernel_success_claimed_for_these_installed_outputs": false,
+    "protected_dating_or_proxy_acquisition_opened": false
+  },
+  "remaining": [
+    "An independently authorized prospective original OneStrata case must bind issue time, never previously exposed field source family, original calibration/proxy effort and target, full no-window model pipeline and actual raw output with an observer.",
+    "Bind authentic W38 common input and issue chronology, W48 selected dating and proxy observation/geometry, and W51 candidate-specific independent installed producer evidence to the actual R01 witness.",
+    "Replay and audit native claims on the candidate witness, with a bounded resource path that handles the original target grid, then authenticate the exact signed GeoLean return."
+  ],
+  "completion_credit": false
+}
