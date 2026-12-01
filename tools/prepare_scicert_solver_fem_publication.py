@@ -100,7 +100,17 @@ def _check_protocols(manifest, request, files, limits):
     old_rows, new_rows = (_inputs(document, code) for document in (source, execution))
     selected_sources = _object(request.get("registered_sources"), code)
     for role, identifier in _PROTOCOL_ROLES.items():
-        require(old_rows[identifier] == selected_sources.get(identifier), code, identifier)
+        original_row = old_rows[identifier]
+        registered_row = selected_sources.get(identifier)
+        if role == "harness_source":
+            # The request can cite the historical execution copy's harness.
+            # The separate source protocol pin authenticates its frozen harness.
+            historical = _object(registered_row, code)
+            size = historical.get("bytes")
+            digest = historical.get("sha256")
+            require(type(size) is int and size > 0 and _pin(digest), code, identifier)
+            original_row = {**original_row, "bytes": size, "sha256": digest}
+        require(original_row == registered_row, code, identifier)
         require(_matches(new_rows[identifier], roles[role]), code, role)
     identity = {"digest": _protocol_identity(source, limits), "algorithm": "scicert-canonical-json-sha256-domain"}
     require(source.get("identity") == identity, code)

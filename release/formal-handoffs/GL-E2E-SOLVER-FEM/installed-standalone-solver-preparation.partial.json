@@ -1,0 +1,36 @@
+{
+  "format": "geolean-original-standalone-preparation-handoff/1",
+  "task_id": "GL-E2E-SOLVER-FEM-BIND-REQUEST",
+  "status": "OPEN_CURRENT_STUDY_CAPTURE_AND_NATIVE_REPLAY",
+  "scicert_publication_record": {
+    "repository": "SciCert",
+    "revision": "f73aefd6f29e8acb48001db29b023847d4452e38",
+    "path": "release/parallel-runs/PP03/2026-11-23-task-register/E2E-SOLVER-FEM-PUBLISH-INPUTS-linux-standalone-publication-partial.json",
+    "bytes": 4678,
+    "sha256": "sha256:66f23ff483922a525317589affca087a7d3bf8059bb735757fb6b3c86c66e4cc"
+  },
+  "preparation": {
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/installed-standalone-solver-preparation.json",
+    "bytes": 3395,
+    "sha256": "sha256:9dc60586510f09245ed4a6dd8329ca32cb8b356e99c02047b2e0b2270a295b6e"
+  },
+  "generated_lean": {
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/installed-standalone-solver-proof-input.lean.gz",
+    "bytes": 18860,
+    "sha256": "sha256:5f3c1b1b3981c64ac3490e35a984ebd764085e0bd76e905daeffdfc6125e2f07",
+    "encoding": "gzip",
+    "original": {
+      "bytes": 83117,
+      "sha256": "sha256:8390726d530c43f41394c2df5f179165cc895f0cdbe27ed13c1915b04fafccf9"
+    }
+  },
+  "verified_original_roles": 16,
+  "expected_bounds": {
+    "coordinate_radius": "1/6",
+    "discrete_output": "1/12",
+    "lower": "-47/24",
+    "upper": "49/24"
+  },
+  "verification": "All 28 targeted GeoLean intake tests passed. The installed standalone publication reopened with the original request and both exact protocol pins.",
+  "remaining": "The current controlled-study capture and W51 and W52 handoffs are still required for the formal binding. No candidate native replay is claimed by this preparation."
+}
