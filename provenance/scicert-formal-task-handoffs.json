@@ -1,0 +1,2721 @@
+{
+  "format": "scicert-formal-task-handoffs/1",
+  "ledger_commit": "70bedd863f9854d7c922280b2efc7a35a4ca5fca",
+  "formal_execution_owner": "geolean",
+  "system_execution_owner": "scicert",
+  "formal_handoff_fields": [
+    "requirement_or_profile",
+    "input_and_request_identity",
+    "exact_proposition_and_remaining_premises",
+    "geolean_source_revision_and_proof_input",
+    "compiler_import_environment_and_object_identity",
+    "named_axiom_audit",
+    "actual_replay_outcome",
+    "fixture_and_command",
+    "known_limits"
+  ],
+  "artifacts": [
+    {
+      "id": "GL-KERNEL-POLICY",
+      "package": "PP09",
+      "proof_scope": "Implement and check the verifier-owned compiler invocation, requested declaration audit, resource outcomes and named axiom policy.",
+      "geolean_source": "geolean/core/lean_bridge.py",
+      "proof_prerequisites": [],
+      "scicert_checks": [
+        "W05-BASE",
+        "W50-A01",
+        "W50-A03",
+        "W50-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-LIBRARY-LEASE",
+      "package": "PP09",
+      "proof_scope": "Bind owned import closure, approval, source/object inventories, cache reuse and fresh per-input replay to the exact compiler and environment. Reject stale or altered cached objects.",
+      "geolean_source": "geolean/core/owned_library.py",
+      "proof_prerequisites": [
+        "GL-KERNEL-POLICY"
+      ],
+      "scicert_checks": [
+        "W20-BASE",
+        "W33-BASE",
+        "W50-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-ENV-LINUX",
+      "package": "PP09",
+      "proof_scope": "Build the standalone GeoLean Lean library on LINUX; export the exact compiler/import bundle and attest its restore and fixture replay on an approved host of matching OS and architecture.",
+      "geolean_source": "tools/proof_environment.py",
+      "proof_prerequisites": [
+        "GL-KERNEL-POLICY",
+        "GL-LIBRARY-LEASE"
+      ],
+      "scicert_checks": [
+        "W05-BASE",
+        "W50-A02",
+        "W53-A01"
+      ],
+      "scicert_task_inputs": [
+        "BUILD-LINUX-GEOLEAN-BUNDLE"
+      ]
+    },
+    {
+      "id": "GL-ENV-MACOS",
+      "package": "PP09",
+      "proof_scope": "Build the standalone GeoLean Lean library on MACOS; export the exact compiler/import bundle and attest its restore and fixture replay on an approved host of matching OS and architecture.",
+      "geolean_source": "tools/proof_environment.py",
+      "proof_prerequisites": [
+        "GL-KERNEL-POLICY",
+        "GL-LIBRARY-LEASE"
+      ],
+      "scicert_checks": [
+        "W05-BASE",
+        "W50-A02",
+        "W53-A01"
+      ],
+      "scicert_task_inputs": [
+        "BUILD-MACOS-GEOLEAN-BUNDLE"
+      ]
+    },
+    {
+      "id": "GL-LIBRARY-RELEASE",
+      "package": "PP09",
+      "proof_scope": "Publish GeoLean's qualified proof-library targets, module/import/axiom inventories and stable versioned proof entry points. Preserve the compatibility catalogue and historical proof bytes.",
+      "geolean_source": "lakefile.toml",
+      "proof_prerequisites": [
+        "GL-ENV-LINUX",
+        "GL-ENV-MACOS"
+      ],
+      "scicert_checks": [
+        "W34-BASE",
+        "W48-A01",
+        "W53-A01",
+        "W54-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W02-A01",
+      "package": "PP02",
+      "proof_scope": "Prove strict source decoding and canonical value/digest preimage correspondence.",
+      "geolean_source": "lean/GeoLean/Wire",
+      "proof_prerequisites": [],
+      "scicert_checks": [
+        "W02-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W03-A01",
+      "package": "PP02",
+      "proof_scope": "Prove role-checked resolved object graph and ordered derivation semantics.",
+      "geolean_source": "lean/GeoLean/Proof",
+      "proof_prerequisites": [
+        "GL-W02-A01"
+      ],
+      "scicert_checks": [
+        "W03-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W04-A01",
+      "package": "PP01",
+      "proof_scope": "Prove type-rule soundness for the admitted constructors and context.",
+      "geolean_source": "lean/GeoLean/General/ScientificTypes.lean",
+      "proof_prerequisites": [],
+      "scicert_checks": [
+        "W04-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W06",
+      "package": "PP02",
+      "proof_scope": "Bind original source bytes and resolved requested target to the exact Lean proposition.",
+      "geolean_source": "lean/GeoLean/General/SourceCorrespondence.lean",
+      "proof_prerequisites": [
+        "GL-W02-A01",
+        "GL-W03-A01",
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W06-BASE"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W07-A01",
+      "package": "PP02",
+      "proof_scope": "Prove assumption propagation and rejection of unauthorized premise elimination.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W03-A01"
+      ],
+      "scicert_checks": [
+        "W07-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W08-A01",
+      "package": "PP03",
+      "proof_scope": "Formalize exact arrays, sparse decoding and dimension and index invariants.",
+      "geolean_source": "lean/GeoLean/Wire",
+      "proof_prerequisites": [
+        "GL-W02-A01"
+      ],
+      "scicert_checks": [
+        "W08-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W09-A01",
+      "package": "PP03",
+      "proof_scope": "Prove SPD stability and residual bounds for the exact assembled system.",
+      "geolean_source": "lean/GeoLean/MatrixBounds.lean",
+      "proof_prerequisites": [
+        "GL-W08-A01"
+      ],
+      "scicert_checks": [
+        "W09-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W10-A01",
+      "package": "PP03",
+      "proof_scope": "Prove QoI and pointwise enclosures from checked stability and residuals.",
+      "geolean_source": "lean/GeoLean/General/SolverCertificates.lean",
+      "proof_prerequisites": [
+        "GL-W09-A01"
+      ],
+      "scicert_checks": [
+        "W10-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W11-A01",
+      "package": "PP05",
+      "proof_scope": "Prove the bounded mean guarantee under the selected finite-law execution premises.",
+      "geolean_source": "lean/GeoLean/BoundedMean.lean",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W11-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W12-A01",
+      "package": "PP03",
+      "proof_scope": "Prove soundness of the exact exponential bound witness.",
+      "geolean_source": "lean/GeoLean/Analysis.lean",
+      "proof_prerequisites": [],
+      "scicert_checks": [
+        "W12-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W13",
+      "package": "PP05",
+      "proof_scope": "Prove event inclusion, risk composition and report meaning under the exact joint law.",
+      "geolean_source": "lean/GeoLean/EventBounds.lean",
+      "proof_prerequisites": [
+        "GL-W07-A01",
+        "GL-W11-A01"
+      ],
+      "scicert_checks": [
+        "W13-BASE"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W38-A01",
+      "package": "PP01",
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "geolean_source": "lean/GeoLean/Scientific",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W38-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W38-A02",
+      "package": "PP01",
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "geolean_source": "lean/GeoLean/Scientific",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W38-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W38-A03",
+      "package": "PP01",
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "geolean_source": "lean/GeoLean/Scientific",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W38-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W38-A04",
+      "package": "PP01",
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "geolean_source": "lean/GeoLean/Scientific",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W38-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W38-A05",
+      "package": "PP01",
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "geolean_source": "lean/GeoLean/Scientific",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W38-A05"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W38-SCI01",
+      "package": "PP01",
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "geolean_source": "lean/GeoLean/Scientific",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W38-SCI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W38-E2E01",
+      "package": "PP01",
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "geolean_source": "lean/GeoLean/Scientific",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W38-E2E01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W38-PIL01",
+      "package": "PP01",
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "geolean_source": "lean/GeoLean/Scientific",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W38-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W38-LANG01",
+      "package": "PP01",
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "geolean_source": "lean/GeoLean/Scientific",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "scicert_checks": [
+        "W38-LANG01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W39-A01",
+      "package": "PP02",
+      "proof_scope": "Prove original-source binding, the stated grammar, typed operational semantics or compiler correspondence for this check.",
+      "geolean_source": "lean/GeoLean/Language",
+      "proof_prerequisites": [
+        "GL-W06",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W39-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W39-A02",
+      "package": "PP02",
+      "proof_scope": "Prove original-source binding, the stated grammar, typed operational semantics or compiler correspondence for this check.",
+      "geolean_source": "lean/GeoLean/Language",
+      "proof_prerequisites": [
+        "GL-W06",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W39-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W39-A03",
+      "package": "PP02",
+      "proof_scope": "Prove original-source binding, the stated grammar, typed operational semantics or compiler correspondence for this check.",
+      "geolean_source": "lean/GeoLean/Language",
+      "proof_prerequisites": [
+        "GL-W06",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W39-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W39-A04",
+      "package": "PP02",
+      "proof_scope": "Prove original-source binding, the stated grammar, typed operational semantics or compiler correspondence for this check.",
+      "geolean_source": "lean/GeoLean/Language",
+      "proof_prerequisites": [
+        "GL-W06",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W39-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W39-LANG01",
+      "handoff_acceptance": "development_placeholder_then_empirical_replay",
+      "package": "PP02",
+      "proof_scope": "Prove original-source binding, the stated grammar, typed operational semantics or compiler correspondence for this check.",
+      "geolean_source": "lean/GeoLean/Language",
+      "proof_prerequisites": [
+        "GL-W06",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W39-LANG01"
+      ],
+      "scicert_task_inputs": [],
+      "scicert_request_prerequisites": [
+        "W39-LANG01-SCOPE"
+      ],
+      "scicert_publication_prerequisites": [
+        "W39-LANG01-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-W39-LANG02",
+      "handoff_acceptance": "development_placeholder_then_empirical_replay",
+      "package": "PP02",
+      "proof_scope": "Prove original-source binding, the stated grammar, typed operational semantics or compiler correspondence for this check.",
+      "geolean_source": "lean/GeoLean/Language",
+      "proof_prerequisites": [
+        "GL-W06",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W39-LANG02"
+      ],
+      "scicert_task_inputs": [],
+      "scicert_request_prerequisites": [
+        "W39-LANG02-SCOPE"
+      ],
+      "scicert_publication_prerequisites": [
+        "W39-LANG02-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-W39-LANG03",
+      "handoff_acceptance": "development_placeholder_then_empirical_replay",
+      "package": "PP02",
+      "proof_scope": "Prove original-source binding, the stated grammar, typed operational semantics or compiler correspondence for this check.",
+      "geolean_source": "lean/GeoLean/Language",
+      "proof_prerequisites": [
+        "GL-W06",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W39-LANG03"
+      ],
+      "scicert_task_inputs": [
+        "COMPAT-BOUNDED-01",
+        "COMPAT-BOUNDED-02",
+        "COMPAT-BOUNDED-03"
+      ],
+      "scicert_request_prerequisites": [
+        "W39-LANG03-SCOPE"
+      ],
+      "scicert_publication_prerequisites": [
+        "W39-LANG03-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-W40-A01",
+      "package": "PP08",
+      "proof_scope": "Prove the precise method/extension interface obligation for the admitted version. Export its assumptions to the system's admission owner.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W39-A01"
+      ],
+      "scicert_checks": [
+        "W40-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W40-PIL01",
+      "package": "PP08",
+      "proof_scope": "Prove the precise method/extension interface obligation for the admitted version. Export its assumptions to the system's admission owner.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W39-A01"
+      ],
+      "scicert_checks": [
+        "W40-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W40-LANG01",
+      "package": "PP08",
+      "proof_scope": "Prove the precise method/extension interface obligation for the admitted version. Export its assumptions to the system's admission owner.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W39-A01"
+      ],
+      "scicert_checks": [
+        "W40-LANG01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W41-A01",
+      "package": "PP03",
+      "proof_scope": "Prove the requested exact arithmetic, numerical error, conditioning or source-bound solver witness property.",
+      "geolean_source": "lean/GeoLean/General/SolverCertificates.lean",
+      "proof_prerequisites": [
+        "GL-W09-A01",
+        "GL-W10-A01",
+        "GL-W12-A01"
+      ],
+      "scicert_checks": [
+        "W41-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W41-A02",
+      "package": "PP03",
+      "proof_scope": "Prove the requested exact arithmetic, numerical error, conditioning or source-bound solver witness property.",
+      "geolean_source": "lean/GeoLean/General/SolverCertificates.lean",
+      "proof_prerequisites": [
+        "GL-W09-A01",
+        "GL-W10-A01",
+        "GL-W12-A01"
+      ],
+      "scicert_checks": [
+        "W41-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W41-A03",
+      "package": "PP03",
+      "proof_scope": "Prove the requested exact arithmetic, numerical error, conditioning or source-bound solver witness property.",
+      "geolean_source": "lean/GeoLean/General/SolverCertificates.lean",
+      "proof_prerequisites": [
+        "GL-W09-A01",
+        "GL-W10-A01",
+        "GL-W12-A01"
+      ],
+      "scicert_checks": [
+        "W41-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W41-A04",
+      "package": "PP03",
+      "proof_scope": "Prove the requested exact arithmetic, numerical error, conditioning or source-bound solver witness property.",
+      "geolean_source": "lean/GeoLean/General/SolverCertificates.lean",
+      "proof_prerequisites": [
+        "GL-W09-A01",
+        "GL-W10-A01",
+        "GL-W12-A01"
+      ],
+      "scicert_checks": [
+        "W41-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W41-PIL01",
+      "package": "PP03",
+      "proof_scope": "Prove the requested exact arithmetic, numerical error, conditioning or source-bound solver witness property.",
+      "geolean_source": "lean/GeoLean/General/SolverCertificates.lean",
+      "proof_prerequisites": [
+        "GL-W09-A01",
+        "GL-W10-A01",
+        "GL-W12-A01"
+      ],
+      "scicert_checks": [
+        "W41-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W42-A01",
+      "package": "PP03",
+      "proof_scope": "Prove the applicable weak problem, finite element reliability, geometry, refinement or transfer obligation for the exact model and mesh.",
+      "geolean_source": "lean/GeoLean/FEM",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W42-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W42-A02",
+      "package": "PP03",
+      "proof_scope": "Prove the applicable weak problem, finite element reliability, geometry, refinement or transfer obligation for the exact model and mesh.",
+      "geolean_source": "lean/GeoLean/FEM",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W42-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W42-A03",
+      "package": "PP03",
+      "proof_scope": "Prove the applicable weak problem, finite element reliability, geometry, refinement or transfer obligation for the exact model and mesh.",
+      "geolean_source": "lean/GeoLean/FEM",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W42-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W42-A04",
+      "package": "PP03",
+      "proof_scope": "Prove the applicable weak problem, finite element reliability, geometry, refinement or transfer obligation for the exact model and mesh.",
+      "geolean_source": "lean/GeoLean/FEM",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W42-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W42-SCI01",
+      "package": "PP03",
+      "proof_scope": "Prove the applicable weak problem, finite element reliability, geometry, refinement or transfer obligation for the exact model and mesh.",
+      "geolean_source": "lean/GeoLean/FEM",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W42-SCI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W42-PIL01",
+      "package": "PP03",
+      "proof_scope": "Prove the applicable weak problem, finite element reliability, geometry, refinement or transfer obligation for the exact model and mesh.",
+      "geolean_source": "lean/GeoLean/FEM",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W42-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W43-A01",
+      "package": "PP04",
+      "proof_scope": "Formalize the stated nonlinear trajectory, transfer, exchange, stability, conservation or accumulated error bound.",
+      "geolean_source": "lean/GeoLean/Dynamics",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W42-A03"
+      ],
+      "scicert_checks": [
+        "W43-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W43-A02",
+      "package": "PP04",
+      "proof_scope": "Formalize the stated nonlinear trajectory, transfer, exchange, stability, conservation or accumulated error bound.",
+      "geolean_source": "lean/GeoLean/Dynamics",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W42-A03"
+      ],
+      "scicert_checks": [
+        "W43-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W43-A03",
+      "package": "PP04",
+      "proof_scope": "Formalize the stated nonlinear trajectory, transfer, exchange, stability, conservation or accumulated error bound.",
+      "geolean_source": "lean/GeoLean/Dynamics",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W42-A03"
+      ],
+      "scicert_checks": [
+        "W43-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W43-SCI01",
+      "package": "PP04",
+      "proof_scope": "Formalize the stated nonlinear trajectory, transfer, exchange, stability, conservation or accumulated error bound.",
+      "geolean_source": "lean/GeoLean/Dynamics",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W42-A03"
+      ],
+      "scicert_checks": [
+        "W43-SCI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W43-SCI02",
+      "package": "PP04",
+      "proof_scope": "Formalize the stated nonlinear trajectory, transfer, exchange, stability, conservation or accumulated error bound.",
+      "geolean_source": "lean/GeoLean/Dynamics",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W42-A03"
+      ],
+      "scicert_checks": [
+        "W43-SCI02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W43-SCI03",
+      "package": "PP04",
+      "proof_scope": "Formalize the stated nonlinear trajectory, transfer, exchange, stability, conservation or accumulated error bound.",
+      "geolean_source": "lean/GeoLean/Dynamics",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W42-A03"
+      ],
+      "scicert_checks": [
+        "W43-SCI03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W43-PIL01",
+      "package": "PP04",
+      "proof_scope": "Formalize the stated nonlinear trajectory, transfer, exchange, stability, conservation or accumulated error bound.",
+      "geolean_source": "lean/GeoLean/Dynamics",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W42-A03"
+      ],
+      "scicert_checks": [
+        "W43-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W43-LANG01",
+      "package": "PP04",
+      "proof_scope": "Formalize the stated nonlinear trajectory, transfer, exchange, stability, conservation or accumulated error bound.",
+      "geolean_source": "lean/GeoLean/Dynamics",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W42-A03"
+      ],
+      "scicert_checks": [
+        "W43-LANG01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W44-A01",
+      "package": "PP05",
+      "proof_scope": "Prove the scoped law, procedure, measurable event, selection/dependence or coverage guarantee with exact risk and execution premises.",
+      "geolean_source": "lean/GeoLean/Statistics",
+      "proof_prerequisites": [
+        "GL-W11-A01",
+        "GL-W13",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W44-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W44-A02",
+      "package": "PP05",
+      "proof_scope": "Prove the scoped law, procedure, measurable event, selection/dependence or coverage guarantee with exact risk and execution premises.",
+      "geolean_source": "lean/GeoLean/Statistics",
+      "proof_prerequisites": [
+        "GL-W11-A01",
+        "GL-W13",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W44-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W44-A03",
+      "package": "PP05",
+      "proof_scope": "Prove the scoped law, procedure, measurable event, selection/dependence or coverage guarantee with exact risk and execution premises.",
+      "geolean_source": "lean/GeoLean/Statistics",
+      "proof_prerequisites": [
+        "GL-W11-A01",
+        "GL-W13",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W44-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W44-A04",
+      "package": "PP05",
+      "proof_scope": "Prove the scoped law, procedure, measurable event, selection/dependence or coverage guarantee with exact risk and execution premises.",
+      "geolean_source": "lean/GeoLean/Statistics",
+      "proof_prerequisites": [
+        "GL-W11-A01",
+        "GL-W13",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W44-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W44-RSI01",
+      "package": "PP05",
+      "proof_scope": "Prove the scoped law, procedure, measurable event, selection/dependence or coverage guarantee with exact risk and execution premises.",
+      "geolean_source": "lean/GeoLean/Statistics",
+      "proof_prerequisites": [
+        "GL-W11-A01",
+        "GL-W13",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W44-RSI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W44-SCI01",
+      "package": "PP05",
+      "proof_scope": "Prove the scoped law, procedure, measurable event, selection/dependence or coverage guarantee with exact risk and execution premises.",
+      "geolean_source": "lean/GeoLean/Statistics",
+      "proof_prerequisites": [
+        "GL-W11-A01",
+        "GL-W13",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W44-SCI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W44-PIL01",
+      "package": "PP05",
+      "proof_scope": "Prove the scoped law, procedure, measurable event, selection/dependence or coverage guarantee with exact risk and execution premises.",
+      "geolean_source": "lean/GeoLean/Statistics",
+      "proof_prerequisites": [
+        "GL-W11-A01",
+        "GL-W13",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W44-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W44-LANG01",
+      "package": "PP05",
+      "proof_scope": "Prove the scoped law, procedure, measurable event, selection/dependence or coverage guarantee with exact risk and execution premises.",
+      "geolean_source": "lean/GeoLean/Statistics",
+      "proof_prerequisites": [
+        "GL-W11-A01",
+        "GL-W13",
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W44-LANG01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W45-A01",
+      "package": "PP06",
+      "proof_scope": "Prove the applicable forward integral, conditional posterior, robust bound or uncertainty transport for the exact registered law and target.",
+      "geolean_source": "lean/GeoLean/UQ",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W45-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W45-A02",
+      "package": "PP06",
+      "proof_scope": "Prove the applicable forward integral, conditional posterior, robust bound or uncertainty transport for the exact registered law and target.",
+      "geolean_source": "lean/GeoLean/UQ",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W45-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W45-A03",
+      "package": "PP06",
+      "proof_scope": "Prove the applicable forward integral, conditional posterior, robust bound or uncertainty transport for the exact registered law and target.",
+      "geolean_source": "lean/GeoLean/UQ",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W45-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W45-SCI01",
+      "package": "PP06",
+      "proof_scope": "Prove the applicable forward integral, conditional posterior, robust bound or uncertainty transport for the exact registered law and target.",
+      "geolean_source": "lean/GeoLean/UQ",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W45-SCI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W45-SCI02",
+      "package": "PP06",
+      "proof_scope": "Prove the applicable forward integral, conditional posterior, robust bound or uncertainty transport for the exact registered law and target.",
+      "geolean_source": "lean/GeoLean/UQ",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W45-SCI02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W45-PIL01",
+      "package": "PP06",
+      "proof_scope": "Prove the applicable forward integral, conditional posterior, robust bound or uncertainty transport for the exact registered law and target.",
+      "geolean_source": "lean/GeoLean/UQ",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W45-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-A02",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-A03",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-A04",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-RSI01",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-RSI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-RSI02",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-RSI02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-RSI03",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-RSI03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-SCI01",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-SCI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-SCI02",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-SCI02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-PIL01",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W46-LANG01",
+      "package": "PP07",
+      "proof_scope": "Prove the observation/chronology model or validation/discrepancy implication under explicit measurement and calibration premises.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-W38-A01"
+      ],
+      "scicert_checks": [
+        "W46-LANG01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W47-A01",
+      "package": "PP07",
+      "proof_scope": "Prove the scoped assumption/authority, nonunique identified-set or target transport statement under the precise declared premises.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W07-A01",
+        "GL-W38-A02"
+      ],
+      "scicert_checks": [
+        "W47-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W47-A02",
+      "package": "PP07",
+      "proof_scope": "Prove the scoped assumption/authority, nonunique identified-set or target transport statement under the precise declared premises.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W07-A01",
+        "GL-W38-A02"
+      ],
+      "scicert_checks": [
+        "W47-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W47-A03",
+      "package": "PP07",
+      "proof_scope": "Prove the scoped assumption/authority, nonunique identified-set or target transport statement under the precise declared premises.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W07-A01",
+        "GL-W38-A02"
+      ],
+      "scicert_checks": [
+        "W47-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W47-A04",
+      "package": "PP07",
+      "proof_scope": "Prove the scoped assumption/authority, nonunique identified-set or target transport statement under the precise declared premises.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W07-A01",
+        "GL-W38-A02"
+      ],
+      "scicert_checks": [
+        "W47-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W47-RSI01",
+      "package": "PP07",
+      "proof_scope": "Prove the scoped assumption/authority, nonunique identified-set or target transport statement under the precise declared premises.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W07-A01",
+        "GL-W38-A02"
+      ],
+      "scicert_checks": [
+        "W47-RSI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W47-SCI01",
+      "package": "PP07",
+      "proof_scope": "Prove the scoped assumption/authority, nonunique identified-set or target transport statement under the precise declared premises.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W07-A01",
+        "GL-W38-A02"
+      ],
+      "scicert_checks": [
+        "W47-SCI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W47-PIL01",
+      "package": "PP07",
+      "proof_scope": "Prove the scoped assumption/authority, nonunique identified-set or target transport statement under the precise declared premises.",
+      "geolean_source": "lean/GeoLean/General/AuthorityEffects.lean",
+      "proof_prerequisites": [
+        "GL-W07-A01",
+        "GL-W38-A02"
+      ],
+      "scicert_checks": [
+        "W47-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W48-A02",
+      "package": "PP02",
+      "proof_scope": "Reconstruct and prove the request-bound composed formal root. Export exact theorem, premises, proof and runtime identity to the installed consumer.",
+      "geolean_source": "lean/GeoLean/Proof",
+      "proof_prerequisites": [
+        "GL-W39-A04",
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W48-A02"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W48-A05",
+      "package": "PP02",
+      "proof_scope": "Reconstruct and prove the request-bound composed formal root. Export exact theorem, premises, proof and runtime identity to the installed consumer.",
+      "geolean_source": "lean/GeoLean/Proof",
+      "proof_prerequisites": [
+        "GL-W39-A04",
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W48-A05"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W48-SCI01",
+      "package": "PP02",
+      "proof_scope": "Reconstruct and prove the request-bound composed formal root. Export exact theorem, premises, proof and runtime identity to the installed consumer.",
+      "geolean_source": "lean/GeoLean/Proof",
+      "proof_prerequisites": [
+        "GL-W39-A04",
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W48-SCI01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W48-E2E01",
+      "package": "PP02",
+      "proof_scope": "Reconstruct and prove the request-bound composed formal root. Export exact theorem, premises, proof and runtime identity to the installed consumer.",
+      "geolean_source": "lean/GeoLean/Proof",
+      "proof_prerequisites": [
+        "GL-W39-A04",
+        "GL-W41-A01",
+        "GL-W44-A01",
+        "GL-E2E-SOLVER-FEM",
+        "GL-E2E-COUPLED-DYNAMICS",
+        "GL-E2E-CHRONOLOGY",
+        "GL-E2E-FOSSIL-LIKELIHOOD",
+        "GL-E2E-FORWARD-UQ",
+        "GL-E2E-INVERSE-UQ",
+        "GL-E2E-IDENTIFICATION",
+        "GL-E2E-STATISTICAL-COVERAGE"
+      ],
+      "scicert_checks": [
+        "W48-E2E01"
+      ],
+      "scicert_task_inputs": [
+        "E2E-COMPOSE"
+      ],
+      "scicert_request_prerequisites": [
+        "W48-E2E01-SCOPE",
+        "W48-E2E01-CHANGE-02",
+        "W48-E2E01-CHANGE-03",
+        "W52-E2E01-SCOPE",
+        "E2E-SOLVER-FEM-MAP",
+        "E2E-COUPLED-DYNAMICS-MAP",
+        "E2E-CHRONOLOGY-MAP",
+        "E2E-FOSSIL-LIKELIHOOD-MAP",
+        "E2E-FORWARD-UQ-MAP",
+        "E2E-INVERSE-UQ-MAP",
+        "E2E-IDENTIFICATION-MAP",
+        "E2E-STATISTICAL-COVERAGE-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "W48-E2E01-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-W48-USE01",
+      "package": "PP02",
+      "proof_scope": "Reconstruct and prove the request-bound composed formal root. Export exact theorem, premises, proof and runtime identity to the installed consumer.",
+      "geolean_source": "lean/GeoLean/Proof",
+      "proof_prerequisites": [
+        "GL-W39-A04",
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W48-USE01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W48-PIL01",
+      "package": "PP02",
+      "proof_scope": "Reconstruct and prove the request-bound composed formal root. Export exact theorem, premises, proof and runtime identity to the installed consumer.",
+      "geolean_source": "lean/GeoLean/Proof",
+      "proof_prerequisites": [
+        "GL-W39-A04",
+        "GL-W41-A01",
+        "GL-W44-A01"
+      ],
+      "scicert_checks": [
+        "W48-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W49-A01",
+      "package": "PP08",
+      "proof_scope": "Prove applicable declared protocol and record invariants under the exact law, attempts and scope supplied by SciCert.",
+      "geolean_source": "lean/GeoLean/RecordedRun.lean",
+      "proof_prerequisites": [
+        "GL-W13",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W49-A01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W49-A03",
+      "package": "PP08",
+      "proof_scope": "Prove applicable declared protocol and record invariants under the exact law, attempts and scope supplied by SciCert.",
+      "geolean_source": "lean/GeoLean/RecordedRun.lean",
+      "proof_prerequisites": [
+        "GL-W13",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W49-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W49-A04",
+      "package": "PP08",
+      "proof_scope": "Prove applicable declared protocol and record invariants under the exact law, attempts and scope supplied by SciCert.",
+      "geolean_source": "lean/GeoLean/RecordedRun.lean",
+      "proof_prerequisites": [
+        "GL-W13",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W49-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W49-E2E01",
+      "package": "PP08",
+      "proof_scope": "Prove applicable declared protocol and record invariants under the exact law, attempts and scope supplied by SciCert.",
+      "geolean_source": "lean/GeoLean/RecordedRun.lean",
+      "proof_prerequisites": [
+        "GL-W13",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W49-E2E01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W49-PIL01",
+      "package": "PP08",
+      "proof_scope": "Prove applicable declared protocol and record invariants under the exact law, attempts and scope supplied by SciCert.",
+      "geolean_source": "lean/GeoLean/RecordedRun.lean",
+      "proof_prerequisites": [
+        "GL-W13",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W49-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W49-LANG01",
+      "package": "PP08",
+      "proof_scope": "Prove applicable declared protocol and record invariants under the exact law, attempts and scope supplied by SciCert.",
+      "geolean_source": "lean/GeoLean/RecordedRun.lean",
+      "proof_prerequisites": [
+        "GL-W13",
+        "GL-W07-A01"
+      ],
+      "scicert_checks": [
+        "W49-LANG01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W51-A03",
+      "package": "PP10",
+      "proof_scope": "Prove the applicability of the produced witness or imported mathematical module. Bind checked premises and import/axiom identity.",
+      "geolean_source": "lean/GeoLean/Foundation",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W39-A01"
+      ],
+      "scicert_checks": [
+        "W51-A03"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W51-E2E01",
+      "package": "PP10",
+      "proof_scope": "Prove the applicability of the produced witness or imported mathematical module. Bind checked premises and import/axiom identity.",
+      "geolean_source": "lean/GeoLean/Foundation",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W39-A01"
+      ],
+      "scicert_checks": [
+        "W51-E2E01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W51-PIL01",
+      "package": "PP10",
+      "proof_scope": "Prove the applicability of the produced witness or imported mathematical module. Bind checked premises and import/axiom identity.",
+      "geolean_source": "lean/GeoLean/Foundation",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W39-A01"
+      ],
+      "scicert_checks": [
+        "W51-PIL01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W51-LANG01",
+      "package": "PP10",
+      "proof_scope": "Prove the applicability of the produced witness or imported mathematical module. Bind checked premises and import/axiom identity.",
+      "geolean_source": "lean/GeoLean/Foundation",
+      "proof_prerequisites": [
+        "GL-W41-A01",
+        "GL-W39-A01"
+      ],
+      "scicert_checks": [
+        "W51-LANG01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-W52-LANG01",
+      "package": "PP10",
+      "proof_scope": "Supply scoped proof support for required language and Earth methods. Record formal obligations blocked on an unadmitted construct and route them to the corresponding theorem owner.",
+      "geolean_source": "lean/GeoLean/Language",
+      "proof_prerequisites": [
+        "GL-W39-LANG03",
+        "GL-W48-A05"
+      ],
+      "scicert_checks": [
+        "W52-LANG01"
+      ],
+      "scicert_task_inputs": []
+    },
+    {
+      "id": "GL-E2E-SOLVER-FEM",
+      "package": "PP03",
+      "proof_scope": "Prove exact two-cell solver and FEM/QoI enclosure with the registered forcing input.",
+      "geolean_source": "lean/GeoLean/FEM",
+      "proof_prerequisites": [
+        "GL-W42-A03",
+        "GL-W41-A01"
+      ],
+      "scicert_checks": [
+        "W42-E2E01"
+      ],
+      "scicert_task_inputs": [
+        "E2E-SOLVER-FEM-RUN"
+      ],
+      "scicert_request_prerequisites": [
+        "E2E-SOLVER-FEM-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-SOLVER-FEM-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-E2E-COUPLED-DYNAMICS",
+      "package": "PP04",
+      "proof_scope": "Prove unequal-step two-reservoir history bounds and accumulated exchange/forcing error.",
+      "geolean_source": "lean/GeoLean/Dynamics",
+      "proof_prerequisites": [
+        "GL-E2E-SOLVER-FEM",
+        "GL-W43-A02"
+      ],
+      "scicert_checks": [
+        "W43-E2E01"
+      ],
+      "scicert_task_inputs": [
+        "E2E-COUPLED-DYNAMICS-RUN"
+      ],
+      "scicert_request_prerequisites": [
+        "E2E-COUPLED-DYNAMICS-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-COUPLED-DYNAMICS-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-E2E-CHRONOLOGY",
+      "package": "PP07",
+      "proof_scope": "Prove the dated-control and age-depth support needed by the composed history proposition.",
+      "geolean_source": "lean/GeoLean/Historical",
+      "proof_prerequisites": [
+        "GL-E2E-COUPLED-DYNAMICS",
+        "GL-W46-SCI01"
+      ],
+      "scicert_checks": [
+        "W46-E2E01"
+      ],
+      "scicert_task_inputs": [
+        "E2E-CHRONOLOGY-RUN"
+      ],
+      "scicert_request_prerequisites": [
+        "E2E-CHRONOLOGY-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-CHRONOLOGY-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-E2E-FOSSIL-LIKELIHOOD",
+      "package": "PP07",
+      "proof_scope": "Prove raw count/censoring likelihood correspondence conditional on exact observation and dating support.",
+      "geolean_source": "lean/GeoLean/Validation",
+      "proof_prerequisites": [
+        "GL-E2E-CHRONOLOGY",
+        "GL-W46-SCI02"
+      ],
+      "scicert_checks": [
+        "W46-E2E01"
+      ],
+      "scicert_task_inputs": [
+        "E2E-FOSSIL-LIKELIHOOD-RUN"
+      ],
+      "scicert_request_prerequisites": [
+        "E2E-FOSSIL-LIKELIHOOD-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-FOSSIL-LIKELIHOOD-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-E2E-FORWARD-UQ",
+      "package": "PP06",
+      "proof_scope": "Prove continuous forcing integral and output error enclosures under the declared law.",
+      "geolean_source": "lean/GeoLean/UQ",
+      "proof_prerequisites": [
+        "GL-E2E-COUPLED-DYNAMICS",
+        "GL-E2E-CHRONOLOGY",
+        "GL-W45-A01"
+      ],
+      "scicert_checks": [
+        "W45-E2E01"
+      ],
+      "scicert_task_inputs": [
+        "E2E-FORWARD-UQ-RUN"
+      ],
+      "scicert_request_prerequisites": [
+        "E2E-FORWARD-UQ-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-FORWARD-UQ-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-E2E-INVERSE-UQ",
+      "package": "PP06",
+      "proof_scope": "Reconstruct the registered FEM, trajectory, chronology, fossil likelihood and ordered history cells from original bytes. Check the same fit, posterior, ordering and signed age-difference sections against the registered continuum quantity and publish the audited replay.",
+      "geolean_source": "lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean",
+      "proof_prerequisites": [
+        "GL-E2E-COUPLED-DYNAMICS",
+        "GL-E2E-FOSSIL-LIKELIHOOD",
+        "GL-W45-A02"
+      ],
+      "scicert_checks": [
+        "W45-E2E01"
+      ],
+      "scicert_task_inputs": [
+        "E2E-INVERSE-UQ-RUN"
+      ],
+      "scicert_request_prerequisites": [
+        "E2E-INVERSE-UQ-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-INVERSE-UQ-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-E2E-IDENTIFICATION",
+      "package": "PP07",
+      "proof_scope": "Prove the supported identified set or predictive conclusion from the two verified history alternatives.",
+      "geolean_source": "lean/GeoLean/Historical",
+      "proof_prerequisites": [
+        "GL-E2E-FORWARD-UQ",
+        "GL-E2E-INVERSE-UQ",
+        "GL-W47-A02"
+      ],
+      "scicert_checks": [
+        "W47-E2E01"
+      ],
+      "scicert_task_inputs": [
+        "E2E-IDENTIFICATION-RUN"
+      ],
+      "scicert_request_prerequisites": [
+        "E2E-IDENTIFICATION-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-IDENTIFICATION-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-E2E-STATISTICAL-COVERAGE",
+      "package": "PP05",
+      "proof_scope": "Prove the four-target joint bound conditional on the registered law, sampling record and all checked uncertainty enclosures.",
+      "geolean_source": "lean/GeoLean/Statistics",
+      "proof_prerequisites": [
+        "GL-E2E-IDENTIFICATION",
+        "GL-W44-A04",
+        "GL-W49-E2E01"
+      ],
+      "scicert_checks": [
+        "W44-E2E01"
+      ],
+      "scicert_task_inputs": [
+        "E2E-STATISTICAL-COVERAGE-RUN"
+      ],
+      "scicert_request_prerequisites": [
+        "E2E-STATISTICAL-COVERAGE-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-STATISTICAL-COVERAGE-PUBLISH-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-ONESTRATA-R01",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted ONESTRATA regime dated_sections_and_collection_holdouts. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-ONESTRATA-R01-BIND",
+        "PILOT-ONESTRATA-R01-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-ONESTRATA-R01-DESIGN",
+        "PILOT-ONESTRATA-CHARTER",
+        "PILOT-ONESTRATA-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-ONESTRATA-R01-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-ONESTRATA-R02",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted ONESTRATA regime hiatus_reworking_and_preservation. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-ONESTRATA-R02-BIND",
+        "PILOT-ONESTRATA-R02-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-ONESTRATA-R02-DESIGN",
+        "PILOT-ONESTRATA-CHARTER",
+        "PILOT-ONESTRATA-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-ONESTRATA-R02-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-ONESTRATA-R03",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted ONESTRATA regime raw_monotone_and_prior_constrained_outputs. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-ONESTRATA-R03-BIND",
+        "PILOT-ONESTRATA-R03-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-ONESTRATA-R03-DESIGN",
+        "PILOT-ONESTRATA-CHARTER",
+        "PILOT-ONESTRATA-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-ONESTRATA-R03-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-ONESTRATA-R04",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted ONESTRATA regime linked_history_with_nonunique_alternatives. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-ONESTRATA-R04-BIND",
+        "PILOT-ONESTRATA-R04-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-ONESTRATA-R04-DESIGN",
+        "PILOT-ONESTRATA-CHARTER",
+        "PILOT-ONESTRATA-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-ONESTRATA-R04-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-FLOODING-R01",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted FLOODING regime pluvial_fluvial_and_groundwater. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-FLOODING-R01-BIND",
+        "PILOT-FLOODING-R01-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-FLOODING-R01-DESIGN",
+        "PILOT-FLOODING-CHARTER",
+        "PILOT-FLOODING-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-FLOODING-R01-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-FLOODING-R02",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted FLOODING regime urban_coastal_and_compound_boundaries. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-FLOODING-R02-BIND",
+        "PILOT-FLOODING-R02-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-FLOODING-R02-DESIGN",
+        "PILOT-FLOODING-CHARTER",
+        "PILOT-FLOODING-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-FLOODING-R02-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-FLOODING-R03",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted FLOODING regime wet_dry_shocks_structures_and_sediment. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-FLOODING-R03-BIND",
+        "PILOT-FLOODING-R03-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-FLOODING-R03-DESIGN",
+        "PILOT-FLOODING-CHARTER",
+        "PILOT-FLOODING-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-FLOODING-R03-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-FLOODING-R04",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted FLOODING regime extreme_and_no_flood_events. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-FLOODING-R04-BIND",
+        "PILOT-FLOODING-R04-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-FLOODING-R04-DESIGN",
+        "PILOT-FLOODING-CHARTER",
+        "PILOT-FLOODING-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-FLOODING-R04-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-CARBON-R01",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted CARBON regime land_soil_vegetation_and_disturbance. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-CARBON-R01-BIND",
+        "PILOT-CARBON-R01-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-CARBON-R01-DESIGN",
+        "PILOT-CARBON-CHARTER",
+        "PILOT-CARBON-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-CARBON-R01-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-CARBON-R02",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted CARBON regime ocean_circulation_and_carbonate. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-CARBON-R02-BIND",
+        "PILOT-CARBON-R02-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-CARBON-R02-DESIGN",
+        "PILOT-CARBON-CHARTER",
+        "PILOT-CARBON-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-CARBON-R02-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-CARBON-R03",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted CARBON regime river_wetland_and_lateral_fluxes. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-CARBON-R03-BIND",
+        "PILOT-CARBON-R03-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-CARBON-R03-DESIGN",
+        "PILOT-CARBON-CHARTER",
+        "PILOT-CARBON-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-CARBON-R03-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-CARBON-R04",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted CARBON regime geological_weathering_burial_and_climate_feedback. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-CARBON-R04-BIND",
+        "PILOT-CARBON-R04-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-CARBON-R04-DESIGN",
+        "PILOT-CARBON-CHARTER",
+        "PILOT-CARBON-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-CARBON-R04-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-OIL-R01",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted OIL regime multiphase_compositional_and_thermal. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-OIL-R01-BIND",
+        "PILOT-OIL-R01-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-OIL-R01-DESIGN",
+        "PILOT-OIL-CHARTER",
+        "PILOT-OIL-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-OIL-R01-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-OIL-R02",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted OIL regime heterogeneous_fractured_reservoirs. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-OIL-R02-BIND",
+        "PILOT-OIL-R02-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-OIL-R02-DESIGN",
+        "PILOT-OIL-CHARTER",
+        "PILOT-OIL-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-OIL-R02-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-OIL-R03",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted OIL regime changed_well_and_operating_controls. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-OIL-R03-BIND",
+        "PILOT-OIL-R03-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-OIL-R03-DESIGN",
+        "PILOT-OIL-CHARTER",
+        "PILOT-OIL-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-OIL-R03-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-OIL-R04",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted OIL regime reactive_mechanical_and_water_carbon_consequences. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-OIL-R04-BIND",
+        "PILOT-OIL-R04-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-OIL-R04-DESIGN",
+        "PILOT-OIL-CHARTER",
+        "PILOT-OIL-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-OIL-R04-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-MINERALS-R01",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted MINERALS regime heterogeneous_grade_geometry_and_sample_support. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-MINERALS-R01-BIND",
+        "PILOT-MINERALS-R01-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-MINERALS-R01-DESIGN",
+        "PILOT-MINERALS-CHARTER",
+        "PILOT-MINERALS-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-MINERALS-R01-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-MINERALS-R02",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted MINERALS regime staged_excavation_contact_support_and_failure. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-MINERALS-R02-BIND",
+        "PILOT-MINERALS-R02-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-MINERALS-R02-DESIGN",
+        "PILOT-MINERALS-CHARTER",
+        "PILOT-MINERALS-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-MINERALS-R02-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-MINERALS-R03",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted MINERALS regime dewatering_and_groundwater_feedback. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-MINERALS-R03-BIND",
+        "PILOT-MINERALS-R03-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-MINERALS-R03-DESIGN",
+        "PILOT-MINERALS-CHARTER",
+        "PILOT-MINERALS-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-MINERALS-R03-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-MINERALS-R04",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted MINERALS regime reactive_waste_tailings_and_environmental_response. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-MINERALS-R04-BIND",
+        "PILOT-MINERALS-R04-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-MINERALS-R04-DESIGN",
+        "PILOT-MINERALS-CHARTER",
+        "PILOT-MINERALS-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-MINERALS-R04-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-WILDFIRE-R01",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted WILDFIRE regime lightning_and_human_ignition_including_no_fire. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-WILDFIRE-R01-BIND",
+        "PILOT-WILDFIRE-R01-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-WILDFIRE-R01-DESIGN",
+        "PILOT-WILDFIRE-CHARTER",
+        "PILOT-WILDFIRE-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-WILDFIRE-R01-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-WILDFIRE-R02",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted WILDFIRE regime surface_crown_ground_and_spotting_regimes. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-WILDFIRE-R02-BIND",
+        "PILOT-WILDFIRE-R02-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-WILDFIRE-R02-DESIGN",
+        "PILOT-WILDFIRE-CHARTER",
+        "PILOT-WILDFIRE-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-WILDFIRE-R02-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-WILDFIRE-R03",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted WILDFIRE regime coupled_weather_extremes_and_suppression. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-WILDFIRE-R03-BIND",
+        "PILOT-WILDFIRE-R03-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-WILDFIRE-R03-DESIGN",
+        "PILOT-WILDFIRE-CHARTER",
+        "PILOT-WILDFIRE-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-WILDFIRE-R03-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-WILDFIRE-R04",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted WILDFIRE regime postfire_land_water_carbon_consequences. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-WILDFIRE-R04-BIND",
+        "PILOT-WILDFIRE-R04-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-WILDFIRE-R04-DESIGN",
+        "PILOT-WILDFIRE-CHARTER",
+        "PILOT-WILDFIRE-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-WILDFIRE-R04-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-HAB-R01",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted HAB regime freshwater_cyanobacterial_blooms. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-HAB-R01-BIND",
+        "PILOT-HAB-R01-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-HAB-R01-DESIGN",
+        "PILOT-HAB-CHARTER",
+        "PILOT-HAB-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-HAB-R01-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-HAB-R02",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted HAB regime coastal_marine_harmful_species. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-HAB-R02-BIND",
+        "PILOT-HAB-R02-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-HAB-R02-DESIGN",
+        "PILOT-HAB-CHARTER",
+        "PILOT-HAB-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-HAB-R02-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-HAB-R03",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted HAB regime toxic_harmless_and_no_bloom_controls. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-HAB-R03-BIND",
+        "PILOT-HAB-R03-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-HAB-R03-DESIGN",
+        "PILOT-HAB-CHARTER",
+        "PILOT-HAB-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-HAB-R03-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-HAB-R04",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted HAB regime stratified_mixed_and_nutrient_pulse_regimes. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-HAB-R04-BIND",
+        "PILOT-HAB-R04-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-HAB-R04-DESIGN",
+        "PILOT-HAB-CHARTER",
+        "PILOT-HAB-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-HAB-R04-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-RIVER_FORMATION-R01",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted RIVER_FORMATION regime channel_initiation_and_no_change_controls. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-RIVER_FORMATION-R01-BIND",
+        "PILOT-RIVER_FORMATION-R01-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-RIVER_FORMATION-R01-DESIGN",
+        "PILOT-RIVER_FORMATION-CHARTER",
+        "PILOT-RIVER_FORMATION-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RIVER_FORMATION-R01-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-RIVER_FORMATION-R02",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted RIVER_FORMATION regime bedrock_and_alluvial_networks. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-RIVER_FORMATION-R02-BIND",
+        "PILOT-RIVER_FORMATION-R02-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-RIVER_FORMATION-R02-DESIGN",
+        "PILOT-RIVER_FORMATION-CHARTER",
+        "PILOT-RIVER_FORMATION-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RIVER_FORMATION-R02-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-RIVER_FORMATION-R03",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted RIVER_FORMATION regime bank_migration_avulsion_capture. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-RIVER_FORMATION-R03-BIND",
+        "PILOT-RIVER_FORMATION-R03-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-RIVER_FORMATION-R03-DESIGN",
+        "PILOT-RIVER_FORMATION-CHARTER",
+        "PILOT-RIVER_FORMATION-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RIVER_FORMATION-R03-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-RIVER_FORMATION-R04",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted RIVER_FORMATION regime tectonic_climate_baselevel_and_engineered_changes. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-RIVER_FORMATION-R04-BIND",
+        "PILOT-RIVER_FORMATION-R04-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-RIVER_FORMATION-R04-DESIGN",
+        "PILOT-RIVER_FORMATION-CHARTER",
+        "PILOT-RIVER_FORMATION-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RIVER_FORMATION-R04-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-RESERVOIR_FORMATION-R01",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted RESERVOIR_FORMATION regime source_quality_and_thermal_maturation. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-RESERVOIR_FORMATION-R01-BIND",
+        "PILOT-RESERVOIR_FORMATION-R01-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R01-DESIGN",
+        "PILOT-RESERVOIR_FORMATION-CHARTER",
+        "PILOT-RESERVOIR_FORMATION-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R01-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-RESERVOIR_FORMATION-R02",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted RESERVOIR_FORMATION regime clastic_and_carbonate_reservoir_quality. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-RESERVOIR_FORMATION-R02-BIND",
+        "PILOT-RESERVOIR_FORMATION-R02-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R02-DESIGN",
+        "PILOT-RESERVOIR_FORMATION-CHARTER",
+        "PILOT-RESERVOIR_FORMATION-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R02-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-RESERVOIR_FORMATION-R03",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted RESERVOIR_FORMATION regime structural_stratigraphic_traps_and_fault_seals. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-RESERVOIR_FORMATION-R03-BIND",
+        "PILOT-RESERVOIR_FORMATION-R03-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R03-DESIGN",
+        "PILOT-RESERVOIR_FORMATION-CHARTER",
+        "PILOT-RESERVOIR_FORMATION-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R03-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-PILOT-RESERVOIR_FORMATION-R04",
+      "package": "PP02 with method owners",
+      "proof_scope": "Prove the verifier-owned Lean evidence required by the adopted RESERVOIR_FORMATION regime charged_dry_leaked_and_remigrated_outcomes. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture.",
+      "geolean_source": "lean/GeoLean",
+      "proof_prerequisites": [
+        "GL-W38-PIL01",
+        "GL-W48-PIL01",
+        "GL-W51-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "PILOT-RESERVOIR_FORMATION-R04-BIND",
+        "PILOT-RESERVOIR_FORMATION-R04-NATIVE"
+      ],
+      "scicert_request_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R04-DESIGN",
+        "PILOT-RESERVOIR_FORMATION-CHARTER",
+        "PILOT-RESERVOIR_FORMATION-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R04-WITNESS"
+      ]
+    },
+    {
+      "id": "GL-L-TIME-GEOLOGY",
+      "package": "PP04 with PP01/PP05",
+      "proof_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Uncertain chronology, facies/structure and burial history -> inherited geometry/material/stock histories; geological-to-present extrapolation remains an explicit assumption.",
+      "geolean_source": "lean/GeoLean/Coupling",
+      "proof_prerequisites": [
+        "GL-W43-PIL01",
+        "GL-W44-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "L-TIME-GEOLOGY-BIND"
+      ],
+      "scicert_request_prerequisites": [
+        "L-TIME-GEOLOGY-MAP",
+        "PILOT-ONESTRATA-CHARTER",
+        "PILOT-CARBON-CHARTER",
+        "PILOT-OIL-CHARTER",
+        "PILOT-MINERALS-CHARTER",
+        "PILOT-RIVER_FORMATION-CHARTER",
+        "PILOT-RESERVOIR_FORMATION-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-TIME-GEOLOGY-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-L-WATER-CARBON",
+      "package": "PP04 with PP01/PP05",
+      "proof_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Runoff, groundwater, inundation and sediment fluxes <-> river/wetland carbon, nutrients, redox and land-surface feedback.",
+      "geolean_source": "lean/GeoLean/Coupling",
+      "proof_prerequisites": [
+        "GL-W43-PIL01",
+        "GL-W44-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "L-WATER-CARBON-BIND"
+      ],
+      "scicert_request_prerequisites": [
+        "L-WATER-CARBON-MAP",
+        "PILOT-FLOODING-CHARTER",
+        "PILOT-CARBON-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-WATER-CARBON-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-L-EXTRACTION-WATER",
+      "package": "PP04 with PP01/PP05",
+      "proof_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Production/injection/excavation and dewatering -> pressure, subsidence, drainage/contaminant and carbon consequences; changing boundary conditions feed back to operations.",
+      "geolean_source": "lean/GeoLean/Coupling",
+      "proof_prerequisites": [
+        "GL-W43-PIL01",
+        "GL-W44-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "L-EXTRACTION-WATER-BIND"
+      ],
+      "scicert_request_prerequisites": [
+        "L-EXTRACTION-WATER-MAP",
+        "PILOT-OIL-CHARTER",
+        "PILOT-MINERALS-CHARTER",
+        "PILOT-FLOODING-CHARTER",
+        "PILOT-CARBON-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-EXTRACTION-WATER-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-L-REACTION-PROPERTIES",
+      "package": "PP04 with PP01/PP05",
+      "proof_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Thermal/chemical/mineral changes <-> porosity, permeability, strength and flow; stiffness and hysteresis transfer through the coupling contract.",
+      "geolean_source": "lean/GeoLean/Coupling",
+      "proof_prerequisites": [
+        "GL-W43-PIL01",
+        "GL-W44-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "L-REACTION-PROPERTIES-BIND"
+      ],
+      "scicert_request_prerequisites": [
+        "L-REACTION-PROPERTIES-MAP",
+        "PILOT-CARBON-CHARTER",
+        "PILOT-OIL-CHARTER",
+        "PILOT-MINERALS-CHARTER",
+        "PILOT-FLOODING-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-REACTION-PROPERTIES-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-L-FIRE-LAND-WATER-CARBON",
+      "package": "PP04 with PP01/PP05",
+      "proof_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Burned fuel/heat/emissions, vegetation/soil state and recovery -> atmosphere/carbon, runoff, sediment and nutrient forcing, with event-to-season support and feedback to fuels.",
+      "geolean_source": "lean/GeoLean/Coupling",
+      "proof_prerequisites": [
+        "GL-W43-PIL01",
+        "GL-W44-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "L-FIRE-LAND-WATER-CARBON-BIND"
+      ],
+      "scicert_request_prerequisites": [
+        "L-FIRE-LAND-WATER-CARBON-MAP",
+        "PILOT-WILDFIRE-CHARTER",
+        "PILOT-FLOODING-CHARTER",
+        "PILOT-RIVER_FORMATION-CHARTER",
+        "PILOT-CARBON-CHARTER",
+        "PILOT-HAB-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-FIRE-LAND-WATER-CARBON-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-L-RIVER-NUTRIENT-HAB",
+      "package": "PP04 with PP01/PP05",
+      "proof_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Evolving network and watershed delivery -> dissolved/particulate nutrient, sediment, freshwater and organic-carbon fluxes -> receiving-water circulation/light/species/toxins, including adopted sediment feedback.",
+      "geolean_source": "lean/GeoLean/Coupling",
+      "proof_prerequisites": [
+        "GL-W43-PIL01",
+        "GL-W44-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "L-RIVER-NUTRIENT-HAB-BIND"
+      ],
+      "scicert_request_prerequisites": [
+        "L-RIVER-NUTRIENT-HAB-MAP",
+        "PILOT-RIVER_FORMATION-CHARTER",
+        "PILOT-FLOODING-CHARTER",
+        "PILOT-CARBON-CHARTER",
+        "PILOT-HAB-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-RIVER-NUTRIENT-HAB-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-L-SOURCE-TO-RESERVOIR",
+      "package": "PP04 with PP01/PP05",
+      "proof_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Uncertain chronology, sediment/facies and organic burial -> reservoir/source rock, maturation/migration/trap history -> present reservoir geometry, fluids and uncertainty consumed by extraction.",
+      "geolean_source": "lean/GeoLean/Coupling",
+      "proof_prerequisites": [
+        "GL-W43-PIL01",
+        "GL-W44-PIL01"
+      ],
+      "scicert_checks": [],
+      "scicert_task_inputs": [
+        "L-SOURCE-TO-RESERVOIR-BIND"
+      ],
+      "scicert_request_prerequisites": [
+        "L-SOURCE-TO-RESERVOIR-MAP",
+        "PILOT-ONESTRATA-CHARTER",
+        "PILOT-RIVER_FORMATION-CHARTER",
+        "PILOT-CARBON-CHARTER",
+        "PILOT-RESERVOIR_FORMATION-CHARTER",
+        "PILOT-OIL-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-SOURCE-TO-RESERVOIR-INPUTS"
+      ]
+    },
+    {
+      "id": "GL-FORMAL-REVIEW",
+      "package": "PP09/PP10",
+      "proof_scope": "Assemble the exact formal inventory for release review and identify unproved obligations with remaining premises. Publish the source, imports, trust scope and named axioms for independent SciCert review.",
+      "geolean_source": "tests/lean/AxiomAudit.lean",
+      "proof_prerequisites": [
+        "GL-LIBRARY-RELEASE"
+      ],
+      "scicert_checks": [
+        "W54-A02"
+      ],
+      "scicert_task_inputs": []
+    }
+  ]
+}
