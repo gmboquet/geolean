@@ -1,0 +1,121 @@
+{
+  "schema": "geolean-local-formal-task/1",
+  "task": "GL-PILOT-MINERALS-R01-BIND-REQUEST",
+  "status": "OPEN",
+  "source": {
+    "path": "lean/GeoLean/Minerals/R01/WeightedGrade.lean",
+    "bytes": 26062,
+    "sha256": "sha256:c8a352f96e49c38c4f1cab605b9175ce0e11b810693126d09b6203b9005b4df8"
+  },
+  "scicert_method": {
+    "path": "examples/pilots/minerals/delivery/block_grade_r01.py",
+    "bytes": 7504,
+    "sha256": "sha256:301baf0a8aac992deddefd69698a38d2b750f77ae7f879cd5e3229e0b5a7c9ca",
+    "revision": "b49fc6abd02c87edb786e91de8ad76a7ef9f069b",
+    "declaration": "_weighted_extreme"
+  },
+  "scicert_request": {
+    "path": "release/pilot-runs/minerals/delivery/PROOF-REQUEST-PILOT-MINERALS-R01.json",
+    "bytes": 8004,
+    "sha256": "sha256:6069ab5090ac8e72a528e34759204b833a90a5fdd34702ff3752e111f594acef",
+    "revision": "a611b8290f28a5cc6d09642b16e1fcf9943826cb"
+  },
+  "replay_scope": {
+    "inputs": "A nonempty ordered list of block IDs with positive dry-mass interval lower endpoints and enclosed grades.",
+    "lower": "Sort ascending by lower grade, lower mass and upper mass. Begin with all lower masses. Add one upper-minus-lower dry-mass difference and its grade-weighted contribution at each step and keep the least exact quotient.",
+    "upper": "Sort descending by upper grade, lower mass and upper mass. Scan the same mass updates and keep the greatest exact quotient.",
+    "soundness": "For any realized mean, a sorted threshold cut lowers its signed residual by raising weights below the threshold and lowering weights above it. Apply the same argument to the negated upper grades. Each reported endpoint is realized by one of the enumerated cuts over the admitted mass and grade boxes.",
+    "numerics": "The generic proof covers ordered fields including the real values of enclosed observations. Rationals execute exact original endpoint arithmetic."
+  },
+  "development_control": {
+    "path": "tests/test_language_case_minerals.py",
+    "bytes": 23878,
+    "sha256": "sha256:bd6b61f639a4bab3f1067a6b631b392af25233a571df29fb0ecabef6cf7c4483",
+    "revision": "010f86d5c4e496ef59c3ee2a75a8bb562321b821",
+    "selector": "test_mineral_r01_clips_support_and_bounds_density_weighted_grade",
+    "classification": "MANUFACTURED_CONTROL_PROJECTION",
+    "clipped_volume_m3": [
+      "1/1",
+      "2/1"
+    ],
+    "mass_kg": [
+      [
+        "1000/1",
+        "2000/1"
+      ],
+      [
+        "1000/1",
+        "2000/1"
+      ]
+    ],
+    "grade": [
+      [
+        "1/10",
+        "1/5"
+      ],
+      [
+        "2/5",
+        "1/2"
+      ]
+    ],
+    "original_case_bounds": [
+      "1/5",
+      "2/5"
+    ],
+    "changed_left_grade": [
+      "0/1",
+      "0/1"
+    ],
+    "changed_case_bounds": [
+      "2/15",
+      "1/3"
+    ],
+    "adverse_uniform_upper_grade": "Both all-low and all-high masses give 7/20. The actual mixed-prefix maximum is 2/5, outside a bound restricted to those two uniform choices."
+  },
+  "validation": {
+    "status": "SIX_NAMED_DECLARATIONS_CHECKED",
+    "lean_version": "4.24.0",
+    "lean_compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "platform": "Darwin arm64",
+    "command": "lean -M 3072 -s 12288 --root=lean -o <isolated objects>/GeoLean/Minerals/R01/WeightedGrade.olean lean/GeoLean/Minerals/R01/WeightedGrade.lean",
+    "named_axioms": {
+      "GeoLean.Minerals.R01.WeightedGrade.prefixMeans_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.compute_encloses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.compute_attained": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.manufactured_control_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.changed_facies_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Minerals.R01.WeightedGrade.uniform_endpoints_do_not_enclose": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "targeted_evaluation": "Both manufactured controls evaluated the imported compute definition on their exact rational mass and grade columns."
+  },
+  "remaining_application_premises": [
+    "Complete the original SciCert layout, volume and dry-mass proof connection and bind the exact producer report to these weighted rows.",
+    "Retain adopted original density, block-support and assay evidence and an installed producer witness for consumption.",
+    "Verify the exact current upstream role scopes: GL-W38-PIL01-HANDOFF, GL-W48-PIL01-HANDOFF and GL-W51-PIL01-HANDOFF.",
+    "Physical measurement coverage, independent assay, resource estimation and release qualification remain separate."
+  ]
+}
