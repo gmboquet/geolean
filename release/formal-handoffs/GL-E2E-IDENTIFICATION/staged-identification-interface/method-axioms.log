@@ -1,0 +1,23 @@
+'GeoLean.Historical.SharedStudyIdentification.possible_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.Historical.SharedStudyIdentification.witnessed_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.Historical.SharedStudyIdentification.decision_retains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.Historical.SharedStudyIdentification.decision_point_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.Historical.SharedStudyIdentification.checkFitted_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.Historical.SharedStudyIdentification.mismatched_originals_refused' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.Historical.SharedStudyIdentification.invalid_identification_refused' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.Historical.SharedStudyIdentification.replay_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.Historical.SharedStudyIdentification.replayWithUpstreams_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
