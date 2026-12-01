@@ -1,0 +1,1675 @@
+{
+  "approved_linux_environment": {
+    "artifact_revision": "e3123d3a21695d845471cfe728f5b564afc36c39",
+    "bytes": 17378,
+    "completion_revision": "e3123d3a21695d845471cfe728f5b564afc36c39",
+    "path": "release/formal-handoffs/GL-ENV-LINUX/linux-environment-handoff.json",
+    "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794",
+    "task": "GL-ENV-LINUX-HANDOFF"
+  },
+  "candidate_revision": "62cbbda478323f949954ca35c4a78f85eb6b7d45",
+  "consumer_task": "GEOLEAN-IN-W43-PIL01",
+  "depends_on": [
+    {
+      "artifact_revision": "1a66ffc3a2dc3e5e65a6982a9d3d4eef3f13a45a",
+      "bytes": 29125,
+      "completion_revision": "1a66ffc3a2dc3e5e65a6982a9d3d4eef3f13a45a",
+      "path": "release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-audit.json",
+      "sha256": "sha256:3e2855a23042453d29c55cd0122a93091519c48a58349105ed87fe04f112d2b7",
+      "task": "GL-W43-PIL01-AUDIT"
+    },
+    {
+      "artifact_revision": "d43f0f696bc98a614d0e8b69e78de03c1106ff26",
+      "bytes": 17902,
+      "completion_revision": "d43f0f696bc98a614d0e8b69e78de03c1106ff26",
+      "path": "release/formal-handoffs/GL-W41-A01/linux-requested-solver-handoff.json",
+      "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a",
+      "task": "GL-W41-A01-HANDOFF"
+    },
+    {
+      "artifact_revision": "c2557dc2527f8961b64ea9e1d3b874c3604b9156",
+      "bytes": 278628,
+      "completion_revision": "c2557dc2527f8961b64ea9e1d3b874c3604b9156",
+      "path": "release/formal-handoffs/GL-W42-A03/linux-refinement-qoi-handoff.json",
+      "sha256": "sha256:d9152acb097d8567aa0157333e0da005f5a60d849c0bb63bcad2fe198df4942f",
+      "task": "GL-W42-A03-HANDOFF"
+    }
+  ],
+  "formal_scope": [
+    "Every finite admitted bidirectional history preserves both settled stocks plus exact in-flight cargo. The event checks enforce matching route identity, direction, positive lag, ordered clock, available stock, once-only original dispatch and receipt, and the full independently selected closing report.",
+    "The original clock closes inclusively at 10 with source 12, reservoir 1 and outstanding exact outward pulse 3 due at 12. Exact total 16 survives all seven chronological events; outward settlement enables the later return of 6.",
+    "All twelve original typed controls replay. Omitting the sole original outstanding pulse while preserving both settled stocks, claimed in-flight amount, claimed total, clock and dispatch identities yields reportMismatch."
+  ],
+  "format": "geolean-w43-two-reservoir-transit-handoff/1",
+  "native_replay": {
+    "actual_result": {
+      "byte_exact_measured_modules": 4816,
+      "candidate_revision": "62cbbda478323f949954ca35c4a78f85eb6b7d45",
+      "environment": {
+        "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+        "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+        "machine": "aarch64",
+        "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+        "offline": {
+          "interfaces": [
+            "lo"
+          ],
+          "namespace": "net:[4026532470]",
+          "route_tables": {
+            "-4": "",
+            "-6": ""
+          }
+        },
+        "system": "Linux"
+      },
+      "format": "geolean-w43-two-reservoir-transit-linux-replay/1",
+      "historical_archive": {
+        "bytes": 1216712,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-native-evidence.tar.gz",
+        "sha256": "sha256:a8f6633e89cf47aab7cb2f219d943109c78b111df575ee2f0bb04d3bcd2ed9af"
+      },
+      "historical_fixture_pair": {
+        "paired_history": {
+          "negative": {
+            "named_axioms": {
+              "GeoLean.TwoReservoirTransitFixture.complete_bidirectional_original_report_accepted": {
+                "axioms": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ],
+                "passed": true,
+                "printed": true
+              },
+              "GeoLean.TwoReservoirTransitFixture.forward_arrival_funds_the_later_larger_return": {
+                "axioms": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ],
+                "passed": true,
+                "printed": true
+              },
+              "GeoLean.TwoReservoirTransitFixture.report_future_pulse_retains_exact_dispatch_and_due_date": {
+                "axioms": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ],
+                "passed": true,
+                "printed": true
+              },
+              "GeoLean.TwoReservoirTransitFixture.report_mass_conserved_with_future_cargo": {
+                "axioms": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ],
+                "passed": true,
+                "printed": true
+              }
+            },
+            "object": {
+              "bytes": 173648,
+              "path": "output/historical-negative.olean",
+              "sha256": "sha256:f18a7609cb8ad3b1c9a8d1efe6033395a97eb40b2cf61c6844ab0a9ca3bd0ed5"
+            },
+            "run": {
+              "command": [
+                "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+                "-j",
+                "1",
+                "--tstack=65536",
+                "-M",
+                "3072",
+                "--root=/var/tmp/geolean-w43-pil01.5uYWSOMj/historical-negative",
+                "-o",
+                "/var/tmp/geolean-w43-pil01.5uYWSOMj/output/historical-negative.olean",
+                "/var/tmp/geolean-w43-pil01.5uYWSOMj/historical-negative/tests/lean/accept/TwoReservoirTransit.lean"
+              ],
+              "cwd": "source",
+              "exit_code": 0,
+              "log": {
+                "bytes": 582,
+                "path": "output/historical-negative.log",
+                "sha256": "sha256:cabdab544f32609d82dcd1b58a34f9b84bd727a41363b8a73248752aaa5880b2"
+              }
+            },
+            "runtime_evidence": {
+              "checked_original": {
+                "clock_moved_backwards": {
+                  "checked_expression": "withEvents [.dispatch outward, .dispatch {earlyReturn with dispatch := 0, arrival := 1}] ==\n  some .backwardsClock",
+                  "checked_expression_sha256": "sha256:ce7bc6063524ada23042a95f303ffaf2919428732e752c246c7684baf1a4d58e",
+                  "observed_typed_result": "backwardsClock"
+                },
+                "event_past_earlier_close": {
+                  "checked_expression": "(let early := {selected with finish := 8}\n  reason early early limit {report with time := 8}) == some .eventAfterClosing",
+                  "checked_expression_sha256": "sha256:e896b97322d1a65e15f82700dd20ad720900035d5f56e507b5b79e9c74bdb060",
+                  "observed_typed_result": "eventAfterClosing"
+                },
+                "foreign_opening_binding": {
+                  "checked_expression": "reason selected {selected with openingSource := \u27e8\"foreign-opening\", 15\u27e9} limit report ==\n  some .originalsMismatch",
+                  "checked_expression_sha256": "sha256:c68dabea0af852f9cf7ad8b7dcb2e63a090b3ff8cdf332f664b2beb7078eae69",
+                  "observed_typed_result": "originalsMismatch"
+                },
+                "larger_return_before_inbound_stock": {
+                  "checked_expression": "withEvents (selected.events.take 3 ++ [.dispatch {stockReturn with dispatch := 7 / 2, arrival := 9 / 2}]) ==\n  some .insufficientStock",
+                  "checked_expression_sha256": "sha256:6ecd09cd8d0678ca524c46ff2d33fd4a0c66f0dfb48e5c3014310f50bb9d0741",
+                  "observed_typed_result": "insufficientStock"
+                },
+                "receipt_with_changed_amount": {
+                  "checked_expression": "withEvents (selected.events.take 3 ++ [.receipt {outward with amount := 4}]) ==\n  some .unmatchedReceipt",
+                  "checked_expression_sha256": "sha256:8c2ca4b063ab5f7e7d959cc2677c5012987b3dde432bf37d0582aabc7f52cd5b",
+                  "observed_typed_result": "unmatchedReceipt"
+                },
+                "report_omits_exact_in_flight_cargo": {
+                  "checked_expression": "reason selected selected limit {report with outstanding := []} == some .reportMismatch",
+                  "checked_expression_sha256": "sha256:fa259ee233d1552858885d1b1a96f93d20ba3ded1d9840ff07979aadecec9169",
+                  "observed_typed_result": "reportMismatch"
+                },
+                "reuse_of_already_settled_dispatch": {
+                  "checked_expression": "withEvents (selected.events.take 6 ++ [.dispatch {future with original := outward.original}]) ==\n  some .duplicateDispatch",
+                  "checked_expression_sha256": "sha256:2941f4dab5750e0b13a402a44ebd24c408dae2d46d15d9eea753b5b08823866d",
+                  "observed_typed_result": "duplicateDispatch"
+                },
+                "selected_event_limit_six": {
+                  "checked_expression": "reason selected selected 6 report == some .openingOrHorizonRejected",
+                  "checked_expression_sha256": "sha256:f43001ca589c7edd39e2cb282fa05238b389085f228d1f4bcad8ff27d963a5c2",
+                  "observed_typed_result": "openingOrHorizonRejected"
+                },
+                "swapped_original_route": {
+                  "checked_expression": "withEvents [.dispatch {outward with route := reverseRoute}] == some .pulseNotAdmitted",
+                  "checked_expression_sha256": "sha256:2942481ae3d9101150de13ad8dbc33c255f54c75cdc4baac582b00d56d6cab2a",
+                  "observed_typed_result": "pulseNotAdmitted"
+                },
+                "unsettled_earlier_due_receipt": {
+                  "checked_expression": "withEvents [.dispatch outward, .dispatch earlyReturn, .receipt outward] ==\n  some .overdueReceipt",
+                  "checked_expression_sha256": "sha256:a1dc88122b9ff177a48281931b2afd58ec04c1322cc168a02e983f99970040db",
+                  "observed_typed_result": "overdueReceipt"
+                },
+                "unsettled_receipt_exactly_due_at_close": {
+                  "checked_expression": "(let exactlyDue := {selected with finish := 12}\n  reason exactlyDue exactlyDue limit {report with time := 12}) == some .unsettledAtOrBeforeClosing",
+                  "checked_expression_sha256": "sha256:f59187b97cd3b81b43e3e20bbcabf12ba77e704ddc4433dba5576ade1866ede9",
+                  "observed_typed_result": "unsettledAtOrBeforeClosing"
+                },
+                "wrong_arrival_lag": {
+                  "checked_expression": "withEvents [.dispatch {outward with arrival := 3}] == some .pulseNotAdmitted",
+                  "checked_expression_sha256": "sha256:49ea196e105065924655f0646fc36d1032c4cfcd9c349d6ac315c762d5ded20e",
+                  "observed_typed_result": "pulseNotAdmitted"
+                }
+              },
+              "object": {
+                "bytes": 173720,
+                "path": "output/TwoReservoirTransitNegativeRuntime.olean",
+                "sha256": "sha256:9909e1c3fff0b5366b058d3a32897314b5a707be0ccb1e8ce05a7961b93c6a39"
+              },
+              "run": {
+                "command": [
+                  "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+                  "-j",
+                  "1",
+                  "--tstack=65536",
+                  "-M",
+                  "3072",
+                  "--root=/var/tmp/geolean-w43-pil01.5uYWSOMj/historical-negative",
+                  "-o",
+                  "/var/tmp/geolean-w43-pil01.5uYWSOMj/output/TwoReservoirTransitNegativeRuntime.olean",
+                  "/var/tmp/geolean-w43-pil01.5uYWSOMj/historical-negative/tests/lean/accept/TwoReservoirTransitNegativeRuntime.lean"
+                ],
+                "cwd": "source",
+                "exit_code": 0,
+                "log": {
+                  "bytes": 642,
+                  "path": "output/historical-negative-runtime.log",
+                  "sha256": "sha256:4f03654b326747ab3c0fc69b453d2b57f065a28010c90b7f898e08d962e8eac6"
+                }
+              },
+              "source": {
+                "bytes": 5947,
+                "path": "historical-negative/tests/lean/accept/TwoReservoirTransitNegativeRuntime.lean",
+                "sha256": "sha256:7b9712ae8d8ad222a67f1d50f446230425f80c154166b36d78ee2f5959e3fef2"
+              }
+            },
+            "source": {
+              "bytes": 4592,
+              "path": "historical-negative/tests/lean/accept/TwoReservoirTransit.lean",
+              "sha256": "sha256:cf3e98f11ec7008d4e4d21bc34229ae64d2e873584c5d2b563f38920370a5402"
+            }
+          },
+          "positive": {
+            "named_axioms": {
+              "GeoLean.TwoReservoirTransitFixture.complete_bidirectional_original_report_accepted": {
+                "axioms": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ],
+                "passed": true,
+                "printed": true
+              },
+              "GeoLean.TwoReservoirTransitFixture.forward_arrival_funds_the_later_larger_return": {
+                "axioms": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ],
+                "passed": true,
+                "printed": true
+              },
+              "GeoLean.TwoReservoirTransitFixture.report_future_pulse_retains_exact_dispatch_and_due_date": {
+                "axioms": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ],
+                "passed": true,
+                "printed": true
+              },
+              "GeoLean.TwoReservoirTransitFixture.report_mass_conserved_with_future_cargo": {
+                "axioms": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ],
+                "passed": true,
+                "printed": true
+              }
+            },
+            "object": {
+              "bytes": 158752,
+              "path": "output/historical-positive.olean",
+              "sha256": "sha256:5fca9ec5ee26126a418089e7f38ce2b2aa29ea2788812fb75572954c043f4100"
+            },
+            "run": {
+              "command": [
+                "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+                "-j",
+                "1",
+                "--tstack=65536",
+                "-M",
+                "3072",
+                "--root=/var/tmp/geolean-w43-pil01.5uYWSOMj/historical-positive",
+                "-o",
+                "/var/tmp/geolean-w43-pil01.5uYWSOMj/output/historical-positive.olean",
+                "/var/tmp/geolean-w43-pil01.5uYWSOMj/historical-positive/tests/lean/accept/TwoReservoirTransit.lean"
+              ],
+              "cwd": "source",
+              "exit_code": 0,
+              "log": {
+                "bytes": 582,
+                "path": "output/historical-positive.log",
+                "sha256": "sha256:cabdab544f32609d82dcd1b58a34f9b84bd727a41363b8a73248752aaa5880b2"
+              }
+            },
+            "runtime_evidence": {
+              "checked_original": {
+                "accepted_complete_report": true,
+                "closing_in_flight_total": "3/1",
+                "closing_settled_stocks": {
+                  "reservoir": "1/1",
+                  "source": "12/1"
+                },
+                "closing_settled_total": "13/1",
+                "closing_time": "10/1",
+                "forward_lag": "3/1",
+                "future_single_outstanding": {
+                  "amount": "3/1",
+                  "dispatch": "9/1",
+                  "due": "12/1",
+                  "duplicate_dispatch_identities": false,
+                  "retained_dispatch_identity": true
+                },
+                "later_return_amount": "6/1",
+                "opening_and_closing_total": "16/1",
+                "opening_settled_stocks": {
+                  "reservoir": "4/1",
+                  "source": "12/1"
+                },
+                "reverse_lag": "1/1",
+                "settled_reservoir_after_first_return_then_outward_arrival_then_later_return_dispatch": [
+                  "2/1",
+                  "7/1",
+                  "1/1"
+                ]
+              },
+              "object": {
+                "bytes": 158824,
+                "path": "output/TwoReservoirTransitPositiveRuntime.olean",
+                "sha256": "sha256:7640798fb072d7b58053bd9504de70d0c117c5ebbba12dc7f2bf855b031b0997"
+              },
+              "run": {
+                "command": [
+                  "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+                  "-j",
+                  "1",
+                  "--tstack=65536",
+                  "-M",
+                  "3072",
+                  "--root=/var/tmp/geolean-w43-pil01.5uYWSOMj/historical-positive",
+                  "-o",
+                  "/var/tmp/geolean-w43-pil01.5uYWSOMj/output/TwoReservoirTransitPositiveRuntime.olean",
+                  "/var/tmp/geolean-w43-pil01.5uYWSOMj/historical-positive/tests/lean/accept/TwoReservoirTransitPositiveRuntime.lean"
+                ],
+                "cwd": "source",
+                "exit_code": 0,
+                "log": {
+                  "bytes": 602,
+                  "path": "output/historical-positive-runtime.log",
+                  "sha256": "sha256:4ba2e670dbea26b018cbbe29d52ab1895b44a85fcbe97c3a8df090bf357b6fc3"
+                }
+              },
+              "source": {
+                "bytes": 3555,
+                "path": "historical-positive/tests/lean/accept/TwoReservoirTransitPositiveRuntime.lean",
+                "sha256": "sha256:f42ede148fb060ff591ae1bad6ddd684553fc3a56ea2c9d42f9c2d26f87833db"
+              }
+            },
+            "source": {
+              "bytes": 2844,
+              "path": "historical-positive/tests/lean/accept/TwoReservoirTransit.lean",
+              "sha256": "sha256:e66cef8567811caeef178a68a35d8c2bab90196aa31d14b4825cf3960106c616"
+            }
+          }
+        },
+        "source_audit": {
+          "axioms": {
+            "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.preserves_due": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.receipt_consumes_identity": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.retains_lineage": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.preserves": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.retains_dispatch": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.Event.conserves": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.Event.preserves_nonnegative": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.Event.retains_dispatch": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.Inventory.deliver_conserves": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.Inventory.launch_conserves": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.Inventory.opening_valid": {
+              "axioms": [
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.Pulse.arrival_after_dispatch": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.Stocks.credit_exact": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.Dynamics.TwoReservoirTransit.Stocks.debit_exact": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "driver": {
+            "bytes": 1372,
+            "path": "source/.lake/w43-pil01/TwoReservoirTransitNamed.lean",
+            "sha256": "sha256:471ec9d7238cf9f23fa5bd5ec999cc48c0863130ac3380f687799286fd40e062"
+          },
+          "object": {
+            "bytes": 37552,
+            "path": "output/TwoReservoirTransitNamed.olean",
+            "sha256": "sha256:739e334b656961622624adb521913fecfa6aa8ef6d5673b4d67570fec4fd8289"
+          },
+          "run": {
+            "command": [
+              "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+              "-j",
+              "1",
+              "--tstack=65536",
+              "-M",
+              "3072",
+              "--root=/var/tmp/geolean-w43-pil01.5uYWSOMj/source",
+              "-o",
+              "/var/tmp/geolean-w43-pil01.5uYWSOMj/output/TwoReservoirTransitNamed.olean",
+              "/var/tmp/geolean-w43-pil01.5uYWSOMj/source/.lake/w43-pil01/TwoReservoirTransitNamed.lean"
+            ],
+            "cwd": "source",
+            "exit_code": 0,
+            "log": {
+              "bytes": 3157,
+              "path": "output/historical-source-audit.log",
+              "sha256": "sha256:63cdbb3d350179013827f0c57ce45d56ac8583066dbc940c338ce44769a37b70"
+            }
+          },
+          "statement": {
+            "module": {
+              "object_sha256": "sha256:708177f4693c743dfec9b58b5d4623e4db972ff92060f8a219a7af710318350e",
+              "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+              "source_sha256": "sha256:59828a0d314adecf3b7c26256c800d41e246459aa077c31bc3024291b85201e4"
+            },
+            "premises": "Verify finite bidirectional source-to-reservoir exchange with separately selected direction, original source, dispatch and arrival times, route lag, and exact mass. Explicitly charge in-flight stock; a delivery must consume the exact previous dispatch once. The complete horizon closes on the exact observed terminal stocks and outstanding pulses.",
+            "signature": "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.preserves {model : GeoLean.Dynamics.TwoReservoirTransit.Model}\n  {opening : GeoLean.Dynamics.TwoReservoirTransit.Inventory} {events : List GeoLean.Dynamics.TwoReservoirTransit.Event}\n  {terminal : GeoLean.Dynamics.TwoReservoirTransit.Inventory}\n  (history : GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory model opening events terminal)\n  (valid : opening.Valid) : terminal.total = opening.total \u2227 opening.time \u2264 terminal.time \u2227 terminal.Valid\nGeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody\n  {selected submitted : GeoLean.Dynamics.TwoReservoirTransit.Selection} {maximumEvents : \u2115}\n  {reported : GeoLean.Dynamics.TwoReservoirTransit.ClosingReport}\n  (ledger : GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger selected submitted maximumEvents reported) :\n  reported.time = selected.finish \u2227\n    reported.total = selected.initial.total \u2227\n      reported.stocks.Nonnegative \u2227\n        (List.map GeoLean.Dynamics.TwoReservoirTransit.Pulse.original reported.outstanding).Nodup \u2227\n          reported.dispatched.Nodup \u2227\n            \u2200 pulse \u2208 reported.outstanding,\n              selected.finish < pulse.arrival \u2227 pulse.original \u2208 reported.dispatched \u2227 0 \u2264 pulse.amount"
+          }
+        }
+      },
+      "historical_owner_build": {
+        "object": {
+          "bytes": 1415048,
+          "path": "output/two-reservoir-transit-owned.olean",
+          "sha256": "sha256:708177f4693c743dfec9b58b5d4623e4db972ff92060f8a219a7af710318350e"
+        },
+        "run": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "3072",
+            "--root=/var/tmp/geolean-w43-pil01.5uYWSOMj/source/lean",
+            "-o",
+            "/var/tmp/geolean-w43-pil01.5uYWSOMj/source/.lake/build/lib/lean/GeoLean/Dynamics/TwoReservoirTransit.olean",
+            "/var/tmp/geolean-w43-pil01.5uYWSOMj/source/lean/GeoLean/Dynamics/TwoReservoirTransit.lean"
+          ],
+          "cwd": "source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 1879,
+            "path": "output/two-reservoir-transit-build.log",
+            "sha256": "sha256:163186d35bd2d85d8b2c069e6c9d53ffdca532fb3bcbee3de0f2c46e0826d906"
+          }
+        },
+        "source": {
+          "bytes": 19197,
+          "path": "source/lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+          "sha256": "sha256:59828a0d314adecf3b7c26256c800d41e246459aa077c31bc3024291b85201e4"
+        }
+      },
+      "independent_stock_and_custody": {
+        "expected_negative": {
+          "guard": "reason selected selected limit {report with outstanding := []} == some .reportMismatch",
+          "independent_reason": "The dispatch of 3 at time 9 is due at time 12. Closing at time 10 leaves its exact original in flight. The report must retain that pulse even though the altered report still claims the conserved total of 16.",
+          "qualified_failure": "GeoLean.Dynamics.TwoReservoirTransit.Failure.reportMismatch"
+        },
+        "positive": {
+          "admitted": true,
+          "closing": {
+            "dispatch_identities_newest_first": [
+              "original-future",
+              "original-return-2",
+              "original-return-1",
+              "original-outward"
+            ],
+            "in_flight_total": 3,
+            "outstanding": {
+              "original-future": {
+                "amount": 3,
+                "arrival": 12,
+                "dispatch": 9,
+                "from": "source",
+                "to": "reservoir"
+              }
+            },
+            "settled_total": 13,
+            "stock": {
+              "reservoir": 1,
+              "source": 12
+            },
+            "time": 10,
+            "total": 16
+          },
+          "event_limit": 7,
+          "forward_lag": 3,
+          "independently_derived_trace": [
+            {
+              "event": "dispatch",
+              "in_flight": 5,
+              "pulse": "original-outward",
+              "stock": {
+                "reservoir": 4,
+                "source": 7
+              },
+              "time": 1
+            },
+            {
+              "event": "dispatch",
+              "in_flight": 7,
+              "pulse": "original-return-1",
+              "stock": {
+                "reservoir": 2,
+                "source": 7
+              },
+              "time": 2
+            },
+            {
+              "event": "arrival",
+              "in_flight": 5,
+              "pulse": "original-return-1",
+              "stock": {
+                "reservoir": 2,
+                "source": 9
+              },
+              "time": 3
+            },
+            {
+              "event": "arrival",
+              "in_flight": 0,
+              "pulse": "original-outward",
+              "stock": {
+                "reservoir": 7,
+                "source": 9
+              },
+              "time": 4
+            },
+            {
+              "event": "dispatch",
+              "in_flight": 6,
+              "pulse": "original-return-2",
+              "stock": {
+                "reservoir": 1,
+                "source": 9
+              },
+              "time": 5
+            },
+            {
+              "event": "arrival",
+              "in_flight": 0,
+              "pulse": "original-return-2",
+              "stock": {
+                "reservoir": 1,
+                "source": 15
+              },
+              "time": 6
+            },
+            {
+              "event": "dispatch",
+              "in_flight": 3,
+              "pulse": "original-future",
+              "stock": {
+                "reservoir": 1,
+                "source": 12
+              },
+              "time": 9
+            }
+          ],
+          "opening": {
+            "stock": {
+              "reservoir": 4,
+              "source": 12
+            },
+            "time": 0
+          },
+          "pulses": {
+            "original-future": {
+              "amount": 3,
+              "arrival": 12,
+              "dispatch": 9,
+              "from": "source",
+              "to": "reservoir"
+            },
+            "original-outward": {
+              "amount": 5,
+              "arrival": 4,
+              "dispatch": 1,
+              "from": "source",
+              "to": "reservoir"
+            },
+            "original-return-1": {
+              "amount": 2,
+              "arrival": 3,
+              "dispatch": 2,
+              "from": "reservoir",
+              "to": "source"
+            },
+            "original-return-2": {
+              "amount": 6,
+              "arrival": 6,
+              "dispatch": 5,
+              "from": "reservoir",
+              "to": "source"
+            }
+          },
+          "reverse_lag": 1
+        },
+        "single_changed_report_field": {
+          "field": "ClosingReport.outstanding",
+          "from": [
+            {
+              "amount": 3,
+              "arrival": 12,
+              "dispatch": 9,
+              "from": "source",
+              "original": "original-future",
+              "to": "reservoir"
+            }
+          ],
+          "to": [],
+          "unchanged": {
+            "close": 10,
+            "limit": 7,
+            "reported_dispatch_identities": [
+              "original-future",
+              "original-return-2",
+              "original-return-1",
+              "original-outward"
+            ],
+            "reported_in_flight_amount": 3,
+            "reported_total": 16,
+            "selected_and_submitted_requests": "The same approved fixture selection and all seven events are passed to CheckedLedger.check.",
+            "settled_stock": {
+              "reservoir": 1,
+              "source": 12
+            }
+          }
+        }
+      },
+      "published_upstream_compatibility": {
+        "exact_w41_shared_objects": {
+          "bytes": 540027,
+          "path": "output/shared-W41-original-solver-objects.json",
+          "sha256": "sha256:e8f3354db322b5b20792b9669252242865ed1217bfebd5067d87f27f1d82cfee"
+        },
+        "exact_w41_shared_objects_count": 4806,
+        "exact_w42_shared_module_count": 4815,
+        "exact_w42_shared_objects_and_sources": {
+          "bytes": 2527321,
+          "path": "output/shared-W42-original-refinement-imports.json",
+          "sha256": "sha256:d95eb5150288f16749d4c08b13264d51ac1888391584f9a7339582920e460567"
+        },
+        "exact_w42_shared_owned_roster": {
+          "GeoLean.FEM.CoerciveProblem": {
+            "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+            "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+            "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+          },
+          "GeoLean.Foundation.LaxMilgram": {
+            "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+            "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+            "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+          },
+          "GeoLean.General.PhysicalChart": {
+            "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+            "source": "lean/GeoLean/General/PhysicalChart.lean",
+            "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+          },
+          "GeoLean.General.ScientificTypes": {
+            "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+            "source": "lean/GeoLean/General/ScientificTypes.lean",
+            "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+          },
+          "GeoLean.Scientific.Dimensions": {
+            "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+            "source": "lean/GeoLean/Scientific/Dimensions.lean",
+            "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+          },
+          "GeoLean.Scientific.Measures": {
+            "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+            "source": "lean/GeoLean/Scientific/Measures.lean",
+            "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+          },
+          "GeoLean.Scientific.UnitScales": {
+            "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+            "source": "lean/GeoLean/Scientific/UnitScales.lean",
+            "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+          },
+          "GeoLean.Scientific.VariationalTransport": {
+            "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+            "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+            "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+          },
+          "GeoLean.Units": {
+            "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+            "source": "lean/GeoLean/Units.lean",
+            "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+          }
+        },
+        "published_refinement": {
+          "bytes": 278628,
+          "path": "input/w42-handoff.json",
+          "sha256": "sha256:d9152acb097d8567aa0157333e0da005f5a60d849c0bb63bcad2fe198df4942f"
+        },
+        "published_solver": {
+          "bytes": 17902,
+          "path": "input/w41-handoff.json",
+          "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a"
+        },
+        "separate_model_correspondence": [
+          "The upstream enclosure uses independently selected original operator, right-hand side and candidate, with positive admitted stability and an explicit algebraic radius. The finite transit fixture executes its own stock and custody accounting. Applying the W41 algebraic bound would require a separately selected matching original operator and admissible stability and residual bounds.",
+          "The upstream audit composes independently selected solver, refinement and same-law statistical terms under the admitted risk and field premises. The finite transit ledger verifies exact settled and outstanding amounts at the selected close. Composing this result with a W42 refinement model or probability law requires the original physical correspondence and the separate same-law premises."
+        ]
+      },
+      "remaining_application_premises": {
+        "clock_and_routes": "Independent original clock origin and inclusive horizon, directed source-to-reservoir and reservoir-to-source route identities and strictly positive lags.",
+        "custody": "Exact approved chronological source/pulse roster, original dispatch/due/delivery identities, directions, amounts, terminal report and any outstanding obligations.",
+        "formal_dependencies": "Fresh matching completed W41-A01 and W42-A03 handoffs and the exact adopted field evidence for the linked application.",
+        "independent_original_request": "Bind the exact installed checker/transport release and accepted original claim, context, openings, horizon, admitted pulse counts and exact report.",
+        "physical_inventory": "Original opening stocks, actual settled closing stocks, separate future in-flight stock, compatible reservoir geometry and matching unit evidence."
+      },
+      "resolved_declaration_origins": {
+        "modules": 4816,
+        "object": {
+          "bytes": 189216,
+          "path": "output/two-reservoir-transit-originsOrigin.olean",
+          "sha256": "sha256:fe80775d2b3d58c4211a9ebf2f0d8d4d82c77f80c5a362293659c47c14954f1a"
+        },
+        "resolved_imports": {
+          "bytes": 2527807,
+          "path": "output/two-reservoir-transit-origins-imports.json",
+          "sha256": "sha256:5954044390c61268b30b23d3aaa6ac0666e6157c08a518e9564b000a5a43f7b6"
+        },
+        "run": {
+          "command": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "3072",
+            "--root=/var/tmp/geolean-w43-pil01.5uYWSOMj/output",
+            "-o",
+            "/var/tmp/geolean-w43-pil01.5uYWSOMj/output/two-reservoir-transit-originsOrigin.olean",
+            "/var/tmp/geolean-w43-pil01.5uYWSOMj/output/two-reservoir-transit-originsOrigin.lean"
+          ],
+          "cwd": "source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 983083,
+            "path": "output/two-reservoir-transit-origins.log",
+            "sha256": "sha256:b6bdd7c9388a62f06782f0ae868ddc44319b8587b035c76eeca45a6df6307498"
+          }
+        },
+        "source": {
+          "bytes": 4276,
+          "path": "output/two-reservoir-transit-originsOrigin.lean",
+          "sha256": "sha256:861bcb0cbd0e7ee6787112c2b2319b63d988a0363e1f1c13b8730c13feb3cd83"
+        },
+        "statements": {
+          "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.preserves_due": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.preserves_due {model : GeoLean.Dynamics.TwoReservoirTransit.Model}\n  {inventory : GeoLean.Dynamics.TwoReservoirTransit.Inventory} {event : GeoLean.Dynamics.TwoReservoirTransit.Event}\n  (checked : GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent model inventory event) :\n  (event.effect inventory).NoOverdueAt (event.effect inventory).time",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.receipt_consumes_identity": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.receipt_consumes_identity\n  {model : GeoLean.Dynamics.TwoReservoirTransit.Model} {inventory : GeoLean.Dynamics.TwoReservoirTransit.Inventory}\n  {pulse : GeoLean.Dynamics.TwoReservoirTransit.Pulse}\n  (checked :\n    GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent model inventory\n      (GeoLean.Dynamics.TwoReservoirTransit.Event.receipt pulse))\n  (original : inventory.Lineage) :\n  pulse.original \u2209 List.map GeoLean.Dynamics.TwoReservoirTransit.Pulse.original (inventory.deliver pulse).unsettled",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.retains_lineage": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.retains_lineage {model : GeoLean.Dynamics.TwoReservoirTransit.Model}\n  {inventory : GeoLean.Dynamics.TwoReservoirTransit.Inventory} {event : GeoLean.Dynamics.TwoReservoirTransit.Event}\n  (checked : GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent model inventory event) (original : inventory.Lineage) :\n  (event.effect inventory).Lineage",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.preserves": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.preserves {model : GeoLean.Dynamics.TwoReservoirTransit.Model}\n  {opening : GeoLean.Dynamics.TwoReservoirTransit.Inventory} {events : List GeoLean.Dynamics.TwoReservoirTransit.Event}\n  {terminal : GeoLean.Dynamics.TwoReservoirTransit.Inventory}\n  (history : GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory model opening events terminal)\n  (valid : opening.Valid) : terminal.total = opening.total \u2227 opening.time \u2264 terminal.time \u2227 terminal.Valid",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.retains_dispatch": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.retains_dispatch\n  {model : GeoLean.Dynamics.TwoReservoirTransit.Model} {opening : GeoLean.Dynamics.TwoReservoirTransit.Inventory}\n  {events : List GeoLean.Dynamics.TwoReservoirTransit.Event} {terminal : GeoLean.Dynamics.TwoReservoirTransit.Inventory}\n  (history : GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory model opening events terminal)\n  {key : GeoLean.General.SourceIndex} (seen : key \u2208 opening.dispatched) : key \u2208 terminal.dispatched",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody\n  {selected submitted : GeoLean.Dynamics.TwoReservoirTransit.Selection} {maximumEvents : \u2115}\n  {reported : GeoLean.Dynamics.TwoReservoirTransit.ClosingReport}\n  (ledger : GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger selected submitted maximumEvents reported) :\n  reported.time = selected.finish \u2227\n    reported.total = selected.initial.total \u2227\n      reported.stocks.Nonnegative \u2227\n        (List.map GeoLean.Dynamics.TwoReservoirTransit.Pulse.original reported.outstanding).Nodup \u2227\n          reported.dispatched.Nodup \u2227\n            \u2200 pulse \u2208 reported.outstanding,\n              selected.finish < pulse.arrival \u2227 pulse.original \u2208 reported.dispatched \u2227 0 \u2264 pulse.amount",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.Event.conserves": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.Event.conserves {event : GeoLean.Dynamics.TwoReservoirTransit.Event}\n  {model : GeoLean.Dynamics.TwoReservoirTransit.Model} {inventory : GeoLean.Dynamics.TwoReservoirTransit.Inventory}\n  (admitted : event.Valid model inventory) : (event.effect inventory).total = inventory.total",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.Event.preserves_nonnegative": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.Event.preserves_nonnegative {event : GeoLean.Dynamics.TwoReservoirTransit.Event}\n  {model : GeoLean.Dynamics.TwoReservoirTransit.Model} {inventory : GeoLean.Dynamics.TwoReservoirTransit.Inventory}\n  (admitted : event.Valid model inventory) (valid : inventory.Nonnegative) : (event.effect inventory).Nonnegative",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.Event.retains_dispatch": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.Event.retains_dispatch (event : GeoLean.Dynamics.TwoReservoirTransit.Event)\n  {inventory : GeoLean.Dynamics.TwoReservoirTransit.Inventory} {key : GeoLean.General.SourceIndex}\n  (seen : key \u2208 inventory.dispatched) : key \u2208 (event.effect inventory).dispatched",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.Inventory.deliver_conserves": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.Inventory.deliver_conserves\n  (inventory : GeoLean.Dynamics.TwoReservoirTransit.Inventory) (pulse : GeoLean.Dynamics.TwoReservoirTransit.Pulse)\n  (outstanding : pulse \u2208 inventory.unsettled) : (inventory.deliver pulse).total = inventory.total",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.Inventory.launch_conserves": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.Inventory.launch_conserves\n  (inventory : GeoLean.Dynamics.TwoReservoirTransit.Inventory) (pulse : GeoLean.Dynamics.TwoReservoirTransit.Pulse) :\n  (inventory.launch pulse).total = inventory.total",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.Inventory.opening_valid": {
+            "axioms": {
+              "axioms": [
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.Inventory.opening_valid (time : \u211a)\n  {stocks : GeoLean.Dynamics.TwoReservoirTransit.Stocks} (nonnegative : stocks.Nonnegative) :\n  (GeoLean.Dynamics.TwoReservoirTransit.Inventory.opening time stocks).Valid",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.Pulse.arrival_after_dispatch": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.Pulse.arrival_after_dispatch {pulse : GeoLean.Dynamics.TwoReservoirTransit.Pulse}\n  {model : GeoLean.Dynamics.TwoReservoirTransit.Model} (valid : pulse.Valid model) : pulse.dispatch < pulse.arrival",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.Stocks.credit_exact": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.Stocks.credit_exact (stocks : GeoLean.Dynamics.TwoReservoirTransit.Stocks)\n  (direction : GeoLean.Dynamics.TwoReservoirTransit.Direction) (amount : \u211a) :\n  (stocks.credit direction amount).total = stocks.total + amount",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          },
+          "GeoLean.Dynamics.TwoReservoirTransit.Stocks.debit_exact": {
+            "axioms": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "kernel_statement": "GeoLean.Dynamics.TwoReservoirTransit.Stocks.debit_exact (stocks : GeoLean.Dynamics.TwoReservoirTransit.Stocks)\n  (direction : GeoLean.Dynamics.TwoReservoirTransit.Direction) (amount : \u211a) :\n  (stocks.debit direction amount).total = stocks.total - amount",
+            "origin": "GeoLean.Dynamics.TwoReservoirTransit"
+          }
+        }
+      },
+      "scicert_installed_qualification": false,
+      "versioned_input_contract": {
+        "selected_roles": [
+          "Independent directed route and positive lag for each direction",
+          "Time origin and inclusive closing horizon",
+          "Original opening stock and selected chronological event roster",
+          "Unique dispatch identity, due arrival and exact receipt amount",
+          "Observed terminal settled and future in-flight stock"
+        ],
+        "typed_subjects": [
+          "Selection",
+          "ClosingReport",
+          "CheckedLedger"
+        ],
+        "version": "geolean-two-reservoir-transit/1"
+      }
+    },
+    "archive": {
+      "bytes": 4556848,
+      "path": "release/formal-handoffs/GL-W43-PIL01/linux-two-reservoir-transit-evidence.tar.gz",
+      "sha256": "sha256:f5831671846019638ea2a48f13aa8c99c393b815cc837cd6c5d911fa72eee798"
+    },
+    "archive_members": {
+      "historical-negative/tests/lean/accept/TwoReservoirTransit.lean": {
+        "bytes": 4592,
+        "path": "historical-negative/tests/lean/accept/TwoReservoirTransit.lean",
+        "sha256": "sha256:cf3e98f11ec7008d4e4d21bc34229ae64d2e873584c5d2b563f38920370a5402"
+      },
+      "historical-negative/tests/lean/accept/TwoReservoirTransitNegativeRuntime.lean": {
+        "bytes": 5947,
+        "path": "historical-negative/tests/lean/accept/TwoReservoirTransitNegativeRuntime.lean",
+        "sha256": "sha256:7b9712ae8d8ad222a67f1d50f446230425f80c154166b36d78ee2f5959e3fef2"
+      },
+      "historical-positive/tests/lean/accept/TwoReservoirTransit.lean": {
+        "bytes": 2844,
+        "path": "historical-positive/tests/lean/accept/TwoReservoirTransit.lean",
+        "sha256": "sha256:e66cef8567811caeef178a68a35d8c2bab90196aa31d14b4825cf3960106c616"
+      },
+      "historical-positive/tests/lean/accept/TwoReservoirTransitPositiveRuntime.lean": {
+        "bytes": 3555,
+        "path": "historical-positive/tests/lean/accept/TwoReservoirTransitPositiveRuntime.lean",
+        "sha256": "sha256:f42ede148fb060ff591ae1bad6ddd684553fc3a56ea2c9d42f9c2d26f87833db"
+      },
+      "input/formal_helper.py": {
+        "bytes": 13674,
+        "path": "input/formal_helper.py",
+        "sha256": "sha256:d9e0a350acb26cb2e5c19b0ebe7a5b5d0b300ddfdaf56b57b3432d69a03674b8"
+      },
+      "input/linux-environment-handoff.json": {
+        "bytes": 17378,
+        "path": "input/linux-environment-handoff.json",
+        "sha256": "sha256:57d42727ab18400f37bc8dfa005dbe5f5ec4a79e90fa17f64d874c141364e794"
+      },
+      "input/source-revisions.txt": {
+        "bytes": 710,
+        "path": "input/source-revisions.txt",
+        "sha256": "sha256:9cd024bbd784f9a3d9a00053511a7d31a5f750f78f6966a46572675fc1f00734"
+      },
+      "input/w41-audit.json": {
+        "bytes": 25604,
+        "path": "input/w41-audit.json",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "input/w41-handoff.json": {
+        "bytes": 17902,
+        "path": "input/w41-handoff.json",
+        "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a"
+      },
+      "input/w41-linux-receipt.json": {
+        "bytes": 10103,
+        "path": "input/w41-linux-receipt.json",
+        "sha256": "sha256:f199e08840afdd0ff628014b0aa07e29c44c370bf623b5d7dd1a774aa8ddf9ee"
+      },
+      "input/w41-resolved-imports.json": {
+        "bytes": 2073162,
+        "path": "input/w41-resolved-imports.json",
+        "sha256": "sha256:7f53e1fae7598af76b84eecd6542b4500b251823b705cc046a59ec8116b48f91"
+      },
+      "input/w42-audit.json": {
+        "bytes": 27864,
+        "path": "input/w42-audit.json",
+        "sha256": "sha256:3c0d920219745b6b37041abcbed4d3b80d47211ef2206c2a793f30b9e95bd8aa"
+      },
+      "input/w42-baseline-imports.json": {
+        "bytes": 2627889,
+        "path": "input/w42-baseline-imports.json",
+        "sha256": "sha256:bcd901c3e3f61b9b4b59e8bec4917749c6993b2153d588c2f2508303bdabee2d"
+      },
+      "input/w42-handoff.json": {
+        "bytes": 278628,
+        "path": "input/w42-handoff.json",
+        "sha256": "sha256:d9152acb097d8567aa0157333e0da005f5a60d849c0bb63bcad2fe198df4942f"
+      },
+      "input/w42-replay-positive.json": {
+        "bytes": 17274,
+        "path": "input/w42-replay-positive.json",
+        "sha256": "sha256:e99dbddc97ea31522c487b3e49c8b10a2b6bf71bf81c688a6eaf77ff26834a3c"
+      },
+      "launch.sh": {
+        "bytes": 382,
+        "path": "launch.sh",
+        "sha256": "sha256:dba5e20985ef53e401d7a9ea5298635c8fd711bfc6bd582ca58dd0f2548bed7d"
+      },
+      "output/TwoReservoirTransitNamed.olean": {
+        "bytes": 37552,
+        "path": "output/TwoReservoirTransitNamed.olean",
+        "sha256": "sha256:739e334b656961622624adb521913fecfa6aa8ef6d5673b4d67570fec4fd8289"
+      },
+      "output/TwoReservoirTransitNegativeRuntime.olean": {
+        "bytes": 173720,
+        "path": "output/TwoReservoirTransitNegativeRuntime.olean",
+        "sha256": "sha256:9909e1c3fff0b5366b058d3a32897314b5a707be0ccb1e8ce05a7961b93c6a39"
+      },
+      "output/TwoReservoirTransitPositiveRuntime.olean": {
+        "bytes": 158824,
+        "path": "output/TwoReservoirTransitPositiveRuntime.olean",
+        "sha256": "sha256:7640798fb072d7b58053bd9504de70d0c117c5ebbba12dc7f2bf855b031b0997"
+      },
+      "output/historical-negative-runtime.log": {
+        "bytes": 642,
+        "path": "output/historical-negative-runtime.log",
+        "sha256": "sha256:4f03654b326747ab3c0fc69b453d2b57f065a28010c90b7f898e08d962e8eac6"
+      },
+      "output/historical-negative.log": {
+        "bytes": 582,
+        "path": "output/historical-negative.log",
+        "sha256": "sha256:cabdab544f32609d82dcd1b58a34f9b84bd727a41363b8a73248752aaa5880b2"
+      },
+      "output/historical-negative.olean": {
+        "bytes": 173648,
+        "path": "output/historical-negative.olean",
+        "sha256": "sha256:f18a7609cb8ad3b1c9a8d1efe6033395a97eb40b2cf61c6844ab0a9ca3bd0ed5"
+      },
+      "output/historical-positive-runtime.log": {
+        "bytes": 602,
+        "path": "output/historical-positive-runtime.log",
+        "sha256": "sha256:4ba2e670dbea26b018cbbe29d52ab1895b44a85fcbe97c3a8df090bf357b6fc3"
+      },
+      "output/historical-positive.log": {
+        "bytes": 582,
+        "path": "output/historical-positive.log",
+        "sha256": "sha256:cabdab544f32609d82dcd1b58a34f9b84bd727a41363b8a73248752aaa5880b2"
+      },
+      "output/historical-positive.olean": {
+        "bytes": 158752,
+        "path": "output/historical-positive.olean",
+        "sha256": "sha256:5fca9ec5ee26126a418089e7f38ce2b2aa29ea2788812fb75572954c043f4100"
+      },
+      "output/historical-source-audit.log": {
+        "bytes": 3157,
+        "path": "output/historical-source-audit.log",
+        "sha256": "sha256:63cdbb3d350179013827f0c57ce45d56ac8583066dbc940c338ce44769a37b70"
+      },
+      "output/receipt.json": {
+        "bytes": 46043,
+        "path": "output/receipt.json",
+        "sha256": "sha256:b226635bde342ca58ab7f27db8fc23e28950fdf07f5570ca3af0a7a07d1bd64a"
+      },
+      "output/shared-W41-original-solver-objects.json": {
+        "bytes": 540027,
+        "path": "output/shared-W41-original-solver-objects.json",
+        "sha256": "sha256:e8f3354db322b5b20792b9669252242865ed1217bfebd5067d87f27f1d82cfee"
+      },
+      "output/shared-W42-original-refinement-imports.json": {
+        "bytes": 2527321,
+        "path": "output/shared-W42-original-refinement-imports.json",
+        "sha256": "sha256:d95eb5150288f16749d4c08b13264d51ac1888391584f9a7339582920e460567"
+      },
+      "output/two-reservoir-transit-build.log": {
+        "bytes": 1879,
+        "path": "output/two-reservoir-transit-build.log",
+        "sha256": "sha256:163186d35bd2d85d8b2c069e6c9d53ffdca532fb3bcbee3de0f2c46e0826d906"
+      },
+      "output/two-reservoir-transit-origins-imports.json": {
+        "bytes": 2527807,
+        "path": "output/two-reservoir-transit-origins-imports.json",
+        "sha256": "sha256:5954044390c61268b30b23d3aaa6ac0666e6157c08a518e9564b000a5a43f7b6"
+      },
+      "output/two-reservoir-transit-origins.log": {
+        "bytes": 983083,
+        "path": "output/two-reservoir-transit-origins.log",
+        "sha256": "sha256:b6bdd7c9388a62f06782f0ae868ddc44319b8587b035c76eeca45a6df6307498"
+      },
+      "output/two-reservoir-transit-originsOrigin.lean": {
+        "bytes": 4276,
+        "path": "output/two-reservoir-transit-originsOrigin.lean",
+        "sha256": "sha256:861bcb0cbd0e7ee6787112c2b2319b63d988a0363e1f1c13b8730c13feb3cd83"
+      },
+      "output/two-reservoir-transit-originsOrigin.olean": {
+        "bytes": 189216,
+        "path": "output/two-reservoir-transit-originsOrigin.olean",
+        "sha256": "sha256:fe80775d2b3d58c4211a9ebf2f0d8d4d82c77f80c5a362293659c47c14954f1a"
+      },
+      "output/two-reservoir-transit-owned.olean": {
+        "bytes": 1415048,
+        "path": "output/two-reservoir-transit-owned.olean",
+        "sha256": "sha256:708177f4693c743dfec9b58b5d4623e4db972ff92060f8a219a7af710318350e"
+      },
+      "publish.py": {
+        "bytes": 12524,
+        "path": "publish.py",
+        "sha256": "sha256:c9b01de65b3ddcabd6f79237d268546b841876da5e1f07c824e9983f6c388ca7"
+      },
+      "replay.py": {
+        "bytes": 25629,
+        "path": "replay.py",
+        "sha256": "sha256:46249d1c36950a3bcfb1966fbf3dd8fbcfa07bba949557ac13d5c5a99812f737"
+      },
+      "source/.lake/w43-pil01/TwoReservoirTransitNamed.lean": {
+        "bytes": 1372,
+        "path": "source/.lake/w43-pil01/TwoReservoirTransitNamed.lean",
+        "sha256": "sha256:471ec9d7238cf9f23fa5bd5ec999cc48c0863130ac3380f687799286fd40e062"
+      },
+      "source/geolean/core/codec.py": {
+        "bytes": 3420,
+        "path": "source/geolean/core/codec.py",
+        "sha256": "sha256:f6e682bdecaf59ffcf6759a1ec14b136779d22b30ca6910d115053bd2c63b3d3"
+      },
+      "source/geolean/core/lean_audit.py": {
+        "bytes": 1044,
+        "path": "source/geolean/core/lean_audit.py",
+        "sha256": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13"
+      },
+      "source/geolean/core/proof_environment.py": {
+        "bytes": 11893,
+        "path": "source/geolean/core/proof_environment.py",
+        "sha256": "sha256:ce64a76dc05e5e5fcec53b7e374f3384e9009e899d4b7e9e6f79afa189dd5b30"
+      },
+      "source/lake-manifest.json": {
+        "bytes": 3530,
+        "path": "source/lake-manifest.json",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "source/lakefile.toml": {
+        "bytes": 407,
+        "path": "source/lakefile.toml",
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "source/lean-toolchain": {
+        "bytes": 25,
+        "path": "source/lean-toolchain",
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      },
+      "source/lean/GeoLean/Dynamics/TwoReservoirTransit.lean": {
+        "bytes": 19197,
+        "path": "source/lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+        "sha256": "sha256:59828a0d314adecf3b7c26256c800d41e246459aa077c31bc3024291b85201e4"
+      },
+      "source/lean/GeoLean/FEM/CoerciveProblem.lean": {
+        "bytes": 7836,
+        "path": "source/lean/GeoLean/FEM/CoerciveProblem.lean",
+        "sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      },
+      "source/lean/GeoLean/Foundation/LaxMilgram.lean": {
+        "bytes": 6008,
+        "path": "source/lean/GeoLean/Foundation/LaxMilgram.lean",
+        "sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      },
+      "source/lean/GeoLean/General/PhysicalChart.lean": {
+        "bytes": 53358,
+        "path": "source/lean/GeoLean/General/PhysicalChart.lean",
+        "sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "source/lean/GeoLean/General/ScientificTypes.lean": {
+        "bytes": 86502,
+        "path": "source/lean/GeoLean/General/ScientificTypes.lean",
+        "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "source/lean/GeoLean/Scientific/Dimensions.lean": {
+        "bytes": 10627,
+        "path": "source/lean/GeoLean/Scientific/Dimensions.lean",
+        "sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      },
+      "source/lean/GeoLean/Scientific/Measures.lean": {
+        "bytes": 10305,
+        "path": "source/lean/GeoLean/Scientific/Measures.lean",
+        "sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      "source/lean/GeoLean/Scientific/UnitScales.lean": {
+        "bytes": 10613,
+        "path": "source/lean/GeoLean/Scientific/UnitScales.lean",
+        "sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      },
+      "source/lean/GeoLean/Scientific/VariationalTransport.lean": {
+        "bytes": 7415,
+        "path": "source/lean/GeoLean/Scientific/VariationalTransport.lean",
+        "sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      },
+      "source/lean/GeoLean/Units.lean": {
+        "bytes": 1351,
+        "path": "source/lean/GeoLean/Units.lean",
+        "sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-consumer-candidate.json": {
+        "bytes": 34171,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-consumer-candidate.json",
+        "sha256": "sha256:18b61762a145fb624dd91a5eb2b453f1b906da6ba0c7bb3b91038955585e64c3"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-negative-fixture.json": {
+        "bytes": 4033,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-negative-fixture.json",
+        "sha256": "sha256:9b54697d1c19db71c31d13dcad779dd3986ecb87a26aae0041830a2322b98269"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-positive-fixture.json": {
+        "bytes": 5413,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-positive-fixture.json",
+        "sha256": "sha256:d4f9ba96030a992648c828c6e4b2385013178f225372578cc5aff87223405c3e"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-proof-scope.json": {
+        "bytes": 4874,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-proof-scope.json",
+        "sha256": "sha256:3c40054461df4b7a0e2384214197b3f9d83b0a17b6b793107dd6c0bd46cb0707"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-transit-conservation-implementation.json": {
+        "bytes": 7755,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-transit-conservation-implementation.json",
+        "sha256": "sha256:57f36985b55f84e9e947a9a39d4704ca4e34bbcb2a837327f894058f66204e8f"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-audit.json": {
+        "bytes": 29125,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-audit.json",
+        "sha256": "sha256:3e2855a23042453d29c55cd0122a93091519c48a58349105ed87fe04f112d2b7"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-native-evidence.tar.gz": {
+        "bytes": 1216712,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-native-evidence.tar.gz",
+        "sha256": "sha256:a8f6633e89cf47aab7cb2f219d943109c78b111df575ee2f0bb04d3bcd2ed9af"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-ready.json": {
+        "bytes": 17801,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-ready.json",
+        "sha256": "sha256:510f3f7dba7b64eb2ef4c70240ec3170a338d1d1d1e646879ee4b80a4de2c29a"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-replay-negative.json": {
+        "bytes": 9889,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-replay-negative.json",
+        "sha256": "sha256:b97acc999b6a3681de61b728776ddf99e6bf2b144c40e4e11d1f6e0b2d5d8c28"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-replay-positive.json": {
+        "bytes": 28493,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit-replay-positive.json",
+        "sha256": "sha256:c57c6af658563e0a407dbb965a3e47ef78f8ffdf3d7606e66c2fadbc63ab4136"
+      },
+      "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit.json": {
+        "bytes": 17265,
+        "path": "source/release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit.json",
+        "sha256": "sha256:f85dbce5119fc617e4131aafee0375a13dd62c23b81a93286faf0ed6cdc629ec"
+      }
+    },
+    "receipt": {
+      "bytes": 46043,
+      "path": "output/receipt.json",
+      "sha256": "sha256:b226635bde342ca58ab7f27db8fc23e28950fdf07f5570ca3af0a7a07d1bd64a"
+    },
+    "unique_named_audits": 19
+  },
+  "original_fixture_contrast": {
+    "expected_negative": {
+      "guard": "reason selected selected limit {report with outstanding := []} == some .reportMismatch",
+      "independent_reason": "The dispatch of 3 at time 9 is due at time 12. Closing at time 10 leaves its exact original in flight. The report must retain that pulse even though the altered report still claims the conserved total of 16.",
+      "qualified_failure": "GeoLean.Dynamics.TwoReservoirTransit.Failure.reportMismatch"
+    },
+    "positive": {
+      "admitted": true,
+      "closing": {
+        "dispatch_identities_newest_first": [
+          "original-future",
+          "original-return-2",
+          "original-return-1",
+          "original-outward"
+        ],
+        "in_flight_total": 3,
+        "outstanding": {
+          "original-future": {
+            "amount": 3,
+            "arrival": 12,
+            "dispatch": 9,
+            "from": "source",
+            "to": "reservoir"
+          }
+        },
+        "settled_total": 13,
+        "stock": {
+          "reservoir": 1,
+          "source": 12
+        },
+        "time": 10,
+        "total": 16
+      },
+      "event_limit": 7,
+      "forward_lag": 3,
+      "independently_derived_trace": [
+        {
+          "event": "dispatch",
+          "in_flight": 5,
+          "pulse": "original-outward",
+          "stock": {
+            "reservoir": 4,
+            "source": 7
+          },
+          "time": 1
+        },
+        {
+          "event": "dispatch",
+          "in_flight": 7,
+          "pulse": "original-return-1",
+          "stock": {
+            "reservoir": 2,
+            "source": 7
+          },
+          "time": 2
+        },
+        {
+          "event": "arrival",
+          "in_flight": 5,
+          "pulse": "original-return-1",
+          "stock": {
+            "reservoir": 2,
+            "source": 9
+          },
+          "time": 3
+        },
+        {
+          "event": "arrival",
+          "in_flight": 0,
+          "pulse": "original-outward",
+          "stock": {
+            "reservoir": 7,
+            "source": 9
+          },
+          "time": 4
+        },
+        {
+          "event": "dispatch",
+          "in_flight": 6,
+          "pulse": "original-return-2",
+          "stock": {
+            "reservoir": 1,
+            "source": 9
+          },
+          "time": 5
+        },
+        {
+          "event": "arrival",
+          "in_flight": 0,
+          "pulse": "original-return-2",
+          "stock": {
+            "reservoir": 1,
+            "source": 15
+          },
+          "time": 6
+        },
+        {
+          "event": "dispatch",
+          "in_flight": 3,
+          "pulse": "original-future",
+          "stock": {
+            "reservoir": 1,
+            "source": 12
+          },
+          "time": 9
+        }
+      ],
+      "opening": {
+        "stock": {
+          "reservoir": 4,
+          "source": 12
+        },
+        "time": 0
+      },
+      "pulses": {
+        "original-future": {
+          "amount": 3,
+          "arrival": 12,
+          "dispatch": 9,
+          "from": "source",
+          "to": "reservoir"
+        },
+        "original-outward": {
+          "amount": 5,
+          "arrival": 4,
+          "dispatch": 1,
+          "from": "source",
+          "to": "reservoir"
+        },
+        "original-return-1": {
+          "amount": 2,
+          "arrival": 3,
+          "dispatch": 2,
+          "from": "reservoir",
+          "to": "source"
+        },
+        "original-return-2": {
+          "amount": 6,
+          "arrival": 6,
+          "dispatch": 5,
+          "from": "reservoir",
+          "to": "source"
+        }
+      },
+      "reverse_lag": 1
+    },
+    "single_changed_report_field": {
+      "field": "ClosingReport.outstanding",
+      "from": [
+        {
+          "amount": 3,
+          "arrival": 12,
+          "dispatch": 9,
+          "from": "source",
+          "original": "original-future",
+          "to": "reservoir"
+        }
+      ],
+      "to": [],
+      "unchanged": {
+        "close": 10,
+        "limit": 7,
+        "reported_dispatch_identities": [
+          "original-future",
+          "original-return-2",
+          "original-return-1",
+          "original-outward"
+        ],
+        "reported_in_flight_amount": 3,
+        "reported_total": 16,
+        "selected_and_submitted_requests": "The same approved fixture selection and all seven events are passed to CheckedLedger.check.",
+        "settled_stock": {
+          "reservoir": 1,
+          "source": 12
+        }
+      }
+    }
+  },
+  "original_kernel_propositions": {
+    "module": {
+      "object_sha256": "sha256:708177f4693c743dfec9b58b5d4623e4db972ff92060f8a219a7af710318350e",
+      "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+      "source_sha256": "sha256:59828a0d314adecf3b7c26256c800d41e246459aa077c31bc3024291b85201e4"
+    },
+    "premises": "Verify finite bidirectional source-to-reservoir exchange with separately selected direction, original source, dispatch and arrival times, route lag, and exact mass. Explicitly charge in-flight stock; a delivery must consume the exact previous dispatch once. The complete horizon closes on the exact observed terminal stocks and outstanding pulses.",
+    "signature": "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.preserves {model : GeoLean.Dynamics.TwoReservoirTransit.Model}\n  {opening : GeoLean.Dynamics.TwoReservoirTransit.Inventory} {events : List GeoLean.Dynamics.TwoReservoirTransit.Event}\n  {terminal : GeoLean.Dynamics.TwoReservoirTransit.Inventory}\n  (history : GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory model opening events terminal)\n  (valid : opening.Valid) : terminal.total = opening.total \u2227 opening.time \u2264 terminal.time \u2227 terminal.Valid\nGeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody\n  {selected submitted : GeoLean.Dynamics.TwoReservoirTransit.Selection} {maximumEvents : \u2115}\n  {reported : GeoLean.Dynamics.TwoReservoirTransit.ClosingReport}\n  (ledger : GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger selected submitted maximumEvents reported) :\n  reported.time = selected.finish \u2227\n    reported.total = selected.initial.total \u2227\n      reported.stocks.Nonnegative \u2227\n        (List.map GeoLean.Dynamics.TwoReservoirTransit.Pulse.original reported.outstanding).Nodup \u2227\n          reported.dispatched.Nodup \u2227\n            \u2200 pulse \u2208 reported.outstanding,\n              selected.finish < pulse.arrival \u2227 pulse.original \u2208 reported.dispatched \u2227 0 \u2264 pulse.amount"
+  },
+  "remaining_application_premises": [
+    "An independent deployment must select its exact installed checker and transport candidate, operator, original clock and inclusive period, admitted route identities/lags and pulse roster, settled and in-flight observations, and matching reservoir geometry/units.",
+    "Independent original operator custody, actual transport field observations, and installed consumer replay remain application premises.",
+    "Continuum movement, uncertain lags, broader coupled pathways, reactions and long-horizon transport require independently validated evidence.",
+    "The upstream enclosure uses independently selected original operator, right-hand side and candidate, with positive admitted stability and an explicit algebraic radius. The finite transit fixture executes its own stock and custody accounting. Applying the W41 algebraic bound would require a separately selected matching original operator and admissible stability and residual bounds.",
+    "The upstream audit composes independently selected solver, refinement and same-law statistical terms under the admitted risk and field premises. The finite transit ledger verifies exact settled and outstanding amounts at the selected close. Composing this result with a W42 refinement model or probability law requires the original physical correspondence and the separate same-law premises."
+  ],
+  "scoped_preparations": [
+    {
+      "artifact_revision": "bce2bdcfbbcf13d24351d0a520c322e471009ea5",
+      "bytes": 4874,
+      "completion_revision": "bce2bdcfbbcf13d24351d0a520c322e471009ea5",
+      "path": "release/formal-handoffs/GL-W43-PIL01/local-proof-scope.json",
+      "sha256": "sha256:3c40054461df4b7a0e2384214197b3f9d83b0a17b6b793107dd6c0bd46cb0707",
+      "task": "GL-W43-PIL01-SCOPE"
+    },
+    {
+      "artifact_revision": "6c05df323d7c7acc844db652b8bb8d9f5f7a170c",
+      "bytes": 5413,
+      "completion_revision": "6c05df323d7c7acc844db652b8bb8d9f5f7a170c",
+      "path": "release/formal-handoffs/GL-W43-PIL01/local-positive-fixture.json",
+      "sha256": "sha256:d4f9ba96030a992648c828c6e4b2385013178f225372578cc5aff87223405c3e",
+      "task": "GL-W43-PIL01-FIXTURE-POSITIVE"
+    },
+    {
+      "artifact_revision": "9c17cde3d1c29c68968d05a45cff5b753f18e0ed",
+      "bytes": 4033,
+      "completion_revision": "9c17cde3d1c29c68968d05a45cff5b753f18e0ed",
+      "path": "release/formal-handoffs/GL-W43-PIL01/local-negative-fixture.json",
+      "sha256": "sha256:9b54697d1c19db71c31d13dcad779dd3986ecb87a26aae0041830a2322b98269",
+      "task": "GL-W43-PIL01-FIXTURE-NEGATIVE"
+    }
+  ],
+  "selected_obligation": "Verify finite source-to-reservoir and reverse pulse settlement at a selected closing time. The accepted ledger conserves the sum of both settled reservoir stocks and in-flight stock. Each outstanding pulse is nonnegative, refers to a unique prior dispatch and falls due after closing.",
+  "status": "published_scoped_linux",
+  "task": "GL-W43-PIL01-HANDOFF",
+  "versioned_input_contract": {
+    "selected_roles": [
+      "Independent directed route and positive lag for each direction",
+      "Time origin and inclusive closing horizon",
+      "Original opening stock and selected chronological event roster",
+      "Unique dispatch identity, due arrival and exact receipt amount",
+      "Observed terminal settled and future in-flight stock"
+    ],
+    "typed_subjects": [
+      "Selection",
+      "ClosingReport",
+      "CheckedLedger"
+    ],
+    "version": "geolean-two-reservoir-transit/1"
+  }
+}
