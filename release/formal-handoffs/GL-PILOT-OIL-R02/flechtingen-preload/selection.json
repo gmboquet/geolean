@@ -1,0 +1,34 @@
+{
+  "cells": {
+    "high": {
+      "column_zero_based": 192,
+      "path": "aperture-high.txt",
+      "sha256": "sha256:6f47657fc05d6f3770cb62e41a61b9301f706fe6b83a605fe93a01623ca2a485",
+      "source_token": "1.120051"
+    },
+    "low": {
+      "column_zero_based": 1782,
+      "path": "aperture-low.txt",
+      "sha256": "sha256:105e35cf4fe713070ffe8bd5177c4bd4050ab862e75d859d24f7ddf6b048b8e3",
+      "source_token": "0.04696"
+    }
+  },
+  "format": "geolean-oil-r02-preload-aperture-selection/1",
+  "grid_bytes": 15777017,
+  "grid_sha256": "sha256:96ee7ec814a3ca2773437bc9c9553528e18c1b48a22ac82b484b63b377c651f3",
+  "loading": {
+    "maximum_row_zero_based": 33928,
+    "maximum_source_token": "0.295982903",
+    "maximum_token_sha256": "sha256:3527b1ca4b61744941ba7d6b53f39f43c17efe75ce3cc40b9245d1d2d7c5c148",
+    "observation_count": 33953,
+    "trace_bytes": 1565055,
+    "trace_sha256": "sha256:052a03b83e2be88ae484adaf62801749323c949266bdabfee0674d20b7e660df"
+  },
+  "publisher": "Kluge et al. (2021), GFZ Data Services, DOI 10.5880/GFZ.4.8.2021.007",
+  "row_sha256": "sha256:aafbe2567d14af080a2822e6c5a50e263566200adc049103788c864f278a0e3a",
+  "row_zero_based": 486,
+  "selection": "Select the smallest and largest finite token in the original midpoint row.",
+  "source_license": "CC BY 4.0",
+  "subject": "SBT6-BE-04-10",
+  "unit": "mm"
+}
