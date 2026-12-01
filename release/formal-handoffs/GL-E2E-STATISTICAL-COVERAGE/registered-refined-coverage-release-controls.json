@@ -1,0 +1,11 @@
+{
+  "format": "geolean-refined-coverage-release-controls/1",
+  "protected_results_opened_by_controls": false,
+  "publication_sha256": "sha256:bcba03f51a38a19419f1309426e0d5a28751619d3bf9e8bbe6b3ae020e03c26a",
+  "refused": {
+    "authorization.procedure_sha256": "SCICERT_STATISTICAL_PUBLICATION_REFINEMENT",
+    "capture_metadata.request": "SCICERT_STATISTICAL_PUBLICATION_REFINEMENT",
+    "native_preflight.procedure_sha256": "SCICERT_STATISTICAL_PUBLICATION_REFINEMENT"
+  },
+  "scope": "Local metadata variants exercise the exact semantic release gate."
+}

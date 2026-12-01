@@ -32,6 +32,12 @@ _LINKS = {
 }
 _EARLY = ("approval", "local_trust", "review_envelope", "review_payload", "review_signature", "selection",
           "preflight", "campaign_release", "law", "proof_request", "execution", "procedure")
+_REFINED_EARLY = ("authorization", "capture_metadata", "native_preflight", "capture_authority",
+                  "parent_proof_request")
+_LEGACY_CLAIMS = {"preflight": "CoupledPublicationPreflightInput.checked",
+                  "publication": "CoupledWitnessedCoverageInput.certified"}
+REFINED_CLAIMS = {"preflight": "RegisteredRefinedCoveragePreflight.prospective_checked",
+                  "publication": "RegisteredRefinedCoverageOutcome.certified"}
 _PROTECTED = ("ledger", "report", "outcomes", "statistics")
 _REVIEW = "scicert-w49-witnessed-acquisition-law-review/1"
 _MEASURE = "product-uniform-u64-on-ordered-confirmation-slots/v1"
@@ -98,14 +104,71 @@ def read_publication(path, expected_sha256, expected_request):
     return StatisticalPublication(root, expected_sha256, marker)
 
 
+def _authenticate_refinement(request, marker, release_roles, early, preflight, law):
+    code = _CODE + "_REFINEMENT"
+    roles = marker["roles"]
+    require(all(role in early for role in _REFINED_EARLY), code)
+    require(all(release_roles.get(role) == roles[role] for role in
+                ("authorization", "capture_metadata", "native_preflight", "proof_request", "capture_authority")), code)
+    scope = _document(request.get("refined_full_gain"), code)
+    native = _document(decode(early["native_preflight"]), code)
+    selected_refs = {
+        "draft_selection_sha256": preflight.get("selection_sha256"),
+        "draft_preflight_sha256": roles["preflight"]["sha256"],
+        "procedure_sha256": roles["procedure"]["sha256"],
+        "execution_sha256": roles["execution"]["sha256"],
+        "observed_native_preflight_sha256": roles["native_preflight"]["sha256"],
+        "proposal_sha256": preflight.get("sampler_proposal_sha256"),
+        "law_sha256": law["identity"],
+    }
+    require(all(_pin(pin) and scope.get(key) == pin for key, pin in selected_refs.items())
+            and scope.get("source_candidate") == preflight.get("candidate")
+            and type(preflight.get("candidate")) is dict
+            and preflight["candidate"].keys() == marker["candidate"].keys()
+            and all(_pin(pin) for pin in preflight["candidate"].values())
+            and all(preflight["candidate"][key] == marker["candidate"][key] for key in
+                    ("source_digest", "registry_digest"))
+            and scope.get("source_commit") == marker["source_commit"], code)
+    request_originals = _document(scope.get("originals"), code)
+    parent = _document(request_originals.get("parent_proof_request"), code)
+    require(all(parent.get(key) == value for key, value in roles["parent_proof_request"].items())
+            and preflight["roles"].get("proof_request") == roles["parent_proof_request"], code)
+    observed = _document(native.get("native_observation"), code)
+    audit = _document(native.get("named_audits"), code).get(REFINED_CLAIMS["preflight"])
+    require(preflight.get("status") == "REFINED_FULL_GAIN_SOURCE_PREPARED"
+            and native.get("format") == "geolean-e2e-refined-full-gain-preflight/1"
+            and native.get("status") == "NATIVE_READY" and native.get("theorem") == REFINED_CLAIMS["preflight"]
+            and native.get("outcomes_accessed") is False and native.get("coverage_established") is False
+            and native.get("preflight_sha256") == selected_refs["draft_preflight_sha256"]
+            and native.get("procedure_sha256") == selected_refs["procedure_sha256"]
+            and native.get("source_roles") == preflight["roles"]
+            and type(audit) is dict and audit.get("printed") is True and audit.get("passed") is True
+            and observed.get("typed_checkpoint") is True and observed.get("observed") is True
+            and observed.get("outcomes_accessed") is False, code)
+    authorization = _document(decode(early["authorization"]), code)
+    originals = _document(authorization.get("originals"), code)
+    capture = _document(decode(early["capture_metadata"]), code)
+    require(authorization.get("status") == "SELECTED_NATIVE_PREFLIGHT_AUTHORIZES_FIXED_ROSTER"
+            and authorization.get("protocol_identity") == marker["protocol_identity"]
+            and authorization.get("procedure_sha256") == selected_refs["procedure_sha256"]
+            and authorization.get("law_identity") == selected_refs["law_sha256"]
+            and authorization.get("outcomes_accessed") is False
+            and all(originals.get(role) == roles[role] for role in
+                    ("proof_request", "native_preflight", "preflight", "procedure", "execution"))
+            and originals.get("authority") == roles["capture_authority"]
+            and capture.get("status") == "SEALED_W49_ORIGINALS_PENDING_RELEASE"
+            and capture.get("authorization") == roles["authorization"]
+            and capture.get("request") == roles["request"], code)
+
+
 def _authenticate_release(publication, early):
     marker, roles = publication.marker, publication.marker["roles"]
     code = _CODE + "_RELEASE"
     request = _document(decode(early["proof_request"]), code)
+    expected_claims = REFINED_CLAIMS if "native_preflight" in roles else _LEGACY_CLAIMS
     require(request.get("format") == "scicert-formal-proof-request/1" and request.get("task_id") == REQUEST_TASK
             and request.get("requested_handoff") == "GL-E2E-STATISTICAL-COVERAGE-HANDOFF"
-            and request.get("proof_roots") == {"preflight": "CoupledPublicationPreflightInput.checked",
-                                             "publication": "CoupledWitnessedCoverageInput.certified"}, code)
+            and request.get("proof_roots") == expected_claims, code)
     release = _document(decode(early["campaign_release"]), code)
     require(release.get("format") == RELEASE_FORMAT and release.get("status") == "AUTHENTICATED_ORIGINALS_RELEASED"
             and all(release.get(key) == marker[key] for key in ("candidate", "source_commit", "protocol_identity", "preflight_sha256")), code)
@@ -122,13 +185,18 @@ def _authenticate_release(publication, early):
     law = _document(procedure.get("law"), code)
     preflight_roles = _document(preflight.get("roles"), code)
     require(preflight.get("format") == "scicert-e2e-statistical-coverage-preflight/1"
-            and preflight.get("outcomes_accessed") is False and preflight.get("candidate") == marker["candidate"]
+            and preflight.get("outcomes_accessed") is False
             and preflight.get("protocol_identity") == marker["protocol_identity"]
             and procedure.get("protocol_sha256") == marker["protocol_identity"]
             and _pin(law.get("identity")) and law["identity"] == preflight.get("law_identity") == release.get("law_identity")
             and law["identity"] == raw_digest(canonical({key: value for key, value in law.items() if key != "identity"}))
             and canonical(law) == early["law"]
             and all(preflight_roles.get(role) == roles[role] for role in ("execution", "procedure", *_LINKS)), code)
+    if expected_claims == REFINED_CLAIMS:
+        _authenticate_refinement(request, marker, release_roles, early, preflight, law)
+    else:
+        require(preflight.get("status") != "REFINED_FULL_GAIN_SOURCE_PREPARED"
+                and preflight.get("candidate") == marker["candidate"], code)
 
     code = _CODE + "_REVIEW"
     approval = _document(decode(early["approval"]), code)
@@ -171,7 +239,11 @@ def prepare_campaign(publication, execution, authorize):
     for role in _PROTECTED:
         path = publication.path(role)
         protected.append((path, roles[role]["sha256"], replay_witnessed_campaign._file_identity(path)))
-    early = {role: publication.read(role, protected=protected) for role in _EARLY}
+    roles_to_read = _EARLY
+    if "native_preflight" in roles:
+        require(set(_REFINED_EARLY) <= roles.keys(), _CODE + "_REFINEMENT")
+        roles_to_read += _REFINED_EARLY
+    early = {role: publication.read(role, protected=protected) for role in roles_to_read}
     selected = _authenticate_release(publication, early)
     require(execution == early["execution"] and callable(authorize), _CODE + "_EXECUTION")
 
