@@ -1,0 +1,86 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-OIL-R03-BIND",
+      "PILOT-OIL-R03-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-OIL-R03",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-PILOT-OIL-R03/local-changed-control-audit.json",
+      "revision": "4e25d02210e1235c3e76fa30a6a0c98439ce39d7",
+      "sha256": "sha256:2c66a895b4656f0a5fa10d1758c6fca9d82c6f3631ac2d9f371aa46ffb632a51",
+      "task": "GL-PILOT-OIL-R03-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-OIL-R03/local-changed-control-negative-fixture.json",
+      "revision": "d27436053ce286deb5cbe71028e8b1f9b336960a",
+      "sha256": "sha256:a85df5797a430ceaa1b9964e8a36ed586d09c9eb8817eece39253f69c7876692",
+      "task": "GL-PILOT-OIL-R03-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-OIL-R03/local-changed-control-positive-fixture.json",
+      "revision": "b71cc04eb7ab2657a6657c20b9932587938c401b",
+      "sha256": "sha256:fc787dd7e6769a87080b69319bca6de8897c0f3956bddced3a3e126c2e78fe91",
+      "task": "GL-PILOT-OIL-R03-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-OIL-R03/local-changed-control-negative-replay.json",
+      "revision": "96b7310a7053fff0685e9b88a89811e11ca80de1",
+      "sha256": "sha256:d8befd840fb9979e5d2af2ff538344e8f12a0b3f82d6664e2182474d274bd66d",
+      "task": "GL-PILOT-OIL-R03-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-OIL-R03/local-changed-control-positive-replay.json",
+      "revision": "acf44129a0752dd4d965fed6d778c5cca49f9a6c",
+      "sha256": "sha256:2b09e2150a3a252c9d32152d25954250483d6cdf99105f1a174a0143b1b10e0c",
+      "task": "GL-PILOT-OIL-R03-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-PILOT-OIL-R03/local-changed-control-scope.json",
+      "revision": "c98781fa3959062821db2654ecc9852825bf4dcd",
+      "sha256": "sha256:d7892b967b619908c9af9673ded8099f9c588e441ef644c75c1b1796e6c37ba9",
+      "task": "GL-PILOT-OIL-R03-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the verifier-owned Lean evidence required by the adopted OIL regime changed_well_and_operating_controls. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "PILOT-OIL-R03-WITNESS"
+    ],
+    "request": "PROOF-REQUEST-PILOT-OIL-R03"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-OIL-R03-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W38-PIL01": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+      "revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    "GL-W48-PIL01": {
+      "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603",
+      "task": "GL-W48-PIL01-HANDOFF",
+      "task_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3"
+    },
+    "GL-W51-PIL01": {
+      "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f",
+      "task": "GL-W51-PIL01-HANDOFF",
+      "task_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a"
+    }
+  }
+}
