@@ -1,0 +1,20 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-OIL-R02-BIND",
+      "PILOT-OIL-R02-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-OIL-R02",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R02/development-binding.json",
+    "revision": "38846ad49a1038c9e8a14490a55559d49d62b3ac",
+    "sha256": "sha256:9135fef1a35d7ac61a03558fcc376a238d8a8b2891e8a0535d6efe98363705fb",
+    "task": "GL-PILOT-OIL-R02-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-OIL-R02-HANDOFF"
+}
