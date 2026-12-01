@@ -1,0 +1,11 @@
+{
+  "format": "geolean-onestrata-ohrid-date-comparison/1",
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "source_selection_sha256": "6aa040bdcce73eaf2374f5f64760ce81f945512a19dfa0304f44e76e3b7ee91e",
+  "fit_control_observations_sha256": "e1e417493d66769c96653ee8fa0a0ed43c7e6a029e224e9b1e31f2cde91d1e40",
+  "fit_reference": "Affine interpolation at the exact dates and census depths. For this conditional sensitivity use independent uniform endpoint errors within the two reported analytical two-sigma bands. Preserve the unrounded envelope separately. Calibration harmonization, shared systematics and nonlinear accumulation are open.",
+  "age_grid": "The nominal model has 7000 bins of width 0.1 Ma over [0,700]. Associate Float32 centre i with the exact nominal centre (2*i+1)/20 Ma. Normalize the supplied masses by their measured sum. Refuse a mismatched grid or negative mass.",
+  "released_band": "Use all fourteen original V5 single-crystal ages and reported analytical one-sigma errors in inverse-variance weighting. Record mean square weighted deviation. Use the larger of unit error scale and that weighted deviation to widen two standard errors. Round the analytical radius outward to the next whole year. This is the frozen all-crystal sensitivity. Retain raw values and dispersion. It does not replace the publisher's own admitted-crystal interpretation, laboratory calibration or the tephra-to-deposition premise.",
+  "score": "On the same grid for each arm, report total mass in cells entirely contained in the measured band, total mass in cells having positive-width overlap, and the interpolated event mass assuming uniform latent age inside each cell. Keep zero support and full support as exact outcomes. Also retain the date-only probability from the uncoarsened analytical reference to expose the effect of using the checkpoint grid.",
+  "release_rule": "Prepare and commit the input-frozen forecast selection before decoding the V5 numeric rows. Keep the reserve outside the actual predictor. Public availability and unresolved checkpoint exposure limit this study to a held-input historical comparison."
+}
