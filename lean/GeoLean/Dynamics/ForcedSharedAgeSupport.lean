@@ -1,4 +1,5 @@
 import GeoLean.Dynamics.FEMReservoirSampling
+import GeoLean.Dynamics.AffineTaylorPrefix
 import GeoLean.Dynamics.AffineForcedFlow
 import GeoLean.Statistics.E2EAffineLikelihood
 import GeoLean.Statistics.FiniteFittedLikelihood
@@ -879,6 +880,141 @@ def GroupWitness (h : History) (solution : ℝ → RealPoint) (g : Group) : Opti
   | none => True
   | some age => age ∈ g.ages ∧ ∀ reading ∈ g.readings, FitsReading g reading h solution age
 
+/-- Supplement the fitted inner witness at the original group's reference
+age. The caller must supply the pointwise Taylor state enclosure from the
+same decoded history and clock. Confirmation never selects this guard. -/
+def checkTaylorReference (h : History) (g : Group) (age : ℕ)
+    (c : ℕ → Point) (degree : ℕ) (radius : ℚ) : Bool :=
+  decide ((g.partition = "fit" ∨ g.partition = "calibration") ∧ age = g.referenceAge ∧ age ∈ g.ages) &&
+    g.readings.all fun reading =>
+      let time := g.timeAt reading age
+      let map := if reading.secondChannel then h.maps.2 else h.maps.1
+      let point := AffineTaylorPrefix.rationalValue c degree (time-h.initial.time)
+      let band := outputValue map point radius
+      decide (reading.value-reading.error ≤ band.lower ∧ band.upper ≤ reading.value+reading.error)
+
+/-- A checked Taylor reference provides the existing `GroupWitness` premise
+for the original event, without changing its age domain or the outer check. -/
+theorem checkTaylorReference_sound {h : History} {g : Group} {age : ℕ} {c : ℕ → Point} {degree : ℕ}
+    {radius : ℚ} {solution : ℝ → RealPoint}
+    (enclosed : ∀ reading ∈ g.readings,
+      let time := (g.timeAt reading age : ℝ)
+      dist (AffineTaylorPrefix.valueAt h.initial.time c degree time) (solution time) ≤ (radius : ℝ))
+    (checked : checkTaylorReference h g age c degree radius = true) :
+    GroupWitness h solution g (some age) := by
+  unfold checkTaylorReference at checked
+  obtain ⟨acquisition, bands⟩ := Bool.and_eq_true_iff.mp checked
+  refine ⟨(of_decide_eq_true acquisition).2.2, ?_⟩
+  intro reading included
+  have fit := of_decide_eq_true (List.all_eq_true.mp bands reading included)
+  have comparison := AffineTaylorPrefix.rational_readout_fits
+    (if reading.secondChannel then h.maps.2 else h.maps.1) c degree h.initial.time
+    (g.timeAt reading age) radius reading.value reading.error solution
+    (enclosed reading included) fit.1 fit.2
+  have sides := abs_le.mp comparison
+  simp only [FitsReading, Reading.actual, Rat.cast_add, Rat.cast_sub]
+  exact ⟨by linarith [sides.1], by linarith [sides.2]⟩
+
+#print axioms checkTaylorReference_sound
+
+section FittedTaylorPrefix
+
+open AffineTaylorDefect AffineTaylorPrefix FEMForcingTransfer GeoLean.Nonlinear
+
+private def fittedCoefficients (h : History) : ℕ → Point
+  | 0 => h.initial.value
+  | k + 1 =>
+    let a := rationalLinearPart h.model (fittedCoefficients h k)
+    let b := if k = 0 then constantTerm h.model h.slowForcing (h.model.nominalOffset h.slowForcing) else ⟨0, 0⟩
+    ⟨(a.slow + b.slow) / (k + 1 : ℚ), (a.fast + b.fast) / (k + 1 : ℚ)⟩
+
+private def fittedPrefix (h : History) : List (Stage × Forcing) :=
+  h.stages.takeWhile fun entry => decide (entry.1.finish ≤ (3 / 8 : ℚ))
+
+private abbrev FittedTaylorConditions (h : History) (reg : Registration) (lo hi : ℚ)
+    (g : Group) (age : ℕ) (f : Forcing) : Prop :=
+  let finish := prefixFinish h.initial.time (fittedPrefix h)
+  let span := finish - h.initial.time
+  let growth := rationalExpUpper h.degree (h.model.lipschitz * span)
+  h.slowForcing = reg.slowForcing ∧ h.initial.numerical = 0 ∧
+    Recurrence h.model h.slowForcing (h.model.nominalOffset h.slowForcing) (fittedCoefficients h) 32 ∧
+    f.lower + f.upper = 2 * h.model.nominalOffset h.slowForcing ∧ f.lower ≤ f.upper ∧
+    h.model.lipschitz * span / ((h.degree : ℚ) + 2) < 1 ∧ CoversEndpoints reg lo hi f ∧
+    (defectBound h.model 32 (fittedCoefficients h 32) span + f.radius) *
+      integratedGrowth h.model.lipschitz span growth ≤ 1 / 8000 ∧
+    checkTaylorReference h g age (fittedCoefficients h) 32 (1 / 8000) = true ∧
+    ∀ r ∈ g.readings, h.initial.time ≤ g.timeAt r age ∧ g.timeAt r age ≤ finish
+
+private instance (h : History) (reg : Registration) (lo hi : ℚ) (g : Group) (age : ℕ) (f : Forcing) :
+    Decidable (FittedTaylorConditions h reg lo hi g age f) := by
+  unfold FittedTaylorConditions
+  infer_instance
+
+/-- Certify a fitted reference age using a fresh Taylor bound on the decoded
+prefix, the original initial state and the same closed cell and forcing law. -/
+def checkFittedTaylor (h : History) (reg : Registration) (lo hi : ℚ) (g : Group) (age : ℕ) : Bool :=
+  if g.partition = "fit" ∨ g.partition = "calibration" then
+    if age = g.referenceAge then
+      let stages := fittedPrefix h
+      match stages.head? with
+      | none => false
+      | some first =>
+        (checkChain h.model h.degree h.slowForcing h.initial stages).isSome &&
+          decide (FittedTaylorConditions h reg lo hi g age first.2)
+    else false
+  else false
+
+theorem checkFittedTaylor_sound {h : History} {reg : Registration} {lo hi : ℚ} {g : Group}
+    {age : ℕ} {solution : ℝ → RealPoint} {q : ℝ}
+    (enclosed : q ∈ Icc (lo : ℝ) (hi : ℝ))
+    (laws : ∀ entry ∈ h.stages, FollowsConstant h.model reg.slowForcing entry.1 solution (reg.transferReal q))
+    (initial : dist h.initial.value.real (solution (h.initial.time : ℝ)) ≤ (h.initial.numerical : ℝ))
+    (checked : checkFittedTaylor h reg lo hi g age = true) : GroupWitness h solution g (some age) := by
+  unfold checkFittedTaylor at checked
+  split at checked
+  next =>
+    split at checked
+    next =>
+      dsimp only at checked
+      split at checked
+      next => contradiction
+      next first _ =>
+        obtain ⟨admitted, computed⟩ := Bool.and_eq_true_iff.mp checked
+        obtain ⟨slow, zero, recurrence, centered, ordered, tail, endpoints, radius, fits, times⟩ :=
+          of_decide_eq_true computed
+        apply checkTaylorReference_sound _ fits
+        intro reading present
+        obtain ⟨left, right⟩ := times reading present
+        have inside : (g.timeAt reading age : ℝ) ∈ Icc (h.initial.time : ℝ)
+            ((prefixFinish h.initial.time (fittedPrefix h) : ℚ) : ℝ) :=
+          ⟨by exact_mod_cast left, by exact_mod_cast right⟩
+        have start : dist h.initial.value.real (solution (h.initial.time : ℝ)) ≤ 0 := by
+          simpa only [zero, Rat.cast_zero] using initial
+        cases run : checkChain h.model h.degree h.slowForcing h.initial (fittedPrefix h) with
+        | none => simp [run] at admitted
+        | some trace =>
+          have prefixLaws : ∀ entry ∈ fittedPrefix h,
+              FollowsConstant h.model reg.slowForcing entry.1 solution (reg.transferReal q) :=
+            fun entry member => laws entry ((List.takeWhile_sublist _).subset member)
+          have bound := checked_prefix_error (m := h.model) (reg := reg) (enclosure := first.2)
+            (fittedCoefficients h) 32 h.degree (by decide) (by simpa only [slow] using run)
+            (by simpa only [slow] using recurrence) rfl (by simpa only [slow] using centered)
+            ordered tail solution enclosed endpoints prefixLaws start inside
+          simp only [zero_mul, zero_add, ← Rat.cast_mul] at bound
+          exact bound.trans ((Rat.cast_le (K := ℝ)).mpr radius)
+    next => contradiction
+  next => contradiction
+
+theorem checkFittedTaylor_confirmation (h : History) (reg : Registration) (lo hi : ℚ)
+    (g : Group) (age : ℕ) (partition : g.partition = "confirmation") :
+    checkFittedTaylor h reg lo hi g age = false := by
+  simp [checkFittedTaylor, partition]
+
+#print axioms checkFittedTaylor_sound
+#print axioms checkFittedTaylor_confirmation
+
+end FittedTaylorPrefix
+
 private def checkWitness (h : History) (trace : List TraceStep) (g : Group) : Option ℕ → Option Unit
   | none => some ()
   | some age => do
@@ -904,17 +1040,41 @@ private theorem checkWitness_sound {h : History} {trace : List TraceStep} {g : G
           contained_reading_sound covers (all_compatible scanned reading included)⟩
     next _ => contradiction
 
-private def checkWitnesses (h : History) (trace : List TraceStep) :
+private def checkCellWitness (h : History) (trace : List TraceStep) (fitted : Group → ℕ → Bool)
+    (g : Group) (choice : Option ℕ) : Option Unit :=
+  match checkWitness h trace g choice, choice with
+  | some (), _ => some ()
+  | none, some age => if fitted g age then some () else none
+  | none, none => none
+
+private theorem checkCellWitness_sound {h : History} {trace : List TraceStep} {g : Group}
+    {choice : Option ℕ} {solution : ℝ → RealPoint} {fitted : Group → ℕ → Bool}
+    (covers : ∀ time row, h.observe trace time = some row → h.PublishedRowEnclosed solution (observationBounds row))
+    (supplement : ∀ g age, fitted g age = true → GroupWitness h solution g (some age))
+    (checked : checkCellWitness h trace fitted g choice = some ()) : GroupWitness h solution g choice := by
+  cases choice with
+  | none => trivial
+  | some age =>
+    cases old : checkWitness h trace g (some age) with
+    | some result =>
+      cases result
+      exact checkWitness_sound covers old
+    | none =>
+      have passed : fitted g age = true := by simpa [checkCellWitness, old] using checked
+      exact supplement g age passed
+
+private def checkWitnesses (h : History) (trace : List TraceStep) (fitted : Group → ℕ → Bool) :
     List Group → List (Option ℕ) → Option Unit
   | [], [] => some ()
-  | g :: groups, a :: ages => (checkWitness h trace g a).bind fun _ => checkWitnesses h trace groups ages
+  | g :: groups, a :: ages => (checkCellWitness h trace fitted g a).bind fun _ => checkWitnesses h trace fitted groups ages
   | _, _ => none
 
 private theorem checkWitnesses_sound {h candidate : History} {trace : List TraceStep}
-    {groups : List Group} {choices : List (Option ℕ)} {solution : ℝ → RealPoint}
+    {groups : List Group} {choices : List (Option ℕ)} {solution : ℝ → RealPoint} {fitted : Group → ℕ → Bool}
     (maps : h.maps = candidate.maps)
     (covers : ∀ time row, h.observe trace time = some row → h.PublishedRowEnclosed solution (observationBounds row))
-    (checked : checkWitnesses h trace groups choices = some ()) :
+    (supplement : ∀ g age, fitted g age = true → GroupWitness h solution g (some age))
+    (checked : checkWitnesses h trace fitted groups choices = some ()) :
     List.Forall₂ (GroupWitness candidate solution) groups choices := by
   induction groups generalizing choices with
   | nil =>
@@ -927,7 +1087,7 @@ private theorem checkWitnesses_sound {h candidate : History} {trace : List Trace
     | cons choice choices =>
       obtain ⟨_, first, rest⟩ := Option.bind_eq_some_iff.mp checked
       refine .cons ?_ (ih rest)
-      have sound := checkWitness_sound covers first
+      have sound := checkCellWitness_sound covers supplement first
       cases choice with
       | none => trivial
       | some age =>
@@ -946,7 +1106,7 @@ def replayCellWitness (bits resultBits : Nat) (baseDoc candidateDoc cellDoc : Va
       TransferConditions law p cell.history lo hi then
     let trace ← cell.history.chain
     let roster ← groups
-    checkWitnesses cell.history trace roster choices
+    checkWitnesses cell.history trace (checkFittedTaylor cell.history law lo hi) roster choices
   else none
 
 def OriginalCellWitness (bits resultBits : Nat) (baseDoc candidateDoc : Value)
@@ -991,7 +1151,8 @@ theorem replayCellWitness_sound {bits resultBits : Nat} {baseDoc candidateDoc ce
     have boundedLaws := constant_stage_laws enclosed verified.2 (recentered_laws verified.1 laws)
     have covers time row (lookup : cell.history.observe trace time = some row) :=
       cell.history.checked_observation_encloses traceRead zeroForcing cellInitial boundedLaws lookup
-    exact ⟨solution,initial,laws,checkWitnesses_sound verified.1.2.2.1 covers checked⟩
+    exact ⟨solution,initial,laws,checkWitnesses_sound verified.1.2.2.1 covers
+      (fun _ _ => checkFittedTaylor_sound enclosed (recentered_laws verified.1 laws) cellInitial) checked⟩
   next _ => contradiction
 
 def fitChoicesComplete : List Group → List (Option ℕ) → Bool
@@ -2066,21 +2227,23 @@ theorem calendarLikelihood_eq_zero_of_no_coherent {groups : List Group} {h : His
 #print axioms CoherentAgeAssignment.onBothClocks
 #print axioms calendarLikelihood_eq_zero_of_no_coherent
 
-private def checkInner (h : History) (trace : List TraceStep) (g : Group) (ages : List ℕ) : Bool :=
-  ages.all fun a => (checkWitness h trace g (some a)).isSome
+private def checkInner (h : History) (trace : List TraceStep) (fitted : Group → ℕ → Bool)
+    (g : Group) (ages : List ℕ) : Bool :=
+  ages.all fun a => (checkCellWitness h trace fitted g (some a)).isSome
 
 private theorem innerAge_subset {h candidate : History} {trace : List TraceStep} {g : Group}
-    {certain : List ℕ} {solution : ℝ → RealPoint} (maps : h.maps = candidate.maps)
+    {certain : List ℕ} {solution : ℝ → RealPoint} {fitted : Group → ℕ → Bool} (maps : h.maps = candidate.maps)
     (covers : ∀ time row, h.observe trace time = some row → h.PublishedRowEnclosed solution (observationBounds row))
-    (contains : checkInner h trace g certain = true) : certain.toFinset ⊆ accepted g candidate solution := by
+    (supplement : ∀ g age, fitted g age = true → GroupWitness h solution g (some age))
+    (contains : checkInner h trace fitted g certain = true) : certain.toFinset ⊆ accepted g candidate solution := by
   classical
   intro age included
   have someWitness := List.all_eq_true.mp contains age (List.mem_toFinset.mp included)
-  have witness : checkWitness h trace g (some age) = some () := by
-    cases ready : checkWitness h trace g (some age) with
+  have witness : checkCellWitness h trace fitted g (some age) = some () := by
+    cases ready : checkCellWitness h trace fitted g (some age) with
     | none => simp [ready] at someWitness
     | some proof => cases proof <;> rfl
-  have exactReading := checkWitness_sound covers witness
+  have exactReading := checkCellWitness_sound covers supplement witness
   unfold accepted
   exact Finset.mem_filter.mpr ⟨List.mem_toFinset.mpr exactReading.1, fun reading present => by
     simpa only [FitsReading, Reading.actual, maps] using exactReading.2 reading present⟩
@@ -2096,26 +2259,28 @@ private theorem outerAge_subset {reg : Registration} {h : History} {q : ℝ} {g 
   obtain ⟨registered, fits⟩ := Finset.mem_filter.mp included
   exact List.mem_toFinset.mpr (support solution initial laws age (List.mem_toFinset.mp registered) fits)
 
-private def checkBand (h : History) (trace : List TraceStep) : List Group → List (List ℕ) → Option Band
+private def checkBand (h : History) (trace : List TraceStep) (fitted : Group → ℕ → Bool) :
+    List Group → List (List ℕ) → Option Band
   | [], [] => some (1,1)
   | g :: groups, certain :: rest => do
     let possible ← check h trace g
-    if checkInner h trace g certain then
-      let tail ← checkBand h trace groups rest
+    if checkInner h trace fitted g certain then
+      let tail ← checkBand h trace fitted groups rest
       return mulBand (ageBand g.ages.toFinset certain.toFinset possible.toFinset) tail
     else none
   | _, _ => none
 
 private theorem checkBand_sound {h candidate : History} {trace : List TraceStep} {reg : Registration}
     {lo hi : ℚ} {q : ℝ} {groups : List Group} {inner : List (List ℕ)} {band : Band}
-    {solution : ℝ → RealPoint} (same : CellIsRecentered reg candidate h lo hi)
+    {solution : ℝ → RealPoint} {fitted : Group → ℕ → Bool} (same : CellIsRecentered reg candidate h lo hi)
     (covers : ∀ time row, h.observe trace time = some row → h.PublishedRowEnclosed solution (observationBounds row))
     (outer : ∀ g possible, check h trace g = some possible → AgeSupportAt reg candidate q g possible)
     (initial : dist candidate.initial.value.real (solution (candidate.initial.time : ℝ)) ≤
       (candidate.initial.numerical : ℝ))
     (laws : ∀ entry ∈ candidate.stages,
       FollowsConstant candidate.model reg.slowForcing entry.1 solution (reg.transferReal q))
-    (checked : checkBand h trace groups inner = some band) :
+    (supplement : ∀ g age, fitted g age = true → GroupWitness h solution g (some age))
+    (checked : checkBand h trace fitted groups inner = some band) :
     MassBound band (likelihood groups candidate solution) := by
   classical
   induction groups generalizing inner band with
@@ -2135,7 +2300,7 @@ private theorem checkBand_sound {h candidate : History} {trace : List TraceStep}
       split at remaining
       next contains =>
         obtain ⟨tail, tailRead, result⟩ := Option.bind_eq_some_iff.mp remaining
-        have lower := innerAge_subset same.2.2.1 covers contains
+        have lower := innerAge_subset same.2.2.1 covers supplement contains
         have upper := outerAge_subset (outer g possible computed) initial laws
         have bounded := mul_enclosed (ageMass_enclosed (population := g.ages.toFinset) lower upper) (ih tailRead)
         rw [← Option.some.inj result]
@@ -2154,7 +2319,8 @@ def replay (bits resultBits : Nat) (baseDoc candidateDoc cellDoc : Value)
       TransferConditions law p cell.history lo hi then
     let trace ← cell.history.chain
     let roster ← groups
-    checkBand cell.history trace (eventGroups confirmation roster) inner
+    checkBand cell.history trace (fun group age => !confirmation && checkFittedTaylor cell.history law lo hi group age)
+      (eventGroups confirmation roster) inner
   else none
 
 def OriginalLikelihood (bits resultBits : Nat) (baseDoc candidateDoc : Value)
@@ -2177,14 +2343,14 @@ def TrajectoryAt (reg : Registration) (base candidate : OriginalHistory) (q : �
   dist h.initial.value.real (solution (h.initial.time : ℝ)) ≤ (h.initial.numerical : ℝ) ∧
   ∀ entry ∈ h.stages, FollowsConstant h.model law.slowForcing entry.1 solution (law.transferReal q)
 
-private def orderBounds (h : History) (trace : List TraceStep) (roster : List Group)
+private def orderBounds (h : History) (trace : List TraceStep) (fitted : Group → ℕ → Bool) (roster : List Group)
     (first second : Nat) (leftInner rightInner : List ℕ) (keep : Nat × Nat → Bool) : Option Band := do
   let left ← roster[first]?
   let right ← roster[second]?
   guard (first ≠ second ∧ left ∈ fitGroups roster ∧ right ∈ fitGroups roster)
   let leftOuter ← check h trace left
   let rightOuter ← check h trace right
-  if checkInner h trace left leftInner && checkInner h trace right rightInner then
+  if checkInner h trace fitted left leftInner && checkInner h trace fitted right rightInner then
     some (agePairBand keep leftInner.toFinset leftOuter.toFinset rightInner.toFinset rightOuter.toFinset)
   else none
 
@@ -2206,7 +2372,7 @@ def replayAgeOrder (bits resultBits : Nat) (baseDoc candidateDoc cellDoc : Value
       TransferConditions law p cell.history lo hi then
     let trace ← cell.history.chain
     let roster ← groups
-    orderBounds cell.history trace roster first second leftInner rightInner keep
+    orderBounds cell.history trace (checkFittedTaylor cell.history law lo hi) roster first second leftInner rightInner keep
   else none
 
 def OriginalAgeOrderBand (bits resultBits : Nat) (baseDoc candidateDoc : Value) (reg : Registration)
@@ -2253,9 +2419,12 @@ theorem replayAgeOrder_sound {bits resultBits : Nat} {baseDoc candidateDoc cellD
       have outer g possible (replayed : check cell.history trace g = some possible) :=
         outerAge_subset (recentered_support verified.1
           (bounded_age_sound enclosed verified.2 traceRead zeroForcing replayed)) model.1 model.2
+      have supplement (g : Group) (age : ℕ) :=
+        checkFittedTaylor_sound (g := g) (age := age) enclosed (recentered_laws verified.1 model.2) cellInitial
       rw [← Option.some.inj checked, orderingProbability, leftAt, rightAt]
-      exact agePairBand_enclosed (innerAge_subset verified.1.2.2.1 covers inner.1) (outer left leftOuter leftChecked)
-        (innerAge_subset verified.1.2.2.1 covers inner.2) (outer right rightOuter rightChecked)
+      exact agePairBand_enclosed (innerAge_subset verified.1.2.2.1 covers supplement inner.1)
+        (outer left leftOuter leftChecked) (innerAge_subset verified.1.2.2.1 covers supplement inner.2)
+        (outer right rightOuter rightChecked)
     next _ => contradiction
   next _ => contradiction
 
@@ -2964,7 +3133,10 @@ theorem replay_likelihood_and_trajectory {bits resultBits : Nat} {baseDoc candid
         cell.history.checked_observation_encloses traceRead zeroForcing cellInitial boundedLaws found
       exact checkBand_sound verified.1 covers
         (fun _ _ run => recentered_support verified.1 (bounded_age_sound enclosed verified.2 traceRead zeroForcing run))
-        initial laws checked
+        initial laws
+        (fun _ _ accepted =>
+          checkFittedTaylor_sound enclosed (recentered_laws verified.1 laws) cellInitial
+            (Bool.and_eq_true_iff.mp accepted).2) checked
     · intro q _
       let law := candidateRegistration reg base.history candidate.history
       have initial : 0 ≤ candidate.history.initial.numerical := by
