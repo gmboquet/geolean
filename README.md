@@ -77,6 +77,10 @@ and producer witness with their recorded digests. GeoLean checks the named
 formal claims against those bytes. SciCert consumes the resulting audited
 evidence alongside its own scientific validation.
 
+Use `python3 tools/work_plan.py status` for the GeoLean development register.
+The [development handoff policy](docs/implementation-placeholders.md) keeps
+standalone progress independent of downstream application validation.
+
 The [wire library](lean/GeoLean/Wire/CanonicalCompleteness.lean) proves completeness of bounded strict JSON parsing and proves that canonical bytes determine the accepted JSON meaning. The [selected-root graph checker](lean/GeoLean/Wire/Graph/GeneratedView.lean) checks typed reference resolution, reachability, acyclicity and inventory binding. It produces hash requests over the exact canonical preimages. Digest confirmation and scientific payload validation are separate obligations for consumers of the graph.
 
 Licensed under the [MIT License](LICENSE). Upstream license notices are in [LICENSES](LICENSES).
