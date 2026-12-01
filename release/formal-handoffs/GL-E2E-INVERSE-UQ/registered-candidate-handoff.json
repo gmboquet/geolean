@@ -1,0 +1,157 @@
+{
+  "binding": {
+    "bytes": 12756,
+    "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-candidate-request-binding.json",
+    "revision": "7e56534c526615d2641dd0afdd5a53941654e4f4",
+    "sha256": "sha256:57649f581ef1e213d3661b67857d8a2f5a2141d97e6b4db0327e34332a4c7f52"
+  },
+  "candidate": {
+    "execution_protocol_identity": "sha256:620d5c61b84c363401cd28a4e1fc69f3d4bd15ae5b0886e94fc22a24a169a179",
+    "installed_candidate": {
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/E2E-SOLVER-FEM-PUBLISH-INPUTS-21f34dba/checked-install.json",
+      "platform": "Linux aarch64, Python 3.12.3",
+      "sha256": "sha256:cc0edaa7a4d3ebb830984d5761e1601cd4af209494b7ae04991336123f34b434",
+      "wheel_sha256": "sha256:4ac6d733851ee83c5a237d6a7071f19bc50eb678222953e7d646176691441ba5"
+    },
+    "installed_scientific_revision": "21f34dbab115e207359aaf1378acea761de60a8c"
+  },
+  "consumer_task": "GEOLEAN-IN-E2E-INVERSE-UQ",
+  "format": "geolean-e2e-inverse-uq-candidate-handoff/1",
+  "fresh_replay": {
+    "compiled_input": "InverseCandidateObserved.lean",
+    "instructions": [
+      "Select the original request and both publication inventories independently before reopening them. Recompute all their file identities and select the already approved environment and local source revision.",
+      "Render the certificate source and the observation program from the selected inventories with render_observed_candidate. Compile the source under the module name InverseCandidateObserved with the separately measured owned Lean imports.",
+      "Audit SharedAgeCandidateInput.certified and GeoLean.Dynamics.SharedAgeInverseInputs.replay_sound. Run the separate observer with the generated object on the local Lean import path and require the exact successful premise and exit status zero.",
+      "When checking the exact issued report document, recreate the proof in InverseReportVerified.lean from the pinned original bytes with the compositional admission witness or verify its source, object and named audits. The exact byte order and document resource limits are part of this equation.",
+      "SciCert owns the independently selected installed run, qualified scope and final acceptance. Apply the conditional theorem only to the matching observed result."
+    ],
+    "method_revision": "eedaca5756e5c10bf7cb27baf897a9137b231be3",
+    "renderer": "geolean.core.shared_age_inverse_native.render_observed_candidate",
+    "renderer_revision": "7e56534c526615d2641dd0afdd5a53941654e4f4",
+    "replay_stdout": "SharedAgeCandidateInput.result.isSome = true",
+    "separate_observer": "ObserveExactInverse.lean"
+  },
+  "proof": {
+    "archive": {
+      "bytes": 35898975,
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-21f34dba/inverse-original-observed-evidence.tar.gz",
+      "sha256": "sha256:fc3d5419b0c7fcf6367296f781cc027d4b457b248bb139e3a908044e234ba665"
+    },
+    "audits": {
+      "SharedAgeCandidateInput.certified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "candidate_replay_premise": "SharedAgeCandidateInput.result.isSome = true",
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "methods": {
+      "GeoLean.Dynamics.SharedAgeInverseInputs.replay_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "named_log": {
+      "bytes": 95,
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-21f34dba/named-axioms.log",
+      "sha256": "sha256:23fd65cc7ac415fd383a9c6c96880711b10b6d145f0bd74db0eaf28e91a2240b"
+    },
+    "native_receipt": {
+      "bytes": 39014,
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-21f34dba/compiled-observation.json",
+      "sha256": "sha256:ff2c6181e5f186bd03cc4a336dfddfeae283ff10ce4bf4442e4699897f4c58f6"
+    },
+    "object_sha256": "sha256:92203a0b3ba0b89d4f81f227c16dfb7bef92e56aa63803990f59d90bd2990602",
+    "proof_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "report_document_equation": {
+      "bytes": 3038,
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-21f34dba/report-document-equation.json",
+      "sha256": "sha256:7670ad36529f64f3ed1b1e27f045c313091ac36ae3f833d9d0970baf964a7c7a"
+    },
+    "source_sha256": "sha256:07e52433fd97ae2173a51e9f356f6dcfd278d3958abec623a10f87293e2ea774"
+  },
+  "remaining_checks": [
+    "SciCert must select its own exact run and verify the same recorded premise under the current installed policy.",
+    "For a closed kernel admission equation for the whole graph, encode and compose the remaining exact source decoders and finite posterior computations. The original report parser equation is already kernel checked."
+  ],
+  "scope": {
+    "compiled_conditional_interface": true,
+    "conditional_count_probability_model": true,
+    "confirmation_used_in_fit": false,
+    "exact_compiled_inverse_evaluation": true,
+    "exact_original_report_byte_document_kernel_checked": true,
+    "external_field_or_posterior_coverage_qualification": false,
+    "registered_fit_and_calibration_targets": true,
+    "unconditional_full_inverse_kernel_reduction": false
+  },
+  "selected_inventory": {
+    "bytes": 3545,
+    "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-INVERSE-UQ-PUBLISH-INPUTS-21f34dba/geolean-original-inputs.json",
+    "revision": "eac1b613e8d6faf61c693c99ba6723c385aa9db3",
+    "sha256": "sha256:d2066aa6bef13a5b323ef86a58d42a4c1146052292be9866360b5a53b252387e"
+  },
+  "selected_publication": {
+    "bytes": 31651,
+    "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-INVERSE-UQ-PUBLISH-INPUTS.json",
+    "revision": "eac1b613e8d6faf61c693c99ba6723c385aa9db3",
+    "sha256": "sha256:6feb97b1ac36819b2014bc65367ef3ce0adf63aae50993369b4031e7c6c3b7f4"
+  },
+  "selected_request": {
+    "bytes": 8489,
+    "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/PROOF-REQUEST-E2E-INVERSE-UQ.shared-study.json",
+    "revision": "eac1b613e8d6faf61c693c99ba6723c385aa9db3",
+    "sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+  },
+  "statement": {
+    "checked_report_document_equation": "SharedAgeCandidateInput.documentEq",
+    "claim": "For the original controlled protocol, prove the reported joint fit support, posterior normalizer bounds and history probability bounds, temporal ordering and signed BP age-difference sections under the registered continuum quantity, input custody and model scope.",
+    "formal_admission_premise": "SharedAgeCandidateInput.result.isSome = true",
+    "remaining_premises": [
+      "The two histories and every continuum cell occur in registered order.",
+      "The affine forced trajectories, chronological alignment, count likelihood and prior are those registered in the source protocol.",
+      "The fitted chronology and fossil/count terms exclude confirmation inputs.",
+      "The supplied exact discrete FEM functional and continuum error enclosure are checked from the registered FEM originals.",
+      "Probability bounds depend on the declared age likelihood, history prior and fitted-count dependence model."
+    ],
+    "theorem": "SharedAgeCandidateInput.certified"
+  },
+  "status": "PUBLISHED_ORIGINAL_CANDIDATE_WITH_MEASURED_REPLAY",
+  "task": "GL-E2E-INVERSE-UQ-HANDOFF",
+  "upstream": {
+    "GL-E2E-COUPLED-DYNAMICS-HANDOFF": {
+      "bytes": 20696,
+      "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/registered-candidate-handoff.json",
+      "revision": "d4545625",
+      "sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+    },
+    "GL-E2E-FOSSIL-LIKELIHOOD-HANDOFF": {
+      "bytes": 11814,
+      "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/registered-candidate-handoff.json",
+      "revision": "c4aea25f",
+      "sha256": "sha256:38a524f208e5610b200acd1e2270710e041f73ec5f14bbe5728302d87d859984"
+    },
+    "GL-E2E-INVERSE-UQ-AUDIT": {
+      "bytes": 22751,
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-audit.json",
+      "revision": "25d20e9da1c49fb49b2bd1157e2a56ea3dca2ad9",
+      "sha256": "sha256:1a8fa2b17231a13f2a9bb9fbfbe9e23e2c26ce02c1cd8d91704649bde77c8b9f"
+    },
+    "GL-W45-A02-HANDOFF": {
+      "bytes": 76671,
+      "path": "release/formal-handoffs/GL-W45-A02/linux-continuous-uq-handoff.json",
+      "revision": "aca21b1f2c41d919c9d7dc089e988acd14cc522f",
+      "sha256": "sha256:49f41759cf9084dc97d744c44de847ec57358ab0dee69daddc7ef15c0bf69fc4"
+    }
+  }
+}
