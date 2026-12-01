@@ -9,6 +9,9 @@ from unittest.mock import patch
 
 from geolean.core.codec import canonical, raw_digest
 from geolean.core.errors import VerificationError
+from geolean.core.lean_imports import source_imports
+from geolean.core import proof_environment
+from tools import prepare_scicert_time_geology_request as preparer
 from tools import render_time_geology_material_law as materials
 from tools import replay_scicert_time_geology_publication as replay
 
@@ -208,3 +211,130 @@ class TimeGeologySignedReplayV2Test(unittest.TestCase):
                     touched = {call.args[2] for call in read_material.call_args_list}
                     self.assertNotIn(protected, touched)
                     self.assertNotIn(plan["materials_sha256"], touched)
+
+
+class TimeGeologyRequestPreparationTest(unittest.TestCase):
+    def test_prepare_stages_only_selected_originals_for_the_v2_runner(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            original = root / "controlled"
+            compiler = b"development compiler"
+            fixture = prepare_request(original, b"unused env", b"unused imports", raw_digest(compiler), version=2)
+            publication = original / "publication" / replay.MANIFEST
+            context = fixture["context"]
+            original_manifest = json.loads(publication.read_bytes())
+            staged_files = replay.select_replay_files_v2(publication.parent, context["publication_sha256"])
+            support = root / "formal"
+            objects = support / "objects"
+            objects.mkdir(parents=True)
+            refs = [fixture["inputs"][role] for role in ("endpoint_report", "regime_root", "fixture")]
+            refs.extend(fixture["statements"].values())
+            formal_files = {}
+            for ref in refs:
+                raw = (original / ref["path"]).read_bytes()
+                pin = ref["sha256"]
+                relative = "objects/" + pin[7:]
+                (support / relative).write_bytes(raw)
+                formal_files[pin] = {"path": relative, "sha256": pin, "bytes": len(raw)}
+            manifest = {
+                "format": replay.PREFIX + "-original-inputs/2", "status": "ORIGINAL_CLAIMS_PREPARED",
+                "task_id": replay.TASK, "context": context, "expected_claims": fixture["claims"],
+                "fixture_sha256": fixture["inputs"]["fixture"]["sha256"], "required_upstream_tasks": list(replay.UPSTREAM),
+                "files": formal_files, "geolean_handoff_bound": False, "field_qualification_established": False,
+            }
+            formal = support / preparer.FORMAL_MANIFEST
+            formal.write_bytes(canonical(manifest))
+            selector = root / "upstream.json"
+            upstream = {}
+            for task in replay.UPSTREAM:
+                proof = f"scoped development proof for {task}".encode()
+                proof_pin = raw_digest(proof)
+                roles = {"proof_root_sha256": proof, "handoff_sha256": canonical({
+                    "task": task + "-HANDOFF", "proof": {"sha256": proof_pin},
+                })}
+                upstream[task] = {}
+                for role, raw in roles.items():
+                    path = root / f"{task}-{role}"
+                    path.write_bytes(raw)
+                    upstream[task][role] = {"path": path.name, "sha256": raw_digest(raw)}
+            approval = {"format": preparer.UPSTREAM_SELECTION, "candidate": context["candidate"],
+                        "publication_sha256": context["publication_sha256"], "upstream": upstream}
+            selector.write_bytes(canonical(approval))
+            environment = root / "environment"
+            compiler_path = environment / "toolchain/bin/lean"
+            compiler_path.parent.mkdir(parents=True)
+            compiler_path.write_bytes(compiler)
+            compiler_path.chmod(0o755)
+            inventory = {name: {"type": "directory"} for name in (
+                "toolchain", "toolchain/bin", "project", "project/.lake", "project/.lake/packages",
+            )}
+            inventory["toolchain/bin/lean"] = {
+                "type": "file", "sha256": raw_digest(compiler), "bytes": len(compiler), "executable": True,
+            }
+            modules = {}
+            for module in source_imports(staged_files["Proof.lean"]):
+                if not module.startswith("GeoLean."):
+                    continue
+                modules[module] = {}
+                for role, extension, directory in (
+                    ("source", ".lean", "project/lean"), ("object", ".olean", "project/.lake/build/lib/lean"),
+                ):
+                    module_bytes = (role + " original " + module).encode()
+                    pin = raw_digest(module_bytes)
+                    inventory[directory + "/" + module.replace(".", "/") + extension] = {
+                        "type": "file", "sha256": pin, "bytes": len(module_bytes), "executable": False,
+                    }
+                    modules[module][role + "_sha256"] = pin
+            env_path = root / "approval.json"
+            env_path.write_bytes(proof_environment.canonical({
+                "format": proof_environment.FORMAT, "platform": {"system": "Linux", "machine": "x86_64"},
+                "compiler": {"relative_path": "toolchain/bin/lean", "version": "development"},
+                "trust": {"mode": "measured-binary-TCB", "source_rebuild_established": False,
+                          "publisher_authentication_established": False, "limits": []}, "inventory": inventory,
+            }))
+            imports = root / "imports.json"
+            imports.write_bytes(canonical({
+                "format": replay.IMPORTS_V2, "compiler_sha256": raw_digest(compiler),
+                "proof_environment_sha256": raw_digest(env_path.read_bytes()), "modules": modules,
+            }))
+            output = root / "prepared"
+            options = {
+                "publication": publication, "publication_sha256": context["publication_sha256"], "formal_inputs": formal,
+                "formal_inputs_sha256": raw_digest(formal.read_bytes()), "proof_environment": environment,
+                "environment_manifest": env_path, "environment_manifest_sha256": raw_digest(env_path.read_bytes()),
+                "import_inventory": imports, "import_inventory_sha256": raw_digest(imports.read_bytes()),
+                "upstream_selection": selector, "upstream_selection_sha256": raw_digest(selector.read_bytes()),
+                "geolean_revision": "1" * 40, "output": output,
+            }
+            result = preparer.prepare(**options)
+            self.assertEqual(result["status"], "REPLAY_INPUTS_PREPARED")
+            self.assertIs(result["formal_replay_observed"], False)
+            request = replay._request((output / preparer.REQUEST_FILE).read_bytes())
+            self.assertEqual(request["claims"], fixture["claims"])
+            self.assertEqual(request["context"], context)
+            self.assertEqual(replay._stage_inputs(output, request, environment)["publication"].read_bytes(),
+                             publication.read_bytes())
+            self.assertEqual(replay.select_replay_files_v2(output / "publication", context["publication_sha256"]),
+                             staged_files)
+            all_objects = set(original_manifest["files"])
+            staged_objects = {raw_digest(raw) for name, raw in staged_files.items() if name != "Proof.lean"}
+            self.assertLess(staged_objects, all_objects)
+            self.assertEqual({path.name for path in (output / "publication" / "objects").iterdir()},
+                             {pin[7:] for pin in staged_objects})
+
+            for change in ("swapped_upstream", "repinned_proof"):
+                with self.subTest(change=change):
+                    altered = json.loads(canonical(approval))
+                    first, second = replay.UPSTREAM
+                    if change == "swapped_upstream":
+                        altered["upstream"][first], altered["upstream"][second] = (
+                            altered["upstream"][second], altered["upstream"][first],
+                        )
+                    else:
+                        altered["upstream"][first]["proof_root_sha256"] = upstream[second]["proof_root_sha256"]
+                    selector.write_bytes(canonical(altered))
+                    rejected = root / change
+                    with self.assertRaisesRegex(VerificationError, "TIME_GEOLOGY_REQUEST_PREPARATION_UPSTREAM"):
+                        preparer.prepare(**{**options, "output": rejected,
+                                            "upstream_selection_sha256": raw_digest(selector.read_bytes())})
+                    self.assertFalse(rejected.exists())
