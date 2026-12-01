@@ -1,0 +1,86 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-RIVER_FORMATION-R04-BIND",
+      "PILOT-RIVER_FORMATION-R04-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-RIVER_FORMATION-R04",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-audit.json",
+      "revision": "5deed4ef3cd3adfa05ea6f99dbb6423c3b9d98e5",
+      "sha256": "sha256:23669abeb2084bc5f683cea89f5b05b658d31bd5d9e5f47ca50968f47e2f25b5",
+      "task": "GL-PILOT-RIVER_FORMATION-R04-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-negative-fixture.json",
+      "revision": "74ad6b1be1ca155cf891d3f6e425e0c1e1906d5e",
+      "sha256": "sha256:3203c37d0d34d486c7978bc53029c21b5d22538427d82cc6273abc1699d1ed1b",
+      "task": "GL-PILOT-RIVER_FORMATION-R04-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-positive-fixture.json",
+      "revision": "6372bcc37e7429c1d338d2f64cb36076ee51214f",
+      "sha256": "sha256:e1139315814e0ad50e93e8aabc6c8ffce8680e3d224369c89a3b6924aaa58236",
+      "task": "GL-PILOT-RIVER_FORMATION-R04-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-negative-replay.json",
+      "revision": "25d74045939263cb5eb7391050f3c7b574e205ac",
+      "sha256": "sha256:593bf5b664f8ee37d2daa914bafe66f226e5ca5ea879d578a39aeb42cad75081",
+      "task": "GL-PILOT-RIVER_FORMATION-R04-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-positive-replay.json",
+      "revision": "9c0b9bd84d7b84bc0a404b7e9bb1aa27634e28e9",
+      "sha256": "sha256:765fe5b795850a3bab5c55b87ba7574c5d0da36ac385ec799a8188cfa1385027",
+      "task": "GL-PILOT-RIVER_FORMATION-R04-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-scope.json",
+      "revision": "105336de2cd8cabf963716bba5e23405de9732b9",
+      "sha256": "sha256:41ea29863e111ed40a1ccdc9116746011eaaf1a11f869c3b97974a4ff823e418",
+      "task": "GL-PILOT-RIVER_FORMATION-R04-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the verifier-owned Lean evidence required by the adopted RIVER_FORMATION regime tectonic_climate_baselevel_and_engineered_changes. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "PILOT-RIVER_FORMATION-R04-WITNESS"
+    ],
+    "request": "PROOF-REQUEST-PILOT-RIVER_FORMATION-R04"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-RIVER_FORMATION-R04-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W38-PIL01": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+      "revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    "GL-W48-PIL01": {
+      "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603",
+      "task": "GL-W48-PIL01-HANDOFF",
+      "task_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3"
+    },
+    "GL-W51-PIL01": {
+      "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f",
+      "task": "GL-W51-PIL01-HANDOFF",
+      "task_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a"
+    }
+  }
+}
