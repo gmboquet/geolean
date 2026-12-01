@@ -1,0 +1,20 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-WILDFIRE-R03-BIND",
+      "PILOT-WILDFIRE-R03-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-WILDFIRE-R03",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R03/development-binding.json",
+    "revision": "d9560adae18a417e6b7aacdf1ade934482becfea",
+    "sha256": "sha256:728519a66d8681aa810f3cff1b821a2bf5f71e615dee33dd1e13d4cfe391e505",
+    "task": "GL-PILOT-WILDFIRE-R03-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-WILDFIRE-R03-HANDOFF"
+}
