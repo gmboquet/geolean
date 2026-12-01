@@ -1,0 +1,4 @@
+/dev/shm/geolean-inverse-original-21f34dba.ALnQMh/InverseStages.lean:590:11: warning: unused variable `fit`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+"fit publication"

@@ -1,0 +1,82 @@
+{
+  "already_admitted": [
+    "exact FEM source and observation inputs",
+    "exact ordered candidate/cell roster",
+    "two coarse history support calculations"
+  ],
+  "candidate": {
+    "execution_protocol_identity": "sha256:620d5c61b84c363401cd28a4e1fc69f3d4bd15ae5b0886e94fc22a24a169a179",
+    "ordered_inventory": {
+      "bytes": 3545,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-INVERSE-UQ-PUBLISH-INPUTS-21f34dba/geolean-original-inputs.json",
+      "sha256": "sha256:d2066aa6bef13a5b323ef86a58d42a4c1146052292be9866360b5a53b252387e"
+    },
+    "proof_request": {
+      "bytes": 8489,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/PROOF-REQUEST-E2E-INVERSE-UQ.shared-study.json",
+      "sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+    },
+    "publication": {
+      "bytes": 31651,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-INVERSE-UQ-PUBLISH-INPUTS.json",
+      "sha256": "sha256:6feb97b1ac36819b2014bc65367ef3ce0adf63aae50993369b4031e7c6c3b7f4"
+    },
+    "shared_forward_originals": {
+      "fem_request": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3",
+      "numerical": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187",
+      "protocol": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439",
+      "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+    },
+    "source_commit": "21f34dbab115e207359aaf1378acea761de60a8c"
+  },
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "current_method_revision": "c4aea25f0f7c4a10a635097986aae0dcc7a697c1",
+  "diagnosis": {
+    "coarse_ages_currently_agree": true,
+    "earliest_joint_failure": "SharedAgeFitPublication.replay",
+    "exact_outcomes": "Evaluated in Lean for these selected inputs. No accepted full native certificate or closure is recorded.",
+    "four_gradual_inner_cell_guards": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "four_pulsed_inner_cell_guards": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "originals": {
+      "InverseFitStages.lean.gz": {
+        "bytes": 867363,
+        "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-21f34dba/InverseFitStages.lean.gz",
+        "sha256": "sha256:caa103b700cc650170ff34b60617191bb94289b8fe9715c3a47af4d026f5a6eb"
+      },
+      "InverseStages.lean.gz": {
+        "bytes": 867377,
+        "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-21f34dba/InverseStages.lean.gz",
+        "sha256": "sha256:dbf7be377cf4d71d5d56dcf72217a0c58d34c2db6fb68e58d338ebe99153028d"
+      },
+      "candidate-cell-diagnosis.log": {
+        "bytes": 110,
+        "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-21f34dba/candidate-cell-diagnosis.log",
+        "sha256": "sha256:19e9286bd3d56c54285066b20443e4ad158f9842d5b6093b4ae81d558054c52d"
+      },
+      "fit-publication-diagnosis.log": {
+        "bytes": 208,
+        "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-21f34dba/fit-publication-diagnosis.log",
+        "sha256": "sha256:0967d274083f9c58b45534486134f7c7944d1591400ce3b7ce88030d1eae3643"
+      }
+    }
+  },
+  "format": "geolean-e2e-inverse-candidate-continuation/1",
+  "next_exact_scope": "Admit the already registered fit and calibration witness only through a sound reference-age Taylor enclosure from the exact original cell law. Keep the confirmed outer age and held-out readout checks. Rerun the same report and retain the inverse result only after every fitted, posterior, order and difference root agrees.",
+  "original_candidate_generated_input": {
+    "bytes": 2218094,
+    "sha256": "sha256:a5fd2a4be71a95aca60a1c4dea326a05fa11d38a2c27667cf74e8961855c2e12"
+  },
+  "proof_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "status": "OPEN_EXACT_FITTED_CELL_WITNESS_REFUSED",
+  "task": "GL-E2E-INVERSE-UQ-BIND-REQUEST"
+}
