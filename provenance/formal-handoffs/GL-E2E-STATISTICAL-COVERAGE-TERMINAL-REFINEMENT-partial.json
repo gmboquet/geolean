@@ -1,0 +1,62 @@
+{
+  "artifacts": [
+    {
+      "bytes": 25760,
+      "path": "lean/GeoLean/Dynamics/AffineTerminalEnclosure.lean",
+      "sha256": "sha256:6b922257d462957ac00e6bb452c5fe19fce09ac16aa14180f85a28748c0df248"
+    },
+    {
+      "bytes": 19521,
+      "path": "lean/GeoLean/Dynamics/E2ECoupledForwardTerminals.lean",
+      "sha256": "sha256:eaa3a36a9e6b56de5ed99886e860f652aa5b638ceb8a0a1aa9cfdef596f32902"
+    },
+    {
+      "bytes": 2291,
+      "path": "lean/GeoLeanExamples/CoupledTransportThreshold.lean",
+      "sha256": "sha256:c65c2b800ad606ff4673399e4ea8b90da546c14109f5650d65547976457e8c3f"
+    }
+  ],
+  "candidate_archive": "sha256:c007016d77e23ad2e2b907f1966f674c44371e724f6bedb6fa19cacade90f8fd",
+  "candidate_originals": {
+    "affine_source": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+    "coupled_model": "sha256:418f49660a3a546f657984a63f59da0b1d360beab96711765b1a3f78ea839944",
+    "execution_protocol": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439",
+    "forcing_registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+    "history": "sha256:b85f07e3f97d5eb9668f60c07c2b2f916caf4bee575fa8168d111135ea134a3b"
+  },
+  "execute": "Compile the two named Dynamics modules in order, then the named example with the same local Lean import closure. Inspect the six exact named axiom audits.",
+  "format": "geolean-task-progress/1",
+  "next_required_originals": [
+    "Certify FEMForcingTransfer.QoI for the identical registered mixed-square packet and the exact selected refined interval. The current example assumes the numerical interval supplied by the independent primal/dual witness; it does not prove the mixed-square solution satisfies it.",
+    "Reopen the exact candidate histories and apply ProjectedHistory.refinedEncloses with their original stage and narrower terminal premises. Produce matching registered full-gain SciCert sampler, procedure and outcome originals and repeat the candidate coverage check. Preserve the previous scaled-law result and candidate identities."
+  ],
+  "observed": {
+    "audits": [
+      "GeoLean.Dynamics.AffineTerminalEnclosure.Parameter.endpoint_enclosed",
+      "GeoLean.Dynamics.AffineTerminalEnclosure.Parameter.history_endpoint",
+      "GeoLean.Dynamics.E2ECoupledForwardTerminals.ProjectedHistory.refinedEncloses",
+      "GeoLeanExamples.CoupledTransportThreshold.gradual_meets_original_threshold",
+      "GeoLeanExamples.CoupledTransportThreshold.pulsed_meets_original_threshold",
+      "GeoLeanExamples.CoupledTransportThreshold.original_coarse_interval_fails"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coarse_fem_interval": {
+      "lower": "-47/24",
+      "upper": "49/24"
+    },
+    "compiler": "Lean 4.24.0 on Darwin arm64, staged local package imports",
+    "conditional_fem_interval": {
+      "lower": "332092578190351/15000000000000000",
+      "upper": "6542907421809649/15000000000000000"
+    },
+    "conditional_width_result": "The kernel checked both coordinates of both histories against the original width limit. The gradual history with the original coarse interval fails.",
+    "maximum_terminal_width": "1/10000",
+    "registered_gain": "1/2500"
+  },
+  "status": "ORIGINAL_COUPLED_TERMINAL_REFINEMENT_PROVED_CONDITIONAL_ON_FEM",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST"
+}
