@@ -1,0 +1,347 @@
+{
+  "consumer_task": "GEOLEAN-IN-E2E-FORWARD-UQ",
+  "coupled_original": {
+    "cell_projection": {
+      "bytes": 10088,
+      "sha256": "sha256:1193f7e5298e9db20f20364b95c60d4c7529e2993b0512480f013c47a638a80f"
+    },
+    "cells": [
+      [
+        "-47/24",
+        "-23/24"
+      ],
+      [
+        "-23/24",
+        "1/24"
+      ],
+      [
+        "1/24",
+        "25/24"
+      ],
+      [
+        "25/24",
+        "49/24"
+      ]
+    ],
+    "fem_bounds": {
+      "coordinateRadius": "1/6",
+      "discreteOutput": "1/12",
+      "lower": "-47/24",
+      "upper": "49/24"
+    },
+    "gain": "1/2500",
+    "histories": [
+      "history_gradual",
+      "history_pulsed"
+    ],
+    "law": "shift-registered-forcing-by-candidate-offset/v1",
+    "named_interface_bundle": {
+      "bytes": 47603,
+      "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/registered-245cb/coupled-forward-named-interface.tar.gz",
+      "sha256": "sha256:e840cc95e861a315fd2daddc2ac8fa585c948dd3e553c83f4253c8367422f069"
+    },
+    "negative_control": "Resealed one-field changed transfer gain from 1/2500 to 1/25000 refused.",
+    "observations_used_in_projection": false,
+    "observed_exact_premise": {
+      "bytes": 62,
+      "sha256": "sha256:465e047a8621187e99c984de5b2bc6051d190fbae47c8b9ef97a80e9f1f7a5e8"
+    },
+    "observed_replay": {
+      "bytes": 2426,
+      "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/registered-245cb/coupled-forward-replay.json",
+      "sha256": "sha256:9e6dd30907f8d134dce6c37fb3165d182548a42760e7de960357b311c880bf09"
+    },
+    "proof_environment": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "report": {
+      "bytes": 3937,
+      "path": "forward_uq.json",
+      "sha256": "sha256:d321d73c0989af1f2173a88b5d9e64793fb52439956fed4f438903cb857a42e7"
+    },
+    "required_theorem_premise": "RegisteredCoupledForwardInput.replayPublication.isSome = true",
+    "roles": {
+      "coupled-forward-cells.json": {
+        "bytes": 10088,
+        "sha256": "sha256:1193f7e5298e9db20f20364b95c60d4c7529e2993b0512480f013c47a638a80f"
+      },
+      "coupled-forward-model.json": {
+        "bytes": 1010,
+        "sha256": "sha256:418f49660a3a546f657984a63f59da0b1d360beab96711765b1a3f78ea839944"
+      },
+      "execution-protocol.json": {
+        "bytes": 17204,
+        "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+      },
+      "forward_uq.json": {
+        "bytes": 3937,
+        "sha256": "sha256:d321d73c0989af1f2173a88b5d9e64793fb52439956fed4f438903cb857a42e7"
+      },
+      "inputs/affine-source.json": {
+        "bytes": 993,
+        "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+      },
+      "inputs/shared-bp-age-alignment.json": {
+        "bytes": 1617,
+        "sha256": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99"
+      },
+      "inputs/upstream-fem-forcing.json": {
+        "bytes": 473,
+        "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+      },
+      "numerical_request.json": {
+        "bytes": 1030,
+        "sha256": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3"
+      },
+      "numerical_result.json": {
+        "bytes": 25153,
+        "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+      },
+      "producer/publication.py": {
+        "bytes": 15770,
+        "sha256": "sha256:446c264d1e32e7089d7b463e7a5ddac6d138a1c53dc29548c66a616534c98883"
+      },
+      "producer/terminal_enclosure.py": {
+        "bytes": 3120,
+        "sha256": "sha256:e7fea2f6af779bed07f879fe9f078f9d6f863c292e52dd385582becd5251ae2f"
+      },
+      "requests/forward-proof-request.json": {
+        "bytes": 3492,
+        "sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb"
+      },
+      "requests/forward-source-map.json": {
+        "bytes": 3481,
+        "sha256": "sha256:d801e831f54861bd0f9bd10274b6994c7c43a2e47a98775d9e8adffe316b7606"
+      },
+      "source-protocol.json": {
+        "bytes": 17203,
+        "sha256": "sha256:5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531"
+      },
+      "upstream/captured-inverse-originals.json": {
+        "bytes": 25515,
+        "sha256": "sha256:b30845d1270009f4e9a138eefc57cf7b875f74cca8cb817e7e228e942538d271"
+      },
+      "upstream/chronology-originals.json": {
+        "bytes": 3130,
+        "sha256": "sha256:f319840b14000917cecb68d4125b463ddc87492ce2773b95cc5434c7c9697d2c"
+      },
+      "upstream/controlled-study-pre-native-capture.json": {
+        "bytes": 1392,
+        "sha256": "sha256:80efc1558fbf47dbb426e462f760a5443f2d9c7b81bbe9f950db42d183628e25"
+      },
+      "upstream/coupled-dynamics-originals.json": {
+        "bytes": 3011,
+        "sha256": "sha256:80589962a02588bae8dbeb59836863aff086a3126577ebf334232bb3d858b18d"
+      },
+      "upstream/forced_multirate_history.json": {
+        "bytes": 163639,
+        "sha256": "sha256:b85f07e3f97d5eb9668f60c07c2b2f916caf4bee575fa8168d111135ea134a3b"
+      },
+      "upstream/forced_multirate_result.json": {
+        "bytes": 510057,
+        "sha256": "sha256:de8a5f30d7cd126f45625ee1f39d14d0da259b11946d1d135e76138d04cd7988"
+      },
+      "upstream/forward-original-inputs.json": {
+        "bytes": 2395,
+        "sha256": "sha256:477a66a3c1c7fdcedd922e8e875c09598b50aa772c5ebcc7d61da14dddf5af16"
+      },
+      "upstream/forward-publication-binding.json": {
+        "bytes": 1764,
+        "sha256": "sha256:e3a106dc9783ac7b1e7c1cda84c1d4ad6efdf7e92683fbd8f525818b65d661d7"
+      },
+      "upstream/scaled-forward_uq.json": {
+        "bytes": 3058,
+        "sha256": "sha256:7efa489d0e876481f85abfbb9cf16a015439da7ca9c7ba1d12a5e217104d49e3"
+      },
+      "upstream/solver-fem-originals.json": {
+        "bytes": 2794,
+        "sha256": "sha256:4112f15366126637d3f03080183ea3b6afcbccd7d58e66d0fa95421cb4d35dc4"
+      }
+    },
+    "runtime_bundle": {
+      "bytes": 13203513,
+      "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/registered-245cb/coupled-forward-replay-evidence.tar.gz",
+      "sha256": "sha256:9f3691460ad3115dbaf7a0011a9355dfb76118f614de92c9bb240b8ed32af86f"
+    },
+    "statement": "With replayPublication.isSome = true, the indexed OriginalProjection and Published witness give ByteDocument meaning to the selected execution, alignment, source and report originals and prove the exact diffusion mean. For either ordered projected row, ProjectedHistory.encloses gives both end-time reservoir interval inclusions under its stated candidate, trajectory and FEM premises.",
+    "theorem": "RegisteredCoupledForwardInput.original_publication_certified"
+  },
+  "format": "geolean-e2e-forward-uq-request-binding/1",
+  "remaining_premises": [
+    "A selected physical solution and the verified fit-independent transfer conditions, including the registered initial state, forced trajectory, FEM QoI and exact end time, remain premises of the physical terminal theorem.",
+    "The two fitted axes, original observation likelihoods, posterior weights, normalizer and coverage at the published coupled projection remain with inverse UQ and W48 composition.",
+    "The SciCert consumer must freshly recreate the standalone result against its own selected candidate and environment. The owner-selected Linux observation supplies the proof-runtime premise, and no unconditional Kernel evaluation theorem for that premise is published."
+  ],
+  "scaled_original": {
+    "environment_scope": "The published supplemental Darwin closure is retained as an actual scoped observation of the scaled report.",
+    "formal_receipt": {
+      "bytes": 10081,
+      "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/installed-245cb-scaled-original-replay.json",
+      "sha256": "sha256:795837d0099d6e624610fa81c07c3f5178094cc49b119b0e8ff663129c716b8b"
+    },
+    "gain": "1/25000",
+    "law": "scaled-centered-fem-forcing-to-reservoir/v1",
+    "report": {
+      "bytes": 3058,
+      "sha256": "sha256:7efa489d0e876481f85abfbb9cf16a015439da7ca9c7ba1d12a5e217104d49e3"
+    },
+    "theorem": "RegisteredForwardInput.certified"
+  },
+  "scicert": {
+    "capture_sha256": "sha256:80efc1558fbf47dbb426e462f760a5443f2d9c7b81bbe9f950db42d183628e25",
+    "coupled_installed_producer_observation": {
+      "bytes": 2581,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-FORWARD-UQ-RUN-245cb-coupled-installed/production-observed.json",
+      "revision": "0038eb4a11bd5e95e074cda5fa462c0180f54553",
+      "sha256": "sha256:10edd2326df18469ada1aa50d1e6850e034a3c42a2e7b1d07b5c73b977c971a6"
+    },
+    "coupled_installed_producer_selection": {
+      "bytes": 1504,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-FORWARD-UQ-RUN-245cb-coupled-installed/selected-producer.json",
+      "revision": "0038eb4a11bd5e95e074cda5fa462c0180f54553",
+      "sha256": "sha256:ca321554c9d9de5917d830ea3d8886e5e6b02e5a8496fd0bd63d1e06f11bfcf8"
+    },
+    "coupled_manifest": {
+      "bytes": 4721,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-FORWARD-UQ-RUN-245cb-coupled-source/coupled-forward-originals.json",
+      "revision": "a92ecf6d986f936bd15e7f026217d01d5b8977e4",
+      "sha256": "sha256:e6ecd81145f7e76631f0a802acb6102958beac0cf209ae282b9e705dba203de8"
+    },
+    "coupled_originals_archive": {
+      "bytes": 319049,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-FORWARD-UQ-RUN-245cb-coupled-source/coupled-forward-originals.tar.gz",
+      "revision": "a92ecf6d986f936bd15e7f026217d01d5b8977e4",
+      "sha256": "sha256:c007016d77e23ad2e2b907f1966f674c44371e724f6bedb6fa19cacade90f8fd"
+    },
+    "execution_identity_sha256": "sha256:620d5c61b84c363401cd28a4e1fc69f3d4bd15ae5b0886e94fc22a24a169a179",
+    "publication": {
+      "bytes": 6995,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-FORWARD-UQ-PUBLISH-INPUTS.json",
+      "revision": "425d471cf",
+      "sha256": "sha256:6cf1731c966aa5af701ee70ae9c9764d422903bdc5beba5f85b0db813d984c64"
+    },
+    "request": {
+      "archive_member": "forward-uq-publication/requests/forward-proof-request.json",
+      "bytes": 3492,
+      "completion_revision": "0c558ce3b57ad67488f9e04be0399465ad4621b9",
+      "premises": [
+        "The independently selected registered source and execution copy encode the same diffusion and reservoir models and register forcing identity sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1.",
+        "The original FEM request and report establish the common continuum interval under the frozen discretization, forcing transfer and stated solution class.",
+        "The proof uses the two registered histories in order and the declared terminal time. Chronology and fossil observations are excluded from the forward physical projection.",
+        "Original raw document digests and candidate/environment approval enter through independent host custody. Scientific model and forcing premises remain conditional."
+      ],
+      "proposition": "For the six original documents in the map, establish GeoLean.Dynamics.E2EForwardPublication.FromOriginal for the registered mixed FEM and diffusion models. Prove the exact diffusion mean, the terminal response given by the continuous-time forcing integral and both history-wise slow and fast terminal enclosures at a common continuum FEM output.",
+      "requested_theorem": "GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound",
+      "required_host_pins": [
+        "diffusionModel",
+        "reservoirModel",
+        "registration",
+        "packet",
+        "samplingModel"
+      ],
+      "sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb",
+      "target": "registered_continuum_fem_qoi",
+      "task": "PROOF-REQUEST-E2E-FORWARD-UQ",
+      "wire_versions": {
+        "forcing_registration": "scicert-e2e-upstream-fem-forcing/2",
+        "forward_report": "scicert-e2e-registered-fem-forward-uq/1",
+        "numerical_report": "scicert-e2e-two-cell-numerics-result/0.1"
+      }
+    },
+    "scaled_binding": {
+      "bytes": 1764,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-FORWARD-UQ-PUBLISH-INPUTS-21f34dba/forward-publication-binding.json",
+      "revision": "425d471cf",
+      "sha256": "sha256:e3a106dc9783ac7b1e7c1cda84c1d4ad6efdf7e92683fbd8f525818b65d661d7"
+    },
+    "scaled_source_archive": {
+      "bytes": 26765,
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-FORWARD-UQ-PUBLISH-INPUTS-21f34dba/forward-uq-originals.tar.gz",
+      "revision": "425d471cf",
+      "sha256": "sha256:3c8729e7d9500d85efbc9a12b661a7a9537ff9883f068edc9b83235d0ea60eea"
+    },
+    "scientific_candidate": "21f34dbab115e207359aaf1378acea761de60a8c",
+    "scientific_candidate_install_approval_sha256": "sha256:cc0edaa7a4d3ebb830984d5761e1601cd4af209494b7ae04991336123f34b434"
+  },
+  "status": "bound_scoped_standalone_forward_originals",
+  "task": "GL-E2E-FORWARD-UQ-BIND-REQUEST",
+  "upstream": {
+    "GL-E2E-CHRONOLOGY-HANDOFF": {
+      "bytes": 15482,
+      "path": "release/formal-handoffs/GL-E2E-CHRONOLOGY/registered-candidate-handoff.json",
+      "revision": "ad5105632d4b13814988465d3b31a87d6f252e5b",
+      "sha256": "sha256:c56357074719b74f50c5c89be752390482a9f4265b5d4c6eeebdf051eb18c194"
+    },
+    "GL-E2E-COUPLED-DYNAMICS-HANDOFF": {
+      "bytes": 20696,
+      "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/registered-candidate-handoff.json",
+      "revision": "d4545625e5041ef09a91dcaeffcbd16da5b64858",
+      "sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+    },
+    "GL-E2E-FORWARD-UQ-AUDIT": {
+      "bytes": 15971,
+      "completion_revision": "eb6f73b81a9790456fb4cbc7a817a704525867c2",
+      "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/registered-245cb/upstream/forward-integrals-audit.json",
+      "sha256": "sha256:cd0fbd42b62f5c4573e3b61896b12dedb9ba6cea397d5f5e06938c51fc433402"
+    },
+    "GL-W45-A01-HANDOFF": {
+      "bytes": 56667,
+      "completion_revision": "40c9c82870f5fc409ef71e8567c7da1cc1d3eede",
+      "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/registered-245cb/upstream/w45-linux-forward-execution-handoff.json",
+      "sha256": "sha256:4f9580901cc4249d6bc35004f3f69a6b0acea5ac210b3b845dbcc66d088cb698"
+    }
+  },
+  "upstream_role_checks": {
+    "chronology": "Same scientific candidate install approval, execution, capture, original chronology and linked dynamics publication. Forward projection excluded chronology and fossil observations.",
+    "coupled_dynamics": "Same raw source, execution, numerical result, forcing registration, affine source, history and readouts as the certified original Linux replay.",
+    "shared_originals": {
+      "execution-protocol.json": {
+        "bytes": 17204,
+        "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+      },
+      "inputs/affine-source.json": {
+        "bytes": 993,
+        "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+      },
+      "inputs/upstream-fem-forcing.json": {
+        "bytes": 473,
+        "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+      },
+      "numerical_request.json": {
+        "bytes": 1030,
+        "sha256": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3"
+      },
+      "numerical_result.json": {
+        "bytes": 25153,
+        "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+      },
+      "requests/forward-proof-request.json": {
+        "bytes": 3492,
+        "sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb"
+      },
+      "requests/forward-source-map.json": {
+        "bytes": 3481,
+        "sha256": "sha256:d801e831f54861bd0f9bd10274b6994c7c43a2e47a98775d9e8adffe316b7606"
+      },
+      "source-protocol.json": {
+        "bytes": 17203,
+        "sha256": "sha256:5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531"
+      },
+      "upstream/chronology-originals.json": {
+        "bytes": 3130,
+        "sha256": "sha256:f319840b14000917cecb68d4125b463ddc87492ce2773b95cc5434c7c9697d2c"
+      },
+      "upstream/controlled-study-pre-native-capture.json": {
+        "bytes": 1392,
+        "sha256": "sha256:80efc1558fbf47dbb426e462f760a5443f2d9c7b81bbe9f950db42d183628e25"
+      },
+      "upstream/coupled-dynamics-originals.json": {
+        "bytes": 3011,
+        "sha256": "sha256:80589962a02588bae8dbeb59836863aff086a3126577ebf334232bb3d858b18d"
+      },
+      "upstream/solver-fem-originals.json": {
+        "bytes": 2794,
+        "sha256": "sha256:4112f15366126637d3f03080183ea3b6afcbccd7d58e66d0fa95421cb4d35dc4"
+      }
+    },
+    "w45_common_law": "Selected compatible Linux common-law method and probability premises. Its W45 continuous fixture belongs to its separate scope. The original forward-only proof uses no fixture-derived empirical coverage."
+  }
+}
