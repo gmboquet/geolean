@@ -1,0 +1,86 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-WILDFIRE-R02-BIND",
+      "PILOT-WILDFIRE-R02-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-WILDFIRE-R02",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/local-shared-origin-perimeter-mae-audit.json",
+      "revision": "524660566f1f39b4c830d98ba30ebe2d3591d2b5",
+      "sha256": "sha256:8b1b5b9c14a6258468edb98bfef27cfceb471187bc2ebe540180acbe8318d2d9",
+      "task": "GL-PILOT-WILDFIRE-R02-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/local-shared-origin-perimeter-mae-fixture-negative.json",
+      "revision": "abc128fbba64425f5adb651cba365cc2c62820ba",
+      "sha256": "sha256:26323409a3a02c37d20c3c57a85be43b54f5872a4c4c74591eb021700e0a33cd",
+      "task": "GL-PILOT-WILDFIRE-R02-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/local-shared-origin-perimeter-mae-fixture-positive.json",
+      "revision": "1700a2621139aafcd75534bb0f3e85bf13a1e334",
+      "sha256": "sha256:fd04e809e8dab2ee7409959571dec2c00ec9ca87b6f18ea0897d3e98b0141e50",
+      "task": "GL-PILOT-WILDFIRE-R02-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/local-shared-origin-perimeter-mae-replay-negative.json",
+      "revision": "de2bd5240de139bf5c10285f5451d806845f40f5",
+      "sha256": "sha256:798f87927e62e7d36f2161060da22d3d3fc79b03082b9035c751f1c4ccc9c63b",
+      "task": "GL-PILOT-WILDFIRE-R02-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/local-shared-origin-perimeter-mae-replay-positive.json",
+      "revision": "72f936f3cc36dcc34005aafd15552e9d57e669b3",
+      "sha256": "sha256:d50feebac4c1956a92a0515348aa448c07cadc1abb46fedf401d4a54219bb4ec",
+      "task": "GL-PILOT-WILDFIRE-R02-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R02/local-shared-origin-perimeter-mae-scope.json",
+      "revision": "cd28280c4458b0f7a9be28b4cf3d928a8f87adf5",
+      "sha256": "sha256:1c43fede9808127d0c4cbcbb1aa7c420bba7a05680cc59b8b6c1b5d94d11ff96",
+      "task": "GL-PILOT-WILDFIRE-R02-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the verifier-owned Lean evidence required by the adopted WILDFIRE regime surface_crown_ground_and_spotting_regimes. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "PILOT-WILDFIRE-R02-WITNESS"
+    ],
+    "request": "PROOF-REQUEST-PILOT-WILDFIRE-R02"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-WILDFIRE-R02-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W38-PIL01": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+      "revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    "GL-W48-PIL01": {
+      "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603",
+      "task": "GL-W48-PIL01-HANDOFF",
+      "task_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3"
+    },
+    "GL-W51-PIL01": {
+      "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f",
+      "task": "GL-W51-PIL01-HANDOFF",
+      "task_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a"
+    }
+  }
+}
