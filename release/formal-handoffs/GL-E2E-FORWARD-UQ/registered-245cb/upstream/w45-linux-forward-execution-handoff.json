@@ -1,0 +1,1181 @@
+{
+  "actual_linux_replay": {
+    "bundle_manifest": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "candidate_revision": "2720417c611ec151631fbaa4e227fc91b6a80136",
+    "compiler": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "exact_continuous_fixture": {
+      "certified_and_requested_output_interval": [
+        "-3/5",
+        "3/5"
+      ],
+      "combined_increment_radius": "1/5",
+      "declared_joint_failure_upper": "3/10",
+      "equivalent_original_embeddings": 4,
+      "exact_output_coverage": "7/10",
+      "increments": 6,
+      "input_law": "Uniform probability on the unit interval. The exact included range for the accepted stage-six output is [1/5,9/10].",
+      "product_of_marginal_successes": "18/25",
+      "reason": "Without a numerical failure, stage six is u minus 4/5. Falling inside [-3/5,3/5] therefore requires u at least 1/5. The numerical failure starts strictly above 9/10 and sends the output outside the interval. Uniform mass of the accepted interval is 9/10 minus 1/5."
+    },
+    "measured_modules": 5015,
+    "named_source_audit": {
+      "axioms": {
+        "ForwardExecutionFixture.exact_continuous_coverage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ForwardExecutionFixture.product_coverage_overstates_the_result": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ForwardExecutionFixture.requested_continuous_failure_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ForwardExecutionRequestMismatchFixture.narrowed_output_interval_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ForwardExecutionRequestMismatchFixture.narrower_request_decodes_and_is_valid": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ForwardExecutionRequestMismatchFixture.original_request_accepted": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ForwardJointFixture.original_joint_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ForwardJointFixture.three_numeric_uses_charge_one_source": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.General.SolverCertificate.encloses_requested_original_solution": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.UQ.ForwardExecution.original_execution_coverage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.UQ.ForwardExecution.original_execution_failure_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w45a01.WvcVtHvg/output",
+          "-o",
+          "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardExecutionFinalAudit.olean",
+          "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardExecutionFinalAudit.lean"
+        ],
+        "cwd": "/var/tmp/geolean-w45a01.WvcVtHvg/source",
+        "exit_code": 0,
+        "log": {
+          "bytes": 8662,
+          "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/named.log",
+          "sha256": "sha256:4064e6b7f57d9b4a5a61c624de485b8c0a2c5932866bb10555fb0dc9e3422671"
+        }
+      },
+      "generated_source": {
+        "bytes": 2015,
+        "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardExecutionFinalAudit.lean",
+        "sha256": "sha256:df62e1e2c4009d64de75182f879aa4ad3c4c19adedda0f17a1ac62f7c5ff433a"
+      },
+      "signatures": {
+        "ForwardExecutionFixture.exact_continuous_coverage": "ForwardExecutionFixture.exact_continuous_coverage : (MeasureTheory.Measure.map (ForwardExecutionFixture.stages\u271d 6)\n        GeoLean.Statistics.UniformUnit.law).real\n    (Set.Icc (-(3 / 5)) (3 / 5)) =\n  7 / 10",
+        "ForwardExecutionFixture.product_coverage_overstates_the_result": "ForwardExecutionFixture.product_coverage_overstates_the_result : (MeasureTheory.Measure.map\n        (ForwardExecutionFixture.stages\u271d 6) GeoLean.Statistics.UniformUnit.law).real\n    (Set.Icc (-(3 / 5)) (3 / 5)) <\n  (1 - 1 / 5) * (1 - 1 / 10)",
+        "ForwardExecutionFixture.requested_continuous_failure_bound": "ForwardExecutionFixture.requested_continuous_failure_bound : GeoLean.UQ.ForwardSource.Meaning\n    ForwardExecutionFixture.source\u271d ForwardExecutionFixture.request\u271d ForwardExecutionFixture.lawBytes\u271d\n    ForwardExecutionFixture.pushBytes\u271d { } 256 ForwardExecutionFixture.sourcePin\u271d ForwardExecutionFixture.lawPin\u271d\n    ForwardExecutionFixture.pushPin\u271d \u2227\n  GeoLean.Statistics.UniformUnit.law.real (ForwardExecutionFixture.stages\u271d 6 \u207b\u00b9' (Set.Icc (-(3 / 5)) (3 / 5))\u1d9c) \u2264 3 / 10",
+        "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals": "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals : GeoLean.Statistics.UniformUnit.law.real\n      (GeoLean.Statistics.DependentRiskSource.eventUnion GeoLean.DependentRiskFixture.resolve\u271d\n          GeoLean.DependentRiskFixture.declaration\u271d.uses)\u1d9c =\n    17 / 20 \u2227\n  GeoLean.Statistics.UniformUnit.law.real\n      (GeoLean.Statistics.DependentRiskSource.eventUnion GeoLean.DependentRiskFixture.resolve\u271d\u00b9\n          GeoLean.DependentRiskFixture.declaration\u271d\u00b9.uses)\u1d9c <\n    (1 - 1 / 20) * (1 - 1 / 10)",
+        "GeoLean.ForwardExecutionRequestMismatchFixture.narrowed_output_interval_refused": "GeoLean.ForwardExecutionRequestMismatchFixture.narrowed_output_interval_refused : (GeoLean.UQ.ForwardSource.replay\n      GeoLean.ForwardExecutionRequestMismatchFixture.source\u271d GeoLean.ForwardExecutionRequestMismatchFixture.narrowed\u271d\n      GeoLean.ForwardExecutionRequestMismatchFixture.law\u271d GeoLean.ForwardExecutionRequestMismatchFixture.push\u271d { } 256\n      GeoLean.ForwardExecutionRequestMismatchFixture.sourcePin\u271d GeoLean.ForwardExecutionRequestMismatchFixture.lawPin\u271d\n      GeoLean.ForwardExecutionRequestMismatchFixture.pushPin\u271d).isNone =\n  true",
+        "GeoLean.ForwardExecutionRequestMismatchFixture.narrower_request_decodes_and_is_valid": "GeoLean.ForwardExecutionRequestMismatchFixture.narrower_request_decodes_and_is_valid : GeoLean.Wire.Fields.decodeBytes\n      (GeoLean.UQ.ForwardSource.decodeRequest 256) GeoLean.ForwardExecutionRequestMismatchFixture.narrowed\u271d { } =\n    some GeoLean.ForwardExecutionRequestMismatchFixture.narrowerClaim\u271d \u2227\n  GeoLean.ForwardExecutionRequestMismatchFixture.narrowerClaim\u271d\u00b9.Valid",
+        "GeoLean.ForwardExecutionRequestMismatchFixture.original_request_accepted": "GeoLean.ForwardExecutionRequestMismatchFixture.original_request_accepted : (GeoLean.UQ.ForwardSource.replay\n      GeoLean.ForwardExecutionRequestMismatchFixture.source\u271d GeoLean.ForwardExecutionRequestMismatchFixture.request\u271d\n      GeoLean.ForwardExecutionRequestMismatchFixture.law\u271d GeoLean.ForwardExecutionRequestMismatchFixture.push\u271d { } 256\n      GeoLean.ForwardExecutionRequestMismatchFixture.sourcePin\u271d GeoLean.ForwardExecutionRequestMismatchFixture.lawPin\u271d\n      GeoLean.ForwardExecutionRequestMismatchFixture.pushPin\u271d).isSome =\n  true",
+        "GeoLean.ForwardJointFixture.original_joint_lower_bound": "@GeoLean.ForwardJointFixture.original_joint_lower_bound : \u2200 {forward : GeoLean.ForwardJointFixture.ForwardOriginal\u271d}\n  {risk : GeoLean.ForwardJointFixture.RiskOriginal\u271d}\n  (checked :\n    GeoLean.UQ.ForwardJointSource.Certificate GeoLean.ForwardJointFixture.jointRequest\u271d\n      GeoLean.ForwardJointFixture.jointReport\u271d GeoLean.ForwardJointFixture.pins\u271d forward risk),\n  forward.packet = GeoLean.ForwardJointFixture.packet\u271d \u2192\n    risk.selected = GeoLean.ForwardJointFixture.declaration\u271d \u2192\n      checked.selected.roles = GeoLean.ForwardJointFixture.roles\u271d \u2192\n        checked.packet.result = GeoLean.ForwardJointFixture.projection\u271d \u2192\n          7 / 10 \u2264\n            (MeasureTheory.Measure.map (GeoLean.ForwardJointFixture.stages\u271d 6) GeoLean.Statistics.UniformUnit.law).real\n              (Set.Icc (-(3 / 5)) (3 / 5))",
+        "GeoLean.ForwardJointFixture.three_numeric_uses_charge_one_source": "GeoLean.ForwardJointFixture.three_numeric_uses_charge_one_source : List.count GeoLean.ForwardJointFixture.rightPin\u271d\n      GeoLean.ForwardJointFixture.declaration\u271d.uses =\n    3 \u2227\n  List.count GeoLean.ForwardJointFixture.rightPin\u271d\u00b9.digest\n      (List.map GeoLean.General.SourceIndex.digest GeoLean.ForwardJointFixture.declaration\u271d\u00b9.events) =\n    1",
+        "GeoLean.General.SolverCertificate.encloses_requested_original_solution": "@GeoLean.General.SolverCertificate.encloses_requested_original_solution : \u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9]\n  [inst_1 : DecidableEq \u03b9] (certificate : GeoLean.General.SolverCertificate \u03b9) (operator : \u03b9 \u2192 \u03b9 \u2192 \u211d)\n  (rhs candidate : \u03b9 \u2192 \u211d) (radius : \u211d),\n  certificate.operator = operator \u2192\n    certificate.rhs = rhs \u2192\n      certificate.candidate = candidate \u2192\n        certificate.residualUpper / certificate.stabilityLower \u2264 radius \u2192\n          \u2203! solution,\n            GeoLean.MatrixBounds.applyMatrix operator solution = rhs \u2227\n              \u2200 (coordinate : \u03b9), |solution coordinate - candidate coordinate| \u2264 radius",
+        "GeoLean.UQ.ForwardExecution.original_execution_coverage": "@GeoLean.UQ.ForwardExecution.original_execution_coverage : \u2200 {source request lawBytes pushBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {bits : \u2115} {sourceDigest lawDigest pushDigest : String}\n  (certificate :\n    GeoLean.UQ.ForwardSource.OriginalCertificate source request lawBytes pushBytes limits bits sourceDigest lawDigest\n      pushDigest)\n  {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] (joint : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure joint]\n  {law : MeasureTheory.Measure \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)}\n  {input : \u03a9 \u2192 \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)} {trace : Fin 7 \u2192 \u03a9 \u2192 \u211d}\n  {numericalFailure : Set \u03a9},\n  GeoLean.UQ.ForwardExecution.Application certificate.packet joint law input trace numericalFailure \u2192\n    GeoLean.UQ.ForwardSource.Meaning source request lawBytes pushBytes limits bits sourceDigest lawDigest pushDigest \u2227\n      1 - \u2191certificate.claim.totalRiskUpper \u2264\n        (MeasureTheory.Measure.map (trace 6) joint).real\n          (Set.Icc (-\u2191certificate.claim.endToEndUpper) \u2191certificate.claim.endToEndUpper)",
+        "GeoLean.UQ.ForwardExecution.original_execution_failure_bound": "@GeoLean.UQ.ForwardExecution.original_execution_failure_bound : \u2200 {source request lawBytes pushBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {bits : \u2115} {sourceDigest lawDigest pushDigest : String}\n  (certificate :\n    GeoLean.UQ.ForwardSource.OriginalCertificate source request lawBytes pushBytes limits bits sourceDigest lawDigest\n      pushDigest)\n  {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] (joint : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure joint]\n  {law : MeasureTheory.Measure \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)}\n  {input : \u03a9 \u2192 \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)} {trace : Fin 7 \u2192 \u03a9 \u2192 \u211d}\n  {numericalFailure : Set \u03a9},\n  GeoLean.UQ.ForwardExecution.Application certificate.packet joint law input trace numericalFailure \u2192\n    GeoLean.UQ.ForwardSource.Meaning source request lawBytes pushBytes limits bits sourceDigest lawDigest pushDigest \u2227\n      GeoLean.Statistics.Risk.Bound joint\n        (trace 6 \u207b\u00b9' (Set.Icc (-\u2191certificate.claim.endToEndUpper) \u2191certificate.claim.endToEndUpper)\u1d9c)\n        \u2191certificate.claim.totalRiskUpper"
+      }
+    },
+    "native_import_measurement": {
+      "argv": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w45a01.WvcVtHvg/output",
+        "-o",
+        "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardProofOrigins.olean",
+        "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardProofOrigins.lean"
+      ],
+      "cwd": "/var/tmp/geolean-w45a01.WvcVtHvg/source",
+      "exit_code": 0,
+      "log": {
+        "bytes": 1016667,
+        "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/imports.log",
+        "sha256": "sha256:1a174eb9450d24535cf0f6cfe648f2f40de7b2565828ae92a7faa648168db730"
+      }
+    },
+    "original_application": {
+      "application": "One probability measure, its exact registered input marginal, measurable final stage, reference link, marginal reference-enclosure risk, joint numerical failure bound, and six successive error bounds outside numerical failure.",
+      "certificate": "All four original inputs, parser limits, rational bound and measured source, law and pushforward digests appear in OriginalCertificate and the returned original Meaning.",
+      "conclusion": "The mass of final-stage outputs outside the original request interval is bounded above by the originally requested total risk. The retained synthetic execution gives exact coverage 7/10 and confirms the 3/10 failure limit. The product of its two marginal successes overstates coverage.",
+      "control": {
+        "changed": {
+          "bytes": 290,
+          "path": "tests/fixtures/forward_execution/narrowed-request.json",
+          "sha256": "sha256:68ea6d2031a51f8632a8e0bdf1b411df96c605598171f38ebd5a154b1d676604"
+        },
+        "mutation": {
+          "changed": "59/100",
+          "field": "end_to_end_upper",
+          "original": "3/5"
+        },
+        "observed": "Original accepted; narrowed original request decodes and is valid; combined certificate replay returns none from failed containment.",
+        "original": {
+          "bytes": 287,
+          "path": "tests/fixtures/forward_joint_execution/forward-request.json",
+          "sha256": "sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7"
+        }
+      },
+      "declaration": "GeoLean.UQ.ForwardExecution.original_execution_failure_bound",
+      "joint_companion": {
+        "coverage": "7/10",
+        "expected_typed_refusals": 19,
+        "interval": [
+          "-3/5",
+          "3/5"
+        ],
+        "ordered_roles": 7,
+        "original_files": 51,
+        "risk": "3/10",
+        "shared_numerical_uses": 3,
+        "unique_charges": 3
+      }
+    },
+    "original_fixture_replays": {
+      "controls": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardJointControls.olean",
+            "tests/lean/accept/ForwardJointControls.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a01.WvcVtHvg/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 260,
+            "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/controls.log",
+            "sha256": "sha256:b2af297c591b0c5fa311fa4ef59f3d68cdc4369adb81c9bcc825b9df250daa8b"
+          }
+        },
+        "fixture": {
+          "bytes": 11182,
+          "path": "tests/lean/accept/ForwardJointControls.lean",
+          "sha256": "sha256:a3c2caabe89489cf9d1514c7323126ebb9d7c7ec68e1ef25d897c18aaca6322d"
+        },
+        "named_axioms": {
+          "GeoLean.ForwardJointControlFixture.original_ceiling_is_binding": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.ForwardJointControlFixture.original_output_interval_is_binding": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 293504,
+          "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardJointControls.olean",
+          "sha256": "sha256:852328741ac81ec8a28621af8a21090e3fdbf01998e084cbfc1162a0d5659f54"
+        }
+      },
+      "joint": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardJointExecution.olean",
+            "tests/lean/accept/ForwardJointExecution.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a01.WvcVtHvg/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 503,
+            "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/joint.log",
+            "sha256": "sha256:4d4c8769239d915812f24c689657c71b238fae87d630480717942cfcae0696f0"
+          }
+        },
+        "fixture": {
+          "bytes": 13944,
+          "path": "tests/lean/accept/ForwardJointExecution.lean",
+          "sha256": "sha256:e384dddadf6d35b4667d5bdd6d1ee5cacbdd9dbffea17d22ec1db7b86a3f3130"
+        },
+        "named_axioms": {
+          "GeoLean.ForwardJointFixture.exact_shared_execution_coverage": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.ForwardJointFixture.independent_product_overstates_shared_coverage": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.ForwardJointFixture.original_joint_lower_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.ForwardJointFixture.three_numeric_uses_charge_one_source": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 830992,
+          "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardJointExecution.olean",
+          "sha256": "sha256:38a829b772bb42d70c3c35051497a5b6f6306b3c02efbe540713ebb858968f86"
+        }
+      },
+      "negative": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardExecutionRequestMismatch.olean",
+            "tests/lean/accept/ForwardExecutionRequestMismatch.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a01.WvcVtHvg/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 427,
+            "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/negative.log",
+            "sha256": "sha256:f741dcf7ee52e6286b778c316cc877ce75cae936fa6e1326b6502f105f1da1b0"
+          }
+        },
+        "fixture": {
+          "bytes": 1796,
+          "path": "tests/lean/accept/ForwardExecutionRequestMismatch.lean",
+          "sha256": "sha256:e4956ee67ea5fed3f3f7329aa2b3abc826228095486d13aad9b58fc4300e1493"
+        },
+        "named_axioms": {
+          "GeoLean.ForwardExecutionRequestMismatchFixture.narrowed_output_interval_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.ForwardExecutionRequestMismatchFixture.narrower_request_decodes_and_is_valid": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.ForwardExecutionRequestMismatchFixture.original_request_accepted": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 81216,
+          "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardExecutionRequestMismatch.olean",
+          "sha256": "sha256:04854a1e7c43b7203b6ddcafa48b47b623e6286a0a4b0ae914f118c4b19cbe80"
+        }
+      },
+      "positive": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardExecution.olean",
+            "tests/lean/accept/ForwardExecution.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a01.WvcVtHvg/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 913,
+            "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/positive.log",
+            "sha256": "sha256:af77b39245376290d246dcc6cfe19585119b25fb17ca93bc1cd0a44717f466d2"
+          }
+        },
+        "fixture": {
+          "bytes": 13389,
+          "path": "tests/lean/accept/ForwardExecution.lean",
+          "sha256": "sha256:0860596c8c43207e2cce71324254686458402c1ad1cdb985d95636be6ca64bb5"
+        },
+        "named_axioms": {
+          "ForwardExecutionFixture.exact_continuous_coverage": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ForwardExecutionFixture.omitted_error_expansion_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ForwardExecutionFixture.originals_replayed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ForwardExecutionFixture.product_coverage_overstates_the_result": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ForwardExecutionFixture.requested_continuous_coverage": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ForwardExecutionFixture.requested_continuous_failure_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ForwardExecutionFixture.stale_source_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ForwardExecutionFixture.tighter_risk_request_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 630856,
+          "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/ForwardExecution.olean",
+          "sha256": "sha256:480d3ed3ac23766a7e3a866d1139add9b89485cc4f49f38453c44c5e943b1ba4"
+        }
+      },
+      "risk": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a01.WvcVtHvg/output/DependentRiskSource.olean",
+            "tests/lean/accept/DependentRiskSource.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a01.WvcVtHvg/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 278,
+            "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/risk.log",
+            "sha256": "sha256:bc534cc327a4a015631fe9b4ea037ac6ad24c12316f65328d7260df51429b8b4"
+          }
+        },
+        "fixture": {
+          "bytes": 8181,
+          "path": "tests/lean/accept/DependentRiskSource.lean",
+          "sha256": "sha256:cdb21ce5b9997ea1fb4b9a125a798ab58b1bf868ad61d8263c52b32bd45f797c"
+        },
+        "named_axioms": {
+          "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.DependentRiskFixture.original_bound_applies_to_the_continuous_law": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 387856,
+          "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/DependentRiskSource.olean",
+          "sha256": "sha256:c1b4fe5ef74eecf1cd121e938a2585f256f893c1b16cfd701e8f9d904d470df0"
+        }
+      },
+      "solver": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a01.WvcVtHvg/output/SolverRequestedOriginalSolution.olean",
+            "tests/lean/accept/SolverRequestedOriginalSolution.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a01.WvcVtHvg/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 430,
+            "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/solver.log",
+            "sha256": "sha256:3a1e81cd476b840befae14281f0b1d5f8676c508d7bbc0e7eed0965044980c99"
+          }
+        },
+        "fixture": {
+          "bytes": 5222,
+          "path": "tests/lean/accept/SolverRequestedOriginalSolution.lean",
+          "sha256": "sha256:87589013a3390a0e24eab2cd0612ad69720b89fc18db849f20d1f9f74418ab0b"
+        },
+        "named_axioms": {
+          "GeoLean.SolverRequestedOriginalSolutionFixture.independently_derived_solution_enclosed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.SolverRequestedOriginalSolutionFixture.original_pair_replayed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.SolverRequestedOriginalSolutionFixture.requested_original_solution_enclosed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 226192,
+          "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/SolverRequestedOriginalSolution.olean",
+          "sha256": "sha256:21aedd0d249b0e6aaeb92f9551bca8c2844d1b2d4e2413f70b37ac3017e4efec"
+        }
+      }
+    },
+    "platform": "linux-aarch64",
+    "rebuild": {
+      "command": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w45a01.WvcVtHvg/source/lean",
+          "-o",
+          "/var/tmp/geolean-w45a01.WvcVtHvg/source/.lake/build/lib/lean/GeoLean/UQ/ForwardExecution.olean",
+          "/var/tmp/geolean-w45a01.WvcVtHvg/source/lean/GeoLean/UQ/ForwardExecution.lean"
+        ],
+        "cwd": "/var/tmp/geolean-w45a01.WvcVtHvg/source",
+        "exit_code": 0,
+        "log": {
+          "bytes": 886,
+          "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/GeoLean.UQ.ForwardExecution.log",
+          "sha256": "sha256:f88f046aa8a6252f619937de44d09e7a15974bec52174fdaf68804ae5b1b7898"
+        }
+      },
+      "object": {
+        "bytes": 334960,
+        "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/GeoLean.UQ.ForwardExecution.olean",
+        "sha256": "sha256:ceac0a91874bda96337bfe00fc71a6754f8e72f223ff95c51aa7363142b34dd7"
+      },
+      "source": {
+        "bytes": 11358,
+        "path": "/var/tmp/geolean-w45a01.WvcVtHvg/source/lean/GeoLean/UQ/ForwardExecution.lean",
+        "sha256": "sha256:684ec100afc286e09f5cdf643c0cde31806414386c9ee6befbcf6e80f848d47d"
+      }
+    },
+    "remaining_application_premises": [
+      "Selected experiment law and measurable input projection, with proof that the admitted law is the input marginal of one common execution probability measure.",
+      "Reference-enclosure failure evidence and numerical failure warrant on the same selected execution, with exact event couplings for the separate joint-role profile.",
+      "Original candidate evidence for the seven actual stage outputs and all six pointwise increment bounds outside numerical failure, including the solver-stage correspondence. The retained fixtures provide mathematical controls only.",
+      "An independently approved installed candidate, verified original source and compatible GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF remain open."
+    ],
+    "reported_failure_channels": {
+      "base_continuous": {
+        "certified_and_requested_output_interval": [
+          "-3/5",
+          "3/5"
+        ],
+        "combined_increment_radius": "1/5",
+        "declared_joint_failure_upper": "3/10",
+        "equivalent_original_embeddings": 4,
+        "exact_output_coverage": "7/10",
+        "increments": 6,
+        "input_law": "Uniform probability on the unit interval. The exact included range for the accepted stage-six output is [1/5,9/10].",
+        "product_of_marginal_successes": "18/25",
+        "reason": "Without a numerical failure, stage six is u minus 4/5. Falling inside [-3/5,3/5] therefore requires u at least 1/5. The numerical failure starts strictly above 9/10 and sends the output outside the interval. Uniform mass of the accepted interval is 9/10 minus 1/5."
+      },
+      "same_law_companion": {
+        "coverage": "7/10",
+        "expected_typed_refusals": 19,
+        "interval": [
+          "-3/5",
+          "3/5"
+        ],
+        "ordered_roles": 7,
+        "original_files": 51,
+        "risk": "3/10",
+        "shared_numerical_uses": 3,
+        "unique_charges": 3
+      },
+      "selected_event_support": "Rechecked the exact archived dependent-risk result and once-per-event proof. The separate forward companion proves the same-locus 7/10 coverage for its own selected events.",
+      "selected_solver_support": "Rechecked the exact archived original matrix, RHS, candidate and solution radius; this supports the numerical premise only when the actual forward increment is identified with that verified solver result."
+    },
+    "scicert_installed_qualification": false,
+    "scoped_imports": {
+      "bytes": 2639091,
+      "path": "/var/tmp/geolean-w45a01.WvcVtHvg/output/imports.json",
+      "sha256": "sha256:64ef7756233a4260cf14cc457f905f27c302344a9b0d138eb5e717488432c59a"
+    },
+    "shared_published_import_objects": {
+      "W41": {
+        "identical_objects": 4986
+      },
+      "W44": {
+        "identical_objects": 5001
+      }
+    },
+    "task": "GL-W45-A01-HANDOFF"
+  },
+  "candidate_revision": "2720417c611ec151631fbaa4e227fc91b6a80136",
+  "consumer_task": "GEOLEAN-IN-W45-A01",
+  "depends_on": [
+    {
+      "bytes": 24544,
+      "completion_revision": "8b172cae19d8980526c7b10ecf33feff953d72a9",
+      "path": "release/formal-handoffs/GL-W45-A01/local-forward-execution-audit.json",
+      "sha256": "sha256:f7d8e3f56ec5c6ee4678ba50341c1073fb8c48bf51f27c04f1c9a3125cae7461",
+      "task": "GL-W45-A01-AUDIT"
+    },
+    {
+      "bytes": 17902,
+      "completion_revision": "d43f0f696bc98a614d0e8b69e78de03c1106ff26",
+      "path": "release/formal-handoffs/GL-W41-A01/linux-requested-solver-handoff.json",
+      "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a",
+      "task": "GL-W41-A01-HANDOFF"
+    },
+    {
+      "bytes": 613542,
+      "completion_revision": "dacbe155e4695a88ab78e0aa6420616ae98e282c",
+      "path": "release/formal-handoffs/GL-W44-A01/linux-statistical-family-handoff.json",
+      "sha256": "sha256:c7e2c0486df993255df06be1cde5bb9ac05cee4192f739dad669eed949774388",
+      "task": "GL-W44-A01-HANDOFF"
+    }
+  ],
+  "formal_application_premises": [
+    "Selected experiment law and measurable input projection, with proof that the admitted law is the input marginal of one common execution probability measure.",
+    "Reference-enclosure failure evidence and numerical failure warrant on the same selected execution, with exact event couplings for the separate joint-role profile.",
+    "Original candidate evidence for the seven actual stage outputs and all six pointwise increment bounds outside numerical failure, including the solver-stage correspondence. The retained fixtures provide mathematical controls only.",
+    "An independently approved installed candidate, verified original source and compatible GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF remain open."
+  ],
+  "format": "geolean-forward-execution-handoff/1",
+  "native_replay": {
+    "archive": {
+      "bytes": 2877693,
+      "path": "release/formal-handoffs/GL-W45-A01/linux-forward-execution-evidence.tar.gz",
+      "sha256": "sha256:eeaa568c00af6510256687a5f25efa71df4b82de323671cd1b39a4789dd6d344"
+    },
+    "archive_members": {
+      "launch.sh": {
+        "bytes": 388,
+        "sha256": "sha256:2c9ffecf744cd304517d3ca23c79e7c3fd78541727f21567c66eff986fa1666b"
+      },
+      "materials/formal_helper.py": {
+        "bytes": 13674,
+        "sha256": "sha256:d9e0a350acb26cb2e5c19b0ebe7a5b5d0b300ddfdaf56b57b3432d69a03674b8"
+      },
+      "materials/local-forward-execution-audit.json": {
+        "bytes": 24544,
+        "sha256": "sha256:f7d8e3f56ec5c6ee4678ba50341c1073fb8c48bf51f27c04f1c9a3125cae7461"
+      },
+      "materials/local-forward-execution.json": {
+        "bytes": 32691,
+        "sha256": "sha256:40a4a9bed0177a065e2dc198ebb6811fe62c873df149ab90a82c2e7bd09c0c3e"
+      },
+      "materials/local-implementation.json": {
+        "bytes": 3290,
+        "sha256": "sha256:f4b039cb30dd189b45fd69ceff2a799bab7622f7db76709c121f56075deef3d0"
+      },
+      "materials/local-negative-fixture.json": {
+        "bytes": 3354,
+        "sha256": "sha256:76224d1cfa1ef69d5d4fc14a11cc70ed6dbba9b962a5fd28a0ff86fdca36c4bc"
+      },
+      "materials/local-negative-replay.json": {
+        "bytes": 4540,
+        "sha256": "sha256:65bf3791bbd11195fd665274a8137da5e7d6e9ffa62abe6a8f6c51f28a4cd720"
+      },
+      "materials/local-positive-fixture.json": {
+        "bytes": 4506,
+        "sha256": "sha256:26b497cac1e93791f1e9383db37a0ea68d975e54875808a336f5eaa07b6ca5ca"
+      },
+      "materials/local-positive-replay.json": {
+        "bytes": 22112,
+        "sha256": "sha256:4ea82108741ce89d314121dabf289aa72b94fe26d3c6bbfffecf682d16247ac3"
+      },
+      "materials/local-readiness.json": {
+        "bytes": 12336,
+        "sha256": "sha256:c5b69e18c03d5c203f10e64e93cf02646a158e071cb593a869e522ab4c884d9a"
+      },
+      "materials/local-scope.json": {
+        "bytes": 3944,
+        "sha256": "sha256:ad3506304300d9daa0abbdca7dd102658fad00d9dcc088745f38da20d336c1e6"
+      },
+      "materials/w41-handoff.json": {
+        "bytes": 17902,
+        "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a"
+      },
+      "materials/w41-imports.json": {
+        "bytes": 2073162,
+        "sha256": "sha256:7f53e1fae7598af76b84eecd6542b4500b251823b705cc046a59ec8116b48f91"
+      },
+      "materials/w44-handoff.json": {
+        "bytes": 613542,
+        "sha256": "sha256:c7e2c0486df993255df06be1cde5bb9ac05cee4192f739dad669eed949774388"
+      },
+      "materials/w44-imports.json": {
+        "bytes": 2655159,
+        "sha256": "sha256:f38b1a46c4f70884714416bbcb92dab5a43cf204b93c8bfac5f2eed8f5ca7daf"
+      },
+      "output/DependentRiskSource.olean": {
+        "bytes": 387856,
+        "sha256": "sha256:c1b4fe5ef74eecf1cd121e938a2585f256f893c1b16cfd701e8f9d904d470df0"
+      },
+      "output/ForwardExecution.olean": {
+        "bytes": 630856,
+        "sha256": "sha256:480d3ed3ac23766a7e3a866d1139add9b89485cc4f49f38453c44c5e943b1ba4"
+      },
+      "output/ForwardExecutionFinalAudit.lean": {
+        "bytes": 2015,
+        "sha256": "sha256:df62e1e2c4009d64de75182f879aa4ad3c4c19adedda0f17a1ac62f7c5ff433a"
+      },
+      "output/ForwardExecutionFinalAudit.olean": {
+        "bytes": 37896,
+        "sha256": "sha256:2d300498f29edcab9be1ac316ed42afd4690b55bad1dedbb0571eb1a5cf2d7f9"
+      },
+      "output/ForwardExecutionRequestMismatch.olean": {
+        "bytes": 81216,
+        "sha256": "sha256:04854a1e7c43b7203b6ddcafa48b47b623e6286a0a4b0ae914f118c4b19cbe80"
+      },
+      "output/ForwardJointControls.olean": {
+        "bytes": 293504,
+        "sha256": "sha256:852328741ac81ec8a28621af8a21090e3fdbf01998e084cbfc1162a0d5659f54"
+      },
+      "output/ForwardJointExecution.olean": {
+        "bytes": 830992,
+        "sha256": "sha256:38a829b772bb42d70c3c35051497a5b6f6306b3c02efbe540713ebb858968f86"
+      },
+      "output/ForwardProofOrigins.lean": {
+        "bytes": 1052,
+        "sha256": "sha256:b292d672052562841e476524c91a427c15970a617482ce9ce8dbe091e307fab7"
+      },
+      "output/ForwardProofOrigins.olean": {
+        "bytes": 190128,
+        "sha256": "sha256:cd4737f54b5a7d9db95a04d08ec142f1d4345822ec6a4ace6877aea9bb32e1df"
+      },
+      "output/GeoLean.UQ.ForwardExecution.log": {
+        "bytes": 886,
+        "sha256": "sha256:f88f046aa8a6252f619937de44d09e7a15974bec52174fdaf68804ae5b1b7898"
+      },
+      "output/GeoLean.UQ.ForwardExecution.olean": {
+        "bytes": 334960,
+        "sha256": "sha256:ceac0a91874bda96337bfe00fc71a6754f8e72f223ff95c51aa7363142b34dd7"
+      },
+      "output/SolverRequestedOriginalSolution.olean": {
+        "bytes": 226192,
+        "sha256": "sha256:21aedd0d249b0e6aaeb92f9551bca8c2844d1b2d4e2413f70b37ac3017e4efec"
+      },
+      "output/controls.log": {
+        "bytes": 260,
+        "sha256": "sha256:b2af297c591b0c5fa311fa4ef59f3d68cdc4369adb81c9bcc825b9df250daa8b"
+      },
+      "output/imports.json": {
+        "bytes": 2639091,
+        "sha256": "sha256:64ef7756233a4260cf14cc457f905f27c302344a9b0d138eb5e717488432c59a"
+      },
+      "output/imports.log": {
+        "bytes": 1016667,
+        "sha256": "sha256:1a174eb9450d24535cf0f6cfe648f2f40de7b2565828ae92a7faa648168db730"
+      },
+      "output/joint.log": {
+        "bytes": 503,
+        "sha256": "sha256:4d4c8769239d915812f24c689657c71b238fae87d630480717942cfcae0696f0"
+      },
+      "output/named.log": {
+        "bytes": 8662,
+        "sha256": "sha256:4064e6b7f57d9b4a5a61c624de485b8c0a2c5932866bb10555fb0dc9e3422671"
+      },
+      "output/negative.log": {
+        "bytes": 427,
+        "sha256": "sha256:f741dcf7ee52e6286b778c316cc877ce75cae936fa6e1326b6502f105f1da1b0"
+      },
+      "output/network.txt": {
+        "bytes": 341,
+        "sha256": "sha256:dd4bfc357f58b8d0a77d7b955795763cc51ea4d7b26e4aa48a91cbc866c6fda1"
+      },
+      "output/positive.log": {
+        "bytes": 913,
+        "sha256": "sha256:af77b39245376290d246dcc6cfe19585119b25fb17ca93bc1cd0a44717f466d2"
+      },
+      "output/receipt.json": {
+        "bytes": 32982,
+        "sha256": "sha256:f8e84b5b90044ad3513cbda615f6edb7431b1f491c51033a78208242dcf3fbf2"
+      },
+      "output/risk.log": {
+        "bytes": 278,
+        "sha256": "sha256:bc534cc327a4a015631fe9b4ea037ac6ad24c12316f65328d7260df51429b8b4"
+      },
+      "output/solver.log": {
+        "bytes": 430,
+        "sha256": "sha256:3a1e81cd476b840befae14281f0b1d5f8676c508d7bbc0e7eed0965044980c99"
+      },
+      "replay.py": {
+        "bytes": 10199,
+        "sha256": "sha256:40bc7df684dab5da75fdd3e476f150926aefc7b35954812c0fccf0c6e641ed42"
+      },
+      "source/lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "source/lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "source/lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      },
+      "source/lean/GeoLean/General/SolverCertificates.lean": {
+        "bytes": 9143,
+        "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+      },
+      "source/lean/GeoLean/General/SolverReplay.lean": {
+        "bytes": 11720,
+        "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+      },
+      "source/lean/GeoLean/Statistics/DependentRiskSource.lean": {
+        "bytes": 11859,
+        "sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+      },
+      "source/lean/GeoLean/Statistics/UniformUnit.lean": {
+        "bytes": 1649,
+        "sha256": "sha256:31ef1250a3d73e517392838e645a45e6b592c48652b741f520212b08ffbadf5f"
+      },
+      "source/lean/GeoLean/UQ/ForwardExecution.lean": {
+        "bytes": 11358,
+        "sha256": "sha256:684ec100afc286e09f5cdf643c0cde31806414386c9ee6befbcf6e80f848d47d"
+      },
+      "source/lean/GeoLean/UQ/ForwardJointExecution.lean": {
+        "bytes": 5103,
+        "sha256": "sha256:c3dcea7de9886041af7fb5fefb19cc0d775dc8aa751cd0abe6750c6e25c7467f"
+      },
+      "source/lean/GeoLean/UQ/ForwardJointSource.lean": {
+        "bytes": 12302,
+        "sha256": "sha256:a114611537fdfcc73f7bbf7b3ec570cc1f4bfef3267ae4307e72c03f2356de5b"
+      },
+      "source/lean/GeoLean/UQ/ForwardSource.lean": {
+        "bytes": 20636,
+        "sha256": "sha256:7f0de91b7a9d7ff794ad3590e8c732b9ff6569e7613368d1567d737ae89f4387"
+      },
+      "source/tests/fixtures/dependent_risk/report.json": {
+        "bytes": 1006,
+        "sha256": "sha256:d14953fb3307bf9d0a029749f3d0bd6027492421eeb5ac1bea1367ce51d51119"
+      },
+      "source/tests/fixtures/dependent_risk/request.json": {
+        "bytes": 949,
+        "sha256": "sha256:c1e27c3f89a4d38b50dec1b79601e4a2adf271ac77514a0eaddada89738d89f3"
+      },
+      "source/tests/fixtures/forward_execution/narrowed-request.json": {
+        "bytes": 290,
+        "sha256": "sha256:68ea6d2031a51f8632a8e0bdf1b411df96c605598171f38ebd5a154b1d676604"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/aliased-digest-risk-request.json": {
+        "bytes": 1798,
+        "sha256": "sha256:2b031cc4b127b1789d837c8791fe790e86cafa7e80695fd4429a5c07c133955a"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/aliased-digest-risk-result.json": {
+        "bytes": 1854,
+        "sha256": "sha256:6389892f3f5dedcb191720074036bd3f3d56fcafe51efbbb0587f27cf9846ccf"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/changed-original-risk-warrant.json": {
+        "bytes": 1627,
+        "sha256": "sha256:2cbf649a89b035cb2731751634209a58bce8bac7ca7bcdc0454f795418761c0f"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/changed-requested-interval.json": {
+        "bytes": 1953,
+        "sha256": "sha256:77346b6846a9dade83cc47cba7069108cb16949025162b906609efc586abd642"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/exceeds-original-forward-ceiling-request.json": {
+        "bytes": 1745,
+        "sha256": "sha256:575c67120e41b9ede36cd446597607043d08d09e44aeb1453105a8fe9282e89e"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/exceeds-original-forward-ceiling-result.json": {
+        "bytes": 1952,
+        "sha256": "sha256:4688d5abe33e149f5583700ef99419df295082ba2996d89bd75d2245bcade72a"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/excess-risk-risk-request.json": {
+        "bytes": 1570,
+        "sha256": "sha256:4b61f77a1bdf135f561408fb720cf874a871138494422f5b3a80dfac12f2ca08"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/excess-risk-risk-result.json": {
+        "bytes": 1626,
+        "sha256": "sha256:2dda555672e1be4defddf07c7198ee5ac17c7ebc17b8da68c503e7a1ea94661a"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/foreign-forward-request-request.json": {
+        "bytes": 1747,
+        "sha256": "sha256:7960ec9080434012349eb40fd5bc9804e93fb77640b23f013110fd26c5089374"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/foreign-forward-request-result.json": {
+        "bytes": 1954,
+        "sha256": "sha256:1b6de6f935c8c7dda31cf9b07d0524f46c5904334606123021a8f614d403953e"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/foreign-risk-report-request.json": {
+        "bytes": 1745,
+        "sha256": "sha256:67a051c3815fbf0b1651e61811b9fa4421159264db6c4d5dc026cbc44dca68a8"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/foreign-risk-report-result.json": {
+        "bytes": 1952,
+        "sha256": "sha256:7e687af16e25f2ea0b9d65ed79866c716618654b1472588c1db6e81ce1651251"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/incomplete-result.json": {
+        "bytes": 1929,
+        "sha256": "sha256:36f4dd605214e40335f9bc3716a5f93f674af1a101bafd57608e00c4fb1f3b3f"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/invented-product-coverage.json": {
+        "bytes": 1954,
+        "sha256": "sha256:cee948672448acd032551a4161c567b43efbf091bd2c7bef717370ae07b31f15"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/marginal-for-joint-law-request.json": {
+        "bytes": 1746,
+        "sha256": "sha256:5701deb1117b5bc3419111f629d81aca154f8760bb15aa485a0b3ab95b9c678e"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/marginal-for-joint-law-result.json": {
+        "bytes": 1953,
+        "sha256": "sha256:5084d00568b5057bcb80f84f6b73d237412401e8c869df980bc370397ac31168"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/missing-surrogate-role-request.json": {
+        "bytes": 1637,
+        "sha256": "sha256:94edbc51039cc03a5a3cfff219a921438e05f2f59380fa9bd7cd51af8444335b"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/missing-surrogate-role-result.json": {
+        "bytes": 1844,
+        "sha256": "sha256:02a021dbb0726ff92bf476600f87bd6b88b531ea859b931b1d4cac50c6b277b0"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/omitted-certified-expansion.json": {
+        "bytes": 1953,
+        "sha256": "sha256:0bbba54851780f7f14a088f82697116488d49dc621db586aff3e87238afb65af"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/repeated-event-charged-in-result.json": {
+        "bytes": 1951,
+        "sha256": "sha256:025cc310e710e4f253ad7efbe3f0de58b5a947dd8c9bd75ec66331588b707fea"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/retargeted-result-selection.json": {
+        "bytes": 1952,
+        "sha256": "sha256:bb804beb0eb31a7f07ed5d1f270706cf8beddb5b0d59f53695854d7e03497672"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/same-event-digest-twice-request.json": {
+        "bytes": 1746,
+        "sha256": "sha256:c14a39537eb2519cd918f73cc8a4d16938d721d3432f70600076fce6a07b5701"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/same-event-digest-twice-result.json": {
+        "bytes": 1953,
+        "sha256": "sha256:929ac05181565b95576f9f70400492326eb8d6d544d8147d702e4761da72df5a"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/second-charge-same-event-risk-request.json": {
+        "bytes": 1798,
+        "sha256": "sha256:1360e33cb08c5d37d0eb426222e9b1719a7a0bda1cf7098b7c184b59ae5b7e8e"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/second-charge-same-event-risk-result.json": {
+        "bytes": 1854,
+        "sha256": "sha256:c183247a1e0570ecc1d95962a959565d2997d0b65874616ea936aeda93e27c4c"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/swapped-original-input-law-request.json": {
+        "bytes": 1746,
+        "sha256": "sha256:0642a6bd6361060d29e5fdd1778ac00ec2c28fb1591954b37f2e93216d76dc29"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/swapped-original-input-law-result.json": {
+        "bytes": 1953,
+        "sha256": "sha256:fcad5b4ed7ae76c32cfd671fcb5861f61661f189ef0b3f2035b4c1388f0ea6ae"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/swapped-solver-role-request.json": {
+        "bytes": 1746,
+        "sha256": "sha256:b94167533d90b69907341f0fec333f35c6b21220e0369bf7252881e8bb6cd9bb"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/swapped-solver-role-result.json": {
+        "bytes": 1953,
+        "sha256": "sha256:a142b2dd73b3f99009a1a54ca76acce7af395ddcc5e2d3be5fdebdea1d493f69"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/tighter-companion-ceiling-request.json": {
+        "bytes": 1745,
+        "sha256": "sha256:f591349518ae8f1f591b2ddf26e90815d38a4dd30bf2aa2b8c45dfff156bd206"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/tighter-companion-ceiling-result.json": {
+        "bytes": 1952,
+        "sha256": "sha256:bb804beb0eb31a7f07ed5d1f270706cf8beddb5b0d59f53695854d7e03497672"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/unknown-original-candidate-request.json": {
+        "bytes": 1746,
+        "sha256": "sha256:37aef755ff9b77bd60f93bf3735c1d930097afbb256ef5c968acf7bde7421994"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/unknown-original-candidate-result.json": {
+        "bytes": 1953,
+        "sha256": "sha256:5d27d6e23d7c7c044bf7010b49ae6334d29e651b783a90fa3f45e595b9f3ba6a"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/wrong-pushforward-original-request.json": {
+        "bytes": 1747,
+        "sha256": "sha256:589251e886d23404c78c78b4991cf9567abe104fc04d3cb8790b98d5fd60c1f2"
+      },
+      "source/tests/fixtures/forward_joint_execution/controls/wrong-pushforward-original-result.json": {
+        "bytes": 1954,
+        "sha256": "sha256:e3e618951a34233c81002f30a792741d1e6d5f5e9291274f83c67ed6b3337813"
+      },
+      "source/tests/fixtures/forward_joint_execution/forward-request.json": {
+        "bytes": 287,
+        "sha256": "sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7"
+      },
+      "source/tests/fixtures/forward_joint_execution/forward-source.json": {
+        "bytes": 1261,
+        "sha256": "sha256:bde123a2bf5edfd33d8c9c90540c2a18dad7c36463612f6cfda98b130d5f7bb4"
+      },
+      "source/tests/fixtures/forward_joint_execution/input-law.json": {
+        "bytes": 252,
+        "sha256": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f"
+      },
+      "source/tests/fixtures/forward_joint_execution/joint-request.json": {
+        "bytes": 1746,
+        "sha256": "sha256:32aa0df754d9d798e2bfba7f829f0c1ec7ae2526b7137ffa12a9bd166b26c8c0"
+      },
+      "source/tests/fixtures/forward_joint_execution/joint-result.json": {
+        "bytes": 1953,
+        "sha256": "sha256:29c75e3f8a59d6a7cc064fb2e4056cc9833cf3b563fbff8c85dd09e8763867b9"
+      },
+      "source/tests/fixtures/forward_joint_execution/pushforward.json": {
+        "bytes": 438,
+        "sha256": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35"
+      },
+      "source/tests/fixtures/forward_joint_execution/risk-request.json": {
+        "bytes": 1571,
+        "sha256": "sha256:7e8beca58226f6e19698ea5f5dacf9f2051ec6b125664a3c2bfef136446f064e"
+      },
+      "source/tests/fixtures/forward_joint_execution/risk-result.json": {
+        "bytes": 1627,
+        "sha256": "sha256:7a628ef3e0f1d45ec2899de60a0fa39f68e8f0dbcb101d0a33dd08cf9d50f6a6"
+      },
+      "source/tests/fixtures/solver_replay/dominance-packet.json": {
+        "bytes": 1308,
+        "sha256": "sha256:65ef93f035405144da26cd60a05d6153f372cd1027bb831b30467aff77d7d7e9"
+      },
+      "source/tests/fixtures/solver_replay/dominance-request.json": {
+        "bytes": 268,
+        "sha256": "sha256:258ad888a1253215de373f08d2a269bd71dd1e509d581d8913a7d7050b74da31"
+      },
+      "source/tests/lean/accept/DependentRiskSource.lean": {
+        "bytes": 8181,
+        "sha256": "sha256:cdb21ce5b9997ea1fb4b9a125a798ab58b1bf868ad61d8263c52b32bd45f797c"
+      },
+      "source/tests/lean/accept/ForwardExecution.lean": {
+        "bytes": 13389,
+        "sha256": "sha256:0860596c8c43207e2cce71324254686458402c1ad1cdb985d95636be6ca64bb5"
+      },
+      "source/tests/lean/accept/ForwardExecutionRequestMismatch.lean": {
+        "bytes": 1796,
+        "sha256": "sha256:e4956ee67ea5fed3f3f7329aa2b3abc826228095486d13aad9b58fc4300e1493"
+      },
+      "source/tests/lean/accept/ForwardJointControls.lean": {
+        "bytes": 11182,
+        "sha256": "sha256:a3c2caabe89489cf9d1514c7323126ebb9d7c7ec68e1ef25d897c18aaca6322d"
+      },
+      "source/tests/lean/accept/ForwardJointExecution.lean": {
+        "bytes": 13944,
+        "sha256": "sha256:e384dddadf6d35b4667d5bdd6d1ee5cacbdd9dbffea17d22ec1db7b86a3f3130"
+      },
+      "source/tests/lean/accept/SolverRequestedOriginalSolution.lean": {
+        "bytes": 5222,
+        "sha256": "sha256:87589013a3390a0e24eab2cd0612ad69720b89fc18db849f20d1f9f74418ab0b"
+      }
+    }
+  },
+  "status": "published_scoped_linux",
+  "task": "GL-W45-A01-HANDOFF"
+}
