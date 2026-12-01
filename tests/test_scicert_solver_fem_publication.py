@@ -137,6 +137,23 @@ def test_solver_fem_stages_exact_selected_report_and_request(originals):
     assert all(retained[raw_digest(raw)] == raw for raw in originals.values())
 
 
+@pytest.mark.parametrize("changes_descriptor", [False, True])
+def test_solver_fem_accepts_the_historical_execution_harness_identity(originals, changes_descriptor):
+    request = json.loads(originals["proof_request"])
+    historical = request["registered_sources"]["harness-source"]
+    historical.update(index(b"historical execution harness\n"))
+    if changes_descriptor:
+        historical["id"] = "unregistered-harness"
+    originals["proof_request"] = canonical(request)
+    marker, approval = selected(originals)
+    if changes_descriptor:
+        with pytest.raises(VerificationError, match="SCICERT_SOLVER_FEM_PROTOCOL: harness-source"):
+            ingress.prepare_publication(marker, **approval)
+    else:
+        result, _, _ = ingress.prepare_publication(marker, **approval)
+        assert result["roles"]["harness_source"] == index(originals["harness_source"])
+
+
 def test_solver_fem_rejects_another_candidate_before_opening_any_role(originals):
     marker, approval = selected(originals)
     approval["expected_candidate"] = raw_digest(b"another candidate")
