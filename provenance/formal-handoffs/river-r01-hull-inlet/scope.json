@@ -1,0 +1,64 @@
+{
+  "format": "geolean-scoped-original-replay/1",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R01-BIND-REQUEST",
+  "status": "ORIGINAL_HULL_INLET_PROJECTION_AND_CONDITIONAL_ROUTING_CHECKED",
+  "base": "c668f5254",
+  "archive": {
+    "provider": "NERC Environmental Information Data Centre",
+    "record": "https://doi.org/10.5285/7b2071d6-da02-4f48-a87e-ccab19a737bd",
+    "license": "Open Government Licence",
+    "original_table": "experimental_data.csv",
+    "table_sha256": "sha256:71d85cf9a1ee10608bb313a7036c1440e28ef6bc604349fa7945b70b5427b017",
+    "projection_selection_sha256": "sha256:844483587e3e91c140e830ba27c99bfa4122ad19b5b066fa2b69d1182518c60c",
+    "clock_only_projection": {
+      "path": "hull-clock-original.json",
+      "bytes": 983,
+      "sha256": "sha256:b493e51928ab74863e287093d3865dc24f7ee7ce39213a08e50e7dd25692e18b"
+    },
+    "scope": "The input carries the retained outcome-free two-scan projection. The kernel opens the exact ASCII projection bytes and independently reconstructs the time and flow conversions. Extraction and the provider-table digest were measured by the source-side custodian. Neither the mixed provider table nor the following terrain measurements are part of this replay."
+  },
+  "method": {
+    "path": "lean/GeoLean/RiverFormation/R01/PointInlet.lean",
+    "bytes": 6228,
+    "sha256": "sha256:5c7da14c63be12de827dd29906a9265e1b6ffd5ae6dbb8bc8b67c310b120b272",
+    "imports": [
+      "GeoLean.RiverFormation.R01.InitiationTrigger",
+      "GeoLean.Wire.Fields",
+      "GeoLean.Wire.Graph.EnvelopeTypes",
+      "Mathlib.Tactic.NormNum"
+    ]
+  },
+  "replay": {
+    "driver": {
+      "path": "OriginalHullInlet.lean",
+      "bytes": 1968,
+      "sha256": "sha256:5319726397e128946b41398601c4be7d6d9705dbb579e3bd7185a88e310b7f00"
+    },
+    "adverse": {
+      "path": "hull-clock-conversion-control.json",
+      "bytes": 983,
+      "sha256": "sha256:104745fa0c16a3988776d54453e15fa095ba5fab9f00e3422ebb397917ee4cec",
+      "expected": "Refuse replacing both converted flow fields with 1/1000 m^3/s while retaining the same original 50 L/min."
+    },
+    "compiler": "Lean 4.24.0, arm64-apple-darwin23.6.0, 797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "method_object_sha256": "sha256:0c192b02d1420c4c1bd502153d3fca5481f294a927ef7000aaa6abea37fc8f60",
+    "driver_object_sha256": "sha256:056206039c3ccc122e1e85e7c11b54865ade8f4df2c8a8e6282f752f69984ffa",
+    "command": "With the matching local import objects on LEAN_PATH, compile PointInlet.lean with lean -M 2500 and then compile OriginalHullInlet.lean with lean -M 3000.",
+    "observed": {
+      "exit_code": 0,
+      "driver_seconds": 7.83,
+      "driver_peak_resident_bytes": 2459942912,
+      "named_axioms_path": "named-axioms.txt",
+      "named_axioms_sha256": "sha256:52e007cdaa5f0c0f4afb074f34ae36837a1330e13e8fdc2187dea7fb1f6259cf"
+    }
+  },
+  "conclusion": "The decoded interval is 0 to 7200 s with nominal inlet flow 50 L/min, exactly 1/1200 m^3/s. The initial instantaneous reading remains absent. On a fixed zero-storage drainage model with a selected point inlet and positive cell areas, the routed export integrated over that nominal interval is exactly 6 m^3.",
+  "open_obligations": [
+    "Match the physical inlet position and receiving support to an independently selected drainage cell and justify the chart and zero-storage model.",
+    "Supply actual time-resolved inflow or an independently bounded realized interval to support a physical volume claim, including any flow interruptions or unmeasured storage.",
+    "Independently determine the antecedent channel status of each selected target. An existing trough may be present on the opening scan. Supply physically calibrated initiation thresholds and a later independent observation on the same support for a channel initiation or no-change claim."
+  ],
+  "full_request_binding_complete": false
+}
