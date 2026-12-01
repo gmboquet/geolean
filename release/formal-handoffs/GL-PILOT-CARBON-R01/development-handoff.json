@@ -1,0 +1,20 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-CARBON-R01-BIND",
+      "PILOT-CARBON-R01-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-CARBON-R01",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-PILOT-CARBON-R01/development-binding.json",
+    "revision": "c0fe571e579c74cc693b77a6a07853c8f879de57",
+    "sha256": "sha256:0fd44885536c007d017c90ef439b8e72d8116c18bb8e6a6b7df477be0b6dc05f",
+    "task": "GL-PILOT-CARBON-R01-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-CARBON-R01-HANDOFF"
+}
