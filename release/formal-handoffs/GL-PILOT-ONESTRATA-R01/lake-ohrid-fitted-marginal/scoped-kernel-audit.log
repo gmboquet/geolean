@@ -1,0 +1,42 @@
+'GeoLean.OneStrata.R01.OriginalOhridFittedMarginal.originalSelectedWords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OriginalOhridFittedMarginal.originalOlderPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OriginalOhridFittedMarginal.analyticalOverlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OriginalOhridFittedMarginal.candidateTable0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OriginalOhridFittedMarginal.referenceTable0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OriginalOhridFittedMarginal.candidateNormalizedFourCells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OriginalOhridFittedMarginal.referenceNormalizedFourCells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.AnchoredMonotoneMarginal.conditionedCut_eq_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.AnchoredMonotoneMarginal.olderRoster_factor_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.AnchoredMonotoneMarginal.backwardTail_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.AnchoredMonotoneMarginal.TailTable.sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OriginalOhridFittedMarginal.candidateFullMarginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OriginalOhridFittedMarginal.referenceFullMarginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.AnchoredMonotoneMarginal.ohridOutsideZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

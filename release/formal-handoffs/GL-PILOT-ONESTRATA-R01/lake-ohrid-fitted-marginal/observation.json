@@ -1,0 +1,73 @@
+{
+  "artifacts": {
+    "lean/GeoLean/OneStrata/R01/AnchoredMonotoneMarginal.lean": {
+      "bytes": 13723,
+      "sha256": "sha256:4407e11676471494cf3e8cf36e669697ab3c3a82bd509b9c25a1d2076d7ccdc3"
+    },
+    "lean/GeoLean/OneStrata/R01/MonotonePath.lean": {
+      "bytes": 27900,
+      "sha256": "sha256:f489db248fb602fba917e32998afe97ff5a32d9ffa374d42a7520ae6f0400f8d"
+    },
+    "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-fitted-marginal/OriginalFittedMarginal.lean": {
+      "bytes": 28898,
+      "sha256": "sha256:9f75546f59877071b0e9943bcdb98426bc16a98a952000293ab603858ef3ef56"
+    },
+    "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-fitted-marginal/changed-original.log": {
+      "bytes": 99,
+      "sha256": "sha256:4a8c505b4588d3d904743d57291f4459d3fe88476138b4420aac285b72a4adbf"
+    },
+    "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-fitted-marginal/measured-darwin-objects.tar.gz": {
+      "bytes": 587187,
+      "sha256": "sha256:f6b5e9974b24b86ff0df480e73199ba0619ec1d5fd39a2b717161b64339b48af"
+    },
+    "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-fitted-marginal/scoped-kernel-audit.log": {
+      "bytes": 1867,
+      "sha256": "sha256:68fe7e43e04bab12a6b05e067b21f7a578e2c2ce10cdf4c3f9a169062c190d77"
+    },
+    "tools/render_onestrata_ohrid_fitted_proof.py": {
+      "bytes": 10408,
+      "sha256": "sha256:8b7cc2d4c72a8f7f533c6e025780676522a5f8d6054c6038b74e5366549a49af"
+    }
+  },
+  "checkpoint_observation_sha256": "sha256:63bc6aa631b962d4329be40cb068b9058e158ede7280ba46683c9093d1f8fd2c",
+  "compiler": {
+    "bytes": 49968,
+    "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
+  },
+  "complete_occurrence_tensor_sha256": "sha256:20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5",
+  "fit_forecast_sha256": "sha256:b22192170a7ae9de0994bd2432fae5e5865f13beb950008f0d1b30ca2e15363e",
+  "format": "geolean-onestrata-r01-four-cell-formal-observation/1",
+  "measured_checks": [
+    "original indexed SHA-256 projection",
+    "exact IEEE decode",
+    "original anchors",
+    "complete monotone cell reduction",
+    "exact weight agreement within 1/10^67",
+    "changed original refusal"
+  ],
+  "named_kernel_audits": 14,
+  "object_members": {
+    "GeoLean/OneStrata/R01/AnchoredMonotoneMarginal.olean": {
+      "bytes": 486096,
+      "sha256": "sha256:9a00a020528be2fef8966e4761ce4fdce5f633e749fd93d4672b7e990d474569"
+    },
+    "GeoLean/OneStrata/R01/MonotonePath.olean": {
+      "bytes": 410544,
+      "sha256": "sha256:b2319f154fdf60582a8960a8fe58e9499f19f5965889cb4cfd0c836454759b9a"
+    },
+    "OriginalFittedMarginal.olean": {
+      "bytes": 1193688,
+      "sha256": "sha256:e7ee579efd8401831dcb82d3fa7a0f0f0fda9305523956c441721748dc4043cd"
+    }
+  },
+  "original_boundary": "The host renderer authenticates and indexes the full measured occurrence tensor. The kernel proves the result conditional on the selected indexed projection, positive common older factor and stated nominal anchor model.",
+  "procedure_sha256": "sha256:c0af8a3569e3b7c40f305f3cbd385b02cf2e43067f5cb06b54157775e02d1ec0",
+  "recorded_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "status": "SCOPED_ORIGINAL_FIT_PROOF",
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST"
+}
