@@ -1,0 +1,51 @@
+{
+  "approved_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "artifacts": {
+    "provenance/onestrata-r01/lake-ohrid/OhridStudyCustody.lean": {
+      "bytes": 1920,
+      "sha256": "sha256:5472faaa588e7f78549c9784879e7933af3380aee2198f9bf98a4a66ab272022"
+    },
+    "provenance/onestrata-r01/lake-ohrid/approved-linux/custody-axioms.log": {
+      "bytes": 225,
+      "sha256": "sha256:94a4821449fcca0b993a2264d727b61598d63ea501ada3907c71f9affc3bac46"
+    },
+    "provenance/onestrata-r01/lake-ohrid/approved-linux/custody-objects.tar.gz": {
+      "bytes": 48364,
+      "sha256": "sha256:a579c9dda1e4b5a46ec3d3a643dcec2026609b4a6ffae51f1167d1d0f1bf460c"
+    },
+    "provenance/onestrata-r01/lake-ohrid/date-comparison-protocol.json": {
+      "bytes": 2135,
+      "sha256": "sha256:37144122cf380cfe6401f9bd8f070c6460648f657d4b185e8777f765def6a061"
+    },
+    "tools/render_onestrata_ohrid_custody.py": {
+      "bytes": 3300,
+      "sha256": "sha256:de42a4cc5907286beede2f80592f6486447796e6cc03f08bce0e84b51726d2ab"
+    }
+  },
+  "chronology_scope": "Study-local committed input, freeze and release events. Both originals were publicly available before this study.",
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "forecast_chronology_object_sha256": "sha256:db9e25639588c06d3f0e41d8a9926a957e5c7017f3c1944657397e43852faba4",
+  "forecast_freeze_commit": "28be4e379ba61d50b20c971548585c5fe79ad793",
+  "format": "geolean-original-formal-replay/1",
+  "named_axioms": {
+    "GeoLean.General.ForecastRoster.check_milestones_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GeoLean.OneStrata.R01.OhridStudyCustody.local_issue_precedes_both_releases": [
+      "propext",
+      "Quot.sound"
+    ],
+    "GeoLean.OneStrata.R01.OhridStudyCustody.target_at_issue_refused": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "ohrid_custody_object_sha256": "sha256:a8cd2ab1899e78d18362b44444264545a3d41571d00b6afdcff2b85c9cac1576",
+  "original_release_commit": "03763ef283265691c44770b1a2b7875368510928",
+  "result": "Both separate reserved originals enter this study after the selected forecast was frozen. The equal-clock target control is rejected.",
+  "task_id": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "upstream": "GL-W38-PIL01-HANDOFF",
+  "upstream_revision": "803a5357b167280f38a5279fed9b5bb7cee86424"
+}
