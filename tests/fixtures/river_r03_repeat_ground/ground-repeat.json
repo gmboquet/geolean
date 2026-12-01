@@ -1,0 +1,39 @@
+{
+  "format": "geolean-river-r03-nominal-repeat-ground/1",
+  "patch_epsg_6339_west_south_east_north_m": [
+    553869,
+    5410315,
+    553879,
+    5410325
+  ],
+  "nadcon5_grid_sha256": "sha256:560d65e871afdcfed3d736074f5b3b82cb2fd74d25f988cc556824eceeafce96",
+  "survey_2009": {
+    "original_sha256": "sha256:533c05d9e6a078b48416e77864fa360a06d2a43a85bc4f960220b16f6fef898c",
+    "bytes": 52296565,
+    "native_horizontal_reference": "NAD83(NSRS2007) / UTM zone 10N",
+    "count": 272,
+    "navd88_elevation_mm": [
+      53164,
+      54325
+    ],
+    "median_navd88_elevation_mm": "54074627/1000",
+    "wkt_sha256": "sha256:25b89612942eb4b6917530aeb31396bca1263c23639f01d04a2d71b356bab481"
+  },
+  "survey_2013": {
+    "original_sha256": "sha256:f7a809403dd4c11ef1f64bd5b560eba13870e368baf8efaae09dfff7744ce3e3",
+    "bytes": 81529864,
+    "native_horizontal_reference": "NAD83(2011) / UTM zone 10N",
+    "count": 347,
+    "navd88_elevation_mm": [
+      53170,
+      54361
+    ],
+    "median_navd88_elevation_mm": "2164401/40",
+    "wkt_sha256": "sha256:e03cfcb2bda4376b50692ebd80062bc16c17a523aa13532e41cdd3a176ecbff8"
+  },
+  "differences_2013_minus_2009_navd88_mm": [
+    -1155,
+    1197
+  ],
+  "scope": "Observed ground-return ranges at nominally projected positions. Surface stability and pointwise registration error require independent evidence."
+}

@@ -1,0 +1,139 @@
+{
+  "data": {
+    "2009_original": {
+      "bytes": 52296565,
+      "catalogue": "https://www.fisheries.noaa.gov/inport/item/50157",
+      "count": 272,
+      "median_navd88_elevation_mm": "54074627/1000",
+      "native_horizontal_reference": "NAD83(NSRS2007) / UTM zone 10N",
+      "navd88_elevation_mm": [
+        53164,
+        54325
+      ],
+      "original_sha256": "sha256:533c05d9e6a078b48416e77864fa360a06d2a43a85bc4f960220b16f6fef898c",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/2608/20090222_48122G3214.copc.laz",
+      "wkt_sha256": "sha256:25b89612942eb4b6917530aeb31396bca1263c23639f01d04a2d71b356bab481"
+    },
+    "2013_original": {
+      "bytes": 81529864,
+      "catalogue": "https://www.fisheries.noaa.gov/inport/item/50172",
+      "count": 347,
+      "median_navd88_elevation_mm": "2164401/40",
+      "native_horizontal_reference": "NAD83(2011) / UTM zone 10N",
+      "navd88_elevation_mm": [
+        53170,
+        54361
+      ],
+      "original_sha256": "sha256:f7a809403dd4c11ef1f64bd5b560eba13870e368baf8efaae09dfff7744ce3e3",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/2615/nooksack48122G3214.copc.laz",
+      "wkt_sha256": "sha256:e03cfcb2bda4376b50692ebd80062bc16c17a523aa13532e41cdd3a176ecbff8"
+    },
+    "datum_grid": {
+      "bytes": 39965338,
+      "sha256": "sha256:560d65e871afdcfed3d736074f5b3b82cb2fd74d25f988cc556824eceeafce96",
+      "url": "https://cdn.proj.org/us_noaa_nadcon5_nad83_2007_nad83_2011_conus.tif"
+    },
+    "observation_projection": {
+      "bytes": 1355,
+      "path": "tests/fixtures/river_r03_repeat_ground/ground-repeat.json",
+      "sha256": "sha256:5f3dce5d1b9980446694e140191829d47587f8516794c374831b9d7c57a46bb4"
+    }
+  },
+  "depends_on": [
+    "GL-PILOT-RIVER_FORMATION-R03-CHANGE-16"
+  ],
+  "format": "geolean-antecedent-repeat-ground-handoff/1",
+  "previous": {
+    "bytes": 9429,
+    "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-16-vertical-control.json",
+    "sha256": "sha256:e96c4beabb2d7c3609a3c8ed5b20976017381343b0c38220bb10b0d959d2d47e"
+  },
+  "remaining": [
+    "Select an independently dated, visible and stable tie surface with exposure and corresponding survey-point error. The nominal mapped patch comparison leaves that physical correspondence and a pointwise error bound unresolved.",
+    "Publish actual issue and matched released survey originals with the registered SciCert witness. Reopen the candidate-bound GeoLean proof before recording the base binding."
+  ],
+  "reproduction": {
+    "adverse_control": "The script rejected a substituted 2013 digest in the 2009 role before decoding.",
+    "decoder_versions": {
+      "laspy": "2.7.0",
+      "lazrs": "0.8.2",
+      "numpy": "2.4.4"
+    },
+    "lean_argv": [
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "--root=.",
+      "tests/fixtures/river_r03_repeat_ground.lean"
+    ],
+    "lean_version": "4.24.0",
+    "measurement_argv": [
+      "python3",
+      "tools/measure_river_r03_repeat_ground.py",
+      "--tile-2009",
+      "<original-2009>",
+      "--sha256-2009",
+      "533c05d9e6a078b48416e77864fa360a06d2a43a85bc4f960220b16f6fef898c",
+      "--tile-2013",
+      "<original-2013>",
+      "--sha256-2013",
+      "f7a809403dd4c11ef1f64bd5b560eba13870e368baf8efaae09dfff7744ce3e3",
+      "--grid",
+      "<pinned-NADCON-grid>",
+      "--cct",
+      "<pinned-cct>",
+      "--bounds",
+      "553869",
+      "5410315",
+      "553879",
+      "5410325"
+    ],
+    "named_axiom_audits": {
+      "bytes": 404,
+      "path": "provenance/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03-CHANGE-17-repeat-ground-axioms.txt",
+      "sha256": "sha256:afd0ebb8f71b3f9c4637ff98bc28f4a64b60b3d073ee66dcc24e954abf2027c4"
+    },
+    "transform_tool": {
+      "bytes": 59520,
+      "path": "/opt/homebrew/bin/cct",
+      "sha256": "sha256:3709f6ba5cb971bd6ed9167a6b0e776f1652a8b658ffa1f7b5aea5d810ed132b",
+      "version": "PROJ 9.9.0"
+    }
+  },
+  "reserved_outcome_opened": false,
+  "result": {
+    "ground_returns": {
+      "2009": 272,
+      "2013": 347
+    },
+    "observed_ground_range_overlap_mm": [
+      53170,
+      54325
+    ],
+    "possible_differences_2013_minus_2009_navd88_mm": [
+      -1155,
+      1197
+    ],
+    "site_specific_radius_admitted": false
+  },
+  "sources": [
+    {
+      "bytes": 6688,
+      "path": "tools/measure_river_r03_repeat_ground.py",
+      "sha256": "sha256:ed91aaa416d0da311f0207b618137141c233f363e4d1ad6baacf5546f125e7bb"
+    },
+    {
+      "bytes": 5582,
+      "path": "tools/prepare_river_r03_antecedent_coverage.py",
+      "sha256": "sha256:7e65b6ce4f05be5eca6a6c9cf9cb36668e138b01300ee0f1e6ea36fa8eaed3c6"
+    },
+    {
+      "bytes": 2290,
+      "path": "tests/fixtures/river_r03_repeat_ground.lean",
+      "sha256": "sha256:24017cbc7d7bcd003c8cdacdf0723dcd38754757b2a42afa663e9a0b971b9140"
+    }
+  ],
+  "status": "COMPLETE_SCOPED_ORIGINAL_REPEAT_SCREEN",
+  "task": "GL-PILOT-RIVER_FORMATION-R03-CHANGE-17"
+}
