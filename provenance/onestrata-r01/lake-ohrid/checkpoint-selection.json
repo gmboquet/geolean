@@ -1,0 +1,40 @@
+{
+  "code_meta_sha256": "sha256:881526735b374935192caa8c4e0905354d3f5f07f549421f205cf2f9e8314a34",
+  "config_sha256": "sha256:a95ed9c59c53161cb2afa8286d18fa35da6ddab33ad2ab25bcf749d1bdf361db",
+  "format": "geolean-onestrata-r01-checkpoint-selection/1",
+  "metadata_original": {
+    "path": "demo/data/cerro-las-lajas/provider_metadata.json",
+    "revision": "6f7fd530287d91448c4406ddb81be037e31e3e8a",
+    "sha256": "sha256:9afbe6e5e104c46644dd13e5e61ea818ef79bf65047f573dfe824f2a8b493a7a"
+  },
+  "release_id": "ones_260722_ckpt25200_v11",
+  "source_file_sha256": {
+    "evaluate_mlm.py": "sha256:4820d97fb0c4ae8614f3e7a61e85542d9417a9e5dc129a23e8f811f6b2a2562d",
+    "heads.py": "sha256:b67f90a78a8a15aff23af823393abc97e0d9626e0bd74034c9f06f4db35b27d2",
+    "infer.py": "sha256:b9d757e349efd22eb2783863470918132c4ebe0e0b3cb40c88cd8321109785dc",
+    "loss.py": "sha256:b388ee9db13314b89e7e335bf4e4e831d6102deb33144f4a287d0f1d03c04b7f",
+    "monotonic_path_loss.py": "sha256:538a7f439ee982be3e9b1ed73e7379801ece4483fca8db8d6210118ffe3334fd",
+    "onestrata.py": "sha256:40440b97867e96d0b6a108a95e83a54c3c28e1c363c75f13855e9fea29d681ec",
+    "post_algo.py": "sha256:b3a5bfcac2e7cb33aa1c59181c472c7736002e08dc2719363b28988db9e5db74",
+    "rohe.py": "sha256:4ba1f436643e1959c2cbbdf44923bc94aaf727b28a150020df061d7b7e26581d",
+    "train_config.py": "sha256:28a530dc8f80f3d1f48a307e2de162e39cf71a60603dcc0ccda40560d7631b3e",
+    "utils.py": "sha256:3688ad45433bebf6a2ebb1ffbbaf9d0d9c23bfe7d5c8a0db04846e1dc8955e8a",
+    "utils_data.py": "sha256:6108a374eee8990cea45561b7254869f9a9af1e1a47d92e2a5af016c084f8b4e",
+    "utils_diversity.py": "sha256:0f44cd58c7544ec9e07eade00cf1bdecf8447685c9f7bca8cf53f08df21f7a30",
+    "utils_model.py": "sha256:cd5892ee1dc87de8e1c3b2271082051cb893d4495b0a9d297759505b169aa2c4",
+    "utils_trainer.py": "sha256:410847fe44d33d819e5b092f5c5cc717204779041e4929b225db97f50d03ae82",
+    "visualization.py": "sha256:ffbd669b4a347a5920b743889d31358fa8593b5ac2dc3bf1a6b2f0ff12f4a310",
+    "visualization_distribution.py": "sha256:818ab3fce8d754c8a629169fb61d0e417fb7edcf9e8f42c4af3e388a999dcd7c",
+    "visualization_diversity.py": "sha256:437598a949e06608373a5d28d969c2a22af8c675a6f616cb9881a894a3b1da86",
+    "visualization_section.py": "sha256:daecb053ab9c6108c061fd5c6541eefc253cc1c0c426a8a153940cac82f75b92",
+    "window_evidence.py": "sha256:9dc13edd37e840197ac1a8dd2424b7d7e78e0ca206c381be8e06c86984f0b102"
+  },
+  "source_revision": "152e60f17104ac96fa1e4bda46ce20b3dc7e1197",
+  "tokens": {
+    "Aulacoseira+granulata": 7559,
+    "Ulnaria+capitata": 100429,
+    "[MASK]": 4
+  },
+  "vocabulary_sha256": "sha256:7d3679c2ec32b0000219d304ed2c2e0e284d6d1d669a896509a54eddeb3f9518",
+  "weight_sha256": "sha256:e2289c44304492907fdfa3f282cf8ea5e75ec89fd775371a8a78439c4edf479e"
+}
