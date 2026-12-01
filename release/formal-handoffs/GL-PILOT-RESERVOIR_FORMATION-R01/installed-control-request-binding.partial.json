@@ -1,0 +1,163 @@
+{
+  "schema": "geolean-task-handoff/1",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R01-BIND-REQUEST",
+  "status": "OPEN_WITH_CURRENT_INSTALLED_CONTROL_BINDING",
+  "source_parent": "356560ca",
+  "scope": "Controlled original fit-only thermal maturity. The separate Utica public-data proxy runs share the current local installation but use a different retrospective endpoint.",
+  "scicert_original": {
+    "revision": "c3d928f51b316e51fdaf6f04ee043a2209b37496",
+    "witness_update": {
+      "path": "release/pilot-runs/reservoir_formation/delivery/PILOT-RESERVOIR_FORMATION-R01-WITNESS-current-installed-control.partial.json",
+      "bytes": 16107,
+      "sha256": "sha256:55148ad2b2bb528d10ea8893109d461017e09adc193766502fffee032d6c4e82"
+    },
+    "archive": {
+      "path": "release/pilot-runs/reservoir_formation/delivery/reservoir-r01-current-installed-control.tar.gz",
+      "bytes": 47661,
+      "sha256": "sha256:b441893798ea04fd4b1ec9c32c5ed4c8aef19c909635f09c56312aff68ff4526"
+    },
+    "binding_receipt": {
+      "path": "current-candidate-geolean-binding.json",
+      "bytes": 4079,
+      "sha256": "sha256:a799792e9b591828e0afff7fe988dad1ced0bd953ceaf6cda7efaab5786b0d9c"
+    },
+    "candidate_source_revision": "df598262bd5378e6c15fd4c96716d9494d68d9b0",
+    "local_wheel_sha256": "sha256:ae384e73b22f5dbc15888cad1d2ebe0d88f348f8972b220bdfbffc2c32bf7c5a",
+    "platform": "darwin-arm64",
+    "shared_linux_candidate": false
+  },
+  "observed_binding": {
+    "candidate": {
+      "build_digest": "sha256:ad50025b4d39c4711e086ffc42a30ff8fb0c758b71aad986a8998e5b93a95ad8",
+      "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+      "source_digest": "sha256:77c5c2e4d0b51899690244c1a7f4a504cab5df25f6918a6749a65923378487ca"
+    },
+    "checker_source_sha256": "sha256:38c651d087526ede4e03ee025254f203998ee7da7f324c58752d5954979052af",
+    "checkpoint": "end",
+    "field_qualification_established": false,
+    "forecast_reconstructed": false,
+    "format": "geolean-reservoir-r01-request-preparation/1",
+    "formation": "unit-A",
+    "opened_original_sha256s": [
+      "sha256:03b083f83336536ae56fcd81052b4f8e7373e5bb0cdb713135f55636a7742b27",
+      "sha256:167626bdf38053557cd48a902364aa757a3ece7386abeb9ee0379dc9f19bb847",
+      "sha256:3081832c1249fd12ab9c1717f28768c75728d90fcc3bc64915534c7694b7ca8f",
+      "sha256:5bd6bfeea7e5d05111557f10db88018d13ef8953f574aa371fd4f9e6dfa9e68e",
+      "sha256:633f3bdf7a20542f068f6e66608eb1e8fbc29ef8b7f8f6c198e5baddb3a84b6c",
+      "sha256:9a052abc1431b5c7ee4de6f50569c9b79575539b5e42048be8023b381f8b8950",
+      "sha256:b18db39041a7b339b24585bdcd9faecb43c0735fb810d6a3c20b78c7fbc01577",
+      "sha256:c8a925388a450f05a79d5950c3f6479480dce5ebb8d0b12bd32c53a901830b22",
+      "sha256:df858f14864ebbf45d1cfac8ea8eccf60716e7da3c2e7f4bcdb1f3015a51807f",
+      "sha256:eff6c04cbe16699bd95beaf70725bbe626c3c61dd07efc2059056eb0e7af620a",
+      "sha256:f7e11865059f883051b629b5fa36018359c09e58c377662ed367bebfdbd98a5d"
+    ],
+    "original_dated_request_sha256": "sha256:eff6c04cbe16699bd95beaf70725bbe626c3c61dd07efc2059056eb0e7af620a",
+    "original_roles": {
+      "assay": "sha256:9a052abc1431b5c7ee4de6f50569c9b79575539b5e42048be8023b381f8b8950",
+      "forecast": "sha256:3081832c1249fd12ab9c1717f28768c75728d90fcc3bc64915534c7694b7ca8f",
+      "proof_request": "sha256:167626bdf38053557cd48a902364aa757a3ece7386abeb9ee0379dc9f19bb847",
+      "registration": "sha256:633f3bdf7a20542f068f6e66608eb1e8fbc29ef8b7f8f6c198e5baddb3a84b6c",
+      "thermal_request": "sha256:03b083f83336536ae56fcd81052b4f8e7373e5bb0cdb713135f55636a7742b27"
+    },
+    "projection_decision": "WITHIN_TOLERANCE",
+    "proof_request_sha256": "sha256:167626bdf38053557cd48a902364aa757a3ece7386abeb9ee0379dc9f19bb847",
+    "publication_originals_bound": true,
+    "publication_sha256": "sha256:c6ed65950accdfebdef17eb543c81595e1a355398fd725ab7c5309dcd4d216b7",
+    "required_charter_sha256": null,
+    "required_external_tasks": [
+      "PILOT-RESERVOIR_FORMATION-R01-WITNESS",
+      "GL-W38-PIL01-HANDOFF",
+      "GL-W48-PIL01-HANDOFF",
+      "GL-W51-PIL01-HANDOFF"
+    ],
+    "required_witness_roles": {
+      "adoption": [
+        "signed_charter",
+        "frozen_independent_partition",
+        "original_maturity_registration",
+        "physical_support_map"
+      ],
+      "model": [
+        "original_thermal_request",
+        "original_thermal_model",
+        "original_fit_measurements",
+        "original_dated_request",
+        "original_chronology_model",
+        "original_chronology_calibration",
+        "original_dated_controls",
+        "fit_exposure_roster"
+      ],
+      "production": [
+        "producer_source",
+        "environment",
+        "measured_workload",
+        "observer_attestation",
+        "issued_forecast_original",
+        "forecast_issue_custody",
+        "conditional_maturity_comparison"
+      ],
+      "reference": [
+        "original_released_maturity_acquisition",
+        "laboratory_calibration_and_error",
+        "release_custody",
+        "original_information_matched_reference",
+        "native_witness"
+      ]
+    },
+    "result_sha256": "sha256:df8439eae765fa118d508f13f5f5a92edb35d00463a4674200b5c5c40fe4967f",
+    "review_sha256": "sha256:ab46ae0f50503f391cf94f0aa8d3aeac9e51ef8aa627652510d9602168ab88d1",
+    "selection_sha256": "sha256:fe917a366c1f82bf08ccd38ca0efd7e8f197646d969de289d3cdb5c3b72d69a1",
+    "status": "OPEN_ACTUAL_WITNESS_AND_PROOF_REQUIRED",
+    "target": {
+      "depth_datum": "common-datum",
+      "depth_m": [
+        "80/1",
+        "81/1"
+      ],
+      "lab_id": "confirmation-lab",
+      "method": "relative-precursor-assay",
+      "observable": "transformed-fraction",
+      "sample_id": "blind-core",
+      "source_family": "blind-family",
+      "unit": "1",
+      "well_id": "blind-well"
+    },
+    "task_id": "GL-PILOT-RESERVOIR_FORMATION-R01-BIND-REQUEST",
+    "thermal_model_sha256": "sha256:c8a925388a450f05a79d5950c3f6479480dce5ebb8d0b12bd32c53a901830b22",
+    "trust_snapshot_sha256": "sha256:3d24695997f5611ab4a84714f480d55d43a3707aab57e4562be20f30b7d5793d",
+    "unopened_protected_sha256s": [
+      "sha256:9afeda5361d1b71818893e104da017f547d06b3e344aad601388ca59e5c6afcf"
+    ],
+    "upstream_handoff_authenticated": false
+  },
+  "prior_scoped_fit_proof": {
+    "revision": "bb90a778fb7d84bf4bd0ed222f797ab2358f0e1a",
+    "scope": "Independent original controlled fit clipping and interval proof. No new kernel runs were used for this publication binding."
+  },
+  "upstream_scope_screen": [
+    {
+      "task": "GL-W38-PIL01-HANDOFF",
+      "reviewed_revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "inspected_scope": "Audited forecast chronology handoff",
+      "exact_reservoir_original_compatibility": false
+    },
+    {
+      "task": "GL-W48-PIL01-HANDOFF",
+      "reviewed_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3",
+      "inspected_scope": "Flooding R03 final depth and survey",
+      "exact_reservoir_original_compatibility": false
+    },
+    {
+      "task": "GL-W51-PIL01-HANDOFF",
+      "reviewed_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a",
+      "inspected_scope": "Flooding R03 hydraulic producer and witness applicability",
+      "exact_reservoir_original_compatibility": false
+    }
+  ],
+  "remaining": [
+    "The SciCert witness requires exact original dated/thermal fit, a prospective unused whole-well/source family and lab, original freeze and release custody, matching calibrated independent measurement, and same-observable reference.",
+    "Reopen the adopted witness in the selected installed candidate and bind the exact compatible upstream handoffs and adopted calibration/projection assumptions.",
+    "Replay the named Reservoir proof and controls on those originals, audit owned propositions and inputs, and return an independently authenticated scoped result for the registered handoff."
+  ],
+  "completion_credit": false
+}
