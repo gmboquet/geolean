@@ -114,7 +114,8 @@ def main():
         reference = json.loads(load_original(args.reference, args.reference_sha256))
         forecast = json.loads(load_original(args.forecast, args.forecast_sha256))
         fossil = forecast["targets"]["fossil_target"]
-        require(Fraction(str(fossil["depth_mcd"])) == Fraction(reference["count_target_mcd"]),
+        require(forecast["format"] == "geolean-onestrata-r01-fit-conditioned-forecast/1"
+                and Fraction(fossil["depth_mcd"]) == Fraction(reference["count_target_mcd"]),
                 "Forecast does not select the independently sampled fossil support")
         report = score(selection, raw, reference, args.reference_sha256, args.forecast_sha256)
     with args.output.open("x") as output:

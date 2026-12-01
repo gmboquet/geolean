@@ -74,15 +74,38 @@ def cdf(frame, age):
 
 
 def frozen_forecast(raw, reference_frame, protocol_pin, checkpoint_pin):
+    reference_target = reference_frame["targets"]["date_target"]
+    publication = raw["targets"]["date_target"]
+    base = {"format": FORECAST, "protocol_sha256": protocol_pin,
+            "date_forecast_original_sha256": checkpoint_pin, "date_only_reference": reference_target}
+    if raw["format"] == "geolean-onestrata-r01-fit-conditioned-forecast/1":
+        procedure = (PACKET / "fit-conditioned/procedure.json").read_bytes()
+        require(digest(procedure) == raw["procedure_sha256"].removeprefix("sha256:")
+                and Q(publication["depth_mcd"]) == Q(reference_target["depth_mcd"]), "Wrong conditioned date scope")
+        arms = {}
+        for arm in ("checkpoint_plus_laboratory_fit", "laboratory_fit_only"):
+            cells = publication[arm]["cells"]
+            masses = {}
+            for cell in cells:
+                index, mass = cell["cell"], Q(cell["mass"])
+                require(type(index) is int and 0 <= index < CELLS and index not in masses and mass >= 0
+                        and Q(cell["lower_ma"]) == index * STEP and Q(cell["upper_ma"]) == (index + 1) * STEP,
+                        "Invalid conditioned cell")
+                masses[index] = mass
+            total = sum(masses.values())
+            require(abs(total - 1) <= Q(1, 10**30), "Invalid conditioned mass")
+            arms[arm] = {str(index): str(mass / total) for index, mass in sorted(masses.items())}
+        return {**base, "conditioned_grid_masses": arms, "fit_procedure_sha256": digest(procedure)}
+
+    require(raw["format"] == "geolean-onestrata-r01-unwindowed-checkpoint-marginals/1"
+            and -Q(publication["height_m"]) == Q(reference_target["depth_mcd"]), "Wrong absolute date support")
     centers = list(map(Q, raw["grid_centers_ma"]))
     require(len(centers) == CELLS and all(abs(center - (index + Q(1, 2)) * STEP) < Q(1, 10000)
                                           for index, center in enumerate(centers)), "Wrong nominal grid")
-    masses = list(map(Q, raw["targets"]["date_target"]["probability"]))
+    masses = list(map(Q, publication["probability"]))
     total = sum(masses)
     require(len(masses) == CELLS and min(masses) >= 0 and abs(total - 1) <= Q(1, 1000000), "Invalid age masses")
-    return {"format": FORECAST, "protocol_sha256": protocol_pin, "date_forecast_original_sha256": checkpoint_pin,
-            "date_only_reference": reference_frame["targets"]["date_target"],
-            "checkpoint_grid_masses": [str(mass / total) for mass in masses]}
+    return {**base, "checkpoint_grid_masses": [str(mass / total) for mass in masses]}
 
 
 def laboratory(raw):
@@ -123,12 +146,16 @@ def compare(forecast, forecast_sha256, protocol_sha256, raw):
     mean, mswd, years, observed = laboratory(raw)
     lower, upper = mean - Q(years, 10**6), mean + Q(years, 10**6)
     fit = forecast["date_only_reference"]
-    checkpoint = grid_score(enumerate(map(Q, forecast["checkpoint_grid_masses"])), lower, upper)
+    if "conditioned_grid_masses" in forecast:
+        scores = {arm: grid_score(((int(index), Q(mass)) for index, mass in cells.items()), lower, upper)
+                  for arm, cells in forecast["conditioned_grid_masses"].items()}
+    else:
+        scores = {"checkpoint": grid_score(enumerate(map(Q, forecast["checkpoint_grid_masses"])), lower, upper)}
     reference_result = grid_score(((int(index), Q(mass)) for index, mass in fit["grid_masses"].items()), lower, upper)
     return {"format": "geolean-onestrata-ohrid-date-comparison-result/1", "selection_sha256": forecast_sha256,
             "laboratory_original_sha256": digest(raw), "weighted_mean_ma": str(mean), "mswd": str(mswd),
             "outward_analytical_radius_years": years, "analytical_band_ma": [str(lower), str(upper)],
-            "original_crystals": observed, "checkpoint": checkpoint, "date_only": reference_result,
+            "original_crystals": observed, **scores, "date_only": reference_result,
             "uncoarsened_date_only_mass": str(cdf(fit, upper) - cdf(fit, lower)),
             "scope": "Conditional all-crystal analytical sensitivity on one historical reserve."}
 
