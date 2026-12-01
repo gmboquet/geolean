@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "bytes": 16239,
+      "path": "lean/GeoLean/Proof/RefinedCoupledStudyCoverage.lean",
+      "sha256": "sha256:2c52a71a46a8f5f99e169f700f721eaf883cc56bcfebd718d31332ecfa6c454a"
+    },
+    {
+      "bytes": 7690,
+      "path": "tests/lean/accept/RefinedCoupledCoverage.lean",
+      "sha256": "sha256:a421e80261b5837449e595eef64a9c878f1531dbd3b33e8a7115540825a47f11"
+    }
+  ],
+  "format": "geolean-task-progress/1",
+  "next_required_originals": [
+    "The outcome-free installed SciCert refined procedure and manifest with independently measured selection pins, proof receipts and new sampler identity.",
+    "Run the exact typed refined preflight on the reopened prepared study and same-packet FEM proof. The fixture tested the checker on controlled inputs; it is not the measured candidate preflight.",
+    "Use the later authorized release and refined completion theorem only after the exact prospective check. The earlier scaled outcome release supplies neither observations nor coverage here."
+  ],
+  "observed": {
+    "compiled": "Lean 4.24.0 on Darwin arm64, staged local package imports",
+    "executable_fixture": {
+      "accepted": "Matching full-gain design with two clipped closed cells, one a singleton at their shared endpoint.",
+      "refused": [
+        "missing shared endpoint",
+        "changed fitted cell weights",
+        "foreign FEM proof pin",
+        "attenuated gain",
+        "relaxed risk"
+      ]
+    },
+    "named_audits": [
+      "GeoLean.Proof.RefinedCoupledStudyCoverage.checkDesign_sound",
+      "GeoLean.Proof.RefinedCoupledStudyCoverage.Ready.design_sound"
+    ],
+    "named_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "outcomes_accessed": false
+  },
+  "original_proof_predecessors": [
+    {
+      "bytes": 4950,
+      "path": "provenance/formal-handoffs/e2e-statistical-coverage/registered-mixed-square-refinement.json",
+      "sha256": "sha256:baddc8037e82b4b1e937e23904bb88be7bcc4f6a69de62ae5d487368b656eeba"
+    },
+    {
+      "bytes": 11480,
+      "path": "provenance/formal-handoffs/e2e-statistical-coverage/registered-coupled-terminal-refinement.json",
+      "sha256": "sha256:7e8ef5803310a1df47c1f85bd4796515cd81e27304d61aa3fe2feb4cda44de32"
+    }
+  ],
+  "status": "REFINED_FULL_GAIN_OUTCOME_FREE_COMPATIBILITY_PREPARED",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST"
+}
