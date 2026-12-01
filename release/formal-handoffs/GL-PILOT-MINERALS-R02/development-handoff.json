@@ -1,0 +1,20 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-MINERALS-R02-BIND",
+      "PILOT-MINERALS-R02-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-MINERALS-R02",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R02/development-binding.json",
+    "revision": "3a39195472ab15a3bafbacd49cb56855fa728e8b",
+    "sha256": "sha256:1df57c5669fda01e36e6de8eec00bf7bfd94e1f8242c3ef73349c94abf52d2ec",
+    "task": "GL-PILOT-MINERALS-R02-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-MINERALS-R02-HANDOFF"
+}
