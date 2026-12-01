@@ -4,6 +4,7 @@
 import argparse
 from decimal import Decimal, localcontext
 from fractions import Fraction
+import gzip
 from hashlib import sha256
 import json
 from math import comb
@@ -21,7 +22,7 @@ def require(condition, message):
 
 
 def load_original(path, pin):
-    raw = path.read_bytes()
+    raw = path.read_bytes() if path.suffix != ".gz" else gzip.decompress(path.read_bytes())
     require(sha256(raw).hexdigest() == pin, f"Wrong original: {path.name}")
     return raw
 

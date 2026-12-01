@@ -1,0 +1,14 @@
+{
+  "census_sha256": "05c714e75f8cfa9c3c75cd6e820f912dfef73aa1c40c3c140352c23900c1b794",
+  "checkpoint_minus_reference_negative_log_score": "0",
+  "count_target_mcd": "6686/25",
+  "fit_reference_sha256": "6890f317dc550eb05322bd84788853b3c5f51548e5e27a726e4475efa676cbd4",
+  "focal_count": 0,
+  "format": "geolean-onestrata-ohrid-focal-count-result/1",
+  "fossil_forecast_sha256": "b22192170a7ae9de0994bd2432fae5e5865f13beb950008f0d1b30ca2e15363e",
+  "negative_log_point_probability": "0.0044607942543542203045116",
+  "p": "1/17262",
+  "reported_effort": 77,
+  "status": "SCORED_SHARED_CONDITIONAL_FOCAL_LAW",
+  "taxon_age_response_identified": false
+}

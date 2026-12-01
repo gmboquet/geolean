@@ -1,0 +1,101 @@
+{
+  "analytical_band_ma": [
+    "4897506720934504231523/6850138642395132562500",
+    "4922057617828848386627/6850138642395132562500"
+  ],
+  "checkpoint_plus_laboratory_fit": {
+    "contained_cell_mass": "0",
+    "overlapping_cell_mass": "2988293643647784829472156802915806314527787098598555308318619825634721/10000000000000000000000000000000000000000000000000000000000000000000000",
+    "uniform_within_cell_mass": "20918055505534493806305097620410644201694509690189887158230338779443047/1953125000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "date_only": {
+    "contained_cell_mass": "0",
+    "overlapping_cell_mass": "1",
+    "uniform_within_cell_mass": "112/3125"
+  },
+  "format": "geolean-onestrata-ohrid-date-comparison-result/1",
+  "laboratory_fit_only": {
+    "contained_cell_mass": "0",
+    "overlapping_cell_mass": "30/103",
+    "uniform_within_cell_mass": "672/64375"
+  },
+  "laboratory_original_sha256": "bb27a7cc6b4d876a4ce983cf9a297838f70c0bd57cc5260d4a741f81634680f9",
+  "mswd": "10907533217656362820127723/4802949829411798017075408",
+  "original_crystals": [
+    {
+      "age_ma": "7223/10000",
+      "analytical_sigma_ma": "17/5000",
+      "label": "N1592-01"
+    },
+    {
+      "age_ma": "7287/10000",
+      "analytical_sigma_ma": "27/10000",
+      "label": "N1592-02"
+    },
+    {
+      "age_ma": "717/1000",
+      "analytical_sigma_ma": "31/10000",
+      "label": "N1592-03"
+    },
+    {
+      "age_ma": "7177/10000",
+      "analytical_sigma_ma": "17/10000",
+      "label": "N1592-04"
+    },
+    {
+      "age_ma": "7161/10000",
+      "analytical_sigma_ma": "19/10000",
+      "label": "N1592-05"
+    },
+    {
+      "age_ma": "7159/10000",
+      "analytical_sigma_ma": "3/2500",
+      "label": "N1592-06"
+    },
+    {
+      "age_ma": "3583/5000",
+      "analytical_sigma_ma": "7/2500",
+      "label": "N1592-07"
+    },
+    {
+      "age_ma": "1431/2000",
+      "analytical_sigma_ma": "39/10000",
+      "label": "N1592-08"
+    },
+    {
+      "age_ma": "1783/2500",
+      "analytical_sigma_ma": "3/625",
+      "label": "N1592-09"
+    },
+    {
+      "age_ma": "7141/10000",
+      "analytical_sigma_ma": "27/10000",
+      "label": "N1592-10"
+    },
+    {
+      "age_ma": "7129/10000",
+      "analytical_sigma_ma": "27/10000",
+      "label": "N1592-11"
+    },
+    {
+      "age_ma": "7137/10000",
+      "analytical_sigma_ma": "1/500",
+      "label": "N1592-12"
+    },
+    {
+      "age_ma": "7189/10000",
+      "analytical_sigma_ma": "9/2500",
+      "label": "N1592-13"
+    },
+    {
+      "age_ma": "448/625",
+      "analytical_sigma_ma": "17/10000",
+      "label": "N1592-14"
+    }
+  ],
+  "outward_analytical_radius_years": 1792,
+  "scope": "Conditional all-crystal analytical sensitivity on one historical reserve.",
+  "selection_sha256": "9e2ca8f114fb2887224f638ea3271c572d84d6e4aac8f3ddeba44fc5e077d7a1",
+  "uncoarsened_date_only_mass": "59513887320477360112790812062730619718449297598952399019684842814160071/96832155673294702305519407663618359638270972265998737066522109232293750",
+  "weighted_mean_ma": "196391286775267052363/274005545695805302500"
+}

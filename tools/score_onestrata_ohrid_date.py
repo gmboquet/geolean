@@ -4,6 +4,7 @@
 import argparse
 import csv
 from fractions import Fraction as Q
+import gzip
 from hashlib import sha256
 from io import StringIO
 import json
@@ -28,7 +29,7 @@ def digest(raw):
 
 
 def read_original(path, pin):
-    raw = path.read_bytes()
+    raw = path.read_bytes() if path.suffix != ".gz" else gzip.decompress(path.read_bytes())
     require(digest(raw) == pin.removeprefix("sha256:"), f"Wrong original: {path.name}")
     return raw
 
