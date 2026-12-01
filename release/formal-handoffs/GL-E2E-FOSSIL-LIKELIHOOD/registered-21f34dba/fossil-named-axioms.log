@@ -1,0 +1,22 @@
+'RegisteredFossilInput.fossilCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisteredFossilInput.inconsistentCensorRefused' depends on axioms: [propext]
+'RegisteredFossilInput.foreignAgePartitionRefused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisteredFossilInput.tightBandRefused' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegisteredFossilInput.fossilCertified :
+  ∃ protocol context roster observations terms cells,
+    Grammar.ByteDocument protocolBytes protocol ∧
+      Grammar.ByteDocument contextBytes context ∧
+        checkSources pins protocol context chronology fossils = some () ∧
+          checkUncertainty protocol = some () ∧
+            E2EChronologyObservations.reconstruct protocol chronology = some roster ∧
+              readOriginalRoster fossils = some observations ∧
+                reconstructValues protocol fossils = some terms ∧
+                  originalCountCells fossils = some cells ∧
+                    List.Forall₂ (fun input row => row.SourceCells input) cells observations ∧
+                      List.map CountBand.key requested.countBands = observedKeys terms ∧
+                        Consequences roster observations terms requested
+RegisteredFossilInput.inconsistentCensorRefused : readOriginalRoster inconsistentCensor = none
+RegisteredFossilInput.foreignAgePartitionRefused :
+  Option.map (comesFrom roster) (readOriginalRoster foreignAgePartition) = some false
+RegisteredFossilInput.tightBandRefused :
+  ¬∀ (i : Fin tooTight.countBands.length), (tooTight.countBands.get i).Covers terms
