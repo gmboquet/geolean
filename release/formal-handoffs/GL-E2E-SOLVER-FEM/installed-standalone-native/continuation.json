@@ -1,0 +1,133 @@
+{
+  "format": "geolean-original-solver-fem-continuation/1",
+  "task": "GL-E2E-SOLVER-FEM-CHANGE-02",
+  "depends_on": [
+    "GL-E2E-SOLVER-FEM-CHANGE-01"
+  ],
+  "status": "CHECKED_INSTALLED_STANDALONE_SOLVER_FEM_ORIGINALS",
+  "parent_obligation": "GL-E2E-SOLVER-FEM-BIND-REQUEST",
+  "proof_source_tree_revision": "22740cbf7e16b4e6233ac86cf45b56343fdaf917",
+  "previous_preparation": {
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/installed-standalone-solver-preparation.partial.json",
+    "bytes": 1701,
+    "sha256": "sha256:4a278705e9c14cc6fce253841f0465b75f8ebc29223ceae32664e29c075bcae3"
+  },
+  "scicert_publication": {
+    "repository": "SciCert",
+    "revision": "f73aefd6f29e8acb48001db29b023847d4452e38",
+    "path": "release/parallel-runs/PP03/2026-11-23-task-register/E2E-SOLVER-FEM-PUBLISH-INPUTS-linux-standalone-publication-partial.json",
+    "bytes": 4678,
+    "sha256": "sha256:66f23ff483922a525317589affca087a7d3bf8059bb735757fb6b3c86c66e4cc"
+  },
+  "installed_scicert_source": "f8ca606e292e6e91c7f95fd5995a367f16f3c701",
+  "exact_original_inputs": {
+    "candidate_installation": "sha256:d8d7fd0b5ba5f4e062c789342da73fd5fbab1ce8a360ca925995d48cf274c6f0",
+    "witness_selection": "sha256:7a4e4e3149105aea9e5be3f94c35dd13ef7d700e3f51f349ef1fb898ef4ba5d0",
+    "proof_request": "sha256:693e7d4f82fa8406427b2334eb402c64f580e5b80d82c3d84cfab8ed68df984c",
+    "original_report": {
+      "bytes": 25153,
+      "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+    },
+    "original_native_claim": {
+      "bytes": 1030,
+      "sha256": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3"
+    },
+    "execution_protocol_identity": "sha256:74569b60a754da3dec2fd38bd85cf062473fd3a1b4e62edb656e049cb323f63a"
+  },
+  "approved_environment": {
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "host": "The existing owner-selected Linux arm64 guest, with only loopback in the replay namespace."
+  },
+  "scoped_result": {
+    "proved_declaration": "MixedSquareInput.certified",
+    "continuum_quantity_of_interest": {
+      "lower": "-47/24",
+      "upper": "49/24"
+    },
+    "exact_discrete_output": "1/12",
+    "coordinate_radius": "1/6",
+    "named_axiom_audits": {
+      "MixedSquareInput.certified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "MixedSquareInput.originalReportValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "MixedSquareInput.originalRequestValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "MixedSquareInput.resolved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "checked_object_sha256": "sha256:f2e81986fcb70c8acea594ffca26d17fe253fb66cd4fac41e989f2e846d7ca40",
+    "measured_compilation": {
+      "accepted_invocations": 74,
+      "total_compiler_wall_nanoseconds": 273910030592,
+      "maximum_peak_memory_bytes": 3943124992
+    }
+  },
+  "command": [
+    "/usr/bin/python3.12",
+    "-s",
+    "-B",
+    "-m",
+    "tools.prepare_scicert_solver_fem_publication",
+    "--publication",
+    "publication/solver-fem-originals.json",
+    "--publication-sha256",
+    "sha256:7ddd770c3df6cdec65149125c9391664bf3b7654f9e06dcc457461668620f0f5",
+    "--request-sha256",
+    "sha256:693e7d4f82fa8406427b2334eb402c64f580e5b80d82c3d84cfab8ed68df984c",
+    "--candidate-sha256",
+    "sha256:d8d7fd0b5ba5f4e062c789342da73fd5fbab1ce8a360ca925995d48cf274c6f0",
+    "--selection-sha256",
+    "sha256:7a4e4e3149105aea9e5be3f94c35dd13ef7d700e3f51f349ef1fb898ef4ba5d0",
+    "--proof-bundle",
+    "<selected Linux bundle>",
+    "--proof-environment-sha256",
+    "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "--seconds",
+    "600",
+    "--output",
+    "checked-original"
+  ],
+  "kernel_result": {
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/installed-standalone-native/kernel-result.json",
+    "bytes": 4738,
+    "sha256": "sha256:bfb2694f3130e35787faf9508e36fc156393d5f15feabc8c2381b8fc19027a1a"
+  },
+  "original_replay_archive": {
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/installed-standalone-native/linux-original-native-evidence.tar.gz",
+    "bytes": 20308029,
+    "sha256": "sha256:e3c426a0e17106e66f6dcbd79963769c1020ab4a70f7285322fabf708b6feab8"
+  },
+  "remaining": {
+    "bind_task": "GL-E2E-SOLVER-FEM-BIND-REQUEST",
+    "consumer_scope": "The current controlled-study capture and the W51 and W52 handoffs are prerequisites for binding this proof to the combined study. This replay covers the exact nominal standalone solver selection and does not establish a coupled study or empirical qualification.",
+    "scientific_qualification_established": false
+  }
+}
