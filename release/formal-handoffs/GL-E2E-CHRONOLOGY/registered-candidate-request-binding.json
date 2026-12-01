@@ -1,0 +1,361 @@
+{
+  "consumer_task": "GEOLEAN-IN-E2E-CHRONOLOGY",
+  "format": "geolean-registered-chronology-candidate-binding/1",
+  "original_proof_inputs": {
+    "chronology": {
+      "bytes": 379,
+      "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+    },
+    "execution_protocol": {
+      "bytes": 17204,
+      "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+    },
+    "formal_publication": {
+      "bytes": 2335,
+      "sha256": "sha256:0ddd19aa8db893aadb44361b0d51e10f3edec37144c4001ad75aed09a5328af1"
+    },
+    "fossil_counts": {
+      "bytes": 1185,
+      "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+    },
+    "scientific_context": {
+      "bytes": 29985,
+      "sha256": "sha256:2de02d475e496420afd5a8c921121eb88bb20839eba1250cd0da2953151241b5"
+    }
+  },
+  "proof": {
+    "adverse_controls": {
+      "changed_temporal_target": "ControlledObservationInput.wrongTemporalTargetRefused",
+      "world_epoch_1900": "ControlledObservationInput.wrongEpochRefused"
+    },
+    "archive": {
+      "bytes": 10257073,
+      "path": "release/formal-handoffs/GL-E2E-CHRONOLOGY/registered-21f34dba/chronology-kernel-evidence.tar.gz",
+      "sha256": "sha256:0f2bccf671e84d15dfd535e3e1bac34d43c37cc7c10cf8896560277d5329ca17"
+    },
+    "archives_have_exact_method_objects_sources_and_manifest": true,
+    "artifact_entries": {
+      "ChronologyInput.lean": {
+        "bytes": 181268,
+        "path": "ChronologyInput.lean",
+        "sha256": "sha256:671d0ec944014b07adb2ea3d4d7c945228e99ef9ebf99a6a6082aaca2718a5b4"
+      },
+      "ChronologyInput.olean": {
+        "bytes": 7572808,
+        "path": "ChronologyInput.olean",
+        "sha256": "sha256:ce5533b666e2415f2a10dc277abfb0ed4f331cdecac5c03a497996a88ae87d64"
+      },
+      "chronology-replay.json": {
+        "bytes": 140188,
+        "path": "chronology-replay.json",
+        "sha256": "sha256:72d840d148bea7d0df741e1bfbbcd4dc93ca1c336da65fee9af1153705ca64af"
+      }
+    },
+    "compiler_measurement": "sha256:97bd07f57bc1b120a1ffd8bb18cfc7ea8657202beb20a6d9fe3fc05ae40181d1",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "elapsed_seconds": 135.259,
+    "input_axioms": {
+      "ControlledObservationInput.certified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.chronologyCertified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.contextValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.fossilSourceCertified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.protocolValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.wrongEpochRefused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.wrongTemporalTargetRefused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "method_axioms": {
+      "GeoLean.Historical.E2EChronologySource.original_dated_controls": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EObservationReplay.FromOriginal.fossil_count_correspondence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.DocumentAssembly.Doc.bytes_sound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "proof_environment": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 4866252655,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 46422,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "platform": {
+        "machine": "arm64",
+        "system": "Darwin"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    },
+    "retained_import_cohort": {
+      "binding_sha256": "sha256:71fc8669c10938af9f31ba18a4a22c4081f65f8a90f8610eda0d194c1a6ec24f",
+      "build_origin": "fresh-local-build",
+      "compiled_imports_in_tcb": true,
+      "compiler_execution_sha256s": [
+        "sha256:987d95d3f771dd8cb810def6dd36344e509092b8bf131b37d65bf1780bdd2174",
+        "sha256:1abd061116202ed79cbab52633081c035855ffe04bdccfb099aa81337bbcd5fd",
+        "sha256:2cc9dcc478a4138154f2d2344ddc87bfca5f72be9d978840e14db5be13131bee",
+        "sha256:c2acb8ea3a117be00fd82d3094604a3b1f2a0a6e9e8d8d6f92d2b00ccd158b13",
+        "sha256:2ab88345e24b9add15ab0349093a6843efb217f8aaf81623187c997fb3f1d5e9",
+        "sha256:a8d21edd58f77d3a8cb54b0e353a94215f04e3dfb3b8fdbdb12d291cf6ecebe8",
+        "sha256:18b852a453290b1786ea18c51084d5794bf0488d687b2897f9a8da9a75bce747",
+        "sha256:51943bcebea9b74883f4f0b706d30b16cab67341fb63913dd310530eb98e5283",
+        "sha256:b8aae1b3b1761909d8be5942dcba9589af924297c840f984fede3a64c2e9c27b",
+        "sha256:fd9aac54e9f4a9e2e99306f64fe41c25fbf76d89a1a4e02295aa8c8127a1dbb6",
+        "sha256:2d55a53603afa902975af37e2d7a656162daa10bf5a487f6b1d23d9dacc17448",
+        "sha256:470acc46c559a3e3f9cafea11ab19344c9145935e95096ec169eadb494608dba",
+        "sha256:bca3d20599b34c772a0fd7fcbfd1c0688d99e2a6dc056594fd39724f56e3d5b7",
+        "sha256:093a2c7ab1d3e4c68371f12b80696f5fec3549c29e390bf9bd91c9834f2230c0",
+        "sha256:f87c9c1badb3c32f8747252208b2e391d4457f07a3f329a852b28e985e8c318b",
+        "sha256:52858965a0b08db1616e19fd04884867973ae83e25b5078cc1bdda7921248ff6",
+        "sha256:b2a9614ed5322aad4534c1683c72b7285b20275ed54f30e451d9df35543ecf45",
+        "sha256:662922e734a20663089c8e13f6c4567db9a99476df2e588da8f29cdef905b617",
+        "sha256:301213a8a83a84c18b65b3d0217962c5ba71e56d1fc35757351a4659a19bf97e",
+        "sha256:ab0be85ba99c0580f9c4d99fea05dcd79d6ab64cccc22ba89433ef7cb4d66c1a",
+        "sha256:ed87e8c2332b2b363d2763fc7e3a97caeb62a3199b7d91c585b0dbc34d95ff3c",
+        "sha256:ac5e5490484efb13285b8146cea28d3a72aa658ce5c84ab21119d38468d873ea",
+        "sha256:7f391e7d2782acdcd8a52dbde0affd710d54991622c5e745aae615be59b1163a",
+        "sha256:590c623b65e5ec829b8ef1a0ea0cedfa076124db95b3faac018d614d0b2a2282",
+        "sha256:971de6a0d38078c444580c73198e6b4300d09a08e0f398d95f868bed0da7e59a",
+        "sha256:26db7a4d601c2ee6e8760e2e2e12e13aab51bfeaa054bb8d8b2cb133c5ad6afc",
+        "sha256:37075f6a2821473304cfcef992cbf2043afa42752d20898a741f4ace3c9e3d3a"
+      ],
+      "format": "geolean-owned-library/0.1",
+      "fresh_compilations": 27,
+      "host_pin": null,
+      "input_proof_reused": false,
+      "manifest_sha256": "sha256:143c7a9061d833a4699c6a2a729e36de6a521b30bf4c96a663ff99cd13ba1e83",
+      "modules": 27,
+      "origin": "fresh-local-build",
+      "requested_binding_sha256": "sha256:71fc8669c10938af9f31ba18a4a22c4081f65f8a90f8610eda0d194c1a6ec24f",
+      "requested_modules": 27
+    },
+    "runner": {
+      "bytes": 12692,
+      "path": "tools/replay_scicert_e2e_chronology.py",
+      "sha256": "sha256:e7f5da45724fe1677a87b6e175884083ced423392f65e58596f5fcaf699ff91f"
+    },
+    "source_tree_revision": "7d7890ecfdbdfd5f28d4a2b2314f449c2299d411",
+    "supplemental_import_objects": {
+      "Mathlib/Probability/Density.olean": {
+        "bytes": 438552,
+        "sha256": "sha256:8f1bf8a7dcfbf05a3820ded8474c691f6c1296b0f7938ee4057b06652753410f"
+      },
+      "Mathlib/Probability/Distributions/Uniform.olean": {
+        "bytes": 438272,
+        "sha256": "sha256:f2bfdbe2e492212a192355c856b17a234d4671c77901887f9d71e617dfdfa060"
+      }
+    }
+  },
+  "remaining_premises": [
+    "Physical event and depth calibration, instrumentation and model-clock identification remain empirical.",
+    "The applicability of the closed age-law and count assumptions to independent geological material remains open.",
+    "SciCert local intake and independent verification of its named native companion roots remain separate."
+  ],
+  "scicert": {
+    "candidate_proof_request": {
+      "bytes": 7536,
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-CHRONOLOGY-PUBLISH-INPUTS-21f34dba/selected-chronology-proof-request.json",
+      "sha256": "sha256:d50b8174303fd408cd3e401e6809a43872ad6eb1687b55652f673a4da3473b86"
+    },
+    "capture": {
+      "bytes": 1392,
+      "sha256": "sha256:80efc1558fbf47dbb426e462f760a5443f2d9c7b81bbe9f950db42d183628e25"
+    },
+    "checked_install_sha256": "sha256:cc0edaa7a4d3ebb830984d5761e1601cd4af209494b7ae04991336123f34b434",
+    "coupled_publication": {
+      "bytes": 3011,
+      "path": "release/parallel-runs/PP04/2026-11-23-task-register/E2E-COUPLED-DYNAMICS-PUBLISH-INPUTS-21f34dba/coupled-dynamics-originals.json",
+      "sha256": "sha256:80589962a02588bae8dbeb59836863aff086a3126577ebf334232bb3d858b18d"
+    },
+    "execution_protocol_identity": "sha256:620d5c61b84c363401cd28a4e1fc69f3d4bd15ae5b0886e94fc22a24a169a179",
+    "producer_observation": {
+      "bytes": 2525,
+      "sha256": "sha256:0bb7d6840e910890e8d27c1b707033a1762a13b00e43c89a05ac4ea7ccf3c1e7"
+    },
+    "publication_handoff": {
+      "bytes": 9001,
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-CHRONOLOGY-PUBLISH-INPUTS.json",
+      "revision": "6c360dd13fa897e93ca1bdd5ff8d68d3dad5424c",
+      "sha256": "sha256:715b0eedb99ecae679e642b2260d791940486258d84353936cd3cf6079bb22be"
+    },
+    "publication_manifest": {
+      "bytes": 3130,
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-CHRONOLOGY-PUBLISH-INPUTS-21f34dba/chronology-originals.json",
+      "sha256": "sha256:f319840b14000917cecb68d4125b463ddc87492ce2773b95cc5434c7c9697d2c"
+    },
+    "request_template": {
+      "bytes": 9378,
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/scicert-e2e-chronology-proof-request.json",
+      "revision": "969aee666e0e9df8de37ad5660a0b0b502e1ab24",
+      "sha256": "sha256:daf281e3dfada7c01e22bc7f2060b29ec378a2b88b4bef9f52c7c2ff016d5383"
+    },
+    "source_commit": "21f34dbab115e207359aaf1378acea761de60a8c",
+    "source_request": {
+      "bytes": 515,
+      "sha256": "sha256:51bef9d957c23867b060ebc5e3cfbaa81669671c2727879ce9ba46b68bbf0fe3"
+    },
+    "wheel_sha256": "sha256:4ac6d733851ee83c5a237d6a7071f19bc50eb678222953e7d646176691441ba5"
+  },
+  "scope": {
+    "closed_bp_ce_kiloyear_roundtrip_support": true,
+    "native_scicert_replay_executed": false,
+    "ordered_date_targets": true,
+    "original_fossil_csv_row_and_date_partition_join": true,
+    "physical_time_to_depth_or_model_clock_identification": false,
+    "registered_shared_draw_marginals_and_nonnegative_covariance": true,
+    "upstream_compatibility": [
+      "W46 supplies a separately audited conditional dated-source method. This proof uses the study\u2019s own dates. Physical depth transfer remains an empirical premise.",
+      "The coupled proof must match this chronology publication's exact capture, installed candidate, execution protocol and linked trajectory/readout original publication."
+    ]
+  },
+  "statement": {
+    "candidate_declaration": "ControlledObservationInput.chronologyCertified",
+    "companion_native_sci_cert_roots": [
+      "SciCert.FrozenE2EFossilInput.sourceOriginalObservationRoster",
+      "SciCert.FrozenE2EFossilInput.sourceAgeGroupCovariance",
+      "SciCert.FrozenE2EFossilInput.sourceChronologyTemporalFrame"
+    ],
+    "dated_controls": [
+      {
+        "chronology_id": "fit-age",
+        "partition": "fit",
+        "years_bp": [
+          1000,
+          1100
+        ]
+      },
+      {
+        "chronology_id": "calibration-age",
+        "partition": "calibration",
+        "years_bp": [
+          900,
+          1000
+        ]
+      },
+      {
+        "chronology_id": "confirmation-age",
+        "partition": "confirmation",
+        "years_bp": [
+          800,
+          900
+        ]
+      }
+    ],
+    "exact_lean_signature_log": {
+      "bytes": 1484,
+      "path": "release/formal-handoffs/GL-E2E-CHRONOLOGY/registered-21f34dba/chronology-named-axioms.log",
+      "sha256": "sha256:c3dab5a8ead6103e295f0ef61bce2c77883d34c1fed1ffd772fce583af366704"
+    },
+    "from_original": "ControlledObservationInput.certified",
+    "general_method": "GeoLean.Historical.E2EChronologySource.original_dated_controls",
+    "model": {
+      "bp_definition": "Years before the protocol reference epoch; conversion to CE is forbidden without a separately versioned epoch map.",
+      "dependence": "Records sharing shared_error_group use one common age draw; partitions never share a group.",
+      "epoch": "years_BP",
+      "law": "uniform_discrete_integer over each inclusive age_min_bp/age_max_bp interval"
+    },
+    "same_partition_fossil_source": "ControlledObservationInput.fossilSourceCertified",
+    "target": "Original ordered temporal supports and shared conditional age law for fit-age, calibration-age and confirmation-age.",
+    "verifier_receipt_type": "geolean-controlled-observation-replay/1"
+  },
+  "status": "candidate_bound_registered",
+  "task": "GL-E2E-CHRONOLOGY-BIND-REQUEST",
+  "upstream": {
+    "GL-E2E-CHRONOLOGY-AUDIT": {
+      "bytes": 27682,
+      "path": "release/formal-handoffs/GL-E2E-CHRONOLOGY/local-chronology-audit.json",
+      "revision": "a1e74e74d79083fe42e499fba0c817eb58afe034",
+      "sha256": "sha256:fffa2a40084905373e8825ccc4e1c7eb1aeeca266f98b55d2c6f310c82f8e703"
+    },
+    "GL-E2E-COUPLED-DYNAMICS-HANDOFF": {
+      "bytes": 20696,
+      "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/registered-candidate-handoff.json",
+      "revision": "d4545625e5041ef09a91dcaeffcbd16da5b64858",
+      "sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+    },
+    "GL-W46-SCI01-HANDOFF": {
+      "bytes": 45974,
+      "path": "provenance/formal-handoffs/GL-W46-SCI01.json",
+      "revision": "f9919cc42b0dd6a870251db6638056923a5220e1",
+      "sha256": "sha256:7af4b1a19d69aae356c64d500809de8871841b0c8432f2e2b27260bf97fa9ad1"
+    }
+  }
+}
