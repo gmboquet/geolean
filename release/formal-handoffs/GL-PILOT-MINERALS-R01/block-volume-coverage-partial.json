@@ -1,0 +1,77 @@
+{
+  "schema": "geolean-local-formal-task/1",
+  "task": "GL-PILOT-MINERALS-R01-BIND-REQUEST",
+  "status": "OPEN",
+  "source": {
+    "path": "lean/GeoLean/Minerals/R01/BlockVolumeCoverage.lean",
+    "bytes": 10803,
+    "sha256": "sha256:76dbd01043a5d27c05f4e8ecb73af8ba92ed2f139dede141d8d4b3515064023f"
+  },
+  "scicert_request": {
+    "path": "release/pilot-runs/minerals/delivery/PROOF-REQUEST-PILOT-MINERALS-R01.json",
+    "bytes": 8004,
+    "sha256": "sha256:6069ab5090ac8e72a528e34759204b833a90a5fdd34702ff3752e111f594acef",
+    "revision": "a611b8290f28a5cc6d09642b16e1fcf9943826cb"
+  },
+  "partition_checker": {
+    "path": "lean/GeoLean/Minerals/R01/BlockPartition.lean",
+    "bytes": 8008,
+    "sha256": "sha256:46e82859ef5ccc13225bb55fc59ff8b93bc9770f442715ce6d55db3b53215332",
+    "revision": "a1865a31b792a10094b5b595b5ca127ac4813ba9",
+    "declaration": "GeoLean.Minerals.R01.BlockPartition.checkedPartition"
+  },
+  "existing_original_decoder": {
+    "path": "lean/GeoLean/Minerals/R01/BlockPartitionOriginals.lean",
+    "bytes": 9145,
+    "sha256": "sha256:baf071da0d7400eec6b9021e440dd299da6077dd435d05231ac373668101ba9a",
+    "revision": "611e0684616bd47f3cfdd68fedf68a10beb58ab3",
+    "declaration": "GeoLean.Minerals.R01.BlockPartitionOriginals.check"
+  },
+  "scope": {
+    "space": "Mathlib product Lebesgue volume on the three real coordinate axes of the declared chart.",
+    "geometry": "The product of three real open intervals with the exact cast rational bounds. Boundary contact is allowed by interior disjointness.",
+    "premises": "Positive target and clipped box widths, containment in the target, pairwise absence of positive intersections, and exact rational equality of the summed clipped volumes with the target volume.",
+    "proof": "Identify each real box volume with the exact rational product of its side lengths. Derive interior disjointness for real points from the same rational clipping predicate. Add the finite disjoint volumes, then take the difference within the finite target to conclude volume zero.",
+    "checker_entry": "A successful checkedPartition for the exact target and source blocks derives every geometric premise and gives almost-everywhere coverage of the target interior by a reported contributing box."
+  },
+  "validation": {
+    "status": "FIVE_NAMED_DECLARATIONS_CHECKED",
+    "platform": "Darwin arm64",
+    "lean_version": "4.24.0",
+    "lean_compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "command": "lean -M 3072 -s 12288 --root=lean -o <isolated object root>/GeoLean/Minerals/R01/BlockVolumeCoverage.olean lean/GeoLean/Minerals/R01/BlockVolumeCoverage.lean",
+    "named_axioms": {
+      "GeoLean.Minerals.R01.BlockVolumeCoverage.volume_interior": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Minerals.R01.BlockVolumeCoverage.volume_covered": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Minerals.R01.BlockVolumeCoverage.uncovered_volume_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Minerals.R01.BlockVolumeCoverage.checked_partition_uncovered_volume_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Minerals.R01.BlockVolumeCoverage.checked_partition_covers_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "remaining_application_premises": [
+    "Authenticate the original target frame and calibrated spatial support, density measurements and independent assay evidence.",
+    "Retain the actual installed candidate witness and verify the exact original input scopes of GL-W38-PIL01-HANDOFF, GL-W48-PIL01-HANDOFF, and GL-W51-PIL01-HANDOFF.",
+    "Candidate binding and independent field qualification remain open."
+  ]
+}
