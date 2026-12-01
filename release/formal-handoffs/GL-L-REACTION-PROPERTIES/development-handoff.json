@@ -1,0 +1,19 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "L-REACTION-PROPERTIES-BIND"
+    ],
+    "intake": "GEOLEAN-IN-L-REACTION-PROPERTIES",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/development-binding.json",
+    "revision": "ae1c45eccd1c1ff39374e42bd92daf8d3030af00",
+    "sha256": "sha256:4c2606bb40c6d0fbc4c721737125c88602227a61c8bc9a966ccbd406c5c8c3eb",
+    "task": "GL-L-REACTION-PROPERTIES-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-L-REACTION-PROPERTIES-HANDOFF"
+}
