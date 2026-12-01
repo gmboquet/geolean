@@ -1,0 +1,68 @@
+{
+  "artifacts": {
+    "ObservedAperture.lean": {
+      "bytes": 2818,
+      "sha256": "sha256:1b55bc352c2a4cfceca1d129342aed3450aaebd0b5ceedf5339e4370a1353ec0"
+    },
+    "README.md": {
+      "bytes": 2304,
+      "sha256": "sha256:4665d679b7a017463daf5ffd5a67acdb73d31b5007f452fb35cc1a5c50d53bd9"
+    },
+    "aperture-high.txt": {
+      "bytes": 8,
+      "sha256": "sha256:6f47657fc05d6f3770cb62e41a61b9301f706fe6b83a605fe93a01623ca2a485"
+    },
+    "aperture-low.txt": {
+      "bytes": 7,
+      "sha256": "sha256:105e35cf4fe713070ffe8bd5177c4bd4050ab862e75d859d24f7ddf6b048b8e3"
+    },
+    "closure-maximum.txt": {
+      "bytes": 11,
+      "sha256": "sha256:3527b1ca4b61744941ba7d6b53f39f43c17efe75ce3cc40b9245d1d2d7c5c148"
+    },
+    "linux-axioms.log": {
+      "bytes": 596,
+      "sha256": "sha256:7b9d2914ae9e41ae76c1290160ab5fc16316d827b8b1bfd7556bd62de7aa5bbb"
+    },
+    "linux-proof-objects.tar.gz": {
+      "bytes": 271832,
+      "sha256": "sha256:b69bed9931892a9a2010401ecc7a2dd08d9f2c803417d8b2d3a51bb2eacd3449"
+    },
+    "publisher-originals.tar.gz": {
+      "bytes": 6164728,
+      "sha256": "sha256:a9df2d845e9df996e6e64bd5ccf3c652c44b5e86e88b74a1f4540d930a601c3d"
+    },
+    "replay-approved-linux.sh": {
+      "bytes": 1337,
+      "sha256": "sha256:53495262525b0043f47719442fe94df5bd1929c871152ba71c3b1348e5e2a57a"
+    },
+    "selection.json": {
+      "bytes": 1352,
+      "sha256": "sha256:3a328f96a198ecfc4cb4c65550747e3800c87c4f36274f59c9841eb97a3a94df"
+    }
+  },
+  "environment": {
+    "decoder_object_sha256": "sha256:97692f4582e80817a27445175169bff6ee76253d471ead1a28f55fa9e023680c",
+    "decoder_source_sha256": "sha256:511e31c4955d28dd324dc71e437a92828acc460eaf3efd07fe38e34a77998f1f",
+    "lean_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "network": "isolated",
+    "os_arch": "Linux aarch64",
+    "proof_object_sha256": "sha256:3adecc4ca0fe57e29d40ea07bfda621a48040447ef58e8a0e8d1da87d0bb999a"
+  },
+  "format": "geolean-original-formal-replay/1",
+  "observed_checks": {
+    "changed_original_control": "REFUSED_BEFORE_OUTPUT",
+    "closed_environment_recompilation": "PASS_IDENTICAL_OBJECTS_AND_AXIOM_LOG",
+    "named_axiom_audits": 5,
+    "publisher_original_replay": "PASS_IDENTICAL_SELECTION"
+  },
+  "pending": [
+    "Stage-specific measured aperture and paired runs on the selected pressure-port support",
+    "Independent rough-fracture flow comparison",
+    "Full candidate handoff"
+  ],
+  "source_selector_sha256": "sha256:d64d4cb1782fd74f22a1c8b60d91f681c14cacf05d9f6071caf99dc9055d7c13",
+  "status": "PARTIAL_ORIGINAL_MECHANICAL_GEOMETRY_REPLAYED",
+  "task_id": "GL-PILOT-OIL-R02-BIND-REQUEST"
+}
