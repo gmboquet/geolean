@@ -1,0 +1,86 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-HAB-R04-BIND",
+      "PILOT-HAB-R04-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-HAB-R04",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-PILOT-HAB-R04/local-r04-receiving-water-audit.json",
+      "revision": "9b3d26844e17748d97307d0f0f0d887d021f2536",
+      "sha256": "sha256:6aa584a519a4ab46ec6cadffd8c1765b3e881517d30120c045817e427d68567f",
+      "task": "GL-PILOT-HAB-R04-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-HAB-R04/local-r04-receiving-water-fixture-negative.json",
+      "revision": "bdd0d2c255ebc9132c784be88294dc6b45fb712a",
+      "sha256": "sha256:01a6546f61d8b23157777e3512aa4cde4d049714e3a4d4c6cb9e8833fb6a232b",
+      "task": "GL-PILOT-HAB-R04-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-HAB-R04/local-r04-receiving-water-fixture-positive.json",
+      "revision": "618bae47d86c4fa3388230ea739ee34e637fbdfa",
+      "sha256": "sha256:7bb07deb5ca4d0a51132794b72b88b1a3c9ad3fb4077b432d0ba25084fb59d90",
+      "task": "GL-PILOT-HAB-R04-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-HAB-R04/local-r04-receiving-water-replay-negative.json",
+      "revision": "0cae9b0087e845de1016e8814f9bd7107ce7b4f3",
+      "sha256": "sha256:81080c55f737fccd43e8250564ab3d928a0027e1a6968df9bc225af7fc3eb625",
+      "task": "GL-PILOT-HAB-R04-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-HAB-R04/local-r04-receiving-water-replay-positive.json",
+      "revision": "12b433f6a168c476a2ec847476783b73b5e82ccd",
+      "sha256": "sha256:80dbb8f75f3ac7e72e6d3e573b3628bc7582c9c6c2cbc3c177343f57fbf4805b",
+      "task": "GL-PILOT-HAB-R04-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-PILOT-HAB-R04/local-r04-receiving-water-scope.json",
+      "revision": "5fdf10b8b5527c0aac55669735f69c5703184817",
+      "sha256": "sha256:1dff653bcd9b833c347ba84d0db898c88e4b9bf7fbb31df7cd3cc7dd87a7ff5a",
+      "task": "GL-PILOT-HAB-R04-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the verifier-owned Lean evidence required by the adopted HAB regime stratified_mixed_and_nutrient_pulse_regimes. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "PILOT-HAB-R04-WITNESS"
+    ],
+    "request": "PROOF-REQUEST-PILOT-HAB-R04"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-HAB-R04-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W38-PIL01": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+      "revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    "GL-W48-PIL01": {
+      "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603",
+      "task": "GL-W48-PIL01-HANDOFF",
+      "task_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3"
+    },
+    "GL-W51-PIL01": {
+      "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f",
+      "task": "GL-W51-PIL01-HANDOFF",
+      "task_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a"
+    }
+  }
+}
