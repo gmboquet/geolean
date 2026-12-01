@@ -1,0 +1,587 @@
+{
+  "format": "geolean-refined-controlled-root-original-branch-premises/1",
+  "historical_platform_boundary": "Chronology and fossil retain their archived Darwin-produced objects. The current Linux observer measures those originals as bytes and uses the approved measured Linux import cohort for the new root.",
+  "named_branch_propositions": [
+    {
+      "branch": "solver_fem",
+      "custody": "Original branch proof bytes and recorded upstream premises remain selected.",
+      "direct_upstream": [],
+      "handoff_task": "GL-E2E-SOLVER-FEM-HANDOFF",
+      "original_artifacts": {
+        "proof_object": {
+          "bytes": 4098920,
+          "sha256": "sha256:f2e81986fcb70c8acea594ffca26d17fe253fb66cd4fac41e989f2e846d7ca40"
+        },
+        "proof_source": {
+          "bytes": 83117,
+          "sha256": "sha256:8390726d530c43f41394c2df5f179165cc895f0cdbe27ed13c1915b04fafccf9"
+        },
+        "receipt": {
+          "bytes": 16419,
+          "sha256": "sha256:4d62162a8fda28dc778c950c6ca9baa0b9e9415f76e34c91949f6b3f48f3edbd"
+        },
+        "request": {
+          "bytes": 7085,
+          "sha256": "sha256:693e7d4f82fa8406427b2334eb402c64f580e5b80d82c3d84cfab8ed68df984c"
+        }
+      },
+      "original_proposition_and_scope": {
+        "proposition": {
+          "applicable_declarations": [
+            "MixedSquareInput.resolved",
+            "MixedSquareInput.certified"
+          ],
+          "exact_statement": "For the original approved registered P1 two-cell problem with the fixed mixed boundary, identity tensor, and loads 1/1 and 2/1, prove SPD and existence of the finite and weak solutions. Bind the packet, solver residual and coordinate enclosure to the reduced stiffness and load, then use the reconstructed equilibrated flux, the original energy residual and the dual norm bound to enclose the specified continuum output for the same weak solution and original output functional.",
+          "observed_result": {
+            "coordinate_radius": "1/6",
+            "discrete_output": "1/12",
+            "lower": "-47/24",
+            "upper": "49/24"
+          },
+          "owned_scientific_method": "GeoLean.FEM.MixedSquareReplay.resolved_original_enclosures",
+          "premises": [
+            "Exact two-cell P1 regulated source problem on the unit square with the selected mixed boundary, identity operator tensor, registered loads 1/1 and 2/1, and the selected weak-model measure.",
+            "The independent original request and actual numerical output select the same boundary conditions, discrete system, flux, output functional, and reconstructed solver witness."
+          ],
+          "registered_affine_image": {
+            "gain": "1/2500",
+            "lower": "59953/60000",
+            "offset": "1/1",
+            "upper": "60049/60000"
+          },
+          "scicert_delivery_theorem": "SciCert.E2ETwoCellInput.originalContinuumQoIBound"
+        },
+        "remaining_premises": [
+          "The demonstrated kernel result covers the exact original solver and weak-model claim. Fresh SciCert intake and composition remain tracked separately.",
+          "Separate coupled dynamics, coverage, physical qualification and second-host installed replay require their own applicable evidence."
+        ]
+      },
+      "profile": "e2e-solver-fem/v1",
+      "theorem": "MixedSquareInput.certified"
+    },
+    {
+      "branch": "coupled_dynamics",
+      "custody": "Original branch proof bytes and recorded upstream premises remain selected.",
+      "direct_upstream": [
+        {
+          "branch": "solver_fem",
+          "receipt_sha256": "sha256:4d62162a8fda28dc778c950c6ca9baa0b9e9415f76e34c91949f6b3f48f3edbd"
+        }
+      ],
+      "handoff_task": "GL-E2E-COUPLED-DYNAMICS-HANDOFF",
+      "original_artifacts": {
+        "proof_object": {
+          "bytes": 65936,
+          "sha256": "sha256:b0115dfc6708583c83798a577ceab4ec43d4ee360e3a7c722b22e0ef676bf05a"
+        },
+        "proof_source": {
+          "bytes": 1676,
+          "sha256": "sha256:fcccdd77aa1dde530c4bde0e2ceb4b3d5217332c0fd5dbaee21a58c949f44f17"
+        },
+        "receipt": {
+          "bytes": 20696,
+          "sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+        },
+        "request": {
+          "bytes": 5922,
+          "sha256": "sha256:8b4283017005345fbe5638ca7aeaa6be7324104ce36b7cdd2e9d0fbdabd4d68a"
+        }
+      },
+      "original_proposition_and_scope": {
+        "checked_statement": "The accepted original numerical continuum QoI enclosure, transformed by the original registration, supplies the additive derivative in each stage of the selected two-reservoir history. The actual stage equations and corrected synchronized defects imply the continuous enclosures under the selected model and initial conditions. All four output rows consume those same bounds and meet the predeclared radius.",
+        "producer_and_upstream_scope": {
+          "solver": "Same exact actual numerical report, FEM request, installation, execution protocol and continuum enclosure [-47/24,49/24]. The transformed source is the exact registered orientation, gain and offset.",
+          "stage_recurrence": "The separately audited W43 original exchange method supplies the declared stage/lag framework. The new per-input replay verifies this candidate's own 32 chronological stages and four readouts and handles its original forcing, law, error split and initial-state premises."
+        },
+        "remaining_premises": [
+          "The conditional affine dynamics and registered transfer law are statements about the controlled model.",
+          "An independently selected execution copy and approved compiler/import policy are required for the produced candidate.",
+          "Physical and empirical applicability and downstream inference composition retain separate obligations."
+        ]
+      },
+      "profile": "e2e-coupled-dynamics/v1",
+      "theorem": "RegisteredCouplingInput.certified"
+    },
+    {
+      "branch": "chronology",
+      "custody": "Original branch proof bytes and recorded upstream premises remain selected.",
+      "direct_upstream": [
+        {
+          "branch": "coupled_dynamics",
+          "receipt_sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+        }
+      ],
+      "handoff_task": "GL-E2E-CHRONOLOGY-HANDOFF",
+      "original_artifacts": {
+        "proof_object": {
+          "bytes": 7572808,
+          "sha256": "sha256:ce5533b666e2415f2a10dc277abfb0ed4f331cdecac5c03a497996a88ae87d64"
+        },
+        "proof_source": {
+          "bytes": 181268,
+          "sha256": "sha256:671d0ec944014b07adb2ea3d4d7c945228e99ef9ebf99a6a6082aaca2718a5b4"
+        },
+        "receipt": {
+          "bytes": 15482,
+          "sha256": "sha256:c56357074719b74f50c5c89be752390482a9f4265b5d4c6eeebdf051eb18c194"
+        },
+        "request": {
+          "bytes": 7536,
+          "sha256": "sha256:d50b8174303fd408cd3e401e6809a43872ad6eb1687b55652f673a4da3473b86"
+        }
+      },
+      "original_proposition_and_scope": {
+        "remaining_premises": [
+          "Physical event and depth calibration, instrumentation and model-clock identification remain empirical.",
+          "The applicability of the closed age-law and count assumptions to independent geological material remains open.",
+          "SciCert local intake and independent verification of its named native companion roots remain separate."
+        ],
+        "scope": {
+          "closed_bp_ce_kiloyear_roundtrip_support": true,
+          "native_scicert_replay_executed": false,
+          "ordered_date_targets": true,
+          "original_fossil_csv_row_and_date_partition_join": true,
+          "physical_time_to_depth_or_model_clock_identification": false,
+          "registered_shared_draw_marginals_and_nonnegative_covariance": true,
+          "upstream_compatibility": [
+            "W46 supplies a separately audited conditional dated-source method. This proof uses the study\u2019s own dates. Physical depth transfer remains an empirical premise.",
+            "The coupled proof must match this chronology publication's exact capture, installed candidate, execution protocol and linked trajectory/readout original publication."
+          ]
+        },
+        "statement": {
+          "candidate_declaration": "ControlledObservationInput.chronologyCertified",
+          "companion_native_sci_cert_roots": [
+            "SciCert.FrozenE2EFossilInput.sourceOriginalObservationRoster",
+            "SciCert.FrozenE2EFossilInput.sourceAgeGroupCovariance",
+            "SciCert.FrozenE2EFossilInput.sourceChronologyTemporalFrame"
+          ],
+          "dated_controls": [
+            {
+              "chronology_id": "fit-age",
+              "partition": "fit",
+              "years_bp": [
+                1000,
+                1100
+              ]
+            },
+            {
+              "chronology_id": "calibration-age",
+              "partition": "calibration",
+              "years_bp": [
+                900,
+                1000
+              ]
+            },
+            {
+              "chronology_id": "confirmation-age",
+              "partition": "confirmation",
+              "years_bp": [
+                800,
+                900
+              ]
+            }
+          ],
+          "exact_lean_signature_log": {
+            "bytes": 1484,
+            "path": "release/formal-handoffs/GL-E2E-CHRONOLOGY/registered-21f34dba/chronology-named-axioms.log",
+            "sha256": "sha256:c3dab5a8ead6103e295f0ef61bce2c77883d34c1fed1ffd772fce583af366704"
+          },
+          "from_original": "ControlledObservationInput.certified",
+          "general_method": "GeoLean.Historical.E2EChronologySource.original_dated_controls",
+          "model": {
+            "bp_definition": "Years before the protocol reference epoch; conversion to CE is forbidden without a separately versioned epoch map.",
+            "dependence": "Records sharing shared_error_group use one common age draw; partitions never share a group.",
+            "epoch": "years_BP",
+            "law": "uniform_discrete_integer over each inclusive age_min_bp/age_max_bp interval"
+          },
+          "same_partition_fossil_source": "ControlledObservationInput.fossilSourceCertified",
+          "target": "Original ordered temporal supports and shared conditional age law for fit-age, calibration-age and confirmation-age.",
+          "verifier_receipt_type": "geolean-controlled-observation-replay/1"
+        }
+      },
+      "profile": "e2e-chronology/v1",
+      "theorem": "ControlledObservationInput.chronologyCertified"
+    },
+    {
+      "branch": "fossil_likelihood",
+      "custody": "Original branch proof bytes and recorded upstream premises remain selected.",
+      "direct_upstream": [
+        {
+          "branch": "chronology",
+          "receipt_sha256": "sha256:c56357074719b74f50c5c89be752390482a9f4265b5d4c6eeebdf051eb18c194"
+        }
+      ],
+      "handoff_task": "GL-E2E-FOSSIL-LIKELIHOOD-HANDOFF",
+      "original_artifacts": {
+        "proof_object": {
+          "bytes": 81352,
+          "sha256": "sha256:530ffc480d0903cd79696632efe50a7f367af73469694a172df765d0139702cf"
+        },
+        "proof_source": {
+          "bytes": 4586,
+          "sha256": "sha256:02907cb85abed7431f0298b2d3b1ce1b8aac23d3df431ab13be5b460ac912a39"
+        },
+        "receipt": {
+          "bytes": 11814,
+          "sha256": "sha256:38a524f208e5610b200acd1e2270710e041f73ec5f14bbe5728302d87d859984"
+        },
+        "request": {
+          "bytes": 8345,
+          "sha256": "sha256:c0f677fbd09de8c064728d96581fa2b859cca19ce58be2bfde83434a867a7aa8"
+        }
+      },
+      "original_proposition_and_scope": {
+        "remaining_premises": [
+          "The conditional law uses the registered census, preservation, detection, classification and original shared-date assumptions.",
+          "Scientific calibration, confirmatory release and native downstream SciCert acceptance remain separate."
+        ],
+        "scope": {
+          "chronology_object_reused_without_recompiling_original_byte_proof": true,
+          "native_scicert_replay_executed": false,
+          "original_count_cells_and_join": true,
+          "raw_count_likelihood_model_conditional": true,
+          "same_exact_original_roster_and_context": true,
+          "unverified_scientific_applicability": true
+        },
+        "statement": {
+          "candidate_declaration": "RegisteredFossilInput.fossilCertified",
+          "companion_native_scicert_roots": [
+            "SciCert.FrozenE2EFossilInput.sourceOriginalObservationRoster",
+            "SciCert.FrozenE2EFossilInput.originalObservationBands"
+          ],
+          "exact_lean_signature_log": {
+            "bytes": 1620,
+            "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/registered-21f34dba/fossil-named-axioms.log",
+            "sha256": "sha256:2fe3fd47c3f8dcb9b2147fb600332209afadd98b962f8351e74ab1afe80a6e8f"
+          },
+          "general_method": "GeoLean.Validation.E2EFossilLikelihood.source_bound_count_bands",
+          "histories": [
+            "history_gradual",
+            "history_pulsed"
+          ],
+          "model": {
+            "censoring": "none: P(N=observed); left: P(N<=observed); right: P(N>=observed)",
+            "classification": "Observed classified_taxon is generated by the frozen row-stochastic taxon confusion matrix; latent true taxon is summed, not read from outcomes.",
+            "classification_matrix": {
+              "rows_true_taxon": [
+                [
+                  "19/20",
+                  "1/20"
+                ],
+                [
+                  "1/10",
+                  "9/10"
+                ]
+              ],
+              "taxa": [
+                "taxon_a",
+                "taxon_b"
+              ]
+            },
+            "count_law": "Poisson(lambda_history * preservation * detection), independently conditional on shared chronology and group effects",
+            "detection": {
+              "taxon_a": "9/10",
+              "taxon_b": "4/5"
+            },
+            "preservation": {
+              "taxon_a": "4/5",
+              "taxon_b": "3/5"
+            },
+            "shared_error_groups": [
+              "chronology",
+              "preservation",
+              "detection",
+              "classification"
+            ],
+            "zero_count_policy": "Exact censored Poisson sums include zero counts; no continuity correction."
+          },
+          "reference_scope": [
+            "Match every reconstructed count cell to its original row and preserve exact, left-censored and right-censored support, specimen identity and custody groups.",
+            "Use the upstream same-candidate chronology for the original row-to-date and row-to-partition joins.",
+            "Calculate the likelihood under the adopted Poisson rate, preservation, detection and latent-class confusion model. Preserve the registered history order and count-band key correspondence.",
+            "Show that each supported published likelihood band contains the corresponding original-source conditional likelihood. Retain unresolved actual confirmation counts separately when an applicable realized count law is missing."
+          ]
+        }
+      },
+      "profile": "e2e-fossil-likelihood/v1",
+      "theorem": "RegisteredFossilInput.fossilCertified"
+    },
+    {
+      "branch": "forward_uq",
+      "custody": "Original branch proof bytes and recorded upstream premises remain selected.",
+      "direct_upstream": [
+        {
+          "branch": "coupled_dynamics",
+          "receipt_sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+        },
+        {
+          "branch": "chronology",
+          "receipt_sha256": "sha256:c56357074719b74f50c5c89be752390482a9f4265b5d4c6eeebdf051eb18c194"
+        }
+      ],
+      "handoff_task": "GL-E2E-FORWARD-UQ-HANDOFF",
+      "original_artifacts": {
+        "proof_object": {
+          "bytes": 151472,
+          "sha256": "sha256:4ddb3ebb587b26327b0573dd0259b887d5f7ced4900bf94c467dda6d2c216f64"
+        },
+        "proof_source": {
+          "bytes": 3076,
+          "sha256": "sha256:d620af1fe93a13672713e0b0693d6be8e1de7d62ffb5ee0442fec48ea96e2fd2"
+        },
+        "receipt": {
+          "bytes": 49514,
+          "sha256": "sha256:fff970c7c2cc970bd75187c36b2d78d4ab7284d190abe9e1586d447fab9c5f5e"
+        },
+        "request": {
+          "bytes": 3492,
+          "sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb"
+        }
+      },
+      "original_proposition_and_scope": {
+        "remaining_premises": [
+          "A selected physical solution and the verified fit-independent transfer conditions, including the registered initial state, forced trajectory, FEM QoI and exact end time, remain premises of the physical terminal theorem.",
+          "The two fitted axes, original observation likelihoods, posterior weights, normalizer and coverage at the published coupled projection remain with inverse UQ and W48 composition.",
+          "The SciCert consumer must freshly recreate the standalone result against its own selected candidate and environment. The owner-selected Linux observation supplies the proof-runtime premise, and no unconditional Kernel evaluation theorem for that premise is published."
+        ],
+        "statement": {
+          "accepted_law": "shift-registered-forcing-by-candidate-offset/v1",
+          "additional_enclosure_theorem": "GeoLean.Dynamics.E2ECoupledForwardTerminals.ProjectedHistory.encloses",
+          "effective_gain": "1/2500",
+          "fem_bounds": {
+            "coordinateRadius": "1/6",
+            "discreteOutput": "1/12",
+            "lower": "-47/24",
+            "upper": "49/24"
+          },
+          "history_order": [
+            "history_gradual",
+            "history_pulsed"
+          ],
+          "observations_used_in_projection": false,
+          "ordered_cell_boundaries": [
+            [
+              "-47/24",
+              "-23/24"
+            ],
+            [
+              "-23/24",
+              "1/24"
+            ],
+            [
+              "1/24",
+              "25/24"
+            ],
+            [
+              "25/24",
+              "49/24"
+            ]
+          ],
+          "posterior_or_statistical_claim": false,
+          "premise": "RegisteredCoupledForwardInput.replayPublication.isSome = true",
+          "scope": "Original standalone forward physical projection for the installed scientific candidate. The raw scaled report retains its separate compiled six-original certificate and gain.",
+          "supported_statement": "With replayPublication.isSome = true, the indexed OriginalProjection and Published witness give ByteDocument meaning to the selected execution, alignment, source and report originals and prove the exact diffusion mean. For either ordered projected row, ProjectedHistory.encloses gives both end-time reservoir interval inclusions under its stated candidate, trajectory and FEM premises.",
+          "theorem": "RegisteredCoupledForwardInput.original_publication_certified"
+        }
+      },
+      "profile": "e2e-forward-uq/v1",
+      "theorem": "RegisteredCoupledForwardInput.original_publication_certified"
+    },
+    {
+      "branch": "inverse_uq",
+      "custody": "Original branch proof bytes and recorded upstream premises remain selected.",
+      "direct_upstream": [
+        {
+          "branch": "coupled_dynamics",
+          "receipt_sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+        },
+        {
+          "branch": "fossil_likelihood",
+          "receipt_sha256": "sha256:38a524f208e5610b200acd1e2270710e041f73ec5f14bbe5728302d87d859984"
+        }
+      ],
+      "handoff_task": "GL-E2E-INVERSE-UQ-HANDOFF",
+      "original_artifacts": {
+        "proof_object": {
+          "bytes": 4875168,
+          "sha256": "sha256:92203a0b3ba0b89d4f81f227c16dfb7bef92e56aa63803990f59d90bd2990602"
+        },
+        "proof_source": {
+          "bytes": 2217897,
+          "sha256": "sha256:07e52433fd97ae2173a51e9f356f6dcfd278d3958abec623a10f87293e2ea774"
+        },
+        "receipt": {
+          "bytes": 8758,
+          "sha256": "sha256:3c86744ff29992af684183e2307f60a28b29756d3b985b95a51e78658d6dfc2f"
+        },
+        "request": {
+          "bytes": 8489,
+          "sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+        }
+      },
+      "original_proposition_and_scope": {
+        "remaining_checks": [
+          "SciCert must select its own exact run and verify the same recorded premise under the current installed policy.",
+          "For a closed kernel admission equation for the whole graph, encode and compose the remaining exact source decoders and finite posterior computations. The original report parser equation is already kernel checked."
+        ],
+        "scope": {
+          "compiled_conditional_interface": true,
+          "conditional_count_probability_model": true,
+          "confirmation_used_in_fit": false,
+          "exact_compiled_inverse_evaluation": true,
+          "exact_original_report_byte_document_kernel_checked": true,
+          "external_field_or_posterior_coverage_qualification": false,
+          "registered_fit_and_calibration_targets": true,
+          "unconditional_full_inverse_kernel_reduction": false
+        },
+        "statement": {
+          "checked_report_document_equation": "SharedAgeCandidateInput.documentEq",
+          "claim": "For the original controlled protocol, prove the reported joint fit support, posterior normalizer bounds and history probability bounds, temporal ordering and signed BP age-difference sections under the registered continuum quantity, input custody and model scope.",
+          "formal_admission_premise": "SharedAgeCandidateInput.result.isSome = true",
+          "remaining_premises": [
+            "The two histories and every continuum cell occur in registered order.",
+            "The affine forced trajectories, chronological alignment, count likelihood and prior are those registered in the source protocol.",
+            "The fitted chronology and fossil/count terms exclude confirmation inputs.",
+            "The supplied exact discrete FEM functional and continuum error enclosure are checked from the registered FEM originals.",
+            "Probability bounds depend on the declared age likelihood, history prior and fitted-count dependence model."
+          ],
+          "theorem": "SharedAgeCandidateInput.certified"
+        }
+      },
+      "profile": "e2e-inverse-uq/v1",
+      "theorem": "SharedAgeCandidateInput.certified"
+    },
+    {
+      "branch": "identification",
+      "custody": "Original branch proof bytes and recorded upstream premises remain selected.",
+      "direct_upstream": [
+        {
+          "branch": "forward_uq",
+          "receipt_sha256": "sha256:fff970c7c2cc970bd75187c36b2d78d4ab7284d190abe9e1586d447fab9c5f5e"
+        },
+        {
+          "branch": "inverse_uq",
+          "receipt_sha256": "sha256:3c86744ff29992af684183e2307f60a28b29756d3b985b95a51e78658d6dfc2f"
+        }
+      ],
+      "handoff_task": "GL-E2E-IDENTIFICATION-HANDOFF",
+      "original_artifacts": {
+        "proof_object": {
+          "bytes": 5089368,
+          "sha256": "sha256:72a84b0babd9535172f138909d730d61712591df8cf8c224dd2ce488c9f98f69"
+        },
+        "proof_source": {
+          "bytes": 2371384,
+          "sha256": "sha256:ce5169be2693a7c8ac10deb6495305868292d61d8d9ca40b2ad0316ed6f887eb"
+        },
+        "receipt": {
+          "bytes": 10479,
+          "sha256": "sha256:ff496191bbed9780e62d55b472da3e488ad49072bf61f13cecb3ad9f63edb4a1"
+        },
+        "request": {
+          "bytes": 9512,
+          "sha256": "sha256:0e7d19d73827a5e8444108eb6f689eca1ec9c56fbbedc60e6944eb7d3f528f78"
+        }
+      },
+      "original_proposition_and_scope": {
+        "remaining_checks": [
+          "Select the installed candidate and exact original science outputs separately from the verifier environment.",
+          "Verify the candidate theorem and its measured premise before applying its scoped result.",
+          "Retain the independent applicability, confirmation and causal premises for qualification."
+        ],
+        "scope": {
+          "admission_premise_observed_in_lean_runtime": true,
+          "conditional_theorem_kernel_checked": true,
+          "covered_shared_forward_gain_equivalence": false,
+          "field_causal_or_empirical_authority": false,
+          "full_candidate_kernel_reduction": false,
+          "scaled_forward_original": true,
+          "separate_coupled_forward_handoff_retained_as_upstream": true,
+          "shared_fem_and_registered_originals": true
+        },
+        "statement": {
+          "admission_premise": "SharedStudyCandidateInput.result.isSome = true",
+          "compiled_candidate_theorem": "SharedStudyCandidateInput.certified",
+          "method": "GeoLean.Historical.E2EIdentificationSource.compatible_histories_preserve_outer_support",
+          "premises": [
+            "Replayed forward, inverse and identification receipts select the same candidate execution bytes, physical FEM quantity, ordered histories and registered observation operator.",
+            "Open the two actual fitted trajectory/cell runs, checked fitted-only inverse support, probability bands and original positive normalizer before making a singleton claim.",
+            "Match the inverse posterior to the exact raw and canonical identification originals and preserve fitted-only support separately from held-out evidence.",
+            "A distinguishing confirmation record was registered separately from fit and calibration. It requires original provenance and independently reviewed applicability.",
+            "Physical adequacy, empirical confirmation and causal authority require separately adopted evidence."
+          ],
+          "registered_history_order": [
+            "history_gradual",
+            "history_pulsed"
+          ],
+          "requested": "At the same registered FEM observable and fitted shared-age study, retain the ordered support of both compatible histories when both remain possible. A point needs an independently registered exclusion and an attained, nonzero-evidence surviving history.",
+          "target": "registered_continuum_fem_qoi"
+        }
+      },
+      "profile": "e2e-identification/v1",
+      "theorem": "SharedStudyCandidateInput.certified"
+    },
+    {
+      "branch": "statistical_coverage",
+      "custody": "Original branch proof bytes and recorded upstream premises remain selected.",
+      "direct_upstream": [
+        {
+          "branch": "forward_uq",
+          "receipt_sha256": "sha256:fff970c7c2cc970bd75187c36b2d78d4ab7284d190abe9e1586d447fab9c5f5e"
+        },
+        {
+          "branch": "inverse_uq",
+          "receipt_sha256": "sha256:3c86744ff29992af684183e2307f60a28b29756d3b985b95a51e78658d6dfc2f"
+        },
+        {
+          "branch": "identification",
+          "receipt_sha256": "sha256:ff496191bbed9780e62d55b472da3e488ad49072bf61f13cecb3ad9f63edb4a1"
+        }
+      ],
+      "handoff_task": "GL-E2E-STATISTICAL-COVERAGE-HANDOFF",
+      "original_artifacts": {
+        "proof_object": {
+          "bytes": 132536,
+          "sha256": "sha256:aaaa0b943e50a47d57f0326c8d35dff8f5c5b215f3cd4c5c0259d92b256a8620"
+        },
+        "proof_source": {
+          "bytes": 3521,
+          "sha256": "sha256:df888900f8d399abcaa57de5b106e535ed8f10d95e0c29a8dd56339782a40ba0"
+        },
+        "receipt": {
+          "bytes": 6591,
+          "sha256": "sha256:7d1c25a758c2e5fa93190a201dee7e8b42b3c44a605b32b8db89d4b67cfdd09c"
+        },
+        "request": {
+          "bytes": 15411,
+          "sha256": "sha256:5a0dc293058df748e1e779787f4e69a950de0e00342adbf9415725e33cb97710"
+        }
+      },
+      "original_proposition_and_scope": {
+        "open_premises": [
+          "The original execution, ordered fitted histories, and same-packet continuum proof must agree at both stages.",
+          "The original fitted posterior, shared-history dependence, half-even cut, and risk schedule remain fixed before confirmation.",
+          "The enrolled acquisition and release authorities must authenticate the new registered confirmation and original protected result bytes.",
+          "Conditional interval coverage uses the declared word law, retention behavior, and checked physical trace and posterior premises. Empirical qualification has a separate evidence requirement."
+        ],
+        "scope": {
+          "authenticated_original_capture_and_release": true,
+          "compiled_conditional_coverage_theorem": true,
+          "confirmation_slots": 256,
+          "exact_approved_lean_runtime_observation": true,
+          "independent_empirical_or_field_qualification": false,
+          "probability_lower_bound_under_declared_law_and_trace_premises": "19/20",
+          "released_bytes_subject_to_monolithic_kernel_reduction": false
+        },
+        "statement": "For the exact registered procedure, fit-only posterior, and both full-gain physical trajectories, the approved word law gives at least 19/20 simultaneous repeated-sampling coverage for all four frozen target intervals at time 3/4. Retain failure slots and the registered numerical, transport, and selection risk and require separately authenticated originals for the observed confirmation report."
+      },
+      "profile": "e2e-statistical-coverage/refined-full-gain-v1",
+      "theorem": "RegisteredRefinedCoverageOutcome.certified"
+    }
+  ],
+  "per_input_kernel_reduction": false,
+  "request_sha256": "sha256:6b47f97e3ba80e6bee7f523243b671583df2717404fc8a1f3d04004cec502868",
+  "root_theorem": "GeoLean.Proof.ControlledStudyRefinedRoot.Checked.certified",
+  "rule_premise": "GeoLean.Proof.ControlledStudy.Rules fun branch => meaning branch (originals.branches branch) (checked.root.graph.study.handoffs branch)",
+  "rule_scope": "Each branch meaning requires the cited original named proposition and its own authenticated premises. Direct predecessor conditions follow the decoded scoped branch graph."
+}
