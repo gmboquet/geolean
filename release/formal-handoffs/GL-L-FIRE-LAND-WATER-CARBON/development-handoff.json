@@ -1,0 +1,19 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "L-FIRE-LAND-WATER-CARBON-BIND"
+    ],
+    "intake": "GEOLEAN-IN-L-FIRE-LAND-WATER-CARBON",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-L-FIRE-LAND-WATER-CARBON/development-binding.json",
+    "revision": "0ce7414f0338cb49b4a27d219991b94fbe6513ae",
+    "sha256": "sha256:e28528b8860c4ed468c1df26cd81a7df44821f7808a7ef22c8a4168f5aa93af6",
+    "task": "GL-L-FIRE-LAND-WATER-CARBON-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-L-FIRE-LAND-WATER-CARBON-HANDOFF"
+}
