@@ -1,0 +1,155 @@
+{
+  "artifacts": [
+    {
+      "bytes": 3423,
+      "path": "provenance/onestrata-r01/lake-ohrid/source-selection.json",
+      "sha256": "sha256:6aa040bdcce73eaf2374f5f64760ce81f945512a19dfa0304f44e76e3b7ee91e"
+    },
+    {
+      "bytes": 2479,
+      "path": "provenance/onestrata-r01/lake-ohrid/fit-control-observations.json",
+      "sha256": "sha256:e1e417493d66769c96653ee8fa0a0ed43c7e6a029e224e9b1e31f2cde91d1e40"
+    },
+    {
+      "bytes": 2135,
+      "path": "provenance/onestrata-r01/lake-ohrid/date-comparison-protocol.json",
+      "sha256": "sha256:37144122cf380cfe6401f9bd8f070c6460648f657d4b185e8777f765def6a061"
+    },
+    {
+      "bytes": 1562,
+      "path": "provenance/onestrata-r01/lake-ohrid/conditioned-date-forecast-selection.json",
+      "sha256": "sha256:9e2ca8f114fb2887224f638ea3271c572d84d6e4aac8f3ddeba44fc5e077d7a1"
+    },
+    {
+      "bytes": 1740,
+      "path": "provenance/onestrata-r01/lake-ohrid/fit-conditioned/procedure.json",
+      "sha256": "sha256:c0af8a3569e3b7c40f305f3cbd385b02cf2e43067f5cb06b54157775e02d1ec0"
+    },
+    {
+      "bytes": 3492,
+      "path": "provenance/onestrata-r01/lake-ohrid/fit-conditioned/forecast.json",
+      "sha256": "sha256:b22192170a7ae9de0994bd2432fae5e5865f13beb950008f0d1b30ca2e15363e"
+    },
+    {
+      "bytes": 6678,
+      "path": "provenance/onestrata-r01/lake-ohrid/focal-count-reference.json",
+      "sha256": "sha256:6890f317dc550eb05322bd84788853b3c5f51548e5e27a726e4475efa676cbd4"
+    },
+    {
+      "bytes": 2333,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/reserved-v5-lab.tab.gz",
+      "sha256": "sha256:a1c866f472b4aab1b94e9171c9e3d127e07b24c091302f8841b95a3a4ea1d278"
+    },
+    {
+      "bytes": 10014,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/diatom-counts.tab.gz",
+      "sha256": "sha256:3248c79fcdc7b7f2c17562931310fa0fd1c94054c0d4b812ff0e91fc87f6e6cc"
+    },
+    {
+      "bytes": 3094,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/conditioned-date-score.json",
+      "sha256": "sha256:e095955cda4417dde466530369585384e923855984bfa1e62decc295ec511725"
+    },
+    {
+      "bytes": 652,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/focal-count-score.json",
+      "sha256": "sha256:82f7f6c895014cdbed9eb2eb8f1d73d0e4366e1bc48bf483cb47ddd1daeb96f3"
+    },
+    {
+      "bytes": 5112,
+      "path": "provenance/onestrata-r01/lake-ohrid/OhridFitReference.lean",
+      "sha256": "sha256:eba8f2a73432fe244bfbf47c6a964b9b415dd83a39ce41b2ee94ea897fe72314"
+    },
+    {
+      "bytes": 2601,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/OhridRelease.lean",
+      "sha256": "sha256:f64ffca0be4adcb63bc966b4115b4db510f3ff1aeb979f55ceb10d0e055269d8"
+    },
+    {
+      "bytes": 870,
+      "path": "provenance/onestrata-r01/lake-ohrid/released/OhridReleaseOriginals.lean",
+      "sha256": "sha256:e0f40d6597df5d6e51d7c188632c3c4c46a884f3be4161283747e2e7407fb0e1"
+    },
+    {
+      "bytes": 198469,
+      "path": "provenance/onestrata-r01/lake-ohrid/approved-linux/objects.tar.gz",
+      "sha256": "sha256:0cda4ceca845a77aea044da66e65b1f5b4438e5b1419e4e04235c8b808becda5"
+    },
+    {
+      "bytes": 386,
+      "path": "provenance/onestrata-r01/lake-ohrid/approved-linux/fit-reference-axioms.log",
+      "sha256": "sha256:37b59ea3fcb966fc2dcb18d65b4ce8f7fb0ba7c8cec92c73a2b67c4f71a23a7c"
+    },
+    {
+      "bytes": 618,
+      "path": "provenance/onestrata-r01/lake-ohrid/approved-linux/release-axioms.log",
+      "sha256": "sha256:8de4081371b66c113e881c454df027404704099e6950092d38742ce12666387f"
+    }
+  ],
+  "compiler": {
+    "decoder_object_sha256": "sha256:97692f4582e80817a27445175169bff6ee76253d471ead1a28f55fa9e023680c",
+    "executable_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "fit_object_sha256": "sha256:ba74d8e6ad9b5dd4aa2b8f84f44caaa0028a7684ff9b22ae835a644f9c3d8217",
+    "manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "network_namespace": "isolated",
+    "release_object_sha256": "sha256:d0b411d5be32b8d41a9b4bb810bc3b514da26aab28dc7cc076a115dd134f3475",
+    "release_originals_object_sha256": "sha256:d743cda97593dc08088b17989ba69246e71d51b7ea2967565a9f09764013a402",
+    "version": "Lean 4.24.0 aarch64 Linux"
+  },
+  "format": "geolean-original-formal-replay/1",
+  "host_renderer": {
+    "bytes": 3747,
+    "path": "tools/render_onestrata_ohrid_release.py",
+    "sha256": "sha256:d0252d91cdcf1a70bf0375cec6174f1da5fb1df214339c5d84e4d68bbb4bf661"
+  },
+  "named_kernel_axioms": {
+    "GeoLean.OneStrata.R01.OhridFitReference.both_targets_one_tenth_ma_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.OneStrata.R01.OhridFitReference.fit_originals_decoded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.OneStrata.R01.OhridFitReference.target_original_decoded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.OneStrata.R01.OhridRelease.lab_interval_in_cell_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.OneStrata.R01.OhridRelease.original_census_result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.OneStrata.R01.OhridRelease.original_date_band_score_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.OneStrata.R01.OhridRelease.original_lab_radius_outward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.OneStrata.R01.OhridRelease.original_lab_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed": "The exact finite inverse-variance release reduction, outward radius, grid support, conditional score order and focal counts passed the kernel and the host selector replayed byte-for-byte.",
+  "remaining_premises": [
+    "The interval scores use uniform mass within each nominal cell.",
+    "The original fit-date analysis retains the published analytical calibration and tephra correlations, with absolute calibration and checkpoint exposure unresolved.",
+    "The two focal scores use the same declared count law."
+  ],
+  "status": "ORIGINAL_DATING_AND_FOCAL_RESULT_AUDITED",
+  "task_id": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST"
+}

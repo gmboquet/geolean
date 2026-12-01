@@ -1,0 +1,11 @@
+'GeoLean.OneStrata.R01.OhridRelease.original_lab_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoLean.OneStrata.R01.OhridRelease.original_lab_radius_outward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OhridRelease.lab_interval_in_cell_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OhridRelease.original_date_band_score_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OhridRelease.original_census_result' depends on axioms: [propext, Classical.choice, Quot.sound]

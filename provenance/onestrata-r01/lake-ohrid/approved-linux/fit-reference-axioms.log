@@ -1,0 +1,9 @@
+'GeoLean.OneStrata.R01.OhridFitReference.fit_originals_decoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OhridFitReference.target_original_decoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OhridFitReference.both_targets_one_tenth_ma_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
