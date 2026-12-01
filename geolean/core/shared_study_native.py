@@ -11,11 +11,13 @@ from .owned_kernel import check_owned_source
 MODULE = "GeoLean.Historical.SharedStudyIdentification"
 THEOREM = "SharedStudyCandidateInput.certified"
 REFUSAL = "SharedStudyCandidateInput.refused"
+STAGED_THEOREM = "SharedStudyCandidateInput.certifiedFromUpstreams"
 _MAX_SOURCE = 16 * 1024 * 1024
 _PAIRED = {"execution": "protocol", "numerical": "numerical", "request": "fem_request",
            "registration": "registration"}
 _METHODS = tuple(f"{MODULE}.{name}" for name in
                  ("replay_sound", "mismatched_originals_refused", "decision_point_sound"))
+_STAGED_METHODS = (f"{MODULE}.replayWithUpstreams_sound", f"{MODULE}.invalid_identification_refused")
 
 
 def input_declarations(inventory, expected_inventory, expected_request, documents, forward_pins, forward_bounds, *,
@@ -60,8 +62,10 @@ def result := replay SharedAgeCandidateInput.wireLimits {bits} {result_bits} cus
 
 def render_source(inventory, expected_inventory, expected_request, documents, forward_pins, forward_bounds, *,
                   budget, proof_request=None, expected_identification=None,
-                  forward_inventory=None, expected_forward_inventory=None, refusal=False):
-    """Render the combined theorem or prove refusal of a changed shared original."""
+                  forward_inventory=None, expected_forward_inventory=None, refusal=False, staged_interface=False):
+    """Render the selected study proof, staged interface, or original refusal."""
+    require(type(staged_interface) is bool and not (staged_interface and refusal),
+            "IDENTIFICATION_REPLAY_PROFILE")
     source, measured = input_declarations(
         inventory, expected_inventory, expected_request, documents, forward_pins, forward_bounds,
         budget=budget, proof_request=proof_request, expected_identification=expected_identification,
@@ -81,6 +85,32 @@ theorem refused : result = none := mismatched_originals_refused differentOrigina
 
 #print axioms differentOriginals
 #print axioms refused
+"""
+    elif staged_interface:
+        bits = min(4096, budget.limits.input_integer_bits)
+        result_bits = min(16384, budget.limits.arithmetic_bits)
+        source += f"""
+def resultWithUpstreams := replayWithUpstreams SharedAgeCandidateInput.wireLimits custody original
+
+theorem certifiedFromUpstreams {{forward inverse checked}}
+    (forwardRead : GeoLean.Dynamics.E2EForwardPublication.replayBytes
+      SharedAgeCandidateInput.wireLimits {bits} custody.forward original.forward
+      SharedAgeCandidateInput.witnesses.bounds = some forward)
+    (inverseRead : GeoLean.Dynamics.SharedAgeInverseInputs.replay SharedAgeCandidateInput.wireLimits
+      {bits} {result_bits} custody.inverse original.inverse SharedAgeCandidateInput.witnesses = some inverse)
+    (identificationRead : resultWithUpstreams forward inverse = some checked) :
+    result = some checked ∧
+      Consequences SharedAgeCandidateInput.wireLimits {bits} {result_bits} custody original
+        SharedAgeCandidateInput.witnesses checked :=
+  ⟨(replay_eq_withUpstreams forwardRead inverseRead).trans identificationRead,
+    replayWithUpstreams_sound forwardRead inverseRead identificationRead⟩
+
+theorem incompleteOriginalRefused
+    (invalid : readFittedOriginal SharedAgeCandidateInput.wireLimits custody original.identification = none) :
+    result = none := invalid_identification_refused invalid
+
+#print axioms certifiedFromUpstreams
+#print axioms incompleteOriginalRefused
 """
     else:
         bits = min(4096, budget.limits.input_integer_bits)
@@ -121,29 +151,40 @@ theorem certified : ∃ checked, result = some checked ∧
 
 def replay(inventory, expected_inventory, expected_request, documents, forward_pins, forward_bounds,
            installation, proof_source, *, budget=None, proof_request=None, expected_identification=None,
-           forward_inventory=None, expected_forward_inventory=None, refusal=False):
-    """Retain the audited combined proof over the selected study originals."""
+           forward_inventory=None, expected_forward_inventory=None, refusal=False, staged_interface=False):
+    """Compile and retain the selected identification proof or staged interface."""
     budget = budget or Budget()
     source, measured = render_source(
         inventory, expected_inventory, expected_request, documents, forward_pins, forward_bounds,
         budget=budget, proof_request=proof_request, expected_identification=expected_identification,
         forward_inventory=forward_inventory, expected_forward_inventory=expected_forward_inventory, refusal=refusal,
+        staged_interface=staged_interface,
     )
-    declarations = ("differentOriginals", "refused") if refusal else (
-        "sameOriginals", "sameFEMBounds", "accepted", "certified",
-    )
+    if staged_interface:
+        declarations = ("certifiedFromUpstreams", "incompleteOriginalRefused")
+        methods, theorem = _STAGED_METHODS, STAGED_THEOREM
+    elif refusal:
+        declarations = ("differentOriginals", "refused")
+        methods, theorem = _METHODS, REFUSAL
+    else:
+        declarations = ("sameOriginals", "sameFEMBounds", "accepted", "certified")
+        methods, theorem = _METHODS, THEOREM
     audits = tuple(f"SharedStudyCandidateInput.{name}" for name in declarations)
     evidence = check_owned_source(
-        installation, (MODULE,), _METHODS, audits, source, proof_source, budget,
+        installation, (MODULE,), methods, audits, source, proof_source, budget,
         helpers=(Path(__file__), Path(e2e_forward_native.__file__), Path(shared_age_inverse_native.__file__),
                  Path(__file__).with_name("observation_native.py"), Path(__file__).with_name("registered_fem_native.py")),
         source_limit=min(_MAX_SOURCE, budget.limits.bytes),
     )
     return {
-        "format": "geolean-shared-study-original-replay/1",
+        "format": ("geolean-shared-study-staged-interface/1" if staged_interface
+                   else "geolean-shared-study-original-replay/1"),
         "inverse_inventory_sha256": expected_inventory,
         "inverse_proof_request_sha256": expected_request,
         "input_sha256": measured,
-        "theorem": REFUSAL if refusal else THEOREM,
+        "theorem": theorem,
         "kernel_evidence": evidence,
+        **({"candidate_result_observed": False, "required_proof_equations": [
+            "forwardRead", "inverseRead", "identificationRead",
+        ]} if staged_interface else {}),
     }

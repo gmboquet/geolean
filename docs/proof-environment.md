@@ -652,6 +652,13 @@ proof object, and the exact input identities. The formal handoff also
 requires the selected SciCert identification request and publication
 and the matching upstream handoffs.
 
+Use the same selections with `--staged-interface` to compile and audit
+`SharedStudyCandidateInput.certifiedFromUpstreams` without reducing either
+upstream replay. Its three proof equations tie the exact selected forward and
+inverse results and the subsequent identification check to the original
+combined theorem. The resulting receipt records the retained interface and its
+premises. Candidate acceptance requires supplying all three checked equations.
+
 ## Retained joint confirmation
 
 From the GeoLean root, replay the retained registration, prior and partition

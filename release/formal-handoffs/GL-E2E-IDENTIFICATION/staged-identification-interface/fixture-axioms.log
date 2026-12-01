@@ -1,0 +1,3 @@
+'SharedStudyCandidateInput.certifiedFromUpstreams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedStudyCandidateInput.incompleteOriginalRefused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedStudyCandidateInput.incompleteFixtureActuallyRefused' depends on axioms: [propext, Classical.choice, Quot.sound]
