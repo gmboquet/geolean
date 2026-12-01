@@ -1,0 +1,5 @@
+'GeoLean.RiverFormation.R03.SurveyRegistrationControl.RepeatGround.difference_encloses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.RiverFormation.R03.SurveyRegistrationControl.RepeatGround.measured_patch_difference' does not depend on any axioms
+'GeoLean.RiverFormation.R03.SurveyRegistrationControl.RepeatGround.repeat_range_has_no_local_radius' does not depend on any axioms
