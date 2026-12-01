@@ -1,0 +1,142 @@
+{
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "expected_next_proof": [
+    "Check the revised primal and zero-load tangential fluxes on the same registered two-cell mesh.",
+    "Use the two verified affine trial gradients to evaluate actual primal and adjoint squared residual integrals and the corrected output.",
+    "Bind the resulting continuum enclosure to the original packet and pass it to ProjectedHistory.refinedEncloses for both histories.",
+    "SciCert must freeze and execute the corresponding full-gain procedure before statistical qualification."
+  ],
+  "finite_witness": {
+    "adjoint_radius": "45643547/100000000",
+    "center": "11/48",
+    "interval": [
+      "332092578190351/15000000000000000",
+      "6542907421809649/15000000000000000"
+    ],
+    "norm_adjoint_squared": "5/24",
+    "norm_primal_squared": "79/384",
+    "primal_radius": "22678689/50000000",
+    "width": "1035135807269883/2500000000000000"
+  },
+  "format": "geolean-registered-goal-refinement-progress/1",
+  "proof_archive": {
+    "bytes": 282544,
+    "members": {
+      "MixedSquareBilinear.lean": {
+        "bytes": 3251,
+        "sha256": "sha256:a54194b3cf0d8864a78dc38c3141a52e6d2c237d4c27f1dc3dc5aa275807a9b1"
+      },
+      "MixedSquareBilinear.log": {
+        "bytes": 441,
+        "sha256": "sha256:1e48cbf6d42117243e9a231da395dfaa260b2d8ae8f488b03c38c8ba4365325c"
+      },
+      "MixedSquareQoI.lean": {
+        "bytes": 16469,
+        "sha256": "sha256:a86d7cecd63ef37e2bf347a85eebf10d4a8fc9aa94c481fc42328072cdc97de6"
+      },
+      "MixedSquareQoI.log": {
+        "bytes": 1123,
+        "sha256": "sha256:5888a16f1cdadcbb2e5219e6f590553ec9a4e047e5eb3bb316b497a1b4a5e3ed"
+      },
+      "MixedSquareQoI.olean": {
+        "bytes": 538128,
+        "sha256": "sha256:4aa39e6dda722251145001da5102b2280805aa7892d820bd83096b70ac017bcf"
+      },
+      "check-bilinear.py": {
+        "bytes": 1090,
+        "sha256": "sha256:146c587644c810f0acd2690f655a3e44253fbd34ebc06a1a9a4d055d30078709"
+      },
+      "check-goal.py": {
+        "bytes": 1933,
+        "sha256": "sha256:bbf7b7b548fc116fb77b2edc2ee953431f9db1a482555d7668ecc1db17f96655"
+      },
+      "imports/GeoLean/FEM/MixedSquareBilinear.olean": {
+        "bytes": 271184,
+        "sha256": "sha256:83378b8083488e49c9e552214040eeceabc8e718d18a6b654f8497d66c0dc1c2"
+      },
+      "receipt.json": {
+        "bytes": 1259,
+        "sha256": "sha256:b7681a93e6ef73c6173546d07f3ec540be59d2c68ee6a2e644a8f01c592e3834"
+      }
+    },
+    "path": "provenance/formal-handoffs/e2e-statistical-coverage/checked-bilinear-methods.tar.gz",
+    "sha256": "sha256:7528b0dc7bbfc6e87d3e997fa00abd822a37074777f592606c7ed8092b60418d"
+  },
+  "proof_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "scope": {
+    "candidate_full_gain_coverage_closed": false,
+    "finite_arithmetic": "Computed from the exact report with rational triangle moments. These values are inputs to a pending continuum norm proof.",
+    "formal": "Checked goal-error product with the original weak problem and output, plus conforming bilinear gradient and equal-load or zero-load flux lemmas.",
+    "same_packet_continuum_refinement_closed": false
+  },
+  "selected_original": {
+    "numerical_report": {
+      "bytes": 25153,
+      "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+    },
+    "packet_sha256": "sha256:d678aaf51594827e43928633c0c5d1a1d23c9a8a5249d248759dcddaa2f59ab6"
+  },
+  "status": "CHECKED_METHODS_WITH_EXACT_RATIONAL_WITNESS",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST",
+  "theorem_audit": {
+    "GeoLean.FEM.MixedSquareBilinear.gradients_trial": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FEM.MixedSquareBilinear.source_eq_of_loads": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FEM.MixedSquareBilinear.source_zero_of_loads": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FEM.MixedSquareBilinear.values_trial": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FEM.MixedSquareQoI.corrected_output_enclosure": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FEM.MixedSquareQoI.corrected_packet_enclosure": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "witness_reproduction": {
+    "bytes": 3643,
+    "path": "provenance/formal-handoffs/e2e-statistical-coverage/verify-bilinear-witness.py",
+    "sha256": "sha256:067094323d0cfea688e3db5dd46328317e42183e2ea0a380047d0d75ca0ebb02"
+  }
+}

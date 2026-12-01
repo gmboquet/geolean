@@ -221,8 +221,84 @@ theorem continuous_qoi_enclosure (packet : Packet) {lower upper : ℚ}
     rw [publishedLower,publishedUpper,Rat.cast_sub,Rat.cast_add]
     constructor <;> linarith [sides.1,sides.2]
 
+/-- Correct the conforming trial's output by testing its primal residual
+against an adjoint trial for the same output. -/
+def correctedOutput (packet : Packet) (qoi : EnergyDual) (trial adjoint : Space) : ℝ :=
+  output qoi trial +
+    ((problem (source packet)).load adjoint - ⟪gradients trial, gradients adjoint⟫_ℝ)
+
+/-- An equilibrated adjoint residual bounds the error of the corrected
+output by the product of the original primal and adjoint energy bounds. -/
+theorem corrected_output_enclosure (packet : Packet) (qoi : EnergyDual)
+    (selected : packet.qoi = some qoi) {lower upper : ℚ}
+    (trial adjoint : Space) (fluxCorrection : Gradients) {primalRadius adjointRadius : ℝ}
+    (equilibrated : ∀ test : Space, ⟪fluxCorrection, gradients test⟫_ℝ = 0)
+    (primalBound :
+      ‖gradients ((problem (source packet)).value (weak_solution_exists (source packet)) - trial)‖ ≤
+        primalRadius)
+    (adjointBound : ‖piecewise (weights qoi) - gradients adjoint - fluxCorrection‖ ≤ adjointRadius)
+    (lowerBound : (lower : ℝ) ≤ correctedOutput packet qoi trial adjoint - primalRadius * adjointRadius)
+    (upperBound : correctedOutput packet qoi trial adjoint + primalRadius * adjointRadius ≤ (upper : ℝ)) :
+    Enclosure packet lower upper := by
+  let solution := (problem (source packet)).value (weak_solution_exists (source packet))
+  let error := gradients (solution - trial)
+  let defect := piecewise (weights qoi) - gradients adjoint - fluxCorrection
+  have weak : ⟪gradients solution, gradients adjoint⟫_ℝ = (problem (source packet)).load adjoint :=
+    (problem (source packet)).value_spec (weak_solution_exists (source packet)) adjoint
+  have difference : output qoi solution - correctedOutput packet qoi trial adjoint =
+      ⟪defect, error⟫_ℝ := by
+    have vanishes := equilibrated (solution - trial)
+    simp only [correctedOutput, output, defect, inner_sub_left, ← weak]
+    have symmetry : ⟪gradients adjoint, error⟫_ℝ = ⟪error, gradients adjoint⟫_ℝ :=
+      real_inner_comm _ _
+    rw [symmetry]
+    change ⟪fluxCorrection, error⟫_ℝ = 0 at vanishes
+    rw [vanishes]
+    simp only [error, map_sub, inner_sub_right, inner_sub_left]
+    ring
+  have radius : |output qoi solution - correctedOutput packet qoi trial adjoint| ≤
+      primalRadius * adjointRadius := by
+    rw [difference]
+    have primalNonnegative : 0 ≤ primalRadius := (norm_nonneg _).trans primalBound
+    calc
+      _ ≤ ‖defect‖ * ‖error‖ := abs_real_inner_le_norm _ _
+      _ ≤ adjointRadius * primalRadius :=
+        mul_le_mul adjointBound primalBound (norm_nonneg _) ((norm_nonneg _).trans adjointBound)
+      _ = _ := mul_comm _ _
+  have sides := abs_le.mp radius
+  unfold Enclosure
+  rw [selected]
+  change (lower : ℝ) ≤ output qoi solution ∧ output qoi solution ≤ (upper : ℝ)
+  constructor <;> linarith [sides.1, sides.2]
+
+/-- Reuse the two-cell equilibrium checks for a refined primal flux and
+an adjoint correction. The continuum statement keeps the original load
+and output, while the adjoint correction has zero load. -/
+theorem corrected_packet_enclosure (packet primal correction : Packet) (qoi : EnergyDual)
+    (selected : packet.qoi = some qoi) {lower upper : ℚ}
+    (trial adjoint : Space) {primalRadius adjointRadius : ℝ}
+    (primalChecked : E2ETwoCellBalance.Conditions primal)
+    (correctionChecked : E2ETwoCellBalance.Conditions correction)
+    (sameLoad : source primal = source packet)
+    (noLoad : source correction = 0)
+    (primalBound : ‖flux primal - gradients trial‖ ≤ primalRadius)
+    (adjointBound : ‖piecewise (weights qoi) - gradients adjoint - flux correction‖ ≤ adjointRadius)
+    (lowerBound : (lower : ℝ) ≤ correctedOutput packet qoi trial adjoint - primalRadius * adjointRadius)
+    (upperBound : correctedOutput packet qoi trial adjoint + primalRadius * adjointRadius ≤ (upper : ℝ)) :
+    Enclosure packet lower upper := by
+  have energy := packet_energy_error primal primalChecked trial
+  rw [sameLoad] at energy
+  apply corrected_output_enclosure packet qoi selected trial adjoint (flux correction) _
+    (energy.trans primalBound) adjointBound lowerBound upperBound
+  intro test
+  have pairing := congrArg (fun f : Space →L[ℝ] ℝ => f test) (packet_equilibrium correction correctionChecked)
+  change ⟪flux correction, gradients test⟫_ℝ = ⟪source correction, values test⟫_ℝ at pairing
+  simpa [noLoad] using pairing
+
 #print axioms piecewise_pairing
 #print axioms continuous_qoi_enclosure
+#print axioms corrected_output_enclosure
+#print axioms corrected_packet_enclosure
 
 end
 end GeoLean.FEM.MixedSquareQoI
