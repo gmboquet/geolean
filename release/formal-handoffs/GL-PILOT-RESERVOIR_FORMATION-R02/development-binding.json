@@ -1,0 +1,86 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-RESERVOIR_FORMATION-R02-BIND",
+      "PILOT-RESERVOIR_FORMATION-R02-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-RESERVOIR_FORMATION-R02",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R02/local-r02-facies-pore-volume-audit.json",
+      "revision": "6cd80faf2dc6e0e8f083f279b028e31795a00e55",
+      "sha256": "sha256:cc6b4141c6f29767e2fe103e3188b48627ca0f422b28c45e6d803e4e30fbd561",
+      "task": "GL-PILOT-RESERVOIR_FORMATION-R02-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R02/local-r02-facies-pore-volume-fixture-negative.json",
+      "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+      "sha256": "sha256:f716bac21e23f258e5c6cfc6a99a583096b5d88ce8fe8f52882656ffcfbb36b1",
+      "task": "GL-PILOT-RESERVOIR_FORMATION-R02-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R02/local-r02-facies-pore-volume-fixture-positive.json",
+      "revision": "ac2550a5b1ae36a611993ddf9ed9b49ab79b222c",
+      "sha256": "sha256:58d5bc47d14c47f5b9c81d1f3c3d0e6dec77a0281a7cf553cadd3b27e1a86a9f",
+      "task": "GL-PILOT-RESERVOIR_FORMATION-R02-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R02/local-r02-facies-pore-volume-replay-negative.json",
+      "revision": "e0cd602bc606df9e36f9a39b4bb874e82221ade8",
+      "sha256": "sha256:69461a9c7f1fbd18e75c0e9c62518787891598a1af5f85deebf69b33d979220b",
+      "task": "GL-PILOT-RESERVOIR_FORMATION-R02-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R02/local-r02-facies-pore-volume-replay-positive.json",
+      "revision": "9e83608cb8761c22668de598df1f3d01fba0376d",
+      "sha256": "sha256:412a9bd414863472becfe1d0e0dc8627cdeb0d1603a42a21695d0f590beb0030",
+      "task": "GL-PILOT-RESERVOIR_FORMATION-R02-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R02/local-r02-facies-pore-volume-scope.json",
+      "revision": "2d37f5fca36168a8eeeace8c1a72579367525859",
+      "sha256": "sha256:c66773a5c985ebb5ea03ef3ccf61832bd71f435484c32c1e69b8ad2b9be12a81",
+      "task": "GL-PILOT-RESERVOIR_FORMATION-R02-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the verifier-owned Lean evidence required by the adopted RESERVOIR_FORMATION regime clastic_and_carbonate_reservoir_quality. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "PILOT-RESERVOIR_FORMATION-R02-WITNESS"
+    ],
+    "request": "PROOF-REQUEST-PILOT-RESERVOIR_FORMATION-R02"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R02-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W38-PIL01": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+      "revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    "GL-W48-PIL01": {
+      "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603",
+      "task": "GL-W48-PIL01-HANDOFF",
+      "task_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3"
+    },
+    "GL-W51-PIL01": {
+      "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f",
+      "task": "GL-W51-PIL01-HANDOFF",
+      "task_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a"
+    }
+  }
+}
