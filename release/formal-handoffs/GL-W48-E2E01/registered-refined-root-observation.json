@@ -1,0 +1,50 @@
+{
+  "command": [
+    "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-M",
+    "8192",
+    "--run",
+    "/dev/shm/geolean-controlled-refined-root-5fbe5a80/observer-canonical/ObserveRefinedControlledRoot.lean",
+    "/dev/shm/geolean-controlled-refined-root-5fbe5a80/prepared-canonical/store/attachment",
+    "/dev/shm/geolean-controlled-refined-root-5fbe5a80/observer-canonical/preimages"
+  ],
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "decision": {
+    "branch_count": 8,
+    "confirmation_slots": 256,
+    "failures": 0,
+    "graph_sha256": "sha256:fedba47427b3016546320172d72b79eb53fcbd183f5bce66eebcede6a9a6dabc",
+    "input_count": 33,
+    "law_sha256": "sha256:cd75ea0e947860d10b19e693ed8d9392f4f1ab4ec4de6e073710579555f350d1",
+    "minimum_coverage": "19/20",
+    "observed_conditional_coverage": "19/20",
+    "request_sha256": "sha256:6b47f97e3ba80e6bee7f523243b671583df2717404fc8a1f3d04004cec502868",
+    "root_sha256": "sha256:74c205c5bcd880a277858ee28a455c7c6dde4beb8e6349413aad4ee461991551",
+    "status": "REFINED_CONTROLLED_STUDY_ORIGINAL_REPLAYED"
+  },
+  "exit_code": 0,
+  "format": "geolean-refined-controlled-root-live-observation/1",
+  "full_input_kernel_reduction": false,
+  "maximum_child_rss_kib": 4726240,
+  "network_isolated": true,
+  "observer_preparation": "sha256:780e6ccb66c6875815e90a2972d9a7896efad6a1529d4ac4fbadb0b1dab5b0f7",
+  "output": {
+    "bytes": 550,
+    "sha256": "sha256:700e75bb6b6c18a4d45a64a35eab2e3b05f45aaec7d410c5d9031048baa1a7e4"
+  },
+  "prepared_publication": "sha256:dd275af9c9158676d99b49887a0c9d88fe9bb2258c785ae995a04e49fac9d5c8",
+  "proof_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "proof_kernel_observation": "sha256:993637e09db1dba3f457a8f10862048c030a654d1b8a7e4dcc483977d96911f4",
+  "source": {
+    "bytes": 18723,
+    "sha256": "sha256:839bd9f3fccf56b357ccb492711e4675f8cb71785635eb978f3687349860945a"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "wall_nanoseconds": 27816974254
+}

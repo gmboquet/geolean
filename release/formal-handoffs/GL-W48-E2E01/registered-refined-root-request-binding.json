@@ -1,0 +1,602 @@
+{
+  "boundary": {
+    "actual_isolated_original_replay": true,
+    "compiled_conditional_root_theorem": true,
+    "empirical_or_field_qualification": false,
+    "monolithic_full_input_kernel_reduction": false
+  },
+  "candidate": {
+    "build_digest": "sha256:a6e2d249baf1942c62c86730bcfd6452da0e06ecf1b99510d334fb1e7580d0be",
+    "registry_digest": "sha256:1cc962ad20d769bd57ef44705f98653b550819387baf2c5990324556e598a796",
+    "source_digest": "sha256:2d36e1ffe866a77f2dc26a79d602ed122c89fb5d2c065862f8c91ecde3385bbe"
+  },
+  "coverage": {
+    "branch_count": 8,
+    "confirmation_slots": 256,
+    "failures": 0,
+    "graph_sha256": "sha256:fedba47427b3016546320172d72b79eb53fcbd183f5bce66eebcede6a9a6dabc",
+    "input_count": 33,
+    "law_sha256": "sha256:cd75ea0e947860d10b19e693ed8d9392f4f1ab4ec4de6e073710579555f350d1",
+    "minimum_coverage": "19/20",
+    "observed_conditional_coverage": "19/20",
+    "request_sha256": "sha256:6b47f97e3ba80e6bee7f523243b671583df2717404fc8a1f3d04004cec502868",
+    "root_sha256": "sha256:74c205c5bcd880a277858ee28a455c7c6dde4beb8e6349413aad4ee461991551",
+    "status": "REFINED_CONTROLLED_STUDY_ORIGINAL_REPLAYED"
+  },
+  "format": "geolean-refined-controlled-root-request-binding/1",
+  "graph": {
+    "bytes": 25985,
+    "sha256": "sha256:fedba47427b3016546320172d72b79eb53fcbd183f5bce66eebcede6a9a6dabc"
+  },
+  "kernel_audit": {
+    "bytes": 5266,
+    "path": "release/formal-handoffs/GL-W48-E2E01/registered-refined-root-kernel-observation.json",
+    "sha256": "sha256:993637e09db1dba3f457a8f10862048c030a654d1b8a7e4dcc483977d96911f4"
+  },
+  "observed_original_replay": {
+    "bytes": 2221,
+    "path": "release/formal-handoffs/GL-W48-E2E01/registered-refined-root-observation.json",
+    "sha256": "sha256:16579cdbc46fc9135e490377e63f15e9389a3205bc64f2059aadf34bfd683c44"
+  },
+  "ordered_branches": [
+    {
+      "branch": "solver_fem",
+      "goal": {
+        "profile": "e2e-solver-fem/v1",
+        "root": {
+          "digest": "sha256:35f6b3f0924553e5e6c034158d78a9254d02090efdf788e9566820bedb565571",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        },
+        "theorem_name": "MixedSquareInput.certified"
+      },
+      "originals": {
+        "proof_object": {
+          "bytes": 4098920,
+          "sha256": "sha256:f2e81986fcb70c8acea594ffca26d17fe253fb66cd4fac41e989f2e846d7ca40"
+        },
+        "proof_source": {
+          "bytes": 83117,
+          "sha256": "sha256:8390726d530c43f41394c2df5f179165cc895f0cdbe27ed13c1915b04fafccf9"
+        },
+        "receipt": {
+          "bytes": 16419,
+          "sha256": "sha256:4d62162a8fda28dc778c950c6ca9baa0b9e9415f76e34c91949f6b3f48f3edbd"
+        },
+        "request": {
+          "bytes": 7085,
+          "sha256": "sha256:693e7d4f82fa8406427b2334eb402c64f580e5b80d82c3d84cfab8ed68df984c"
+        }
+      },
+      "upstream": []
+    },
+    {
+      "branch": "coupled_dynamics",
+      "goal": {
+        "profile": "e2e-coupled-dynamics/v1",
+        "root": {
+          "digest": "sha256:2788b272988dd076e952403478b404affabba6997b5d69343beac7a7b530b191",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        },
+        "theorem_name": "RegisteredCouplingInput.certified"
+      },
+      "originals": {
+        "proof_object": {
+          "bytes": 65936,
+          "sha256": "sha256:b0115dfc6708583c83798a577ceab4ec43d4ee360e3a7c722b22e0ef676bf05a"
+        },
+        "proof_source": {
+          "bytes": 1676,
+          "sha256": "sha256:fcccdd77aa1dde530c4bde0e2ceb4b3d5217332c0fd5dbaee21a58c949f44f17"
+        },
+        "receipt": {
+          "bytes": 20696,
+          "sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+        },
+        "request": {
+          "bytes": 5922,
+          "sha256": "sha256:8b4283017005345fbe5638ca7aeaa6be7324104ce36b7cdd2e9d0fbdabd4d68a"
+        }
+      },
+      "upstream": [
+        {
+          "branch": "solver_fem",
+          "receipt_sha256": "sha256:4d62162a8fda28dc778c950c6ca9baa0b9e9415f76e34c91949f6b3f48f3edbd"
+        }
+      ]
+    },
+    {
+      "branch": "chronology",
+      "goal": {
+        "profile": "e2e-chronology/v1",
+        "root": {
+          "digest": "sha256:7d3a5d4a0f1acd25e560e51d8324a7123ce1534db5c012673ba3b561480e0c80",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        },
+        "theorem_name": "ControlledObservationInput.chronologyCertified"
+      },
+      "originals": {
+        "proof_object": {
+          "bytes": 7572808,
+          "sha256": "sha256:ce5533b666e2415f2a10dc277abfb0ed4f331cdecac5c03a497996a88ae87d64"
+        },
+        "proof_source": {
+          "bytes": 181268,
+          "sha256": "sha256:671d0ec944014b07adb2ea3d4d7c945228e99ef9ebf99a6a6082aaca2718a5b4"
+        },
+        "receipt": {
+          "bytes": 15482,
+          "sha256": "sha256:c56357074719b74f50c5c89be752390482a9f4265b5d4c6eeebdf051eb18c194"
+        },
+        "request": {
+          "bytes": 7536,
+          "sha256": "sha256:d50b8174303fd408cd3e401e6809a43872ad6eb1687b55652f673a4da3473b86"
+        }
+      },
+      "upstream": [
+        {
+          "branch": "coupled_dynamics",
+          "receipt_sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+        }
+      ]
+    },
+    {
+      "branch": "fossil_likelihood",
+      "goal": {
+        "profile": "e2e-fossil-likelihood/v1",
+        "root": {
+          "digest": "sha256:5f049b2487fdb30fdc1b4b1c83aabc3cc9e6593f9f044967da115686f650df0b",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        },
+        "theorem_name": "RegisteredFossilInput.fossilCertified"
+      },
+      "originals": {
+        "proof_object": {
+          "bytes": 81352,
+          "sha256": "sha256:530ffc480d0903cd79696632efe50a7f367af73469694a172df765d0139702cf"
+        },
+        "proof_source": {
+          "bytes": 4586,
+          "sha256": "sha256:02907cb85abed7431f0298b2d3b1ce1b8aac23d3df431ab13be5b460ac912a39"
+        },
+        "receipt": {
+          "bytes": 11814,
+          "sha256": "sha256:38a524f208e5610b200acd1e2270710e041f73ec5f14bbe5728302d87d859984"
+        },
+        "request": {
+          "bytes": 8345,
+          "sha256": "sha256:c0f677fbd09de8c064728d96581fa2b859cca19ce58be2bfde83434a867a7aa8"
+        }
+      },
+      "upstream": [
+        {
+          "branch": "chronology",
+          "receipt_sha256": "sha256:c56357074719b74f50c5c89be752390482a9f4265b5d4c6eeebdf051eb18c194"
+        }
+      ]
+    },
+    {
+      "branch": "forward_uq",
+      "goal": {
+        "profile": "e2e-forward-uq/v1",
+        "root": {
+          "digest": "sha256:5d5e0d5bb52a9708dbefb31eb052aeaf22a6aadcaa3a7b730ffc25b287859d70",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        },
+        "theorem_name": "RegisteredCoupledForwardInput.original_publication_certified"
+      },
+      "originals": {
+        "proof_object": {
+          "bytes": 151472,
+          "sha256": "sha256:4ddb3ebb587b26327b0573dd0259b887d5f7ced4900bf94c467dda6d2c216f64"
+        },
+        "proof_source": {
+          "bytes": 3076,
+          "sha256": "sha256:d620af1fe93a13672713e0b0693d6be8e1de7d62ffb5ee0442fec48ea96e2fd2"
+        },
+        "receipt": {
+          "bytes": 49514,
+          "sha256": "sha256:fff970c7c2cc970bd75187c36b2d78d4ab7284d190abe9e1586d447fab9c5f5e"
+        },
+        "request": {
+          "bytes": 3492,
+          "sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb"
+        }
+      },
+      "upstream": [
+        {
+          "branch": "coupled_dynamics",
+          "receipt_sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+        },
+        {
+          "branch": "chronology",
+          "receipt_sha256": "sha256:c56357074719b74f50c5c89be752390482a9f4265b5d4c6eeebdf051eb18c194"
+        }
+      ]
+    },
+    {
+      "branch": "inverse_uq",
+      "goal": {
+        "profile": "e2e-inverse-uq/v1",
+        "root": {
+          "digest": "sha256:94745e315363ba7f6993580aa0329b7e5c613943ab729b03fb4d82f1e944baa2",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        },
+        "theorem_name": "SharedAgeCandidateInput.certified"
+      },
+      "originals": {
+        "proof_object": {
+          "bytes": 4875168,
+          "sha256": "sha256:92203a0b3ba0b89d4f81f227c16dfb7bef92e56aa63803990f59d90bd2990602"
+        },
+        "proof_source": {
+          "bytes": 2217897,
+          "sha256": "sha256:07e52433fd97ae2173a51e9f356f6dcfd278d3958abec623a10f87293e2ea774"
+        },
+        "receipt": {
+          "bytes": 8758,
+          "sha256": "sha256:3c86744ff29992af684183e2307f60a28b29756d3b985b95a51e78658d6dfc2f"
+        },
+        "request": {
+          "bytes": 8489,
+          "sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+        }
+      },
+      "upstream": [
+        {
+          "branch": "coupled_dynamics",
+          "receipt_sha256": "sha256:f5ce905e97c4560e6e8a64b7d8e62f5117f5893d3b02da715d43f6d9f6de3779"
+        },
+        {
+          "branch": "fossil_likelihood",
+          "receipt_sha256": "sha256:38a524f208e5610b200acd1e2270710e041f73ec5f14bbe5728302d87d859984"
+        }
+      ]
+    },
+    {
+      "branch": "identification",
+      "goal": {
+        "profile": "e2e-identification/v1",
+        "root": {
+          "digest": "sha256:3fd451b2482d804ff92118134a8fadb9893fd9c8536e1fec7067272585ca7fff",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        },
+        "theorem_name": "SharedStudyCandidateInput.certified"
+      },
+      "originals": {
+        "proof_object": {
+          "bytes": 5089368,
+          "sha256": "sha256:72a84b0babd9535172f138909d730d61712591df8cf8c224dd2ce488c9f98f69"
+        },
+        "proof_source": {
+          "bytes": 2371384,
+          "sha256": "sha256:ce5169be2693a7c8ac10deb6495305868292d61d8d9ca40b2ad0316ed6f887eb"
+        },
+        "receipt": {
+          "bytes": 10479,
+          "sha256": "sha256:ff496191bbed9780e62d55b472da3e488ad49072bf61f13cecb3ad9f63edb4a1"
+        },
+        "request": {
+          "bytes": 9512,
+          "sha256": "sha256:0e7d19d73827a5e8444108eb6f689eca1ec9c56fbbedc60e6944eb7d3f528f78"
+        }
+      },
+      "upstream": [
+        {
+          "branch": "forward_uq",
+          "receipt_sha256": "sha256:fff970c7c2cc970bd75187c36b2d78d4ab7284d190abe9e1586d447fab9c5f5e"
+        },
+        {
+          "branch": "inverse_uq",
+          "receipt_sha256": "sha256:3c86744ff29992af684183e2307f60a28b29756d3b985b95a51e78658d6dfc2f"
+        }
+      ]
+    },
+    {
+      "branch": "statistical_coverage",
+      "goal": {
+        "profile": "e2e-statistical-coverage/refined-full-gain-v1",
+        "root": {
+          "digest": "sha256:88316af514bd8cb8d3cc12191d6ed0411d9367c9f9a1970370d6d0918ef3e1b4",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        },
+        "theorem_name": "RegisteredRefinedCoverageOutcome.certified"
+      },
+      "originals": {
+        "proof_object": {
+          "bytes": 132536,
+          "sha256": "sha256:aaaa0b943e50a47d57f0326c8d35dff8f5c5b215f3cd4c5c0259d92b256a8620"
+        },
+        "proof_source": {
+          "bytes": 3521,
+          "sha256": "sha256:df888900f8d399abcaa57de5b106e535ed8f10d95e0c29a8dd56339782a40ba0"
+        },
+        "receipt": {
+          "bytes": 6591,
+          "sha256": "sha256:7d1c25a758c2e5fa93190a201dee7e8b42b3c44a605b32b8db89d4b67cfdd09c"
+        },
+        "request": {
+          "bytes": 15411,
+          "sha256": "sha256:5a0dc293058df748e1e779787f4e69a950de0e00342adbf9415725e33cb97710"
+        }
+      },
+      "upstream": [
+        {
+          "branch": "forward_uq",
+          "receipt_sha256": "sha256:fff970c7c2cc970bd75187c36b2d78d4ab7284d190abe9e1586d447fab9c5f5e"
+        },
+        {
+          "branch": "inverse_uq",
+          "receipt_sha256": "sha256:3c86744ff29992af684183e2307f60a28b29756d3b985b95a51e78658d6dfc2f"
+        },
+        {
+          "branch": "identification",
+          "receipt_sha256": "sha256:ff496191bbed9780e62d55b472da3e488ad49072bf61f13cecb3ad9f63edb4a1"
+        }
+      ]
+    }
+  ],
+  "ordered_scientific_inputs": [
+    {
+      "bytes": 17203,
+      "role": "forward.source",
+      "sha256": "sha256:5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531"
+    },
+    {
+      "bytes": 3937,
+      "role": "forward.publication",
+      "sha256": "sha256:d321d73c0989af1f2173a88b5d9e64793fb52439956fed4f438903cb857a42e7"
+    },
+    {
+      "bytes": 17204,
+      "role": "inverse.protocol",
+      "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+    },
+    {
+      "bytes": 1617,
+      "role": "inverse.alignment",
+      "sha256": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99"
+    },
+    {
+      "bytes": 25153,
+      "role": "inverse.numerical",
+      "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+    },
+    {
+      "bytes": 1030,
+      "role": "inverse.request",
+      "sha256": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3"
+    },
+    {
+      "bytes": 473,
+      "role": "inverse.registration",
+      "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+    },
+    {
+      "bytes": 993,
+      "role": "inverse.affine",
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    {
+      "bytes": 163639,
+      "role": "inverse.baseTrajectory",
+      "sha256": "sha256:b85f07e3f97d5eb9668f60c07c2b2f916caf4bee575fa8168d111135ea134a3b"
+    },
+    {
+      "bytes": 510057,
+      "role": "inverse.basePublication",
+      "sha256": "sha256:de8a5f30d7cd126f45625ee1f39d14d0da259b11946d1d135e76138d04cd7988"
+    },
+    {
+      "bytes": 379,
+      "role": "inverse.chronology",
+      "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+    },
+    {
+      "bytes": 3722,
+      "role": "inverse.readouts",
+      "sha256": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d"
+    },
+    {
+      "bytes": 16419,
+      "role": "inverse.publication",
+      "sha256": "sha256:acab48e1daf91b089c0e7b617fc3a59a302ed393462286c50846186dfe515b9f"
+    },
+    {
+      "bytes": 29985,
+      "role": "inverse.observationContext",
+      "sha256": "sha256:2de02d475e496420afd5a8c921121eb88bb20839eba1250cd0da2953151241b5"
+    },
+    {
+      "bytes": 1185,
+      "role": "inverse.fossils",
+      "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+    },
+    {
+      "bytes": 77073,
+      "role": "identification",
+      "sha256": "sha256:11ce56ef6edb05727aa4ff0b230f1c62ad0db3809b87097c56b030efde6f9571"
+    },
+    {
+      "bytes": 17204,
+      "role": "statistics.execution",
+      "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+    },
+    {
+      "bytes": 625454,
+      "role": "statistics.procedure",
+      "sha256": "sha256:5941a651a6ec903147e70c246e070eeb70daa58354ae540d26386374c752674d"
+    },
+    {
+      "bytes": 57922,
+      "role": "statistics.publication",
+      "sha256": "sha256:f54ada711642aae959df83564e490fc2baa5bb8361a3fe928ed9867484ccc815"
+    },
+    {
+      "bytes": 1237439,
+      "role": "statistics.witnessedCampaign",
+      "sha256": "sha256:f81d8470fb2c8722da34f35a32e5679ae8e70fe33feb6010320efe3cf8fc1a79"
+    },
+    {
+      "bytes": 933,
+      "role": "statistics.wordRequest",
+      "sha256": "sha256:a0e92e5d5929d0f44b880046796ffde7542c2634ceb9d8d1d11afab6bd669791"
+    },
+    {
+      "bytes": 5023,
+      "role": "statistics.wordTranscript",
+      "sha256": "sha256:792bec5074aca60daa6098d19712981cbc44556cc474ca26c79916ec0a6d9ea1"
+    },
+    {
+      "bytes": 1214017,
+      "role": "statistics.outcomes",
+      "sha256": "sha256:c5515c126045932904795f005f4e753b2ebf9829b5df4082e732131791dd7905"
+    },
+    {
+      "bytes": 163639,
+      "role": "inverse.history.0.trajectory",
+      "sha256": "sha256:b85f07e3f97d5eb9668f60c07c2b2f916caf4bee575fa8168d111135ea134a3b"
+    },
+    {
+      "bytes": 153609,
+      "role": "inverse.history.0.cell.0",
+      "sha256": "sha256:ecf6d05651c12731f5f36b0a5dffa3a28550526f58c6ebaf238965ef9e88545d"
+    },
+    {
+      "bytes": 154008,
+      "role": "inverse.history.0.cell.1",
+      "sha256": "sha256:3bfaa3c7989190f3e7e4459206f2b26ff7a0c1794318251e9df8a1df44fee94b"
+    },
+    {
+      "bytes": 153942,
+      "role": "inverse.history.0.cell.2",
+      "sha256": "sha256:7361dc3826ab49a528ae4fbee243f982220e1f5c0038ac67da7d9aeed62f7cdd"
+    },
+    {
+      "bytes": 153944,
+      "role": "inverse.history.0.cell.3",
+      "sha256": "sha256:df65c5d7b14b6bbe8e23b27ab69ea7e12b62411d297aa5b63fdfe00d01dbd2f2"
+    },
+    {
+      "bytes": 152617,
+      "role": "inverse.history.1.trajectory",
+      "sha256": "sha256:b8723714c45796c11423de6b5ce34928d7955bc8328e4adaea6c2eab8b93cd3f"
+    },
+    {
+      "bytes": 153697,
+      "role": "inverse.history.1.cell.0",
+      "sha256": "sha256:b31df535f34a0cd55cdb5ee17560619da4719f7867b07e58345f8fef4b45a895"
+    },
+    {
+      "bytes": 154117,
+      "role": "inverse.history.1.cell.1",
+      "sha256": "sha256:bba0389e880308392deb54eabcf6b0027c3f7146d95f7326a2780572ce5cd21f"
+    },
+    {
+      "bytes": 154053,
+      "role": "inverse.history.1.cell.2",
+      "sha256": "sha256:6fd0171bb5dae5539ef8ba526f290f312b98b1271aaae49349ea36bcd599163a"
+    },
+    {
+      "bytes": 154056,
+      "role": "inverse.history.1.cell.3",
+      "sha256": "sha256:01f24c3197c595137ddc0d5b7f0390e7bd4ee06ae829d6ac8401c1f1d9e865cb"
+    }
+  ],
+  "prerequisite_methods": {
+    "GL-W39-A04-HANDOFF": {
+      "artifact": {
+        "bytes": 21236,
+        "path": "release/formal-handoffs/GL-W39-A04/linux-composed-root-handoff.json",
+        "sha256": "sha256:7924226e05a03ca903379c9128fedfedcfb5703ec722ebf492c7321f20e590b6"
+      },
+      "role": "Selected-root graph, original request data and typed predecessor conditions."
+    },
+    "GL-W41-A01-HANDOFF": {
+      "artifact": {
+        "bytes": 17902,
+        "path": "release/formal-handoffs/GL-W41-A01/linux-requested-solver-handoff.json",
+        "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a"
+      },
+      "role": "Sparse solve and original enclosure rules consumed by the selected solver branch."
+    },
+    "GL-W44-A01-HANDOFF": {
+      "artifact": {
+        "bytes": 613542,
+        "path": "release/formal-handoffs/GL-W44-A01/linux-statistical-family-handoff.json",
+        "sha256": "sha256:c7e2c0486df993255df06be1cde5bb9ac05cee4192f739dad669eed949774388"
+      },
+      "role": "Fixed-count bounded independent sampling rule used in the original statistical branch."
+    }
+  },
+  "publication_archive": {
+    "bytes": 50827287,
+    "path": "../scicert/release/parallel-runs/PP02/2026-11-25-task-register/W48-E2E01-PUBLISH-INPUTS-21f34dba/controlled-study-root-originals.tar.gz",
+    "sha256": "sha256:5b775d573a7eda615f900bd31ebb2bb1eedbc29b548cb99ea417d48fada13fa3"
+  },
+  "published_selection": {
+    "bytes": 9594,
+    "path": "../scicert/release/parallel-runs/PP02/2026-11-25-task-register/W48-E2E01-PUBLISH-INPUTS-21f34dba/controlled-study-root-originals.json",
+    "sha256": "sha256:ba0d93e9bbdb24a8396be8671046eb5aee8311428eb0fe3e2da36efed63b81be"
+  },
+  "remaining_premises": [
+    "The selected branch declarations retain their exact registered original proof and request scope. The root theorem accepts those named branch meanings as formal premises.",
+    "The conditional word law, physical trajectory correspondence and registered posterior premises apply to the exact controlled study.",
+    "Independent empirical and field qualification require separate evidence."
+  ],
+  "request": {
+    "bytes": 12389,
+    "sha256": "sha256:6b47f97e3ba80e6bee7f523243b671583df2717404fc8a1f3d04004cec502868"
+  },
+  "request_specification": {
+    "bytes": 17632,
+    "path": "../scicert/release/parallel-runs/PP02/2026-11-25-task-register/W48-controlled-root-proof-request.json",
+    "sha256": "sha256:df43aacc2f316422858af3c49ae9051d65a710a25e7a55100b27556eba92ea01"
+  },
+  "root": {
+    "expected": {
+      "digest": "sha256:74c205c5bcd880a277858ee28a455c7c6dde4beb8e6349413aad4ee461991551",
+      "kind": "certificate",
+      "schema_version": "0.2"
+    },
+    "index": 0
+  },
+  "root_theorem": {
+    "audit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "declaration": "GeoLean.Proof.ControlledStudyRefinedRoot.Checked.certified",
+    "object": {
+      "bytes": 500160,
+      "sha256": "sha256:0003e7e014a83aa413696fe7f46a16820bd250729c223332330e3b011df011f6"
+    },
+    "source": {
+      "bytes": 7151,
+      "path": "lean/GeoLean/Proof/ControlledStudyRefinedRoot.lean",
+      "sha256": "sha256:2007d08028d173c9ad6fb6b644d0619ce925c314b061a30cd0565cb212d5d5ba"
+    }
+  },
+  "scope": {
+    "candidate": "sha256:f5ca4fa701bd3b92dedf5c0f41fc75b431a84abf90b5273c3895baf26710966e",
+    "environment": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "law": "sha256:cd75ea0e947860d10b19e693ed8d9392f4f1ab4ec4de6e073710579555f350d1",
+    "protocol": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439",
+    "target": "sha256:2c5f4102ea6e8210a418e46d2a52b28114966b26fcb48d1152a805ca3e1df789",
+    "trust_snapshot": "sha256:3c7ebc546ff974855752827420c01026083db78297e2b7ac695acaa13d4545a4"
+  },
+  "status": "BOUND_AND_REPLAYED_EXACT_ORIGINALS",
+  "task": "GL-W48-E2E01-BIND-REQUEST"
+}
