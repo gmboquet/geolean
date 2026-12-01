@@ -1,0 +1,32 @@
+{
+  "channel_initiation_established": false,
+  "first_interval_inlet_discharge_m3_per_s": "1/1000",
+  "first_interval_seconds": [
+    "0",
+    "7200"
+  ],
+  "format": "scicert-river-r01-flume-clock-projection/1",
+  "input_table_sha256": "sha256:71d85cf9a1ee10608bb313a7036c1440e28ef6bc604349fa7945b70b5427b017",
+  "morphology_columns_emitted": false,
+  "scan_zero_at_experiment_origin": true,
+  "scan_zero_inlet_zero": null,
+  "scans": [
+    {
+      "dem_name": "XYZ_0",
+      "elapsed_minutes_original": "0",
+      "elapsed_seconds": "0",
+      "index": 0,
+      "inlet_discharge_l_per_min_original": "NA",
+      "inlet_discharge_m3_per_s": null
+    },
+    {
+      "dem_name": "XYZ_1",
+      "elapsed_minutes_original": "120.0",
+      "elapsed_seconds": "7200",
+      "index": 1,
+      "inlet_discharge_l_per_min_original": "50",
+      "inlet_discharge_m3_per_s": "1/1000"
+    }
+  ],
+  "selection_sha256": "sha256:844483587e3e91c140e830ba27c99bfa4122ad19b5b066fa2b69d1182518c60c"
+}
