@@ -1,0 +1,19 @@
+'ControlledObservationInput.fossilSourceCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlledObservationInput.protocolValid' depends on axioms: [propext, Quot.sound]
+'ControlledObservationInput.contextValid' depends on axioms: [propext, Quot.sound]
+'ControlledObservationInput.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlledObservationInput.chronologyCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlledObservationInput.wrongEpochRefused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlledObservationInput.wrongTemporalTargetRefused' depends on axioms: [propext, Classical.choice, Quot.sound]
+ControlledObservationInput.chronologyCertified :
+  ∃ protocol context roster dates,
+    Grammar.ByteDocument protocolBytes protocol ∧
+      Grammar.ByteDocument contextBytes context ∧
+        checkSources pins protocol context chronology fossils = some () ∧
+          checkUncertainty protocol = some () ∧
+            reconstruct protocol chronology = some roster ∧
+              EpochFrame.replayCoordinates context roster = some dates ∧
+                GeoLean.Historical.E2EChronologySource.DatedControls roster dates requested
+ControlledObservationInput.wrongEpochRefused : EpochFrame.replay context1900 roster = none
+ControlledObservationInput.wrongTemporalTargetRefused :
+  (replay pins protocolValue contextValue chronology fossils wrongTarget).isNone = true
