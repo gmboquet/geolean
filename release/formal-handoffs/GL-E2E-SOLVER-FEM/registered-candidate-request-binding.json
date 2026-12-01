@@ -1,0 +1,206 @@
+{
+  "checked_bounds": {
+    "coordinate_radius": "1/6",
+    "discrete_output": "1/12",
+    "lower": "-47/24",
+    "upper": "49/24"
+  },
+  "depends_on": {
+    "GL-E2E-SOLVER-FEM-AUDIT": {
+      "bytes": 48453,
+      "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/local-two-cell-audit.json",
+      "sha256": "sha256:e260e9adef671d4029c46a93c1bbc4d24bdbe6e7c513309db31df573200cc4ce"
+    },
+    "GL-W41-A01-HANDOFF": {
+      "bytes": 17902,
+      "path": "release/formal-handoffs/GL-W41-A01/linux-requested-solver-handoff.json",
+      "revision": "d43f0f696bc98a614d0e8b69e78de03c1106ff26",
+      "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a"
+    },
+    "GL-W42-A03-HANDOFF": {
+      "bytes": 278628,
+      "path": "release/formal-handoffs/GL-W42-A03/linux-refinement-qoi-handoff.json",
+      "revision": "c2557dc2527f8961b64ea9e1d3b874c3604b9156",
+      "sha256": "sha256:d9152acb097d8567aa0157333e0da005f5a60d849c0bb63bcad2fe198df4942f"
+    }
+  },
+  "format": "geolean-e2e-solver-fem-original-binding/1",
+  "proof_equivalence": {
+    "candidate_invariant_proof_inputs": {
+      "affine_source": {
+        "bytes": 993,
+        "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+      },
+      "fem_packet": {
+        "bytes": 1123,
+        "sha256": "sha256:d678aaf51594827e43928633c0c5d1a1d23c9a8a5249d248759dcddaa2f59ab6"
+      },
+      "fem_request": {
+        "bytes": 1030,
+        "sha256": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3"
+      },
+      "independent_reference": {
+        "bytes": 623,
+        "sha256": "sha256:559d1f6baaec3a3d3f6bbd8e53efbd5e6bf578efd019c68081fa3f0d51db9266"
+      },
+      "numerical_result": {
+        "bytes": 25153,
+        "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+      },
+      "producer_source": {
+        "bytes": 30720,
+        "sha256": "sha256:2bc826688004d86a8b36b31ddbf68ee9bc04de90e27bc1b1a2299a3e9d541ca7"
+      },
+      "proof_request": {
+        "bytes": 7085,
+        "sha256": "sha256:693e7d4f82fa8406427b2334eb402c64f580e5b80d82c3d84cfab8ed68df984c"
+      },
+      "reference_source": {
+        "bytes": 3700,
+        "sha256": "sha256:deab8a6b4f31dc1bfed52ad97edfe3ca7291e4d05e0797fbc3f9689911f37ad9"
+      },
+      "refinement_control": {
+        "bytes": 3040,
+        "sha256": "sha256:aee5e9112fe5ff8b2ad3c4b35bfdd05c9ae28375209f066934cf00b21cf8baeb"
+      },
+      "registration": {
+        "bytes": 473,
+        "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+      },
+      "solver_witness": {
+        "bytes": 1162,
+        "sha256": "sha256:228c3b731968cefbff0a532b92a91e0169c4e893ddc1adc9fc84ebe0922e71ad"
+      },
+      "source_protocol": {
+        "bytes": 17203,
+        "sha256": "sha256:5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531"
+      }
+    },
+    "compatibility": {
+      "W41": "The finite original operator, RHS and candidate are established for this two-cell problem by its own successful check. W41 supplies the printed generic requested solver enclosure with its stated stability and residual conditions.",
+      "W42": "The current original proof checks the weak problem, reconstructed flux, load and output bounds. W42's generic refinement method and named support transfer at their declared mathematical scope. The local W42 statistical fixture conveys no statistical acceptance here.",
+      "archived_audit": "The archived audit has different affine-remapped cell loads. The subsequent observed Linux replay checked this exact registered problem, and the current preparation produced the identical Lean proof input."
+    },
+    "current_execution": {
+      "harness": {
+        "bytes": 246708,
+        "sha256": "sha256:fd0bdca89b4fc8fbed1e6d10540fc3b6873aaea5e673d07239d226c9aaed1280"
+      },
+      "identity": "sha256:620d5c61b84c363401cd28a4e1fc69f3d4bd15ae5b0886e94fc22a24a169a179",
+      "original": {
+        "bytes": 17204,
+        "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+      }
+    },
+    "entry": "MixedSquareInput.certified",
+    "evidence_boundary": "The captured execution copy and preparation metadata changed. The registered source, actual report, request, proof inputs, theorem and Lean source agree exactly with the archived checked originals. The archive retains the observed proof process for those identical inputs.",
+    "generated_source": {
+      "bytes": 83117,
+      "sha256": "sha256:8390726d530c43f41394c2df5f179165cc895f0cdbe27ed13c1915b04fafccf9"
+    },
+    "method": "GeoLean.FEM.MixedSquareReplay.resolved_original_enclosures",
+    "proof_archive": {
+      "bytes": 20308029,
+      "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/installed-standalone-native/linux-original-native-evidence.tar.gz",
+      "sha256": "sha256:e3c426a0e17106e66f6dcbd79963769c1020ab4a70f7285322fabf708b6feab8"
+    },
+    "retained_execution": {
+      "bytes": 5199,
+      "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/installed-standalone-native/continuation.json",
+      "sha256": "sha256:70e223d7584686161441e059c408bd9a005f44703bf5efdd682d4a0f7e13b116"
+    },
+    "retained_named_result": {
+      "bytes": 4738,
+      "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/installed-standalone-native/kernel-result.json",
+      "sha256": "sha256:bfb2694f3130e35787faf9508e36fc156393d5f15feabc8c2381b8fc19027a1a"
+    },
+    "scicert_delivery_theorem": "SciCert.E2ETwoCellInput.originalContinuumQoIBound",
+    "statement": "For the original approved registered P1 two-cell problem with the fixed mixed boundary, identity tensor, and loads 1/1 and 2/1, prove SPD and existence of the finite and weak solutions. Bind the packet, solver residual and coordinate enclosure to the reduced stiffness and load, then use the reconstructed equilibrated flux, the original energy residual and the dual norm bound to enclose the specified continuum output for the same weak solution and original output functional."
+  },
+  "registered_affine_image": {
+    "gain": "1/2500",
+    "lower": "59953/60000",
+    "offset": "1/1",
+    "upper": "60049/60000"
+  },
+  "remaining_premises": [
+    "The frozen registered model supplies exact controlled input bytes and the specified unit-square weak problem.",
+    "The native receipt and independent GeoLean handoff must bind the actual selected installed original, independent request and candidate policy.",
+    "This requested claim is conditional on the declared weak model and excludes downstream dynamical and statistical applicability."
+  ],
+  "scicert": {
+    "batch_boundary": "The solver result matches the independent W52 T03 checked original under the 245cb registration. The W52 canonical positive is a separate source selection.",
+    "capture": {
+      "archive": {
+        "path": "native_graph_inputs.zip",
+        "sha256": "sha256:c96bcf592762f73451f77fc44011e38c920bf4d31564f0827e3a7c47edfcffe1"
+      },
+      "demonstration_established": false,
+      "format": "scicert-w48-controlled-study-pre-native-capture/1",
+      "graph": {
+        "path": "native_graph.json",
+        "sha256": "sha256:06047f39bbe1231019a7ea20b8b04ef90837da88aca819239ec133b91b25aa36"
+      },
+      "inverse_inputs": {
+        "bytes": 25515,
+        "path": "inverse-inputs/original-inputs.json",
+        "sha256": "sha256:b30845d1270009f4e9a138eefc57cf7b875f74cca8cb817e7e228e942538d271"
+      },
+      "native_replay_established": false,
+      "qualification_status": "NOT_QUALIFIED",
+      "real_control": {
+        "sha256": "sha256:7b31d73580926ed44d9136aabd09c13795bb5135d9a3d081db0fd3ee5ef8876f",
+        "status": "REJECTED"
+      },
+      "solver_fem_numerical_result": {
+        "bytes": 25153,
+        "path": "report/numerical_result.json",
+        "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+      },
+      "source_commit": "21f34dbab115e207359aaf1378acea761de60a8c",
+      "source_protocol_sha256": "sha256:5f2c9ea3835cbba758292f0d08e7f4b6ae4efa5723b120fd5e3da29a04a3c531",
+      "status": "ORIGINALS_CAPTURED",
+      "study_manifest_sha256": "sha256:9f2c9eea5e4f6c8609ceba735605fa60235b72fdc5f9a586352b4b662eec85b0",
+      "study_report_sha256": "sha256:a6c86cf9540afbaa9b94549718c107bd43a7fa4dcea881b84d9ee6efbf4457ff"
+    },
+    "installed_candidate": {
+      "bytes": 1268,
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/E2E-SOLVER-FEM-PUBLISH-INPUTS-21f34dba/checked-install.json",
+      "sha256": "sha256:cc0edaa7a4d3ebb830984d5761e1601cd4af209494b7ae04991336123f34b434"
+    },
+    "prerequisites": {
+      "W51-E2E01-HANDOFF": {
+        "bytes": 22492,
+        "path": "release/parallel-runs/PP10/2026-11-25-task-register/W51-E2E01-HANDOFF.json",
+        "sha256": "sha256:284f8cc3980cfbf031a1d2bb72c58ab1a5440e2cb6e5c91493c5c2959d14e8d5"
+      },
+      "W52-E2E01-HANDOFF": {
+        "bytes": 32623,
+        "path": "release/parallel-runs/PP10/2026-11-25-controlled-study/W52-E2E01-HANDOFF.json",
+        "sha256": "sha256:43c01445ad13120c6309aeb3c33f785dd95eb59909e0dbd1b220564861381d9a"
+      }
+    },
+    "producer_selection": {
+      "bytes": 1711,
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/E2E-SOLVER-FEM-PUBLISH-INPUTS-21f34dba/solver-fem-selection.json",
+      "sha256": "sha256:2b2ad95b26c18ebfc6b15dffa5be3676224d196ca42b45ca079b6230f58e8a53"
+    },
+    "publication": {
+      "bytes": 2794,
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/E2E-SOLVER-FEM-PUBLISH-INPUTS-21f34dba/solver-fem-originals.json",
+      "sha256": "sha256:4112f15366126637d3f03080183ea3b6afcbccd7d58e66d0fa95421cb4d35dc4"
+    },
+    "publication_task": {
+      "bytes": 13266,
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/E2E-SOLVER-FEM-PUBLISH-INPUTS.json",
+      "sha256": "sha256:d2812ff9b90cc1efa4dd8dde0ad4243f810679cae5a211c852173822f3e1012d"
+    },
+    "request": {
+      "bytes": 7085,
+      "path": "release/parallel-runs/PP03/2026-11-23-task-register/scicert-solver-fem-proof-request.json",
+      "sha256": "sha256:693e7d4f82fa8406427b2334eb402c64f580e5b80d82c3d84cfab8ed68df984c"
+    }
+  },
+  "status": "CANDIDATE_ORIGINAL_REQUEST_BOUND",
+  "task": "GL-E2E-SOLVER-FEM-BIND-REQUEST"
+}
