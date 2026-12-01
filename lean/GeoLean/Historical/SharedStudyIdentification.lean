@@ -275,17 +275,40 @@ structure Replayed where
   fitted : IdentificationPublication.Projection
   decision : Decision
 
+private def finishReplay (forward : E2EForwardPublication.OriginalReplay)
+    (inverse : SharedAgeInverseInputs.Replayed) (document : Value)
+    (fitted : IdentificationPublication.Projection) : Option Replayed := do
+  guard (SameModel forward inverse.inputs)
+  confirmFitted inverse fitted
+  let decision := decideSupport inverse.inputs.context inverse.inputs.histories
+    inverse.result.projection.fit inverse.result.projection.posterior
+  return ⟨forward, inverse, document, fitted, decision⟩
+
+/-- Check the new identification original, shared model and decision using
+upstream values whose exact replay equations can be supplied separately. -/
+def replayWithUpstreams (limits : Limits) (pins : Custody) (raw : Originals)
+    (forward : E2EForwardPublication.OriginalReplay) (inverse : SharedAgeInverseInputs.Replayed) :
+    Option Replayed := do
+  guard (SameOriginals pins raw)
+  let (document, fitted) ← readFittedOriginal limits pins raw.identification
+  finishReplay forward inverse document fitted
+
 def replay (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : Originals)
     (witnesses : SharedAgeInverseInputs.Witnesses) : Option Replayed := do
   guard (SameOriginals pins raw)
   let (document, fitted) ← readFittedOriginal limits pins raw.identification
   let forward ← E2EForwardPublication.replayBytes limits bits pins.forward raw.forward witnesses.bounds
   let inverse ← SharedAgeInverseInputs.replay limits bits resultBits pins.inverse raw.inverse witnesses
-  guard (SameModel forward inverse.inputs)
-  confirmFitted inverse fitted
-  let decision := decideSupport inverse.inputs.context inverse.inputs.histories
-    inverse.result.projection.fit inverse.result.projection.posterior
-  return ⟨forward, inverse, document, fitted, decision⟩
+  finishReplay forward inverse document fitted
+
+theorem replay_eq_withUpstreams {limits bits resultBits pins raw witnesses forward inverse}
+    (forwardRead : E2EForwardPublication.replayBytes limits bits pins.forward raw.forward witnesses.bounds =
+      some forward)
+    (inverseRead : SharedAgeInverseInputs.replay limits bits resultBits pins.inverse raw.inverse witnesses =
+      some inverse) :
+    replay limits bits resultBits pins raw witnesses = replayWithUpstreams limits pins raw forward inverse := by
+  by_cases same : SameOriginals pins raw <;>
+    simp [replay, replayWithUpstreams, guard, same, forwardRead, inverseRead]
 
 theorem mismatched_originals_refused {limits bits resultBits pins raw witnesses}
     (different : ¬ SameOriginals pins raw) : replay limits bits resultBits pins raw witnesses = none := by
@@ -326,6 +349,7 @@ theorem replay_sound {limits bits resultBits pins raw witnesses result}
   obtain ⟨⟨document, fitted⟩, identificationRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨forward, originalForward, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨inverse, originalInverse, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  unfold finishReplay at remaining
   obtain ⟨_, matched, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨_, compared, returned⟩ := Option.bind_eq_some_iff.mp remaining
   cases Option.some.inj returned
@@ -347,6 +371,17 @@ theorem replay_sound {limits bits resultBits pins raw witnesses result}
       intro history member
       exact verifiedInverse.fit.witnessed history (warranted.2.2.1.symm ▸ member)⟩
 
+/-- Restore the original full soundness statement from two checked upstream
+results and the new identification check. -/
+theorem replayWithUpstreams_sound {limits bits resultBits pins raw witnesses forward inverse result}
+    (forwardRead : E2EForwardPublication.replayBytes limits bits pins.forward raw.forward witnesses.bounds =
+      some forward)
+    (inverseRead : SharedAgeInverseInputs.replay limits bits resultBits pins.inverse raw.inverse witnesses =
+      some inverse)
+    (accepted : replayWithUpstreams limits pins raw forward inverse = some result) :
+    Consequences limits bits resultBits pins raw witnesses result :=
+  replay_sound ((replay_eq_withUpstreams forwardRead inverseRead).trans accepted)
+
 #print axioms possible_sound
 #print axioms witnessed_sound
 #print axioms decision_retains
@@ -355,5 +390,6 @@ theorem replay_sound {limits bits resultBits pins raw witnesses result}
 #print axioms mismatched_originals_refused
 #print axioms invalid_identification_refused
 #print axioms replay_sound
+#print axioms replayWithUpstreams_sound
 
 end GeoLean.Historical.SharedStudyIdentification
