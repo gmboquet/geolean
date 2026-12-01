@@ -1,0 +1,252 @@
+{
+  "chart": {
+    "bytes": 12609,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-chart-and-observation.partial.json",
+    "sha256": "sha256:dd61e149cf406a0759fb91b4502659bc5d7d39064d035cd74a9db8b2d80f697a"
+  },
+  "cold_archive": {
+    "bytes": 514122,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/lake-ohrid-cold/observed-cold-capture.tar.gz",
+    "sha256": "sha256:c0c9688fffd8c9a49b91d3ffc3347f53e1de25bfdb9abcaf854439b238b06dd0"
+  },
+  "cold_archive_members": {
+    "access-probe.stderr": {
+      "bytes": 0,
+      "path": "access-probe.stderr",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "access-probe.stdout": {
+      "bytes": 75,
+      "path": "access-probe.stdout",
+      "sha256": "sha256:ff1675855a3eecb9d9c34cfbd353a2e33a3e0d8d487fc14de8f1b535a9f075b0"
+    },
+    "code/provenance/onestrata-r01/lake-ohrid/checkpoint-selection.json": {
+      "bytes": 2795,
+      "path": "code/provenance/onestrata-r01/lake-ohrid/checkpoint-selection.json",
+      "sha256": "sha256:f4db9bc599d3830eff4abbd37afcec13c63b287855d9f3832a2691e1994ac741"
+    },
+    "code/provenance/onestrata-r01/lake-ohrid/fit-control-observations.json": {
+      "bytes": 2479,
+      "path": "code/provenance/onestrata-r01/lake-ohrid/fit-control-observations.json",
+      "sha256": "sha256:e1e417493d66769c96653ee8fa0a0ed43c7e6a029e224e9b1e31f2cde91d1e40"
+    },
+    "code/provenance/onestrata-r01/lake-ohrid/source-selection.json": {
+      "bytes": 3423,
+      "path": "code/provenance/onestrata-r01/lake-ohrid/source-selection.json",
+      "sha256": "sha256:6aa040bdcce73eaf2374f5f64760ce81f945512a19dfa0304f44e76e3b7ee91e"
+    },
+    "code/tools/capture_onestrata_ohrid_forecast.py": {
+      "bytes": 12065,
+      "path": "code/tools/capture_onestrata_ohrid_forecast.py",
+      "sha256": "sha256:a4e6ffc3126e05a37248a0e4b9152319e2a065f99f2694a05f48a8e39b4e419e"
+    },
+    "code/tools/check_onestrata_ohrid_source_selection.py": {
+      "bytes": 4977,
+      "path": "code/tools/check_onestrata_ohrid_source_selection.py",
+      "sha256": "sha256:adeb0c31d7f639c6c8ab470d195a5cd9ce9ab228cede5efa8a8724ed8abfdaf3"
+    },
+    "cold-observation.json": {
+      "bytes": 5146,
+      "path": "cold-observation.json",
+      "sha256": "sha256:322af2437f70c6839f56a160ff7fdde9523482eec0c22b296f97eb9886c6fca1"
+    },
+    "cold.stderr": {
+      "bytes": 0,
+      "path": "cold.stderr",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cold.stdout": {
+      "bytes": 0,
+      "path": "cold.stdout",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "forecast-inputs.json": {
+      "bytes": 1990,
+      "path": "forecast-inputs.json",
+      "sha256": "sha256:3e98e1e09a75b1972c65f69ef396e69223666bad6d24ef8cdd3b3a066d3cc7d6"
+    },
+    "raw/forecast-observation.json": {
+      "bytes": 1345,
+      "path": "raw/forecast-observation.json",
+      "sha256": "sha256:23dfeea21bf185afae775f932a838e371b230d027c0b79abbe08d0ad2d621b05"
+    },
+    "raw/occurrences-20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5.f32le": {
+      "bytes": 616000,
+      "path": "raw/occurrences-20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5.f32le",
+      "sha256": "sha256:20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5"
+    },
+    "raw/unwindowed-checkpoint-marginals.json": {
+      "bytes": 466580,
+      "path": "raw/unwindowed-checkpoint-marginals.json",
+      "sha256": "sha256:9c46216175071a29f0aeb80a32ff74dd3eff03b0ff5eb6f3717cddff9b3e5ebb"
+    },
+    "worker.sb": {
+      "bytes": 797,
+      "path": "worker.sb",
+      "sha256": "sha256:be79f4e079075ec0b5ae600027ae5e7d4db04f2d9edbdcdf580a6275f62e001a"
+    }
+  },
+  "completion_credit": false,
+  "external_observer": {
+    "elapsed_nanoseconds": 2172097625,
+    "exit_status": 0,
+    "host_runtime": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "observer_source": {
+      "bytes": 7398,
+      "path": "tools/observe_onestrata_ohrid_cold.py",
+      "sha256": "sha256:d5224448a4bab70ab2ec88f7fd816ff48ccac22036e1bf1fa330ec5c35f0e545"
+    },
+    "observer_wall_finish": "2026-12-01T08:13:41.250580+00:00",
+    "observer_wall_start": "2026-12-01T08:13:39.078307+00:00",
+    "parent_process_receipt": {
+      "bytes": 5146,
+      "path": "cold-observation.json",
+      "sha256": "sha256:322af2437f70c6839f56a160ff7fdde9523482eec0c22b296f97eb9886c6fca1"
+    },
+    "probe_stdout": {
+      "bytes": 75,
+      "path": "access-probe.stdout",
+      "sha256": "sha256:ff1675855a3eecb9d9c34cfbd353a2e33a3e0d8d487fc14de8f1b535a9f075b0"
+    },
+    "producer_source": {
+      "code/provenance/onestrata-r01/lake-ohrid/checkpoint-selection.json": {
+        "bytes": 2795,
+        "path": "code/provenance/onestrata-r01/lake-ohrid/checkpoint-selection.json",
+        "sha256": "sha256:f4db9bc599d3830eff4abbd37afcec13c63b287855d9f3832a2691e1994ac741"
+      },
+      "code/provenance/onestrata-r01/lake-ohrid/fit-control-observations.json": {
+        "bytes": 2479,
+        "path": "code/provenance/onestrata-r01/lake-ohrid/fit-control-observations.json",
+        "sha256": "sha256:e1e417493d66769c96653ee8fa0a0ed43c7e6a029e224e9b1e31f2cde91d1e40"
+      },
+      "code/provenance/onestrata-r01/lake-ohrid/source-selection.json": {
+        "bytes": 3423,
+        "path": "code/provenance/onestrata-r01/lake-ohrid/source-selection.json",
+        "sha256": "sha256:6aa040bdcce73eaf2374f5f64760ce81f945512a19dfa0304f44e76e3b7ee91e"
+      },
+      "code/tools/capture_onestrata_ohrid_forecast.py": {
+        "bytes": 12065,
+        "path": "code/tools/capture_onestrata_ohrid_forecast.py",
+        "sha256": "sha256:a4e6ffc3126e05a37248a0e4b9152319e2a065f99f2694a05f48a8e39b4e419e"
+      },
+      "code/tools/check_onestrata_ohrid_source_selection.py": {
+        "bytes": 4977,
+        "path": "code/tools/check_onestrata_ohrid_source_selection.py",
+        "sha256": "sha256:adeb0c31d7f639c6c8ab470d195a5cd9ce9ab228cede5efa8a8724ed8abfdaf3"
+      }
+    },
+    "raw_marginal_bytes_match_original": true,
+    "raw_occurrence_bytes_match_original": true,
+    "refusals": {
+      "diatom-counts.tab": 1,
+      "localhost_network": 1,
+      "reserved-v5-lab.tab": 1
+    },
+    "worker_policy": {
+      "bytes": 797,
+      "path": "worker.sb",
+      "sha256": "sha256:be79f4e079075ec0b5ae600027ae5e7d4db04f2d9edbdcdf580a6275f62e001a"
+    },
+    "worker_raw_receipt": {
+      "bytes": 1345,
+      "path": "raw/forecast-observation.json",
+      "sha256": "sha256:23dfeea21bf185afae775f932a838e371b230d027c0b79abbe08d0ad2d621b05"
+    }
+  },
+  "format": "geolean-task-handoff/1",
+  "original_issue_evidence": {
+    "first_observed_marginals": {
+      "bytes": 466580,
+      "path": "provenance/onestrata-r01/lake-ohrid/checkpoint-forward/unwindowed-checkpoint-marginals.json",
+      "revision": "14711e62ad0683f3947227eccb1d5b77b0f6bc2f",
+      "sha256": "sha256:9c46216175071a29f0aeb80a32ff74dd3eff03b0ff5eb6f3717cddff9b3e5ebb"
+    },
+    "first_runtime_receipt": {
+      "bytes": 858,
+      "path": "provenance/onestrata-r01/lake-ohrid/checkpoint-forward/forecast-observation.json",
+      "revision": "14711e62ad0683f3947227eccb1d5b77b0f6bc2f",
+      "sha256": "sha256:ed59cde4501e3b21ba73049a807fb8d187b559dc74878f1673d5ad27dd624f39"
+    },
+    "frozen_input": {
+      "bytes": 1990,
+      "path": "provenance/onestrata-r01/lake-ohrid/checkpoint-forward/forecast-inputs.json",
+      "revision": "14711e62ad0683f3947227eccb1d5b77b0f6bc2f",
+      "sha256": "sha256:3e98e1e09a75b1972c65f69ef396e69223666bad6d24ef8cdd3b3a066d3cc7d6"
+    },
+    "original_full_occurrence_receipt": {
+      "bytes": 1345,
+      "path": "provenance/onestrata-r01/lake-ohrid/fit-conditioned/observed-occurrence-factors/forecast-observation.json",
+      "revision": "f274fe1cee5aadd8e720ae5c9b86b97b6fd4f7e5",
+      "sha256": "sha256:63bc6aa631b962d4329be40cb068b9058e158ede7280ba46683c9093d1f8fd2c"
+    },
+    "original_full_occurrence_words": {
+      "bytes": 616000,
+      "path": "provenance/onestrata-r01/lake-ohrid/fit-conditioned/observed-occurrence-factors/occurrences-20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5.f32le",
+      "revision": "f274fe1cee5aadd8e720ae5c9b86b97b6fd4f7e5",
+      "sha256": "sha256:20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5"
+    }
+  },
+  "released_outcome_identity": {
+    "chronology_scope": "The original forecast revision precedes the outcome publication in GeoLean ancestry. The new isolated observation is a repeat of that issued input. The release science, trust and custody remain separately selected.",
+    "originals": {
+      "diatom_counts": {
+        "original": {
+          "bytes": 48730,
+          "path": "diatom-counts.tab",
+          "sha256": "sha256:05c714e75f8cfa9c3c75cd6e820f912dfef73aa1c40c3c140352c23900c1b794"
+        },
+        "source": "https://doi.pangaea.de/10.1594/PANGAEA.934402?format=textfile",
+        "transport": {
+          "bytes": 10014,
+          "path": "provenance/onestrata-r01/lake-ohrid/released/diatom-counts.tab.gz",
+          "revision": "03763ef283265691c44770b1a2b7875368510928",
+          "sha256": "sha256:3248c79fcdc7b7f2c17562931310fa0fd1c94054c0d4b812ff0e91fc87f6e6cc"
+        }
+      },
+      "v5_laboratory": {
+        "original": {
+          "bytes": 6505,
+          "path": "reserved-v5-lab.tab",
+          "sha256": "sha256:bb27a7cc6b4d876a4ce983cf9a297838f70c0bd57cc5260d4a741f81634680f9"
+        },
+        "source": "https://doi.pangaea.de/10.1594/PANGAEA.901053?format=textfile",
+        "transport": {
+          "bytes": 2333,
+          "path": "provenance/onestrata-r01/lake-ohrid/released/reserved-v5-lab.tab.gz",
+          "revision": "03763ef283265691c44770b1a2b7875368510928",
+          "sha256": "sha256:a1c866f472b4aab1b94e9171c9e3d127e07b24c091302f8841b95a3a4ea1d278"
+        }
+      }
+    },
+    "publication_revision": "03763ef283265691c44770b1a2b7875368510928",
+    "published_scores": {
+      "conditioned-date-score.json": {
+        "bytes": 3094,
+        "path": "provenance/onestrata-r01/lake-ohrid/released/conditioned-date-score.json",
+        "revision": "03763ef283265691c44770b1a2b7875368510928",
+        "sha256": "sha256:e095955cda4417dde466530369585384e923855984bfa1e62decc295ec511725"
+      },
+      "focal-count-score.json": {
+        "bytes": 652,
+        "path": "provenance/onestrata-r01/lake-ohrid/released/focal-count-score.json",
+        "revision": "03763ef283265691c44770b1a2b7875368510928",
+        "sha256": "sha256:82f7f6c895014cdbed9eb2eb8f1d73d0e4366e1bc48bf483cb47ddd1daeb96f3"
+      },
+      "raw-date-score.json": {
+        "bytes": 2759,
+        "path": "provenance/onestrata-r01/lake-ohrid/released/raw-date-score.json",
+        "revision": "03763ef283265691c44770b1a2b7875368510928",
+        "sha256": "sha256:5fd0b7b9ae8801ffb8e9568bb0237f14f3f177509549846e198c732420a05d3e"
+      }
+    }
+  },
+  "remaining": [
+    "Use the exact issued inputs, separately evaluated release, admitted candidate runtime and approved trust record in the registered complete OneStrata witness.",
+    "Match this local execution to the precise W51 application scope and preserve independent observational and geological premises in the combined W38, W48 and W51 candidate binding.",
+    "Checkpoint training exposure remains unverified."
+  ],
+  "scope": "Cold replay of the selected Lake Ohrid checkpoint from the exact frozen request. The separately launched worker received only forecast inputs and producer/runtime material. Restricted path and network probes cover the selected raw census and V5 laboratory sources.",
+  "status": "OPEN_WITH_OBSERVED_ISOLATED_OHRID_COLD_FORECAST",
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "upstream_application_role": "GL-W51-PIL01-HANDOFF"
+}
