@@ -1,0 +1,114 @@
+{
+  "archive": {
+    "bytes": 454476,
+    "path": "provenance/formal-handoffs/e2e-statistical-coverage/registered-mixed-square-refinement.tar.gz",
+    "sha256": "sha256:f45948a561412100bd5c24a27b20b8f3c8584da42f029ddbdfa38deea7045523"
+  },
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "continuum_enclosure": {
+    "lower": "332092578190351/15000000000000000",
+    "upper": "6542907421809649/15000000000000000"
+  },
+  "format": "geolean-registered-mixed-square-refinement/1",
+  "methods_archive": "provenance/formal-handoffs/e2e-statistical-coverage/checked-bilinear-methods.tar.gz",
+  "named_audits": {
+    "RegisteredMixedSquareRefinement.refinedEnclosure": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "RegisteredMixedSquareRefinement.refinedOriginal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "original_fem_request_sha256": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3",
+  "original_numerical_report_sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187",
+  "original_peer_proof_archive": {
+    "bytes": 20308029,
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/installed-standalone-native/linux-original-native-evidence.tar.gz",
+    "sha256": "sha256:e3c426a0e17106e66f6dcbd79963769c1020ab4a70f7285322fabf708b6feab8"
+  },
+  "packet_sha256": "sha256:d678aaf51594827e43928633c0c5d1a1d23c9a8a5249d248759dcddaa2f59ab6",
+  "proof_archive_members": {
+    "AnisotropicReliability.lean": {
+      "bytes": 7836,
+      "sha256": "sha256:a590124f55b10d017e65cf28045f20e481a743d2343f6bd3107e196f48b62c8a"
+    },
+    "AnisotropicReliability.log": {
+      "bytes": 362,
+      "sha256": "sha256:e24c38616c4596e5edf578596b1527697774f778cb1768e3b07aee3145dc0dd7"
+    },
+    "MixedSquareAffineMoments.lean": {
+      "bytes": 8332,
+      "sha256": "sha256:72395f6745e4adb59ffaeef6c2c0665098296d54e5ec9f71e38b9ab6aa5722b2"
+    },
+    "MixedSquareAffineMoments.log": {
+      "bytes": 688,
+      "sha256": "sha256:f00f11d3e680a8e5e712fcf1122a84578c1619a64063fc0b7887e5b943c96403"
+    },
+    "MixedSquareGoalWitness.lean": {
+      "bytes": 7265,
+      "sha256": "sha256:d4d13dd30309439d4be7aaa86f528639a451422d66b1015c9f49548c49d0bdeb"
+    },
+    "MixedSquareGoalWitness.log": {
+      "bytes": 1064,
+      "sha256": "sha256:f63661ff06cce95fba2401849a9000415845079a3c6c8aebba3ff7d87ca07a6d"
+    },
+    "RegisteredMixedSquareRefinement.lean": {
+      "bytes": 1286,
+      "sha256": "sha256:004af28f85a633abd1c187f9c33296997871aa8d3e13aaa5e3c3a46c1ca5c836"
+    },
+    "RegisteredMixedSquareRefinement.log": {
+      "bytes": 219,
+      "sha256": "sha256:771c75de875c6c32c8c84082b5dc764ba51b936ea0e1993a7f279191e4f17311"
+    },
+    "RegisteredMixedSquareRefinement.olean": {
+      "bytes": 69120,
+      "sha256": "sha256:273ea2e51698b5417c66f8157d8744383d41f174a5f9c8ce71bf66b49f6d7222"
+    },
+    "check-registered-refinement.py": {
+      "bytes": 2306,
+      "sha256": "sha256:41da249b85d54cdb04f4ea4a67e73080c8c9eed6926e8d16dab72eeb98d8ac55"
+    },
+    "check-witness.py": {
+      "bytes": 2032,
+      "sha256": "sha256:45fc586998602b144b2cbd6d26287870d9551bae9640b35bf1ffcb4ec1b09b1a"
+    },
+    "imports/GeoLean/FEM/AnisotropicReliability.olean": {
+      "bytes": 308192,
+      "sha256": "sha256:098ef3c21f8cefb0cbc0c1f6b35728fd74ec98826a725523c597875bb45bdb99"
+    },
+    "imports/GeoLean/FEM/MixedSquareAffineMoments.olean": {
+      "bytes": 441040,
+      "sha256": "sha256:09ea6a3c6a87fc8153b16e842eaded59ee170ab8c76623d1f83c952f885d951a"
+    },
+    "imports/GeoLean/FEM/MixedSquareGoalWitness.olean": {
+      "bytes": 525336,
+      "sha256": "sha256:d2dc730394fbcc4397d194644ed976eab15b9a6037fd2f85c4541d3f922651d5"
+    },
+    "original-refinement-receipt.json": {
+      "bytes": 1603,
+      "sha256": "sha256:950985f3606141b1f11fa85614a4f2f0e1abfe99760e2f2856c0ce0a523cf515"
+    },
+    "witness-receipt.json": {
+      "bytes": 1247,
+      "sha256": "sha256:957f4d91a688f20aea20fd7be15ef924749a6e01d57ad9a84302411e61dac36d"
+    }
+  },
+  "proof_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "proof_object_sha256": "sha256:273ea2e51698b5417c66f8157d8744383d41f174a5f9c8ce71bf66b49f6d7222",
+  "proof_source_sha256": "sha256:004af28f85a633abd1c187f9c33296997871aa8d3e13aaa5e3c3a46c1ca5c836",
+  "same_packet_refinement_compiled": true,
+  "scope": "The exact original mixed-square load, boundary, material and output retain their earlier witnessed identity. The new interval encloses the continuum output on that packet. Full-gain terminal publication and prospective campaign execution remain separate obligations.",
+  "theorem": "RegisteredMixedSquareRefinement.refinedOriginal"
+}
