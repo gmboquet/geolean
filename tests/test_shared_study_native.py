@@ -64,6 +64,18 @@ def test_combined_goal_uses_the_identification_original_and_both_replays(shared_
     assert measured["forward"]["request"] == measured["inverse"]["fem_request"]
 
 
+def test_staged_interface_requires_exact_results_for_each_selected_replay(shared_study):
+    originals, request = shared_study
+    source, measured = shared_study_native.render_source(
+        *originals, budget=Budget(), proof_request=request, staged_interface=True,
+    )
+    assert "theorem certifiedFromUpstreams" in source
+    assert "replayWithUpstreams_sound forwardRead inverseRead identificationRead" in source
+    assert "theorem incompleteOriginalRefused" in source
+    assert "decide +kernel" not in source
+    assert measured["forward"]["execution"] == measured["inverse"]["protocol"]
+
+
 def test_combined_goal_requires_identical_original_request_bytes(shared_study):
     originals, request = shared_study
     path, inventory_pin, request_pin, forward, custody, bounds = originals
@@ -88,16 +100,19 @@ def test_combined_goal_does_not_generate_refusal_from_a_matched_study(shared_stu
     assert failure.value.code == "IDENTIFICATION_SHARED_ORIGINALS"
 
 
-def test_combined_goal_requires_the_independently_selected_identification(shared_study):
+@pytest.mark.parametrize("staged_interface", [False, True])
+def test_combined_goal_requires_the_independently_selected_identification(shared_study, staged_interface):
     originals, request = shared_study
     with pytest.raises(VerificationError) as failure:
         shared_study_native.render_source(
             *originals, budget=Budget(), proof_request=request, expected_identification=raw_digest(b"other study"),
+            staged_interface=staged_interface,
         )
     assert failure.value.code == "IDENTIFICATION_ORIGINAL_DIGEST"
 
 
-def test_combined_command_retains_the_exact_selection(shared_study, candidate, tmp_path, monkeypatch):
+@pytest.mark.parametrize("staged_interface", [False, True])
+def test_combined_command_retains_the_exact_selection(shared_study, candidate, tmp_path, monkeypatch, staged_interface):
     import replay_e2e_identification as command
 
     originals, inverse_request = shared_study
@@ -113,6 +128,7 @@ def test_combined_command_retains_the_exact_selection(shared_study, candidate, t
         inverse_request=inverse_request, inverse_request_sha256=inverse_request_pin,
         identification_sha256=inverse_inventory["files"]["identification"]["sha256"],
         bundle=tmp_path / "environment", expected="fixture-only", seconds=60, destination=tmp_path / "result",
+        staged_interface=staged_interface,
     )
     marker = object()
     monkeypatch.setattr(command, "LeanInstallation", lambda *args, **kwargs: marker)
@@ -123,7 +139,9 @@ def test_combined_command_retains_the_exact_selection(shared_study, candidate, t
         source, measured = shared_study_native.render_source(*values[:-2], **options)
         proof.parent.mkdir()
         proof.write_text(source)
-        return {"theorem": shared_study_native.THEOREM, "input_sha256": measured}
+        assert options.get("staged_interface", False) == staged_interface
+        theorem = shared_study_native.STAGED_THEOREM if staged_interface else shared_study_native.THEOREM
+        return {"theorem": theorem, "input_sha256": measured}
 
     monkeypatch.setattr(shared_study_native, "replay", stage)
     receipt = command.replay_candidate(args)

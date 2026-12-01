@@ -34,12 +34,14 @@ def replay_candidate(args):
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".geolean-identification-", dir=destination.parent) as scratch:
         output = Path(scratch) / "replay"
+        staged_options = {"staged_interface": True} if getattr(args, "staged_interface", False) else {}
         receipt = shared_study_native.replay(
             args.inverse_inventory, args.inverse_inventory_sha256, args.inverse_request_sha256,
             forward, selection.get("custody"), selection.get("requested_fem_bounds"),
             installation, output / "Proof.lean", budget=budget,
             proof_request=args.inverse_request, expected_identification=args.identification_sha256,
             forward_inventory=args.forward_inventory, expected_forward_inventory=args.forward_inventory_sha256,
+            **staged_options,
         )
         receipt["selection"] = {
             "forward_inventory_sha256": args.forward_inventory_sha256,
@@ -82,6 +84,8 @@ def add_selection_arguments(parser):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_selection_arguments(parser)
+    parser.add_argument("--staged-interface", action="store_true",
+                        help="Check the candidate-indexed theorem that consumes separate formal proof equations")
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds must be positive")
@@ -89,7 +93,8 @@ def main():
         receipt = replay_candidate(args)
     except VerificationError as error:
         parser.exit(1, f"{error}\n")
-    print(json.dumps({"accepted": receipt["theorem"], "identification_sha256": args.identification_sha256}))
+    result = "staged_interface_checked" if args.staged_interface else "accepted"
+    print(json.dumps({result: receipt["theorem"], "identification_sha256": args.identification_sha256}))
 
 
 if __name__ == "__main__":
