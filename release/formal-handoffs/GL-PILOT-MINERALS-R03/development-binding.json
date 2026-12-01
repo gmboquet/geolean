@@ -1,0 +1,86 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-MINERALS-R03-BIND",
+      "PILOT-MINERALS-R03-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-MINERALS-R03",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-audit.json",
+      "revision": "dfc0fa79d15b2cb75c3a34ed75014d75a778fc2f",
+      "sha256": "sha256:b5a931fdf08e808bd3cf2304b33670e8abccacb687123b25dec61e4f0f9bbbd3",
+      "task": "GL-PILOT-MINERALS-R03-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-fixture-negative.json",
+      "revision": "7998f70c4ecfb7446311210babd2b587a2ea4888",
+      "sha256": "sha256:67f8918b0559bb1e605e793c3a172d5168c5a854dbb1c0d4de28b3e1feca4b11",
+      "task": "GL-PILOT-MINERALS-R03-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-fixture-positive.json",
+      "revision": "d60c8fe5c280d173c750360ffccd621a218b4735",
+      "sha256": "sha256:34581e4d5e494a0a994d2ad72b71541b02ff25774aa917593be730ee22cab98c",
+      "task": "GL-PILOT-MINERALS-R03-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-replay-negative.json",
+      "revision": "27e5e6443a6178d28f5acd79190ab6abaa1ea9fb",
+      "sha256": "sha256:2281fd2b3973835d3dd7b134193f90219bac863369f61d68480cde3c0150220f",
+      "task": "GL-PILOT-MINERALS-R03-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-replay-positive.json",
+      "revision": "a439afe0cb9f007d3c7f2be7fbc8c532c6bb3c51",
+      "sha256": "sha256:46e3d69a9810d2b45a415f6c79d7264b5722a147f2166287dbed7262260dbd3a",
+      "task": "GL-PILOT-MINERALS-R03-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-scope.json",
+      "revision": "dbf355f95432d3316aa30caf448b36ab8e4e7090",
+      "sha256": "sha256:0d2370b91f1ee9ffdd4009ed9556a399e30a5cba5e05ef0392e61d1aa90bf0f5",
+      "task": "GL-PILOT-MINERALS-R03-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the verifier-owned Lean evidence required by the adopted MINERALS regime dewatering_and_groundwater_feedback. Use the regime's actual equations, target map, admissible model and witness interface, with a scoped formal fixture."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "PILOT-MINERALS-R03-WITNESS"
+    ],
+    "request": "PROOF-REQUEST-PILOT-MINERALS-R03"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-MINERALS-R03-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W38-PIL01": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+      "revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    "GL-W48-PIL01": {
+      "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603",
+      "task": "GL-W48-PIL01-HANDOFF",
+      "task_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3"
+    },
+    "GL-W51-PIL01": {
+      "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f",
+      "task": "GL-W51-PIL01-HANDOFF",
+      "task_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a"
+    }
+  }
+}
