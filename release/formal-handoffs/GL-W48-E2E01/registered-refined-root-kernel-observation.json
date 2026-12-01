@@ -1,0 +1,141 @@
+{
+  "candidate_original_replay_established": false,
+  "checked_imports_in_order": [
+    "fresh root objects",
+    "common measured inputs",
+    "approved packaged dependencies"
+  ],
+  "common_cohort_objects": 727,
+  "common_cohort_sha256": "sha256:3c8908882d17463ba9ace01c72b2261306474309273b2b9e19fa5501765b83e1",
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "compiler_version": "Lean (version 4.24.0, aarch64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "format": "geolean-refined-controlled-root-kernel-observation/1",
+  "machine_identity_sha256": "sha256:d52eb4841e492e7d8989d1db65c878462ca91a3726ad85e33b11c8cea705364e",
+  "network_isolated": true,
+  "portable_cohort_objects": 170,
+  "portable_cohort_sha256": "sha256:3a81c758fba60c9777e4a890b4dad86a1f63a2d28f19fa96fc75c68cc469bae1",
+  "prior_kernel_observation": "sha256:98d295c32892dee6db0129a916cdb44c8fb1f941537ec2e167cb84d9d5709480",
+  "process_memory_limit_mib": 8192,
+  "proof_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "scope": "The corrected root theorem was kernel checked on the approved environment with its already measured prerequisites.",
+  "source_revision": "c9c42cb863f369ba22bf6e4709a6d8a92d2ec47a",
+  "stages": {
+    "ControlledStudyRefinedRoot": {
+      "command": [
+        "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "8192",
+        "-o",
+        "/dev/shm/geolean-controlled-refined-root-5fbe5a80/objects-corrected/GeoLean/Proof/ControlledStudyRefinedRoot.olean",
+        "/dev/shm/geolean-controlled-refined-root-5fbe5a80/corrected/ControlledStudyRefinedRoot.lean"
+      ],
+      "exit_code": 0,
+      "log": {
+        "bytes": 120,
+        "sha256": "sha256:ede19e391c1367e2425e2f7bc15374bb26d0d0e36c6eab71808318423c440cdc"
+      },
+      "maximum_child_rss_kib_through_stage": 3411816,
+      "named_audits": {
+        "GeoLean.Proof.ControlledStudyRefinedRoot.Checked.certified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object": {
+        "bytes": 500160,
+        "sha256": "sha256:0003e7e014a83aa413696fe7f46a16820bd250729c223332330e3b011df011f6"
+      },
+      "source": {
+        "bytes": 7151,
+        "sha256": "sha256:2007d08028d173c9ad6fb6b644d0619ce925c314b061a30cd0565cb212d5d5ba"
+      },
+      "wall_nanoseconds": 2153803029
+    },
+    "ControlledStudyRootIntake": {
+      "command": [
+        "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "8192",
+        "-o",
+        "/dev/shm/geolean-controlled-refined-root-5fbe5a80/objects/GeoLean/Proof/ControlledStudyRootIntake.olean",
+        "/dev/shm/geolean-controlled-refined-root-5fbe5a80/lean/GeoLean/Proof/ControlledStudyRootIntake.lean"
+      ],
+      "exit_code": 0,
+      "log": {
+        "bytes": 127,
+        "sha256": "sha256:fef625244a187889755d8756c4b14ea288be2518be81dea1ece670edd066d27b"
+      },
+      "maximum_child_rss_kib_through_stage": 3378464,
+      "named_audits": {
+        "GeoLean.Proof.ControlledStudyRootIntake.Bound.inventory_checked": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object": {
+        "bytes": 367072,
+        "sha256": "sha256:6b434baa086f63b850c680ee8424b61c0845e60de5bd3c7e6e01f45781c121aa"
+      },
+      "source": {
+        "bytes": 4170,
+        "sha256": "sha256:4092fe14fec945d301af4024b4ecacddb4ac238ddd818511e6e914f45a5082a1"
+      },
+      "wall_nanoseconds": 1367780137
+    },
+    "ControlledStudyRootWire": {
+      "command": [
+        "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "8192",
+        "-o",
+        "/dev/shm/geolean-controlled-refined-root-5fbe5a80/objects/GeoLean/Proof/ControlledStudyRootWire.olean",
+        "/dev/shm/geolean-controlled-refined-root-5fbe5a80/lean/GeoLean/Proof/ControlledStudyRootWire.lean"
+      ],
+      "exit_code": 0,
+      "log": {
+        "bytes": 117,
+        "sha256": "sha256:c83e3c060d53b0fe9f983ae44a0f060ee370703855ed2fdc5ce5e3c91ae94062"
+      },
+      "maximum_child_rss_kib_through_stage": 3378464,
+      "named_audits": {
+        "GeoLean.Proof.ControlledStudyRootWire.original_document": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object": {
+        "bytes": 674192,
+        "sha256": "sha256:80731bf2e79b376fe361318c4a2f27ec35c92d5c0a93848c7c9cdec0361ad5a8"
+      },
+      "source": {
+        "bytes": 8799,
+        "sha256": "sha256:d767bde3859e42112baddb3ac240ddaab7d76d5e9e60c986bc151d08d5db7526"
+      },
+      "wall_nanoseconds": 1511390015
+    }
+  }
+}
