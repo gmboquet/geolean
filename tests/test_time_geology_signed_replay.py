@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path, PurePosixPath
+from subprocess import CompletedProcess
 import tarfile
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,7 +11,9 @@ from unittest.mock import patch
 from geolean.core.codec import canonical, raw_digest
 from geolean.core.errors import VerificationError
 from geolean.core.lean_imports import source_imports
+from geolean.core.lean_audit import audit
 from geolean.core import proof_environment
+from tools import capture_scicert_time_geology_return as capture
 from tools import prepare_scicert_time_geology_request as preparer
 from tools import render_time_geology_material_law as materials
 from tools import replay_scicert_time_geology_publication as replay
@@ -338,3 +341,73 @@ class TimeGeologyRequestPreparationTest(unittest.TestCase):
                         preparer.prepare(**{**options, "output": rejected,
                                             "upstream_selection_sha256": raw_digest(selector.read_bytes())})
                     self.assertFalse(rejected.exists())
+
+
+class TimeGeologyReturnCaptureTest(unittest.TestCase):
+    def test_capture_frames_checked_report_without_claiming_a_signature(self):
+        for defect in ("none", "changed_proof", "wrong_request", "failed_replay"):
+            with self.subTest(defect=defect), TemporaryDirectory() as directory:
+                self._case(Path(directory).resolve(), defect)
+
+    def _case(self, root, defect):
+        request = root / "request" / "request.json"
+        selected = prepare_request(request.parent, b"development environment", b"development imports",
+                                   raw_digest(b"development compiler"), version=2)
+        request_pin = raw_digest(request.read_bytes())
+        environment = root / "approved-environment"
+        environment.mkdir()
+        names = replay.DECLARATIONS_V2
+        log = "\n".join(f"'{name}' does not depend on any axioms" for name in names.values()) + "\n"
+        audits = audit(log, names.values())
+        proof_bytes = {
+            "proof_source_sha256": b"development proof source",
+            "proof_object_sha256": b"development proof object",
+            "axiom_log_sha256": log.encode(),
+        }
+
+        def controlled_process(argv, **_):
+            if defect == "failed_replay":
+                return CompletedProcess(argv, 2, stdout=b"", stderr=b"controlled unsuccessful replay")
+            target = Path(argv[argv.index("--output-directory") + 1])
+            for role, (name, _) in capture._PROOFS.items():
+                raw = proof_bytes[role]
+                if defect == "changed_proof" and role == "proof_object_sha256":
+                    raw = b"different object"
+                (target / name).write_bytes(raw)
+            report = {
+                "format": replay.REPORT_V2, "task_id": replay.TASK, "status": "COMPLETED", "exit_code": 0,
+                "context": selected["context"], **{role: selected[role] for role in replay._SIGNED},
+                "request_sha256": selected["context"]["publication_sha256"] if defect == "wrong_request" else request_pin,
+                **{role: raw_digest(raw) for role, raw in proof_bytes.items()},
+                "named_axiom_audits": {role: {"declaration": name, **audits[name]} for role, name in names.items()},
+            }
+            (target / "report.json").write_bytes(canonical(report))
+            return CompletedProcess(argv, 0, stdout=b"", stderr=b"")
+
+        output = root / "capture"
+        options = {"request": request, "request_sha256": request_pin, "proof_environment": environment,
+                   "origin_issuer": "scoped-owner", "review_issuer": "independent-reviewer", "output": output}
+        with patch.object(capture.subprocess, "run", side_effect=controlled_process), patch.object(
+                capture, "time_ns", side_effect=(110_000_000_000, 120_000_000_000)):
+            if defect != "none":
+                expected = {"changed_proof": "TIME_GEOLOGY_REQUEST_PREPARATION",
+                            "wrong_request": "TIME_GEOLOGY_RETURN_CAPTURE_REPORT",
+                            "failed_replay": "TIME_GEOLOGY_RETURN_CAPTURE_REPLAY"}[defect]
+                with self.assertRaisesRegex(VerificationError, expected):
+                    capture.capture(**options)
+                self.assertFalse(output.exists())
+                return
+            result = capture.capture(**options)
+        self.assertEqual(result["status"], "OBSERVED_REPLAY_AWAITING_ORIGIN_SIGNATURE")
+        self.assertFalse(result["formal_handoff_authenticated"])
+        replay_raw = (output / "checked-replay.json").read_bytes()
+        handoff_raw = (output / "handoff.json").read_bytes()
+        checked, handoff = json.loads(replay_raw), json.loads(handoff_raw)
+        self.assertEqual(checked["named_axiom_audits"], {role: audits[name] for role, name in names.items()})
+        self.assertEqual((checked["started_at"], checked["finished_at"]), (110, 120))
+        self.assertEqual(handoff["replay_sha256"], raw_digest(replay_raw))
+        self.assertEqual(handoff["remaining_premises"], selected["remaining_premises"])
+        self.assertEqual(json.loads((output / "origin-payload.json").read_bytes()), {
+            "format": replay.PREFIX + "-handoff-origin/2", "handoff_sha256": raw_digest(handoff_raw),
+            "publication_sha256": selected["context"]["publication_sha256"], "replay_sha256": raw_digest(replay_raw),
+        })
