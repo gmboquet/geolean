@@ -230,6 +230,180 @@ theorem history_endpoint {h : History} {result : Result} {reg : Registration}
   have continuous := checkChain_continuous chain terminal (constant_stage_laws fem registered laws)
   exact endpoint_enclosed order h.degree span tail fem continuous equation initial
 
+namespace Parameter
+
+/-- The polynomial's selected offset is the full registered drive at one
+parameter endpoint. The four matrix entries and the other offset stay fixed. -/
+def atForcing (m : Model) (slow : Bool) (value : ℚ) : Model :=
+  if slow then { m with slow := { m.slow with offset := value } }
+  else { m with fast := { m.fast with offset := value } }
+
+private noncomputable def blend (α : ℝ) (left right : RealPoint) : RealPoint :=
+  (1 - α) • left + α • right
+
+private theorem field_blend (m : Model) (slow : Bool) (left right : ℚ) (α : ℝ) (x y : RealPoint) :
+    m.forcedField slow ((1 - α) * (left : ℝ) + α * (right : ℝ)) (blend α x y) =
+      blend α ((atForcing m slow left).field x) ((atForcing m slow right).field y) := by
+  cases slow <;> apply Prod.ext <;>
+    simp [atForcing, blend, Model.forcedField, Model.nominalOffset, Model.field, Rate.evalReal, smul_eq_mul] <;> ring
+
+private theorem forced_lipschitz (m : Model) (slow : Bool) (value : ℝ) :
+    LipschitzWith ⟨(m.lipschitz : ℝ), by exact_mod_cast m.lipschitz_nonnegative⟩ (m.forcedField slow value) := by
+  apply LipschitzWith.of_dist_le_mul
+  intro x y
+  have original := m.field_lipschitz.dist_le_mul x y
+  cases slow <;>
+    simpa [Model.forcedField, Prod.dist_eq, Real.dist_eq, add_sub_add_right_eq_sub] using original
+
+private theorem blend_distance {α : ℝ} {x x' y y' : RealPoint} {r : ℝ} (unit : α ∈ Icc (0 : ℝ) 1)
+    (left : dist x x' ≤ r) (right : dist y y' ≤ r) :
+    dist (blend α x y) (blend α x' y') ≤ r := by
+  have weight := sub_nonneg.mpr unit.2
+  calc
+    _ ≤ dist ((1 - α) • x) ((1 - α) • x') + dist (α • y) (α • y') := dist_add_add_le ..
+    _ = (1 - α) * dist x x' + α * dist y y' := by
+      simp only [dist_smul₀, Real.norm_eq_abs, abs_of_nonneg weight, abs_of_nonneg unit.1]
+    _ ≤ (1 - α) * r + α * r :=
+      add_le_add (mul_le_mul_of_nonneg_left left weight) (mul_le_mul_of_nonneg_left right unit.1)
+    _ = r := by ring
+
+private theorem interpolate {lower upper : ℚ} {q : ℝ} (inBand : q ∈ Icc (lower : ℝ) (upper : ℝ)) :
+    ∃ α ∈ Icc (0 : ℝ) 1, q = (1 - α) * (lower : ℝ) + α * (upper : ℝ) := by
+  rcases eq_or_lt_of_le (inBand.1.trans inBand.2) with equal | strict
+  · exact ⟨0, ⟨le_rfl, zero_le_one⟩, by simpa using le_antisymm (inBand.2.trans_eq equal.symm) inBand.1⟩
+  · have positive := sub_pos.mpr strict
+    refine ⟨(q - (lower : ℝ)) / ((upper : ℝ) - (lower : ℝ)),
+      ⟨div_nonneg (sub_nonneg.mpr inBand.1) positive.le, (div_le_one positive).mpr ?_⟩, ?_⟩
+    · exact sub_le_sub_right inBand.2 _
+    · field_simp [positive.ne']
+      ring
+
+private theorem blend_component (α a b x r : ℝ) (unit : α ∈ Icc (0 : ℝ) 1)
+    (error : |(1 - α) * a + α * b - x| ≤ r) : x ∈ Icc (min a b - r) (max a b + r) := by
+  have weight := sub_nonneg.mpr unit.2
+  have low := add_le_add (mul_le_mul_of_nonneg_left (min_le_left a b) weight)
+    (mul_le_mul_of_nonneg_left (min_le_right a b) unit.1)
+  have high := add_le_add (mul_le_mul_of_nonneg_left (le_max_left a b) weight)
+    (mul_le_mul_of_nonneg_left (le_max_right a b) unit.1)
+  obtain ⟨errLow, errHigh⟩ := abs_le.mp error
+  constructor <;> linarith only [low, high, errLow, errHigh]
+
+def commonResidual (m : Model) (reg : Registration) (initial : Point) (order : ℕ)
+    (duration lower upper : ℚ) : ℚ :=
+  max (residual (atForcing m reg.slowForcing (reg.transfer lower)) initial order duration)
+    (residual (atForcing m reg.slowForcing (reg.transfer upper)) initial order duration)
+
+def commonRadius (m : Model) (reg : Registration) (initial : Point) (order growthDegree : ℕ)
+    (duration incoming lower upper : ℚ) : ℚ :=
+  let growth := rationalExpUpper growthDegree (m.lipschitz * duration)
+  incoming * growth + commonResidual m reg initial order duration lower upper *
+    integratedGrowth m.lipschitz duration growth
+
+def terminalCenters (m : Model) (reg : Registration) (initial : Point) (order : ℕ)
+    (duration lower upper : ℚ) : Point × Point :=
+  (center (atForcing m reg.slowForcing (reg.transfer lower)) initial order duration,
+   center (atForcing m reg.slowForcing (reg.transfer upper)) initial order duration)
+
+def bounds (centers : Point × Point) (r : ℚ) : (ℚ × ℚ) × (ℚ × ℚ) :=
+  ((min centers.1.slow centers.2.slow - r, max centers.1.slow centers.2.slow + r),
+   (min centers.1.fast centers.2.fast - r, max centers.1.fast centers.2.fast + r))
+
+/-- Every original solution is enclosed by the two endpoint polynomials and
+the shared numerical radius. The FEM width enters through the affine response
+of the polynomial centers. The derivative defect is the maximum at the two
+endpoints and the registered gain never enters as a Grönwall perturbation. -/
+theorem endpoint_enclosed {m : Model} {reg : Registration} {lower upper : ℚ} {q : ℝ}
+    {initial : Point} {start finish incoming : ℚ} (order growthDegree : ℕ)
+    (span : start ≤ finish)
+    (tail : m.lipschitz * (finish - start) / ((growthDegree : ℚ) + 2) < 1)
+    (fem : q ∈ Icc (lower : ℝ) (upper : ℝ)) {solution : ℝ → RealPoint}
+    (continuous : ContinuousOn solution (Icc (start : ℝ) (finish : ℝ)))
+    (equation : ∀ t ∈ Ico (start : ℝ) (finish : ℝ), HasDerivWithinAt solution
+      (m.forcedField reg.slowForcing (reg.transferReal q) (solution t)) (Ici t) t)
+    (initialError : dist initial.real (solution (start : ℝ)) ≤ (incoming : ℝ)) :
+    let duration := finish - start
+    let r := commonRadius m reg initial order growthDegree duration incoming lower upper
+    let box := bounds (terminalCenters m reg initial order duration lower upper) r
+    (solution (finish : ℝ)).1 ∈ Icc (box.1.1 : ℝ) (box.1.2 : ℝ) ∧
+    (solution (finish : ℝ)).2 ∈ Icc (box.2.1 : ℝ) (box.2.2 : ℝ) := by
+  let duration := finish - start
+  let left := atForcing m reg.slowForcing (reg.transfer lower)
+  let right := atForcing m reg.slowForcing (reg.transfer upper)
+  obtain ⟨α, unit, phase⟩ := interpolate fem
+  let candidate := fun t : ℝ => blend α (polynomial left initial order (t - (start : ℝ)))
+    (polynomial right initial order (t - (start : ℝ)))
+  let slope := fun t : ℝ => blend α (derivative left initial order (t - (start : ℝ)))
+    (derivative right initial order (t - (start : ℝ)))
+  let field := m.forcedField reg.slowForcing (reg.transferReal q)
+  have value : reg.transferReal q = (1 - α) * (reg.transfer lower : ℝ) + α * (reg.transfer upper : ℝ) := by
+    simp only [Registration.transferReal, Registration.transfer, Rat.cast_add, Rat.cast_mul, phase]
+    ring
+  have deriv (t : ℝ) : HasDerivAt candidate (slope t) t := by
+    have part (model : Model) := (polynomial_hasDerivAt model initial order (t - (start : ℝ))).scomp t
+      ((hasDerivAt_id' t).sub_const (start : ℝ))
+    simpa [candidate, slope, blend, Function.comp_def] using
+      ((part left).const_smul (1 - α)).add ((part right).const_smul α)
+  have signed : 0 ≤ duration := sub_nonneg.mpr span
+  have exactSpan : (finish : ℝ) - (start : ℝ) = (duration : ℝ) := by simp [duration]
+  have atStart : candidate (start : ℝ) = initial.real := by
+    simp [candidate, polynomial_at_start, blend, ← add_smul]
+  let δ := commonResidual m reg initial order duration lower upper
+  have defect (t : ℝ) (inside : t ∈ Ico (start : ℝ) (finish : ℝ)) :
+      dist (slope t) (field (candidate t)) ≤ (δ : ℝ) := by
+    change dist (slope t) (m.forcedField reg.slowForcing (reg.transferReal q) (candidate t)) ≤ _
+    rw [value]
+    unfold candidate
+    rw [field_blend]
+    have elapsed : t - (start : ℝ) ∈ Icc 0 (duration : ℝ) :=
+      ⟨sub_nonneg.mpr inside.1, exactSpan ▸ sub_le_sub_right inside.2.le (start : ℝ)⟩
+    exact blend_distance unit ((defect_le left initial order duration elapsed).trans (by
+      exact_mod_cast (le_max_left (residual left initial order duration) (residual right initial order duration))))
+      ((defect_le right initial order duration elapsed).trans (by
+      exact_mod_cast (le_max_right (residual left initial order duration) (residual right initial order duration))))
+  have δnonneg : (0 : ℝ) ≤ (δ : ℝ) := by
+    exact_mod_cast (le_max_left (residual left initial order duration) (residual right initial order duration)).trans' <|
+      mul_nonneg (pow_nonneg signed _) ((abs_nonneg _).trans (le_max_left _ _))
+  have enclosure := trajectory_stage_bound (E := RealPoint) growthDegree m.lipschitz duration
+    m.lipschitz_nonnegative signed exactSpan tail (field := fun _ => field)
+    (fun _ => forced_lipschitz m _ _) (fun t _ => (deriv t).continuousAt.continuousWithinAt) continuous
+    (fun t _ => (deriv t).hasDerivWithinAt) equation defect (fun t _ => by
+      change dist (field (solution t)) (field (solution t)) ≤ (0 : ℝ)
+      rw [dist_self])
+    (atStart.symm ▸ initialError) (show 0 ≤ (δ : ℝ) + 0 by simpa using δnonneg)
+    (t := (finish : ℝ)) ⟨by exact_mod_cast span, le_rfl⟩
+  rw [show candidate (finish : ℝ) = blend α (center left initial order duration).real
+      (center right initial order duration).real by simp only [candidate, exactSpan, center_cast]] at enclosure
+  simp only [add_zero, Prod.dist_eq, max_le_iff, Real.dist_eq, blend, Point.real, Prod.fst_add,
+    Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, ← Rat.cast_mul, ← Rat.cast_add] at enclosure
+  simpa only [terminalCenters, bounds, commonRadius, Rat.cast_sub, Rat.cast_add, Rat.cast_min, Rat.cast_max]
+    using And.intro (blend_component _ _ _ _ _ unit enclosure.1) (blend_component _ _ _ _ _ unit enclosure.2)
+
+/-- Apply the endpoint projection on the actual decoded stage chain. The wider
+stage transfer bands retain their purpose in `checkEnclosure`. The narrower
+QoI premise is used only for this terminal projection. -/
+theorem history_endpoint {h : History} {result : Result} {reg : Registration} {lower upper stageLower stageUpper : ℚ}
+    {packet : GeoLean.FEM.AnisotropicSource.Packet} {q : ℝ} (order : ℕ) (checked : h.checkEnclosure = some result)
+    (tail : h.model.lipschitz * (result.final.time - h.initial.time) / ((h.degree : ℚ) + 2) < 1)
+    (fem : q ∈ Icc (lower : ℝ) (upper : ℝ)) (stageFEM : q ∈ Icc (stageLower : ℝ) (stageUpper : ℝ))
+    (registered : TransferConditions reg packet h stageLower stageUpper) {solution : ℝ → RealPoint}
+    (initial : dist h.initial.value.real (solution (h.initial.time : ℝ)) ≤ (h.initial.numerical : ℝ))
+    (laws : ∀ entry ∈ h.stages, FollowsConstant h.model reg.slowForcing entry.1 solution (reg.transferReal q)) :
+    let duration := result.final.time - h.initial.time
+    let r := commonRadius h.model reg h.initial.value order h.degree duration h.initial.numerical lower upper
+    let box := bounds (terminalCenters h.model reg h.initial.value order duration lower upper) r
+    (solution (result.final.time : ℝ)).1 ∈ Icc (box.1.1 : ℝ) (box.1.2 : ℝ) ∧
+    (solution (result.final.time : ℝ)).2 ∈ Icc (box.2.1 : ℝ) (box.2.2 : ℝ) := by
+  obtain ⟨_, steps, last, observations, chain, terminal, _, rfl⟩ := History.enclosure_view checked
+  obtain ⟨span, equation⟩ := chain_equation (slow := reg.slowForcing)
+    (by simpa only [History.chain, registered.2.1] using chain) terminal laws
+  have continuous := checkChain_continuous chain terminal (constant_stage_laws stageFEM registered laws)
+  exact endpoint_enclosed order h.degree span tail fem continuous equation initial
+
+#print axioms endpoint_enclosed
+#print axioms history_endpoint
+
+end Parameter
+
 #print axioms endpoint_enclosed
 #print axioms history_endpoint
 

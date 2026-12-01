@@ -249,7 +249,53 @@ theorem ProjectedHistory.encloses {protocol base reg lower upper time name}
   rw [Prod.dist_eq, max_le_iff, Real.dist_eq, Real.dist_eq] at error
   exact ⟨scalar_mem error.1, scalar_mem error.2⟩
 
+/-- Refine the terminal projection on a tighter certified interval for the
+same continuum functional and the same candidate model. -/
+def ProjectedHistory.refinedBounds {protocol base reg lower upper time name}
+    (row : ProjectedHistory protocol base reg lower upper time name) (refinedLower refinedUpper : ℚ) : Box :=
+  let drive := candidateDrive base row.model reg
+  let duration := duration base time
+  let r := AffineTerminalEnclosure.Parameter.commonRadius row.model drive base.initial.value
+    base.degree base.degree duration base.initial.numerical refinedLower refinedUpper
+  let centers := AffineTerminalEnclosure.Parameter.terminalCenters row.model drive base.initial.value
+    base.degree duration refinedLower refinedUpper
+  let refined := AffineTerminalEnclosure.Parameter.bounds centers r
+  ⟨refined.1, refined.2⟩
+
+/-- The original candidate's initial conditions, stage schedule and additive
+transfer still supply its trajectory. Both continuum intervals are about the
+same packet and its unique weak solution. -/
+theorem ProjectedHistory.refinedEncloses {protocol base reg lower upper time name}
+    (row : ProjectedHistory protocol base.history reg lower upper time name)
+    {refinedLower refinedUpper : ℚ} {alignment : Value} {candidate : OriginalHistory}
+    {result : Result} {packet : Packet} {solution : ℝ → RealPoint}
+    (same : checkCandidateInput protocol alignment name base.history candidate.history = some ())
+    (replayed : candidate.replayEnclosure = some result) (horizon : result.final.time = time)
+    (registered : TransferConditions (candidateRegistration reg base.history candidate.history)
+      packet candidate.history lower upper)
+    (stageFEM : FEMForcingTransfer.QoI packet lower upper)
+    (refinedFEM : FEMForcingTransfer.QoI packet refinedLower refinedUpper)
+    (trace : TrajectoryAt reg base candidate (FEMReservoirSampling.physicalOutput packet) solution) :
+    let box := row.refinedBounds refinedLower refinedUpper
+    (solution (time : ℝ)).1 ∈ Icc (box.slow.1 : ℝ) (box.slow.2 : ℝ) ∧
+    (solution (time : ℝ)).2 ∈ Icc (box.fast.1 : ℝ) (box.fast.2 : ℝ) := by
+  obtain ⟨chosen, initial, degree⟩ := checkCandidateInput_dynamics same
+  have model : candidate.history.model = row.model := Option.some.inj (chosen.symm.trans row.selected)
+  have tail : candidate.history.model.lipschitz * (result.final.time - candidate.history.initial.time) /
+      ((candidate.history.degree : ℚ) + 2) < 1 := by
+    rw [model, initial, degree, horizon]
+    exact row.tail
+  have enclosure := AffineTerminalEnclosure.Parameter.history_endpoint base.history.degree
+    (OriginalHistory.replayEnclosure_checked replayed) tail (FEMReservoirSampling.physicalOutput_mem refinedFEM)
+    (FEMReservoirSampling.physicalOutput_mem stageFEM) registered trace.1 trace.2
+  rw [model, initial, degree, horizon] at enclosure
+  have drive : candidateRegistration reg base.history candidate.history = candidateDrive base.history row.model reg := by
+    simp only [candidateRegistration, candidateDrive, model]
+  rw [drive] at enclosure
+  exact enclosure
+
 #print axioms ProjectedHistory.encloses
+#print axioms ProjectedHistory.refinedEncloses
 #print axioms OriginalProjection.source_meaning
 #print axioms Published.source_meaning
 #print axioms Published.exact_mean
