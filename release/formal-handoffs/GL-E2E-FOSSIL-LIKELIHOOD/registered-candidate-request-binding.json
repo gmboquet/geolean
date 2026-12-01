@@ -1,0 +1,283 @@
+{
+  "consumer_task": "GEOLEAN-IN-E2E-FOSSIL-LIKELIHOOD",
+  "format": "geolean-registered-fossil-candidate-binding/1",
+  "original_proof_inputs": {
+    "chronology": {
+      "bytes": 379,
+      "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+    },
+    "execution_protocol": {
+      "bytes": 17204,
+      "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+    },
+    "formal_publication": {
+      "bytes": 2335,
+      "sha256": "sha256:0ddd19aa8db893aadb44361b0d51e10f3edec37144c4001ad75aed09a5328af1"
+    },
+    "fossil_counts": {
+      "bytes": 1185,
+      "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+    },
+    "scientific_context": {
+      "bytes": 29985,
+      "sha256": "sha256:2de02d475e496420afd5a8c921121eb88bb20839eba1250cd0da2953151241b5"
+    }
+  },
+  "proof": {
+    "adverse_controls": {
+      "foreign_date_partition": "RegisteredFossilInput.foreignAgePartitionRefused",
+      "inconsistent_censoring": "RegisteredFossilInput.inconsistentCensorRefused",
+      "narrowed_band": "RegisteredFossilInput.tightBandRefused"
+    },
+    "archive": {
+      "bytes": 64374,
+      "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/registered-21f34dba/fossil-kernel-evidence.tar.gz",
+      "sha256": "sha256:66fcf421cffe61162cd42286573f4b33857c2605d599551f58f5b891390afd8d"
+    },
+    "artifact_entries": {
+      "E2EFossilLikelihood.olean": {
+        "bytes": 98712,
+        "path": "E2EFossilLikelihood.olean",
+        "sha256": "sha256:897c3226381530169b8c6e9e32b67a519bca7ea6c3528a823a7a21e3ad5d366a"
+      },
+      "FossilInput.lean": {
+        "bytes": 4586,
+        "path": "FossilInput.lean",
+        "sha256": "sha256:02907cb85abed7431f0298b2d3b1ce1b8aac23d3df431ab13be5b460ac912a39"
+      },
+      "FossilInput.olean": {
+        "bytes": 81352,
+        "path": "FossilInput.olean",
+        "sha256": "sha256:530ffc480d0903cd79696632efe50a7f367af73469694a172df765d0139702cf"
+      },
+      "axioms.log": {
+        "bytes": 1620,
+        "path": "axioms.log",
+        "sha256": "sha256:2fe3fd47c3f8dcb9b2147fb600332209afadd98b962f8351e74ab1afe80a6e8f"
+      },
+      "fossil-replay.json": {
+        "bytes": 11659,
+        "path": "fossil-replay.json",
+        "sha256": "sha256:caceabd90d4aee6091368d8c7f67f7006c123044176dfaa13a29454deb457181"
+      }
+    },
+    "compiler_measurement": "sha256:4f41e31ab1a76fe44b15b783acb1b5fa8c9abe6c01c70281587456de5a86e8b9",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "input_axioms": {
+      "RegisteredFossilInput.foreignAgePartitionRefused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredFossilInput.fossilCertified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredFossilInput.inconsistentCensorRefused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredFossilInput.tightBandRefused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "method_axioms": {
+      "GeoLean.Validation.E2EFossilLikelihood.source_bound_count_bands": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "parent_chronology_imports_sha256": "sha256:143c7a9061d833a4699c6a2a729e36de6a521b30bf4c96a663ff99cd13ba1e83",
+    "parent_chronology_object_sha256": "sha256:ce5533b666e2415f2a10dc277abfb0ed4f331cdecac5c03a497996a88ae87d64",
+    "parent_chronology_replay_sha256": "sha256:72d840d148bea7d0df741e1bfbbcd4dc93ca1c336da65fee9af1153705ca64af",
+    "proof_environment": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 4866252655,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 46422,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "platform": {
+        "machine": "arm64",
+        "system": "Darwin"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    },
+    "runner_as_executed": {
+      "bytes": 12339,
+      "path": "fossil_probe.py",
+      "sha256": "sha256:2549081b61bc97b968e42f7cd4134bc537600efeb9700384cbb019adcaa98212"
+    },
+    "source_tree_revision": "7d7890ecfdbdfd5f28d4a2b2314f449c2299d411",
+    "supplemental_import_objects": {
+      "Mathlib/Probability/Density.olean": {
+        "bytes": 438552,
+        "sha256": "sha256:8f1bf8a7dcfbf05a3820ded8474c691f6c1296b0f7938ee4057b06652753410f"
+      },
+      "Mathlib/Probability/Distributions/Uniform.olean": {
+        "bytes": 438272,
+        "sha256": "sha256:f2bfdbe2e492212a192355c856b17a234d4671c77901887f9d71e617dfdfa060"
+      }
+    }
+  },
+  "remaining_premises": [
+    "The conditional law uses the registered census, preservation, detection, classification and original shared-date assumptions.",
+    "Scientific calibration, confirmatory release and native downstream SciCert acceptance remain separate."
+  ],
+  "scicert": {
+    "candidate_proof_request": {
+      "bytes": 8345,
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-FOSSIL-LIKELIHOOD-PUBLISH-INPUTS-21f34dba/selected-fossil-proof-request.json",
+      "sha256": "sha256:c0f677fbd09de8c064728d96581fa2b859cca19ce58be2bfde83434a867a7aa8"
+    },
+    "captured_likelihood": {
+      "bytes": 25629,
+      "sha256": "sha256:c2517548eff04871ccb4a3620a2e989555510b1084369c2e452d3133277334c6"
+    },
+    "checked_install_sha256": "sha256:cc0edaa7a4d3ebb830984d5761e1601cd4af209494b7ae04991336123f34b434",
+    "chronology_proof_request": {
+      "bytes": 7536,
+      "sha256": "sha256:d50b8174303fd408cd3e401e6809a43872ad6eb1687b55652f673a4da3473b86"
+    },
+    "chronology_publication": {
+      "bytes": 3130,
+      "sha256": "sha256:f319840b14000917cecb68d4125b463ddc87492ce2773b95cc5434c7c9697d2c"
+    },
+    "execution_protocol_identity": "sha256:620d5c61b84c363401cd28a4e1fc69f3d4bd15ae5b0886e94fc22a24a169a179",
+    "producer_observation": {
+      "bytes": 12959,
+      "sha256": "sha256:5c50aab3f333aefb9ba7d235b6590a89890290b401c595bbdcd51963649d3ef0"
+    },
+    "publication_handoff": {
+      "bytes": 8611,
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-FOSSIL-LIKELIHOOD-PUBLISH-INPUTS.json",
+      "revision": "ec32aa4973f6ee7c102cd91e8a38f7f43544f85a",
+      "sha256": "sha256:097a2f59b612e42e84ae36e4fdd7501b63164e4c2b01830acda963aed136a94f"
+    },
+    "publication_manifest": {
+      "bytes": 3483,
+      "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-FOSSIL-LIKELIHOOD-PUBLISH-INPUTS-21f34dba/fossil-likelihood-originals.json",
+      "sha256": "sha256:515ea92ca731f6282a44df113522a96b8f9023b96713f19c018f979221946f07"
+    },
+    "source_commit": "21f34dbab115e207359aaf1378acea761de60a8c",
+    "wheel_sha256": "sha256:4ac6d733851ee83c5a237d6a7071f19bc50eb678222953e7d646176691441ba5"
+  },
+  "scope": {
+    "chronology_object_reused_without_recompiling_original_byte_proof": true,
+    "native_scicert_replay_executed": false,
+    "original_count_cells_and_join": true,
+    "raw_count_likelihood_model_conditional": true,
+    "same_exact_original_roster_and_context": true,
+    "unverified_scientific_applicability": true
+  },
+  "statement": {
+    "candidate_declaration": "RegisteredFossilInput.fossilCertified",
+    "companion_native_scicert_roots": [
+      "SciCert.FrozenE2EFossilInput.sourceOriginalObservationRoster",
+      "SciCert.FrozenE2EFossilInput.originalObservationBands"
+    ],
+    "exact_lean_signature_log": {
+      "bytes": 1620,
+      "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/registered-21f34dba/fossil-named-axioms.log",
+      "sha256": "sha256:2fe3fd47c3f8dcb9b2147fb600332209afadd98b962f8351e74ab1afe80a6e8f"
+    },
+    "general_method": "GeoLean.Validation.E2EFossilLikelihood.source_bound_count_bands",
+    "histories": [
+      "history_gradual",
+      "history_pulsed"
+    ],
+    "model": {
+      "censoring": "none: P(N=observed); left: P(N<=observed); right: P(N>=observed)",
+      "classification": "Observed classified_taxon is generated by the frozen row-stochastic taxon confusion matrix; latent true taxon is summed, not read from outcomes.",
+      "classification_matrix": {
+        "rows_true_taxon": [
+          [
+            "19/20",
+            "1/20"
+          ],
+          [
+            "1/10",
+            "9/10"
+          ]
+        ],
+        "taxa": [
+          "taxon_a",
+          "taxon_b"
+        ]
+      },
+      "count_law": "Poisson(lambda_history * preservation * detection), independently conditional on shared chronology and group effects",
+      "detection": {
+        "taxon_a": "9/10",
+        "taxon_b": "4/5"
+      },
+      "preservation": {
+        "taxon_a": "4/5",
+        "taxon_b": "3/5"
+      },
+      "shared_error_groups": [
+        "chronology",
+        "preservation",
+        "detection",
+        "classification"
+      ],
+      "zero_count_policy": "Exact censored Poisson sums include zero counts; no continuity correction."
+    },
+    "reference_scope": [
+      "Match every reconstructed count cell to its original row and preserve exact, left-censored and right-censored support, specimen identity and custody groups.",
+      "Use the upstream same-candidate chronology for the original row-to-date and row-to-partition joins.",
+      "Calculate the likelihood under the adopted Poisson rate, preservation, detection and latent-class confusion model. Preserve the registered history order and count-band key correspondence.",
+      "Show that each supported published likelihood band contains the corresponding original-source conditional likelihood. Retain unresolved actual confirmation counts separately when an applicable realized count law is missing."
+    ]
+  },
+  "status": "candidate_bound_registered",
+  "task": "GL-E2E-FOSSIL-LIKELIHOOD-BIND-REQUEST",
+  "upstream": {
+    "GL-E2E-CHRONOLOGY-HANDOFF": {
+      "bytes": 15482,
+      "path": "release/formal-handoffs/GL-E2E-CHRONOLOGY/registered-candidate-handoff.json",
+      "revision": "ad5105632d4b13814988465d3b31a87d6f252e5b",
+      "sha256": "sha256:c56357074719b74f50c5c89be752390482a9f4265b5d4c6eeebdf051eb18c194"
+    },
+    "GL-E2E-FOSSIL-LIKELIHOOD-AUDIT": {
+      "bytes": 23883,
+      "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-fossil-likelihood-audit.json",
+      "revision": "33d5688731664316882a55a33bef06b5b3d81269",
+      "sha256": "sha256:ddc836c5bd0ab4d896e6a1af6114078856837cf6e61cf54997a5698a1d67ec14"
+    },
+    "GL-W46-SCI02-HANDOFF": {
+      "bytes": 201132,
+      "path": "provenance/formal-handoffs/GL-W46-SCI02.json",
+      "revision": "2e466c5089f995209aadd6ec298b2028e1073b42",
+      "sha256": "sha256:b29d08826debaaed75ece8fd0c29394b5cfe37b60d084f966d6ce96b8cdae3c9"
+    }
+  }
+}
