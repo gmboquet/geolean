@@ -163,6 +163,18 @@ def coverage_selection(shared_study, candidate):
     }
 
 
+def test_observed_study_emits_the_same_selected_replay_and_a_separate_observer(coverage_selection):
+    originals, options = coverage_selection
+    closed, closed_pins = shared_study_native.render_source(*originals, **options)
+    source, observer, pins = shared_study_native.render_observed_study(*originals, **options)
+    assert pins == closed_pins
+    assert source.split("theorem certified", 1)[0] == closed.split("theorem accepted", 1)[0]
+    assert "theorem certified (accepted : result.isSome = true)" in source
+    assert "#print axioms accepted" not in source
+    assert "import IdentificationCandidateObserved" in observer
+    assert "match SharedStudyCandidateInput.result with" in observer
+
+
 @pytest.fixture
 def witnessed_study(coverage_selection, tmp_path):
     pytest.importorskip("cryptography")

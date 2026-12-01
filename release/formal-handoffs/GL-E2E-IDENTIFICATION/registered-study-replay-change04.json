@@ -1,0 +1,164 @@
+{
+  "authority": "Owner-selected original scientific transport and approved offline Lean runtime.",
+  "candidate": {
+    "execution_protocol_identity": "sha256:620d5c61b84c363401cd28a4e1fc69f3d4bd15ae5b0886e94fc22a24a169a179",
+    "source_revision": "21f34dbab115e207359aaf1378acea761de60a8c"
+  },
+  "checked_theorems": {
+    "candidate": "SharedStudyCandidateInput.certified",
+    "changed_incomplete_payload": "SharedStudyCandidateInput.incompleteInSelectedStudyRefused",
+    "requested_method": "GeoLean.Historical.E2EIdentificationSource.compatible_histories_preserve_outer_support"
+  },
+  "format": "geolean-identification-original-observation/1",
+  "observed": {
+    "original_combined_checker_accepted": true,
+    "point_warrant": null,
+    "retained_histories": [
+      "history_gradual"
+    ]
+  },
+  "original_archive": {
+    "bytes": 1220439,
+    "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-IDENTIFICATION-PUBLISH-INPUTS-21f34dba/identification-originals.tar.gz",
+    "revision": "6fb3170f41d3ef38eea1a621d2fbad25d430b9b5",
+    "sha256": "sha256:ce93e03b504b206b85d71a2fc8b2a16d6d739216211b86e1bd01a3cd80d19ff0"
+  },
+  "proof_request": {
+    "bytes": 9512,
+    "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-IDENTIFICATION-PUBLISH-INPUTS-21f34dba/selected-identification-proof-request.json",
+    "revision": "6fb3170f41d3ef38eea1a621d2fbad25d430b9b5",
+    "sha256": "sha256:0e7d19d73827a5e8444108eb6f689eca1ec9c56fbbedc60e6944eb7d3f528f78"
+  },
+  "publication": {
+    "bytes": 15255,
+    "path": "release/parallel-runs/PP07/2026-11-24-task-register/E2E-IDENTIFICATION-PUBLISH-INPUTS.json",
+    "revision": "6fb3170f41d3ef38eea1a621d2fbad25d430b9b5",
+    "sha256": "sha256:034cc956d93f0304b9b1bed31826a107bc1051fa1f5382344c1654a36d45d924"
+  },
+  "remaining_premises": [
+    "Replayed forward, inverse and identification receipts select the same candidate execution bytes, physical FEM quantity, ordered histories and registered observation operator.",
+    "Open the two actual fitted trajectory/cell runs, checked fitted-only inverse support, probability bands and original positive normalizer before making a singleton claim.",
+    "Match the inverse posterior to the exact raw and canonical identification originals and preserve fitted-only support separately from held-out evidence.",
+    "A distinguishing confirmation record was registered separately from fit and calibration. It requires original provenance and independently reviewed applicability.",
+    "Physical adequacy, empirical confirmation and causal authority require separately adopted evidence."
+  ],
+  "replay": {
+    "archive": {
+      "bytes": 4371041,
+      "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/registered-21f34dba/identification-original-observed-evidence.tar.gz",
+      "sha256": "sha256:d6378dc2d43f1bad76ecaa6e916fe41212ff8f564eb7186c25d65702eb8fa341"
+    },
+    "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "conditional_candidate_object_sha256": "sha256:72a84b0babd9535172f138909d730d61712591df8cf8c224dd2ce488c9f98f69",
+    "conditional_candidate_source_sha256": "sha256:ce5169be2693a7c8ac10deb6495305868292d61d8d9ca40b2ad0316ed6f887eb",
+    "incomplete_original_control": {
+      "bytes": 999,
+      "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/registered-21f34dba/identification-incomplete-control.json",
+      "sha256": "sha256:5ab08ed41197d65504c47af5972be4424e78bec474fc3a46ba428a97b4399d95"
+    },
+    "initial_prior_original_selection": "Owner-selected candidate publication, exact request and both separately pinned UQ inventories.",
+    "kernel_method": {
+      "bytes": 1156,
+      "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/registered-21f34dba/identification-source-method.json",
+      "sha256": "sha256:fdd51e000cd012e0036c9713f66bbe123306cf5f3203a31fe5685685b625531a"
+    },
+    "native_observation": {
+      "bytes": 42239,
+      "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/registered-21f34dba/identification-observed-interface.json",
+      "sha256": "sha256:99b04ae04460c442810b607d087b0b1391b90700969717a15fe8b63e75b606e0"
+    },
+    "proof_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "retained_inverse_owned_objects": {
+      "bytes": 35898975,
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-21f34dba/inverse-original-observed-evidence.tar.gz",
+      "sha256": "sha256:fc3d5419b0c7fcf6367296f781cc027d4b457b248bb139e3a908044e234ba665"
+    },
+    "stale_pin_control": {
+      "bytes": 596,
+      "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/registered-21f34dba/identification-binding-control.json",
+      "sha256": "sha256:5ded6dafc6eb78f37bba652d91a1cc3f183807129fc89c8dea980f224138a026"
+    }
+  },
+  "scope": {
+    "admission_premise_observed_in_lean_runtime": true,
+    "conditional_theorem_kernel_checked": true,
+    "covered_shared_forward_gain_equivalence": false,
+    "field_causal_or_empirical_authority": false,
+    "full_candidate_kernel_reduction": false,
+    "scaled_forward_original": true,
+    "separate_coupled_forward_handoff_retained_as_upstream": true,
+    "shared_fem_and_registered_originals": true
+  },
+  "selection": {
+    "forward_inventory": {
+      "bytes": 2395,
+      "sha256": "sha256:477a66a3c1c7fdcedd922e8e875c09598b50aa772c5ebcc7d61da14dddf5af16"
+    },
+    "forward_request": {
+      "bytes": 3492,
+      "sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb"
+    },
+    "four_common_original_roles": {
+      "execution-protocol.json": {
+        "bytes": 17204,
+        "sha256": "sha256:e887559488e92f7d4377270ed103247275a7463ca710e9951cdf3010e4365439"
+      },
+      "inputs/upstream-fem-forcing.json": {
+        "bytes": 473,
+        "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+      },
+      "numerical_request.json": {
+        "bytes": 1030,
+        "sha256": "sha256:ee7feb187f370ef995cf04bf385d7ec348bc7fafefe74af9079f7b945b3f93a3"
+      },
+      "numerical_result.json": {
+        "bytes": 25153,
+        "sha256": "sha256:f00a2c5a56bdae4e8376e6975d8caa9cb38f8bf8cfbd77c84d9dd69fca041187"
+      }
+    },
+    "identification_original": {
+      "bytes": 77073,
+      "sha256": "sha256:11ce56ef6edb05727aa4ff0b230f1c62ad0db3809b87097c56b030efde6f9571"
+    },
+    "inverse_inventory": {
+      "bytes": 3545,
+      "sha256": "sha256:d2066aa6bef13a5b323ef86a58d42a4c1146052292be9866360b5a53b252387e"
+    },
+    "inverse_request": {
+      "bytes": 8489,
+      "sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+    },
+    "original_forward_report": {
+      "bytes": 3058,
+      "sha256": "sha256:7efa489d0e876481f85abfbb9cf16a015439da7ca9c7ba1d12a5e217104d49e3"
+    }
+  },
+  "status": "ORIGINAL_STUDY_OBSERVED_AND_CONTROLS_CHECKED",
+  "task": "GL-E2E-IDENTIFICATION-CHANGE-04",
+  "upstream": {
+    "GL-E2E-FORWARD-UQ-HANDOFF": {
+      "bytes": 49514,
+      "path": "release/formal-handoffs/GL-E2E-FORWARD-UQ/registered-candidate-handoff.json",
+      "revision": "b022c1df",
+      "sha256": "sha256:fff970c7c2cc970bd75187c36b2d78d4ab7284d190abe9e1586d447fab9c5f5e"
+    },
+    "GL-E2E-IDENTIFICATION-AUDIT": {
+      "bytes": 24389,
+      "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/local-identification-audit.json",
+      "revision": "7a8b5f5f",
+      "sha256": "sha256:a7d74f2482d65f29482bf4eae44f557a1b7d9e2804fd0442a3c880209d13c3fd"
+    },
+    "GL-E2E-INVERSE-UQ-HANDOFF": {
+      "bytes": 8758,
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/registered-candidate-handoff.json",
+      "revision": "f6a35f7b",
+      "sha256": "sha256:3c86744ff29992af684183e2307f60a28b29756d3b985b95a51e78658d6dfc2f"
+    },
+    "GL-W47-A02-HANDOFF": {
+      "bytes": 1299600,
+      "path": "release/formal-handoffs/GL-W47-A02/linux-identification-warrants-handoff.json",
+      "revision": "7a8b5f5f",
+      "sha256": "sha256:ac77ef3740afd3a7663d3fe7e3ec7634fe4a3c611b85ab44e16ea5e715892998"
+    }
+  }
+}

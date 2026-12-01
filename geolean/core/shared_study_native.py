@@ -12,6 +12,7 @@ MODULE = "GeoLean.Historical.SharedStudyIdentification"
 THEOREM = "SharedStudyCandidateInput.certified"
 REFUSAL = "SharedStudyCandidateInput.refused"
 STAGED_THEOREM = "SharedStudyCandidateInput.certifiedFromUpstreams"
+OBSERVED_MODULE = "IdentificationCandidateObserved"
 _MAX_SOURCE = 16 * 1024 * 1024
 _PAIRED = {"execution": "protocol", "numerical": "numerical", "request": "fem_request",
            "registration": "registration"}
@@ -62,10 +63,16 @@ def result := replay SharedAgeCandidateInput.wireLimits {bits} {result_bits} cus
 
 def render_source(inventory, expected_inventory, expected_request, documents, forward_pins, forward_bounds, *,
                   budget, proof_request=None, expected_identification=None,
-                  forward_inventory=None, expected_forward_inventory=None, refusal=False, staged_interface=False):
+                  forward_inventory=None, expected_forward_inventory=None, refusal=False, staged_interface=False,
+                  observed_interface=False):
     """Render the selected study proof, staged interface, or original refusal."""
-    require(type(staged_interface) is bool and not (staged_interface and refusal),
+    profiles = (refusal, staged_interface, observed_interface)
+    require(all(type(profile) is bool for profile in profiles) and sum(profiles) <= 1,
             "IDENTIFICATION_REPLAY_PROFILE")
+    if observed_interface:
+        require(proof_request is not None and expected_identification is not None
+                and forward_inventory is not None and expected_forward_inventory is not None,
+                "IDENTIFICATION_OBSERVED_SELECTION")
     source, measured = input_declarations(
         inventory, expected_inventory, expected_request, documents, forward_pins, forward_bounds,
         budget=budget, proof_request=proof_request, expected_identification=expected_identification,
@@ -119,19 +126,26 @@ theorem incompleteOriginalRefused
             f"RegisteredForwardInput.bounds.{role} = SharedAgeCandidateInput.witnesses.bounds.{role}"
             for role in e2e_forward_native.BOUNDS
         )
+        admission = ""
+        premise = " (accepted : result.isSome = true)"
+        admission_audit = ""
+        if not observed_interface:
+            admission = """theorem accepted : result.isSome = true := by
+  try decide +kernel
+  all_goals
+    have denied : result.isNone = true := by decide +kernel
+    fail "IDENTIFICATION_REPLAY: kernel confirmed refusal"
+
+"""
+            premise = ""
+            admission_audit = "#print axioms accepted\n"
         source += f"""
 theorem sameOriginals : SameOriginals custody original :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 theorem sameFEMBounds :
     {bound_equalities} := by decide +kernel
 
-theorem accepted : result.isSome = true := by
-  try decide +kernel
-  all_goals
-    have denied : result.isNone = true := by decide +kernel
-    fail "IDENTIFICATION_REPLAY: kernel confirmed refusal"
-
-theorem certified : ∃ checked, result = some checked ∧
+{admission}theorem certified{premise} : ∃ checked, result = some checked ∧
     Consequences SharedAgeCandidateInput.wireLimits {bits} {result_bits} custody original
       SharedAgeCandidateInput.witnesses checked := by
   let checked := result.get accepted
@@ -140,13 +154,35 @@ theorem certified : ∃ checked, result = some checked ∧
 
 #print axioms sameOriginals
 #print axioms sameFEMBounds
-#print axioms accepted
-#print axioms certified
+{admission_audit}#print axioms certified
 """
     source += "end SharedStudyCandidateInput\n"
     require(len(source.encode("utf-8")) <= min(_MAX_SOURCE, budget.limits.bytes), "KERNEL_SOURCE_BYTE_LIMIT")
     budget.tick()
     return source, measured
+
+
+def render_observed_study(inventory, expected_inventory, expected_request, documents, forward_pins,
+                          forward_bounds, *, budget, proof_request, expected_identification,
+                          forward_inventory, expected_forward_inventory):
+    """Emit the conditional theorem and an observer for its exact compiled result."""
+    source, measured = render_source(
+        inventory, expected_inventory, expected_request, documents, forward_pins, forward_bounds,
+        budget=budget, proof_request=proof_request, expected_identification=expected_identification,
+        forward_inventory=forward_inventory, expected_forward_inventory=expected_forward_inventory,
+        observed_interface=True,
+    )
+    observer = f"""import {OBSERVED_MODULE}
+
+def main : IO Unit := do
+  match SharedStudyCandidateInput.result with
+  | none => throw (IO.userError "IDENTIFICATION_REPLAY: original input was refused")
+  | some checked =>
+    IO.println "SharedStudyCandidateInput.result.isSome = true"
+    IO.println checked.decision.retained
+    IO.println checked.decision.point
+"""
+    return source, observer, measured
 
 
 def replay(inventory, expected_inventory, expected_request, documents, forward_pins, forward_bounds,

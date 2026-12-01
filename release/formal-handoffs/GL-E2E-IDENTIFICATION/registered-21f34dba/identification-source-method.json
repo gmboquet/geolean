@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "/dev/shm/geolean-identification-original.RyXP6r/owned/GeoLean/Historical/E2EIdentificationSource.olean",
+    "/dev/shm/geolean-identification-original.RyXP6r/lean/GeoLean/Historical/E2EIdentificationSource.lean"
+  ],
+  "audits": {
+    "GeoLean.Historical.E2EIdentificationSource.compatible_histories_preserve_outer_support": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "log_sha256": "sha256:bc668795bcf6f0d625e9ceba0c37dd76dba4f47f616c83baeee5e35ef0dd229c",
+  "object_sha256": "sha256:444e385c3682bfe57b806215ce95d379ff0fbd81283d3f384da52b53c7a5b0b8",
+  "proof_environment_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "source_sha256": "sha256:71964b57642c63201920e5d1a7ee5ae1943887d9cd97f83a56bccc0463302bbe",
+  "wall_nanoseconds": 8943022175
+}
