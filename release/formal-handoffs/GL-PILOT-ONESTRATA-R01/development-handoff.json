@@ -1,0 +1,20 @@
+{
+  "empirical_validation": {
+    "consumers": [
+      "PILOT-ONESTRATA-R01-BIND",
+      "PILOT-ONESTRATA-R01-NATIVE"
+    ],
+    "intake": "GEOLEAN-IN-PILOT-ONESTRATA-R01",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "request_binding": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/development-binding.json",
+    "revision": "bc0b1febbae76c71de42ccb8f230b8f8c553621e",
+    "sha256": "sha256:5a3f3dcb15f2da1c3198803ded9aecc7de431cce2db6e98004dd52ffc1194897",
+    "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-PILOT-ONESTRATA-R01-HANDOFF"
+}
