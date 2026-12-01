@@ -1,0 +1,1655 @@
+{
+  "actual_linux_replay": {
+    "archived_partitioned_inputs": 113,
+    "bundle_manifest": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "candidate_revision": "34cfadc5a37d3816e9aecbf5339a4f264a45552c",
+    "compiler": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "exact_continuous_and_partitioned_fixtures": {
+      "base_continuous": {
+        "posterior": {
+          "approximate_mean": "1/2",
+          "approximate_normalizer": "1",
+          "approximate_unnormalized_first_moment": "1/2",
+          "atomless": true,
+          "calculation": "Integrate the affine exact likelihood 1+x/10 and the constant approximate likelihood 1 over the uniform unit interval. Divide each weighted first moment by its own normalizer; apply the original conservative transport ceiling to the same exact posterior.",
+          "channel_radius": "1/100",
+          "computed": "51/100",
+          "domain": [
+            "0",
+            "1"
+          ],
+          "exact_error": "13/6300",
+          "exact_mean": "32/63",
+          "exact_normalizer": "21/20",
+          "exact_unnormalized_first_moment": "8/15",
+          "requested_upper": "3/25"
+        },
+        "robust": {
+          "attaining_law": "Dirac at 1/2",
+          "calculation": "The dual integrates to zero for each admissible law with mean 1/2. A Dirac witness at 1/2 attains zero. The uniform witness has objective -1/12.",
+          "domain": [
+            "0",
+            "1"
+          ],
+          "dual_residual": "(x - 1/2)^2 throughout [0,1]",
+          "exact_global_dual_upper": "0",
+          "feasible_value": "0",
+          "fixed_first_moment": "1/2",
+          "requested_upper": "1/100",
+          "uniform_law_objective": "-1/12"
+        }
+      },
+      "partitioned": {
+        "distinct_content_identities": 110,
+        "expected_typed_refusals": 32,
+        "interior_refusal_residuals": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1/2",
+            "-1/4"
+          ]
+        ],
+        "original_fixture_results": {
+          "attained": {
+            "dual_upper": "1/2",
+            "end_to_end_upper": "11/20",
+            "feasible": "1/2",
+            "gap": "0",
+            "moment": "1/2",
+            "residual_samples": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/2",
+                  "1/2"
+                ]
+              ],
+              [
+                [
+                  "1/2",
+                  "1/2"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            ],
+            "weight_sum": "1"
+          },
+          "feasible": {
+            "dual_upper": "1/2",
+            "end_to_end_upper": "11/20",
+            "feasible": "0",
+            "gap": "1/2",
+            "moment": "1/2",
+            "residual_samples": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/2",
+                  "1/2"
+                ]
+              ],
+              [
+                [
+                  "1/2",
+                  "1/2"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            ],
+            "weight_sum": "1"
+          }
+        },
+        "original_paths": 113
+      },
+      "selected_continuous_statistical_support": "Rechecked the archived original bounded expectation and all 13 guards on the selected continuous sample. Actual posterior likelihood and law premises remain separate.",
+      "selected_solver_support": "Rechecked the archived selected original system and requested algebraic radius. Apply it to a posterior solver channel only after candidate correspondence is independently proved."
+    },
+    "measured_modules": 5026,
+    "named_source_audit": {
+      "axioms": {
+        "ContinuousUQFixture.posterior_approximate_mean_from_originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ContinuousUQFixture.posterior_reference": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ContinuousUQFixture.robust_global_from_originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ContinuousUQRequestMismatchFixture.narrowed_transport_ceiling_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ContinuousUQRequestMismatchFixture.narrower_request_decodes_and_is_valid": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ContinuousUQRequestMismatchFixture.original_request_accepted": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.General.SolverCertificate.encloses_requested_original_solution": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PartitionedDualControlFixture.interior_dual_failure_has_nonnegative_endpoints": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PartitionedDualFixture.attained_global_optimum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PartitionedDualFixture.bounded_feasible_gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.UQ.PosteriorSource.OriginalCertificate.application_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.UQ.PosteriorSource.OriginalCertificate.approximate_expectation_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w45a02.gme4Gr6K/output",
+          "-o",
+          "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousUQFinalAudit.olean",
+          "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousUQFinalAudit.lean"
+        ],
+        "cwd": "/var/tmp/geolean-w45a02.gme4Gr6K/source",
+        "exit_code": 0,
+        "log": {
+          "bytes": 9408,
+          "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/named.log",
+          "sha256": "sha256:e5802c0b79d60c3604ba7e3583c4b994f4f510acaef459d1984add2be0f214bb"
+        }
+      },
+      "generated_source": {
+        "bytes": 2189,
+        "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousUQFinalAudit.lean",
+        "sha256": "sha256:5f50687d138e47cd1abd4ea9184114dbd2dacf644b826402d8897a48a1d53b36"
+      },
+      "signatures": {
+        "ContinuousUQFixture.posterior_approximate_mean_from_originals": "ContinuousUQFixture.posterior_approximate_mean_from_originals : \u222b (x : \u2191ContinuousUQFixture.UnitDomain\u271d),\n    \u2191x \u2202GeoLean.UQ.normalizedPosterior ContinuousUQFixture.unitLaw\u271d (fun x => 1) 1 =\n  1 / 2",
+        "ContinuousUQFixture.posterior_reference": "ContinuousUQFixture.posterior_reference : have posterior :=\n  GeoLean.UQ.normalizedPosterior ContinuousUQFixture.unitLaw\u271d ContinuousUQFixture.exactLikelihood\u271d (21 / 20);\nMeasureTheory.NoAtoms posterior \u2227 \u222b (x : \u2191ContinuousUQFixture.UnitDomain\u271d), \u2191x \u2202posterior = 32 / 63",
+        "ContinuousUQFixture.robust_global_from_originals": "ContinuousUQFixture.robust_global_from_originals : GeoLean.UQ.RobustSource.Meaning ContinuousUQFixture.robustSource\u271d\n    ContinuousUQFixture.robustRequest\u271d ContinuousUQFixture.robustLaw\u271d ContinuousUQFixture.dual\u271d { } 256\n    ContinuousUQFixture.robustSourcePin\u271d ContinuousUQFixture.robustLawPin\u271d ContinuousUQFixture.dualPin\u271d \u2227\n  GeoLean.UQ.RobustSource.FeasibleValueAttained ContinuousUQFixture.robustPacket\u271d \u2227\n    GeoLean.UQ.RobustSource.GlobalUpper ContinuousUQFixture.robustPacket\u271d\u00b9 0 \u2227\n      \u222b (x : \u2191ContinuousUQFixture.UnitDomain\u271d), ContinuousUQFixture.objective\u271d x \u2202ContinuousUQFixture.unitLaw\u271d \u2264 0",
+        "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample : (GeoLean.Statistics.ContinuousBoundedIID.law\n        1000).real\n    {sample |\n      \u00ac((\u2211 i, GeoLean.Statistics.ContinuousBoundedIID.observed (1 / 1000) i sample) / 1000 - 51 / 1000 \u2264 1 / 2 \u2227\n          1 / 2 \u2264 (\u2211 i, GeoLean.Statistics.ContinuousBoundedIID.observed (1 / 1000) i sample) / 1000 + 51 / 1000)} \u2264\n  1 / 20",
+        "GeoLean.ContinuousUQRequestMismatchFixture.narrowed_transport_ceiling_refused": "GeoLean.ContinuousUQRequestMismatchFixture.narrowed_transport_ceiling_refused : (GeoLean.UQ.PosteriorSource.replay\n      GeoLean.ContinuousUQRequestMismatchFixture.source\u271d GeoLean.ContinuousUQRequestMismatchFixture.narrowed\u271d\n      GeoLean.ContinuousUQRequestMismatchFixture.prior\u271d GeoLean.ContinuousUQRequestMismatchFixture.likelihood\u271d { } 256\n      GeoLean.ContinuousUQRequestMismatchFixture.sourcePin\u271d GeoLean.ContinuousUQRequestMismatchFixture.priorPin\u271d\n      GeoLean.ContinuousUQRequestMismatchFixture.likelihoodPin\u271d).isNone =\n  true",
+        "GeoLean.ContinuousUQRequestMismatchFixture.narrower_request_decodes_and_is_valid": "GeoLean.ContinuousUQRequestMismatchFixture.narrower_request_decodes_and_is_valid : GeoLean.Wire.Fields.decodeBytes\n      (GeoLean.UQ.PosteriorSource.decodeRequest 256) GeoLean.ContinuousUQRequestMismatchFixture.narrowed\u271d { } =\n    some GeoLean.ContinuousUQRequestMismatchFixture.narrowerClaim\u271d \u2227\n  GeoLean.ContinuousUQRequestMismatchFixture.narrowerClaim\u271d\u00b9.Valid",
+        "GeoLean.ContinuousUQRequestMismatchFixture.original_request_accepted": "GeoLean.ContinuousUQRequestMismatchFixture.original_request_accepted : (GeoLean.UQ.PosteriorSource.replay\n      GeoLean.ContinuousUQRequestMismatchFixture.source\u271d GeoLean.ContinuousUQRequestMismatchFixture.request\u271d\n      GeoLean.ContinuousUQRequestMismatchFixture.prior\u271d GeoLean.ContinuousUQRequestMismatchFixture.likelihood\u271d { } 256\n      GeoLean.ContinuousUQRequestMismatchFixture.sourcePin\u271d GeoLean.ContinuousUQRequestMismatchFixture.priorPin\u271d\n      GeoLean.ContinuousUQRequestMismatchFixture.likelihoodPin\u271d).isSome =\n  true",
+        "GeoLean.General.SolverCertificate.encloses_requested_original_solution": "@GeoLean.General.SolverCertificate.encloses_requested_original_solution : \u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9]\n  [inst_1 : DecidableEq \u03b9] (certificate : GeoLean.General.SolverCertificate \u03b9) (operator : \u03b9 \u2192 \u03b9 \u2192 \u211d)\n  (rhs candidate : \u03b9 \u2192 \u211d) (radius : \u211d),\n  certificate.operator = operator \u2192\n    certificate.rhs = rhs \u2192\n      certificate.candidate = candidate \u2192\n        certificate.residualUpper / certificate.stabilityLower \u2264 radius \u2192\n          \u2203! solution,\n            GeoLean.MatrixBounds.applyMatrix operator solution = rhs \u2227\n              \u2200 (coordinate : \u03b9), |solution coordinate - candidate coordinate| \u2264 radius",
+        "GeoLean.PartitionedDualControlFixture.interior_dual_failure_has_nonnegative_endpoints": "GeoLean.PartitionedDualControlFixture.interior_dual_failure_has_nonnegative_endpoints : 0 \u2264 0 ^ 2 - 0 \u2227\n  0 \u2264 1 ^ 2 - 1 \u2227 (1 / 2) ^ 2 - 1 / 2 < 0",
+        "GeoLean.PartitionedDualFixture.attained_global_optimum": "GeoLean.PartitionedDualFixture.attained_global_optimum : \u2200\n  (checked :\n    GeoLean.UQ.PartitionedDualSource.Certificate GeoLean.PartitionedDualFixture.attainedOriginals\u271d\n      GeoLean.PartitionedDualFixture.attainedPins\u271d GeoLean.PartitionedDualFixture.limits\u271d 256),\n  (\u2191checked.docs.report).result = GeoLean.PartitionedDualFixture.attainedResult\u271d \u2192\n    GeoLean.UQ.PartitionedDualWitness.Attained checked.docs.profile (1 / 2) \u2227\n      GeoLean.UQ.PartitionedDualIntegrable.AllMomentLawsUpper checked.docs.profile \u2191(1 / 2)",
+        "GeoLean.PartitionedDualFixture.bounded_feasible_gap": "GeoLean.PartitionedDualFixture.bounded_feasible_gap : \u2200\n  (checked :\n    GeoLean.UQ.PartitionedDualSource.Certificate GeoLean.PartitionedDualFixture.feasibleOriginals\u271d\n      GeoLean.PartitionedDualFixture.feasiblePins\u271d GeoLean.PartitionedDualFixture.limits\u271d 256),\n  (\u2191checked.docs.report).result = GeoLean.PartitionedDualFixture.feasibleResult\u271d \u2192\n    (\u2191checked.docs.request).maximumGap = 1 / 2 \u2192\n      GeoLean.UQ.PartitionedDualIntegrable.AllMomentLawsUpper checked.docs.profile \u2191(11 / 20) \u2227\n        GeoLean.UQ.PartitionedDualWitness.Attained checked.docs.profile 0 \u2227 (\u2191checked.docs.report).result.gap \u2264 1 / 2",
+        "GeoLean.UQ.PosteriorSource.OriginalCertificate.application_sound": "@GeoLean.UQ.PosteriorSource.OriginalCertificate.application_sound : \u2200\n  {source request lawBytes likelihoodBytes : List UInt8} {limits : GeoLean.Wire.Limits} {bits : \u2115}\n  {sourceDigest lawDigest likelihoodDigest : String}\n  (certificate :\n    GeoLean.UQ.PosteriorSource.OriginalCertificate source request lawBytes likelihoodBytes limits bits sourceDigest\n      lawDigest likelihoodDigest)\n  (prior : MeasureTheory.Measure \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet))\n  [MeasureTheory.IsProbabilityMeasure prior]\n  {exact approximate test : \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet) \u2192 \u211d} {computed : \u211d},\n  GeoLean.UQ.PosteriorSource.Application certificate.packet prior exact approximate test computed \u2192\n    have p := certificate.packet.profile;\n    have exactLaw := GeoLean.UQ.normalizedPosterior prior exact \u2191p.exactNormalizer;\n    have approximateLaw := GeoLean.UQ.normalizedPosterior prior approximate \u2191p.approximateNormalizer;\n    GeoLean.UQ.PosteriorSource.Meaning source request lawBytes likelihoodBytes limits bits sourceDigest lawDigest\n        likelihoodDigest \u2227\n      MeasureTheory.IsProbabilityMeasure exactLaw \u2227\n        MeasureTheory.IsProbabilityMeasure approximateLaw \u2227\n          MeasureTheory.Integrable test exactLaw \u2227\n            MeasureTheory.Integrable test approximateLaw \u2227\n              \u222b (x : \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet)), test x \u2202exactLaw =\n                  \u2191p.exactUnnormalizedExpectation / \u2191p.exactNormalizer \u2227\n                |\u222b (x : \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet)), test x \u2202exactLaw - computed| \u2264\n                  \u2191certificate.claim.endToEndUpper",
+        "GeoLean.UQ.PosteriorSource.OriginalCertificate.approximate_expectation_eq": "@GeoLean.UQ.PosteriorSource.OriginalCertificate.approximate_expectation_eq : \u2200\n  {source request lawBytes likelihoodBytes : List UInt8} {limits : GeoLean.Wire.Limits} {bits : \u2115}\n  {sourceDigest lawDigest likelihoodDigest : String}\n  (certificate :\n    GeoLean.UQ.PosteriorSource.OriginalCertificate source request lawBytes likelihoodBytes limits bits sourceDigest\n      lawDigest likelihoodDigest)\n  (prior : MeasureTheory.Measure \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet))\n  {exact approximate test : \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet) \u2192 \u211d} {computed : \u211d},\n  GeoLean.UQ.PosteriorSource.Application certificate.packet prior exact approximate test computed \u2192\n    have p := certificate.packet.profile;\n    \u222b (x : \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet)),\n        test x \u2202GeoLean.UQ.normalizedPosterior prior approximate \u2191p.approximateNormalizer =\n      \u2191p.approximateUnnormalizedExpectation / \u2191p.approximateNormalizer"
+      }
+    },
+    "native_import_measurement": {
+      "argv": [
+        "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "4096",
+        "--root=/var/tmp/geolean-w45a02.gme4Gr6K/output",
+        "-o",
+        "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousProofOrigins.olean",
+        "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousProofOrigins.lean"
+      ],
+      "cwd": "/var/tmp/geolean-w45a02.gme4Gr6K/source",
+      "exit_code": 0,
+      "log": {
+        "bytes": 1018543,
+        "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/imports.log",
+        "sha256": "sha256:8c26cd6d7bbc1a6a74c6fab86857f3a384df3c4b63c9ac5eed924dd155f437f7"
+      }
+    },
+    "original_application": {
+      "application": "The selected original Application supplies integrability, measurability, nonnegative likelihoods, four checked projection integrals and the computed gap. The verified scalar packet bounds the approximate normalizer away from zero.",
+      "certificate": "The selected theorem consumes the typed original certificate for the exact source, request, prior and likelihood original bytes, under the compiled grammar and rational resource bounds.",
+      "conclusion": "The normalized approximate-law expectation equals the exact original approximate moment divided by its original normalizer. The fixture has approximate mean 1/2, exact atomless mean 32/63 and conservative ceiling 3/25; its exact observed mathematical reference error is 13/6300.",
+      "control": {
+        "changed": {
+          "bytes": 302,
+          "path": "tests/fixtures/continuous_uq/posterior-narrowed-request.json",
+          "sha256": "sha256:3edf9072517b21d6e8c115eb98bfd11be0c7c08d453ace5cc3de22f4995232b9"
+        },
+        "mutation": {
+          "changed": "11/100",
+          "field": "end_to_end_upper",
+          "original": "3/25"
+        },
+        "observed": "Original accepted; narrower ceiling 11/100 decodes and is valid; original posterior replay returns none because the selected certified radius is 3/25.",
+        "original": {
+          "bytes": 300,
+          "path": "tests/fixtures/continuous_uq/posterior-request.json",
+          "sha256": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72"
+        }
+      },
+      "declaration": "GeoLean.UQ.PosteriorSource.OriginalCertificate.approximate_expectation_eq",
+      "partitioned_global_dual": {
+        "distinct_content_identities": 110,
+        "expected_typed_refusals": 32,
+        "interior_refusal_residuals": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1/2",
+            "-1/4"
+          ]
+        ],
+        "original_fixture_results": {
+          "attained": {
+            "dual_upper": "1/2",
+            "end_to_end_upper": "11/20",
+            "feasible": "1/2",
+            "gap": "0",
+            "moment": "1/2",
+            "residual_samples": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/2",
+                  "1/2"
+                ]
+              ],
+              [
+                [
+                  "1/2",
+                  "1/2"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            ],
+            "weight_sum": "1"
+          },
+          "feasible": {
+            "dual_upper": "1/2",
+            "end_to_end_upper": "11/20",
+            "feasible": "0",
+            "gap": "1/2",
+            "moment": "1/2",
+            "residual_samples": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/2",
+                  "1/2"
+                ]
+              ],
+              [
+                [
+                  "1/2",
+                  "1/2"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            ],
+            "weight_sum": "1"
+          }
+        },
+        "original_paths": 113
+      },
+      "quadratic_global_dual": {
+        "attaining_law": "Dirac at 1/2",
+        "calculation": "The dual integrates to zero for each admissible law with mean 1/2. A Dirac witness at 1/2 attains zero. The uniform witness has objective -1/12.",
+        "domain": [
+          "0",
+          "1"
+        ],
+        "dual_residual": "(x - 1/2)^2 throughout [0,1]",
+        "exact_global_dual_upper": "0",
+        "feasible_value": "0",
+        "fixed_first_moment": "1/2",
+        "requested_upper": "1/100",
+        "uniform_law_objective": "-1/12"
+      }
+    },
+    "original_fixture_replays": {
+      "controls": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a02.gme4Gr6K/output/PartitionedDualControls.olean",
+            "tests/lean/accept/PartitionedDualControls.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a02.gme4Gr6K/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 149,
+            "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/controls.log",
+            "sha256": "sha256:d4b4f2028c8065f1328a3db4332205579a3660a25257948b0d357bb201728e7b"
+          }
+        },
+        "fixture": {
+          "bytes": 24997,
+          "path": "tests/lean/accept/PartitionedDualControls.lean",
+          "sha256": "sha256:ff730a0da0a42ad3a8c3bc73693737b8bdc15106e31800597a9ec021f303b1e9"
+        },
+        "named_axioms": {
+          "GeoLean.PartitionedDualControlFixture.interior_dual_failure_has_nonnegative_endpoints": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 116872,
+          "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/PartitionedDualControls.olean",
+          "sha256": "sha256:6e5f02eea6a573cb8dadbd0aca82e0245e5c5ec7d12cf17785f03c70606b2832"
+        }
+      },
+      "negative": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousUQRequestMismatch.olean",
+            "tests/lean/accept/ContinuousUQRequestMismatch.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a02.gme4Gr6K/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 417,
+            "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/negative.log",
+            "sha256": "sha256:b905a6fbd121c5326bd80ccf13f5cbd4d02c17dcbe3af461808bddfb450457d9"
+          }
+        },
+        "fixture": {
+          "bytes": 1801,
+          "path": "tests/lean/accept/ContinuousUQRequestMismatch.lean",
+          "sha256": "sha256:16522c73f7622d2badb6542887e05ecdebc471bc1d1d729ebdc2856865b83a2c"
+        },
+        "named_axioms": {
+          "GeoLean.ContinuousUQRequestMismatchFixture.narrowed_transport_ceiling_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.ContinuousUQRequestMismatchFixture.narrower_request_decodes_and_is_valid": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.ContinuousUQRequestMismatchFixture.original_request_accepted": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 79040,
+          "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousUQRequestMismatch.olean",
+          "sha256": "sha256:d57fe487ae2965107a96a9a1f8b8f9ce33656fa175875630a8004406e408a288"
+        }
+      },
+      "partition": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a02.gme4Gr6K/output/PartitionedDual.olean",
+            "tests/lean/accept/PartitionedDual.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a02.gme4Gr6K/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 229,
+            "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/partition.log",
+            "sha256": "sha256:e07cc912d24416603cfec792301a964d47742f38a7539907c340c5b1c2f26383"
+          }
+        },
+        "fixture": {
+          "bytes": 4204,
+          "path": "tests/lean/accept/PartitionedDual.lean",
+          "sha256": "sha256:d96f2004d611cbf714f459012e49c8895937d5c02c5a4eb9fdde603744e60976"
+        },
+        "named_axioms": {
+          "GeoLean.PartitionedDualFixture.attained_global_optimum": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PartitionedDualFixture.bounded_feasible_gap": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 159144,
+          "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/PartitionedDual.olean",
+          "sha256": "sha256:3d6a54aa0a1ae4aa1ca107298fd59a90dedf02f634b67302ea19b887ea09dc6f"
+        }
+      },
+      "positive": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousUQ.olean",
+            "tests/lean/accept/ContinuousUQ.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a02.gme4Gr6K/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 1220,
+            "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/positive.log",
+            "sha256": "sha256:056f5b29eeecad9ce0f3264fba2f4dce32197717f4cbc63460716d6b56a6c2a4"
+          }
+        },
+        "fixture": {
+          "bytes": 20837,
+          "path": "tests/lean/accept/ContinuousUQ.lean",
+          "sha256": "sha256:8ff5c9174e8363dc075d6bdfb4b67913f58119ec5cd3a61a7508f18d1555158c"
+        },
+        "named_axioms": {
+          "ContinuousUQFixture.endpoint_only_dual_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.endpoint_residual_has_interior_dip": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.posterior_applied_from_originals": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.posterior_approximate_mean_from_originals": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.posterior_originals_replayed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.posterior_reference": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.robust_global_from_originals": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.robust_originals_replayed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.robust_uniform_reference": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.stale_likelihood_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ContinuousUQFixture.zero_normalizer_lower_bound_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 626632,
+          "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousUQ.olean",
+          "sha256": "sha256:18b52f83f3e1808f754fd6b450ae794e0a8bead77573ac129540c4faaddfd7ba"
+        }
+      },
+      "risk": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousBoundedIID.olean",
+            "tests/lean/accept/ContinuousBoundedIID.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a02.gme4Gr6K/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 144,
+            "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/risk.log",
+            "sha256": "sha256:1d7f5696bfa59a51fb37494b3947527285f3be063cf2c48741c165cd038acf2a"
+          }
+        },
+        "fixture": {
+          "bytes": 4254,
+          "path": "tests/lean/accept/ContinuousBoundedIID.lean",
+          "sha256": "sha256:826074060cf1a8573f1526abefa528b129560f0e0c8ce9e65e1e967902f321f0"
+        },
+        "named_axioms": {
+          "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 142136,
+          "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/ContinuousBoundedIID.olean",
+          "sha256": "sha256:d87bf07d6e5fb4e3b440f0ba0cfbf78b48ef6d487a951f6f9931d79781ba2bb8"
+        }
+      },
+      "solver": {
+        "command": {
+          "argv": [
+            "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+            "-j",
+            "1",
+            "--tstack=65536",
+            "-M",
+            "4096",
+            "-o",
+            "/var/tmp/geolean-w45a02.gme4Gr6K/output/SolverRequestedOriginalSolution.olean",
+            "tests/lean/accept/SolverRequestedOriginalSolution.lean"
+          ],
+          "cwd": "/var/tmp/geolean-w45a02.gme4Gr6K/source",
+          "exit_code": 0,
+          "log": {
+            "bytes": 430,
+            "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/solver.log",
+            "sha256": "sha256:3a1e81cd476b840befae14281f0b1d5f8676c508d7bbc0e7eed0965044980c99"
+          }
+        },
+        "fixture": {
+          "bytes": 5222,
+          "path": "tests/lean/accept/SolverRequestedOriginalSolution.lean",
+          "sha256": "sha256:87589013a3390a0e24eab2cd0612ad69720b89fc18db849f20d1f9f74418ab0b"
+        },
+        "named_axioms": {
+          "GeoLean.SolverRequestedOriginalSolutionFixture.independently_derived_solution_enclosed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.SolverRequestedOriginalSolutionFixture.original_pair_replayed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.SolverRequestedOriginalSolutionFixture.requested_original_solution_enclosed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object": {
+          "bytes": 226192,
+          "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/SolverRequestedOriginalSolution.olean",
+          "sha256": "sha256:21aedd0d249b0e6aaeb92f9551bca8c2844d1b2d4e2413f70b37ac3017e4efec"
+        }
+      }
+    },
+    "platform": "linux-aarch64",
+    "rebuild": {
+      "command": {
+        "argv": [
+          "/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean",
+          "-j",
+          "1",
+          "--tstack=65536",
+          "-M",
+          "4096",
+          "--root=/var/tmp/geolean-w45a02.gme4Gr6K/source/lean",
+          "-o",
+          "/var/tmp/geolean-w45a02.gme4Gr6K/source/.lake/build/lib/lean/GeoLean/UQ/PosteriorSource.olean",
+          "/var/tmp/geolean-w45a02.gme4Gr6K/source/lean/GeoLean/UQ/PosteriorSource.lean"
+        ],
+        "cwd": "/var/tmp/geolean-w45a02.gme4Gr6K/source",
+        "exit_code": 0,
+        "log": {
+          "bytes": 707,
+          "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/GeoLean.UQ.PosteriorSource.log",
+          "sha256": "sha256:e3a7072a3c53ea9fe0fe86bf873cabbf2c2996b1425e23270196f1ff393f72d0"
+        }
+      },
+      "object": {
+        "bytes": 1580376,
+        "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/GeoLean.UQ.PosteriorSource.olean",
+        "sha256": "sha256:0e85b8adf2b8cefef632f36cb1ce0c6f404957c093836974ea56151a299c1fc6"
+      },
+      "source": {
+        "bytes": 26187,
+        "path": "/var/tmp/geolean-w45a02.gme4Gr6K/source/lean/GeoLean/UQ/PosteriorSource.lean",
+        "sha256": "sha256:471bb51fa27ecf7e9cd424cfc4fd1b0c2a900e14107c3a8ea39646998f5d9a12"
+      }
+    },
+    "remaining_application_premises": [
+      "Independently select the actual prior, exact and approximate likelihoods, and test; establish nonnegativity, positive normalization, integrability and all four projection integrals on that prior.",
+      "Bind the verified computed approximation and both numerical channel contributions to the actual producer run, including the exact W41 solver correspondence.",
+      "The continuous robust profile independently needs an adopted objective, compact domain, exact affine moment level, and their applicability to the chosen population law.",
+      "Obtain the installed SciCert candidate, signed original application and compatible GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF before external formal delivery."
+    ],
+    "scicert_installed_qualification": false,
+    "scoped_imports": {
+      "bytes": 2644263,
+      "path": "/var/tmp/geolean-w45a02.gme4Gr6K/output/imports.json",
+      "sha256": "sha256:5f8fc21d62339196954d32850c023cf4f91d9968b13ed2cba6c78e2793b6c994"
+    },
+    "shared_published_import_objects": {
+      "W41": {
+        "identical_objects": 4986
+      },
+      "W44": {
+        "identical_objects": 5007
+      }
+    },
+    "task": "GL-W45-A02-HANDOFF"
+  },
+  "candidate_revision": "34cfadc5a37d3816e9aecbf5339a4f264a45552c",
+  "consumer_task": "GEOLEAN-IN-W45-A02",
+  "depends_on": [
+    {
+      "bytes": 30761,
+      "completion_revision": "e9a4fcb14d2b80143095f5d65841cfdfe4812897",
+      "path": "release/formal-handoffs/GL-W45-A02/local-continuous-uq-audit.json",
+      "sha256": "sha256:2ac5893307dc89baca836d0ad5758c21e41c6b64f1cd1be2912674fa70ffab02",
+      "task": "GL-W45-A02-AUDIT"
+    },
+    {
+      "bytes": 17902,
+      "completion_revision": "d43f0f696bc98a614d0e8b69e78de03c1106ff26",
+      "path": "release/formal-handoffs/GL-W41-A01/linux-requested-solver-handoff.json",
+      "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a",
+      "task": "GL-W41-A01-HANDOFF"
+    },
+    {
+      "bytes": 613542,
+      "completion_revision": "dacbe155e4695a88ab78e0aa6420616ae98e282c",
+      "path": "release/formal-handoffs/GL-W44-A01/linux-statistical-family-handoff.json",
+      "sha256": "sha256:c7e2c0486df993255df06be1cde5bb9ac05cee4192f739dad669eed949774388",
+      "task": "GL-W44-A01-HANDOFF"
+    }
+  ],
+  "formal_application_premises": [
+    "Independently select the actual prior, exact and approximate likelihoods, and test; establish nonnegativity, positive normalization, integrability and all four projection integrals on that prior.",
+    "Bind the verified computed approximation and both numerical channel contributions to the actual producer run, including the exact W41 solver correspondence.",
+    "The continuous robust profile independently needs an adopted objective, compact domain, exact affine moment level, and their applicability to the chosen population law.",
+    "Obtain the installed SciCert candidate, signed original application and compatible GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF before external formal delivery."
+  ],
+  "format": "geolean-continuous-uq-handoff/1",
+  "native_replay": {
+    "archive": {
+      "bytes": 2944837,
+      "path": "release/formal-handoffs/GL-W45-A02/linux-continuous-uq-evidence.tar.gz",
+      "sha256": "sha256:f4606adfb3dd5d7c4ff8fbd7f43a50010a50067d72745ecc793cf4aa846fd97b"
+    },
+    "archive_members": {
+      "launch.sh": {
+        "bytes": 388,
+        "sha256": "sha256:2c9ffecf744cd304517d3ca23c79e7c3fd78541727f21567c66eff986fa1666b"
+      },
+      "materials/formal_helper.py": {
+        "bytes": 13674,
+        "sha256": "sha256:d9e0a350acb26cb2e5c19b0ebe7a5b5d0b300ddfdaf56b57b3432d69a03674b8"
+      },
+      "materials/local-continuous-uq-audit.json": {
+        "bytes": 30761,
+        "sha256": "sha256:2ac5893307dc89baca836d0ad5758c21e41c6b64f1cd1be2912674fa70ffab02"
+      },
+      "materials/local-continuous-uq.json": {
+        "bytes": 57556,
+        "sha256": "sha256:2098c100ce7b2ffe1ebea4e73f876e0bc7af800b541e5dd153cfb66066db6899"
+      },
+      "materials/local-implementation.json": {
+        "bytes": 3091,
+        "sha256": "sha256:439cb1bc816989da1a3623b4a3afd43ba574c92baa77cc7f480e27a59226dbd7"
+      },
+      "materials/local-negative-fixture.json": {
+        "bytes": 3354,
+        "sha256": "sha256:30a384ded210daad88a6d7dc904597e9f591046fb7e51fc0845e071f76153430"
+      },
+      "materials/local-negative-replay.json": {
+        "bytes": 4491,
+        "sha256": "sha256:9e521e0846666c79a61098efd68317f1b5a7ff29a7bca13fb55084fc27e55908"
+      },
+      "materials/local-positive-fixture.json": {
+        "bytes": 6557,
+        "sha256": "sha256:21ee989e081b15714e6dbf68fdce259f28d7244a42298b360847b5a93113bb34"
+      },
+      "materials/local-positive-replay.json": {
+        "bytes": 27761,
+        "sha256": "sha256:81d94ba59b4bb1cac6e60a757c7b2621200718d65751033d5dd726faca6a11ba"
+      },
+      "materials/local-readiness.json": {
+        "bytes": 14640,
+        "sha256": "sha256:85e5c78163485d453cd35feaaf26dea12c56aa7d3936e38f260c508e47b5b6db"
+      },
+      "materials/local-scope.json": {
+        "bytes": 5882,
+        "sha256": "sha256:cb0680bf97861774b7fcbd65be249f0a16c346a93c2911a873f98a4623b2bf7e"
+      },
+      "materials/w41-handoff.json": {
+        "bytes": 17902,
+        "sha256": "sha256:f6a6773b57a58c6f450dc59c4770ce36b08b66c2013cfff865a7459d8b6a3f8a"
+      },
+      "materials/w41-imports.json": {
+        "bytes": 2073162,
+        "sha256": "sha256:7f53e1fae7598af76b84eecd6542b4500b251823b705cc046a59ec8116b48f91"
+      },
+      "materials/w44-handoff.json": {
+        "bytes": 613542,
+        "sha256": "sha256:c7e2c0486df993255df06be1cde5bb9ac05cee4192f739dad669eed949774388"
+      },
+      "materials/w44-imports.json": {
+        "bytes": 2655159,
+        "sha256": "sha256:f38b1a46c4f70884714416bbcb92dab5a43cf204b93c8bfac5f2eed8f5ca7daf"
+      },
+      "output/ContinuousBoundedIID.olean": {
+        "bytes": 142136,
+        "sha256": "sha256:d87bf07d6e5fb4e3b440f0ba0cfbf78b48ef6d487a951f6f9931d79781ba2bb8"
+      },
+      "output/ContinuousProofOrigins.lean": {
+        "bytes": 1250,
+        "sha256": "sha256:988abcccfa68b73479bf4de82d28f953845f9dab359e4d7194a17684dbca3886"
+      },
+      "output/ContinuousProofOrigins.olean": {
+        "bytes": 190728,
+        "sha256": "sha256:4253ed5de0e9d5e482eda5146147342f63bb89e47751ff71c9b27d4c3dea27a6"
+      },
+      "output/ContinuousUQ.olean": {
+        "bytes": 626632,
+        "sha256": "sha256:18b52f83f3e1808f754fd6b450ae794e0a8bead77573ac129540c4faaddfd7ba"
+      },
+      "output/ContinuousUQFinalAudit.lean": {
+        "bytes": 2189,
+        "sha256": "sha256:5f50687d138e47cd1abd4ea9184114dbd2dacf644b826402d8897a48a1d53b36"
+      },
+      "output/ContinuousUQFinalAudit.olean": {
+        "bytes": 38000,
+        "sha256": "sha256:6c66ba921c1423ba2133d5af9a06535fe6eb4af7b02076385cfc8fbd78eff3fd"
+      },
+      "output/ContinuousUQRequestMismatch.olean": {
+        "bytes": 79040,
+        "sha256": "sha256:d57fe487ae2965107a96a9a1f8b8f9ce33656fa175875630a8004406e408a288"
+      },
+      "output/GeoLean.UQ.PosteriorSource.log": {
+        "bytes": 707,
+        "sha256": "sha256:e3a7072a3c53ea9fe0fe86bf873cabbf2c2996b1425e23270196f1ff393f72d0"
+      },
+      "output/GeoLean.UQ.PosteriorSource.olean": {
+        "bytes": 1580376,
+        "sha256": "sha256:0e85b8adf2b8cefef632f36cb1ce0c6f404957c093836974ea56151a299c1fc6"
+      },
+      "output/PartitionedDual.olean": {
+        "bytes": 159144,
+        "sha256": "sha256:3d6a54aa0a1ae4aa1ca107298fd59a90dedf02f634b67302ea19b887ea09dc6f"
+      },
+      "output/PartitionedDualControls.olean": {
+        "bytes": 116872,
+        "sha256": "sha256:6e5f02eea6a573cb8dadbd0aca82e0245e5c5ec7d12cf17785f03c70606b2832"
+      },
+      "output/SolverRequestedOriginalSolution.olean": {
+        "bytes": 226192,
+        "sha256": "sha256:21aedd0d249b0e6aaeb92f9551bca8c2844d1b2d4e2413f70b37ac3017e4efec"
+      },
+      "output/controls.log": {
+        "bytes": 149,
+        "sha256": "sha256:d4b4f2028c8065f1328a3db4332205579a3660a25257948b0d357bb201728e7b"
+      },
+      "output/imports.json": {
+        "bytes": 2644263,
+        "sha256": "sha256:5f8fc21d62339196954d32850c023cf4f91d9968b13ed2cba6c78e2793b6c994"
+      },
+      "output/imports.log": {
+        "bytes": 1018543,
+        "sha256": "sha256:8c26cd6d7bbc1a6a74c6fab86857f3a384df3c4b63c9ac5eed924dd155f437f7"
+      },
+      "output/named.log": {
+        "bytes": 9408,
+        "sha256": "sha256:e5802c0b79d60c3604ba7e3583c4b994f4f510acaef459d1984add2be0f214bb"
+      },
+      "output/negative.log": {
+        "bytes": 417,
+        "sha256": "sha256:b905a6fbd121c5326bd80ccf13f5cbd4d02c17dcbe3af461808bddfb450457d9"
+      },
+      "output/network.txt": {
+        "bytes": 341,
+        "sha256": "sha256:2b305bf0cb397e7a2cd44447cbae74ae391b90c35e1eb8315c25fea8dd78608a"
+      },
+      "output/partition.log": {
+        "bytes": 229,
+        "sha256": "sha256:e07cc912d24416603cfec792301a964d47742f38a7539907c340c5b1c2f26383"
+      },
+      "output/positive.log": {
+        "bytes": 1220,
+        "sha256": "sha256:056f5b29eeecad9ce0f3264fba2f4dce32197717f4cbc63460716d6b56a6c2a4"
+      },
+      "output/receipt.json": {
+        "bytes": 36617,
+        "sha256": "sha256:ae753800d5586a2e81314f87512d649a12f7781809df53b872955857771d3e25"
+      },
+      "output/risk.log": {
+        "bytes": 144,
+        "sha256": "sha256:1d7f5696bfa59a51fb37494b3947527285f3be063cf2c48741c165cd038acf2a"
+      },
+      "output/solver.log": {
+        "bytes": 430,
+        "sha256": "sha256:3a1e81cd476b840befae14281f0b1d5f8676c508d7bbc0e7eed0965044980c99"
+      },
+      "replay.py": {
+        "bytes": 11884,
+        "sha256": "sha256:873889770110a8f061622c98cdf8c5e0b76d56f93cec54defc50257dc94fea72"
+      },
+      "source/lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "source/lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "source/lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      },
+      "source/lean/GeoLean/General/SolverCertificates.lean": {
+        "bytes": 9143,
+        "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+      },
+      "source/lean/GeoLean/General/SolverReplay.lean": {
+        "bytes": 11720,
+        "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+      },
+      "source/lean/GeoLean/Statistics/BoundedIIDSource.lean": {
+        "bytes": 7715,
+        "sha256": "sha256:ec42bb0fc3f6960b75a9ee7451e4fab6ea728f331128d8f5c5258dc21d4d9f41"
+      },
+      "source/lean/GeoLean/Statistics/ContinuousBoundedIID.lean": {
+        "bytes": 3067,
+        "sha256": "sha256:1ce1913473820772471466b95d3330cf75c741ea67fb2da7a76a1a1a7c727042"
+      },
+      "source/lean/GeoLean/UQ/PartitionedDualBound.lean": {
+        "bytes": 7149,
+        "sha256": "sha256:584693b880e599e43ce7b8d45a24b032b2e94048b679e2a5e55a29caad8b4138"
+      },
+      "source/lean/GeoLean/UQ/PartitionedDualDomain.lean": {
+        "bytes": 4968,
+        "sha256": "sha256:efa4a04675bfb67726ec8bb5fa5dcfb9889330ebc6f8deaff56a1a816223f453"
+      },
+      "source/lean/GeoLean/UQ/PartitionedDualGuard.lean": {
+        "bytes": 3278,
+        "sha256": "sha256:1ae466e784dd4255d0f8d9c771911f868942389f24a344edc9ab0b0fa385cde3"
+      },
+      "source/lean/GeoLean/UQ/PartitionedDualIntegrable.lean": {
+        "bytes": 5174,
+        "sha256": "sha256:2898b19312ef9b67da5607643696a4587f8164224dc393f2e59dc4d4cf3eed69"
+      },
+      "source/lean/GeoLean/UQ/PartitionedDualSource.lean": {
+        "bytes": 14050,
+        "sha256": "sha256:84f801902926440cd4a9da7be27f186d3154518cde1710526ec3f60e231866d5"
+      },
+      "source/lean/GeoLean/UQ/PartitionedDualWitness.lean": {
+        "bytes": 9294,
+        "sha256": "sha256:129bffab9a2a613b3c40413d077038898c9d9d05c6808256816041c1fd3c6eb0"
+      },
+      "source/lean/GeoLean/UQ/PosteriorSource.lean": {
+        "bytes": 26187,
+        "sha256": "sha256:471bb51fa27ecf7e9cd424cfc4fd1b0c2a900e14107c3a8ea39646998f5d9a12"
+      },
+      "source/lean/GeoLean/UQ/RobustSource.lean": {
+        "bytes": 26773,
+        "sha256": "sha256:0bcc757b93e2c4c0d6935c6127eff7e6f11cb4b00d0abdfec07c9f26f524f692"
+      },
+      "source/lean/GeoLean/UQ/Transport.lean": {
+        "bytes": 15476,
+        "sha256": "sha256:dd2059eeef4ea56e077b691fe7b96c57116e192eee240d87c2e791facd0edee5"
+      },
+      "source/tests/fixtures/continuous_uq/input-law.json": {
+        "bytes": 253,
+        "sha256": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"
+      },
+      "source/tests/fixtures/continuous_uq/likelihood.json": {
+        "bytes": 499,
+        "sha256": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90"
+      },
+      "source/tests/fixtures/continuous_uq/posterior-narrowed-request.json": {
+        "bytes": 302,
+        "sha256": "sha256:3edf9072517b21d6e8c115eb98bfd11be0c7c08d453ace5cc3de22f4995232b9"
+      },
+      "source/tests/fixtures/continuous_uq/posterior-request.json": {
+        "bytes": 300,
+        "sha256": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72"
+      },
+      "source/tests/fixtures/continuous_uq/posterior-source.json": {
+        "bytes": 1463,
+        "sha256": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+      },
+      "source/tests/fixtures/partitioned_dual/attained/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:505e69e71c5bd9bebd076d1d1c9d89783085c275af1a3ffbcabda2b9c0ef9114"
+      },
+      "source/tests/fixtures/partitioned_dual/attained/model.json": {
+        "bytes": 602,
+        "sha256": "sha256:102058e8421153af6f85a0f866032bf62366a1f3e429b95720699f75adb0b79d"
+      },
+      "source/tests/fixtures/partitioned_dual/attained/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:2f8ffeaf43cedfd901cfbe544b3a1c73ca71c5984b1da68e233aeea80d122241"
+      },
+      "source/tests/fixtures/partitioned_dual/attained/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:bd9fb121ec35d50009e90012342c97e4e533e8df19ed14f4bc045a79ed919305"
+      },
+      "source/tests/fixtures/partitioned_dual/attained/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:271f60d13e0edd9a4ea70d9752d71a7218f214f38c1369b9a330828019113fc8"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/changed-law-domain/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:dd47bbad9bcd53b22535d76f6c35195fc604db1fb7859656e5c193e84f8e7498"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/changed-law-domain/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:0a4be6eeceb886a452597751ea838c815681bdb76c47c63b05203cb01e59d8ad"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/changed-law-domain/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:1499ccf552773b74122916a87e4e0ed15ae8f7d2873da3ce27b413ec74285e0f"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/changed-law-domain/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:a02f57d68b9e54e57288332dd79b0ab5d91a03bb21138ca503acba2ee69cb405"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/disagreeing-seam/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:f957e82ca461c7676c318b7bd3d556185252f20538501ebd307a7230a97a0c76"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/disagreeing-seam/model.json": {
+        "bytes": 602,
+        "sha256": "sha256:92fba72f2bdcb06b5530e1d5ad3e64338c51b747ac9156d600d09c239faaf7dd"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/disagreeing-seam/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:cc2b6902af68bc44b11fe07296906f4ad2c0e6ce32bffba5d04e16f64a153a0f"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/disagreeing-seam/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:88f82547572a6c73f6fd4b47ff7cd44313195ca17a3fbcd7c6463753b02376ec"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/disagreeing-seam/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:2330cf32e9781e34c751151bbd2a4d32f3e79e2aaa397fc416ba24759b3117c4"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/duplicate-atom-source/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:d293aab5d636fbd4552dd179741a3b20450d441c6ee8f9380da1898b6129f05b"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/duplicate-atom-source/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:4903b59e2b51d1bf62066338bec49383c90bea1cca975942a279cec258c0b56c"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/duplicate-atom-source/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:c60fbca1042656be626f80dd35f810b0e949680fb97750598503cc9f46b5fae7"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/excess-attainment-gap/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:6f1f0af7b6400408ce5b344774010b76195d730d1a5eca1a3f0c2ec22e6fa5bc"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/excess-attainment-gap/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:401e098ad272029ece77a668bc91b2d0582d7d2713faa386c86b025926d1a36a"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/excess-attainment-gap/witness.json": {
+        "bytes": 551,
+        "sha256": "sha256:34bc6c4434ab3541984f12190ba3e9a123ba96da07285c0b04425f02888c8ae5"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/excess-expanded-bound/report.json": {
+        "bytes": 740,
+        "sha256": "sha256:d21cf9d5ca57560cb1fafb4686540b97729f67246af44fd73fbf77d9071e4b8c"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/fabricated-gap/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:4fac8c393596a349d34ffbd542e1f15bf80633dad645635e0d989e5627d87ffa"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/fabricated-gap/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:2164bea54b2d20b1630e07c0ad06ba201bd2a09c4317ca07eb147c293467d2ea"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/fabricated-gap/witness.json": {
+        "bytes": 551,
+        "sha256": "sha256:58a01076440baa9ba8fb53e2f80804d8c137720242a3836d98254b5eb0c92394"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/finite-table-in-place-of-law/law.json": {
+        "bytes": 294,
+        "sha256": "sha256:99032309f4e7c59bf811c6620fa604243362c1e28708394aafe230d8064f4e69"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/finite-table-in-place-of-law/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:694bac1bf205e808e42e48a9d81bc482a403b25a98a03de19140fbc5bd089485"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/finite-table-in-place-of-law/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:47590ef777e8223a20c32a77caaa9fcea4b76630232d66160a8fa0a15e8749ec"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/finite-table-in-place-of-law/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:7d63d2a715a6a09c7fd567a9a0ad3a4be5630c68dc4be66a2d67db17c06a68c4"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/foreign-witness-law/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:dc8fbd946fde7910b965e112e18149739fdeb954824193ac531e60d0593d2758"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/foreign-witness-law/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:a18a1ad9b5565298fab79020fd80c0b52eafb9c7e1803fdc464a9e91d69ad05e"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/foreign-witness-law/witness.json": {
+        "bytes": 806,
+        "sha256": "sha256:65e845a8425be32a2615466685a462596420bb6b71fd76587e0b8ee83a0a25bb"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/gap-in-cover/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:15c57a68116fac111b9c4103b0c0545cafd0efd1a0793bf2bc8b40a0a0a55c6b"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/gap-in-cover/model.json": {
+        "bytes": 602,
+        "sha256": "sha256:426e70523e75474f08cb9f551e0ba64ecb93e27f4efce51d76e54b673b184528"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/gap-in-cover/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:39d3393222a7035fa48944b4846acdc5a5658035c7a7cc6422a44bfb7cd416e6"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/gap-in-cover/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:6ee0206d76c4a2be6cad322da916e0c398545e5d62a59554e1d995eed28718d7"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/gap-in-cover/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:0d293040405488229b717e17f85f28b689cbb6ae4147a2222d7b305ef35eb6a3"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/interior-dual-violation/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:5e37bf5113750047efe8184ba43db2b9e99609bef8478795c60540af66096154"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/interior-dual-violation/model.json": {
+        "bytes": 421,
+        "sha256": "sha256:36cac6cb5c3bd72e962a453f3f549a383b1ef38231c63260015012692b33caf6"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/interior-dual-violation/report.json": {
+        "bytes": 739,
+        "sha256": "sha256:1fab583657abe937e41246f9d8bcb02273fc075d67ec711e0503e5b1687423a1"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/interior-dual-violation/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:dba60b5f4522e09b9b8c76545636f7163d9f521a9ab566e391be7e69e14acc36"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/interior-dual-violation/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:e2facac3bfbe4617d36474a20a0f9b078acbe06cd0be3fe6a88f5dbeff4fba08"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/invalid-atom-type/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:05e4ce168e98a22b46829cd348d339355b4f7b9f79cd39a2798e64d36b5b251a"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/invalid-atom-type/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:8c7094ea58ac6731aff54e63daf4d3c727b5bc043ba782a24c351648dac1f3b0"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/invalid-atom-type/witness.json": {
+        "bytes": 803,
+        "sha256": "sha256:5fb136d83c09ff6a0c44efdd86f49e8308c34edc04244ea6c18616f09777be48"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/missing-profile/request.json": {
+        "bytes": 515,
+        "sha256": "sha256:050a869c7949c74c69ec60b010b640efee886fcf96791f8245b94c9a0499ec44"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/negative-numerical-radius/report.json": {
+        "bytes": 743,
+        "sha256": "sha256:4dee195407fca0543de3ba8fe5cd45bf1473a6eeb4ca4152fcadc6534c33a6fe"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/negative-weight/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:cf2dd457d9f98d4f70f8e9be123ed1f4c767600a4e545b6fa8723b5beef023d6"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/negative-weight/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:bb6ac61d4c7691c9d0378c98928b12855e49ce3c520d2030ec129775880043df"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/negative-weight/witness.json": {
+        "bytes": 808,
+        "sha256": "sha256:6f4e321defcd42839e547a3ef2aea7f249b94b0a7c8c8d40fb2a2d6fd544f71e"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/omitted-numeric-expansion/report.json": {
+        "bytes": 740,
+        "sha256": "sha256:7140fb0fa22810e75c1175044f5824e9fe7ba08db822dabac54d765d28c572b6"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/overlap-in-cover/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:de6edddd8b32888d893171b95cd08df8ee4746e63a10108e09cd7ce008aef0a8"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/overlap-in-cover/model.json": {
+        "bytes": 602,
+        "sha256": "sha256:c95865bdfb507bab11e3ef1ba23e1e6b781203d40e4f1649dba959716d627186"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/overlap-in-cover/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:f929c8c910fbb047449d110e9d952cae9a4d50b79bca663fbe8c1f604013b0ea"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/overlap-in-cover/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:2f0510893b54520cfff568ac9652c88da76139d2e7665f255aeb98a7716c1daa"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/overlap-in-cover/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:a7066f10715061acf9cc9560c5846ab2e306035b9978fd4da57f042b36914fd6"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/removed-second-cell/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:7e9bb90bda8eb1ec166beedd77bc40900f797b78346defbd53469ee395c40a72"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/removed-second-cell/model.json": {
+        "bytes": 421,
+        "sha256": "sha256:2bdeb2b6ba7330eb479ed94220767b42beace2eeba32b56aef785f74e41688ce"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/removed-second-cell/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:260d67ef60e3fb251e5f31b4d19fa8a191b2962b783f29e5a2dcdc9bf9f86a56"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/removed-second-cell/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:102e6c099d94b775c0dd336af100835c08450214e0f583fd3a39a6a1857b68b0"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/removed-second-cell/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:359eab1f670de3b4ba88a4f40151b43bf0dbed4fc28c9251c3c5e4e4e890f7ad"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/reported-zero-gap-for-seam/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:72105320ff2881c5db8cad0cacf55530ed313fd8aa9bfe743e8f05dc754797ba"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/reported-zero-gap-for-seam/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:a3fca091c208f0e04f96df0a09825b92ad3dd8c41025e3cbf520ff4a3ff0f17e"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/reported-zero-gap-for-seam/witness.json": {
+        "bytes": 551,
+        "sha256": "sha256:34bc6c4434ab3541984f12190ba3e9a123ba96da07285c0b04425f02888c8ae5"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/retargeted-report/report.json": {
+        "bytes": 740,
+        "sha256": "sha256:ce80ba04e86265dbc850435f6c41e9de9a89ef6ef6c7843577940c001689996b"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/reused-cell-source/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:0412c778040fcff45c1f2e97e2a05b6fb1cd73fe2f8f36e2d9df4a557122bfb3"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/reused-cell-source/model.json": {
+        "bytes": 602,
+        "sha256": "sha256:87bc0be41dd928cc35afc58bfc6379c55b1268a141f51cba5f40bd08b9a7d424"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/reused-cell-source/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:39e052f408958fb8adb86c86e7d723ca91bf2e67b5be84b837a108821a1627de"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/reused-cell-source/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:03ab50c18e57bd4a71e596de797617d7509f4e65bef1c064f1ca2e6631b8d649"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/reused-cell-source/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:eacc678c732be4a4783092c8091a0ea1037a59aaad3477e44499dabb6daac67c"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/stale-model-candidate/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:dce71b04ea9e0549f79cc175378784eda7cbaef12abdf4061c8e18d3e904c01f"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/stale-model-candidate/model.json": {
+        "bytes": 602,
+        "sha256": "sha256:1488fc945a58a925fa1554c5b2af7031208e6c618de673d31a467e4cf53708aa"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/stale-model-candidate/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:8e9e867bb73089376d47295a8422d7cc2954f7794cba74d813fe3d0020998109"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/stale-model-candidate/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:9f4a718efc357764aeac80b2aa40cef5574adc800270a171a3898a4fbbacae18"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/stale-model-candidate/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:bea97ce15e009d0b5959cc8ce817c1c0c0897cf336842c1414ba1a53850f046f"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/support-outside-domain/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:652c094f216c6ac96a5771db457ed0f8cba2b9c53dd220cf0fbdd40cc6d3f104"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/support-outside-domain/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:511b7be06e55cf9389560b72cf07cdc1d49adf50dcadd8962e93fd68e0ce0925"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/support-outside-domain/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:6f4d8c97f88d92ec81464c7ec1a89d0d0d8fa2e0d6dd6d45a552f8445045fa1c"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/swapped-cells/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:c0ac2f251ca1ec8e6b5c8f0cc7bca14af9c58a0b60fad71c78baedb39dec21f1"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/swapped-cells/model.json": {
+        "bytes": 602,
+        "sha256": "sha256:0b626d76183a7c02e92a555d87c3e5969bb306b50594d1a0197d4aebf0f5afd5"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/swapped-cells/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:91964feea32431269b23a93406053e6281c1edc798c16e54938497aa1c16d42d"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/swapped-cells/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:bb532d55df7f9e1f95b55450c954afa3bcbd297d8d1e0ac757a434865b70dd40"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/swapped-cells/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:aa25a73ec87798a6fece265d5b2aada62c32eb2c9c84397553826595f87172bb"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/unrecognized-model-field/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:9c2ac28deadc2928a5366fe2ed9cdf6f63342d73f8416f94b5b2cf59bae517be"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/unrecognized-model-field/model.json": {
+        "bytes": 622,
+        "sha256": "sha256:0f922c43f2681425af297a0e74eba28add68014c3ee9be31e80f06c5f09a4294"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/unrecognized-model-field/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:60d5b26fa15653b66b8a7dace9e026b103d9057fa393589bda6f703719dc87ab"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/unrecognized-model-field/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:4003067030b3c58ff65c4bd0f0028a1e1e1d05bc907c1dbb9ec9c95b92cb6362"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/unrecognized-model-field/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:a1fa0cf8572bfb9d0b3ddb15e10fd11dd82801ce748934f8fc1dab926f149c9d"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/unrecognized-report-field/report.json": {
+        "bytes": 760,
+        "sha256": "sha256:c1ae457785551234bd5c4260a7103b28c46400b687d249ac16b535f5a1c2178b"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-atom-value/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:f658c5f942b8e03295ab69fae2022a81f09b83dd3c5a27e1ac23792d752230af"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-atom-value/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:f8900e6c920da59243a6a4a9bb91f90c31bf8ec0b4295cff2787c8a8f52f9cb5"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-atom-value/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:5d2beb575a929dd935eb9a3a7ae32a1458096d503c408e73c2edd127476aab2b"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-fixed-moment/law.json": {
+        "bytes": 315,
+        "sha256": "sha256:a506a3ab5f991dd121c26034f97631833bac0dfad3ad8ae2fd35b06fc3265e63"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-fixed-moment/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:df24f150ec087979878fd5a51b21ffb5f03ee4d27ec4843c660b8ef0221a414f"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-fixed-moment/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:a4491fe00fbdc609e07cf4bcb4f0050055095355965de487207da431f18420fc"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-fixed-moment/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:d57c4f01a2da663f7c423c70710a210522d994daab1da4292ff52d795524e464"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-seam-cell/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:84d59da49ade2a793266bacb7e8e2aeaf1fa06b39d4e948e9e18508168722707"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-seam-cell/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:209a8add78524ffdb1b1205202355984c1b742224375ddd93c99f81a34da92a1"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-seam-cell/witness.json": {
+        "bytes": 551,
+        "sha256": "sha256:c577e49c1fee3a20f4cde7aa3d98ab26a433bfc8aa704767aead5da76595b4bf"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-weight-total/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:5cb1a77089142f4821b05d5aadabe747d4928c622a51855378e021ede38d1300"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-weight-total/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:e6c2c53e89675c1503c33430c54debc4b2b87d11e2c4e7d50a2ee3430dcf3100"
+      },
+      "source/tests/fixtures/partitioned_dual/controls/wrong-weight-total/witness.json": {
+        "bytes": 807,
+        "sha256": "sha256:75e3588fde72df5869ef565fae6b8d8f3e7ec32a7a8257fdfb44d8a3553c62ac"
+      },
+      "source/tests/fixtures/partitioned_dual/feasible/report.json": {
+        "bytes": 742,
+        "sha256": "sha256:d54cfbb27602de9bef816f15504faf9b98c1d66928b0bb1f74f190a5c96dafbe"
+      },
+      "source/tests/fixtures/partitioned_dual/feasible/request.json": {
+        "bytes": 551,
+        "sha256": "sha256:a3fca091c208f0e04f96df0a09825b92ad3dd8c41025e3cbf520ff4a3ff0f17e"
+      },
+      "source/tests/fixtures/partitioned_dual/feasible/witness.json": {
+        "bytes": 551,
+        "sha256": "sha256:34bc6c4434ab3541984f12190ba3e9a123ba96da07285c0b04425f02888c8ae5"
+      },
+      "source/tests/fixtures/partitioned_dual/original/atom-lower.json": {
+        "bytes": 148,
+        "sha256": "sha256:c1583b23a13ca8fd1c47391ec09c32be9af8d31694c00bd70aa42b0ed8f9d629"
+      },
+      "source/tests/fixtures/partitioned_dual/original/atom-seam.json": {
+        "bytes": 148,
+        "sha256": "sha256:c969a35476c79428d404d05af634677b4f1189f3e401a4b34665d00f7ecf5bc1"
+      },
+      "source/tests/fixtures/partitioned_dual/original/atom-upper.json": {
+        "bytes": 148,
+        "sha256": "sha256:8c28ca6d7a50f92c9652a28cbad6ef3ae871dac31e1b31d14c330d9b0cb16f55"
+      },
+      "source/tests/fixtures/partitioned_dual/original/atom-vertex-control-lower.json": {
+        "bytes": 148,
+        "sha256": "sha256:44e03379875f2b9a4a33248c4556ae32ca6be4ec47973926159e0b630910ec26"
+      },
+      "source/tests/fixtures/partitioned_dual/original/atom-vertex-control-upper.json": {
+        "bytes": 148,
+        "sha256": "sha256:32bd319a3b7293a84234e2b4f833f51703a5dfe4402a2462b072f1682e73e11b"
+      },
+      "source/tests/fixtures/partitioned_dual/original/candidate.json": {
+        "bytes": 97,
+        "sha256": "sha256:94530665aaa9bdf619fae07e52e8c8cf1e815a704097e52c86b601655db0c59e"
+      },
+      "source/tests/fixtures/partitioned_dual/original/cell-left.json": {
+        "bytes": 74,
+        "sha256": "sha256:fde16e36c6b630f793380b45d59b1fbda926c4811a34e13975802bcd8cf1e48a"
+      },
+      "source/tests/fixtures/partitioned_dual/original/cell-right.json": {
+        "bytes": 74,
+        "sha256": "sha256:66b1fba01eb610c419cbc530b23257bc656bc430b55bb755a36d75feb50911d1"
+      },
+      "source/tests/fixtures/partitioned_dual/original/cell-vertex-control.json": {
+        "bytes": 74,
+        "sha256": "sha256:aaa0da7ba11d32f1b7ec7e55c4032572be00279462a2e8fd5f7b979c312b4177"
+      },
+      "source/tests/fixtures/proof_program_replay/mean-request.json": {
+        "bytes": 219,
+        "sha256": "sha256:bf6c7ffef6ab0c6f3ed3a3aaba3f8a9196f5d5a8428878f539fde65f5e65dd45"
+      },
+      "source/tests/fixtures/proof_program_replay/mean-source.json": {
+        "bytes": 382,
+        "sha256": "sha256:f3bfb2263083d0546c1da707259edaf48ef8c1fe70f18203cbc54ba3d857d8d0"
+      },
+      "source/tests/fixtures/solver_replay/dominance-packet.json": {
+        "bytes": 1308,
+        "sha256": "sha256:65ef93f035405144da26cd60a05d6153f372cd1027bb831b30467aff77d7d7e9"
+      },
+      "source/tests/fixtures/solver_replay/dominance-request.json": {
+        "bytes": 268,
+        "sha256": "sha256:258ad888a1253215de373f08d2a269bd71dd1e509d581d8913a7d7050b74da31"
+      },
+      "source/tests/lean/accept/ContinuousBoundedIID.lean": {
+        "bytes": 4254,
+        "sha256": "sha256:826074060cf1a8573f1526abefa528b129560f0e0c8ce9e65e1e967902f321f0"
+      },
+      "source/tests/lean/accept/ContinuousUQ.lean": {
+        "bytes": 20837,
+        "sha256": "sha256:8ff5c9174e8363dc075d6bdfb4b67913f58119ec5cd3a61a7508f18d1555158c"
+      },
+      "source/tests/lean/accept/ContinuousUQRequestMismatch.lean": {
+        "bytes": 1801,
+        "sha256": "sha256:16522c73f7622d2badb6542887e05ecdebc471bc1d1d729ebdc2856865b83a2c"
+      },
+      "source/tests/lean/accept/PartitionedDual.lean": {
+        "bytes": 4204,
+        "sha256": "sha256:d96f2004d611cbf714f459012e49c8895937d5c02c5a4eb9fdde603744e60976"
+      },
+      "source/tests/lean/accept/PartitionedDualControls.lean": {
+        "bytes": 24997,
+        "sha256": "sha256:ff730a0da0a42ad3a8c3bc73693737b8bdc15106e31800597a9ec021f303b1e9"
+      },
+      "source/tests/lean/accept/SolverRequestedOriginalSolution.lean": {
+        "bytes": 5222,
+        "sha256": "sha256:87589013a3390a0e24eab2cd0612ad69720b89fc18db849f20d1f9f74418ab0b"
+      }
+    }
+  },
+  "status": "published_scoped_linux",
+  "task": "GL-W45-A02-HANDOFF"
+}
