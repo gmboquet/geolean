@@ -1,0 +1,77 @@
+{
+  "argv": [
+    "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "/dev/shm/geolean-inverse-fitted-original.XcWqcO/InverseReportVerified.olean",
+    "/dev/shm/geolean-inverse-fitted-original.XcWqcO/InverseReportVerified.lean"
+  ],
+  "audits": {
+    "SharedAgeCandidateInput.documentEq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "SharedAgeCandidateInput.reportOriginalBytes": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "SharedAgeCandidateInput.reportOriginalLimits": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "compiler_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+  "log_sha256": "sha256:1ecf6860caa39f9e1c78f3f581a0cf69b8024348dd1f5e6d0f4dd8d44d0d7c2e",
+  "methods": {
+    "GeoLean.Wire.DocumentAssembly": {
+      "argv": [
+        "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "/dev/shm/geolean-inverse-fitted-original.XcWqcO/owned/GeoLean/Wire/DocumentAssembly.olean",
+        "/dev/shm/geolean-inverse-fitted-original.XcWqcO/lean/GeoLean/Wire/DocumentAssembly.lean"
+      ],
+      "log_sha256": "sha256:92ef1718dea6f2b304fbd698e1d38825a93381951f442975cbd66964cb11daf5",
+      "object_sha256": "sha256:a66c63ef4fe741c9262f45a99ae788e4ac2a2b1d06d18ea110c5c0feb03acfb0",
+      "source_sha256": "sha256:e82c44cb74f0591f2461fc10b57af13b74483c7a91465d1058cc32961e0497da",
+      "wall_nanoseconds": 281188834
+    },
+    "GeoLean.Wire.DocumentLimits": {
+      "argv": [
+        "/var/tmp/geolean-current-environment.4E5bdt0M/candidate-export/data/toolchain/bin/lean",
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-o",
+        "/dev/shm/geolean-inverse-fitted-original.XcWqcO/owned/GeoLean/Wire/DocumentLimits.olean",
+        "/dev/shm/geolean-inverse-fitted-original.XcWqcO/lean/GeoLean/Wire/DocumentLimits.lean"
+      ],
+      "log_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object_sha256": "sha256:e1ffb888bae1ccea2cb2cfe883b2b0a918e0a1027fee1cff24935fc7ac2c2132",
+      "source_sha256": "sha256:9b3d7ee447781e4cabb132993e2387ea39daed7be176883a515dc8423f802a22",
+      "wall_nanoseconds": 212413392
+    }
+  },
+  "object_sha256": "sha256:48eecc42ad904ffd7e8543ea95fb7e81cb1fda190b847f7c22792ddc58a309fd",
+  "proof_environment": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+  "source_sha256": "sha256:b5cc75cab1aa55e1c03f5093689374a10e3bec78a632a9aa1cc40e0b50494925",
+  "verified_originals_module_sha256": "sha256:9c0c8a6a0eca1f3606ef183da02ecefc3c11d169601264373f0c132bac75b924",
+  "wall_nanoseconds": 30725567833
+}

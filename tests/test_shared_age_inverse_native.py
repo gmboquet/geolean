@@ -316,6 +316,22 @@ def test_paired_forward_uses_the_same_four_originals(forward_pair):
     assert {role: measured[role] for role in paired} == paired
 
 
+def test_observed_interface_uses_same_paired_candidate_without_asserting_admission(forward_pair):
+    closed_source, closed_measurements = render_shared_study(forward_pair)
+    (path, _, request_sha256), request_path, forward_path, _ = forward_pair
+    source, observer, measured = shared_age_inverse_native.render_observed_candidate(
+        path, raw_digest(path.read_bytes()), request_sha256, budget=Budget(),
+        proof_request=request_path, forward_inventory=forward_path,
+        expected_forward_inventory=raw_digest(forward_path.read_bytes()),
+    )
+    assert measured == closed_measurements
+    assert source.split("theorem certified", 1)[0] == closed_source.split("theorem accepted", 1)[0]
+    assert "theorem certified (accepted : result.isSome = true)" in source
+    assert "#print axioms accepted" not in source
+    assert "import InverseCandidateObserved" in observer
+    assert 'unless SharedAgeCandidateInput.result.isSome do' in observer
+
+
 def test_paired_replay_records_the_exact_forward_selection(forward_pair, monkeypatch):
     (path, inventory, request_sha256), request_path, forward_path, forward = forward_pair
     raw, forward_raw = canonical(inventory), canonical(forward)
