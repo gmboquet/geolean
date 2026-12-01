@@ -262,6 +262,12 @@ def ProjectedHistory.refinedBounds {protocol base reg lower upper time name}
   let refined := AffineTerminalEnclosure.Parameter.bounds centers r
   ⟨refined.1, refined.2⟩
 
+def Projection.refinedRows {bits protocol alignment alignmentPin registrationPin base claim}
+    (projection : Projection bits protocol alignment alignmentPin registrationPin base claim)
+    (lower upper : ℚ) : List (String × Box) :=
+  [(projection.firstName, projection.first.refinedBounds lower upper),
+    (projection.secondName, projection.second.refinedBounds lower upper)]
+
 /-- The original candidate's initial conditions, stage schedule and additive
 transfer still supply its trajectory. Both continuum intervals are about the
 same packet and its unique weak solution. -/
