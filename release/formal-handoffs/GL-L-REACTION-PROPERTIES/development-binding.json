@@ -1,0 +1,79 @@
+{
+  "application_boundary": "The audited theorem, observed results and residual premises are scoped to the pinned evidence. The upstream artifacts establish the available formal interfaces on their own inputs. Compatibility of those interfaces on the original application remains to be checked.",
+  "empirical_validation": {
+    "consumers": [
+      "L-REACTION-PROPERTIES-BIND"
+    ],
+    "intake": "GEOLEAN-IN-L-REACTION-PROPERTIES",
+    "required_result": "Reopen the exact registered request, original publication and matching upstream inputs. Select the approved compiler and imports, observe the scoped original and adverse replays, check the exact named declarations and compare the empirical result with the registered criteria. Retain any remaining premises or adverse finding.",
+    "status": "PENDING_ORIGINAL_REPLAY"
+  },
+  "implementation_evidence": {
+    "audit": {
+      "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-audit.json",
+      "revision": "fe75449929dfd827140c86dfa881fac960594d4e",
+      "sha256": "sha256:17e648df3dcc139f1f924a54d9bd0b7e0ce005d158813870e3af29032943144c",
+      "task": "GL-L-REACTION-PROPERTIES-AUDIT"
+    },
+    "fixture_negative": {
+      "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-negative-fixture.json",
+      "revision": "3627987ea549aa631c3074b758a645a895b0abce",
+      "sha256": "sha256:1067935891b6766313c6dc32d743e7ea594678c021652b8428c3569b9c0c34b9",
+      "task": "GL-L-REACTION-PROPERTIES-FIXTURE-NEGATIVE"
+    },
+    "fixture_positive": {
+      "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-positive-fixture.json",
+      "revision": "8d4cff03b479d664758f19fafc21a7c941ceffbb",
+      "sha256": "sha256:d3fdeb0f39e210f861a4153318461c25458a8cf4b30b5730d46913d31ac1ab11",
+      "task": "GL-L-REACTION-PROPERTIES-FIXTURE-POSITIVE"
+    },
+    "replay_negative": {
+      "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-negative-replay.json",
+      "revision": "e7cbd2a4d13bbc322fa8af8f7fe922ef91af5857",
+      "sha256": "sha256:bfc6d0e76224c8c862103bf74075f7d7ddf3fdeeb7dbf5f5cae086c84d156137",
+      "task": "GL-L-REACTION-PROPERTIES-REPLAY-NEGATIVE"
+    },
+    "replay_positive": {
+      "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-positive-replay.json",
+      "revision": "1bf7dda66b3be878d4daf61203e5164de6ffa056",
+      "sha256": "sha256:254060ef896910660cfb797a78f443e5259a1601b885ac819ecdda3ab5cafd17",
+      "task": "GL-L-REACTION-PROPERTIES-REPLAY-POSITIVE"
+    },
+    "scope": {
+      "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-scope.json",
+      "revision": "62b5950f58980d8b55da649f0ddf9429e4999dcd",
+      "sha256": "sha256:8ca1e47da92c26903a5c0acb93b903773a4e25163a14e16e47b6a689d435d592",
+      "task": "GL-L-REACTION-PROPERTIES-SCOPE"
+    }
+  },
+  "interface": {
+    "contract": "scicert-formal-task-handoffs/1",
+    "manifest_sha256": "sha256:c0357f27c36dbfc1c7b9fe09f58fa9844d09a27f54709be7ea340e14f059c33a",
+    "requested_scope": "Prove the source/target support, conservation, error and dependence transfer for this exact link. Thermal/chemical/mineral changes <-> porosity, permeability, strength and flow; stiffness and hysteresis transfer through the coupling contract."
+  },
+  "original_roles_to_replace": {
+    "publications": [
+      "L-REACTION-PROPERTIES-INPUTS"
+    ],
+    "request": "PROOF-REQUEST-L-REACTION-PROPERTIES"
+  },
+  "schema": "geolean-development-formal-task/1",
+  "status": "IMPLEMENTED_WITH_VALIDATION_PLACEHOLDER",
+  "task": "GL-L-REACTION-PROPERTIES-BIND-REQUEST",
+  "upstream_handoffs": {
+    "GL-W43-PIL01": {
+      "path": "release/formal-handoffs/GL-W43-PIL01/linux-two-reservoir-transit-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:0b36d360094760917f1a2df732c786b478640861278c70cebd757a7436299d27",
+      "task": "GL-W43-PIL01-HANDOFF",
+      "task_revision": "640a9f2f7799efec1e9b762a8c577e6428a5c239"
+    },
+    "GL-W44-PIL01": {
+      "path": "release/formal-handoffs/GL-W44-PIL01/linux-pilot-endpoint-risk-handoff.json",
+      "revision": "54fe8f513008dab4e4af80387f14e826be89194a",
+      "sha256": "sha256:0a174ec5c950bf6b36533b314c8e298f82ad91790857ea10e1d4e2856dc7b682",
+      "task": "GL-W44-PIL01-HANDOFF",
+      "task_revision": "da04f804095f7c95fcbc2d4c29ea80efe1ffbf55"
+    }
+  }
+}
