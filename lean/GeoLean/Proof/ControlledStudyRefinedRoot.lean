@@ -37,7 +37,8 @@ structure Checked (interpret : Value → Option RequestProjection) (hash : Hashe
     (handoffs : List Handoff) (witness : Pins)
     (refinement : Refinement study) (forcing : RefinedCoupledStudyCoverage.Selection)
     (forwardPins : E2EForwardPublication.Custody) where
-  root : Requested interpret hash selected originals limits inventory handoffs anchors.protocol inputs
+  root : Requested interpret hash selected originals limits inventory handoffs
+    (hash inputs.statistical.execution) inputs
   ready : Ready refinement forcing inputs.statistical.procedure inputs.identification forwardPins inputs.forward
   law : procedureLaw ready.procedure = some root.request.scope.law
   science : RefinedCoupledStudyCoverage.Checked (statistical := inputs.statistical) ready witness
@@ -50,16 +51,16 @@ inductive Refusal where
   | statistics (reason : StatisticsRefusal)
   | coverageMinimum
 
-/-- First bind the original request and branch files. The prospective original
-and the authenticated statistics then share the same typed execution and
-procedure. The caller authenticates and selects the campaign before opening it. -/
+/-- Bind the request's protocol field to the original execution byte hash.
+The scientific preflight checks the embedded protocol identity on that same
+execution. The caller authenticates and selects the campaign before opening it. -/
 def replay (interpret : Value → Option RequestProjection) (hash : Hasher)
     (selected : Selection) (originals : Originals) (inventory : InventoryWitness)
     (handoffs : List Handoff) (witness : Pins) (refinement : Refinement study)
     (forcing : RefinedCoupledStudyCoverage.Selection) (forwardPins : E2EForwardPublication.Custody) :
     Except Refusal (Checked interpret hash selected originals inventory handoffs witness refinement forcing forwardPins) := do
-  let some root := bindRequest interpret hash selected originals limits inventory handoffs anchors.protocol inputs |
-    throw .root
+  let some root := bindRequest interpret hash selected originals limits inventory handoffs
+    (hash inputs.statistical.execution) inputs | throw .root
   let ready ← (preflight refinement forcing inputs.statistical.procedure inputs.identification
     forwardPins inputs.forward).mapError .preflight
   let .isTrue law := inferInstanceAs (Decidable
@@ -96,7 +97,7 @@ theorem Checked.certified
     Pinned hash originals.rootRequest selected.rootRequest ∧
     (∀ branch, BranchBound hash selected originals checked.root.graph.study branch) ∧
     decodeBytes interpret originals.rootRequest limits = some checked.root.request ∧
-    RequestMatches checked.root.request selected checked.root.graph.study anchors.protocol ∧
+    RequestMatches checked.root.request selected checked.root.graph.study (hash inputs.statistical.execution) ∧
     InputsMatch hash checked.root.request inputs ∧
     procedureLaw checked.ready.procedure = some checked.root.request.scope.law ∧
     (∀ branch, meaning branch (originals.branches branch) (checked.root.graph.study.handoffs branch)) ∧
