@@ -1,0 +1,193 @@
+{
+  "adverse_controls": {
+    "CHART_SUPPORT": "CHART_SUPPORT: fossil_target",
+    "COLD_OCCURRENCE_ROLE": "COLD_OCCURRENCE_ROLE: fossil_target",
+    "OBSERVATION_OPERATOR": "OBSERVATION_OPERATOR: date_target",
+    "RELEASE_ROLE": "RELEASE_ROLE: date_target"
+  },
+  "checked_original_receipts": {
+    "chart": {
+      "bytes": 12609,
+      "sha256": "sha256:dd61e149cf406a0759fb91b4502659bc5d7d39064d035cd74a9db8b2d80f697a"
+    },
+    "clock": {
+      "bytes": 2431,
+      "sha256": "sha256:85a53e857742294c234e1a1a807a7a83252248f8c65b1aa7a341455149a41204"
+    },
+    "cold": {
+      "bytes": 11851,
+      "sha256": "sha256:0f2f54b487787e6b691d622f33f8063501c3bd056fc6af3d15612e1497505cab"
+    },
+    "release": {
+      "bytes": 6324,
+      "sha256": "sha256:6d5424d386c1e8b19b3e855522506f81fb2919b9991f0bdbf8eb370a0f1208b9"
+    }
+  },
+  "completion_credit": false,
+  "formal_application_join": {
+    "environment_manifest_sha256": "sha256:920bb2d432956ea62bb7d2f8c0378b9d5409ce46dd00d2d3ab703ff65fc710c6",
+    "imports": {
+      "imports/GeoLean/OneStrata/R01/OhridReleaseOriginals.olean": "sha256:d743cda97593dc08088b17989ba69246e71d51b7ea2967565a9f09764013a402",
+      "imports/GeoLean/Proof/OneStrataDecimal.olean": "sha256:97692f4582e80817a27445175169bff6ee76253d471ead1a28f55fa9e023680c",
+      "imports/GeoLean/Scientific/ForecastChronology.olean": "sha256:db9e25639588c06d3f0e41d8a9926a957e5c7017f3c1944657397e43852faba4",
+      "imports/LakeOhridChart.olean": "sha256:20a87c1aa094308023e8514236c66ddfba8bc4fed36c8f0c08a2c4a9226fdc2b",
+      "imports/OhridFitReference.olean": "sha256:ba74d8e6ad9b5dd4aa2b8f84f44caaa0028a7684ff9b22ae835a644f9c3d8217",
+      "imports/OhridRelease.olean": "sha256:d0b411d5be32b8d41a9b4bb810bc3b514da26aab28dc7cc076a115dd134f3475",
+      "imports/OhridStudyCustody.olean": "sha256:a8cd2ab1899e78d18362b44444264545a3d41571d00b6afdcff2b85c9cac1576"
+    },
+    "kernel_object_archive": {
+      "bytes": 203221,
+      "sha256": "sha256:84fdbd1bc55dd1bbfe5ec45f129fa7e6a02b5917382fa318cc516162128270aa"
+    },
+    "kernel_object_sha256": "sha256:070d317e5def61cde1bb195cb8264d847b18797669540eb0e2d1a259e350adb1",
+    "named_axioms": {
+      "GeoLean.OneStrata.R01.OhridApplication.fit_and_producer_use_the_same_two_supports": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.OhridApplication.focal_count_charts_use_one_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.OhridApplication.observation_operators_remain_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.OhridRelease.original_date_band_score_order": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.OhridStudyCustody.local_issue_precedes_both_releases": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R01.OhridStudyCustody.target_at_issue_refused": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "platform": "Linux aarch64",
+    "runner": {
+      "bytes": 1293,
+      "sha256": "sha256:9bc839a34e010153e241c7d7f8a07d707e049af709921a1898241c2fcdd70128"
+    },
+    "source": {
+      "bytes": 1915,
+      "sha256": "sha256:ecdd11a672a6c2fcbdf6a77df085599eb52f7651724e398c53dc6c11341f053e"
+    },
+    "transcript": {
+      "bytes": 1528,
+      "sha256": "sha256:a35ac53c3c584970db20b68e4a618a3b808725768a71d7b703ec663a7da53555"
+    }
+  },
+  "format": "geolean-onestrata-ohrid-application-verification/1",
+  "observed": {
+    "common_count_log_score_difference": "0",
+    "date_comparison": "geolean-onestrata-ohrid-date-comparison-result/1",
+    "focal_comparison": "geolean-onestrata-ohrid-focal-count-result/1",
+    "focal_count": 0,
+    "focal_effort": 77,
+    "original_cold_output_matches": true
+  },
+  "original_conditioned_kernel": {
+    "checked_declarations": 14,
+    "environment": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
+    },
+    "objects": {
+      "bytes": 587187,
+      "sha256": "sha256:f6b5e9974b24b86ff0df480e73199ba0619ec1d5fd39a2b717161b64339b48af"
+    },
+    "receipt": {
+      "bytes": 3428,
+      "sha256": "sha256:86f056e81b3654b1cd18e3a1939567b723aa17a40b6d280536f20270b705561d"
+    },
+    "scope": "The host renderer authenticates and indexes the full measured occurrence tensor. The kernel proves the result conditional on the selected indexed projection, positive common older factor and stated nominal anchor model."
+  },
+  "remaining": [
+    "Bind the complete candidate-specific registered proof request and admitted original witness.",
+    "Bind the Linux joint proof and the separately measured Darwin conditioning kernel to their exact approved candidate roles.",
+    "The measurements were public before the study. Historical checkpoint exposure remains unverified."
+  ],
+  "revisions": {
+    "chart": "15049836489cbf633ee0eb4d5aded24ecf81fc4c",
+    "clock": "f455f55643208bb5c0b7ad34fd507943b7648c86",
+    "cold": "df914acabea52e38abfd0d92fcde4b4847635a57",
+    "fitted_proof": "3a7d961e087655612b7031496cced253d4a6c9bd",
+    "issued": "28be4e379ba61d50b20c971548585c5fe79ad793",
+    "release": "03763ef283265691c44770b1a2b7875368510928",
+    "release_proof": "dda59c78d6a1257c90ab7d30e1a5d4b6e9825643"
+  },
+  "roles": {
+    "date_target": {
+      "depth_mcd": "13346745999999999/50000000000000",
+      "forecast_sha256": "sha256:b22192170a7ae9de0994bd2432fae5e5865f13beb950008f0d1b30ca2e15363e",
+      "observation_kind": "argon_v5_age_band",
+      "occurrence_words_sha256": "sha256:20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5",
+      "released_source_sha256": "sha256:bb27a7cc6b4d876a4ce983cf9a297838f70c0bd57cc5260d4a741f81634680f9"
+    },
+    "fossil_target": {
+      "depth_mcd": "6686/25",
+      "forecast_sha256": "sha256:b22192170a7ae9de0994bd2432fae5e5865f13beb950008f0d1b30ca2e15363e",
+      "observation_kind": "planktic_focal_count",
+      "occurrence_words_sha256": "sha256:20947714a70766eab88b3688505c6678c66e1702fa4b247b4eff47b798e710f5",
+      "released_source_sha256": "sha256:05c714e75f8cfa9c3c75cd6e820f912dfef73aa1c40c3c140352c23900c1b794"
+    }
+  },
+  "study_clock": {
+    "issue_commit": "28be4e379ba61d50b20c971548585c5fe79ad793",
+    "issue_seconds": 1796112705,
+    "release_commit": "03763ef283265691c44770b1a2b7875368510928",
+    "release_seconds": 1796112837,
+    "scope": "Study-local committed input, freeze and release events. Both originals were publicly available before this study."
+  },
+  "task": "GL-PILOT-ONESTRATA-R01-BIND-REQUEST",
+  "upstream_bundle": {
+    "bytes": 20185,
+    "sha256": "sha256:18947ee696c215e02ca86b36e7a57793030be366b444ddee2c0a1c406cf5f2ea"
+  },
+  "upstream_interfaces": {
+    "GL-W38-PIL01-HANDOFF": {
+      "ohrid_application_open": "Bind Ohrid availability timestamps and both exact release roles to the measured issue and forecast.",
+      "publication": {
+        "bytes": 23400,
+        "path": "release/formal-handoffs/GL-W38-PIL01/forecast-chronology-handoff.json",
+        "sha256": "sha256:809bf77b3f39b1a48ac8f02848e8d76568a36bd363b8e6fc29993c50be3e4369"
+      },
+      "publication_revision": "803a5357b167280f38a5279fed9b5bb7cee86424",
+      "supporting_scope": "Ordered availability roster, common selected clock, and issue before target.",
+      "task": "GL-W38-PIL01-HANDOFF"
+    },
+    "GL-W48-PIL01-HANDOFF": {
+      "ohrid_application_open": "Select the original V5 age and independent focal census releases under their separate Ohrid supports and observation operators.",
+      "proof_candidate_revision": "57594e3cab4c61ebde8bbf66544159b90a8fe3ba",
+      "publication": {
+        "bytes": 18852,
+        "path": "release/formal-handoffs/GL-W48-PIL01/linux-r03-survey-handoff.json",
+        "sha256": "sha256:7d9a6be1414d608c2d71342899c53f94915760e2d3ddc46e37f6f4e344ed8603"
+      },
+      "publication_revision": "720d29947f4a0d0e2d6de7bda80b17d092b591f3",
+      "supporting_scope": "Flooding R03 fixture checks original observation support and the exact predecessor edge.",
+      "task": "GL-W48-PIL01-HANDOFF"
+    },
+    "GL-W51-PIL01-HANDOFF": {
+      "ohrid_application_open": "Admit the scoped Ohrid runtime with checkpoint, exact requests, observed outputs and authenticated custody.",
+      "proof_candidate_revision": "3db1e93752be1c5f2c3d3f7f12564027a47ddeec",
+      "publication": {
+        "bytes": 48049,
+        "path": "release/formal-handoffs/GL-W51-PIL01/linux-hydraulic-witness-handoff.json",
+        "sha256": "sha256:a98d6c643ce3bb28baef1a834fddfae6a53b48ca87374a437726e75fc84dee3f"
+      },
+      "publication_revision": "6030efb5f533ddb05003b5bc134643bd7ef80d2a",
+      "supporting_scope": "Flooding R03 fixture checks measured original producer, input and output lineage.",
+      "task": "GL-W51-PIL01-HANDOFF"
+    }
+  },
+  "verified_scope": "EXACT_LOCAL_W38_W48_W51_APPLICATION"
+}

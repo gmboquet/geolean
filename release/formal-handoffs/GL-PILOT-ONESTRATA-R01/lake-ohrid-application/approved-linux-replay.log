@@ -1,0 +1,29 @@
+/var/tmp/geolean-linux-handoff/restored/bundle/manifest.json: OK
+/var/tmp/geolean-linux-handoff/restored/bundle/data/toolchain/bin/lean: OK
+Lean (version 4.24.0, aarch64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+imports/LakeOhridChart.olean: OK
+imports/OhridRelease.olean: OK
+imports/GeoLean/OneStrata/R01/OhridReleaseOriginals.olean: OK
+imports/GeoLean/Proof/OneStrataDecimal.olean: OK
+imports/OhridFitReference.olean: OK
+imports/GeoLean/Scientific/ForecastChronology.olean: OK
+imports/OhridStudyCustody.olean: OK
+'GeoLean.OneStrata.R01.OhridApplication.fit_and_producer_use_the_same_two_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OhridApplication.observation_operators_remain_separate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OhridApplication.focal_count_charts_use_one_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OhridRelease.original_date_band_score_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeoLean.OneStrata.R01.OhridStudyCustody.local_issue_precedes_both_releases' depends on axioms: [propext, Quot.sound]
+'GeoLean.OneStrata.R01.OhridStudyCustody.target_at_issue_refused' depends on axioms: [propext, Quot.sound]
+real 1.15
+user 0.84
+sys 0.30
+ecdd11a672a6c2fcbdf6a77df085599eb52f7651724e398c53dc6c11341f053e  OhridApplication.lean
+070d317e5def61cde1bb195cb8264d847b18797669540eb0e2d1a259e350adb1  OhridApplication.olean
