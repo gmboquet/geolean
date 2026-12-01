@@ -1,0 +1,107 @@
+{
+  "compilation": {
+    "adverse_rejected": true,
+    "arguments": [
+      "-j",
+      "1",
+      "--tstack=65536",
+      "--root=<staged-dir>",
+      "RiverR01SelectedInitiation.lean"
+    ],
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "driver_sha256": "sha256:9b4ffc97883eed9202f9da5b03b87f99d5577a034b5f04775d11a6874c9d0424",
+    "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "named_axiom_audits": {
+      "GeoLean.RiverFormation.R01.InitiationOriginals.Checked.inputByteMeaning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R01.InitiationOriginals.Checked.reportByteMeaning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R01.InitiationOriginals.Checked.reportedTargetSound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R01.SelectedInitiation.originalAccepted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R01.SelectedInitiation.originalComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "positive_exit_code": 0
+  },
+  "format": "geolean-river-r01-scoped-replay-handoff/1",
+  "host_control": "The preparation command rejects a stale report digest before staging.",
+  "kernel_control": {
+    "fixture_path": "tests/fixtures/river_formation_r01_initiation/optimistic-report.json",
+    "result": "The independently pinned optimistic report cannot establish originalAccepted.",
+    "sha256": "sha256:fde01f59960336650688a92ba69d8e4ef91671d39e269ac96bb57aebd6ed21de"
+  },
+  "originals": {
+    "chart": {
+      "bytes": 640,
+      "fixture_path": "tests/fixtures/river_formation_r01_initiation/chart.json",
+      "path": "chart.json",
+      "sha256": "sha256:3a7fbf42d47429abecbda4d859d7a8f393289d469ee1f4ae3a07474965128d61"
+    },
+    "forcing": {
+      "bytes": 378,
+      "fixture_path": "tests/fixtures/river_formation_r01_initiation/forcing.json",
+      "path": "forcing.json",
+      "sha256": "sha256:3c3fb7bceafa4ca8d19c0c0eabc18d245b1719f3b40a077aeedb8fc962e50e15"
+    },
+    "formal_request": {
+      "bytes": 7488,
+      "path": "formal-request.json",
+      "scicert_path": "release/pilot-runs/river_formation/delivery/PROOF-REQUEST-PILOT-RIVER_FORMATION-R01.json",
+      "sha256": "sha256:6f750c71d399ee7dec1b924268480a2692b205f74f3c30da8a56292cab15311f"
+    },
+    "model": {
+      "bytes": 333,
+      "fixture_path": "tests/fixtures/river_formation_r01_initiation/model.json",
+      "path": "model.json",
+      "sha256": "sha256:ff34babcbc84121df4898bcb7b09163272928f8f73cc9c88eee73213f4f77c71"
+    },
+    "producer": {
+      "bytes": 10221,
+      "path": "producer.py",
+      "scicert_path": "examples/pilots/river_formation/delivery/initiation_r01.py",
+      "sha256": "sha256:af52662e62d784163dd99e4ac8f5f81fb744b505b834bb6a0b7ebce107e1f6f2"
+    },
+    "report": {
+      "bytes": 1282,
+      "fixture_path": "tests/fixtures/river_formation_r01_initiation/report.json",
+      "path": "report.json",
+      "sha256": "sha256:f1c15e9456889e6944ccc8b3385e470f214dfc5cfed68bb1232b520d0592a852"
+    },
+    "request": {
+      "bytes": 403,
+      "fixture_path": "tests/fixtures/river_formation_r01_initiation/request.json",
+      "path": "request.json",
+      "sha256": "sha256:91d327f39152473392db128731f06e1fd857c8b499217ae451807f321f1f0dd5"
+    }
+  },
+  "remaining": {
+    "requirement": "Obtain exact selected survey, calibration and forcing originals, the actual measured producer and released reference, and their candidate-bound upstream roots. Replay from that publication before recording the base binding.",
+    "scicert_task": "PILOT-RIVER_FORMATION-R01-WITNESS"
+  },
+  "scicert_source_revision": "62cbc52c578979eeb897ccd1da8d9d5b74a93ffa",
+  "scope": "Conditional finite initiation, one original fixture request and its complete chart, model, runoff and report. The formal request is bound to its exact producer source. The installed prospective producer and field comparison are pending.",
+  "source": {
+    "bytes": 6812,
+    "path": "tools/prepare_scicert_river_r01_replay.py",
+    "sha256": "sha256:2b5857e310123604ece0bfc961ce7cf3f14e9f13334efd463e8b948944e92a79"
+  },
+  "status": "SCOPED_FIXTURE_REPLAY_PASSED",
+  "task_id": "GL-PILOT-RIVER_FORMATION-R01-BIND-REQUEST"
+}
