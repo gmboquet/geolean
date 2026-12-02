@@ -14,6 +14,13 @@ noncomputable def isotropicPSpeedSq (bulk shear density : ℝ) : ℝ :=
 noncomputable def isotropicSSpeedSq (shear density : ℝ) : ℝ :=
   shear / density
 
+/-- In the zero-shear acoustic approximation the isotropic compressional
+speed squared is the bulk-modulus-to-density ratio. This algebraic reduction
+does not assert that a particular seismic survey is an acoustic medium. -/
+theorem isotropicPSpeedSq_acoustic (bulk density : ℝ) :
+    isotropicPSpeedSq bulk 0 density = bulk / density := by
+  simp [isotropicPSpeedSq]
+
 theorem isotropicSSpeedSq_pos {shear density : ℝ}
     (hshear : 0 < shear) (hdensity : 0 < density) :
     0 < isotropicSSpeedSq shear density := by
