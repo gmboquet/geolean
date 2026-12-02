@@ -29,6 +29,7 @@ import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics
 import GeoLean.Physics.AcousticReflection
+import GeoLean.Physics.IsotropicElasticWaves
 import GeoLean.Language
 import GeoLean.Scientific.QuantityComparison
 import GeoLean.Analysis
