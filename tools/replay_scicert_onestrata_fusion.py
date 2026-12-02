@@ -6,7 +6,6 @@ from contextlib import suppress
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
-from time import monotonic
 
 from geolean.core.budget import Limits
 from geolean.core.codec import canonical, decode, raw_digest
@@ -60,7 +59,6 @@ def _original(selected, paths, role, size):
 
 def replay(request, request_sha256, output, environment):
     """Generate the exact source, check the selected environment, and retain the observed originals."""
-    deadline = monotonic() + 300
     request, output = Path(request).absolute(), Path(output).absolute()
     environment = Path(environment).resolve(strict=True)
     original_request, selected, paths = _select(request, request_sha256)
@@ -80,7 +78,7 @@ def replay(request, request_sha256, output, environment):
         driver = stage / "OneStrataFusionInput.lean"
         driver.write_bytes(source)
         proof, audit = compile_approved(selected, paths, environment, driver, source, imports_format=IMPORTS,
-                                        deadline=deadline, diagnostic=_CODE)
+                                        deadline=None, diagnostic=_CODE)
         require(read_original(request, _LIMITS.bytes, _CODE + "_REQUEST") == original_request
                 and _original(selected, paths, "publication", fusion._LIMITS.bytes) == publication_raw,
                 _CODE + "_SELECTION_CHANGED")

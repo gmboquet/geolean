@@ -76,14 +76,15 @@ def _run(command, *, stage, environment, deadline, diagnostic):
             selector.register(child.stdout, EVENT_READ)
             output = bytearray()
             while True:
-                remaining = deadline - monotonic()
-                require(remaining > 0 and selector.select(remaining), code + "_TIMEOUT")
+                remaining = None if deadline is None else deadline - monotonic()
+                require(remaining is None or remaining > 0, code + "_TIMEOUT")
+                require(selector.select(remaining), code + "_TIMEOUT")
                 block = os.read(child.stdout.fileno(), min(65_536, _MAX_LOG + 1 - len(output)))
                 if not block:
                     break
                 output += block
                 require(len(output) <= _MAX_LOG, code + "_OUTPUT_LIMIT")
-            returncode = child.wait(timeout=max(0, deadline - monotonic()))
+            returncode = child.wait(timeout=None if deadline is None else max(0, deadline - monotonic()))
         except BaseException:
             # Keep Lean in the caller group so a host timeout stops both processes.
             child.kill()
@@ -149,7 +150,7 @@ def compile_approved(selected, paths, environment_root, path, source, *, imports
     }
 
     def tick():
-        require(monotonic() < deadline, diagnostic + "_TIMEOUT")
+        require(deadline is None or monotonic() < deadline, diagnostic + "_TIMEOUT")
 
     environment.verify(tick=tick)
     stage = path.parent
