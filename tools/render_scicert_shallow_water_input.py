@@ -77,9 +77,10 @@ def pins : Pins := ⟨{pins}⟩
     name, condition = EXPECTATIONS[expectation]
     properties = [f"GeoLean.Wire.Grammar.ByteDocument {role}Bytes {role}Value" for role in documents]
     checked = ", ".join([*(role + "Valid" for role in documents), "by decide +kernel"])
+    proposition = " ∧\n    ".join([*properties, condition])
     source += f"""
 theorem {name} :
-    {' ∧\n    '.join([*properties, condition])} := by
+    {proposition} := by
   exact ⟨{checked}⟩
 
 #print axioms {name}
