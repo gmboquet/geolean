@@ -163,7 +163,7 @@ def render(trace_raw, registration_raw, capture_raw, *, read, blocked=frozenset(
     selected, data = select_materials(trace_raw, registration_raw, capture_raw, read=read, blocked=blocked)
     sections = [
         f"import {WIRE_MODULE}", f"import {MODULE}", "set_option maxRecDepth 60000",
-        "set_option maxHeartbeats 25000000", f"namespace {NAMESPACE}", f"open {MODULE}",
+        "set_option maxHeartbeats 0", f"namespace {NAMESPACE}", f"open {MODULE}",
         render_document("chosenRegistration", registration_raw, limits=_LIMITS, source_limit=_MAX_SOURCE),
         render_document("chosenTrace", trace_raw, limits=_LIMITS, source_limit=_MAX_SOURCE),
         "def selection : Selection := ⟨" + ", ".join(map(json.dumps, selected)) + "⟩",
