@@ -28,6 +28,7 @@ import GeoLean.Wire.Scientific.Roots.TaylorWitness
 import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics
+import GeoLean.Hydrogeology.DarcyTravel
 import GeoLean.Physics.AcousticReflection
 import GeoLean.Physics.IsotropicElasticWaves
 import GeoLean.Geophysics.AeolianSaltation
