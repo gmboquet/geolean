@@ -34,6 +34,7 @@ import GeoLean.Structural.Orientation
 import GeoLean.Physics.AcousticReflection
 import GeoLean.Physics.IsotropicElasticWaves
 import GeoLean.Geophysics.AeolianSaltation
+import GeoLean.SeaIce.HydrostaticThickness
 import GeoLean.Language
 import GeoLean.Scientific.QuantityComparison
 import GeoLean.Analysis
