@@ -29,6 +29,7 @@ import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics
 import GeoLean.Hydrogeology.DarcyTravel
+import GeoLean.Structural.Orientation
 import GeoLean.Physics.AcousticReflection
 import GeoLean.Physics.IsotropicElasticWaves
 import GeoLean.Geophysics.AeolianSaltation
