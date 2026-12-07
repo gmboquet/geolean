@@ -154,6 +154,7 @@ import GeoLean.UQ.CoupledFlowCalculus
 import GeoLean.Language.V1.CompilerIteration
 import GeoLean.Language.V1.CatchmentBudgetOutput
 import GeoLean.Geophysics.WeatheringSupply
+import GeoLean.Hydrology.LinearReservoirCascade
 
 /-! The standalone library entry point. Additional formal developments are
 available as individual modules. `GeoLean.Research` records the full upstream
