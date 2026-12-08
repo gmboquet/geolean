@@ -15,6 +15,7 @@ import GeoLean.Proof.CoupledStudyCoverage
 import GeoLean.Proof.RefinedCoupledStudyCoverageCompletion
 import GeoLean.Proof.ControlledStudyTerminal
 import GeoLean.Dynamics.E2ECoupledForwardTerminals
+import GeoLean.Dynamics.SoilProductionBalance
 import GeoLean.Proof.Replay
 import GeoLean.Wire.IEEE
 import GeoLean.Wire.Scientific.Requests
