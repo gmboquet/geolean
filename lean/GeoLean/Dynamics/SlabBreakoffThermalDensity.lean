@@ -21,6 +21,25 @@ def thermalDensity (referenceDensity expansivity referenceTemperature
     temperature : ℝ) : ℝ :=
   referenceDensity * (1 - expansivity * (temperature - referenceTemperature))
 
+/-- Algebraic model of the simple density assignment in the cited LaMEM
+`src/constEq.cpp` branch. The branch conditions and variable bindings are
+separate premises, not claims that any particular paper run used that branch. -/
+def lamemSimpleDensityBranch (referenceDensity compressibilityFactor
+    thermalFactor : ℝ) : ℝ :=
+  referenceDensity * compressibilityFactor * thermalFactor
+
+theorem lamem_simple_branch_reduces_to_equation3
+    (referenceDensity expansivity referenceTemperature temperature
+      compressibilityFactor thermalFactor : ℝ)
+    (noPressureCorrection : compressibilityFactor = 1)
+    (thermalFactorBinding :
+      thermalFactor = 1 - expansivity * (temperature - referenceTemperature)) :
+    lamemSimpleDensityBranch referenceDensity compressibilityFactor thermalFactor =
+      thermalDensity referenceDensity expansivity referenceTemperature
+        temperature := by
+  simp [lamemSimpleDensityBranch, thermalDensity, noPressureCorrection,
+    thermalFactorBinding]
+
 theorem density_at_reference_temperature
     (referenceDensity expansivity referenceTemperature : ℝ) :
     thermalDensity referenceDensity expansivity referenceTemperature
@@ -60,6 +79,7 @@ theorem density_positive_in_model_range
   exact mul_pos referenceDensityPositive (sub_pos.mpr temperatureRange)
 
 #print axioms density_at_reference_temperature
+#print axioms lamem_simple_branch_reduces_to_equation3
 #print axioms density_temperature_difference
 #print axioms density_nonincreasing_in_temperature
 #print axioms density_positive_in_model_range
