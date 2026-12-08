@@ -33,6 +33,7 @@ import GeoLean.Hydrogeology.DarcyTravel
 import GeoLean.Hydrogeology.TheisSource
 import GeoLean.Structural.Orientation
 import GeoLean.Physics.AcousticReflection
+import GeoLean.General.BoundedLeastSquares
 import GeoLean.Physics.IsotropicElasticWaves
 import GeoLean.Geophysics.AeolianSaltation
 import GeoLean.SeaIce.HydrostaticThickness
