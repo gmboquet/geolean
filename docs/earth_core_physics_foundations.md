@@ -131,3 +131,21 @@ The article's reaction stoichiometry, sulfate partition, carbonate-equilibrium
 timescale, measured chemistry, and field applicability remain distinct
 scientific premises. The corpus retains the original page, portable source,
 and proof audit in `references/OA-GEO-W3141646501/weathering_co2_formal_subclaim.json`.
+
+`GeoLean.Geochemistry.R087CIAIndex` formalizes R087's chemical index of
+alteration from its visually inspected original PDF p. 11, Methods Eq. (1).
+It proves nonnegativity and the 100 upper bound when molar oxide amounts
+meet the declared sign and denominator conditions, and invariance under a
+common nonzero molar-unit conversion. The oxide acquisition, silicate CaO*
+correction, empirical temperature regression, and HadCM3L chain are open.
+The Earth Challenge corpus binds the PDF, rendered page, methods and
+portable Lean source in `references/R087/formal_vv_subclaim.json`.
+
+`GeoLean.Statistics.R032TsunamiNRMS` formalizes R032's observed-versus-
+simulated amplitude NRMS from its visually inspected original PDF p. 14,
+Methods Eq. (12). It proves finite-index residual and observation-spread
+energy scale identities, then proves NRMS invariant under a common positive
+amplitude-unit conversion when the observation spread is nonzero. The
+earthquake source, wave propagation, gauge correction, held-out split and
+forecast accuracy remain open. The corpus source receipt is
+`references/R032/formal_vv_subclaim.json`.
