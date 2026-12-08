@@ -15,11 +15,14 @@ derivative theorem shows equation (2) componentwise. The final theorem uses
 equations (1) and (2) plus the paper's explicit neglect of atmospheric
 pressure to yield the algebraic form of equation (4).
 
-Vertical hydrostatic balance, density regularity and the column integral
-are explicit premises. The implication from vertical balance and the surface
-pressure condition to the column-pressure formula is proved below. The
-hydrostatic approximation from full vertical momentum, tracer closure,
-DG spatial operators and time-stepping error remain separate obligations.
+The vertical momentum equation is an explicit core-physics premise; zero
+vertical inertia and zero vertical viscous force define the exact hydrostatic
+model regime. Their reduction to vertical balance, and the implication from
+vertical balance and surface pressure to column pressure, are proved below.
+Derivation of the momentum equation from conservation, validity of the
+hydrostatic approximation for an observed regime, density regularity and the
+column-integral primitive, tracer closure, DG spatial operators and
+time-stepping error remain separate obligations.
 -/
 
 namespace GeoLean.Dynamics.ThetisHydrostaticPressure
@@ -32,6 +35,19 @@ noncomputable def columnPressure (referenceDensity gravity depth : ℝ)
     (surface anomalyColumnIntegral atmosphere : ℝ → ℝ) (x : ℝ) : ℝ :=
   atmosphere x + referenceDensity * gravity * (surface x - depth) +
     gravity * anomalyColumnIntegral x
+
+/-- In the exact hydrostatic model limit, the vertical momentum equation
+reduces to the vertical pressure balance. The omitted inertia and viscous
+force are explicit regime premises, not identities of the full equations. -/
+theorem vertical_balance_from_momentum
+    (density gravity inertia verticalViscousForce pressureDerivative : ℝ)
+    (verticalMomentum : density * inertia =
+      -pressureDerivative - gravity * density + verticalViscousForce)
+    (hydrostaticInertia : inertia = 0)
+    (hydrostaticViscousForce : verticalViscousForce = 0) :
+    pressureDerivative = -gravity * density := by
+  rw [hydrostaticInertia, hydrostaticViscousForce] at verticalMomentum
+  nlinarith
 
 theorem baroclinic_head_derivative
     (referenceDensity x anomalyDerivative : ℝ)
@@ -81,6 +97,39 @@ theorem column_pressure_from_vertical_balance
     simp [model, surfacePressure, columnAtSurface]
   exact (domainOpen.eqOn_of_deriv_eq domainConnected hp hm derivEqual
     surfaceInDomain boundaryEqual) depthInDomain
+
+/-- Field-equation-to-column chain for the exact hydrostatic regime. -/
+theorem column_pressure_from_vertical_momentum
+    (verticalDomain : Set ℝ)
+    (pressure density columnIntegral inertia verticalViscousForce
+      pressureDerivative : ℝ → ℝ)
+    (gravity atmosphere surfaceLevel depth : ℝ)
+    (domainOpen : IsOpen verticalDomain)
+    (domainConnected : IsPreconnected verticalDomain)
+    (surfaceInDomain : surfaceLevel ∈ verticalDomain)
+    (depthInDomain : depth ∈ verticalDomain)
+    (verticalMomentum : ∀ z ∈ verticalDomain,
+      density z * inertia z =
+        -pressureDerivative z - gravity * density z + verticalViscousForce z)
+    (hydrostaticInertia : ∀ z ∈ verticalDomain, inertia z = 0)
+    (hydrostaticViscousForce : ∀ z ∈ verticalDomain, verticalViscousForce z = 0)
+    (pressureDifferentiable : ∀ z ∈ verticalDomain,
+      HasDerivAt pressure (pressureDerivative z) z)
+    (columnIntegralDerivative : ∀ z ∈ verticalDomain,
+      HasDerivAt columnIntegral (-density z) z)
+    (surfacePressure : pressure surfaceLevel = atmosphere)
+    (columnAtSurface : columnIntegral surfaceLevel = 0) :
+    pressure depth = atmosphere + gravity * columnIntegral depth := by
+  apply column_pressure_from_vertical_balance verticalDomain pressure density
+    columnIntegral gravity atmosphere surfaceLevel depth domainOpen domainConnected
+    surfaceInDomain depthInDomain ?_ columnIntegralDerivative surfacePressure
+    columnAtSurface
+  intro z hz
+  have derivativeEquation := vertical_balance_from_momentum
+    (density z) gravity (inertia z) (verticalViscousForce z)
+    (pressureDerivative z) (verticalMomentum z hz)
+    (hydrostaticInertia z hz) (hydrostaticViscousForce z hz)
+  simpa [derivativeEquation] using pressureDifferentiable z hz
 
 theorem column_pressure_derivative
     (referenceDensity gravity depth x surfaceDerivative
@@ -150,7 +199,9 @@ theorem momentum_reduction_component
   simpa [add_assoc] using originalMomentum
 
 #print axioms baroclinic_head_derivative
+#print axioms vertical_balance_from_momentum
 #print axioms column_pressure_from_vertical_balance
+#print axioms column_pressure_from_vertical_momentum
 #print axioms column_pressure_derivative
 #print axioms horizontal_pressure_gradient_component
 #print axioms momentum_reduction_component
