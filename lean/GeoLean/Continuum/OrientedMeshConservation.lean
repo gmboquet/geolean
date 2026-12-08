@@ -87,6 +87,30 @@ theorem global_inventory_from_local_balance (mesh : Mesh Cell Edge)
     _ = _ := global_inventory_balance mesh flux before source
       boundaryIn boundaryOut duration
 
+/-- A moving mesh stores volume-weighted fields. This identity allows the
+cell volume to change across the step; the user must establish the local
+inventory balance and the physical validity of both volume fields. -/
+theorem moving_volume_field_balance (mesh : Mesh Cell Edge)
+    (flux : Edge → ℚ)
+    (volumeBefore volumeAfter fieldBefore fieldAfter source boundaryIn boundaryOut :
+      Cell → ℚ) (duration : ℚ)
+    (localBalance : ∀ cell,
+      volumeAfter cell * fieldAfter cell =
+        volumeBefore cell * fieldBefore cell + duration *
+          (source cell + boundaryIn cell - boundaryOut cell +
+           incoming mesh flux cell - outgoing mesh flux cell)) :
+    (∑ cell : Cell, volumeAfter cell * fieldAfter cell) =
+      (∑ cell : Cell, volumeBefore cell * fieldBefore cell) + duration *
+        ((∑ cell : Cell, source cell) +
+         (∑ cell : Cell, boundaryIn cell) -
+         (∑ cell : Cell, boundaryOut cell)) := by
+  apply global_inventory_from_local_balance mesh flux
+    (fun cell => volumeBefore cell * fieldBefore cell)
+    (fun cell => volumeAfter cell * fieldAfter cell)
+    source boundaryIn boundaryOut duration
+  intro cell
+  simpa only [afterStep] using localBalance cell
+
 /-- Sum of the actual cell residuals is exactly the global conservation
 defect. This makes approximation or solver error visible to V&V. -/
 theorem global_residual_identity (mesh : Mesh Cell Edge)
@@ -124,6 +148,7 @@ theorem global_residual_bound (mesh : Mesh Cell Edge)
 #print axioms internal_flux_cancels
 #print axioms global_inventory_balance
 #print axioms global_inventory_from_local_balance
+#print axioms moving_volume_field_balance
 #print axioms global_residual_identity
 #print axioms global_residual_bound
 
