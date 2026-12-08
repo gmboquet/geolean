@@ -8,6 +8,13 @@ The [GeoLean tutorial](docs/guide.md) starts with a Lean conservation proof
 and follows a geoscience study through numerical verification, uncertainty,
 observation-based validation, and replay.
 
+`GeoLean.Continuum.OrientedMeshConservation` proves that signed transfers
+cancel on any finite directed cell mesh. It also derives a global inventory
+balance from explicit local balances and bounds the global defect by supplied
+cellwise residual tolerances. The source-specific mesh, physical field law,
+material closure, boundary conditions, units and tolerance evidence remain
+premises for each scientific application.
+
 ## Build and check
 
 Install Lean through Elan. This repository pins Lean 4.24.0 and the exact Mathlib and transitive dependency revisions.
