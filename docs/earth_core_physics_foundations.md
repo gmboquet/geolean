@@ -149,3 +149,15 @@ amplitude-unit conversion when the observation spread is nonzero. The
 earthquake source, wave propagation, gauge correction, held-out split and
 forecast accuracy remain open. The corpus source receipt is
 `references/R032/formal_vv_subclaim.json`.
+
+`GeoLean.Dynamics.OpenSWPCMomentumControl` binds the OpenSWPC seismic
+simulator paper's original physical PDF p. 3, Methods Eq. (1), to an
+independent three-dimensional finite-volume momentum control. Cell inventory
+is density times component velocity times volume; signed stress-traction
+face terms and volume-integrated body force drive the update. The first
+theorem retains all six face totals; the second removes internal y/z faces
+only under declared mesh-matching contracts. Static density over a step,
+face geometry, the generalized Zener constitutive memory equations, the
+author's staggered-grid FDM, and observed-earth V&V remain open. The source
+page and portable Lean code are bound in
+`references/OA-GEO-W2738226874/openswpc_momentum_formal_subclaim.json`.
