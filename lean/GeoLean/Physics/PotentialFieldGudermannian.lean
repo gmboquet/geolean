@@ -1,4 +1,5 @@
 import Mathlib
+import GeoLean.Physics.MagnetostaticLaplace
 
 /-!
 # Source-bound Gudermannian potential-field filter guards
@@ -174,5 +175,7 @@ theorem gdhFromDerivatives_unit_invariant
 #print axioms gdhFromDerivatives_range
 #print axioms gdtFromDerivatives_unit_invariant
 #print axioms gdhFromDerivatives_unit_invariant
+#print axioms GeoLean.Physics.MagnetostaticLaplace.laplacian_zero_of_gauss_magnetic
+#print axioms GeoLean.Physics.MagnetostaticLaplace.separated_mode_laplacian_zero
 
 end GeoLean.Physics.PotentialFieldGudermannian
