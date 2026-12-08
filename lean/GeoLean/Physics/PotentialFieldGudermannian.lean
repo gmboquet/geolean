@@ -1,0 +1,135 @@
+import Mathlib
+
+/-!
+# Source-bound Gudermannian potential-field filter guards
+
+*Minerals* 13 (2023), 1312, DOI 10.3390/min13101312, physical PDF p. 4,
+Eqs. (11) and (13). Both proposed edge filters have the printed form
+`2 atan (tanh (2(-λ + vertical / horizontal)))`, with different inputs.
+
+The theorem checks range and shared-unit scaling of the printed transform.
+It does not prove the potential field arises from Maxwell or gravity field
+equations, that the horizontal denominator is nonzero in measured data, that
+Hilbert transforms or derivatives are discretized correctly, or that peaks
+locate actual subsurface boundaries.
+-/
+
+namespace GeoLean.Physics.PotentialFieldGudermannian
+
+/-- Common printed transform in the paper's GDT and GDH filters. -/
+noncomputable def filter (lambda vertical horizontal : ℝ) : ℝ :=
+  2 * Real.arctan (Real.tanh (2 * (-lambda + vertical / horizontal)))
+
+/-- Both filters have an open output range of (-π, π), even before any
+claim about subsurface edges or noise robustness. -/
+theorem filter_range (lambda vertical horizontal : ℝ) :
+    -Real.pi < filter lambda vertical horizontal ∧
+      filter lambda vertical horizontal < Real.pi := by
+  dsimp [filter]
+  constructor
+  · have h := Real.neg_pi_div_two_lt_arctan
+      (Real.tanh (2 * (-lambda + vertical / horizontal)))
+    linarith
+  · have h := Real.arctan_lt_pi_div_two
+      (Real.tanh (2 * (-lambda + vertical / horizontal)))
+    linarith
+
+/-- A shared nonzero scale on vertical and horizontal derivatives cancels
+in the filter ratio. The denominator's nonzero premise is explicit. -/
+theorem filter_common_unit_invariant
+    (lambda vertical horizontal unitScale : ℝ)
+    (horizontalNonzero : horizontal ≠ 0)
+    (unitNonzero : unitScale ≠ 0) :
+    filter lambda (unitScale * vertical) (unitScale * horizontal) =
+      filter lambda vertical horizontal := by
+  simp only [filter]
+  congr 2
+  field_simp
+
+/-- Eq. (11): GDT uses the vertical and horizontal gradients of T. -/
+noncomputable def gdt (lambda verticalT horizontalT : ℝ) : ℝ :=
+  filter lambda verticalT horizontalT
+
+/-- Eq. (13): GDH uses the vertical and horizontal gradients of HD. -/
+noncomputable def gdh (lambda verticalHD horizontalHD : ℝ) : ℝ :=
+  filter lambda verticalHD horizontalHD
+
+theorem gdt_range (lambda verticalT horizontalT : ℝ) :
+    -Real.pi < gdt lambda verticalT horizontalT ∧
+      gdt lambda verticalT horizontalT < Real.pi :=
+  filter_range lambda verticalT horizontalT
+
+theorem gdh_range (lambda verticalHD horizontalHD : ℝ) :
+    -Real.pi < gdh lambda verticalHD horizontalHD ∧
+      gdh lambda verticalHD horizontalHD < Real.pi :=
+  filter_range lambda verticalHD horizontalHD
+
+theorem gdt_common_unit_invariant
+    (lambda verticalT horizontalT unitScale : ℝ)
+    (horizontalNonzero : horizontalT ≠ 0)
+    (unitNonzero : unitScale ≠ 0) :
+    gdt lambda (unitScale * verticalT) (unitScale * horizontalT) =
+      gdt lambda verticalT horizontalT :=
+  filter_common_unit_invariant lambda verticalT horizontalT unitScale
+    horizontalNonzero unitNonzero
+
+theorem gdh_common_unit_invariant
+    (lambda verticalHD horizontalHD unitScale : ℝ)
+    (horizontalNonzero : horizontalHD ≠ 0)
+    (unitNonzero : unitScale ≠ 0) :
+    gdh lambda (unitScale * verticalHD) (unitScale * horizontalHD) =
+      gdh lambda verticalHD horizontalHD :=
+  filter_common_unit_invariant lambda verticalHD horizontalHD unitScale
+    horizontalNonzero unitNonzero
+
+/-- The denominator printed in Eqs. (11) and (13). The input derivatives
+must be supplied by a scientifically valid differentiation procedure. -/
+noncomputable def horizontalGradient (dx dy : ℝ) : ℝ :=
+  Real.sqrt (dx ^ 2 + dy ^ 2)
+
+/-- The source's Eq. (12) uses an absolute value around a sum of squares. -/
+def sourceT (dxdz dydz : ℝ) : ℝ :=
+  |dxdz ^ 2 + dydz ^ 2|
+
+theorem sourceT_eq_sum_squares (dxdz dydz : ℝ) :
+    sourceT dxdz dydz = dxdz ^ 2 + dydz ^ 2 := by
+  dsimp [sourceT]
+  exact abs_of_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))
+
+/-- Eq. (11) with its printed horizontal-gradient denominator. -/
+noncomputable def gdtFromDerivatives
+    (lambda dTdz dTdx dTdy : ℝ) : ℝ :=
+  gdt lambda dTdz (horizontalGradient dTdx dTdy)
+
+/-- Eq. (13) with its printed horizontal-gradient denominator. -/
+noncomputable def gdhFromDerivatives
+    (lambda dHDdz dHDdx dHDdy : ℝ) : ℝ :=
+  gdh lambda dHDdz (horizontalGradient dHDdx dHDdy)
+
+theorem gdtFromDerivatives_range
+    (lambda dTdz dTdx dTdy : ℝ)
+    (nonzeroHorizontalGradient : 0 < dTdx ^ 2 + dTdy ^ 2) :
+    0 < horizontalGradient dTdx dTdy ∧
+      -Real.pi < gdtFromDerivatives lambda dTdz dTdx dTdy ∧
+      gdtFromDerivatives lambda dTdz dTdx dTdy < Real.pi := by
+  exact ⟨Real.sqrt_pos.2 nonzeroHorizontalGradient,
+    gdt_range lambda dTdz (horizontalGradient dTdx dTdy)⟩
+
+theorem gdhFromDerivatives_range
+    (lambda dHDdz dHDdx dHDdy : ℝ)
+    (nonzeroHorizontalGradient : 0 < dHDdx ^ 2 + dHDdy ^ 2) :
+    0 < horizontalGradient dHDdx dHDdy ∧
+      -Real.pi < gdhFromDerivatives lambda dHDdz dHDdx dHDdy ∧
+      gdhFromDerivatives lambda dHDdz dHDdx dHDdy < Real.pi := by
+  exact ⟨Real.sqrt_pos.2 nonzeroHorizontalGradient,
+    gdh_range lambda dHDdz (horizontalGradient dHDdx dHDdy)⟩
+
+#print axioms gdt_range
+#print axioms gdh_range
+#print axioms gdt_common_unit_invariant
+#print axioms gdh_common_unit_invariant
+#print axioms sourceT_eq_sum_squares
+#print axioms gdtFromDerivatives_range
+#print axioms gdhFromDerivatives_range
+
+end GeoLean.Physics.PotentialFieldGudermannian
