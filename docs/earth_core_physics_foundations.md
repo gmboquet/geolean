@@ -45,8 +45,15 @@ individual Earth-science papers.
   matching contracts before stating the boundary-only ledger. A portable
   copy is retained in the Earth Challenge corpus at
   `payloads/sha256/8b/8b5d808fa10eea800176735b0337f09affc7a49af2c8a127dc1971ff629c4587`.
+- `GeoLean.Physics.ConstitutiveClosureChains` proves three pointwise chains:
+  mass conservation plus Fick flux gives diffusion; energy conservation plus
+  caloric storage and Fourier flux gives heat transport; differentiated mass
+  and momentum balances plus barotropic pressure closure give a scalar
+  acoustic wave equation. It exposes the diffusivity, heat capacity,
+  conductivity and wave speed as material premises, not consequences of
+  conservation alone.
 
-All eight foundational modules compile individually. Their `#print axioms`
+All nine foundational modules compile individually. Their `#print axioms`
 outputs list only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Source-specific proof obligation
