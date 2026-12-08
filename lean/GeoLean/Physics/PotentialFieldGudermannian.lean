@@ -87,6 +87,18 @@ must be supplied by a scientifically valid differentiation procedure. -/
 noncomputable def horizontalGradient (dx dy : ℝ) : ℝ :=
   Real.sqrt (dx ^ 2 + dy ^ 2)
 
+/-- Positive field-unit conversion commutes with the horizontal Euclidean
+gradient magnitude printed in the two filter denominators. -/
+theorem horizontalGradient_scale
+    (unitScale dx dy : ℝ) (positiveUnit : 0 < unitScale) :
+    horizontalGradient (unitScale * dx) (unitScale * dy) =
+      unitScale * horizontalGradient dx dy := by
+  dsimp [horizontalGradient]
+  have algebra :
+      (unitScale * dx) ^ 2 + (unitScale * dy) ^ 2 =
+        unitScale ^ 2 * (dx ^ 2 + dy ^ 2) := by ring
+  rw [algebra, Real.sqrt_mul (sq_nonneg unitScale), Real.sqrt_sq positiveUnit.le]
+
 /-- The source's Eq. (12) uses an absolute value around a sum of squares. -/
 def sourceT (dxdz dydz : ℝ) : ℝ :=
   |dxdz ^ 2 + dydz ^ 2|
@@ -124,12 +136,43 @@ theorem gdhFromDerivatives_range
   exact ⟨Real.sqrt_pos.2 nonzeroHorizontalGradient,
     gdh_range lambda dHDdz (horizontalGradient dHDdx dHDdy)⟩
 
+theorem gdtFromDerivatives_unit_invariant
+    (lambda dTdz dTdx dTdy unitScale : ℝ)
+    (positiveUnit : 0 < unitScale)
+    (nonzeroHorizontalGradient : 0 < dTdx ^ 2 + dTdy ^ 2) :
+    gdtFromDerivatives lambda (unitScale * dTdz)
+        (unitScale * dTdx) (unitScale * dTdy) =
+      gdtFromDerivatives lambda dTdz dTdx dTdy := by
+  dsimp [gdtFromDerivatives]
+  rw [horizontalGradient_scale unitScale dTdx dTdy positiveUnit]
+  exact gdt_common_unit_invariant lambda dTdz
+    (horizontalGradient dTdx dTdy) unitScale
+    (ne_of_gt (Real.sqrt_pos.2 nonzeroHorizontalGradient))
+    (ne_of_gt positiveUnit)
+
+theorem gdhFromDerivatives_unit_invariant
+    (lambda dHDdz dHDdx dHDdy unitScale : ℝ)
+    (positiveUnit : 0 < unitScale)
+    (nonzeroHorizontalGradient : 0 < dHDdx ^ 2 + dHDdy ^ 2) :
+    gdhFromDerivatives lambda (unitScale * dHDdz)
+        (unitScale * dHDdx) (unitScale * dHDdy) =
+      gdhFromDerivatives lambda dHDdz dHDdx dHDdy := by
+  dsimp [gdhFromDerivatives]
+  rw [horizontalGradient_scale unitScale dHDdx dHDdy positiveUnit]
+  exact gdh_common_unit_invariant lambda dHDdz
+    (horizontalGradient dHDdx dHDdy) unitScale
+    (ne_of_gt (Real.sqrt_pos.2 nonzeroHorizontalGradient))
+    (ne_of_gt positiveUnit)
+
 #print axioms gdt_range
 #print axioms gdh_range
 #print axioms gdt_common_unit_invariant
 #print axioms gdh_common_unit_invariant
 #print axioms sourceT_eq_sum_squares
+#print axioms horizontalGradient_scale
 #print axioms gdtFromDerivatives_range
 #print axioms gdhFromDerivatives_range
+#print axioms gdtFromDerivatives_unit_invariant
+#print axioms gdhFromDerivatives_unit_invariant
 
 end GeoLean.Physics.PotentialFieldGudermannian
