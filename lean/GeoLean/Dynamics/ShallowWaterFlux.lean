@@ -30,6 +30,13 @@ theorem wallWaterFlux_zero (gravity speed : ℚ) (cell : Cell) :
       (rusanov gravity speed cell cell.reflected).depth = 0 := by
   simp [rusanov, Cell.reflected, Cell.physicalFlux]
 
+/-- A ghost with the same depth and discharge reflected about the target
+prescribes the water flux at a fully wet flat-bed boundary face. -/
+theorem prescribedWaterFlux (gravity speed target : ℚ) (cell : Cell) :
+    (rusanov gravity speed ⟨cell.depth, 2 * target - cell.discharge⟩ cell).depth = target := by
+  simp only [rusanov, Cell.physicalFlux, sub_self, mul_zero]
+  ring
+
 theorem wallMomentumFlux_signed (gravity speed : ℚ) (cell : Cell) :
     (rusanov gravity speed cell.reflected cell).discharge =
       (cell.physicalFlux gravity).discharge - speed * cell.discharge ∧
