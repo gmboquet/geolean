@@ -15,9 +15,11 @@ derivative theorem shows equation (2) componentwise. The final theorem uses
 equations (1) and (2) plus the paper's explicit neglect of atmospheric
 pressure to yield the algebraic form of equation (4).
 
-Vertical hydrostatic balance, density regularity, the column integral,
-boundary conditions, tracer closure, DG spatial operators and time-stepping
-error are premises or separate obligations; they are not proved here.
+Vertical hydrostatic balance, density regularity and the column integral
+are explicit premises. The implication from vertical balance and the surface
+pressure condition to the column-pressure formula is proved below. The
+hydrostatic approximation from full vertical momentum, tracer closure,
+DG spatial operators and time-stepping error remain separate obligations.
 -/
 
 namespace GeoLean.Dynamics.ThetisHydrostaticPressure
@@ -44,6 +46,41 @@ theorem baroclinic_head_derivative
     simpa [baroclinicHead] using
       anomalyDifferentiable.div_const referenceDensity
   exact h.deriv
+
+/-- A vertical hydrostatic balance and the free-surface pressure condition
+determine the column pressure on a connected differentiability domain. The
+density column integral is still a declared analytic primitive. -/
+theorem column_pressure_from_vertical_balance
+    (verticalDomain : Set ℝ) (pressure density columnIntegral : ℝ → ℝ)
+    (gravity atmosphere surfaceLevel depth : ℝ)
+    (domainOpen : IsOpen verticalDomain)
+    (domainConnected : IsPreconnected verticalDomain)
+    (surfaceInDomain : surfaceLevel ∈ verticalDomain)
+    (depthInDomain : depth ∈ verticalDomain)
+    (verticalBalance : ∀ z ∈ verticalDomain,
+      HasDerivAt pressure (-gravity * density z) z)
+    (columnIntegralDerivative : ∀ z ∈ verticalDomain,
+      HasDerivAt columnIntegral (-density z) z)
+    (surfacePressure : pressure surfaceLevel = atmosphere)
+    (columnAtSurface : columnIntegral surfaceLevel = 0) :
+    pressure depth = atmosphere + gravity * columnIntegral depth := by
+  let model : ℝ → ℝ := fun z => atmosphere + gravity * columnIntegral z
+  have modelDeriv : ∀ z ∈ verticalDomain,
+      HasDerivAt model (-gravity * density z) z := by
+    intro z hz
+    convert ((columnIntegralDerivative z hz).const_mul gravity).const_add atmosphere using 1
+    simp
+  have hp : DifferentiableOn ℝ pressure verticalDomain :=
+    fun z hz => (verticalBalance z hz).differentiableAt.differentiableWithinAt
+  have hm : DifferentiableOn ℝ model verticalDomain :=
+    fun z hz => (modelDeriv z hz).differentiableAt.differentiableWithinAt
+  have derivEqual : verticalDomain.EqOn (deriv pressure) (deriv model) := by
+    intro z hz
+    rw [(verticalBalance z hz).deriv, (modelDeriv z hz).deriv]
+  have boundaryEqual : pressure surfaceLevel = model surfaceLevel := by
+    simp [model, surfacePressure, columnAtSurface]
+  exact (domainOpen.eqOn_of_deriv_eq domainConnected hp hm derivEqual
+    surfaceInDomain boundaryEqual) depthInDomain
 
 theorem column_pressure_derivative
     (referenceDensity gravity depth x surfaceDerivative
@@ -113,6 +150,7 @@ theorem momentum_reduction_component
   simpa [add_assoc] using originalMomentum
 
 #print axioms baroclinic_head_derivative
+#print axioms column_pressure_from_vertical_balance
 #print axioms column_pressure_derivative
 #print axioms horizontal_pressure_gradient_component
 #print axioms momentum_reduction_component
