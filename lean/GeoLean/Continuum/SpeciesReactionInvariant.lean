@@ -15,14 +15,15 @@ namespace GeoLean.Continuum.SpeciesReactionInvariant
 
 open Finset
 
-variable {Species Reaction : Type*} [Fintype Species] [Fintype Reaction]
+variable {Species Reaction Scalar : Type*} [Fintype Species] [Fintype Reaction]
+variable [CommRing Scalar]
 
 /-- Each reaction contributes `stoich j i * rate j` to species `i`.
 If the stoichiometric column has zero selected weighted sum, all reaction
 terms cancel in the weighted total, regardless of the reaction rates. -/
 theorem weighted_reaction_source_zero
-    (weight : Species → ℝ) (stoich : Reaction → Species → ℝ)
-    (rate : Reaction → ℝ)
+    (weight : Species → Scalar) (stoich : Reaction → Species → Scalar)
+    (rate : Reaction → Scalar)
     (conserved : ∀ j, ∑ i, weight i * stoich j i = 0) :
     ∑ i, weight i * (∑ j, stoich j i * rate j) = 0 := by
   calc
@@ -46,9 +47,9 @@ theorem weighted_reaction_source_zero
 external source or sink need not. Storage and divergence must have compatible
 physical units supplied by the paper. -/
 theorem weighted_local_species_balance
-    (weight : Species → ℝ) (stoich : Reaction → Species → ℝ)
-    (rate : Reaction → ℝ)
-    (storage divergence external : Species → ℝ)
+    (weight : Species → Scalar) (stoich : Reaction → Species → Scalar)
+    (rate : Reaction → Scalar)
+    (storage divergence external : Species → Scalar)
     (conserved : ∀ j, ∑ i, weight i * stoich j i = 0)
     (localLaw : ∀ i, storage i + divergence i =
       (∑ j, stoich j i * rate j) + external i) :
