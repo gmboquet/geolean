@@ -15,6 +15,132 @@ gradient bound, nor derive the complete SSA system.
 
 namespace GeoLean.Dynamics.UaSSAScaling
 
+/-- The vertical component of 3-D linear momentum balance, under the
+compendium's coordinate and stress scales, gives its dimensionless Eq. (11.16).
+The derivative-scaling identities are explicit premises representing the
+chain rule, and positive physical scales allow cancellation. -/
+theorem scaled_vertical_momentum_from_field_balance
+    (delta horizontalLength rho gravity stressScale
+      physicalShearGradientX physicalShearGradientY
+      physicalVerticalStressGradient scaledShearGradientX
+      scaledShearGradientY scaledVerticalStressGradient cosineTilt : ℝ)
+    (deltaPositive : 0 < delta)
+    (lengthPositive : 0 < horizontalLength)
+    (rhoPositive : 0 < rho)
+    (gravityPositive : 0 < gravity)
+    (stressScaleLaw : stressScale = rho * gravity * delta * horizontalLength)
+    (physicalVerticalMomentum :
+      physicalShearGradientX + physicalShearGradientY +
+        physicalVerticalStressGradient = rho * gravity * cosineTilt)
+    (scaleX : physicalShearGradientX * horizontalLength =
+      stressScale * delta * scaledShearGradientX)
+    (scaleY : physicalShearGradientY * horizontalLength =
+      stressScale * delta * scaledShearGradientY)
+    (scaleZ : physicalVerticalStressGradient * delta * horizontalLength =
+      stressScale * scaledVerticalStressGradient) :
+    delta ^ 2 * (scaledShearGradientX + scaledShearGradientY) +
+      scaledVerticalStressGradient = cosineTilt := by
+  have stressScaleNonzero : stressScale ≠ 0 := by
+    rw [stressScaleLaw]
+    positivity
+  have hscaled :
+      stressScale *
+        (delta ^ 2 * (scaledShearGradientX + scaledShearGradientY) +
+          scaledVerticalStressGradient) = stressScale * cosineTilt := by
+    calc
+      _ = delta * horizontalLength *
+          (physicalShearGradientX + physicalShearGradientY +
+            physicalVerticalStressGradient) := by
+              nlinarith [congrArg (fun v : ℝ => delta * v) scaleX,
+                congrArg (fun v : ℝ => delta * v) scaleY, scaleZ]
+      _ = delta * horizontalLength * (rho * gravity * cosineTilt) := by
+        rw [physicalVerticalMomentum]
+      _ = stressScale * cosineTilt := by rw [stressScaleLaw]; ring
+  exact (mul_left_cancel₀ stressScaleNonzero hscaled)
+
+/-- Horizontal x-momentum balance becomes Eq. (11.14) after the source's
+stress and coordinate scaling. Multiplying by `delta` avoids an unnecessary
+division in the theorem statement; since `delta > 0`, this is equivalent to
+the source's `-sin(alpha)/delta` right-hand side. -/
+theorem scaled_x_momentum_from_field_balance
+    (delta horizontalLength rho gravity stressScale
+      physicalNormalGradientX physicalShearGradientY
+      physicalShearGradientZ scaledNormalGradientX
+      scaledShearGradientY scaledShearGradientZ sineTilt : ℝ)
+    (lengthPositive : 0 < horizontalLength)
+    (rhoPositive : 0 < rho)
+    (gravityPositive : 0 < gravity)
+    (stressScaleLaw : stressScale = rho * gravity * delta * horizontalLength)
+    (physicalHorizontalMomentum :
+      physicalNormalGradientX + physicalShearGradientY +
+        physicalShearGradientZ = -(rho * gravity * sineTilt))
+    (scaleX : physicalNormalGradientX * horizontalLength =
+      stressScale * scaledNormalGradientX)
+    (scaleY : physicalShearGradientY * horizontalLength =
+      stressScale * scaledShearGradientY)
+    (scaleZ : physicalShearGradientZ * horizontalLength =
+      stressScale * scaledShearGradientZ) :
+    delta * (scaledNormalGradientX + scaledShearGradientY +
+      scaledShearGradientZ) = -sineTilt := by
+  have factorNonzero : rho * gravity * horizontalLength ≠ 0 := by positivity
+  have hscaled :
+      (rho * gravity * horizontalLength) *
+        (delta * (scaledNormalGradientX + scaledShearGradientY +
+          scaledShearGradientZ)) =
+      (rho * gravity * horizontalLength) * (-sineTilt) := by
+    calc
+      _ = stressScale * (scaledNormalGradientX + scaledShearGradientY +
+            scaledShearGradientZ) := by rw [stressScaleLaw]; ring
+      _ = horizontalLength * (physicalNormalGradientX +
+            physicalShearGradientY + physicalShearGradientZ) := by
+              nlinarith [scaleX, scaleY, scaleZ]
+      _ = (rho * gravity * horizontalLength) * (-sineTilt) := by
+        rw [physicalHorizontalMomentum]
+        ring
+  exact mul_left_cancel₀ factorNonzero hscaled
+
+/-- Horizontal y-momentum balance gives the zero-right-hand-side scaled
+equation (11.15) under the same coordinate scaling. -/
+theorem scaled_y_momentum_from_field_balance
+    (horizontalLength stressScale physicalShearGradientX
+      physicalNormalGradientY physicalShearGradientZ
+      scaledShearGradientX scaledNormalGradientY
+      scaledShearGradientZ : ℝ)
+    (stressScaleNonzero : stressScale ≠ 0)
+    (physicalHorizontalMomentum :
+      physicalShearGradientX + physicalNormalGradientY +
+        physicalShearGradientZ = 0)
+    (scaleX : physicalShearGradientX * horizontalLength =
+      stressScale * scaledShearGradientX)
+    (scaleY : physicalNormalGradientY * horizontalLength =
+      stressScale * scaledNormalGradientY)
+    (scaleZ : physicalShearGradientZ * horizontalLength =
+      stressScale * scaledShearGradientZ) :
+    scaledShearGradientX + scaledNormalGradientY +
+      scaledShearGradientZ = 0 := by
+  have hscaled :
+      stressScale * (scaledShearGradientX + scaledNormalGradientY +
+        scaledShearGradientZ) = 0 := by
+    calc
+      _ = horizontalLength * (physicalShearGradientX +
+            physicalNormalGradientY + physicalShearGradientZ) := by
+              nlinarith [scaleX, scaleY, scaleZ]
+      _ = 0 := by rw [physicalHorizontalMomentum]; ring
+  exact (mul_eq_zero.mp hscaled).resolve_left stressScaleNonzero
+
+/-- Division form of the source's x-momentum Eq. (11.14), with the positive
+aspect ratio made explicit. -/
+theorem scaled_x_momentum_source_form
+    (delta normalGradientX shearGradientY shearGradientZ sineTilt : ℝ)
+    (deltaPositive : 0 < delta)
+    (scaledBalance :
+      delta * (normalGradientX + shearGradientY + shearGradientZ) =
+        -sineTilt) :
+    normalGradientX + shearGradientY + shearGradientZ =
+      -sineTilt / delta := by
+  apply (eq_div_iff (ne_of_gt deltaPositive)).2
+  nlinarith [scaledBalance]
+
 /-- Exact residual of the reduced vertical momentum balance from the full
 scaled relation in the compendium's Eq. (11.16). -/
 theorem vertical_momentum_reduction_residual
@@ -61,5 +187,9 @@ theorem vertical_momentum_reduction_error_bound
 
 #print axioms vertical_momentum_reduction_residual
 #print axioms vertical_momentum_reduction_error_bound
+#print axioms scaled_vertical_momentum_from_field_balance
+#print axioms scaled_x_momentum_from_field_balance
+#print axioms scaled_y_momentum_from_field_balance
+#print axioms scaled_x_momentum_source_form
 
 end GeoLean.Dynamics.UaSSAScaling
