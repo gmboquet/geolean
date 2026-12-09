@@ -109,6 +109,32 @@ theorem discrete_sea_level_from_linear_causal_ice_response {n : ℕ}
   funext k
   split_ifs <;> ring
 
+/-- The archived projection notebooks use `for tp in range(0,t)`, so their
+finite sum has a strict time inequality. This source-aligned theorem records
+that exact indexing regime without silently adding a zero-lag term. -/
+theorem notebook_sea_level_from_strict_causal_ice_response {n : ℕ}
+    (output : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ))
+    (response : ℕ → ℝ)
+    (impulseResponse : ∀ k t : Fin n,
+      output (GeoLean.Dynamics.CausalDiscreteConvolution.impulse k) t =
+        if k.val < t.val then response (t.val - k.val) else 0)
+    (timeStep alpha beta delay : ℝ)
+    (globalAnomaly : ℝ → ℝ) (t : Fin n) :
+    output (sampledIntegratedMelt timeStep alpha beta delay globalAnomaly) t =
+      ∑ k : Fin n,
+        if k.val < t.val then
+          (timeStep * beta * alpha *
+            globalAnomaly ((k.val : ℝ) - delay)) *
+            response (t.val - k.val)
+        else 0 := by
+  rw [GeoLean.Dynamics.CausalDiscreteConvolution.output_eq_strict_causal_convolution
+    output response impulseResponse]
+  simp [GeoLean.Dynamics.CausalDiscreteConvolution.strictCausalConvolution,
+    sampledIntegratedMelt, melt_from_global_eq_product]
+  congr 1
+  funext k
+  split_ifs <;> ring
+
 noncomputable def switchOnResponse (μ : ℝ) (response : ℝ → ℝ) (t : ℝ) : ℝ :=
   convolution (fun _ => μ) response t
 
@@ -169,6 +195,7 @@ theorem mass_conservation_alone_does_not_select_response :
 #print axioms melt_from_global_add
 #print axioms sea_level_from_global_factorization
 #print axioms discrete_sea_level_from_linear_causal_ice_response
+#print axioms notebook_sea_level_from_strict_causal_ice_response
 #print axioms response_kernel_not_identified_by_forcing
 #print axioms mass_conservation_alone_does_not_select_response
 
