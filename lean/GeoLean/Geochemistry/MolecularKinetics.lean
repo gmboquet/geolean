@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic
 
 /-!
@@ -112,6 +113,28 @@ theorem pentacoordinate_path_balanced :
     pentacoordinateSilicate = deprotonatedSilicate + water := by
   decide
 
+/-- Kubicki, Xiao and Lasaga (1993), Table 1 MP2/6-31G* wavenumbers in cm⁻¹. -/
+def pentacoordinateWavenumbers : List ℕ :=
+  [154, 170, 263, 311, 366, 387, 404, 409, 425, 515, 585, 612, 635, 676,
+    723, 819, 860, 998, 1037, 1055, 1066, 1160, 3785, 3796, 3800, 3834, 3845]
+
+theorem pentacoordinate_reported_spectrum :
+    pentacoordinateWavenumbers.length = 3 * (1 + 5 + 5) - 6 ∧
+    ∀ mode : Fin pentacoordinateWavenumbers.length, 0 < pentacoordinateWavenumbers.get mode := by
+  decide
+
+/-- The reported numbers give positive curvature in every internal
+    vibrational mode if the squared, converted wavenumbers are the
+    eigenvalues of the mass-weighted Hessian on that subspace. -/
+theorem pentacoordinate_reported_curvature {conversion : ℝ} (positive : 0 < conversion) :
+    (Matrix.diagonal fun mode : Fin pentacoordinateWavenumbers.length =>
+      (conversion * (pentacoordinateWavenumbers.get mode : ℝ))^2).PosDef := by
+  apply Matrix.PosDef.diagonal
+  intro mode
+  have wavenumber : 0 < (pentacoordinateWavenumbers.get mode : ℝ) := by
+    exact_mod_cast pentacoordinate_reported_spectrum.2 mode
+  exact sq_pos_of_pos (mul_pos positive wavenumber)
+
 /-- Xiao and Lasaga (1996), two net reactions in the abstract. -/
 theorem quartz_alkaline_paths_balanced :
     (⟨2, 0, 7, 5, -1⟩ : SilicateFragment) + water =
@@ -171,6 +194,8 @@ end Xiao
 #print axioms transitionRate_lt_of_barrier_lt
 #print axioms common_saddle_detailed_balance
 #print axioms Xiao.pentacoordinate_path_balanced
+#print axioms Xiao.pentacoordinate_reported_spectrum
+#print axioms Xiao.pentacoordinate_reported_curvature
 #print axioms Xiao.quartz_alkaline_paths_balanced
 #print axioms Xiao.silicate_acid_paths_balanced
 #print axioms Xiao.quartz_printed_barriers_ordered
