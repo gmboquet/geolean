@@ -94,6 +94,9 @@ import GeoLean.Dynamics.ScientificScheduleSource
 import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Dynamics.ShallowWaterOriginals
 import GeoLean.Dynamics.E2EForwardPublication
+import GeoLean.Dynamics.CausalDiscreteConvolution
+import GeoLean.Dynamics.LinearMassBalanceResponse
+import GeoLean.Dynamics.LARMIPLinearResponse
 import GeoLean.Statistics.ProcedureCoverage
 import GeoLean.Statistics.CompleteExecutionSource
 import GeoLean.Statistics.JointRisk
