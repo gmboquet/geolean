@@ -413,9 +413,10 @@
       "kind": "continuum_balance",
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance",
-        "GeoLean.Physics.MaxwellChargeContinuity"
+        "GeoLean.Physics.MaxwellChargeContinuity",
+        "GeoLean.Physics.MaxwellContinuumCharge"
       ],
-      "open_obligation": "Connect Maxwell charge continuity to physical current flux and interface/boundary terms.",
+      "open_obligation": "Bind the proved 3-D box charge balance to source-specific current, charge, boundary/interface laws and any material or numerical approximation.",
       "requires": [
         "ROOT_MAXWELL",
         "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
@@ -720,9 +721,10 @@
       "kind": "fundamental_law",
       "lean_modules": [
         "GeoLean.Physics.MaxwellChargeContinuity",
+        "GeoLean.Physics.MaxwellContinuumCharge",
         "GeoLean.Physics.MagnetostaticLaplace"
       ],
-      "open_obligation": "Derive continuum differential charge continuity and boundary/interface conditions from Maxwell fields.",
+      "open_obligation": "Bind the differential Ampere-Maxwell and Gauss premises to actual fields with justified temporal/spatial derivative interchange; extend the charge theorem to weak fields and material interfaces.",
       "requires": []
     },
     "ROOT_QUANTUM": {

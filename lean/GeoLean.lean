@@ -40,6 +40,7 @@ import GeoLean.Continuum.SpeciesReactionInvariant
 import GeoLean.Numerics.ContinuousToNumericalResidual
 import GeoLean.Numerics.TimeDependentBoxResidual
 import GeoLean.Physics.LinearElasticWave
+import GeoLean.Physics.MaxwellContinuumCharge
 import GeoLean.Physics.IsotropicElasticDisplacement
 import GeoLean.Dynamics.OpenSWPCFieldToBox
 import GeoLean.Dynamics.OpenSWPCGZBElasticLimit
