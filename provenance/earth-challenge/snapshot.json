@@ -75,8 +75,8 @@
     "ROUTE_SOIL": 5268
   },
   "records_in_duplicate_doi_families": 129,
-  "register_gzip_sha256": "55fa280d12f07842b5428f810d42e65b84bb5898c9789f4dfbbcaedfed1ccb09",
-  "register_uncompressed_sha256": "9386d8c73943b609e10514339b9ddbaebe3984b25d54ee54ad9d686c2c433afd",
+  "register_gzip_sha256": "04c2bd1c0f720ef137cbeb498258d44d9487102d2d28d5f0ff893cabea0e21b3",
+  "register_uncompressed_sha256": "dbf3833ec0925eb87c20f0f8f9b67b3fc8ab1b02b1139111a3b1915b6ac5c6de",
   "reusable_shared_dependency_node_count": 39,
   "route_node_count": 17,
   "routing_basis_counts": {
@@ -152,7 +152,7 @@
     "ROUTE_SEISMIC": 1
   },
   "source_checked_partial_theory_receipts": 10,
-  "source_checked_proof_addenda": 2,
+  "source_checked_proof_addenda": 3,
   "source_equation_text_lead_index_sha256": "2cff93f3344d9322dfb6adfeb30b03cb7c628b9fcd32beb77af58f02b24ec8b0",
   "source_method_page_candidate_index_sha256": "19df0fa21603032f52a1503e5ff981211e3a94dfcbbb0de95f8fa781fddd75fd",
   "source_physics_premise_text_lead_index_sha256": "bb19abbcc4403cf2225cad78f2ef051388a70bc9f5cc124dda2f992302455794",

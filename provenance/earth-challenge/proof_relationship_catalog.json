@@ -250,9 +250,10 @@
       "kind": "approximation",
       "lean_modules": [
         "GeoLean.Physics.LinearElasticWave",
+        "GeoLean.Physics.IsotropicElasticDisplacement",
         "GeoLean.Physics.IsotropicElasticWaves"
       ],
-      "open_obligation": "Extend the 1-D constant-modulus Hooke derivation to 3-D tensor elasticity, interfaces and attenuation.",
+      "open_obligation": "Connect the 3-D constant-coefficient small-strain stress identity to actual differentiable fields; add heterogeneous coefficients, interfaces, anisotropy, attenuation and source-specific regimes.",
       "requires": [
         "BALANCE_LINEAR_MOMENTUM",
         "BALANCE_ANGULAR_MOMENTUM",

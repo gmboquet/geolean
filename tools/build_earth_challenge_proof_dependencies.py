@@ -149,6 +149,7 @@ NODES = {
          'INPUT_CONSTITUTIVE_LAW', 'INPUT_INITIAL_CONDITION',
          'INPUT_BOUNDARY_CONDITION'],
         ['GeoLean.Physics.LinearElasticWave',
+         'GeoLean.Physics.IsotropicElasticDisplacement',
          'GeoLean.Physics.IsotropicElasticWaves'], 'SHARED_BRIDGE_PARTIAL'),
     'APPROX_QUASISTATIC_EM': node('approximation',
         ['ROOT_MAXWELL', 'BALANCE_CHARGE', 'INPUT_CONSTITUTIVE_LAW',
@@ -277,7 +278,7 @@ OPEN_OBLIGATIONS = {
     'APPROX_NEWTONIAN_GRAVITY': 'Prove the weak-field, low-speed limit with an explicit bound on omitted relativistic terms.',
     'APPROX_RADIATIVE_TRANSFER': 'Derive absorption, emission and scattering transfer under stated electromagnetic/material regimes.',
     'APPROX_SHALLOW_ICE_SHELF': 'Prove depth integration, stress scaling, Glen/Weertman closure, moving boundary and grounding-line conditions.',
-    'APPROX_ELASTIC_WAVES': 'Extend the 1-D constant-modulus Hooke derivation to 3-D tensor elasticity, interfaces and attenuation.',
+    'APPROX_ELASTIC_WAVES': 'Connect the 3-D constant-coefficient small-strain stress identity to actual differentiable fields; add heterogeneous coefficients, interfaces, anisotropy, attenuation and source-specific regimes.',
     'APPROX_QUASISTATIC_EM': 'Bound neglected displacement current and bind conductivity, permeability and boundary conditions.',
     'APPROX_FLUID_HYDROSTATIC': 'Bound vertical-acceleration terms and bind density, free surface, pressure boundary and stratification.',
     'APPROX_POROUS_FLOW': 'Bind permeability/porosity, multiphase closure and heterogeneous boundary/interface conditions.',
@@ -419,7 +420,8 @@ SOURCE_SPECIFIC_DEPENDENCIES = {
 # These receipts supplement the immutable primary source-theory receipts.
 SOURCE_PROOF_ADDENDA = {
     'OA-GEO-W2738226874': [
-        'references/OA-GEO-W2738226874/openswpc_field_to_box_addendum.json'],
+        'references/OA-GEO-W2738226874/openswpc_field_to_box_addendum.json',
+        'references/OA-GEO-W2738226874/openswpc_eq5_elastic_decomposition_addendum.json'],
     'OA-GEO-W2770840879': [
         'references/OA-GEO-W2770840879/thetis_moving_surface_addendum.json'],
 }
