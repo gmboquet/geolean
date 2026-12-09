@@ -157,6 +157,9 @@ The 3-D isotropic elastic identity has the same type of receipt at
 `proof_evidence/shared/isotropic_elastic_displacement.json`. OpenSWPC's exact
 Eq. (5) elastic-plus-attenuation decomposition has a separate source-bound
 addendum and Lean output in its external reference package.
+The 3-D Maxwell charge-continuity and fixed-box proof has a shared receipt at
+`proof_evidence/shared/maxwell_continuum_charge.json`; it does not bind any
+paper's electromagnetic material law or boundary conditions.
 
 ## Paper-by-paper work order
 

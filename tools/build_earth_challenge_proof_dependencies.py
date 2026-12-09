@@ -431,6 +431,8 @@ SOURCE_PROOF_ADDENDA = {
 }
 
 SHARED_PROOF_RECEIPTS = {
+    'BALANCE_CHARGE': [
+        'proof_evidence/shared/maxwell_continuum_charge.json'],
     'BALANCE_CHEMICAL_SPECIES': [
         'proof_evidence/shared/species_reaction_invariant.json'],
     'APPROX_ELASTIC_WAVES': [
