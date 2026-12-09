@@ -60,6 +60,19 @@ theorem melt_from_global_add
 noncomputable def convolution (forcing response : ℝ → ℝ) (t : ℝ) : ℝ :=
   ∫ τ in (0 : ℝ)..t, forcing τ * response (t - τ)
 
+/-- Eqs. (1)–(3) combined: with fixed ocean scaling, melt sensitivity and
+delay, the global-temperature forcing factors out of the response integral.
+This is an exact consequence of the source's linear closures. -/
+theorem sea_level_from_global_factorization
+    (alpha beta delay t : ℝ) (globalAnomaly response : ℝ → ℝ) :
+    convolution (meltFromGlobal alpha beta delay globalAnomaly) response t =
+      (beta * alpha) *
+        convolution (fun τ => globalAnomaly (τ - delay)) response t := by
+  unfold convolution
+  simp_rw [melt_from_global_eq_product]
+  simp_rw [mul_assoc]
+  rw [integral_const_mul, integral_const_mul]
+
 noncomputable def switchOnResponse (μ : ℝ) (response : ℝ → ℝ) (t : ℝ) : ℝ :=
   convolution (fun _ => μ) response t
 
@@ -95,5 +108,6 @@ theorem recover_response_from_switch_on
 #print axioms recover_response_from_switch_on
 #print axioms melt_from_global_eq_product
 #print axioms melt_from_global_add
+#print axioms sea_level_from_global_factorization
 
 end GeoLean.Dynamics.LARMIPLinearResponse
