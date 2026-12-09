@@ -248,6 +248,7 @@
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "approximation",
       "lean_modules": [
+        "GeoLean.Physics.LinearElasticWave",
         "GeoLean.Physics.IsotropicElasticWaves"
       ],
       "requires": [
@@ -270,6 +271,7 @@
         "BALANCE_LINEAR_MOMENTUM",
         "BALANCE_ENERGY_ENTROPY",
         "APPROX_NEWTONIAN_GRAVITY",
+        "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL",
         "INPUT_REGIME_SCALE",
         "INPUT_DOMAIN_GEOMETRY",
         "INPUT_BOUNDARY_CONDITION"
@@ -373,6 +375,7 @@
         "BALANCE_LINEAR_MOMENTUM",
         "BALANCE_ANGULAR_MOMENTUM",
         "APPROX_NEWTONIAN_GRAVITY",
+        "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL",
         "INPUT_DOMAIN_GEOMETRY",
         "INPUT_CONSTITUTIVE_LAW",
         "INPUT_INITIAL_CONDITION",
@@ -384,78 +387,88 @@
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "continuum_balance",
       "lean_modules": [
-        "GeoLean.Continuum.LocalFieldToCellBalance"
+        "GeoLean.Continuum.LocalFieldToBoxBalance"
       ],
       "requires": [
         "ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION",
         "INPUT_DOMAIN_GEOMETRY",
-        "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL"
+        "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
       ]
     },
     "BALANCE_CHARGE": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "continuum_balance",
       "lean_modules": [
-        "GeoLean.Continuum.LocalFieldToCellBalance",
+        "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Physics.MaxwellChargeContinuity"
       ],
       "requires": [
         "ROOT_MAXWELL",
-        "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL"
+        "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
       ]
     },
     "BALANCE_CHEMICAL_SPECIES": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "continuum_balance",
       "lean_modules": [
-        "GeoLean.Continuum.LocalFieldToCellBalance",
+        "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Coupling.ReactionConstitutiveBalance"
       ],
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "ROOT_LOCAL_ELEMENTAL_CONSERVATION",
         "INPUT_COMPOSITION",
-        "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL"
+        "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
       ]
     },
     "BALANCE_CLASSICAL_MASS": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "continuum_balance",
       "lean_modules": [
-        "GeoLean.Continuum.LocalFieldToCellBalance",
+        "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Continuum.OrientedMeshConservation",
         "GeoLean.Dynamics.UaMassContinuity"
       ],
       "requires": [
         "ROOT_LOCAL_MASS_CONSERVATION",
         "INPUT_COMPOSITION",
-        "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL"
+        "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
       ]
     },
     "BALANCE_ENERGY_ENTROPY": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "continuum_balance",
       "lean_modules": [
-        "GeoLean.Continuum.LocalFieldToCellBalance",
+        "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Continuum.CoupledEnergy"
       ],
       "requires": [
         "ROOT_THERMODYNAMICS",
         "ROOT_LOCAL_ENERGY_CONSERVATION",
-        "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL"
+        "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
       ]
     },
     "BALANCE_LINEAR_MOMENTUM": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "continuum_balance",
       "lean_modules": [
-        "GeoLean.Continuum.LocalFieldToCellBalance",
+        "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Dynamics.UaSSAScaling"
       ],
       "requires": [
         "ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION",
         "INPUT_DOMAIN_GEOMETRY",
-        "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL"
+        "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
+      ]
+    },
+    "BRIDGE_EXACT_BALANCE_TO_NUMERICAL_RESIDUAL": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Numerics.ContinuousToNumericalResidual"
+      ],
+      "requires": [
+        "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
       ]
     },
     "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL": {
@@ -463,6 +476,14 @@
       "kind": "mathematical_bridge",
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToCellBalance"
+      ],
+      "requires": []
+    },
+    "BRIDGE_LOCAL_CONSERVATION_TO_BOX": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Continuum.LocalFieldToBoxBalance"
       ],
       "requires": []
     },
@@ -552,13 +573,14 @@
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "numerical_method",
       "lean_modules": [
-        "GeoLean.Continuum.LocalFieldToCellBalance",
-        "GeoLean.Continuum.OrientedMeshConservation"
+        "GeoLean.Continuum.LocalFieldToBoxBalance",
+        "GeoLean.Continuum.OrientedMeshConservation",
+        "GeoLean.Numerics.ContinuousToNumericalResidual"
       ],
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "INPUT_DOMAIN_GEOMETRY",
-        "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL"
+        "BRIDGE_EXACT_BALANCE_TO_NUMERICAL_RESIDUAL"
       ]
     },
     "METHOD_TIME_EVOLUTION": {

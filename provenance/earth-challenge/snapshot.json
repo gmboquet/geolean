@@ -6,7 +6,7 @@
   "earth_challenge_owner_catalog_external_relative_path": "challenges/catalog.json",
   "earth_challenge_owner_catalog_sha256": "be9576ac1c79e75dfb762db1b71af7091d431209426b9557f67992e394372027",
   "format": "geolean-earth-challenge-proof-relationship-snapshot/1",
-  "generated_lean_catalog_sha256": "1b3828abc31f74b8012f47453a37e0abea1d1617ea4aa122a6428141ed0de83a",
+  "generated_lean_catalog_sha256": "cca95786f90f20b9359084d8768f026514e2f4ce997e0be58f5e86b4ff268df0",
   "paper_records": 93975,
   "pdf_recovery_status_counts": {
     "ACCESS_OR_IDENTITY_UNRESOLVED": 5220,
@@ -28,7 +28,8 @@
     "BALANCE_CLASSICAL_MASS": 52956,
     "BALANCE_ENERGY_ENTROPY": 26747,
     "BALANCE_LINEAR_MOMENTUM": 10821,
-    "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL": 63487,
+    "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL": 2,
+    "BRIDGE_LOCAL_CONSERVATION_TO_BOX": 63487,
     "INPUT_BIOLOGICAL_MECHANISM": 14455,
     "INPUT_BOUNDARY_CONDITION": 10567,
     "INPUT_COMPOSITION": 69106,
@@ -96,7 +97,7 @@
     "VISUALLY_SCREENED_BACKGROUND_OR_RESULTS_PAGE_ONLY": 3,
     "VISUALLY_SCREENED_METHOD_PAGE_ONLY": 8
   },
-  "shared_dependency_node_count": 43,
+  "shared_dependency_node_count": 45,
   "source_checked_original_pdfs_sha256_verified": 10,
   "source_checked_partial_route_reuse_count_by_node": {
     "APPROX_ELASTIC_WAVES": 1,
@@ -111,7 +112,8 @@
     "BALANCE_CLASSICAL_MASS": 5,
     "BALANCE_ENERGY_ENTROPY": 6,
     "BALANCE_LINEAR_MOMENTUM": 6,
-    "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL": 8,
+    "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL": 2,
+    "BRIDGE_LOCAL_CONSERVATION_TO_BOX": 8,
     "INPUT_BIOLOGICAL_MECHANISM": 1,
     "INPUT_BOUNDARY_CONDITION": 4,
     "INPUT_COMPOSITION": 8,
