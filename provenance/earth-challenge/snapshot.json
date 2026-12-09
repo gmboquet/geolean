@@ -7,7 +7,7 @@
   "earth_challenge_owner_catalog_external_relative_path": "challenges/catalog.json",
   "earth_challenge_owner_catalog_sha256": "be9576ac1c79e75dfb762db1b71af7091d431209426b9557f67992e394372027",
   "format": "geolean-earth-challenge-proof-relationship-snapshot/1",
-  "generated_lean_catalog_sha256": "cca95786f90f20b9359084d8768f026514e2f4ce997e0be58f5e86b4ff268df0",
+  "generated_lean_catalog_sha256": "f831b989be0b26ce5ecbaf7f9e1c92c5cc5a91d56456fd7cac265d8053d7a0eb",
   "paper_assumption_type_count": 10,
   "paper_records": 93975,
   "pdf_recovery_status_counts": {
@@ -76,7 +76,7 @@
   "records_in_duplicate_doi_families": 129,
   "register_gzip_sha256": "566c36bd36156285db6dc1d89cc00e39cf8692e3dd9b6b1435b8d7ce7ecc6574",
   "register_uncompressed_sha256": "c3d354d7d8a30e800e720e409c5d17c54a44b3d5c1dac73d9f1421ec0cacded3",
-  "reusable_shared_dependency_node_count": 35,
+  "reusable_shared_dependency_node_count": 37,
   "route_node_count": 17,
   "routing_basis_counts": {
     "EARTH_CHALLENGE_OWNER_FIELD_CANDIDATE": 2528,
@@ -100,7 +100,7 @@
     "VISUALLY_SCREENED_BACKGROUND_OR_RESULTS_PAGE_ONLY": 3,
     "VISUALLY_SCREENED_METHOD_PAGE_ONLY": 8
   },
-  "shared_dependency_node_count": 45,
+  "shared_dependency_node_count": 47,
   "source_checked_original_pdfs_sha256_verified": 10,
   "source_checked_partial_route_reuse_count_by_node": {
     "APPROX_ELASTIC_WAVES": 1,
