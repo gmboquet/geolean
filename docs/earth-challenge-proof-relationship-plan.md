@@ -62,6 +62,10 @@ The [duplicate DOI-family roster](../provenance/earth-challenge/duplicate_doi_fa
 contains 64 families spanning 129 records; 15 families have differing
 candidate routes. These records share a paper-family review queue, but no
 version equivalence or shared proof is assumed from the DOI alone.
+Actual payload hashes establish 24 identical original-PDF byte groups across
+22 families; six of those families still have conflicting candidate routes.
+This permits reuse of the exact PDF review while leaving manuscript,
+supplement and scientific version equivalence unresolved.
 
 ## Proof graph
 

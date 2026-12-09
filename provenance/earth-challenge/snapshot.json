@@ -3,10 +3,12 @@
   "complete_fundamental_to_paper_lean_proofs": 0,
   "duplicate_doi_family_count": 64,
   "duplicate_families_with_candidate_route_disagreement": 15,
+  "duplicate_families_with_verified_identical_original_pdf_bytes": 22,
   "earth_challenge_owner_catalog_external_relative_path": "challenges/catalog.json",
   "earth_challenge_owner_catalog_sha256": "be9576ac1c79e75dfb762db1b71af7091d431209426b9557f67992e394372027",
   "format": "geolean-earth-challenge-proof-relationship-snapshot/1",
   "generated_lean_catalog_sha256": "cca95786f90f20b9359084d8768f026514e2f4ce997e0be58f5e86b4ff268df0",
+  "paper_assumption_type_count": 10,
   "paper_records": 93975,
   "pdf_recovery_status_counts": {
     "ACCESS_OR_IDENTITY_UNRESOLVED": 5220,
@@ -74,6 +76,7 @@
   "records_in_duplicate_doi_families": 129,
   "register_gzip_sha256": "566c36bd36156285db6dc1d89cc00e39cf8692e3dd9b6b1435b8d7ce7ecc6574",
   "register_uncompressed_sha256": "c3d354d7d8a30e800e720e409c5d17c54a44b3d5c1dac73d9f1421ec0cacded3",
+  "reusable_shared_dependency_node_count": 35,
   "route_node_count": 17,
   "routing_basis_counts": {
     "EARTH_CHALLENGE_OWNER_FIELD_CANDIDATE": 2528,
@@ -168,5 +171,6 @@
     "Waste Management and Disposal": 5056,
     "Water Science and Technology": 5150
   },
-  "unique_doi_families_present": 93910
+  "unique_doi_families_present": 93910,
+  "verified_identical_original_pdf_byte_groups": 24
 }
