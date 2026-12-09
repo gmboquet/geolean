@@ -124,9 +124,82 @@ theorem five_sector_paper_output_from_linearized_state
   exact paper_output_from_linearized_state
     (A r) (b r) (c r) timeStep (alpha r) beta (delay r) globalAnomaly t
 
+/-- Under a constant switch-on forcing, the increment in state at time `t`
+is the unit impulse state after `t` transition steps, scaled by forcing. -/
+theorem constant_switch_on_state_increment (A : V →ₗ[ℝ] V) (b : V)
+    (mu : ℝ) (t : ℕ) :
+    state A b (fun _ => mu) (t + 1) =
+      state A b (fun _ => mu) t + mu • impulseState A b t := by
+  induction t with
+  | zero => simp [state, impulseState]
+  | succ t ih =>
+      calc
+        state A b (fun _ => mu) (t + 1 + 1) =
+            A (state A b (fun _ => mu) (t + 1)) + mu • b := rfl
+        _ = A (state A b (fun _ => mu) t +
+              mu • impulseState A b t) + mu • b := by rw [ih]
+        _ = state A b (fun _ => mu) (t + 1) +
+              mu • impulseState A b (t + 1) := by
+            rw [map_add, map_smul]
+            change A (state A b (fun _ => mu) t) +
+              mu • A (impulseState A b t) + mu • b =
+                (A (state A b (fun _ => mu) t) + mu • b) +
+                  mu • A (impulseState A b t)
+            abel
+
+/-- The discrete analogue of the paper's Eq. (4): differentiating the
+constant switch-on output gives the response kernel times forcing. -/
+theorem constant_switch_on_output_increment (A : V →ₗ[ℝ] V) (b : V)
+    (c : V →ₗ[ℝ] ℝ) (mu : ℝ) (t : ℕ) :
+    output A b c (fun _ => mu) (t + 1) -
+      output A b c (fun _ => mu) t =
+        mu * c (impulseState A b t) := by
+  rw [output, constant_switch_on_state_increment]
+  simp [output, map_add, map_smul, smul_eq_mul]
+
+/-- For nonzero constant forcing, the response kernel is recovered exactly
+from the finite difference of two successive switch-on outputs. -/
+theorem recover_impulse_from_constant_switch_on (A : V →ₗ[ℝ] V) (b : V)
+    (c : V →ₗ[ℝ] ℝ) (mu : ℝ) (hmu : mu ≠ 0) (t : ℕ) :
+    c (impulseState A b t) =
+      (output A b c (fun _ => mu) (t + 1) -
+        output A b c (fun _ => mu) t) / mu := by
+  rw [constant_switch_on_output_increment]
+  field_simp
+
+/-- In the fixed linear regime, scaling a constant melt forcing scales the
+entire state trajectory by exactly the same factor. -/
+theorem constant_switch_on_state_scales (A : V →ₗ[ℝ] V) (b : V)
+    (mu scale : ℝ) (t : ℕ) :
+    state A b (fun _ => scale * mu) t =
+      scale • state A b (fun _ => mu) t := by
+  induction t with
+  | zero => simp [state]
+  | succ t ih =>
+      change A (state A b (fun _ => scale * mu) t) +
+        (scale * mu) • b =
+          scale • (A (state A b (fun _ => mu) t) + mu • b)
+      rw [ih, map_smul, smul_add, smul_smul]
+
+/-- The same exact scaling holds for the diagnostic sea-level response.
+Nonzero fitted exponents in the paper therefore quantify departure from
+this fixed-linear-state idealization. -/
+theorem constant_switch_on_output_scales (A : V →ₗ[ℝ] V) (b : V)
+    (c : V →ₗ[ℝ] ℝ) (mu scale : ℝ) (t : ℕ) :
+    output A b c (fun _ => scale * mu) t =
+      scale * output A b c (fun _ => mu) t := by
+  unfold output
+  rw [constant_switch_on_state_scales]
+  simp
+
 #print axioms state_eq_impulse_sum
 #print axioms output_eq_strict_convolution
 #print axioms paper_output_from_linearized_state
 #print axioms five_sector_paper_output_from_linearized_state
+#print axioms constant_switch_on_state_increment
+#print axioms constant_switch_on_output_increment
+#print axioms recover_impulse_from_constant_switch_on
+#print axioms constant_switch_on_state_scales
+#print axioms constant_switch_on_output_scales
 
 end GeoLean.Dynamics.LinearStateSpaceResponse
