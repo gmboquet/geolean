@@ -443,7 +443,7 @@
         "GeoLean.Continuum.OrientedMeshConservation",
         "GeoLean.Dynamics.UaMassContinuity"
       ],
-      "open_obligation": "Bind a typed density/flux/source field, time derivative and geometry to the generic box theorem.",
+      "open_obligation": "Bind a typed density, flux, source and geometry; distinguish steady, transient, weak and moving-domain regimes.",
       "requires": [
         "ROOT_LOCAL_MASS_CONSERVATION",
         "INPUT_COMPOSITION",
@@ -477,6 +477,20 @@
         "ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION",
         "INPUT_DOMAIN_GEOMETRY",
         "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
+      ]
+    },
+    "BALANCE_TIME_DEPENDENT_MASS_INVENTORY": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "continuum_balance",
+      "lean_modules": [
+        "GeoLean.Continuum.MassContinuityBox"
+      ],
+      "open_obligation": "Bind source-specific density, velocity, mass source and dominated regularity; extend to moving domains and interfaces.",
+      "requires": [
+        "ROOT_LOCAL_MASS_CONSERVATION",
+        "INPUT_COMPOSITION",
+        "INPUT_DOMAIN_GEOMETRY",
+        "BRIDGE_TIME_DERIVATIVE_TO_INVENTORY"
       ]
     },
     "BRIDGE_EXACT_BALANCE_TO_NUMERICAL_RESIDUAL": {
