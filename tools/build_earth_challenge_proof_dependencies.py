@@ -40,7 +40,8 @@ NODES = {
         'GeoLean.Physics.MaxwellContinuumCharge',
         'GeoLean.Physics.MagnetostaticLaplace'], status='SCOPED_LEAN_SUBCLAIM'),
     'ROOT_THERMODYNAMICS': node('fundamental_law', modules=[
-        'GeoLean.Physics.ThermodynamicPair'], status='SCOPED_LEAN_SUBCLAIM'),
+        'GeoLean.Physics.ThermodynamicPair',
+        'GeoLean.Continuum.SpatialEntropyBalance'], status='SCOPED_LEAN_SUBCLAIM'),
     'ROOT_RELATIVITY': node('fundamental_law', modules=[
         'GeoLean.Physics.LorentzInterval'], status='SCOPED_LEAN_SUBCLAIM'),
     'ROOT_STANDARD_MODEL': node('fundamental_law'),
@@ -117,7 +118,8 @@ NODES = {
         ['ROOT_THERMODYNAMICS', 'ROOT_LOCAL_ENERGY_CONSERVATION',
          'BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
         ['GeoLean.Continuum.LocalFieldToBoxBalance',
-         'GeoLean.Continuum.CoupledEnergy'], 'SHARED_BRIDGE_PARTIAL'),
+         'GeoLean.Continuum.CoupledEnergy',
+         'GeoLean.Continuum.SpatialEntropyBalance'], 'SHARED_BRIDGE_PARTIAL'),
     'BALANCE_CHARGE': node('continuum_balance',
         ['ROOT_MAXWELL', 'BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
         ['GeoLean.Continuum.LocalFieldToBoxBalance',
@@ -256,7 +258,7 @@ NODES = {
 OPEN_OBLIGATIONS = {
     'ROOT_QUANTUM': 'Formalize the applicable many-body or field model and its scale limit; current two-state norm lemma is scoped.',
     'ROOT_MAXWELL': 'Bind the differential Ampere-Maxwell and Gauss premises to actual fields with justified temporal/spatial derivative interchange; extend the charge theorem to weak fields and material interfaces.',
-    'ROOT_THERMODYNAMICS': 'Formalize spatial first/second laws with entropy production, material state and phase regimes.',
+    'ROOT_THERMODYNAMICS': 'Bind the spatial entropy ledger to actual energy/heat fields and constitutive production; formalize material state, phase regimes and the full first/second-law coupling.',
     'ROOT_RELATIVITY': 'Formalize the field equations and controlled weak-field limit where a paper invokes gravity.',
     'ROOT_STANDARD_MODEL': 'No Standard Model field theory or controlled coarse-graining proof is formalized.',
     'ROOT_LOCAL_MASS_CONSERVATION': 'Bind the paper material species, transport frame and local continuity equation to a source anchor.',
@@ -275,7 +277,7 @@ OPEN_OBLIGATIONS = {
     'BALANCE_TIME_DEPENDENT_MASS_INVENTORY': 'Bind source-specific density, velocity, mass source and dominated regularity; extend to moving domains and interfaces.',
     'BALANCE_LINEAR_MOMENTUM': 'Connect the stress-divergence and body-force field law to multidimensional traction fluxes.',
     'BALANCE_ANGULAR_MOMENTUM': 'Prove the tensor angular-momentum balance and paper-specific torque/interface conditions.',
-    'BALANCE_ENERGY_ENTROPY': 'Connect spatial energy flux and nonnegative entropy production to material and heat closures.',
+    'BALANCE_ENERGY_ENTROPY': 'Bind the proved entropy inequality and generic energy box law to source-specific material, heat/work flux, interfaces and production closure.',
     'BALANCE_CHARGE': 'Bind the proved 3-D box charge balance to source-specific current, charge, boundary/interface laws and any material or numerical approximation.',
     'BALANCE_CHEMICAL_SPECIES': 'Prove species and elemental invariants for the chosen reaction network and transport closure.',
     'APPROX_NEWTONIAN_GRAVITY': 'Prove the weak-field, low-speed limit with an explicit bound on omitted relativistic terms.',
