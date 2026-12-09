@@ -18,12 +18,25 @@ One additive OpenSWPC receipt binds its printed page-3 Eq. (1) to a new
 three-dimensional fixed-box momentum theorem; the primary receipt remains
 unchanged in the external corpus. Its viscoelastic Eqs. (2)–(6), temporal
 regularity, solver and numerical validation remain open.
+An additive Thetis receipt binds printed page 4361, Eqs. (2)–(3), to the
+proved horizontal derivative of its actual moving-surface anomaly integral
+and the resulting pressure-gradient identity. Local regularity and domination
+remain explicit hypotheses; hydrostatic error, tracer coupling, DG operators,
+time integration and numerical validation remain open.
 There are **zero** verified complete proofs from fundamental physics to a paper's
 theory. The per-paper [route register](../provenance/earth-challenge/paper_routes.jsonl.gz)
 distinguishes 10 source-checked partial routes, 90,767 topic-label candidate
 routes, 2,528 Earth Challenge owner-field candidate routes, and 670 sources
 still needing a physics route. These counts are
 coverage of the planning index, not proof coverage.
+The external corpus also has a SHA-bound, page-preserving text lead index for
+13,461 PDFs. Its method-heading, equation, premise and dependency-word page
+numbers are copied into the route register as **unverified retrieval leads**.
+The current lead coverage is 7,546 sources with method-page candidates, 5,232
+with equation-page candidates, 11,428 with premise-page candidates and 2,001
+with a dependency-word candidate from the GeoLean lexicon.
+They do not establish eligibility, the actual physical route, a source-bound
+assumption or a proof. Original PDF pages still require visual inspection.
 When a topic label yields multiple routes, they are **alternatives** pending
 source review; they are not simultaneous physical requirements. The 10
 source-checked mixed routes identify jointly used components, still without
@@ -41,7 +54,7 @@ proved requirements. The original PDF and source-theory receipt hashes are
 retained for the 10 source-checked cases.
 
 The [catalog](../provenance/earth-challenge/proof_relationship_catalog.json)
-has 48 non-route dependency types (38 shared physics/mathematics/method types
+has 49 non-route dependency types (39 shared physics/mathematics/method types
 and 10 source-bound assumption types) and 17 geoscience route types. Its edges point
 from a claim to a required prerequisite. GeoLean's
 [`DependencyRelations.lean`](../lean/GeoLean/Proof/DependencyRelations.lean)
@@ -105,8 +118,10 @@ are separate graph edges when the scientific claim requires them.
 | --- | --- | --- | --- |
 | Local field law to cell balance | One-dimensional local storage + flux derivative = source → oriented interval balance and cancellation of an internal interface flux | `LocalFieldToCellBalance` proves the interval integral from the fundamental theorem of calculus, adjacent-cell flux cancellation, and the source-free closed-cell corollary; all hypotheses are explicit | Connect to unit-aware fields, moving domains, interfaces and the chosen flux discretization. A paper still has to establish its physical local law and domain conditions. |
 | Local field law to rectangular box balance | Local storage + divergence of a flux = source → sum of outward face-flux integrals in any positive finite dimension | `LocalFieldToBoxBalance` proves this bridge using Mathlib's divergence theorem, with explicit bounds, regularity, integrability and local-law hypotheses; it applies to a 3-D box by taking `n = 2` | Extend to curved and moving domains, discontinuous material interfaces, distributional/weak laws and actual solver fluxes. Source-specific roots and constitutive closures remain open. |
+| Moving upper-limit differentiation | Parameter-dependent integrand and differentiable upper surface → integral derivative equals the fixed-limit parameter integral plus the boundary value times surface derivative | `MovingUpperLimit` proves the dominated one-horizontal-slice result; `ThetisHydrostaticPressure` composes it with source Eqs. (2)–(3) | Bind source regularity witnesses; extend to two moving boundaries, curved domains, interfaces and weak fields. |
 | Time-dependent field to inventory derivative | Time derivative of density under a fixed-box integral plus local box law → `dM/dt + outward flux = integrated source` | `TimeDependentBoxBalance` proves differentiation under the integral from local domination and integrability hypotheses, then composes it with `BoxLaw.exact_balance` | Prove Reynolds transport for moving domains and weak-field variants; bind the paper's density regularity, time scale and material law. |
 | Fixed-box mass inventory | Local `∂tρ + div(ρu) = s` → total-mass derivative plus outward mass flux equals integrated source | `MassContinuityBox` proves this in any positive finite dimension under explicit spatial and temporal regularity; it includes the 3-D case | Bind each paper's density, velocity, source, composition and regime; extend to moving and discontinuous domains. |
+| Reaction-network species invariant | Paper-supplied stoichiometric coefficients and conserved elemental or mass weights → reaction sources cancel in the weighted local species balance | `SpeciesReactionInvariant` proves both finite-network cancellation and the local storage/divergence identity, with external sources retained | Bind each paper's species, reaction network, units, transport law, domain, boundary fluxes and any unmodeled phase transfer. |
 | Exact balance to numerical residual | Exact control-volume balance plus separate storage, flux and source approximation errors → a bound on the computed conservation residual | `ContinuousToNumericalResidual` proves the sum-of-errors bound and composes it with a validated `BoxLaw`; all three tolerances remain hypotheses | Connect each tolerance to consistency, quadrature, solver, roundoff and observation estimates for the paper's algorithm and domain. |
 | Time-dependent field to numerical residual | Local field law plus dominated time derivative, exact box balance and numerical error estimates → bounded computed inventory residual | `TimeDependentBoxResidual` composes the proved field-to-inventory chain with the numerical error theorem | Supply paper-specific initial/boundary data and independently justified rate, flux and source tolerances; extend beyond fixed boxes. |
 | Classical continuum limit | Quantum, relativity and Standard Model laws → coarse-grained matter and momentum balances where that deeper bridge is claimed | Two-state Schrödinger norm, 1+1 Lorentz interval and separate balance lemmas only | Define the adopted species, no-transmutation regime, frame and scale separation. Most paper routes start from an explicitly stated local conservation law instead of claiming a full Standard Model limit. Full Standard Model formalization is absent. |

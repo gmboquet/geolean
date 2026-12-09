@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import GeoLean.Continuum.MovingUpperLimit
 
 /-!
 # Thetis hydrostatic pressure and momentum reduction
@@ -23,11 +24,12 @@ exact hydrostatic model regime. Their reduction to vertical balance, and the
 implication from vertical balance and surface pressure to column pressure,
 are proved below.
 The density column is constructed as a definite integral under continuity,
-and its reference/anomaly decomposition is proved. Derivation of the momentum
-conservative momentum equation from a weak or microscopic law, physical
-adequacy of the hydrostatic regime,
-horizontal differentiation of the moving-surface anomaly integral, tracer
-closure, DG spatial operators and time-stepping error remain obligations.
+and its reference/anomaly decomposition is proved. Horizontal differentiation
+of the moving-surface anomaly integral is also proved under explicit local
+measurability, integrability, domination and boundary-continuity premises.
+Derivation of the conservative momentum equation from a weak or microscopic
+law, physical adequacy of the hydrostatic regime, tracer closure, DG spatial
+operators and time-stepping error remain obligations.
 -/
 
 namespace GeoLean.Dynamics.ThetisHydrostaticPressure
@@ -436,6 +438,63 @@ theorem horizontal_pressure_gradient_component
   field_simp [densityNonzero]
   ring
 
+/-- Eq. (2) with Eq. (3)'s anomaly column written as the actual moving
+free-surface integral. The derivative of that column is proved from explicit
+local regularity and domination, rather than supplied as an opaque premise. -/
+theorem horizontal_pressure_gradient_component_of_moving_surface
+    (lower upper referenceDensity gravity depth x radius bound surfaceRate
+      atmosphereDerivative : ℝ)
+    (surface atmosphere : ℝ → ℝ) (anomaly anomalyX : ℝ → ℝ → ℝ)
+    (densityPositive : 0 < referenceDensity)
+    (radiusPositive : 0 < radius)
+    (depthMem : depth ∈ Set.Icc lower upper)
+    (surfaceMem : ∀ y ∈ Metric.ball x radius, surface y ∈ Set.Icc lower upper)
+    (anomalyMeasurable : ∀ y ∈ Metric.ball x radius,
+      MeasureTheory.AEStronglyMeasurable (anomaly y)
+        (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (anomalyIntegrable : ∀ y ∈ Metric.ball x radius,
+      MeasureTheory.Integrable (anomaly y)
+        (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (anomalyXMeasurable : MeasureTheory.AEStronglyMeasurable (anomalyX x)
+      (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (rateBound : ∀ z ∈ Set.Icc lower upper, ∀ y ∈ Metric.ball x radius,
+      ‖anomalyX y z‖ ≤ bound)
+    (pointwiseDerivative : ∀ z ∈ Set.Icc lower upper,
+      ∀ y ∈ Metric.ball x radius,
+        HasDerivAt (fun w => anomaly w z) (anomalyX y z) y)
+    (surfaceDerivative : HasDerivAt surface surfaceRate x)
+    (boundaryMeasurable :
+      StronglyMeasurableAtFilter (anomaly x) (nhds (surface x)))
+    (boundaryContinuous : ContinuousAt (anomaly x) (surface x))
+    (atmosphereDifferentiable : HasDerivAt atmosphere atmosphereDerivative x) :
+    deriv (columnPressure referenceDensity gravity depth surface
+      (fun y => ∫ z in depth..surface y, anomaly y z) atmosphere) x /
+        referenceDensity =
+      gravity * surfaceRate + gravity *
+        (((∫ z in depth..surface x, anomalyX x z) +
+          anomaly x (surface x) * surfaceRate) / referenceDensity) +
+      atmosphereDerivative / referenceDensity := by
+  have actualDerivative : HasDerivAt
+      (fun y => ∫ z in depth..surface y, anomaly y z)
+      ((∫ z in depth..surface x, anomalyX x z) +
+        anomaly x (surface x) * surfaceRate) x :=
+    GeoLean.Continuum.MovingUpperLimit.hasDerivAt_integral_moving_upper_of_dominated_loc_of_deriv_le
+      lower upper depth x radius bound surfaceRate surface anomaly anomalyX
+      radiusPositive depthMem surfaceMem anomalyMeasurable anomalyIntegrable
+      anomalyXMeasurable rateBound pointwiseDerivative surfaceDerivative
+      boundaryMeasurable boundaryContinuous
+  rw [horizontal_pressure_gradient_component referenceDensity gravity depth x
+      surfaceRate
+      ((∫ z in depth..surface x, anomalyX x z) +
+        anomaly x (surface x) * surfaceRate)
+      atmosphereDerivative surface
+      (fun y => ∫ z in depth..surface y, anomaly y z) atmosphere densityPositive
+      surfaceDerivative actualDerivative atmosphereDifferentiable,
+    baroclinic_head_derivative referenceDensity x
+      ((∫ z in depth..surface x, anomalyX x z) +
+        anomaly x (surface x) * surfaceRate)
+      (fun y => ∫ z in depth..surface y, anomaly y z) actualDerivative]
+
 theorem momentum_reduction_component
     (referenceDensity gravity acceleration advection verticalTransport
       coriolis surfaceGradient baroclinicGradient atmosphereGradient
@@ -467,6 +526,7 @@ theorem momentum_reduction_component
 #print axioms column_pressure_from_conservative_balances_and_integral
 #print axioms column_pressure_derivative
 #print axioms horizontal_pressure_gradient_component
+#print axioms horizontal_pressure_gradient_component_of_moving_surface
 #print axioms momentum_reduction_component
 
 end GeoLean.Dynamics.ThetisHydrostaticPressure

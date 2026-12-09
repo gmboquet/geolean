@@ -425,6 +425,7 @@
       "kind": "continuum_balance",
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance",
+        "GeoLean.Continuum.SpeciesReactionInvariant",
         "GeoLean.Coupling.ReactionConstitutiveBalance"
       ],
       "open_obligation": "Prove species and elemental invariants for the chosen reaction network and transport closure.",
@@ -520,6 +521,15 @@
         "GeoLean.Continuum.LocalFieldToBoxBalance"
       ],
       "open_obligation": "Extend the rectangular smooth-field divergence result to curved/moving domains and material interfaces.",
+      "requires": []
+    },
+    "BRIDGE_MOVING_UPPER_LIMIT": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Continuum.MovingUpperLimit"
+      ],
+      "open_obligation": "Bind paper regularity witnesses; extend the dominated one-sided result to two moving boundaries, curved domains, interfaces and weak fields.",
       "requires": []
     },
     "BRIDGE_TIME_DERIVATIVE_TO_INVENTORY": {
@@ -1037,6 +1047,7 @@
     ],
     "OA-GEO-W2770840879": [
       "APPROX_FLUID_HYDROSTATIC",
+      "BRIDGE_MOVING_UPPER_LIMIT",
       "METHOD_FINITE_ELEMENT",
       "METHOD_TIME_EVOLUTION"
     ],
