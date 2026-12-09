@@ -135,6 +135,35 @@ theorem notebook_sea_level_from_strict_causal_ice_response {n : ℕ}
   funext k
   split_ifs <;> ring
 
+/-- The five-sector projection in the archived notebooks is the sum of five
+strictly causal response calculations. Each sector may have its own ocean
+scaling, delay, and ice response kernel; the shared melt sensitivity is an
+explicit empirical input. This theorem derives the entire finite sector
+aggregation from five linear shifted-impulse operators, without asserting
+that the underlying ice-sheet simulators satisfy those premises. -/
+theorem five_sector_notebook_projection {n : ℕ}
+    (output : Fin 5 → (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ))
+    (response : Fin 5 → ℕ → ℝ)
+    (impulseResponse : ∀ r : Fin 5, ∀ k t : Fin n,
+      output r (GeoLean.Dynamics.CausalDiscreteConvolution.impulse k) t =
+        if k.val < t.val then response r (t.val - k.val) else 0)
+    (timeStep beta : ℝ) (alpha delay : Fin 5 → ℝ)
+    (globalAnomaly : ℝ → ℝ) (t : Fin n) :
+    (∑ r : Fin 5,
+      output r (sampledIntegratedMelt timeStep (alpha r) beta
+        (delay r) globalAnomaly) t) =
+      ∑ r : Fin 5, ∑ k : Fin n,
+        if k.val < t.val then
+          (timeStep * beta * alpha r *
+            globalAnomaly ((k.val : ℝ) - delay r)) *
+            response r (t.val - k.val)
+        else 0 := by
+  apply Finset.sum_congr rfl
+  intro r _
+  exact notebook_sea_level_from_strict_causal_ice_response
+    (output r) (response r) (impulseResponse r)
+    timeStep (alpha r) beta (delay r) globalAnomaly t
+
 noncomputable def switchOnResponse (μ : ℝ) (response : ℝ → ℝ) (t : ℝ) : ℝ :=
   convolution (fun _ => μ) response t
 
@@ -196,6 +225,7 @@ theorem mass_conservation_alone_does_not_select_response :
 #print axioms sea_level_from_global_factorization
 #print axioms discrete_sea_level_from_linear_causal_ice_response
 #print axioms notebook_sea_level_from_strict_causal_ice_response
+#print axioms five_sector_notebook_projection
 #print axioms response_kernel_not_identified_by_forcing
 #print axioms mass_conservation_alone_does_not_select_response
 
