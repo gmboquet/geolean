@@ -1,4 +1,5 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 import GeoLean.Dynamics.CausalDiscreteConvolution
 
@@ -73,6 +74,50 @@ theorem sea_level_from_global_factorization
   simp_rw [melt_from_global_eq_product]
   simp_rw [mul_assoc]
   rw [integral_const_mul, integral_const_mul]
+
+/-- Printed Eq. (7) writes the same five-sector integrand with the regional
+ocean coefficient before the melt sensitivity. -/
+theorem paper_equation_seven
+    (alpha beta delay t : ℝ) (globalAnomaly response : ℝ → ℝ) :
+    convolution (meltFromGlobal alpha beta delay globalAnomaly) response t =
+      (alpha * beta) *
+        convolution (fun τ => globalAnomaly (τ - delay)) response t := by
+  rw [sea_level_from_global_factorization]
+  ring
+
+/-- The paper's Eq. (5) power-law interpolation of its 4 and 8 m/year
+switch-on simulations. The exponent is fitted to simulator output. -/
+noncomputable def scaledResponseFour (alpha : ℝ) (responseEight : ℝ → ℝ) (t : ℝ) : ℝ :=
+  ((4 / 8 : ℝ) ^ (1 + alpha)) * responseEight t
+
+/-- The paper's Eq. (6) power-law interpolation of its 16 and 8 m/year
+switch-on simulations. -/
+noncomputable def scaledResponseSixteen (alpha : ℝ) (responseEight : ℝ → ℝ) (t : ℝ) : ℝ :=
+  ((16 / 8 : ℝ) ^ (1 + alpha)) * responseEight t
+
+theorem paper_equation_five (alpha t : ℝ) (responseEight : ℝ → ℝ) :
+    scaledResponseFour alpha responseEight t =
+      (2 : ℝ) ^ (-(1 + alpha)) * responseEight t := by
+  unfold scaledResponseFour
+  have hratio : (4 / 8 : ℝ) = (2 : ℝ)⁻¹ := by norm_num
+  rw [hratio, ← Real.rpow_neg_eq_inv_rpow]
+
+theorem paper_equation_six (alpha t : ℝ) (responseEight : ℝ → ℝ) :
+    scaledResponseSixteen alpha responseEight t =
+      (2 : ℝ) ^ (1 + alpha) * responseEight t := by
+  unfold scaledResponseSixteen
+  norm_num
+
+/-- The zero-exponent case is the paper's exact linear scaling check. -/
+theorem linear_scaling_when_alpha_zero (t : ℝ) (responseEight : ℝ → ℝ) :
+    scaledResponseFour 0 responseEight t = responseEight t / 2 ∧
+      scaledResponseSixteen 0 responseEight t = 2 * responseEight t := by
+  constructor
+  · rw [paper_equation_five]
+    norm_num
+    ring
+  · rw [paper_equation_six]
+    norm_num
 
 /-- Integrated basal-melt forcing in one sampled time interval. The time
 step carries units of years when basal melt has units of metres per year. -/
@@ -223,6 +268,10 @@ theorem mass_conservation_alone_does_not_select_response :
 #print axioms melt_from_global_eq_product
 #print axioms melt_from_global_add
 #print axioms sea_level_from_global_factorization
+#print axioms paper_equation_seven
+#print axioms paper_equation_five
+#print axioms paper_equation_six
+#print axioms linear_scaling_when_alpha_zero
 #print axioms discrete_sea_level_from_linear_causal_ice_response
 #print axioms notebook_sea_level_from_strict_causal_ice_response
 #print axioms five_sector_notebook_projection
