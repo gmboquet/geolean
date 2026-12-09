@@ -241,11 +241,97 @@ theorem depth_uniform_mass_from_pointwise_field_law
     localFieldLaw rfl upperFlux lowerFlux hLeibniz
     surfaceKinematic bedKinematic rfl
 
+/-- Two-horizontal-coordinate version of the depth-uniform mass derivation.
+Both horizontal flux derivatives are proved from moving-boundary calculus
+for coordinate slices, then combined with pointwise continuity and the
+surface/bed kinematic laws. The depth-uniform velocity and locally constant
+density remain explicit approximations. -/
+theorem depth_uniform_two_horizontal_mass_from_pointwise_field_law
+    (bed surface velocityX velocityY : ℝ → ℝ → ℝ)
+    (verticalFlux verticalFluxDerivative : ℝ → ℝ)
+    (rho densityRate x y
+      bedSlopeX bedSlopeY surfaceSlopeX surfaceSlopeY
+      velocitySlopeX velocitySlopeY
+      bedTimeRate surfaceTimeRate verticalBed verticalSurface
+      surfaceMassBalance basalMassBalance : ℝ)
+    (bedDerivativeX : HasDerivAt (fun q => bed q y) bedSlopeX x)
+    (bedDerivativeY : HasDerivAt (fun q => bed x q) bedSlopeY y)
+    (surfaceDerivativeX : HasDerivAt (fun q => surface q y) surfaceSlopeX x)
+    (surfaceDerivativeY : HasDerivAt (fun q => surface x q) surfaceSlopeY y)
+    (velocityDerivativeX : HasDerivAt (fun q => velocityX q y) velocitySlopeX x)
+    (velocityDerivativeY : HasDerivAt (fun q => velocityY x q) velocitySlopeY y)
+    (verticalIntegrable :
+      IntervalIntegrable verticalFluxDerivative volume (bed x y) (surface x y))
+    (verticalDerivative : ∀ z ∈ uIcc (bed x y) (surface x y),
+      HasDerivAt verticalFlux (verticalFluxDerivative z) z)
+    (localFieldLaw : ∀ z,
+      rho * (velocitySlopeX + velocitySlopeY) +
+        verticalFluxDerivative z + densityRate = 0)
+    (upperFlux : verticalFlux (surface x y) = rho * verticalSurface)
+    (lowerFlux : verticalFlux (bed x y) = rho * verticalBed)
+    (surfaceKinematic :
+      surfaceTimeRate + velocityX x y * surfaceSlopeX +
+        velocityY x y * surfaceSlopeY - verticalSurface = surfaceMassBalance)
+    (bedKinematic :
+      bedTimeRate + velocityX x y * bedSlopeX +
+        velocityY x y * bedSlopeY - verticalBed = -basalMassBalance) :
+    rho * (surfaceTimeRate - bedTimeRate) +
+      deriv (fun q => ∫ _z in bed q y..surface q y, rho * velocityX q y) x +
+      deriv (fun q => ∫ _z in bed x q..surface x q, rho * velocityY x q) y +
+      (surface x y - bed x y) * densityRate =
+      rho * (surfaceMassBalance + basalMassBalance) := by
+  have hx := depth_uniform_flux_moving_boundary_derivative
+    (fun q => bed q y) (fun q => surface q y) (fun q => velocityX q y)
+    rho x bedSlopeX surfaceSlopeX velocitySlopeX
+    bedDerivativeX surfaceDerivativeX velocityDerivativeX
+  have hy := depth_uniform_flux_moving_boundary_derivative
+    (fun q => bed x q) (fun q => surface x q) (fun q => velocityY x q)
+    rho y bedSlopeY surfaceSlopeY velocitySlopeY
+    bedDerivativeY surfaceDerivativeY velocityDerivativeY
+  have hLeibniz :
+      deriv (fun q => ∫ _z in bed q y..surface q y, rho * velocityX q y) x +
+        deriv (fun q => ∫ _z in bed x q..surface x q, rho * velocityY x q) y =
+      (∫ _z in bed x y..surface x y,
+        rho * (velocitySlopeX + velocitySlopeY)) +
+        rho * (velocityX x y * surfaceSlopeX +
+          velocityY x y * surfaceSlopeY) -
+        rho * (velocityX x y * bedSlopeX +
+          velocityY x y * bedSlopeY) := by
+    rw [hx.deriv, hy.deriv]
+    simp only [intervalIntegral.integral_const, smul_eq_mul]
+    ring
+  have hSurfaceKinematic :
+      surfaceTimeRate +
+        (velocityX x y * surfaceSlopeX + velocityY x y * surfaceSlopeY) -
+        verticalSurface = surfaceMassBalance := by
+    linarith [surfaceKinematic]
+  have hBedKinematic :
+      bedTimeRate +
+        (velocityX x y * bedSlopeX + velocityY x y * bedSlopeY) -
+        verticalBed = -basalMassBalance := by
+    linarith [bedKinematic]
+  have hmass := depth_integrated_mass_from_pointwise_field_law
+    (bed x y) (surface x y) rho (surface x y - bed x y)
+    (surfaceTimeRate - bedTimeRate) densityRate
+    (deriv (fun q => ∫ _z in bed q y..surface q y, rho * velocityX q y) x +
+      deriv (fun q => ∫ _z in bed x q..surface x q, rho * velocityY x q) y)
+    verticalSurface verticalBed
+    (velocityX x y * surfaceSlopeX + velocityY x y * surfaceSlopeY)
+    (velocityX x y * bedSlopeX + velocityY x y * bedSlopeY)
+    surfaceTimeRate bedTimeRate surfaceMassBalance basalMassBalance
+    (fun _ => rho * (velocitySlopeX + velocitySlopeY))
+    verticalFlux verticalFluxDerivative intervalIntegrable_const
+    verticalIntegrable verticalDerivative localFieldLaw rfl
+    upperFlux lowerFlux hLeibniz hSurfaceKinematic hBedKinematic rfl
+  convert hmass using 1
+  ring
+
 #print axioms depth_integrated_mass_from_local_continuity
 #print axioms stationary_density_depth_integrated_mass
 #print axioms vertical_integral_of_local_continuity
 #print axioms depth_integrated_mass_from_pointwise_field_law
 #print axioms depth_uniform_flux_moving_boundary_derivative
 #print axioms depth_uniform_mass_from_pointwise_field_law
+#print axioms depth_uniform_two_horizontal_mass_from_pointwise_field_law
 
 end GeoLean.Dynamics.UaMassContinuity
