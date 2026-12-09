@@ -35,7 +35,7 @@ proved requirements. The original PDF and source-theory receipt hashes are
 retained for the 10 source-checked cases.
 
 The [catalog](../provenance/earth-challenge/proof_relationship_catalog.json)
-has 42 shared dependency types and 17 geoscience route types. Its edges point
+has 43 shared dependency types and 17 geoscience route types. Its edges point
 from a claim to a required prerequisite. GeoLean's
 [`DependencyRelations.lean`](../lean/GeoLean/Proof/DependencyRelations.lean)
 formalizes transitive reachability and proves that one missing reachable
@@ -88,6 +88,7 @@ are separate graph edges when the scientific claim requires them.
 
 | Dependency family | Starting law and bridge | Existing GeoLean scope | Work to close the reusable link |
 | --- | --- | --- | --- |
+| Local field law to cell balance | One-dimensional local storage + flux derivative = source → oriented interval balance and cancellation of an internal interface flux | `LocalFieldToCellBalance` proves the interval integral from the fundamental theorem of calculus, adjacent-cell flux cancellation, and the source-free closed-cell corollary; all hypotheses are explicit | Generalize to multidimensional divergence and weak forms, moving domains, interfaces, unit-aware fields and the chosen flux discretization. A paper still has to establish its physical local law and domain conditions. |
 | Classical continuum limit | Quantum, relativity and Standard Model laws → coarse-grained matter and momentum balances where that deeper bridge is claimed | Two-state Schrödinger norm, 1+1 Lorentz interval and separate balance lemmas only | Define the adopted species, no-transmutation regime, frame and scale separation. Most paper routes start from an explicitly stated local conservation law instead of claiming a full Standard Model limit. Full Standard Model formalization is absent. |
 | Electromagnetism | Maxwell equations → charge continuity, quasistatic and potential-field limits | Discrete charge-continuity and scoped magnetostatic/SimPEG results | Prove field-to-weak/discrete correspondence, boundary/interface laws, displacement-current error and conductivity/permeability assumptions. |
 | Thermodynamics | First and second laws → heat and entropy balance | Two-compartment and coupled-energy subclaims | Generalize to spatial fields, flux and entropy production; bind equation of state, heat capacity, Fourier/radiative closure and phase change. |

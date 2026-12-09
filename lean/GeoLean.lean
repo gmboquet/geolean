@@ -31,6 +31,7 @@ import GeoLean.Wire.Scientific.Roots.TaylorWitness
 import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics
+import GeoLean.Continuum.LocalFieldToCellBalance
 import GeoLean.Hydrogeology.DarcyTravel
 import GeoLean.Hydrogeology.TheisSource
 import GeoLean.Structural.Orientation
