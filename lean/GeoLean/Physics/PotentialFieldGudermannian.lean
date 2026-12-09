@@ -109,6 +109,53 @@ theorem sourceT_eq_sum_squares (dxdz dydz : ℝ) :
   dsimp [sourceT]
   exact abs_of_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))
 
+/-- The ITH amplitude printed immediately below Eq. (14). The directional
+Hilbert transform outputs are separate inputs, as in the source method. -/
+noncomputable def ith (dxdz dydz : ℝ) : ℝ :=
+  Real.sqrt (dxdz ^ 2 + dydz ^ 2)
+
+/-- Eq. (12) and the ITH definition below Eq. (14) represent the same
+nonnegative squared derivative amplitude. -/
+theorem sourceT_eq_ith_sq (dxdz dydz : ℝ) :
+    sourceT dxdz dydz = ith dxdz dydz ^ 2 := by
+  rw [sourceT_eq_sum_squares]
+  unfold ith
+  rw [Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))]
+
+/-- Proposed source Eq. (14), with the source's literal `2 + sqrt(...)`
+denominator. `hilbertX` and `hilbertY` are outputs of the declared two-
+dimensional directional Hilbert transforms. -/
+noncomputable def hd (hilbertX hilbertY ithValue : ℝ) : ℝ :=
+  ithValue ^ 2 /
+    (2 + Real.sqrt (hilbertX ^ 2 + hilbertY ^ 2 + ithValue ^ 2))
+
+/-- The Eq. (14) denominator is at least two for every real input, so the
+printed normalization never divides by zero. -/
+theorem hd_denominator_ge_two (hilbertX hilbertY ithValue : ℝ) :
+    2 ≤ 2 + Real.sqrt (hilbertX ^ 2 + hilbertY ^ 2 + ithValue ^ 2) := by
+  have hsum : 0 ≤ hilbertX ^ 2 + hilbertY ^ 2 + ithValue ^ 2 := by
+    positivity
+  have hsqrt := Real.sqrt_nonneg (hilbertX ^ 2 + hilbertY ^ 2 + ithValue ^ 2)
+  linarith
+
+/-- Eq. (14) has a nonnegative value; it cannot create a negative edge
+amplitude from any real directional Hilbert outputs. -/
+theorem hd_nonnegative (hilbertX hilbertY ithValue : ℝ) :
+    0 ≤ hd hilbertX hilbertY ithValue := by
+  unfold hd
+  have hden : 0 <
+      2 + Real.sqrt (hilbertX ^ 2 + hilbertY ^ 2 + ithValue ^ 2) := by
+    have h := hd_denominator_ge_two hilbertX hilbertY ithValue
+    linarith
+  exact div_nonneg (sq_nonneg _) (le_of_lt hden)
+
+/-- Eq. (14) cannot exceed half of the squared ITH amplitude. -/
+theorem hd_le_half_ith_sq (hilbertX hilbertY ithValue : ℝ) :
+    hd hilbertX hilbertY ithValue ≤ ithValue ^ 2 / 2 := by
+  unfold hd
+  exact div_le_div_of_nonneg_left (sq_nonneg _) (by norm_num)
+    (hd_denominator_ge_two hilbertX hilbertY ithValue)
+
 /-- Eq. (11) with its printed horizontal-gradient denominator. -/
 noncomputable def gdtFromDerivatives
     (lambda dTdz dTdx dTdy : ℝ) : ℝ :=
@@ -171,6 +218,10 @@ theorem gdhFromDerivatives_unit_invariant
 #print axioms gdh_common_unit_invariant
 #print axioms sourceT_eq_sum_squares
 #print axioms horizontalGradient_scale
+#print axioms sourceT_eq_ith_sq
+#print axioms hd_denominator_ge_two
+#print axioms hd_nonnegative
+#print axioms hd_le_half_ith_sq
 #print axioms gdtFromDerivatives_range
 #print axioms gdhFromDerivatives_range
 #print axioms gdtFromDerivatives_unit_invariant
