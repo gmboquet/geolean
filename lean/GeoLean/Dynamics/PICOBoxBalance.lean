@@ -4,12 +4,14 @@ import Mathlib.Tactic
 # PICO ocean-box conservation and approximation identities
 
 Reese et al., The Cryosphere 12 (2018), DOI 10.5194/tc-12-1969-2018,
-physical PDF pp. 3–4, 13. Equations (1)–(4) and Appendix (A1)–(A9).
+physical PDF pp. 3–5, 13–14. Equations (1)–(4), (10), and
+Appendix (A1)–(A13) with Appendix B's idealized ring geometry.
 
 These are exact algebraic consequences of the paper's declared box transports,
 interface-flux conditions and linearized equation of state. They expose the
-terms omitted in the analytic approximation. They do not establish smallness
-of those terms in the Antarctic experiment or validate the PISM implementation.
+terms omitted in the analytic approximation and identify a printed sign
+inconsistency in the Appendix. They do not establish smallness of those terms
+in the Antarctic experiment or validate the PISM implementation.
 -/
 
 namespace GeoLean.Dynamics.PICOBoxBalance
@@ -110,11 +112,344 @@ theorem appendix_A8_relative_error
   field_simp
   ring
 
+/-- The common freezing-temperature expression in Appendix (A5) becomes
+`T* + x - a y` after the source's substitutions preceding (A6). -/
+theorem appendix_freezing_difference_substitution
+    (freezingSlope freezingIntercept pressureCoefficient pressure
+      upstreamTemperature temperature upstreamSalinity salinity : ℝ) :
+    freezingSlope * salinity + freezingIntercept -
+      pressureCoefficient * pressure - temperature =
+      (freezingSlope * upstreamSalinity + freezingIntercept -
+        pressureCoefficient * pressure - upstreamTemperature) +
+        (upstreamTemperature - temperature) -
+        freezingSlope * (upstreamSalinity - salinity) := by
+  ring
+
+/-- Simplified steady heat balance (A4) and melt law (A5) give (A6).
+The latent scale `νλ` must be nonzero to define the melt law. -/
+theorem appendix_A6_from_heat_balance
+    (q area latentScale melt effectiveExchange freezingDifference
+      temperatureDrop : ℝ)
+    (hlatent : latentScale ≠ 0)
+    (hheat : q * temperatureDrop - area * latentScale * melt = 0)
+    (hmelt : melt = -effectiveExchange / latentScale * freezingDifference) :
+    q * temperatureDrop +
+      (area * effectiveExchange) * freezingDifference = 0 := by
+  rw [hmelt] at hheat
+  field_simp at hheat
+  nlinarith [hheat]
+
+/-- Simplified steady salt balance (A4) and melt law (A5) give (A7).
+The input `salinityDrop` is `S_(k-1)-S_k`; therefore ambient salinity is
+`upstreamSalinity-salinityDrop`. -/
+theorem appendix_A7_from_salt_balance
+    (q area latentScale melt effectiveExchange freezingDifference
+      upstreamSalinity salinityDrop : ℝ)
+    (hlatent : latentScale ≠ 0)
+    (hsalt : q * salinityDrop -
+      area * melt * (upstreamSalinity - salinityDrop) = 0)
+    (hmelt : melt = -effectiveExchange / latentScale * freezingDifference) :
+    q * salinityDrop +
+      ((area * effectiveExchange) / latentScale) *
+        (upstreamSalinity - salinityDrop) * freezingDifference = 0 := by
+  rw [hmelt] at hsalt
+  field_simp [hlatent] at hsalt ⊢
+  nlinarith [hsalt]
+
+/-- Eliminating the shared freezing expression from (A6) and (A7) gives
+the *exact* salinity drop printed immediately before approximation (A8).
+The paper assumes `q > 0`; nonzero `q` is sufficient for this algebra. -/
+theorem appendix_exact_salinity_drop
+    (q g1 latentScale upstreamSalinity temperatureDrop salinityDrop
+      freezingDifference : ℝ)
+    (hq : q ≠ 0) (hlatent : latentScale ≠ 0)
+    (hden : latentScale + temperatureDrop ≠ 0)
+    (hA6 : q * temperatureDrop + g1 * freezingDifference = 0)
+    (hA7 : q * salinityDrop +
+      (g1 / latentScale) * (upstreamSalinity - salinityDrop) *
+        freezingDifference = 0) :
+    salinityDrop =
+      upstreamSalinity * temperatureDrop /
+        (latentScale + temperatureDrop) := by
+  have h7 :
+      q * latentScale * salinityDrop +
+        g1 * (upstreamSalinity - salinityDrop) * freezingDifference = 0 := by
+    have hc := congrArg (fun z : ℝ => latentScale * z) hA7
+    field_simp at hc
+    nlinarith [hc]
+  have hqrelation :
+      q * ((latentScale + temperatureDrop) * salinityDrop -
+        upstreamSalinity * temperatureDrop) = 0 := by
+    linear_combination h7 - (upstreamSalinity - salinityDrop) * hA6
+  have hlinear : (latentScale + temperatureDrop) * salinityDrop =
+      upstreamSalinity * temperatureDrop := by
+    have hz := (mul_eq_zero.mp hqrelation).resolve_left hq
+    nlinarith [hz]
+  exact (eq_div_iff hden).2 (by nlinarith [hlinear])
+
+/-- Appendix (A13): for boxes after the grounding-line box, inserting the
+*approximated* (A8) salinity drop into (A6) gives the closed temperature
+drop. The denominator is explicitly guarded. Here `g2 = g1/(νλ)`, exactly
+as defined before (A6) in the source appendix. -/
+theorem appendix_A13_temperature_drop
+    (q g1 latentScale upstreamSalinity freezingSlope referenceFreezing
+      temperatureDrop : ℝ)
+    (hlatent : latentScale ≠ 0)
+    (hden : q + g1 - (g1 / latentScale) * freezingSlope *
+      upstreamSalinity ≠ 0)
+    (hA6withA8 :
+      q * temperatureDrop +
+        g1 * (referenceFreezing + temperatureDrop -
+          freezingSlope *
+            (upstreamSalinity * temperatureDrop / latentScale)) = 0) :
+    temperatureDrop =
+      -g1 * referenceFreezing /
+        (q + g1 - (g1 / latentScale) * freezingSlope *
+          upstreamSalinity) := by
+  apply (eq_div_iff hden).2
+  field_simp [hlatent] at hA6withA8 ⊢
+  nlinarith [hA6withA8]
+
+/-- Appendix (A12), positive square-root branch. In the source, `a` is
+`β S₀/(νλ) - α`, `b` is `g₁/(Cρ*)`, and `t` is `T*`.
+The discriminant and leading coefficient conditions are stated explicitly. -/
+theorem appendix_A12_positive_branch_root
+    (a b t x : ℝ)
+    (ha : a ≠ 0)
+    (hdisc : 0 ≤ (b / (2 * a)) ^ 2 - b * t / a)
+    (hbranch : x = -b / (2 * a) +
+      Real.sqrt ((b / (2 * a)) ^ 2 - b * t / a)) :
+    a * x ^ 2 + b * x + b * t = 0 := by
+  have hcomplete :
+      a * x ^ 2 + b * x + b * t =
+        a * ((x + b / (2 * a)) ^ 2 -
+          ((b / (2 * a)) ^ 2 - b * t / a)) := by
+    field_simp
+    ring
+  rw [hcomplete, hbranch]
+  have hcancel :
+      -b / (2 * a) + Real.sqrt ((b / (2 * a)) ^ 2 - b * t / a) +
+        b / (2 * a) =
+      Real.sqrt ((b / (2 * a)) ^ 2 - b * t / a) := by ring
+  rw [hcancel, Real.sq_sqrt hdisc]
+  ring
+
+/-- The second branch printed in Appendix (A12) also solves the simplified
+quadratic; selecting a physically admissible branch needs sign premises. -/
+theorem appendix_A12_negative_branch_root
+    (a b t x : ℝ)
+    (ha : a ≠ 0)
+    (hdisc : 0 ≤ (b / (2 * a)) ^ 2 - b * t / a)
+    (hbranch : x = -b / (2 * a) -
+      Real.sqrt ((b / (2 * a)) ^ 2 - b * t / a)) :
+    a * x ^ 2 + b * x + b * t = 0 := by
+  have hcomplete :
+      a * x ^ 2 + b * x + b * t =
+        a * ((x + b / (2 * a)) ^ 2 -
+          ((b / (2 * a)) ^ 2 - b * t / a)) := by
+    field_simp
+    ring
+  rw [hcomplete, hbranch]
+  have hcancel :
+      -b / (2 * a) - Real.sqrt ((b / (2 * a)) ^ 2 - b * t / a) +
+        b / (2 * a) =
+      -Real.sqrt ((b / (2 * a)) ^ 2 - b * t / a) := by ring
+  rw [hcancel, neg_sq, Real.sq_sqrt hdisc]
+  ring
+
+/-- Under the sign premises stated after (A12), the minus branch cannot
+represent the paper's positive melting-induced temperature drop. -/
+theorem appendix_A12_negative_branch_excluded
+    (a b t x : ℝ)
+    (ha : 0 < a) (hb : 0 < b)
+    (hbranch : x = -b / (2 * a) -
+      Real.sqrt ((b / (2 * a)) ^ 2 - b * t / a)) :
+    x < 0 := by
+  have hcoef : 0 < b / (2 * a) := by positivity
+  have hsqrt := Real.sqrt_nonneg ((b / (2 * a)) ^ 2 - b * t / a)
+  have hnegcoef : -b / (2 * a) < 0 := by
+    apply div_neg_of_neg_of_pos
+    · exact neg_neg_of_pos hb
+    · positivity
+  rw [hbranch]
+  linarith
+
+/-- A negative freezing forcing makes the plus branch of (A12) positive,
+provided the paper's positive density coefficient and quadratic factor. -/
+theorem appendix_A12_positive_branch_admissible
+    (a b t x : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (ht : t < 0)
+    (hbranch : x = -b / (2 * a) +
+      Real.sqrt ((b / (2 * a)) ^ 2 - b * t / a)) :
+    0 < x := by
+  have hcoef : 0 < b / (2 * a) := by positivity
+  have hnegative : b * t / a < 0 := by
+    apply div_neg_of_neg_of_pos
+    · exact mul_neg_of_pos_of_neg hb ht
+    · exact ha
+  have hdisc : 0 ≤ (b / (2 * a)) ^ 2 - b * t / a := by
+    nlinarith [sq_nonneg (b / (2 * a))]
+  have hsqrt := Real.sqrt_nonneg ((b / (2 * a)) ^ 2 - b * t / a)
+  have hsquare := Real.sq_sqrt hdisc
+  have hnegcoef : -b / (2 * a) = -(b / (2 * a)) := by ring
+  rw [hbranch]
+  rw [hnegcoef]
+  nlinarith
+
+/-- Appendix (A10) from (A6) and the grounding-line overturning law (A9).
+`densityScale = C ρ*` is nonzero. -/
+theorem appendix_A10_from_overturning
+    (q densityScale thermalExpansion saltContraction g1 referenceFreezing
+      freezingSlope temperatureDrop salinityDrop : ℝ)
+    (hdensityScale : densityScale ≠ 0)
+    (hoverturning : q = densityScale *
+      (saltContraction * salinityDrop - thermalExpansion * temperatureDrop))
+    (hA6 : q * temperatureDrop +
+      g1 * (referenceFreezing + temperatureDrop -
+        freezingSlope * salinityDrop) = 0) :
+    thermalExpansion * temperatureDrop ^ 2 -
+      saltContraction * temperatureDrop * salinityDrop -
+      (g1 / densityScale) *
+        (referenceFreezing + temperatureDrop - freezingSlope * salinityDrop) = 0 := by
+  rw [hoverturning] at hA6
+  field_simp [hdensityScale]
+  nlinarith [hA6]
+
+/-- Appendix (A11) from (A7) and the same overturning law (A9). -/
+theorem appendix_A11_from_overturning
+    (q densityScale thermalExpansion saltContraction g2 upstreamSalinity
+      referenceFreezing freezingSlope temperatureDrop salinityDrop : ℝ)
+    (hdensityScale : densityScale ≠ 0)
+    (hoverturning : q = densityScale *
+      (saltContraction * salinityDrop - thermalExpansion * temperatureDrop))
+    (hA7 : q * salinityDrop +
+      g2 * (upstreamSalinity - salinityDrop) *
+        (referenceFreezing + temperatureDrop -
+          freezingSlope * salinityDrop) = 0) :
+    -saltContraction * salinityDrop ^ 2 +
+      thermalExpansion * temperatureDrop * salinityDrop -
+      (g2 / densityScale) * (upstreamSalinity - salinityDrop) *
+        (referenceFreezing + temperatureDrop -
+          freezingSlope * salinityDrop) = 0 := by
+  rw [hoverturning] at hA7
+  field_simp [hdensityScale]
+  nlinarith [hA7]
+
+/-- The exact polynomial after inserting the approximated (A8) salinity
+drop into (A10), before dropping the small `freezingSlope*s` term. -/
+theorem appendix_A10_after_A8
+    (densityScale thermalExpansion saltContraction g1 referenceFreezing
+      freezingSlope s temperatureDrop : ℝ)
+    (hA10 :
+      thermalExpansion * temperatureDrop ^ 2 -
+        saltContraction * temperatureDrop * (s * temperatureDrop) -
+        (g1 / densityScale) *
+          (referenceFreezing + temperatureDrop -
+            freezingSlope * (s * temperatureDrop)) = 0) :
+    (saltContraction * s - thermalExpansion) * temperatureDrop ^ 2 +
+      (g1 / densityScale) *
+        (referenceFreezing + temperatureDrop *
+          (1 - freezingSlope * s)) = 0 := by
+  nlinarith [hA10]
+
+/-- The omitted term in the simplified quadratic preceding (A12) is exact.
+Its size requires source-specific bounds on `a`, salinity and temperature. -/
+theorem appendix_A12_omitted_term
+    (densityScale thermalExpansion saltContraction g1 referenceFreezing
+      freezingSlope s temperatureDrop : ℝ)
+    (hA10afterA8 :
+      (saltContraction * s - thermalExpansion) * temperatureDrop ^ 2 +
+        (g1 / densityScale) *
+          (referenceFreezing + temperatureDrop *
+            (1 - freezingSlope * s)) = 0) :
+    (saltContraction * s - thermalExpansion) * temperatureDrop ^ 2 +
+      (g1 / densityScale) * (referenceFreezing + temperatureDrop) =
+      (g1 / densityScale) * freezingSlope * s * temperatureDrop := by
+  nlinarith [hA10afterA8]
+
+/-- Source Appendix p. 14 defines `x = T₀ - T₁` and later prints
+`T₁ = T₀ + x`. These two statements force `x = 0`; they are inconsistent
+with the same page's assumed positive `x` for melting. This is a source
+equation discrepancy, not a proof premise adopted by the model. -/
+theorem appendix_temperature_reconstruction_printed_sign_forces_zero
+    (upstreamTemperature temperature temperatureDrop : ℝ)
+    (hdrop : temperatureDrop = upstreamTemperature - temperature)
+    (hprinted : temperature = upstreamTemperature + temperatureDrop) :
+    temperatureDrop = 0 := by
+  linarith
+
+/-- Reconstruction consistent with the source's own definition of `x`. -/
+theorem appendix_temperature_reconstruction_corrected
+    (upstreamTemperature temperature temperatureDrop : ℝ)
+    (hdrop : temperatureDrop = upstreamTemperature - temperature) :
+    temperature = upstreamTemperature - temperatureDrop := by
+  linarith
+
+/-- Main-text Eq. (10), with the domain restriction that at least one
+distance to the grounding line or ice front is positive. -/
+noncomputable def relativeGroundingDistance (groundingDistance frontDistance : ℝ) : ℝ :=
+  groundingDistance / (groundingDistance + frontDistance)
+
+/-- Eq. (10) places every nonnegative-distance shelf point in the unit
+interval used by the box assignment rule (11). -/
+theorem equation_10_relative_distance_in_unit_interval
+    (groundingDistance frontDistance : ℝ)
+    (hgrounding : 0 ≤ groundingDistance)
+    (hfront : 0 ≤ frontDistance)
+    (hsum : 0 < groundingDistance + frontDistance) :
+    0 ≤ relativeGroundingDistance groundingDistance frontDistance ∧
+      relativeGroundingDistance groundingDistance frontDistance ≤ 1 := by
+  unfold relativeGroundingDistance
+  constructor
+  · exact div_nonneg hgrounding (le_of_lt hsum)
+  · apply (div_le_iff₀ hsum).2
+    linarith
+
+/-- Appendix B defines equal-area ring radii by squared radius `i/n`.
+This definition uses the half-circle approximation explicitly. -/
+noncomputable def appendixBRadius (n i : ℝ) : ℝ := Real.sqrt (i / n)
+
+theorem appendix_B_radius_square
+    (n i : ℝ) (hn : 0 < n) (hi : 0 ≤ i) :
+    appendixBRadius n i ^ 2 = i / n := by
+  unfold appendixBRadius
+  exact Real.sq_sqrt (div_nonneg hi (le_of_lt hn))
+
+/-- Appendix B's half-circle ring from indices `i` to `i+1` has area
+`π/(2n)`, independently of `i`, under its uniform radial geometry. -/
+theorem appendix_B_equal_half_circle_ring_area
+    (n i : ℝ) (hn : 0 < n) (hi : 0 ≤ i) :
+    Real.pi / 2 *
+      (appendixBRadius n (i + 1) ^ 2 - appendixBRadius n i ^ 2) =
+    Real.pi / (2 * n) := by
+  rw [appendix_B_radius_square n (i + 1) hn (by linarith),
+      appendix_B_radius_square n i hn hi]
+  field_simp
+  ring
+
 #print axioms overturning_from_linear_equation_of_state
 #print axioms positive_overturning_from_density_contrast
 #print axioms steady_heat_balance_residual
 #print axioms steady_salt_balance_residual
 #print axioms appendix_A8_approximation_error
 #print axioms appendix_A8_relative_error
+#print axioms appendix_freezing_difference_substitution
+#print axioms appendix_A6_from_heat_balance
+#print axioms appendix_A7_from_salt_balance
+#print axioms appendix_exact_salinity_drop
+#print axioms appendix_A13_temperature_drop
+#print axioms appendix_A12_positive_branch_root
+#print axioms appendix_A12_negative_branch_root
+#print axioms appendix_A12_negative_branch_excluded
+#print axioms appendix_A12_positive_branch_admissible
+#print axioms appendix_A10_from_overturning
+#print axioms appendix_A11_from_overturning
+#print axioms appendix_A10_after_A8
+#print axioms appendix_A12_omitted_term
+#print axioms appendix_temperature_reconstruction_printed_sign_forces_zero
+#print axioms appendix_temperature_reconstruction_corrected
+#print axioms equation_10_relative_distance_in_unit_interval
+#print axioms appendix_B_radius_square
+#print axioms appendix_B_equal_half_circle_ring_area
 
 end GeoLean.Dynamics.PICOBoxBalance
