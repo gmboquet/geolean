@@ -43,8 +43,9 @@ theorem trajectory_conserves {initial terminal : Inventory}
       initial.cumulativeProduction ≤ state.cumulativeProduction ∧
       state.stock + (state.cumulativeProduction - initial.cumulativeProduction) =
         initial.stock + (state.cumulativeSupply - initial.cumulativeSupply))
-  · rintro current _ ⟨supply, production, _, produced, available, rfl⟩
-      ⟨_, monotone, balance⟩
+  · intro current next previous transition
+    obtain ⟨supply, production, _, produced, available, rfl⟩ := transition
+    obtain ⟨_, monotone, balance⟩ := previous
     simp only [advance]
     exact ⟨by linarith, by linarith, by linarith⟩
   · simpa using initialStock

@@ -29,6 +29,7 @@ theorem energy_lower_bound (hamiltonian overlap : Matrix Basis Basis ℝ)
     (lower : ℝ) (certificate : (hamiltonian - lower • overlap).PosSemidef)
     (state : Basis → ℝ) (normalized : expectation overlap state = 1) :
     lower ≤ expectation hamiltonian state := by
+  unfold expectation at normalized
   apply sub_nonneg.mp
   simpa only [expectation, Matrix.sub_mulVec, Matrix.smul_mulVec, dotProduct_sub,
     dotProduct_smul, smul_eq_mul, normalized, mul_one] using certificate.2 state
