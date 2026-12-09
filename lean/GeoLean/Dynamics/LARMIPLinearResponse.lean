@@ -149,6 +149,20 @@ theorem response_kernel_not_identified_by_forcing :
       switchOnResponse 1 (fun _ => 1) 1 := by
   simp [switch_on_equals_integrated_response]
 
+/-- A one-cell mass balance makes the closure gap explicit. Both systems
+receive the same unit source and obey the same conservation equation, but
+different discharge laws yield different stored mass. This is an
+underdetermination example, not an ice-sheet simulator or a derivation of the
+paper's empirical response functions. -/
+def obeysMassBalance (source discharge storage : ℝ → ℝ) : Prop :=
+  ∀ t, deriv storage t = source t - discharge t
+
+theorem mass_conservation_alone_does_not_select_response :
+    obeysMassBalance (fun _ => 1) (fun _ => 1) (fun _ => 0) ∧
+      obeysMassBalance (fun _ => 1) (fun _ => 0) (fun t => t) ∧
+      (fun _ : ℝ => 0) 1 ≠ (fun t : ℝ => t) 1 := by
+  simp [obeysMassBalance]
+
 #print axioms switch_on_equals_integrated_response
 #print axioms recover_response_from_switch_on
 #print axioms melt_from_global_eq_product
@@ -156,5 +170,6 @@ theorem response_kernel_not_identified_by_forcing :
 #print axioms sea_level_from_global_factorization
 #print axioms discrete_sea_level_from_linear_causal_ice_response
 #print axioms response_kernel_not_identified_by_forcing
+#print axioms mass_conservation_alone_does_not_select_response
 
 end GeoLean.Dynamics.LARMIPLinearResponse
