@@ -43,6 +43,44 @@ theorem ketton_excludes_constant_rate {atZero at67 at149 intercept rate : ℚ}
     at149 + 0.049 < intercept + 149 * rate := by
   linarith [first.1, first.2, second.1, second.2, third.1, third.2]
 
+/-- An independent endpoint retains a discrepancy of more than 4.7
+percentage points even with independent rounding allowances on all
+three scan times and porosities. -/
+theorem ketton_excludes_constant_rate_with_time_rounding
+    {t₀ t₁ t₂ atZero at67 at149 intercept rate : ℚ}
+    (initialTime : -0.5 ≤ t₀ ∧ t₀ ≤ 0.5)
+    (fittingTime : 66.5 ≤ t₁ ∧ t₁ ≤ 67.5)
+    (endpointTime : 148.5 ≤ t₂ ∧ t₂ ≤ 149.5)
+    (first : 0.1715 ≤ atZero ∧ atZero ≤ 0.1725)
+    (second : 0.2615 ≤ at67 ∧ at67 ≤ 0.2625)
+    (third : 0.3195 ≤ at149 ∧ at149 ≤ 0.3205)
+    (fitInitial : atZero = intercept + t₀ * rate)
+    (fitFirst : at67 = intercept + t₁ * rate) :
+    at149 + 0.047 < intercept + t₂ * rate := by
+  have growth : at67 - atZero = (t₁ - t₀) * rate := by
+    rw [fitInitial, fitFirst]
+    ring
+  have timePositive : 0 < t₁ - t₀ := by linarith [initialTime.2, fittingTime.1]
+  have ratePositive : 0 < rate := by
+    apply (mul_pos_iff_of_pos_left timePositive).mp
+    rw [← growth]
+    linarith [second.1, first.2]
+  have growthBound : (t₁ - t₀) * rate ≤ 68 * rate :=
+    mul_le_mul_of_nonneg_right (by linarith [initialTime.1, fittingTime.2]) ratePositive.le
+  have rateBound : (89 / 68000 : ℚ) ≤ rate := by
+    linarith [growth, growthBound, second.1, first.2]
+  have endpointDuration : (81 : ℚ) ≤ t₂ - t₁ := by
+    linarith [endpointTime.1, fittingTime.2]
+  have extrapolated := mul_le_mul endpointDuration rateBound (by norm_num)
+    (by linarith : 0 ≤ t₂ - t₁)
+  rw [sub_mul] at extrapolated
+  linarith [second.1, third.2, fitFirst]
+
+theorem ketton_nominal_prediction :
+    (0.172 : ℚ) + (0.262 - 0.172) * 149 / 67 = 12467 / 33500 ∧
+      (12467 : ℚ) / 33500 - 0.320 = 1747 / 33500 := by
+  norm_num
+
 /-- Two calcites and aqueous magnesium produce one dolomite and one
 aqueous calcium. Coordinates count Ca, Mg, carbonate units and charge. -/
 theorem dolomite_replacement_balances :
@@ -266,5 +304,8 @@ theorem two_cell_bimolecular_mean_defect (rate a₁ a₂ b₁ b₂ : ℝ) :
     (rate * a₁ * b₁ + rate * a₂ * b₂) / 2 -
         rate * ((a₁ + a₂) / 2) * ((b₁ + b₂) / 2) =
       rate * (a₁ - a₂) * (b₁ - b₂) / 4 := by ring
+
+#print axioms ketton_excludes_constant_rate_with_time_rounding
+#print axioms ketton_nominal_prediction
 
 end GeoLean.Geochemistry.XiaoTransportChecks
