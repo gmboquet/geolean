@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Thetis hydrostatic pressure and momentum reduction
@@ -15,14 +16,18 @@ derivative theorem shows equation (2) componentwise. The final theorem uses
 equations (1) and (2) plus the paper's explicit neglect of atmospheric
 pressure to yield the algebraic form of equation (4).
 
-The vertical momentum equation is an explicit core-physics premise; zero
-vertical inertia and zero vertical viscous force define the exact hydrostatic
-model regime. Their reduction to vertical balance, and the implication from
-vertical balance and surface pressure to column pressure, are proved below.
-Derivation of the momentum equation from conservation, validity of the
-hydrostatic approximation for an observed regime, density regularity and the
-column-integral primitive, tracer closure, DG spatial operators and
-time-stepping error remain separate obligations.
+Conservative mass and vertical momentum equations are explicit core-physics
+premises. Componentwise product rules prove the advective momentum form;
+zero vertical material acceleration and vertical viscous force define the
+exact hydrostatic model regime. Their reduction to vertical balance, and the
+implication from vertical balance and surface pressure to column pressure,
+are proved below.
+The density column is constructed as a definite integral under continuity,
+and its reference/anomaly decomposition is proved. Derivation of the momentum
+conservative momentum equation from a weak or microscopic law, physical
+adequacy of the hydrostatic regime,
+horizontal differentiation of the moving-surface anomaly integral, tracer
+closure, DG spatial operators and time-stepping error remain obligations.
 -/
 
 namespace GeoLean.Dynamics.ThetisHydrostaticPressure
@@ -36,6 +41,50 @@ noncomputable def columnPressure (referenceDensity gravity depth : ℝ)
   atmosphere x + referenceDensity * gravity * (surface x - depth) +
     gravity * anomalyColumnIntegral x
 
+/-- The density column above a fixed depth, integrated to the free surface.
+This is the actual integral used in the source's Eq. (3), before its split
+into constant reference density and an anomaly. -/
+noncomputable def densityColumnIntegral (surface : ℝ)
+    (density : ℝ → ℝ) (depth : ℝ) : ℝ :=
+  ∫ z in depth..surface, density z
+
+/-- The column integral is an analytic primitive of minus density when the
+density profile is continuous. This discharges a formerly declared premise
+of the vertical hydrostatic pressure argument. -/
+theorem density_column_integral_derivative
+    (surface depth : ℝ) (density : ℝ → ℝ)
+    (hcontinuous : Continuous density) :
+    HasDerivAt (densityColumnIntegral surface density)
+      (-density depth) depth := by
+  simpa only [densityColumnIntegral] using
+    intervalIntegral.integral_hasDerivAt_left
+      (hcontinuous.intervalIntegrable depth surface)
+      hcontinuous.aestronglyMeasurable.stronglyMeasurableAtFilter
+      hcontinuous.continuousAt
+
+theorem density_column_integral_at_surface
+    (surface : ℝ) (density : ℝ → ℝ) :
+    densityColumnIntegral surface density surface = 0 := by
+  simp [densityColumnIntegral]
+
+/-- The source's density split `ρ = ρ₀ + ρ'` turns the total column
+integral into a reference-depth term and the anomaly integral in Eq. (3).
+The split is a composition premise; the integral identity is proved. -/
+theorem density_column_integral_reference_anomaly_split
+    (surface depth referenceDensity : ℝ) (anomaly : ℝ → ℝ)
+    (anomalyContinuous : Continuous anomaly) :
+    (∫ z in depth..surface, referenceDensity + anomaly z) =
+      referenceDensity * (surface - depth) +
+        ∫ z in depth..surface, anomaly z := by
+  have hconst : IntervalIntegrable (fun _ : ℝ => referenceDensity)
+      MeasureTheory.volume depth surface := by
+    exact continuous_const.intervalIntegrable depth surface
+  rw [intervalIntegral.integral_add hconst
+      (anomalyContinuous.intervalIntegrable depth surface),
+      intervalIntegral.integral_const]
+  simp only [smul_eq_mul]
+  ring
+
 /-- In the exact hydrostatic model limit, the vertical momentum equation
 reduces to the vertical pressure balance. The omitted inertia and viscous
 force are explicit regime premises, not identities of the full equations. -/
@@ -47,6 +96,72 @@ theorem vertical_balance_from_momentum
     (hydrostaticViscousForce : verticalViscousForce = 0) :
     pressureDerivative = -gravity * density := by
   rw [hydrostaticInertia, hydrostaticViscousForce] at verticalMomentum
+  nlinarith
+
+/-- Conservative mass balance removes the velocity-times-density-change
+terms from conservative vertical momentum. The three product identities are
+the componentwise differentiation rules for time and flux divergences.
+This reusable algebra is independent of a discretization or constitutive law. -/
+theorem advective_vertical_momentum_from_conservative_balances
+    (density verticalVelocity densityRate horizontalMassDivergence
+      verticalMassDivergence conservativeMomentumRate
+      horizontalMomentumDivergence verticalMomentumDivergence
+      velocityRate horizontalAdvection verticalAdvection pressureDerivative
+      gravity verticalViscousForce : ℝ)
+    (massConservation :
+      densityRate + horizontalMassDivergence + verticalMassDivergence = 0)
+    (momentumConservation :
+      conservativeMomentumRate + horizontalMomentumDivergence +
+        verticalMomentumDivergence =
+      -pressureDerivative - gravity * density + verticalViscousForce)
+    (timeProduct : conservativeMomentumRate =
+      density * velocityRate + verticalVelocity * densityRate)
+    (horizontalProduct : horizontalMomentumDivergence =
+      density * horizontalAdvection +
+        verticalVelocity * horizontalMassDivergence)
+    (verticalProduct : verticalMomentumDivergence =
+      density * verticalAdvection +
+        verticalVelocity * verticalMassDivergence) :
+    density * (velocityRate + horizontalAdvection + verticalAdvection) =
+      -pressureDerivative - gravity * density + verticalViscousForce := by
+  rw [timeProduct, horizontalProduct, verticalProduct] at momentumConservation
+  linear_combination momentumConservation - verticalVelocity * massConservation
+
+/-- In the exact hydrostatic limit of the conservative balances, zero
+vertical material acceleration and vertical viscous force yield the vertical
+pressure relation. This makes the mass-conservation step explicit. -/
+theorem hydrostatic_vertical_balance_from_conservative_balances
+    (density verticalVelocity densityRate horizontalMassDivergence
+      verticalMassDivergence conservativeMomentumRate
+      horizontalMomentumDivergence verticalMomentumDivergence
+      velocityRate horizontalAdvection verticalAdvection pressureDerivative
+      gravity verticalViscousForce : ℝ)
+    (massConservation :
+      densityRate + horizontalMassDivergence + verticalMassDivergence = 0)
+    (momentumConservation :
+      conservativeMomentumRate + horizontalMomentumDivergence +
+        verticalMomentumDivergence =
+      -pressureDerivative - gravity * density + verticalViscousForce)
+    (timeProduct : conservativeMomentumRate =
+      density * velocityRate + verticalVelocity * densityRate)
+    (horizontalProduct : horizontalMomentumDivergence =
+      density * horizontalAdvection +
+        verticalVelocity * horizontalMassDivergence)
+    (verticalProduct : verticalMomentumDivergence =
+      density * verticalAdvection +
+        verticalVelocity * verticalMassDivergence)
+    (hydrostaticMaterialAcceleration :
+      velocityRate + horizontalAdvection + verticalAdvection = 0)
+    (hydrostaticViscousForce : verticalViscousForce = 0) :
+    pressureDerivative = -gravity * density := by
+  have advective := advective_vertical_momentum_from_conservative_balances
+    density verticalVelocity densityRate horizontalMassDivergence
+    verticalMassDivergence conservativeMomentumRate
+    horizontalMomentumDivergence verticalMomentumDivergence velocityRate
+    horizontalAdvection verticalAdvection pressureDerivative gravity
+    verticalViscousForce massConservation momentumConservation timeProduct
+    horizontalProduct verticalProduct
+  rw [hydrostaticMaterialAcceleration, hydrostaticViscousForce] at advective
   nlinarith
 
 theorem baroclinic_head_derivative
@@ -131,6 +246,146 @@ theorem column_pressure_from_vertical_momentum
     (hydrostaticInertia z hz) (hydrostaticViscousForce z hz)
   simpa [derivativeEquation] using pressureDifferentiable z hz
 
+/-- Vertical momentum conservation in the exact hydrostatic regime,
+the free-surface pressure boundary condition, and a continuous density
+profile imply the pressure column *with an actual definite integral*.
+No unproved column-primitive or column-at-surface premise remains. -/
+theorem column_pressure_from_vertical_momentum_and_integral
+    (verticalDomain : Set ℝ)
+    (pressure density inertia verticalViscousForce pressureDerivative : ℝ → ℝ)
+    (gravity atmosphere surfaceLevel depth : ℝ)
+    (domainOpen : IsOpen verticalDomain)
+    (domainConnected : IsPreconnected verticalDomain)
+    (surfaceInDomain : surfaceLevel ∈ verticalDomain)
+    (depthInDomain : depth ∈ verticalDomain)
+    (densityContinuous : Continuous density)
+    (verticalMomentum : ∀ z ∈ verticalDomain,
+      density z * inertia z =
+        -pressureDerivative z - gravity * density z + verticalViscousForce z)
+    (hydrostaticInertia : ∀ z ∈ verticalDomain, inertia z = 0)
+    (hydrostaticViscousForce : ∀ z ∈ verticalDomain, verticalViscousForce z = 0)
+    (pressureDifferentiable : ∀ z ∈ verticalDomain,
+      HasDerivAt pressure (pressureDerivative z) z)
+    (surfacePressure : pressure surfaceLevel = atmosphere) :
+    pressure depth =
+      atmosphere + gravity * ∫ z in depth..surfaceLevel, density z := by
+  have result := column_pressure_from_vertical_momentum verticalDomain
+    pressure density (densityColumnIntegral surfaceLevel density) inertia
+    verticalViscousForce pressureDerivative gravity atmosphere surfaceLevel
+    depth domainOpen domainConnected surfaceInDomain depthInDomain
+    verticalMomentum hydrostaticInertia hydrostaticViscousForce
+    pressureDifferentiable
+    (fun z _ => density_column_integral_derivative surfaceLevel z density
+      densityContinuous)
+    surfacePressure (density_column_integral_at_surface surfaceLevel density)
+  simpa only [densityColumnIntegral] using result
+
+/-- Source Eq. (3)'s density decomposition now follows from the exact
+hydrostatic vertical momentum regime and a continuous anomaly profile.
+The reference density and anomaly relation is supplied by the paper. -/
+theorem column_pressure_reference_plus_anomaly_from_momentum
+    (verticalDomain : Set ℝ)
+    (pressure anomaly inertia verticalViscousForce pressureDerivative : ℝ → ℝ)
+    (referenceDensity gravity atmosphere surfaceLevel depth : ℝ)
+    (domainOpen : IsOpen verticalDomain)
+    (domainConnected : IsPreconnected verticalDomain)
+    (surfaceInDomain : surfaceLevel ∈ verticalDomain)
+    (depthInDomain : depth ∈ verticalDomain)
+    (anomalyContinuous : Continuous anomaly)
+    (verticalMomentum : ∀ z ∈ verticalDomain,
+      (referenceDensity + anomaly z) * inertia z =
+        -pressureDerivative z - gravity * (referenceDensity + anomaly z) +
+          verticalViscousForce z)
+    (hydrostaticInertia : ∀ z ∈ verticalDomain, inertia z = 0)
+    (hydrostaticViscousForce : ∀ z ∈ verticalDomain, verticalViscousForce z = 0)
+    (pressureDifferentiable : ∀ z ∈ verticalDomain,
+      HasDerivAt pressure (pressureDerivative z) z)
+    (surfacePressure : pressure surfaceLevel = atmosphere) :
+    pressure depth = atmosphere +
+      referenceDensity * gravity * (surfaceLevel - depth) +
+      gravity * ∫ z in depth..surfaceLevel, anomaly z := by
+  have densityContinuous :
+      Continuous (fun z => referenceDensity + anomaly z) :=
+    continuous_const.add anomalyContinuous
+  have hcolumn := column_pressure_from_vertical_momentum_and_integral
+    verticalDomain pressure (fun z => referenceDensity + anomaly z)
+    inertia verticalViscousForce pressureDerivative gravity atmosphere
+    surfaceLevel depth domainOpen domainConnected surfaceInDomain
+    depthInDomain densityContinuous verticalMomentum hydrostaticInertia
+    hydrostaticViscousForce pressureDifferentiable surfacePressure
+  rw [density_column_integral_reference_anomaly_split surfaceLevel depth
+      referenceDensity anomaly anomalyContinuous] at hcolumn
+  calc
+    pressure depth = atmosphere + gravity *
+      (referenceDensity * (surfaceLevel - depth) +
+        ∫ z in depth..surfaceLevel, anomaly z) := hcolumn
+    _ = _ := by ring
+
+/-- The complete vertical *mathematical* chain for a fixed horizontal
+column: conservative mass and vertical momentum, componentwise product
+rules, exact hydrostatic regime, continuous density, and surface pressure
+determine the integrated pressure at any depth in the connected domain.
+The physical approximation and material relation remain explicit premises. -/
+theorem column_pressure_from_conservative_balances_and_integral
+    (verticalDomain : Set ℝ)
+    (pressure density verticalVelocity densityRate horizontalMassDivergence
+      verticalMassDivergence conservativeMomentumRate
+      horizontalMomentumDivergence verticalMomentumDivergence velocityRate
+      horizontalAdvection verticalAdvection pressureDerivative
+      verticalViscousForce : ℝ → ℝ)
+    (gravity atmosphere surfaceLevel depth : ℝ)
+    (domainOpen : IsOpen verticalDomain)
+    (domainConnected : IsPreconnected verticalDomain)
+    (surfaceInDomain : surfaceLevel ∈ verticalDomain)
+    (depthInDomain : depth ∈ verticalDomain)
+    (densityContinuous : Continuous density)
+    (massConservation : ∀ z ∈ verticalDomain,
+      densityRate z + horizontalMassDivergence z + verticalMassDivergence z = 0)
+    (momentumConservation : ∀ z ∈ verticalDomain,
+      conservativeMomentumRate z + horizontalMomentumDivergence z +
+        verticalMomentumDivergence z =
+      -pressureDerivative z - gravity * density z + verticalViscousForce z)
+    (timeProduct : ∀ z ∈ verticalDomain,
+      conservativeMomentumRate z =
+        density z * velocityRate z + verticalVelocity z * densityRate z)
+    (horizontalProduct : ∀ z ∈ verticalDomain,
+      horizontalMomentumDivergence z =
+        density z * horizontalAdvection z +
+          verticalVelocity z * horizontalMassDivergence z)
+    (verticalProduct : ∀ z ∈ verticalDomain,
+      verticalMomentumDivergence z =
+        density z * verticalAdvection z +
+          verticalVelocity z * verticalMassDivergence z)
+    (hydrostaticMaterialAcceleration : ∀ z ∈ verticalDomain,
+      velocityRate z + horizontalAdvection z + verticalAdvection z = 0)
+    (hydrostaticViscousForce : ∀ z ∈ verticalDomain,
+      verticalViscousForce z = 0)
+    (pressureDifferentiable : ∀ z ∈ verticalDomain,
+      HasDerivAt pressure (pressureDerivative z) z)
+    (surfacePressure : pressure surfaceLevel = atmosphere) :
+    pressure depth =
+      atmosphere + gravity * ∫ z in depth..surfaceLevel, density z := by
+  apply column_pressure_from_vertical_balance verticalDomain pressure density
+    (densityColumnIntegral surfaceLevel density) gravity atmosphere
+    surfaceLevel depth domainOpen domainConnected surfaceInDomain
+    depthInDomain ?_ ?_ surfacePressure ?_
+  · intro z hz
+    have hbalance := hydrostatic_vertical_balance_from_conservative_balances
+      (density z) (verticalVelocity z) (densityRate z)
+      (horizontalMassDivergence z) (verticalMassDivergence z)
+      (conservativeMomentumRate z) (horizontalMomentumDivergence z)
+      (verticalMomentumDivergence z) (velocityRate z)
+      (horizontalAdvection z) (verticalAdvection z) (pressureDerivative z)
+      gravity (verticalViscousForce z) (massConservation z hz)
+      (momentumConservation z hz) (timeProduct z hz)
+      (horizontalProduct z hz) (verticalProduct z hz)
+      (hydrostaticMaterialAcceleration z hz) (hydrostaticViscousForce z hz)
+    simpa [hbalance] using pressureDifferentiable z hz
+  · intro z _
+    exact density_column_integral_derivative surfaceLevel z density
+      densityContinuous
+  · exact density_column_integral_at_surface surfaceLevel density
+
 theorem column_pressure_derivative
     (referenceDensity gravity depth x surfaceDerivative
       anomalyDerivative atmosphereDerivative : ℝ)
@@ -200,8 +455,16 @@ theorem momentum_reduction_component
 
 #print axioms baroclinic_head_derivative
 #print axioms vertical_balance_from_momentum
+#print axioms advective_vertical_momentum_from_conservative_balances
+#print axioms hydrostatic_vertical_balance_from_conservative_balances
 #print axioms column_pressure_from_vertical_balance
 #print axioms column_pressure_from_vertical_momentum
+#print axioms density_column_integral_derivative
+#print axioms density_column_integral_at_surface
+#print axioms density_column_integral_reference_anomaly_split
+#print axioms column_pressure_from_vertical_momentum_and_integral
+#print axioms column_pressure_reference_plus_anomaly_from_momentum
+#print axioms column_pressure_from_conservative_balances_and_integral
 #print axioms column_pressure_derivative
 #print axioms horizontal_pressure_gradient_component
 #print axioms momentum_reduction_component
