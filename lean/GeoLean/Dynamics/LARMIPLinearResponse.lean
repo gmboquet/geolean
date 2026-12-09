@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
+import GeoLean.Dynamics.CausalDiscreteConvolution
 
 /-!
 # LARMIP-2 switch-on forcing and response-function recovery
@@ -73,6 +74,41 @@ theorem sea_level_from_global_factorization
   simp_rw [mul_assoc]
   rw [integral_const_mul, integral_const_mul]
 
+/-- Integrated basal-melt forcing in one sampled time interval. The time
+step carries units of years when basal melt has units of metres per year. -/
+def sampledIntegratedMelt {n : ℕ} (timeStep alpha beta delay : ℝ)
+    (globalAnomaly : ℝ → ℝ) (k : Fin n) : ℝ :=
+  timeStep * meltFromGlobal alpha beta delay globalAnomaly (k.val : ℝ)
+
+/-- Finite-time analogue of Eqs. (1)–(3). A linear causal ice-response
+operator whose response to each unit basal-melt pulse is the same shifted
+kernel yields a convolution of the sampled, integrated melt forcing with
+that kernel. This does not assert that any of the paper's 16 nonlinear
+ice-sheet simulators satisfies the impulse-response premise, nor that the
+discrete sum equals its continuous Eq. (3) without a quadrature bound. -/
+theorem discrete_sea_level_from_linear_causal_ice_response {n : ℕ}
+    (output : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ))
+    (response : ℕ → ℝ)
+    (impulseResponse : ∀ k t : Fin n,
+      output (GeoLean.Dynamics.CausalDiscreteConvolution.impulse k) t =
+        if k.val ≤ t.val then response (t.val - k.val) else 0)
+    (timeStep alpha beta delay : ℝ)
+    (globalAnomaly : ℝ → ℝ) (t : Fin n) :
+    output (sampledIntegratedMelt timeStep alpha beta delay globalAnomaly) t =
+      ∑ k : Fin n,
+        if k.val ≤ t.val then
+          (timeStep * beta * alpha *
+            globalAnomaly ((k.val : ℝ) - delay)) *
+            response (t.val - k.val)
+        else 0 := by
+  rw [GeoLean.Dynamics.CausalDiscreteConvolution.output_eq_causal_convolution
+    output response impulseResponse]
+  simp [GeoLean.Dynamics.CausalDiscreteConvolution.causalConvolution,
+    sampledIntegratedMelt, melt_from_global_eq_product]
+  congr 1
+  funext k
+  split_ifs <;> ring
+
 noncomputable def switchOnResponse (μ : ℝ) (response : ℝ → ℝ) (t : ℝ) : ℝ :=
   convolution (fun _ => μ) response t
 
@@ -109,5 +145,6 @@ theorem recover_response_from_switch_on
 #print axioms melt_from_global_eq_product
 #print axioms melt_from_global_add
 #print axioms sea_level_from_global_factorization
+#print axioms discrete_sea_level_from_linear_causal_ice_response
 
 end GeoLean.Dynamics.LARMIPLinearResponse
