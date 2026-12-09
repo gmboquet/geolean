@@ -1,0 +1,23 @@
+{
+  "candidate_equation_anchors_unverified": 40253,
+  "complete_paper_theory_proofs_verified": 0,
+  "format": "geolean-earth-challenge-math-claim-intake-summary/1",
+  "full_scicert_certificates_issued": 0,
+  "index_gzip_sha256": "8fef70191a93bfb16dd77ea775cc7f235fa24c0847815fbafd0aebd5297e4f58",
+  "intact_original_pdf_sources_indexed": 13461,
+  "missing_original_pdf_payload_source_ids": [
+    "OA-GEO-W2921283133"
+  ],
+  "rights_audit_status_for_asset_reuse_counts": {
+    "EXPLICIT_CC_BY_TEXT_IN_PDF_REVIEW_REQUIRED": 10952,
+    "MIXED_CC_BY_AND_ALL_RIGHTS_CUES_REVIEW_REQUIRED": 54,
+    "OPENALEX_OPEN_LICENSE_CONFLICTS_WITH_PDF_RIGHTS_TEXT": 37,
+    "PDF_LICENSE_NOT_ESTABLISHED": 2418
+  },
+  "source_equation_leads_sha256": "2cff93f3344d9322dfb6adfeb30b03cb7c628b9fcd32beb77af58f02b24ec8b0",
+  "source_prose_or_figure_bytes_reproduced": false,
+  "source_recovery_sha256": "6e5b288b952855cacab8f60bcc7f1719b341ffb17e5cb733c9d0dfde297f266e",
+  "source_rights_audit_sha256": "626433747bc7b5e72445ad86b72e15487b87a6a073dae62871519b65c050b211",
+  "source_route_math_projection_sha256": "9000352f435c4a62506f72c1295d845becc18005e1c7604a587629a4185f89c6",
+  "verified_fulltext_receipts": 13462
+}
