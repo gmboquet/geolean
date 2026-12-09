@@ -458,9 +458,10 @@
       "kind": "continuum_balance",
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance",
-        "GeoLean.Continuum.CoupledEnergy"
+        "GeoLean.Continuum.CoupledEnergy",
+        "GeoLean.Continuum.SpatialEntropyBalance"
       ],
-      "open_obligation": "Connect spatial energy flux and nonnegative entropy production to material and heat closures.",
+      "open_obligation": "Bind the proved entropy inequality and generic energy box law to source-specific material, heat/work flux, interfaces and production closure.",
       "requires": [
         "ROOT_THERMODYNAMICS",
         "ROOT_LOCAL_ENERGY_CONSERVATION",
@@ -756,9 +757,10 @@
       "formalization_status": "SCOPED_LEAN_SUBCLAIM",
       "kind": "fundamental_law",
       "lean_modules": [
-        "GeoLean.Physics.ThermodynamicPair"
+        "GeoLean.Physics.ThermodynamicPair",
+        "GeoLean.Continuum.SpatialEntropyBalance"
       ],
-      "open_obligation": "Formalize spatial first/second laws with entropy production, material state and phase regimes.",
+      "open_obligation": "Bind the spatial entropy ledger to actual energy/heat fields and constitutive production; formalize material state, phase regimes and the full first/second-law coupling.",
       "requires": []
     },
     "ROUTE_ASTROPARTICLE": {
