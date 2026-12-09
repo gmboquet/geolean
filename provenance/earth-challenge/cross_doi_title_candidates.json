@@ -1,0 +1,2832 @@
+{
+  "format": "geolean-cross-doi-title-candidates/1",
+  "groups": [
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-020-2525-0",
+        "title:north atlantic climate far more predictable than models imply"
+      ],
+      "source_assets_manifest_sha256": {
+        "R201": "06f03a52effb37a223f5da2910beb30441ae48f6bdf56631adec370b0405c45a"
+      },
+      "source_ids": [
+        "OA-GEO-W3045947152",
+        "R201"
+      ],
+      "title_fingerprint_sha256": "011c06a3665d1a0ca0602e2b563c54875c319188cf90e28ec1e05bfcee2c00b6",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-023-06970-0",
+        "title:critical transitions in the amazon forest system"
+      ],
+      "source_assets_manifest_sha256": {
+        "R326": "fcb5c6310ae302df84614fa17bb985627e7c85003caaa12f4f8001daef52b677"
+      },
+      "source_ids": [
+        "OA-GEO-W4391809192",
+        "R326"
+      ],
+      "title_fingerprint_sha256": "024f2f9a00e089a28de99108a70b187b82c44c24fbf7482651b0ad10806c336f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-021-03550-y",
+        "title:widespread deoxygenation of temperate lakes"
+      ],
+      "source_assets_manifest_sha256": {
+        "T026": "3f078051ccad762b44856a998658175b60b87daa033606ae8bf911196da1e557"
+      },
+      "source_ids": [
+        "OA-GEO-W3165282863",
+        "T026"
+      ],
+      "title_fingerprint_sha256": "05574a238911693d9c62e152e178584bcd81c5da4e1dbbaefbff35f00df03b7c",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1046/j.1365-246x.2002.01847.x",
+        "title:parsimonious bayesian markov chain monte carlo inversion in a nonlinear geophysical problem"
+      ],
+      "source_assets_manifest_sha256": {
+        "T022": "839967c55d9433bb66854db5e052fcb2a339cddc418f167bb62499d646db1b9b"
+      },
+      "source_ids": [
+        "OA-GEO-W2152415136",
+        "T022"
+      ],
+      "title_fingerprint_sha256": "075bcc0302e9661c346c8797d64ccc2263b024d1669bcf735e3dcab4c3a21c50",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/acp-7-1961-2007",
+        "title:a single parameter representation of hygroscopic growth and cloud condensation nucleus activity"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP313": "62375bcbac73638eb4322bddbf1d71597b3d5065cf9c9d1e7085d3c320f4ca7d"
+      },
+      "source_ids": [
+        "DP313",
+        "OA-GEO-W2099636727"
+      ],
+      "title_fingerprint_sha256": "0891b3cbf932314bea05c073740aa2e58948372521ff88c0d720c01514705760",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/essd-18-3211-2026",
+        "title:global carbon budget 2025"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "AI156",
+        "OA-GEO-W7161002510"
+      ],
+      "title_fingerprint_sha256": "0902e99de4f0a3d45c2751ca8428043025e266f2aea2dc244fe456c31a6f0fda",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/tc-7-1227-2013",
+        "title:reanalysing glacier mass balance measurement series"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1175": "820e48bdfbb5cc40e3f52237b8d9e18f2832ac4a39fc3ebdf317275df8466a46"
+      },
+      "source_ids": [
+        "DP1175",
+        "OA-GEO-W2121694455"
+      ],
+      "title_fingerprint_sha256": "0a3545e906813a98d7202da4b23bb1d96adfc73b907ba123903a652197f053be",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1126/sciadv.aea9165",
+        "title:global urban vegetation exhibits divergent thermal effects from cooling to warming as aridity increases"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "NBS-HEAT-GUO-2026",
+        "OA-GEO-W7118010734"
+      ],
+      "title_fingerprint_sha256": "0ce58527f901e9a11ac0a613c48531c920fa2fc313817332b90a4022ca2359ef",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/esurf-12-433-2024",
+        "title:quantifying the migration rate of drainage divides from high resolution topographic data"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI174": "4cb41fdd8e933b2cbbcb4ca3fc63f424ff1caa40ed117bdff99d288b4f17444c"
+      },
+      "source_ids": [
+        "AI174",
+        "OA-GEO-W4392554658"
+      ],
+      "title_fingerprint_sha256": "0d2d6f1613f20cb00c336a330e64d5d65c1683b334b2d9449dce0c51393e4950",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-59038-0",
+        "title:earth system instability amplified biogeochemical oscillations following the end permian mass extinction"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI113": "eecd942a039475951f903f727433236b65823840e46428e9e8c3b623d782edb0"
+      },
+      "source_ids": [
+        "AI113",
+        "OA-GEO-W4409569920"
+      ],
+      "title_fingerprint_sha256": "10ab215b0304cbac73f1212501190c535d6f491655761034b710e48206762685",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-020-15929-y",
+        "title:global co2 emissions from dry inland waters share common drivers across ecosystems"
+      ],
+      "source_assets_manifest_sha256": {
+        "T015": "708bd2b8483ec434459aa5ecd4254bf4795357b2c46bd29f7ad30030e58789a1"
+      },
+      "source_ids": [
+        "OA-GEO-W3023392357",
+        "T015"
+      ],
+      "title_fingerprint_sha256": "12538ad06be58e9c7aadd3e66373c52249531b0af6682271186d7dbbff14677b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1029/2007jd009132",
+        "doi:10.1175/2007jhm855.1"
+      ],
+      "source_assets_manifest_sha256": {
+        "GH09707": "0f6466fc9ed3b4bb5f32af779008d3e2d0e2afb7079f690fa1790c81a765a2e9"
+      },
+      "source_ids": [
+        "GH09707",
+        "OA-GEO-W2071352614"
+      ],
+      "title_fingerprint_sha256": "14f28750c8be2b7af11c3605369298a8597bff426aa28a8663feffffe8f33905",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/nature15374",
+        "title:biodiversity increases the resistance of ecosystem productivity to climate extremes"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "NBS2-ISBELL-2015",
+        "OA-GEO-W2114983539"
+      ],
+      "title_fingerprint_sha256": "16cd5c19f0e6bdadf20ce9d4da30a58ffdf39b5d9b41286702b19f83ea1ce4cb",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-59157-8",
+        "title:multiple targeted grassland restoration interventions enhance ecosystem service multifunctionality"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-RESTORATION-COLT-2025": "9a777cb88f9122bca69d0e77d49fd5ced7d55b3aaf6e087179fd65af423ea5cc"
+      },
+      "source_ids": [
+        "NBS-RESTORATION-COLT-2025",
+        "OA-GEO-W4409887274"
+      ],
+      "title_fingerprint_sha256": "1837f7b5994037390acbd60157493e3faf02b6492060a3139130e6e83b44ec38",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-023-38057-9",
+        "title:sediment delivery to sustain the ganges brahmaputra delta under climate change and anthropogenic impacts"
+      ],
+      "source_assets_manifest_sha256": {
+        "R271": "701d2cbfba37dc1d3b4e72ba1361d3167696c1a0d48f5542f17bdd7d6a487cb8"
+      },
+      "source_ids": [
+        "OA-GEO-W4367295658",
+        "R271"
+      ],
+      "title_fingerprint_sha256": "18c688a25c78b4d3b44ced3608c6f1d05c7d56dabfc0ffd57871cbd1d82aedae",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1073/pnas.012581099",
+        "doi:10.1103/physrevlett.88.178501"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2005421955",
+        "OA-GEO-W2962845238"
+      ],
+      "title_fingerprint_sha256": "19df07e30cbcb3a242abe0a436d450c7689aec50cf6b0e23ebaa0ffc1a8e8725",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-020-2784-9",
+        "title:global priority areas for ecosystem restoration"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS2-STRASSBURG-2020": "884a8bdf4682cd9170a41d0c910898e0a184654956a9782b8650585edad30fb6"
+      },
+      "source_ids": [
+        "NBS2-STRASSBURG-2020",
+        "OA-GEO-W3093215896"
+      ],
+      "title_fingerprint_sha256": "1a0642fe4d0fe55b71242399d17ec0af66ac0bf18a34a6ac61d90acf0905ff4a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-64194-4",
+        "title:marine phosphorus and atmospheric oxygen were coupled during the great oxidation event"
+      ],
+      "source_assets_manifest_sha256": {
+        "MA074": "03a0a630db84f99d53709ac3f6a90402bc34e35bc82c3e6cb05a2ce4530b90a0"
+      },
+      "source_ids": [
+        "MA074",
+        "OA-GEO-W4415206183"
+      ],
+      "title_fingerprint_sha256": "1c867f95d86fa3cb6b0bd3a0b0af595ed20888dd72438c73bb08d1e96572f290",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41598-023-30761-2",
+        "title:single blind validation of space based point source detection and quantification of onshore methane emissions"
+      ],
+      "source_assets_manifest_sha256": {
+        "R343": "904977fff937ccce1128d6970a4ef4989a372fbd8c1f2949f5112acaf2513083"
+      },
+      "source_ids": [
+        "OA-GEO-W4323533527",
+        "R343"
+      ],
+      "title_fingerprint_sha256": "1c89b30633f2b87bb89baf0f684efe44c59193993508033623342eca1bc6baac",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-023-06024-5",
+        "title:hadaean to palaeoarchaean stagnant lid tectonics revealed by zircon magnetism"
+      ],
+      "source_assets_manifest_sha256": {
+        "MA013": "0d17d26d139182ef2e01b8ceb6723e88c6240311931fbdab958671e49d551853"
+      },
+      "source_ids": [
+        "MA013",
+        "OA-GEO-W4380627532"
+      ],
+      "title_fingerprint_sha256": "1d2cd83e2a9c566ec41ed24cd66fc80ec625f07ae4067f5de75e88ab3e2d3385",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1029/jb084ib05p02161",
+        "title:modeling of rock friction 1 experimental results and constitutive equations"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI201": "62d18bed5ac65bea28a2a706f3f402bba0efa09275b25ebbcf4113779037ac84",
+        "DP1003": "d27481ab572b0c01d5d9582afd90f517e4e58a1879b5f02867ba48d450e3980d",
+        "GH239": "27de564b0e05431e13daef24c3384c769a3354f5819577c9abda2d70f2681053"
+      },
+      "source_ids": [
+        "AI201",
+        "DP1003",
+        "GH239"
+      ],
+      "title_fingerprint_sha256": "1e4a862c6722dcc2723f21da1a652030e6d497917031d07ce66bd6ebebea1266",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": [
+        {
+          "original_pdf_sha256": "51c4b4b74ea3ee54c532361843f57244025fb75a7bbee9694a8ed1ab0696daab",
+          "same_document_version_verified": true,
+          "source_ids": [
+            "AI201",
+            "DP1003",
+            "GH239"
+          ],
+          "status": "IDENTICAL_ORIGINAL_PDF_BYTES_VERIFIED"
+        }
+      ]
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1016/j.icarus.2020.114248",
+        "doi:10.48550/arxiv.2012.08582"
+      ],
+      "source_assets_manifest_sha256": {
+        "REV-GC072-RAY2020-PREPRINT": "ac9d136c2e27d25a8394c4c5bad3df5578de72f2d89409ad46ba9225711ccaf6"
+      },
+      "source_ids": [
+        "OA-GEO-W3112327352",
+        "REV-GC072-RAY2020-PREPRINT"
+      ],
+      "title_fingerprint_sha256": "205147e8d5021f0daadc382e80ff687cde1fc68094ed462e9121c1837fe5d85a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1002/mmng.20000030108",
+        "doi:10.5194/fr-3-137-2000"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2115740212",
+        "OA-GEO-W4231318895"
+      ],
+      "title_fingerprint_sha256": "20fd6968d155c59b724aa754170f33757113c6f32019d9a8e4ae1f989de1ea6f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1175/1520-0485(1980)010%3c0083:eotlro%3e2.0.co;2",
+        "title:estimates of the local rate of vertical diffusion from dissipation measurements"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "DP1511",
+        "GH132"
+      ],
+      "title_fingerprint_sha256": "22dd116733a40466ef68b58861b23c00b23c8a2061b5d757f74f47ef4bec43a6",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1126/science.aba2656",
+        "title:thresholds of mangrove survival under rapid sea level rise"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "NBS-COAST-SAINTILAN-2020",
+        "OA-GEO-W3033872227"
+      ],
+      "title_fingerprint_sha256": "235c5f305e19ea5d95cff2b8825bccc708844b3189c968dd5541a83e48ce273f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-024-51471-x",
+        "title:abrupt increase in arctic subarctic wildfires caused by future permafrost thaw"
+      ],
+      "source_assets_manifest_sha256": {
+        "R299": "ac7b2802f5fcb10b5e4d8d742d1d1bbf5baf8ae4d25cc93bdc6f1a445b3333ab"
+      },
+      "source_ids": [
+        "OA-GEO-W4402758413",
+        "R299"
+      ],
+      "title_fingerprint_sha256": "288a412fae0000d6a9c7436e1ce6fa4f72b93b6cc2225963252d52439dc762a3",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.2320/jinstmet.70.975",
+        "doi:10.2320/matertrans.mra2007102"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2055101709",
+        "OA-GEO-W3156281726"
+      ],
+      "title_fingerprint_sha256": "29076f0c6be71916a1f709cf8cdfa37d0e1090bdfe2419f593bc1d0d62af5f79",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-022-33388-5",
+        "title:reconstructing earth s atmospheric oxygenation history using machine learning"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI132": "248b4a31b582177762190b72e3cb9d032ef6f042aacbbd6eba91e84813e0793e"
+      },
+      "source_ids": [
+        "AI132",
+        "OA-GEO-W4300979517"
+      ],
+      "title_fingerprint_sha256": "2a52d1d2118bf2eb94566c1919238b951865293d779bd9722584f273816507ae",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/amt-11-5673-2018",
+        "title:quantifying methane point sources from fine scale satellite observations of atmospheric methane plumes"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1322": "36805ed0b750925510ee14c4c51cd58fd2c496f12b19e19955bd28e91a24f776"
+      },
+      "source_ids": [
+        "DP1322",
+        "OA-GEO-W2805566474"
+      ],
+      "title_fingerprint_sha256": "2a99bcbf5d8b9799f54df976ce61f4f668e1c1c6b1b5a0030459975848a0f243",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-024-49863-0",
+        "title:achieving net zero greenhouse gas emissions critical to limit climate tipping risks"
+      ],
+      "source_assets_manifest_sha256": {
+        "R214": "0041d69380a7aaa27d84fa185c479de25137b72b527293a14f134914ac672b7f"
+      },
+      "source_ids": [
+        "OA-GEO-W4401223767",
+        "R214"
+      ],
+      "title_fingerprint_sha256": "2cfe19bca07055f13bf5c362e96e97d30d3b5f221fe10382e5967e9723258ca2",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s44221-025-00388-w",
+        "title:progressively smaller glacier lake outburst floods despite worldwide growth in lake area"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI144": "f74005fe17ff34b91ad4c6575c8b93276e81e931dc92b32915bdb0ca5d1dca84"
+      },
+      "source_ids": [
+        "AI144",
+        "OA-GEO-W4407675241"
+      ],
+      "title_fingerprint_sha256": "2feb51151fe45d01337686da7b9691c0c5ee4460104d8aa1836b058ecf7ea34f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1785/gssrl.80.1.119",
+        "title:the scec usgs dynamic earthquake rupture code verification exercise"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1011": "42ea3c058ef6ed8332fd15f737c91d55d2b1dd33be56bf764df78a63fb1f55b7"
+      },
+      "source_ids": [
+        "DP1011",
+        "OA-GEO-W2135178662"
+      ],
+      "title_fingerprint_sha256": "326cebd55903615723cc3db7123da60b7aa8f4989fe59eda4aec2f9cd6ac8e6a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41598-025-95230-4",
+        "title:nature based solutions as building blocks for coastal flood risk reduction a model based ecosystem service assessment"
+      ],
+      "source_assets_manifest_sha256": {
+        "R394": "8620bfe277e0f1fb1c861976d091dcabcb043324e1bfcd313cda8b36df71f489"
+      },
+      "source_ids": [
+        "OA-GEO-W4409252220",
+        "R394"
+      ],
+      "title_fingerprint_sha256": "336af9a857fe7050838f10c263ad71107a93c81f60b99ffd0c366d1c75c7e4cf",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-023-41933-z",
+        "title:global land subsidence mapping reveals widespread loss of aquifer storage capacity"
+      ],
+      "source_assets_manifest_sha256": {
+        "R129": "7d67e2964816ecf0335ef40f1443bfe7438b25ac64a40e071b826b0ffb99a6b3"
+      },
+      "source_ids": [
+        "OA-GEO-W4387342987",
+        "R129"
+      ],
+      "title_fingerprint_sha256": "340c882238a4ab7efec47e873fa4d7793b6d14d7e7faaf1feeb907228d89737a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41561-023-01318-9",
+        "title:century scale carbon sequestration flux throughout the ocean by the biological pump"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "O02",
+        "OA-GEO-W4389058303"
+      ],
+      "title_fingerprint_sha256": "350d0af323e6892f3d127146ec50fe4544174cae766ec25d7a10ac6a238bcc73",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.2175/106143000x138472",
+        "doi:10.2175/106143003x141457"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W3152357835",
+        "OA-GEO-W4236164161"
+      ],
+      "title_fingerprint_sha256": "35eb03517f7ca73c68f555fe2023c36fdab8925f764e98577a4c7614219d9f2b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1002/mmng.20010040112",
+        "doi:10.5194/fr-4-189-2001"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2151606806",
+        "OA-GEO-W4248741844"
+      ],
+      "title_fingerprint_sha256": "37badd9af346bcdd7bbf69f1c951ddd8df2f7379b4b8862b6c51e7026921a5ff",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-026-70623-9",
+        "title:persistence and turnover of soil organic carbon in global drylands"
+      ],
+      "source_assets_manifest_sha256": {
+        "R335": "d60ff8bf9ad97daab7da52037664d25cdfe3593776f396b889cfa42bc6b69ac8"
+      },
+      "source_ids": [
+        "OA-GEO-W7155184511",
+        "R335"
+      ],
+      "title_fingerprint_sha256": "38504cebddf8db371c0f999868252ccd22648db1ec4150f908713393c2e985df",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41561-024-01478-2",
+        "title:contributions of core mantle and climatological processes to earth s polar motion"
+      ],
+      "source_assets_manifest_sha256": {
+        "T007": "f1f666065725dabe0edeb65268e624f1566ced9ad0e4236e3bf673f3e1480d27"
+      },
+      "source_ids": [
+        "OA-GEO-W4400580295",
+        "T007"
+      ],
+      "title_fingerprint_sha256": "392e52333d114ad9296dc52dc60b16682b5ee8fb2af5f36b6feca3618b9698f9",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41559-020-1280-9",
+        "title:the results of biodiversity ecosystem functioning experiments are realistic"
+      ],
+      "source_assets_manifest_sha256": {
+        "R356": "49ad7f8fc30ea7c67e1676c1e38469639540ffa0289dfa3fe64c26152ba3c09f"
+      },
+      "source_ids": [
+        "OA-GEO-W3080606554",
+        "R356"
+      ],
+      "title_fingerprint_sha256": "3a77f7e5965d485eca14fa7e6490579605a4227e648405b015b6e0bc77b07d5f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-56133-0",
+        "title:metabolic interactions underpinning high methane fluxes across terrestrial freshwater wetlands"
+      ],
+      "source_assets_manifest_sha256": {
+        "R336": "54748727de92e0a8223eb5c447203c9a24897bcae13242eab7de954ac8b6aded"
+      },
+      "source_ids": [
+        "OA-GEO-W4406731845",
+        "R336"
+      ],
+      "title_fingerprint_sha256": "3a799fdede7b681d2fbb59fb133ed097631e6c7659b519491726c000217d773f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1073/pnas.2510980123",
+        "title:mangrove restoration and coastal flood adaptation a global perspective on the potential for hybrid coastal defenses"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-COAST-HYBRID-2026": "3bba5376e441821e04d114c572f4ddbb0432088221a5d51f6fad58fde5e445e9"
+      },
+      "source_ids": [
+        "NBS-COAST-HYBRID-2026",
+        "OA-GEO-W7124885523"
+      ],
+      "title_fingerprint_sha256": "3a8976a0b77e3a825194241679324238bd878b7261b273fb69e969ab62a1221b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/soil-7-217-2021",
+        "title:soilgrids 2 0 producing soil information for the globe with quantified spatial uncertainty"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI22": "419edfe4a790e208083d4618e084eb06a31b20da0bdbfedfa76bfd6dc73e43b7"
+      },
+      "source_ids": [
+        "AI22",
+        "OA-GEO-W3166420679"
+      ],
+      "title_fingerprint_sha256": "3a8e0e788885d60ee5becfbf6aa9cbed725cc8ef5b1ae822499c57e8128bf298",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/bg-21-5079-2024",
+        "title:x base the first terrestrial carbon and water flux products from an extended data driven scaling framework fluxcom x"
+      ],
+      "source_assets_manifest_sha256": {
+        "MA030": "e95e15df0e296511cbe60068df4720e60a1ac82a43bdbe4f67f1f938da0c3d5b"
+      },
+      "source_ids": [
+        "MA030",
+        "OA-GEO-W4404490237"
+      ],
+      "title_fingerprint_sha256": "3baf984f19e87e2371b502db968c48123d226e64bedbd742a073a6d2ff3d72d2",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1073/pnas.1817561116",
+        "title:scale dependent interactions between tree canopy cover and impervious surfaces reduce daytime urban heat during summer"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "NBS-HEAT-ZITER-2019",
+        "OA-GEO-W2923210967"
+      ],
+      "title_fingerprint_sha256": "3e85706f77b8c3c07512ec35ba1626c6517d711edc847b985e485c9e72b6acfe",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/ncomms4794",
+        "title:the effectiveness of coral reefs for coastal hazard risk reduction and adaptation"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-COAST-FERRARIO-2014": "8816af0790d00d37fb1f3ada5ddf1f96873ead53e6ee02d0e0b8cacfa82fbb82"
+      },
+      "source_ids": [
+        "NBS-COAST-FERRARIO-2014",
+        "OA-GEO-W2107960291"
+      ],
+      "title_fingerprint_sha256": "3f421cbc5284fb41c3b96be4ea91036e1739a32ba0b8396a41a17df0cf138a36",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.2175/106143000x138445",
+        "doi:10.2175/106143001x143574"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W4241054383",
+        "OA-GEO-W4256276474"
+      ],
+      "title_fingerprint_sha256": "40ec2ddc15b5495fc61edd16ed9928b3b6ef1441dada8e22efd15adf5b91dd6a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/essd-17-2641-2025",
+        "title:indicators of global climate change 2024 annual update of key indicators of the state of the climate system and human influence"
+      ],
+      "source_assets_manifest_sha256": {
+        "R238": "39bc5b8ba08e4ac51f248e1e0446ef7d8cfa2882f204d1c5dc21875d94b8cb71"
+      },
+      "source_ids": [
+        "OA-GEO-W4411383704",
+        "R238"
+      ],
+      "title_fingerprint_sha256": "41ae3a563f92ad62e7d7c1db04217954919e877f8f7c66b8dee4f49c36ddf927",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41598-020-59018-y",
+        "title:blind testing of shoreline evolution models"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1155": "19857fd0529c351fffa43a9a1ea543f92057ff66076e7ffbc97e113b6adae78c",
+        "R273": "e5b600ff43ec6995fdaa63b3fb44fc1f3936cbc9d23987548d99a987839f2f25"
+      },
+      "source_ids": [
+        "DP1155",
+        "R273"
+      ],
+      "title_fingerprint_sha256": "43d8cf6c346087fa32793b85873fcf6abcb17f771909c3f89f612251a233e9a7",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": [
+        {
+          "original_pdf_sha256": "a35b7ebc5457c3f86442d1a1e683336ad6bf6d0dce4aa1ebb91dc2361f4d7d10",
+          "same_document_version_verified": true,
+          "source_ids": [
+            "DP1155",
+            "R273"
+          ],
+          "status": "IDENTICAL_ORIGINAL_PDF_BYTES_VERIFIED"
+        }
+      ]
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-024-07744-y",
+        "title:neural general circulation models for weather and climate"
+      ],
+      "source_assets_manifest_sha256": {
+        "CR015": "897fc85f18db25932af911706fe7f1d9565831479c47278ef9f95037d9bbe54f"
+      },
+      "source_ids": [
+        "CR015",
+        "OA-GEO-W4400880443"
+      ],
+      "title_fingerprint_sha256": "4414d29c877031e9ec6da5ec3da0d9b280c22c1bceb92533d84aaa6876937cc9",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s44304-024-00057-0",
+        "title:compound coastal flooding in san francisco bay under climate change"
+      ],
+      "source_assets_manifest_sha256": {
+        "R265": "9ac40bb194992c33620ea00f2f161f00daaed0aac70285e5944c30ec2aaa3995"
+      },
+      "source_ids": [
+        "OA-GEO-W4406299290",
+        "R265"
+      ],
+      "title_fingerprint_sha256": "4938a01bf136887f1ac7de611f85ac038921c0f75e95e5b025f162b2886c22d1",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s43247-023-01001-2",
+        "title:benchmarking satellite derived shoreline mapping algorithms"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1156": "5da63b62a63bde36526e2e86f0e185fe114206fe3baf1e52deb9d37169778e7d"
+      },
+      "source_ids": [
+        "DP1156",
+        "OA-GEO-W4387168713"
+      ],
+      "title_fingerprint_sha256": "4ae1eee3591309dbbd1a83de19b58b2f36ba308bb7db39023949ede434f9d0b7",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-023-06879-8",
+        "title:rapid groundwater decline and some cases of recovery in aquifers globally"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W4391160682",
+        "R124"
+      ],
+      "title_fingerprint_sha256": "4baf87a10fe136b5202ce5ff7791aa87693bf84c17452ede9787be57af61c492",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/hess-23-5089-2019",
+        "title:towards learning universal regional and local hydrological behaviors via machine learning applied to large sample datasets"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-WATER-KRATZERT-2019": "a94ec92661a71c4461612dc194e68f750afe57429e4f837fd015650a725e1969"
+      },
+      "source_ids": [
+        "NBS-WATER-KRATZERT-2019",
+        "OA-GEO-W2987856468"
+      ],
+      "title_fingerprint_sha256": "4e94b75cd86525d242492bd5fd242c8a6a50fee24bdbeed22689d8b7ab9cd6d4",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-025-09005-y",
+        "title:a foundation model for the earth system"
+      ],
+      "source_assets_manifest_sha256": {
+        "LA001": "63e4464a88cf1faea48195671c3981849d18f36dcfd15e3feb7d677a3bc5dd88"
+      },
+      "source_ids": [
+        "LA001",
+        "OA-GEO-W4410551352"
+      ],
+      "title_fingerprint_sha256": "4fb63b199acf5a845151016bbc334890452690b90cd8305680ac1e80322800fa",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1590/s1413-77392003000100007",
+        "doi:10.1590/s1679-87592003000100007"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2159435132",
+        "OA-GEO-W2614887686"
+      ],
+      "title_fingerprint_sha256": "4ff4854ab129593034359801df46f58f8d9ba3250dbf5dc3fc60fce82404584c",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.2175/106143003x141448",
+        "doi:10.2175/106143004x142077"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W4238556877",
+        "OA-GEO-W4240101215"
+      ],
+      "title_fingerprint_sha256": "530ad2a2e5eb4523c010e888c40c69daf664485105202d3a53eaa8911fa8ae13",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/acp-21-8169-2021",
+        "title:contribution of the world s main dust source regions to the global cycle of desert dust"
+      ],
+      "source_assets_manifest_sha256": {
+        "T021": "6b071111a96028af2b8458286a501b56437e9e121c3eefbc0b514d3c946da920"
+      },
+      "source_ids": [
+        "OA-GEO-W3121868445",
+        "T021"
+      ],
+      "title_fingerprint_sha256": "532996f32f7edd01460d53cee9d80c4c69be1ae03e95e581f23512196232cb85",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-62719-5",
+        "title:unprecedented large scale aquifer recovery through human intervention"
+      ],
+      "source_assets_manifest_sha256": {
+        "R126": "389f30aadd3767bb9246b784a9a1bc9b61e9b0b24dfea6725ca72d77abadcfff"
+      },
+      "source_ids": [
+        "OA-GEO-W4413044441",
+        "R126"
+      ],
+      "title_fingerprint_sha256": "56df9b16d9509781f0a0275d222b7b43e86bd663448dbd64a9b4584215c54d2a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41561-026-01926-1",
+        "title:climate feedback of forest fires amplified by atmospheric chemistry"
+      ],
+      "source_assets_manifest_sha256": {
+        "R349": "b07d604310455da6c469da8ea7bea8d514e2d21a18b720a41409602783d47009"
+      },
+      "source_ids": [
+        "OA-GEO-W7130503431",
+        "R349"
+      ],
+      "title_fingerprint_sha256": "5782252e50a1abcd1069f9a2606a47263580109f3168f0059ff9b2e3739cd4cc",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.2175/106143001x143510",
+        "doi:10.2175/106143002x140431"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W4237138167",
+        "OA-GEO-W4249971949"
+      ],
+      "title_fingerprint_sha256": "583458f79676b59f8cb3f472e93866509e4d8a78770ea2ed59a6195d040444fa",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41561-025-01745-w",
+        "title:space weathering effects in bennu asteroid samples"
+      ],
+      "source_assets_manifest_sha256": {
+        "S128": "81462acd36a34881b51c2703bcdabdf5e4eeb9eb2a68557daba9029def5faffb"
+      },
+      "source_ids": [
+        "OA-GEO-W4413410032",
+        "S128"
+      ],
+      "title_fingerprint_sha256": "58613ff6e58861d5ea08fd1affb5406e9be4d3b08acb945945ace973d52ee859",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41598-026-41845-0",
+        "title:integrated pixel wise remote sensing and explainable machine learning for natural hydrogen exploration in southeastern part of pricaspian basin western kazakhstan"
+      ],
+      "source_assets_manifest_sha256": {
+        "LA004": "9d7a57aaaf20d7bd1a3880774bee26ae4da6df5f9c72a78b5e5680ee704c5967"
+      },
+      "source_ids": [
+        "LA004",
+        "OA-GEO-W7131658122"
+      ],
+      "title_fingerprint_sha256": "59cac8391d23c905e1eadab6b3ac1b7b9cdff25b04da1b04f99467918969bbf8",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-026-68361-z",
+        "title:historical deforestation drives strong rainfall decline across the southern amazon basin"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-WATER-CUI-2026": "c2c9098eca494b562cc2b921b2cd6a968dee0b9068d9388c64aab1e55f4ada66"
+      },
+      "source_ids": [
+        "NBS-WATER-CUI-2026",
+        "OA-GEO-W7123337080"
+      ],
+      "title_fingerprint_sha256": "5c84c72dc473ba8633921f428166355facc7cc24518e134bc59e29c7201b189c",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1029/00eo00327",
+        "doi:10.1029/eo081i038p00436-02"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2080208252",
+        "OA-GEO-W2098333732"
+      ],
+      "title_fingerprint_sha256": "5d6ce8e786ed74efd8293bc325520e0ce9383ce6fbde8fcd091b45c8782f3f57",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41561-021-00829-7",
+        "title:end permian marine extinction due to temperature driven nutrient recycling and euxinia"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W3209513898",
+        "R096"
+      ],
+      "title_fingerprint_sha256": "5fd4d862976ff757383f3ee313b832c50e33609ee06e5c13b72c93acd30653d4",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1073/pnas.1820067116",
+        "title:mangroves shelter coastal economic activity from cyclones"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "NBS-COAST-HOCHARD-2019",
+        "OA-GEO-W2948382167"
+      ],
+      "title_fingerprint_sha256": "633557236f70fa5946786110b4762d2c26783e8e2fe5eff3ba6464ef87247b8d",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41550-024-02472-9",
+        "title:abundant ammonia and nitrogen rich soluble organic matter in samples from asteroid 101955 bennu"
+      ],
+      "source_assets_manifest_sha256": {
+        "NEW-ORGANICS-2025": "1de3671227ddadb2b0693b2066ccf8002178715787762c3970fb107e84da70d6"
+      },
+      "source_ids": [
+        "NEW-ORGANICS-2025",
+        "OA-GEO-W4406956629"
+      ],
+      "title_fingerprint_sha256": "66d05bbe42e432ca7c237e5412a704037c3886790d0e34f5d1670a8f00ea1a55",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-026-74850-y",
+        "title:abrupt permafrost thaw drives exceptional carbon release across the tibetan plateau"
+      ],
+      "source_assets_manifest_sha256": {
+        "R26-PERMAFROST": "23fc669ef8d4815c1f47cf159e41e8ec409e175c0e5455a37d6c3a963ae4618a",
+        "R303": "501023ee83ab754bed59ba8185652f3da8ad42cb2ff900f2db99ca8c7a81f1c6"
+      },
+      "source_ids": [
+        "R26-PERMAFROST",
+        "R303"
+      ],
+      "title_fingerprint_sha256": "675c899c17dfee3147578c4928ca33617ce4876fd11f98ba1e7942b8f343ebd0",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": [
+        {
+          "original_pdf_sha256": "0ee01cf85c639a3e16beee6a64b8153cb78a98aaf8ab409031a03d080cb48839",
+          "same_document_version_verified": true,
+          "source_ids": [
+            "R26-PERMAFROST",
+            "R303"
+          ],
+          "status": "IDENTICAL_ORIGINAL_PDF_BYTES_VERIFIED"
+        }
+      ]
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-024-07491-0",
+        "title:microbial competition for phosphorus limits the co2 response of a mature forest"
+      ],
+      "source_assets_manifest_sha256": {
+        "MA072": "97085fd016c254854d9c3d185fca04430a07d519b13e9389877cd9423eda7ac5"
+      },
+      "source_ids": [
+        "MA072",
+        "OA-GEO-W4399367226"
+      ],
+      "title_fingerprint_sha256": "6801ef2847f240469ba166354e92bdfb7f6936e86c5320177daafc7ad7db5367",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-022-32516-5",
+        "title:nitrogen isotope evidence for earth s heterogeneous accretion of volatiles"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI219": "121ca688e9be4414634bc8d4f0ace67388da3e229d4a9b40975875b85a288678",
+        "DP755": "47f92a613ef27a99b6b75e0466883adb0cd3fe67add3e46e07f824a06dd893d3"
+      },
+      "source_ids": [
+        "AI219",
+        "DP755",
+        "OA-GEO-W4291511995"
+      ],
+      "title_fingerprint_sha256": "68abf7e6a5d924c97f1543a2890a5cc17fd95b37a869b578b33ccc6aff21faa4",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-024-51503-6",
+        "title:interacting internal waves explain global patterns of interior ocean mixing"
+      ],
+      "source_assets_manifest_sha256": {
+        "R246": "fdff71aa439dafef4a4467cf9b5626785461b8d032347fc25b21638cc579851e"
+      },
+      "source_ids": [
+        "OA-GEO-W4402020760",
+        "R246"
+      ],
+      "title_fingerprint_sha256": "69232ccef7839261739e7f3426fdf2f966ec3f875678cdbd64d50c18786ddb5b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/ncomms3934",
+        "title:human induced nitrogen phosphorus imbalances alter natural and managed ecosystems across the globe"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2036671864",
+        "R346"
+      ],
+      "title_fingerprint_sha256": "6a9c4bd99da71726e0f017feb397b051eead64ee69793212007979e0130ab50b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-018-06254-6",
+        "title:powerful turbidity currents driven by dense basal layers"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP567": "0519a64dc5ebb021b4f54a8fa2ef4ab1ae4eea486097cb5170c8285b17c6a19f"
+      },
+      "source_ids": [
+        "DP567",
+        "OA-GEO-W2895212784"
+      ],
+      "title_fingerprint_sha256": "704861f18dd99190a35cd4ddc6cb34ffdf6d27b46e70e74c8c2f067057ed1d4d",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1103/physrevlett.106.195003",
+        "title:new measure of the dissipation region in collisionless magnetic reconnection"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "CR017",
+        "OA-GEO-W2071825370"
+      ],
+      "title_fingerprint_sha256": "7083c5e3b49484e4d3dee101a7ab14824f84b282c749feb736128ce8b78937f3",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/tc-17-5197-2023",
+        "title:insights into the vulnerability of antarctic glaciers from the ismip6 ice sheet model ensemble and associated uncertainty"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1164": "4a5ec87c70d1b3de5788253844d1cf27f32579f84c3b433c558cdbcc9fe90b69"
+      },
+      "source_ids": [
+        "DP1164",
+        "OA-GEO-W4389470492"
+      ],
+      "title_fingerprint_sha256": "74d74aec4ee531a8a81621098f147ee5dff00fbcb8a6f184f391b736f2ba7d42",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-023-06581-9",
+        "title:rock organic carbon oxidation co2 release offsets silicate weathering sink"
+      ],
+      "source_assets_manifest_sha256": {
+        "R152": "521960fe28e4b7333f7318950ecb5ac5be1d1d6c1af1d2a363e6656f1ee3e829"
+      },
+      "source_ids": [
+        "OA-GEO-W4387332485",
+        "R152"
+      ],
+      "title_fingerprint_sha256": "762bf42eb58cd4f4e141d5fc2eb5d9ddf1f32e5354c6c5d5a33ac8837c3f4d0b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-023-36877-3",
+        "title:evolutionary ecology of microbial populations inhabiting deep sea sediments associated with cold seeps"
+      ],
+      "source_assets_manifest_sha256": {
+        "U106": "eb2f5af38d765dd0f19d7d7c2312c766f88121521cee4c57016363df89445a15"
+      },
+      "source_ids": [
+        "OA-GEO-W4322719017",
+        "U106"
+      ],
+      "title_fingerprint_sha256": "8028334b34a4600e423eeba128bd59da93973b7cdbb09e36e2e0b2ebaeafccbf",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-018-04568-z",
+        "title:the global flood protection savings provided by coral reefs"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-COAST-BECK-2018": "f9ed8fc86555fd02c5d0e1aec0a1c153a6a8e86b9687b4aeaca2f1021fa87448"
+      },
+      "source_ids": [
+        "NBS-COAST-BECK-2018",
+        "OA-GEO-W2805548573"
+      ],
+      "title_fingerprint_sha256": "808b64ffdab465ee9f7a5ffcf6e11202eeeb6badb7a91c61902afe617ae2443e",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/gmd-19-6777-2026",
+        "title:biogeochemistry informed neural network binn v1 0 for improving accuracy of model prediction and scientific understanding of soil organic carbon storage"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI121": "056218bcf65d133a60afe6ed34a49ef263e6b32eb7f4a6069a822d56734583a1"
+      },
+      "source_ids": [
+        "AI121",
+        "OA-GEO-W7170617542"
+      ],
+      "title_fingerprint_sha256": "80b80e327c1fdbc6fbcee82deaa6924eaa747ecb54c08cd4da86777794592b58",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-58046-4",
+        "title:refined weathering co2 budget of the tibetan plateau strongly modulated by sulphide oxidation"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI189": "9e2866df800ec9791acfa753a8e1ee3a9da709d451da5c9ca9fbe6338ada819c"
+      },
+      "source_ids": [
+        "AI189",
+        "OA-GEO-W4408665077"
+      ],
+      "title_fingerprint_sha256": "8280b314a3366f81fbc0b212404c6187ae5c4083b082918451407a340091f4c1",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/essd-17-1873-2025",
+        "title:global methane budget 2000 2020"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "CR007",
+        "OA-GEO-W4410216787"
+      ],
+      "title_fingerprint_sha256": "850306486c873bbe1efeba03cdbb3940f5e350a6b8bb24637e513f5cf1173b71",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-021-25711-3",
+        "title:lethal microbial blooms delayed freshwater ecosystem recovery following the end permian extinction"
+      ],
+      "source_assets_manifest_sha256": {
+        "R099": "b2dffa321e043f72c5314507aabdf130dd0fc95f496826a90c46b89c7f1093a6"
+      },
+      "source_ids": [
+        "OA-GEO-W3199286820",
+        "R099"
+      ],
+      "title_fingerprint_sha256": "869915e4c9b488dbfdbee4fd4195097964cef646a68bac81149ede22b2e9fe3c",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-026-10810-2",
+        "title:role of methanesulfonic acid in atmospheric particle nucleation and growth"
+      ],
+      "source_assets_manifest_sha256": {
+        "NEW-NUCLEATION-2026": "215c777ef6d21e4a4029463a5aa7ff638d669d8aefbd18850d6fdf3029291b52"
+      },
+      "source_ids": [
+        "NEW-NUCLEATION-2026",
+        "OA-GEO-W7165788176"
+      ],
+      "title_fingerprint_sha256": "8965bc24e46dbbed24a8fccf3fd9d53aa2fcad1eb296e0cbcae136c4c1912948",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1175/aies-d-26-0009.1",
+        "title:atmospheric predictability beyond 30 days with machine learning"
+      ],
+      "source_assets_manifest_sha256": {
+        "R196": "e9750ac289bbf620add1079e1b45b4cdc42ada4260c3863921064953a69e4c5c"
+      },
+      "source_ids": [
+        "OA-GEO-W7163376057",
+        "R196"
+      ],
+      "title_fingerprint_sha256": "8b6c5be45c5facad67693102e5c5134f41182653171cdb5732104da5a7240c3d",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1126/sciadv.abe3647",
+        "title:globally distributed iridium layer preserved within the chicxulub impact structure"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "FD112",
+        "OA-GEO-W3130273201"
+      ],
+      "title_fingerprint_sha256": "8ff48b89700c0fd8f6b02e2090b36536da446c882bdbcc1966d80f071d5477db",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1111/j.2153-3490.1961.tb00079.x",
+        "doi:10.3402/tellusa.v13i2.9491"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1502": "d585ef7b6685ed2b59b21f3bc166cd371842a83a0b39ccef6640167e1fd36efc",
+        "GH131": "6a5914c538b6cd3e8f8165cceffdb8f41760a35eca30142ee1db759448261b95"
+      },
+      "source_ids": [
+        "DP1502",
+        "GH131"
+      ],
+      "title_fingerprint_sha256": "920d4739c35cc03cf2f2cdbe13161d92eaeb61e12ac14856bf1192a3a622208c",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": [
+        {
+          "original_pdf_sha256": "d575f253389cae68d9edc370f8e442a7d5471ad5a141e7616b669bee3fa92fd5",
+          "same_document_version_verified": true,
+          "source_ids": [
+            "DP1502",
+            "GH131"
+          ],
+          "status": "IDENTICAL_ORIGINAL_PDF_BYTES_VERIFIED"
+        }
+      ]
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41558-024-02058-3",
+        "title:climate driven deoxygenation of northern lakes"
+      ],
+      "source_assets_manifest_sha256": {
+        "T027": "3cb6e2eff88bfc09a2b1f895ae7bd0a3e5222befd0589382514bc89ed40d0550"
+      },
+      "source_ids": [
+        "OA-GEO-W4400208200",
+        "T027"
+      ],
+      "title_fingerprint_sha256": "93e2a7e7a807c45bb318bcac18224d1186e898653c53a14d71231f6cc5412721",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/esd-15-41-2024",
+        "title:climate tipping point interactions and cascades a review"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W4391259013",
+        "R215"
+      ],
+      "title_fingerprint_sha256": "93fe8d599515ccd32e09644f671a5eef0dfd24fa924d4aca45c11046758cc96c",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/nhess-25-747-2025",
+        "title:review article a comprehensive review of compound flooding literature with a focus on coastal and estuarine regions"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W4407785765",
+        "R264"
+      ],
+      "title_fingerprint_sha256": "94384499438dbe7a1e0c7a381ed7d7ce0b532dfa0902a05df5573a38e66be00f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s43247-021-00331-3",
+        "title:sedimentation strategies provide effective but limited mitigation of relative sea level rise in the mekong delta"
+      ],
+      "source_assets_manifest_sha256": {
+        "R270": "2250f0e7a3a936ac0d06d021850a9fbdadff784207b39b40eceb14a0aae4ddf6"
+      },
+      "source_ids": [
+        "OA-GEO-W4205154330",
+        "R270"
+      ],
+      "title_fingerprint_sha256": "94b61423244268f5493f54648fdd52f1229a4dae3b7616e243a4542c62772943",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41598-017-09269-z",
+        "title:the value of coastal wetlands for flood damage reduction in the northeastern usa"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-COAST-NARAYAN-2017": "3e0fb004d0f35aa4993a394644f0836924faa40e5ee0c87c9f7dbcc3ca372892"
+      },
+      "source_ids": [
+        "NBS-COAST-NARAYAN-2017",
+        "OA-GEO-W2748742102"
+      ],
+      "title_fingerprint_sha256": "9833d5d23656b57622bbb8acc1dd44aef3da7e71707e59f443133d07be09262d",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1063/1.1387590",
+        "doi:10.1088/0034-4885/67/8/r03"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2120007352",
+        "OA-GEO-W3023274567"
+      ],
+      "title_fingerprint_sha256": "9b40c37726b0f4e4b883495b53b916758270a653b77b46998537d6be7deb2f0a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41524-026-02056-3",
+        "title:a general purposed machine learning interatomic potential for mg al si o system suitable for earth materials at high pressure and temperature conditions"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI199": "706bc389adb379ac1b25eefa296bb012f2c3f682b54d67ce8db67ee44cc38557",
+        "R26-MINERAL-POTENTIAL": "9c2845b6b49173df00639600d2d08b8472a89e09b84128d6aec36bafe3344021"
+      },
+      "source_ids": [
+        "AI199",
+        "R26-MINERAL-POTENTIAL"
+      ],
+      "title_fingerprint_sha256": "9b7eb6383f39d5af78918e931706e8112598f1c5fb2273ca734f8e5bf37c1536",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": [
+        {
+          "original_pdf_sha256": "f12e3a354d749b484e5ac4f7b14cfd51c803e311b6da9938d0a1d2f1d8fbf1de",
+          "same_document_version_verified": true,
+          "source_ids": [
+            "AI199",
+            "R26-MINERAL-POTENTIAL"
+          ],
+          "status": "IDENTICAL_ORIGINAL_PDF_BYTES_VERIFIED"
+        }
+      ]
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1073/pnas.1616020114",
+        "title:ambiguity in the causes for decadal trends in atmospheric methane and hydroxyl"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "CR008",
+        "OA-GEO-W2605885815"
+      ],
+      "title_fingerprint_sha256": "9c1997505f8fced3f2a37c8641763e1d4a755661079dd2fd6f9231f688c8aa74",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1126/sciadv.adr2009",
+        "doi:10.5281/zenodo.13944782"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1364": "8c7631aa142a1b0212712040dc3dbd429eed1b28223cf7d6a4555de17ab3400a"
+      },
+      "source_ids": [
+        "DP1364",
+        "DP650"
+      ],
+      "title_fingerprint_sha256": "9c33ad92cf01eb9a8fde168c742847dc1efdffc667ada5b7f1fd9d2e07f82d24",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-024-55145-6",
+        "title:reduced contribution of sulfur to the mass extinction associated with the chicxulub impact event"
+      ],
+      "source_assets_manifest_sha256": {
+        "T002": "4bf8d6626fd33adb98544e74c673c410a33885f120fffeb26683d95a3ddb0d01"
+      },
+      "source_ids": [
+        "OA-GEO-W4406472318",
+        "T002"
+      ],
+      "title_fingerprint_sha256": "9da6d9936b0c9f7cd64000729b2290fbcb4eac5b206efd5184f7db82a655f65b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/essd-15-2983-2023",
+        "title:a global database of historic glacier lake outburst floods"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP461": "892cb10a03673262d2cb7f70b5e90c75f783d61bf993943a9249af5a022e09b3"
+      },
+      "source_ids": [
+        "DP461",
+        "OA-GEO-W4384069240"
+      ],
+      "title_fingerprint_sha256": "a0522fd732c9b5d72fd7916534c91d40a3e877347cf55730e5d4781d0c8cb46f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1051/0004-6361/201118541",
+        "doi:10.1051/0004-6361/201118743",
+        "doi:10.1051/0004-6361/201321329",
+        "doi:10.1051/0004-6361/201322047",
+        "doi:10.1051/0004-6361/201322416"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W1998318673",
+        "OA-GEO-W2076634590",
+        "OA-GEO-W2120200670",
+        "OA-GEO-W2154841714",
+        "OA-GEO-W4292372535"
+      ],
+      "title_fingerprint_sha256": "a4ab7c549b9e9720354f09a15bd3007a03774443fb837ca7218fb1bdf137ea0a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/gchron-7-427-2025",
+        "title:nonparametric estimation of age depth models from sedimentological and stratigraphic information"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI79": "5c6389ca0806b650d616d18825d1ce8eef1ebd282dd7f511e204474dbc2142ad"
+      },
+      "source_ids": [
+        "AI79",
+        "OA-GEO-W4414244810"
+      ],
+      "title_fingerprint_sha256": "ab345f0529d4caf1a30e51157b0b55d639c20480c481c4359698cf95c8b35190",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-018-0746-2",
+        "title:chemical differentiation cold storage and remobilization of magma in the earth s crust"
+      ],
+      "source_assets_manifest_sha256": {
+        "S101": "5377545709d5954c937c7b5ddd7b48a19baca647e9c51728aa5e5736a4268f1e"
+      },
+      "source_ids": [
+        "OA-GEO-W2903066074",
+        "S101"
+      ],
+      "title_fingerprint_sha256": "ae9a55455ce9b9a2183d79de58b5e2e668435a65a1e4064b025a44b8278d2f7e",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.22004/ag.econ.16236",
+        "doi:10.22004/ag.econ.16366"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2103331182",
+        "OA-GEO-W3126088501"
+      ],
+      "title_fingerprint_sha256": "aee2c70b9f5fef7cb5501c6f5493a7f142fb30cf2196134aab8ec55d0f016d13",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-020-2617-x",
+        "title:glacial cooling and climate sensitivity revisited"
+      ],
+      "source_assets_manifest_sha256": {
+        "R104": "2ed1a11d58444a3ffb8d60bcf12d08f28c1c81b7279bdf468a5adeebb4425866"
+      },
+      "source_ids": [
+        "OA-GEO-W2996825230",
+        "R104"
+      ],
+      "title_fingerprint_sha256": "af22f18a7f925fdf0ebbe3cfc6a762228458dd6b583839bd2288753c2da8698b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41558-022-01540-0",
+        "title:cost effective adaptation strategies to rising river flood risk in europe"
+      ],
+      "source_assets_manifest_sha256": {
+        "R393": "55908e8e6b4dea9755fdc2b083c026134bdd6c15c0d74d31d66ecb382beb8ee5"
+      },
+      "source_ids": [
+        "OA-GEO-W4319310853",
+        "R393"
+      ],
+      "title_fingerprint_sha256": "b08c97d8301324f3a7e9ead361c0f03e171c76c6192b395ebab8029bacec9e09",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1016/s0140-6736(22)02585-5",
+        "title:cooling cities through urban green infrastructure a health impact assessment of european cities"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-HEAT-IUNGMAN-2023": "b59bbda73e066bfe016c8d3fa1132cde0ff6c0e3f57ab254144a9a8859a097be"
+      },
+      "source_ids": [
+        "NBS-HEAT-IUNGMAN-2023",
+        "OA-GEO-W4318685275"
+      ],
+      "title_fingerprint_sha256": "b2104340c19471d2c24efe9d9b36f9cef09994bbaa98e009911f6ae280cc611e",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/ngeo2108",
+        "title:co evolution of eukaryotes and ocean oxygenation in the neoproterozoic era"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W1988323425",
+        "R114"
+      ],
+      "title_fingerprint_sha256": "b25f7074700eea26f1b5054ed2b43400e4194db90a8a22b427100ed407a70f15",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-022-05683-0",
+        "title:chlorine activation and enhanced ozone depletion induced by wildfire aerosol"
+      ],
+      "source_assets_manifest_sha256": {
+        "S110": "3e94846cf15cbffaa39fe75eb5997f30eefdb8133c77429def9ef94d043cafb7"
+      },
+      "source_ids": [
+        "OA-GEO-W4323546608",
+        "S110"
+      ],
+      "title_fingerprint_sha256": "b297c55528bb50981114749a50e37102c5eaeb15ec9377646c9e1665e7766cc5",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1299/jsmeb.44.675",
+        "doi:10.1299/kikaib.66.648_2194"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2134877866",
+        "OA-GEO-W2564174359"
+      ],
+      "title_fingerprint_sha256": "b2d97de39f9196217ab59137890e72b565c31e7face82949ba83fdb2bdc05cfd",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1016/j.gca.2015.04.017",
+        "doi:10.48550/arxiv.1502.01946"
+      ],
+      "source_assets_manifest_sha256": {
+        "REV-GC072-GLEIN2014-PREPRINT": "d788ac416b8c405d411405acc4a596f44b1844cae478f5c66bab5bcc158f6997"
+      },
+      "source_ids": [
+        "OA-GEO-W1990466049",
+        "REV-GC072-GLEIN2014-PREPRINT"
+      ],
+      "title_fingerprint_sha256": "b4d32aa0ed98af2e91baccf525b53661e029d178525d021e59128ec69e6b51e3",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41561-023-01357-2",
+        "title:regional variations in relative sea level changes influenced by nonlinear vertical land motion"
+      ],
+      "source_assets_manifest_sha256": {
+        "R317": "2e0f506b7922663e5bd2cdc8880bd24a94a2ebc356474f51c495a500961899b2"
+      },
+      "source_ids": [
+        "OA-GEO-W4391746091",
+        "R317"
+      ],
+      "title_fingerprint_sha256": "b558b6087d43710733bf196b8a835f13ed04a93778f7819c3d8b984584296db1",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1126/science.aad8132",
+        "title:rapid carbon mineralization for permanent disposal of anthropogenic carbon dioxide emissions"
+      ],
+      "source_assets_manifest_sha256": {
+        "MA054": "4d474a90c7c1a28cdbd256c10030dae9209ca3c648ab86994f05e94f75543f5b"
+      },
+      "source_ids": [
+        "FD115",
+        "MA054"
+      ],
+      "title_fingerprint_sha256": "b6d93c5d77cb54934c4b5928d97ea0521f1fb2af5dad20d75e24a5cc92c70235",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41598-020-61136-6",
+        "title:the global flood protection benefits of mangroves"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-COAST-MENENDEZ-2020": "98f1c05e7e7fb9cb200034b6b25e7e9a5c5a865c125de3e8f0d8e011e9d6bb3c"
+      },
+      "source_ids": [
+        "NBS-COAST-MENENDEZ-2020",
+        "OA-GEO-W3011179511"
+      ],
+      "title_fingerprint_sha256": "b7402726454ab9158c77fc23414a9baab4ddad093d9f478698c16031d80eeefb",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1029/2026gl124158",
+        "title:a reconciled satellite record reveals a negative low cloud feedback over the past 47 years"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP813": "6a294b9f89c24625ec4016f947b5334e09bb816cf42f2bf2d915437839b34be8"
+      },
+      "source_ids": [
+        "DP813",
+        "LC005"
+      ],
+      "title_fingerprint_sha256": "b8898a2ca1ffab45816b7c299cc3952e0f4b7a3afa0ace72936744a675b199ee",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/ngeo2251",
+        "title:wave attenuation over coastal salt marshes under storm surge conditions"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-COAST-MOLLER-2014": "904cf773736733afb0cdce5b1bbb76d206b9f2d835baec94054c1abee2b0b6dc"
+      },
+      "source_ids": [
+        "NBS-COAST-MOLLER-2014",
+        "OA-GEO-W2027585432"
+      ],
+      "title_fingerprint_sha256": "b9f05d5c9fd2152def1fdb912cb924fba11bb31a043d137c96b648b6598dace0",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1126/sciadv.ado0955",
+        "title:model predictions of global geologic hydrogen resources"
+      ],
+      "source_assets_manifest_sha256": {
+        "R376": "6fbb5541f90af7ea25ce824d230c46415a939a06bb49d5795a6131b665eb7755"
+      },
+      "source_ids": [
+        "OA-GEO-W4405362567",
+        "R376"
+      ],
+      "title_fingerprint_sha256": "ba8e3dbc251de982fb931b2627c62f7a6fe9f40c0744ef3c32e0abd8dcd65f00",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41559-017-0248-x",
+        "title:a multi species synthesis of physiological mechanisms in drought induced tree mortality"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2727841424",
+        "R330"
+      ],
+      "title_fingerprint_sha256": "bb0157c86d09c429d6e4b7e695ea85d7d5c131fbc76f0d7180fde7f375e00510",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-022-05586-0",
+        "title:suppressed basal melting in the eastern thwaites glacier grounding zone"
+      ],
+      "source_assets_manifest_sha256": {
+        "R310": "ac8628476fee5fe3f883875e1841c991f8cdc1864c62e9623903a1e235ecdd89"
+      },
+      "source_ids": [
+        "OA-GEO-W4320913046",
+        "R310"
+      ],
+      "title_fingerprint_sha256": "bc1035ca36bbe8bfd1918529d689523717863d07960d3999cd17b06475fe9563",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-59250-y",
+        "title:harmful algal blooms are preceded by a predictable and quantifiable shift in the oceanic microbiome"
+      ],
+      "source_assets_manifest_sha256": {
+        "HAB-MUDGE-2025": "1af6f0c3c80e988278bf23d059261b7cbdb07a6ac138368b95f5bd2be8f5ac22",
+        "R262": "edc47ec69f7623b886d8a91c398d5e70dae5f98bf2e73b0f68a6fac19990bb3b"
+      },
+      "source_ids": [
+        "HAB-MUDGE-2025",
+        "R262"
+      ],
+      "title_fingerprint_sha256": "bc1fd185c2ea4e62fefaeba92577f4110d56e989901b783bf6fdf455a35b5e25",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": [
+        {
+          "original_pdf_sha256": "ae3eed1a7cb4084e0065bd71b3a20e6d46007e4d63e387c44897b691edfb61a7",
+          "same_document_version_verified": true,
+          "source_ids": [
+            "HAB-MUDGE-2025",
+            "R262"
+          ],
+          "status": "IDENTICAL_ORIGINAL_PDF_BYTES_VERIFIED"
+        }
+      ]
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41558-025-02318-w",
+        "title:irreversible glacier change and trough water for centuries after overshooting 1 5 c"
+      ],
+      "source_assets_manifest_sha256": {
+        "R290": "708af660a97d603750b5dec9265894af241269d17a7aa17a533999b4f1e93baa"
+      },
+      "source_ids": [
+        "OA-GEO-W4410480100",
+        "R290"
+      ],
+      "title_fingerprint_sha256": "bcb875f2896519bbdda71662e41428945ef841fe646b7910522070397049ad91",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.17161/cres.v0i247.11831",
+        "doi:10.17161/kgsbulletin.no.247.20391"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W127681666",
+        "OA-GEO-W4406748923"
+      ],
+      "title_fingerprint_sha256": "bdb3d8677f8871c7fa0d08c65dce10b69430f63cbd66a7d7bddcdb6510db54b1",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41561-026-02102-1",
+        "title:committed antarctic ice sheet mass loss by the end of the twenty first century"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI85": "a23d48f2b4b57ce1aa65686a73b743e852c3993338ff37d6d0833379d51dd17b",
+        "R26-ANTARCTIC-COMMITMENT": "f78bad5cd2dfdd2ca2d21f446d148ade483a65668b6343ff62f57aca0730f2a2"
+      },
+      "source_ids": [
+        "AI85",
+        "R26-ANTARCTIC-COMMITMENT"
+      ],
+      "title_fingerprint_sha256": "bf3d6415f9f75a9938bebc013bd4143873b15f16cfb1ab98bcf6e1636454da8a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-022-29415-0",
+        "title:a global temperature control of silicate weathering intensity"
+      ],
+      "source_assets_manifest_sha256": {
+        "R155": "10cbf142f4930a8f11bc8c118d55417138b29e7ed9712071a65a9469cf444e2f"
+      },
+      "source_ids": [
+        "OA-GEO-W4224299541",
+        "R155"
+      ],
+      "title_fingerprint_sha256": "c10d62e5df268b1c38e2b058f7a352946b6967323f57b7929176f967e035ef2b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/essd-17-965-2025",
+        "title:global carbon budget 2024"
+      ],
+      "source_assets_manifest_sha256": {
+        "R239": "57e8ee26feb40d64a4e4e2a11434c2ea107e6ee1236c10076cf6e0b73953ceaf"
+      },
+      "source_ids": [
+        "OA-GEO-W4408460092",
+        "R239"
+      ],
+      "title_fingerprint_sha256": "c1aa4be275c05fabfc42687f24ca11424ddbb6e0fd558952fdeb1a71bf4ab420",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-024-54690-4",
+        "title:coordination between deformation precipitation and erosion during orogenic growth"
+      ],
+      "source_assets_manifest_sha256": {
+        "R048": "d416f9d7a8d577c938c802ec39e246efe1ebc1a719ec92ddb84b378afaf00561"
+      },
+      "source_ids": [
+        "OA-GEO-W4404795749",
+        "R048"
+      ],
+      "title_fingerprint_sha256": "c1f8e9e04b46b580727a91f110e95159053cb5ffb72e776d1eec67ed6d8528ad",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-61087-4",
+        "title:benchmark dataset and deep learning method for global tropical cyclone forecasting"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI128": "5c80348e35e3105b51eba9896e8948a64b335e78417ea5c068eda6ae1065f434"
+      },
+      "source_ids": [
+        "AI128",
+        "OA-GEO-W4411882299"
+      ],
+      "title_fingerprint_sha256": "cc48a0cb669d9f83dbd61cf547ff93f256b6092906ae7540c30a1636376bac95",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s43247-022-00440-7",
+        "title:supergiant porphyry copper deposits are failed large eruptions"
+      ],
+      "source_assets_manifest_sha256": {
+        "S031": "e4d8592cbb53cd958e67070b2854a206456dca3b02c36a117a07a2dfd0f31399"
+      },
+      "source_ids": [
+        "OA-GEO-W4229029239",
+        "S031"
+      ],
+      "title_fingerprint_sha256": "ccabe85ed829b950045dcab82eda18e03bdd45910e9faf12aa5bc76e66676b0f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5038/1827-806x.37.1.3",
+        "title:tracer tests in karst hydrogeology and speleology"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1121": "397f3fb0d401de01b9fc7df2f7436605b6be5a619514009b17f5f427c588505b"
+      },
+      "source_ids": [
+        "DP1121",
+        "OA-GEO-W2067878185"
+      ],
+      "title_fingerprint_sha256": "ccb97ab989f524300b0e86ecf970e7b783c6d520f0fd0733c1eb37dd2dd27a00",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-56168-3",
+        "title:a data consistent model of the last glaciation in the alps achieved with physics driven ai"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI196": "7166938c01e149600a8aa8419cbc64a2ee126d1683ac612d1137c029fa59a8bc"
+      },
+      "source_ids": [
+        "AI196",
+        "OA-GEO-W4406616541"
+      ],
+      "title_fingerprint_sha256": "cd125f60b3e1c3635831c60ca0209aa07bce4684839f4a649fbc08a2638cb2a1",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41558-026-02730-w",
+        "title:failure to track a stable amoc state under rapid climate change"
+      ],
+      "source_assets_manifest_sha256": {
+        "LC016": "edc099e4616b6e9a8d12e540dee9fef93c07c4c72d476f1adde34d33b3ea0dc5",
+        "R26-AMOC-RATE": "c27edf8626ba779859a1684f8a3b2423b9586091afd0ac0cc1df47036c80080c"
+      },
+      "source_ids": [
+        "LC016",
+        "R26-AMOC-RATE"
+      ],
+      "title_fingerprint_sha256": "ce60bca1789610e6e5210ef9ce2165d64d86713d3e637acafb786c5596c7de78",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1093/gji/ggag190",
+        "title:seismogenic index improves deep learning performance for seismicity rate forecasting in utah forge and egs collab projects"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1690": "6674bb1d714201422ecf08481aa425aca2e339c1959d44e333b143dbcc1c3d57"
+      },
+      "source_ids": [
+        "AI138",
+        "DP1690"
+      ],
+      "title_fingerprint_sha256": "cfe700a550d6f2649979dc48838452f8fa99af86867403514413e0f2d91b17c7",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.2175/106143004x142059",
+        "doi:10.2175/106143006x119233"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2467458091",
+        "OA-GEO-W4232890184"
+      ],
+      "title_fingerprint_sha256": "d05902ec1370f7f3e9381f12ad5c054e4f2a02e89b904d50da843e114dd60204",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-025-08769-7",
+        "title:global sea level rise in the early holocene revealed from north sea peats"
+      ],
+      "source_assets_manifest_sha256": {
+        "U109": "5caf21a8aef8e4ee03fdfee656bd198b69d1a970516a8c8129e0fa38ad1f8f08"
+      },
+      "source_ids": [
+        "OA-GEO-W4408614146",
+        "U109"
+      ],
+      "title_fingerprint_sha256": "d0e05985f7e205d92679c57aa107d55d9cb439e0dc19c7d4491ed2d21a204534",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s43247-025-02178-4",
+        "title:quantifying uncertainty in wave attenuation by mangroves to inform coastal green belt policies"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-COAST-WESENBEECK-2025": "7f6297c548cd17ac1ef8fe9d5569e003c5a645af0107ac8d58e24cfc513a2fd7"
+      },
+      "source_ids": [
+        "NBS-COAST-WESENBEECK-2025",
+        "OA-GEO-W4409151256"
+      ],
+      "title_fingerprint_sha256": "d12fc68223f0b7d99da674e343b5238022180de5d19c09e21e6ff71351daf88d",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/srep21930",
+        "title:intermediate tree cover can maximize groundwater recharge in the seasonally dry tropics"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-WATER-ILSTEDT-2016": "3ee41d0bf29526fe9ae455467cbf76d4295277c9b57c0781b395425093d858d2"
+      },
+      "source_ids": [
+        "NBS-WATER-ILSTEDT-2016",
+        "OA-GEO-W2278299210"
+      ],
+      "title_fingerprint_sha256": "d2f322a22845cbb630807fbc1561570c1c5be71fb424e3a38001b65b43acec5c",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/hess-20-279-2016",
+        "title:aggregation in environmental systems part 1 seasonal tracer cycles quantify young water fractions but not mean transit times in spatially heterogeneous catchments"
+      ],
+      "source_assets_manifest_sha256": {
+        "S118": "ec5e9497a7e7e66199631621e2d1b836ce810d4d4eb30e574849396d1326ea57"
+      },
+      "source_ids": [
+        "OA-GEO-W1996985044",
+        "S118"
+      ],
+      "title_fingerprint_sha256": "d2ffc7ec85ad2ab83fde0aa06c6049c961ca1c781ecef8a60014a10ee07b4329",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41558-025-02513-9",
+        "title:peak glacier extinction in the mid twenty first century"
+      ],
+      "source_assets_manifest_sha256": {
+        "R289": "87ea74c97ad4f1fbc52c8a45008b7a51e94e679864925c0cc6582df667dd3a35"
+      },
+      "source_ids": [
+        "OA-GEO-W4417333596",
+        "R289"
+      ],
+      "title_fingerprint_sha256": "d4caaba42e34b491784105f86f5947c5767946cde60a34fc8768381501117c13",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-019-10003-8",
+        "title:rapid co2 mineralisation into calcite at the carbfix storage site quantified using calcium isotopes"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "FD116",
+        "OA-GEO-W2942598529"
+      ],
+      "title_fingerprint_sha256": "d56b57a8cb34ba3fa6553152b61e23d71be0f4fa253dbcecebd8a8878df47a63",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-021-24533-7",
+        "title:deep carbon cycle constrained by carbonate solubility"
+      ],
+      "source_assets_manifest_sha256": {
+        "R059": "fe3ad75461d5f8b020a747311c1c901f9df1f8954b64e8826d9f6024ebd82f46"
+      },
+      "source_ids": [
+        "OA-GEO-W3181022926",
+        "R059"
+      ],
+      "title_fingerprint_sha256": "d5cc83ada28f00514691ebdaf28d260845170c6e999dbd345d63e655de40edb2",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-018-0476-5",
+        "title:future response of global coastal wetlands to sea level rise"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-COAST-SCHUERCH-2018": "7cde3a378352f75bb599c1f8f30756ec75402ab0c64c8434fa3e2de3d680f2ba"
+      },
+      "source_ids": [
+        "NBS-COAST-SCHUERCH-2018",
+        "OA-GEO-W2890523706"
+      ],
+      "title_fingerprint_sha256": "d68916ee357616d82c41c9bd2bfa0ecc476d291245d3afd76fec333ede1ebcee",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-025-09004-z",
+        "title:air pollution modulates trends and variability of the global methane budget"
+      ],
+      "source_assets_manifest_sha256": {
+        "S113": "70d5d00fe17d8ebad00d2866d7440101e5488a5d12967516e9fbf94608e9f14e"
+      },
+      "source_ids": [
+        "OA-GEO-W4410816399",
+        "S113"
+      ],
+      "title_fingerprint_sha256": "d6ab25a2bc57e488b380eed3c81fd124a16214371ae3770731dc77032d600070",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.5194/gmd-12-473-2019",
+        "title:a general lake model glm 3 0 for linking with high frequency sensor data from the global lake ecological observatory network gleon"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP1260": "5b0cfc95de3adf3ec7695a3c5014ed5e92eac0533cde24c39f92c33a66c1d43d"
+      },
+      "source_ids": [
+        "DP1260",
+        "OA-GEO-W2769117689"
+      ],
+      "title_fingerprint_sha256": "d95e8cd6cfe48f88855224c57188a249b30a971cbc2a920718568202e4956ab2",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1098/rspb.2015.1740",
+        "title:wildlife friendly farming increases crop yield evidence for ecological intensification"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "NBS2-PYWELL-2015",
+        "OA-GEO-W2211648922"
+      ],
+      "title_fingerprint_sha256": "da438e9bfe2001136277b4a8e2957e4fdbf3efd108c771fd026a2c1710a929ba",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-024-08231-0",
+        "title:tidally driven remelting around 4 35 billion years ago indicates the moon is old"
+      ],
+      "source_assets_manifest_sha256": {
+        "M04": "71debe5a33d1e5fb84c911e83f0e07e18e553bd0f5b2175e6a7e089cde89b40c"
+      },
+      "source_ids": [
+        "M04",
+        "OA-GEO-W4405515039"
+      ],
+      "title_fingerprint_sha256": "da4b738de70c17031cdf23ad65323143fc169429febc6ee99c36651ca128bc21",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-019-1423-9",
+        "title:weak average liquid cloud water response to anthropogenic aerosols"
+      ],
+      "source_assets_manifest_sha256": {
+        "DP310": "dbc13748cf67fd63340c1fb32cf63abc622fe2227365872fe36205e903dc4222"
+      },
+      "source_ids": [
+        "DP310",
+        "OA-GEO-W2965102826"
+      ],
+      "title_fingerprint_sha256": "da8c1e04e6d76459c82e7c7935b0ada85a48635d81b4b1ab75af196ebfb0515d",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41893-024-01306-w",
+        "title:global peak water limit of future groundwater withdrawals"
+      ],
+      "source_assets_manifest_sha256": {
+        "R125": "fdd4b93f253b1089d20397d029790b8413db54856edbe2521af20e7f8799f729"
+      },
+      "source_ids": [
+        "OA-GEO-W4395010776",
+        "R125"
+      ],
+      "title_fingerprint_sha256": "dc92632d206ee824c45daf349c22bbb61e19af38fff3033c4d2a521e0f0ef5d4",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1073/pnas.1320054111",
+        "title:soil biodiversity and soil community composition determine ecosystem multifunctionality"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "NBS2-WAGG-2014",
+        "OA-GEO-W2118554039"
+      ],
+      "title_fingerprint_sha256": "dcc7b8698fed3224015ce3bccc68ecc213229701707543b108c1e87e2c7b6d07",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41558-021-01039-0",
+        "title:observational constraints on low cloud feedback reduce uncertainty of climate sensitivity"
+      ],
+      "source_assets_manifest_sha256": {
+        "R205": "69df909376cfc79fdc8aaac03c7f666ce35e641935de3f4a8bb394c4c99a1639"
+      },
+      "source_ids": [
+        "OA-GEO-W3163640786",
+        "R205"
+      ],
+      "title_fingerprint_sha256": "de8fd6b89e0fc65329db7ad792afd360f50c070418c6ddb5321a73787012d687",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-026-10953-2",
+        "title:operational tropical cyclone forecasting with ai"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI127": "cbce2a2218dc46ed451dc62f70c8309c82448b95c487cfec642a3c945912c3a9"
+      },
+      "source_ids": [
+        "AI127",
+        "OA-GEO-W7196929311"
+      ],
+      "title_fingerprint_sha256": "e2731fc7539b459e514505fb69ffd507123af4932282552f50ec40addc0ef8bf",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s42949-025-00220-0",
+        "title:impact of soil moisture content on urban tree evaporative cooling and human thermal comfort"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-HEAT-GOBATTI-2025": "b7879297146ba54d1bd751f334b28cf32e4c9f96c69e06942260cd89fd1e790e"
+      },
+      "source_ids": [
+        "NBS-HEAT-GOBATTI-2025",
+        "OA-GEO-W4410384565"
+      ],
+      "title_fingerprint_sha256": "e382c6dccd592699e4707e0c10c17d8703d3dbc98e0654a06a26bcb1110d7686",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41598-019-50792-y",
+        "title:perspectives on the prediction of catastrophic slope failures from satellite insar"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2979283402",
+        "R027"
+      ],
+      "title_fingerprint_sha256": "e6ec5dea2530d0bf07676b4c054562a855f1cc2c486ee4c12e13541f2214503b",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-026-71825-x",
+        "title:trees halve urban heat island effect globally but unequal benefits only modestly mitigate climate change warming"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-HEAT-MCDONALD-2026": "b95ba821f377829299a051dd3ec97df00ecd26fe1c9a3aadb887acd52e6667f4"
+      },
+      "source_ids": [
+        "NBS-HEAT-MCDONALD-2026",
+        "OA-GEO-W7160432325"
+      ],
+      "title_fingerprint_sha256": "e7a1e705f506093117c88de7680be621a7c611da9e0ce18e7c9620b3ded0b74a",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-024-08570-y",
+        "title:impact of amazonian deforestation on precipitation reverses between seasons"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-WATER-QIN-2025": "1498944a120c67c4d11b9da94a4a104b203d71107dce8a160e392462af5db534"
+      },
+      "source_ids": [
+        "NBS-WATER-QIN-2025",
+        "OA-GEO-W4408217175"
+      ],
+      "title_fingerprint_sha256": "e7ac91d56094d634142368c471a58da959825af26698a3bf1b80a468f8c8c7f5",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41561-025-01875-1",
+        "title:canadian net forest co2 uptake enhanced by heat drought via reduced respiration"
+      ],
+      "source_assets_manifest_sha256": {
+        "LC012": "c5d2f1472201d2dbcbd571fd0fd243d3047cd7fe51114069fbd36c688c8540bd"
+      },
+      "source_ids": [
+        "LC012",
+        "OA-GEO-W7118187607"
+      ],
+      "title_fingerprint_sha256": "e7f6c85f776b7f6500dc153d115bbbbb21bee24bc86eb4ef12055e5669835c07",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-019-12798-y",
+        "title:fungal bacterial diversity and microbiome complexity predict ecosystem functioning"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS2-WAGG-2019": "5e962e89a32dabc197019087277585e88f4ab7c76594c0d93af86fdb31dc83e4"
+      },
+      "source_ids": [
+        "NBS2-WAGG-2019",
+        "OA-GEO-W2981774387"
+      ],
+      "title_fingerprint_sha256": "ea6afe227cebc165390464ec617a30a7669a807b78e76f2e819f30cc145f8c0e",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-023-06344-6",
+        "title:global methane emissions from rivers and streams"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W4385872471",
+        "T014"
+      ],
+      "title_fingerprint_sha256": "ebc53cf220ee400421b823766d3716bcefdd839f38ad9ae5fad60e5eccddc5ae",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41598-024-51921-y",
+        "title:street trees provide an opportunity to mitigate urban heat and reduce risk of high heat exposure"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-HEAT-ETTINGER-2024": "95f7df2c1b1449bdde125d074965843361f0a279d861ef7110f90f013283e3af"
+      },
+      "source_ids": [
+        "NBS-HEAT-ETTINGER-2024",
+        "OA-GEO-W4391779570"
+      ],
+      "title_fingerprint_sha256": "eee7327e31d12f6a823fadbe41b635660300881b33ef60d3a9b76f814a944193",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41559-020-01316-9",
+        "title:plant traits alone are poor predictors of ecosystem properties and long term ecosystem functioning"
+      ],
+      "source_assets_manifest_sha256": {
+        "R357": "58c6ad75081026172ecfd8b8b949b85416aa9cef9d4fd4b44a86576e0f54976a"
+      },
+      "source_ids": [
+        "OA-GEO-W3089668177",
+        "R357"
+      ],
+      "title_fingerprint_sha256": "f166b6bf0b19514745454f86ecab79042e4b327f857c84b28154bf7758442e8c",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-025-67353-9",
+        "title:the soil microbiome as an indicator of ecosystem multifunctionality in european soils"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS2-ROMERO-2026": "3de05057f3d01a9d815b38c9905f6b73c3f0c0035135f2d93b09c05c5a48ac1f"
+      },
+      "source_ids": [
+        "NBS2-ROMERO-2026",
+        "OA-GEO-W4417321150"
+      ],
+      "title_fingerprint_sha256": "f1ce2543f1f435f8dc9cdb1e02717e1e931659df126bf27cb88e991aeecd6b0c",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-024-08429-2",
+        "title:transforming us agriculture for carbon removal with enhanced weathering"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W4407157705",
+        "R383"
+      ],
+      "title_fingerprint_sha256": "f8b2c9ab546815e5a5424f4159a041988d0b560b1041f2211f9fe0fe0552461d",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s44284-025-00302-1",
+        "title:urban meteorology chemistry coupling in compound heat ozone extremes"
+      ],
+      "source_assets_manifest_sha256": {
+        "R192": "30e799cc5d5d943ce4d805c05ee27811c482ec4c559bec627489865dbb9e7c55"
+      },
+      "source_ids": [
+        "OA-GEO-W4414988398",
+        "R192"
+      ],
+      "title_fingerprint_sha256": "f9218ddd39f80dc48185d6092f146d0cf4345edfeff0ab13d7808d93784910e4",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.3389/feart.2026.1923006",
+        "doi:10.3389/feart.2026.1923006/full"
+      ],
+      "source_assets_manifest_sha256": {
+        "AI130": "998bffb8606f01e1b08caa1ed9f2fce7900fbfb41daa3dfd5e7e74a5f2bfa729",
+        "DP1056": "998bffb8606f01e1b08caa1ed9f2fce7900fbfb41daa3dfd5e7e74a5f2bfa729"
+      },
+      "source_ids": [
+        "AI130",
+        "DP1056"
+      ],
+      "title_fingerprint_sha256": "f9971d9fae84fddb11f67f0539399755424249f2c1aa0402e489a51dba5b11f1",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": [
+        {
+          "original_pdf_sha256": "3095edcb79fbe3033d73f457b3b6ce742c1c0566ab069451fe6f6bfb2045a2be",
+          "same_document_version_verified": true,
+          "source_ids": [
+            "AI130",
+            "DP1056"
+          ],
+          "status": "IDENTICAL_ORIGINAL_PDF_BYTES_VERIFIED"
+        }
+      ]
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.20502/rbg.v2i1.5",
+        "doi:10.20502/rbg.v3i1.12"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W2317728364",
+        "OA-GEO-W4241445445"
+      ],
+      "title_fingerprint_sha256": "f9fe9ec80fd9903accb0dcee6918d59213ac43a5977a167b5477e28e0bfeb853",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41586-022-05690-1",
+        "title:tropical deforestation causes large reductions in observed precipitation"
+      ],
+      "source_assets_manifest_sha256": {
+        "NBS-WATER-SMITH-2023": "df472ce7983d645ff6c01b408aad037e64fb0732780752c96ff4a1ff79e1bfe0"
+      },
+      "source_ids": [
+        "NBS-WATER-SMITH-2023",
+        "OA-GEO-W4322739720"
+      ],
+      "title_fingerprint_sha256": "fa2bc12c1ced2f0abc9105cf65609f1e35d2ec98a5080cf714661f33e2821b82",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41561-020-00646-4",
+        "title:permian triassic mass extinction pulses driven by major marine carbon cycle perturbations"
+      ],
+      "source_assets_manifest_sha256": {},
+      "source_ids": [
+        "OA-GEO-W3094910553",
+        "R097"
+      ],
+      "title_fingerprint_sha256": "fac01d3173f8f65888470f13616cdc4a0a9763c11f8792431b8805208445fc28",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1038/s41467-021-25619-y",
+        "title:rewetting does not return drained fen peatlands to their old selves"
+      ],
+      "source_assets_manifest_sha256": {
+        "R353": "61b56285bebb8ad6843c7bbdfa2f3d21f3362b1c793ef99524af1ca29ec27b57"
+      },
+      "source_ids": [
+        "OA-GEO-W3203061994",
+        "R353"
+      ],
+      "title_fingerprint_sha256": "fba89d0031bd08608ebc27bf602a58f6a0d3cd3cf49317de75ccc96ab2c1014f",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    },
+    {
+      "doi_family_keys": [
+        "doi:10.1089/ast.2020.2277",
+        "title:magma ocean evolution of the trappist 1 planets"
+      ],
+      "source_assets_manifest_sha256": {
+        "CR003": "3da9994315aa34b9ac3b5a1fce32d277434cef8ad319c0bd5349a66781624ed5"
+      },
+      "source_ids": [
+        "CR003",
+        "OA-GEO-W3080232858"
+      ],
+      "title_fingerprint_sha256": "fe3d5a941209f6b43396f7cf5d45359b75dc8173fedc6521d5b5223b271c7c2e",
+      "title_match_alone_proves_same_paper_family": false,
+      "title_match_status": "CROSS_DOI_TITLE_COLLISION_REVIEW_REQUIRED",
+      "verified_identical_pdf_byte_groups": []
+    }
+  ],
+  "source_register_sha256": "4ddaeead9ef986ea924c4413a48b9ef81f94000fead300c4e7cd5d21fe139fe9"
+}
