@@ -15,6 +15,25 @@ gradient bound, nor derive the complete SSA system.
 
 namespace GeoLean.Dynamics.UaSSAScaling
 
+/-- Chain rule for one coordinate slice of a nondimensionalized stress field.
+Other coordinates are held fixed; this is the analytic source of the
+derivative-scaling identities used below. -/
+theorem derivative_of_scaled_stress_slice
+    (scaledField : ℝ → ℝ) (fieldScale coordinateScale x scaledSlope : ℝ)
+    (scaledDerivative :
+      HasDerivAt scaledField scaledSlope (x / coordinateScale)) :
+    HasDerivAt
+      (fun physicalCoordinate =>
+        fieldScale * scaledField (physicalCoordinate / coordinateScale))
+      ((fieldScale / coordinateScale) * scaledSlope) x := by
+  have hcoordinate :
+      HasDerivAt (fun q : ℝ => q / coordinateScale)
+        (1 / coordinateScale) x := by
+    exact (hasDerivAt_id x).div_const coordinateScale
+  have hcomposition := scaledDerivative.comp x hcoordinate
+  convert hcomposition.const_mul fieldScale using 1
+  ring
+
 /-- The vertical component of 3-D linear momentum balance, under the
 compendium's coordinate and stress scales, gives its dimensionless Eq. (11.16).
 The derivative-scaling identities are explicit premises representing the
@@ -234,5 +253,6 @@ theorem vertical_reduction_error_bound_from_field_balance
 #print axioms scaled_y_momentum_from_field_balance
 #print axioms scaled_x_momentum_source_form
 #print axioms vertical_reduction_error_bound_from_field_balance
+#print axioms derivative_of_scaled_stress_slice
 
 end GeoLean.Dynamics.UaSSAScaling
