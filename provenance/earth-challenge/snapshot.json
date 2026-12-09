@@ -75,8 +75,8 @@
     "ROUTE_SOIL": 5268
   },
   "records_in_duplicate_doi_families": 129,
-  "register_gzip_sha256": "a584de95fb7d65d17a475be49258e4fa7ab0bf8beed68414cb1d8dabc6bd3cb0",
-  "register_uncompressed_sha256": "73805e6aa0d009e57f5dd638103899abd50bf51da051fd8799aa4a3077564500",
+  "register_gzip_sha256": "55fa280d12f07842b5428f810d42e65b84bb5898c9789f4dfbbcaedfed1ccb09",
+  "register_uncompressed_sha256": "9386d8c73943b609e10514339b9ddbaebe3984b25d54ee54ad9d686c2c433afd",
   "reusable_shared_dependency_node_count": 39,
   "route_node_count": 17,
   "routing_basis_counts": {
@@ -101,6 +101,7 @@
     "VISUALLY_SCREENED_BACKGROUND_OR_RESULTS_PAGE_ONLY": 3,
     "VISUALLY_SCREENED_METHOD_PAGE_ONLY": 8
   },
+  "shared_conditional_proof_evidence_receipts": 1,
   "shared_dependency_node_count": 49,
   "source_checked_original_pdfs_sha256_verified": 10,
   "source_checked_partial_route_reuse_count_by_node": {
