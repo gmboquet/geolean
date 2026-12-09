@@ -574,6 +574,108 @@ theorem momentum_reduction_component_of_moving_surface
       (fun y => ∫ z in depth..surface y, anomaly y z) atmosphere) x)
     originalMomentum hydrostaticGradient atmosphereNeglected
 
+/-- On one fixed-depth horizontal component, the exact hydrostatic vertical
+momentum regime identifies pressure locally with its moving-surface column.
+Equality on a ball identifies their horizontal derivatives at `x`, so the
+actual moving-integral Eq. (4) reduction applies directly to the derivative
+of `fun y => pressure y depth`. This statement is limited to that scalar
+component and does not extend beyond the exact hydrostatic regime. -/
+theorem momentum_reduction_component_of_vertical_and_moving_surface
+    (verticalDomain : Set ℝ)
+    (lower upper referenceDensity gravity depth x radius bound surfaceRate
+      atmosphereDerivative acceleration advection verticalTransport coriolis
+      horizontalViscosity verticalViscosity : ℝ)
+    (surface atmosphere : ℝ → ℝ)
+    (pressure inertia verticalViscousForce pressureDerivative anomaly anomalyX :
+      ℝ → ℝ → ℝ)
+    (domainOpen : IsOpen verticalDomain)
+    (domainConnected : IsPreconnected verticalDomain)
+    (densityPositive : 0 < referenceDensity)
+    (radiusPositive : 0 < radius)
+    (depthMem : depth ∈ Set.Icc lower upper)
+    (surfaceMem : ∀ y ∈ Metric.ball x radius, surface y ∈ Set.Icc lower upper)
+    (surfaceInDomain : ∀ y ∈ Metric.ball x radius, surface y ∈ verticalDomain)
+    (depthInDomain : ∀ y ∈ Metric.ball x radius, depth ∈ verticalDomain)
+    (anomalyContinuous : ∀ y ∈ Metric.ball x radius, Continuous (anomaly y))
+    (verticalMomentum : ∀ y ∈ Metric.ball x radius, ∀ z ∈ verticalDomain,
+      (referenceDensity + anomaly y z) * inertia y z =
+        -pressureDerivative y z - gravity * (referenceDensity + anomaly y z) +
+          verticalViscousForce y z)
+    (hydrostaticInertia : ∀ y ∈ Metric.ball x radius, ∀ z ∈ verticalDomain,
+      inertia y z = 0)
+    (hydrostaticViscousForce : ∀ y ∈ Metric.ball x radius,
+      ∀ z ∈ verticalDomain, verticalViscousForce y z = 0)
+    (pressureDifferentiable : ∀ y ∈ Metric.ball x radius,
+      ∀ z ∈ verticalDomain,
+        HasDerivAt (pressure y) (pressureDerivative y z) z)
+    (surfacePressure : ∀ y ∈ Metric.ball x radius,
+      pressure y (surface y) = atmosphere y)
+    (anomalyMeasurable : ∀ y ∈ Metric.ball x radius,
+      MeasureTheory.AEStronglyMeasurable (anomaly y)
+        (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (anomalyIntegrable : ∀ y ∈ Metric.ball x radius,
+      MeasureTheory.Integrable (anomaly y)
+        (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (anomalyXMeasurable : MeasureTheory.AEStronglyMeasurable (anomalyX x)
+      (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (rateBound : ∀ z ∈ Set.Icc lower upper, ∀ y ∈ Metric.ball x radius,
+      ‖anomalyX y z‖ ≤ bound)
+    (pointwiseDerivative : ∀ z ∈ Set.Icc lower upper,
+      ∀ y ∈ Metric.ball x radius,
+        HasDerivAt (fun w => anomaly w z) (anomalyX y z) y)
+    (surfaceDerivative : HasDerivAt surface surfaceRate x)
+    (boundaryMeasurable :
+      StronglyMeasurableAtFilter (anomaly x) (nhds (surface x)))
+    (boundaryContinuous : ContinuousAt (anomaly x) (surface x))
+    (atmosphereDifferentiable : HasDerivAt atmosphere atmosphereDerivative x)
+    (originalMomentum : acceleration + advection + verticalTransport +
+        coriolis + deriv (fun y => pressure y depth) x / referenceDensity =
+        horizontalViscosity + verticalViscosity)
+    (atmosphereNeglected : atmosphereDerivative = 0) :
+    acceleration + advection + verticalTransport + coriolis +
+      gravity * surfaceRate + gravity *
+        (((∫ z in depth..surface x, anomalyX x z) +
+          anomaly x (surface x) * surfaceRate) / referenceDensity) =
+        horizontalViscosity + verticalViscosity := by
+  have pressureEq : Set.EqOn (fun y => pressure y depth)
+      (columnPressure referenceDensity gravity depth surface
+        (fun y => ∫ z in depth..surface y, anomaly y z) atmosphere)
+      (Metric.ball x radius) := by
+    intro y hy
+    have verticalPressure :=
+      column_pressure_reference_plus_anomaly_from_momentum
+        verticalDomain (pressure y) (anomaly y) (inertia y)
+        (verticalViscousForce y) (pressureDerivative y) referenceDensity gravity
+        (atmosphere y) (surface y) depth domainOpen domainConnected
+        (surfaceInDomain y hy) (depthInDomain y hy) (anomalyContinuous y hy)
+        (verticalMomentum y hy) (hydrostaticInertia y hy)
+        (hydrostaticViscousForce y hy) (pressureDifferentiable y hy)
+        (surfacePressure y hy)
+    simpa only [columnPressure] using verticalPressure
+  have derivativeEquality : deriv (fun y => pressure y depth) x =
+      deriv (columnPressure referenceDensity gravity depth surface
+        (fun y => ∫ z in depth..surface y, anomaly y z) atmosphere) x := by
+    apply Filter.EventuallyEq.deriv_eq
+    filter_upwards [Metric.ball_mem_nhds x radiusPositive] with y hy
+    exact pressureEq hy
+  have originalColumnMomentum : acceleration + advection + verticalTransport +
+      coriolis +
+        deriv (columnPressure referenceDensity gravity depth surface
+          (fun y => ∫ z in depth..surface y, anomaly y z) atmosphere) x /
+            referenceDensity =
+        horizontalViscosity + verticalViscosity := by
+    rw [← derivativeEquality]
+    exact originalMomentum
+  exact momentum_reduction_component_of_moving_surface
+    lower upper referenceDensity gravity depth x radius bound surfaceRate
+    atmosphereDerivative acceleration advection verticalTransport coriolis
+    horizontalViscosity verticalViscosity surface atmosphere anomaly anomalyX
+    densityPositive radiusPositive depthMem surfaceMem anomalyMeasurable
+    anomalyIntegrable anomalyXMeasurable rateBound pointwiseDerivative
+    surfaceDerivative boundaryMeasurable boundaryContinuous
+    atmosphereDifferentiable originalColumnMomentum atmosphereNeglected
+
+#print axioms momentum_reduction_component_of_vertical_and_moving_surface
 #print axioms momentum_reduction_component_of_moving_surface
 #print axioms baroclinic_head_derivative
 #print axioms vertical_balance_from_momentum

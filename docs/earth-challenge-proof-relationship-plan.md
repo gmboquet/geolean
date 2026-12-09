@@ -17,14 +17,18 @@ original PDFs have SHA-256 values rechecked when the graph is regenerated.
 One additive OpenSWPC receipt binds its printed page-3 Eq. (1) to a new
 three-dimensional fixed-box momentum theorem; the primary receipt remains
 unchanged in the external corpus. Its viscoelastic Eqs. (2)–(6), temporal
-regularity, solver and numerical validation remain open.
-An additive Thetis receipt binds printed page 4361, Eqs. (1)–(4), to the
-proved horizontal derivative of its actual moving-surface anomaly integral,
-the resulting pressure-gradient identity, and its substitution into the
-source's horizontal momentum component with atmospheric pressure neglected.
-Local regularity and domination remain explicit hypotheses; the vertical and
-horizontal chains still need composition, while hydrostatic error, tracer
-coupling, DG operators, time integration and numerical validation remain open.
+regularity, solver and numerical validation are not yet proved as a system.
+Another page-3 addendum encodes Eq. (5) exactly and proves its decomposition
+into elastic stress rate plus explicit attenuation and memory terms. This is
+an algebraic constitutive subclaim: Eq. (6) memory dynamics and the coupling
+to the displacement field remain open.
+An additive Thetis receipt binds printed page 4361, Eqs. (1)–(4), to a
+fixed-depth horizontal-component theorem composing exact vertical hydrostatic
+momentum, the moving-surface anomaly derivative, and the source's momentum
+reduction with atmospheric pressure neglected. Local regularity and domination
+remain explicit hypotheses; conservative mass and weak-form links, hydrostatic
+error, tracer coupling, DG operators, time integration and numerical validation
+remain open.
 There are **zero** verified complete proofs from fundamental physics to a paper's
 theory. The per-paper [route register](../provenance/earth-challenge/paper_routes.jsonl.gz)
 distinguishes 10 source-checked partial routes, 90,767 topic-label candidate
@@ -130,7 +134,7 @@ are separate graph edges when the scientific claim requires them.
 | Classical continuum limit | Quantum, relativity and Standard Model laws → coarse-grained matter and momentum balances where that deeper bridge is claimed | Two-state Schrödinger norm, 1+1 Lorentz interval and separate balance lemmas only | Define the adopted species, no-transmutation regime, frame and scale separation. Most paper routes start from an explicitly stated local conservation law instead of claiming a full Standard Model limit. Full Standard Model formalization is absent. |
 | Electromagnetism | Maxwell equations → charge continuity, quasistatic and potential-field limits | Discrete charge-continuity and scoped magnetostatic/SimPEG results | Prove field-to-weak/discrete correspondence, boundary/interface laws, displacement-current error and conductivity/permeability assumptions. |
 | Thermodynamics | First and second laws → heat and entropy balance | Two-compartment and coupled-energy subclaims | Generalize to spatial fields, flux and entropy production; bind equation of state, heat capacity, Fourier/radiative closure and phase change. |
-| Solid mechanics and seismology | Momentum/energy → elasticity and wave equations | `LinearElasticWave` proves the 1-D constant-modulus wave equation from local momentum and Hooke premises; isotropic wave speed and acoustic reflection remain separate subclaims | Derive the full 3-D elastodynamic PDE, interfaces, attenuation, anisotropy, source model and numerical error. |
+| Solid mechanics and seismology | Momentum/energy → elasticity and wave equations | `LinearElasticWave` proves the 1-D constant-modulus wave equation. `IsotropicElasticDisplacement` proves the 3-D constant-coefficient small-strain stress-divergence identity and its local momentum reduction under explicit mixed-derivative symmetry; isotropic wave speed and acoustic reflection remain separate subclaims | Connect to differentiable displacement and stress fields; bind heterogeneous coefficients, interfaces, attenuation, anisotropy, source model and numerical error. |
 | Fluids, ocean and atmosphere | Mass/momentum/energy → hydrostatic, shallow-water, primitive-equation and turbulence regimes | Scattered hydrostatic, shallow-water and finite-volume results | State nondimensional regimes and bound omitted terms; add free surface, rotation, salinity, thermodynamics, turbulence and data assimilation interfaces. |
 | Ice, land and geodynamics | Conservation and stress balance → Stokes, SSA/SIA and moving boundaries | LARMIP-2 ÚA mass and scaled-momentum partial proofs | Complete multivariate Leibniz calculus, Glen/Weertman assumptions, grounding-line and calving conditions, geometry, initial state and all 16 model-specific reductions. |
 | Porous flow and surface processes | Mass/momentum/species → Darcy, erosion and sediment transport | Darcy travel, finite-volume mass and grain-shape transport subclaims | Bind permeability, multiphase interfaces, sediment closures, entrainment thresholds and moving domain/error regimes. |
