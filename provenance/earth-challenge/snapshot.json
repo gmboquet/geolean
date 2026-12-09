@@ -74,8 +74,8 @@
     "ROUTE_SOIL": 5268
   },
   "records_in_duplicate_doi_families": 129,
-  "register_gzip_sha256": "566c36bd36156285db6dc1d89cc00e39cf8692e3dd9b6b1435b8d7ce7ecc6574",
-  "register_uncompressed_sha256": "c3d354d7d8a30e800e720e409c5d17c54a44b3d5c1dac73d9f1421ec0cacded3",
+  "register_gzip_sha256": "1fcecd4bfe1595c10501ae243734fc86c17b4516304db7d1befdb83a1b5aeeac",
+  "register_uncompressed_sha256": "9941d32c0ebf9a46735585caa11dd2499f439531aab3cdbfe856fcfeb761397d",
   "reusable_shared_dependency_node_count": 37,
   "route_node_count": 17,
   "routing_basis_counts": {
@@ -149,6 +149,7 @@
     "ROUTE_SEISMIC": 1
   },
   "source_checked_partial_theory_receipts": 10,
+  "source_checked_proof_addenda": 1,
   "source_register_external_relative_path": "geoscience_goal_register.jsonl",
   "source_register_sha256": "4ddaeead9ef986ea924c4413a48b9ef81f94000fead300c4e7cd5d21fe139fe9",
   "topic_subfield_counts": {

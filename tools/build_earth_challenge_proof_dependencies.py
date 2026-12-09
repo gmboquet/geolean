@@ -94,7 +94,8 @@ NODES = {
          'INPUT_DOMAIN_GEOMETRY',
          'BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
         ['GeoLean.Continuum.LocalFieldToBoxBalance',
-         'GeoLean.Dynamics.UaSSAScaling'], 'SHARED_BRIDGE_PARTIAL'),
+         'GeoLean.Dynamics.UaSSAScaling',
+         'GeoLean.Dynamics.OpenSWPCFieldToBox'], 'SHARED_BRIDGE_PARTIAL'),
     'BALANCE_ANGULAR_MOMENTUM': node('continuum_balance',
         ['ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION',
          'INPUT_DOMAIN_GEOMETRY',
@@ -401,6 +402,13 @@ SOURCE_SPECIFIC_DEPENDENCIES = {
                            'METHOD_TIME_EVOLUTION'],
 }
 
+# Additive source-anchored proof evidence lives with the corpus, not in Git.
+# These receipts supplement the immutable primary source-theory receipts.
+SOURCE_PROOF_ADDENDA = {
+    'OA-GEO-W2738226874': [
+        'references/OA-GEO-W2738226874/openswpc_field_to_box_addendum.json'],
+}
+
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -465,6 +473,8 @@ def validate_graph():
             raise ValueError(f'non-route assigned to paper: {routes}')
     if set(SOURCE_SPECIFIC_DEPENDENCIES) != set(SOURCE_OVERRIDES):
         raise ValueError('source-specific dependency and route overrides differ')
+    if not set(SOURCE_PROOF_ADDENDA) <= set(SOURCE_OVERRIDES):
+        raise ValueError('source proof addendum lacks a source-checked route')
     for dependencies in SOURCE_SPECIFIC_DEPENDENCIES.values():
         if any(dependency not in NODES for dependency in dependencies):
             raise ValueError(f'unknown source-specific dependency: {dependencies}')
@@ -613,6 +623,36 @@ def main():
                             'field_law_core_premises')
                 if key in receipt_data
             }
+        addenda = []
+        for addendum_path in SOURCE_PROOF_ADDENDA.get(source_id, []):
+            addendum_raw = (args.corpus_root / addendum_path).read_bytes()
+            addendum = json.loads(addendum_raw)
+            if addendum.get('source_id') != source_id:
+                raise ValueError(f'{source_id}: proof addendum source ID mismatch')
+            if (not addendum.get('original_pdf_path') or
+                    not addendum.get('original_pdf_sha256') or
+                    digest((args.corpus_root / addendum['original_pdf_path']).read_bytes()) !=
+                    addendum['original_pdf_sha256']):
+                raise ValueError(f'{source_id}: proof addendum original PDF drift')
+            if (not addendum.get('source_page_image_path') or
+                    digest((args.corpus_root / addendum['source_page_image_path']).read_bytes()) !=
+                    addendum.get('source_page_image_sha256')):
+                raise ValueError(f'{source_id}: proof addendum page image drift')
+            if (not addendum.get('geolean_module_path') or
+                    digest((REPO / addendum['geolean_module_path']).read_bytes()) !=
+                    addendum.get('geolean_module_sha256')):
+                raise ValueError(f'{source_id}: proof addendum Lean module drift')
+            if (addendum.get('complete_paper_theory_proof_verified') or
+                    addendum.get('full_scicert_certificate_issued')):
+                raise ValueError(f'{source_id}: addendum cannot assert complete proof or certificate')
+            addenda.append({
+                'path_in_external_corpus': addendum_path,
+                'sha256': digest(addendum_raw),
+                'theorem': addendum['theorem'],
+                'physical_pdf_page': addendum['physical_pdf_page'],
+                'equation_number': addendum['equation_number'],
+                'status': 'SOURCE_ANCHORED_CONDITIONAL_SUBCLAIM',
+            })
         if source_id in SOURCE_OVERRIDES:
             if not receipt_path:
                 raise ValueError(f'{source_id}: source-checked route lacks receipt')
@@ -669,6 +709,7 @@ def main():
             'original_pdf_path_in_external_corpus': original_pdf_path,
             'original_pdf_sha256': original_pdf_sha,
             'source_checked_partial_assumption_evidence': assumption_evidence,
+            'source_checked_proof_addenda': addenda,
             'paper_specific_domain_composition_initial_boundary_coupling_fully_bound': False,
             'complete_fundamental_to_paper_lean_proof_verified':
                 row['complete_paper_theory_proof_verified'],
@@ -774,6 +815,8 @@ def main():
             dict(sorted(source_checked_reuse.items())),
         'source_checked_partial_theory_receipts': sum(bool(r['source_theory_receipt_path_in_external_corpus'])
                                                        for r in records),
+        'source_checked_proof_addenda': sum(len(r['source_checked_proof_addenda'])
+                                            for r in records),
         'source_checked_original_pdfs_sha256_verified': sum(bool(r['original_pdf_sha256'])
                                                             for r in records),
         'complete_fundamental_to_paper_lean_proofs': sum(r['complete_fundamental_to_paper_lean_proof_verified']

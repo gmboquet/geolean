@@ -469,7 +469,8 @@
       "kind": "continuum_balance",
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance",
-        "GeoLean.Dynamics.UaSSAScaling"
+        "GeoLean.Dynamics.UaSSAScaling",
+        "GeoLean.Dynamics.OpenSWPCFieldToBox"
       ],
       "open_obligation": "Connect the stress-divergence and body-force field law to multidimensional traction fluxes.",
       "requires": [
