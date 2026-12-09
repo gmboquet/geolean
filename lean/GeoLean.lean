@@ -37,6 +37,9 @@ import GeoLean.Continuum.MovingUpperLimit
 import GeoLean.Continuum.TimeDependentBoxBalance
 import GeoLean.Continuum.MassContinuityBox
 import GeoLean.Continuum.SpeciesReactionInvariant
+import GeoLean.Geochemistry.MolecularKinetics
+import GeoLean.Geochemistry.ReactiveReservoirBalance
+import GeoLean.Statistics.ProductionForecastConstraints
 import GeoLean.Continuum.SpatialEntropyBalance
 import GeoLean.Numerics.ContinuousToNumericalResidual
 import GeoLean.Numerics.TimeDependentBoxResidual
