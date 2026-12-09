@@ -8,12 +8,13 @@ import Mathlib.Tactic
 The Úa Compendium v2019b, Chapter 1.4, physical PDF page 17 (printed page 5),
 derives its Eq. (1.16) from local continuity Eq. (1.13), kinematic surface
 conditions (1.14)–(1.15), and the moving-boundary flux derivative. The
-theorem below checks the algebra of that derivation pointwise. Its premises
-state the vertical integration of the local field equation and the Leibniz
-rule for moving upper/lower surfaces. The scalar `rho` and `densityRate`
+theorems below check the algebra of that derivation pointwise and prove
+vertical integration of the local field equation. General moving-boundary
+horizontal differentiation remains a premise; a depth-uniform velocity and
+constant-density special case is proved separately. The scalar `rho` and `densityRate`
 describe values uniform through the vertical column at the point considered;
-horizontal variation is permitted. Those analytic steps and the underlying
-LARMIP-2 Úa configuration remain separate proof obligations.
+horizontal variation is permitted in the general column balance. The
+underlying LARMIP-2 Úa configuration remains a separate proof obligation.
 -/
 
 namespace GeoLean.Dynamics.UaMassContinuity
@@ -49,6 +50,37 @@ theorem vertical_integral_of_local_continuity
   rw [hfun] at hsum
   simp only [intervalIntegral.integral_const, smul_eq_mul] at hsum
   nlinarith
+
+/-- Moving-boundary Leibniz rule for the depth-uniform horizontal velocity
+regime of the shallow-shelf approximation. Density is constant over the
+horizontal derivative considered. This is a special case, not a proof for
+arbitrary vertical velocity profiles or spatially variable density. -/
+theorem depth_uniform_flux_moving_boundary_derivative
+    (bed surface velocity : ℝ → ℝ)
+    (rho x bedRate surfaceRate velocityRate : ℝ)
+    (bedDerivative : HasDerivAt bed bedRate x)
+    (surfaceDerivative : HasDerivAt surface surfaceRate x)
+    (velocityDerivative : HasDerivAt velocity velocityRate x) :
+    HasDerivAt
+      (fun horizontalPosition =>
+        ∫ _z in bed horizontalPosition..surface horizontalPosition,
+          rho * velocity horizontalPosition)
+      ((surface x - bed x) * (rho * velocityRate) +
+        rho * velocity x * surfaceRate - rho * velocity x * bedRate) x := by
+  have hIntegral :
+      (fun horizontalPosition =>
+        ∫ _z in bed horizontalPosition..surface horizontalPosition,
+          rho * velocity horizontalPosition) =
+      fun horizontalPosition =>
+        (surface horizontalPosition - bed horizontalPosition) *
+          (rho * velocity horizontalPosition) := by
+    funext horizontalPosition
+    simp only [intervalIntegral.integral_const, smul_eq_mul]
+  rw [hIntegral]
+  convert (surfaceDerivative.sub bedDerivative).mul
+    (velocityDerivative.const_mul rho) using 1
+  simp only [Pi.sub_apply]
+  ring
 
 /-- Algebraic core of the compendium's Eq. (1.13)–(1.16) derivation.
 `horizontalDivergenceIntegral` integrates horizontal flux divergence between
@@ -154,9 +186,66 @@ theorem depth_integrated_mass_from_pointwise_field_law
     hlocal movingBoundaryLeibniz surfaceKinematic bedKinematic
     thicknessRateIdentity
 
+/-- In the depth-uniform horizontal-velocity, locally constant-density SSA
+regime, the depth-integrated mass law follows from pointwise continuity,
+vertical-flux calculus, moving-boundary calculus, and the two kinematic
+surface laws. The horizontal slopes and time rates are independent inputs;
+this theorem does not assert that LARMIP-2's Úa run satisfies this regime. -/
+theorem depth_uniform_mass_from_pointwise_field_law
+    (bed surface velocity : ℝ → ℝ)
+    (verticalFlux verticalFluxDerivative : ℝ → ℝ)
+    (rho densityRate x bedSlope surfaceSlope velocitySlope
+      bedTimeRate surfaceTimeRate verticalBed verticalSurface
+      surfaceMassBalance basalMassBalance : ℝ)
+    (bedDerivative : HasDerivAt bed bedSlope x)
+    (surfaceDerivative : HasDerivAt surface surfaceSlope x)
+    (velocityDerivative : HasDerivAt velocity velocitySlope x)
+    (verticalIntegrable :
+      IntervalIntegrable verticalFluxDerivative volume (bed x) (surface x))
+    (verticalDerivative : ∀ z ∈ uIcc (bed x) (surface x),
+      HasDerivAt verticalFlux (verticalFluxDerivative z) z)
+    (localFieldLaw : ∀ z,
+      rho * velocitySlope + verticalFluxDerivative z + densityRate = 0)
+    (upperFlux : verticalFlux (surface x) = rho * verticalSurface)
+    (lowerFlux : verticalFlux (bed x) = rho * verticalBed)
+    (surfaceKinematic :
+      surfaceTimeRate + velocity x * surfaceSlope - verticalSurface =
+        surfaceMassBalance)
+    (bedKinematic :
+      bedTimeRate + velocity x * bedSlope - verticalBed =
+        -basalMassBalance) :
+    rho * (surfaceTimeRate - bedTimeRate) +
+      deriv (fun q => ∫ _z in bed q..surface q, rho * velocity q) x +
+        (surface x - bed x) * densityRate =
+      rho * (surfaceMassBalance + basalMassBalance) := by
+  have hflux := depth_uniform_flux_moving_boundary_derivative
+    bed surface velocity rho x bedSlope surfaceSlope velocitySlope
+    bedDerivative surfaceDerivative velocityDerivative
+  have hLeibniz :
+      deriv (fun q => ∫ _z in bed q..surface q, rho * velocity q) x =
+        (∫ _z in bed x..surface x, rho * velocitySlope) +
+          rho * (velocity x * surfaceSlope) -
+          rho * (velocity x * bedSlope) := by
+    rw [hflux.deriv]
+    simp only [intervalIntegral.integral_const, smul_eq_mul]
+    ring
+  exact depth_integrated_mass_from_pointwise_field_law
+    (bed x) (surface x) rho (surface x - bed x)
+    (surfaceTimeRate - bedTimeRate) densityRate
+    (deriv (fun q => ∫ _z in bed q..surface q, rho * velocity q) x)
+    verticalSurface verticalBed (velocity x * surfaceSlope)
+    (velocity x * bedSlope) surfaceTimeRate bedTimeRate
+    surfaceMassBalance basalMassBalance
+    (fun _ => rho * velocitySlope) verticalFlux verticalFluxDerivative
+    intervalIntegrable_const verticalIntegrable verticalDerivative
+    localFieldLaw rfl upperFlux lowerFlux hLeibniz
+    surfaceKinematic bedKinematic rfl
+
 #print axioms depth_integrated_mass_from_local_continuity
 #print axioms stationary_density_depth_integrated_mass
 #print axioms vertical_integral_of_local_continuity
 #print axioms depth_integrated_mass_from_pointwise_field_law
+#print axioms depth_uniform_flux_moving_boundary_derivative
+#print axioms depth_uniform_mass_from_pointwise_field_law
 
 end GeoLean.Dynamics.UaMassContinuity
