@@ -8,7 +8,7 @@ import GeoLean.Dynamics.CausalDiscreteConvolution
 
 Levermann et al., Earth System Dynamics 11 (2020), DOI
 10.5194/esd-11-35-2020, physical PDF pp. 6 and 8 (printed pp. 40 and 42),
-Eqs. (1)–(4).
+Eqs. (1)–(7).
 
 The paper assumes linear, time-translation-invariant response of ice-sheet
 discharge to basal-melt anomalies. The first theorem shows that its Eq. (3)
