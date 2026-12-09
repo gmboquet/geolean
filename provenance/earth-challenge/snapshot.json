@@ -72,8 +72,8 @@
     "ROUTE_SOIL": 5268
   },
   "records_in_duplicate_doi_families": 129,
-  "register_gzip_sha256": "14b1b7cd5fc376980fa29569e5213bcf1db0fa29db5d0a8ee39bea785b71f076",
-  "register_uncompressed_sha256": "aa147ed227d09b85c8fb3e35494141b9cba2e8e7e32e0ab55e84b0b839905a40",
+  "register_gzip_sha256": "566c36bd36156285db6dc1d89cc00e39cf8692e3dd9b6b1435b8d7ce7ecc6574",
+  "register_uncompressed_sha256": "c3d354d7d8a30e800e720e409c5d17c54a44b3d5c1dac73d9f1421ec0cacded3",
   "route_node_count": 17,
   "routing_basis_counts": {
     "EARTH_CHALLENGE_OWNER_FIELD_CANDIDATE": 2528,

@@ -20,7 +20,12 @@ DEFAULT_CORPUS = Path('/Volumes/KINGSTON/earth_challenge_experiments')
 EARTH_PROJECT_CATALOG = Path('/Users/grantboquet/git/earth_challenge/challenges/catalog.json')
 
 
-def node(kind, requires=(), modules=(), status='UNIMPLEMENTED'):
+def node(kind, requires=(), modules=(), status=None):
+    if status is None:
+        status = {
+            'paper_assumption': 'SOURCE_BINDING_REQUIRED',
+            'paper_route': 'SOURCE_ROUTE_REVIEW_REQUIRED',
+        }.get(kind, 'UNIMPLEMENTED')
     return {'kind': kind, 'requires': list(requires),
             'lean_modules': list(modules), 'formalization_status': status}
 
@@ -222,6 +227,49 @@ NODES = {
         ['INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE']),
 }
 
+# This is an open-proof register, not evidence that the listed modules prove
+# their entire node. Every shared type retains its next missing dependency.
+OPEN_OBLIGATIONS = {
+    'ROOT_QUANTUM': 'Formalize the applicable many-body or field model and its scale limit; current two-state norm lemma is scoped.',
+    'ROOT_MAXWELL': 'Derive continuum differential charge continuity and boundary/interface conditions from Maxwell fields.',
+    'ROOT_THERMODYNAMICS': 'Formalize spatial first/second laws with entropy production, material state and phase regimes.',
+    'ROOT_RELATIVITY': 'Formalize the field equations and controlled weak-field limit where a paper invokes gravity.',
+    'ROOT_STANDARD_MODEL': 'No Standard Model field theory or controlled coarse-graining proof is formalized.',
+    'ROOT_LOCAL_MASS_CONSERVATION': 'Bind the paper material species, transport frame and local continuity equation to a source anchor.',
+    'ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION': 'Bind the paper force density, stress tensor, frame and local momentum equation.',
+    'ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION': 'Bind angular momentum and couple-stress assumptions; prove stress symmetry where used.',
+    'ROOT_LOCAL_ENERGY_CONSERVATION': 'Bind the energy definition, heat/work fluxes, source terms and reference frame.',
+    'ROOT_LOCAL_ELEMENTAL_CONSERVATION': 'Bind the conserved elements, stoichiometry, species fluxes and reaction sources.',
+    'LIMIT_CLASSICAL_CONTINUUM': 'Prove a controlled coarse-grained limit for the selected species, frame and scale; no universal limit is available.',
+    'BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL': 'Extend the fixed-interval result to moving boundaries and justify time differentiation under the integral.',
+    'BRIDGE_LOCAL_CONSERVATION_TO_BOX': 'Extend the rectangular smooth-field divergence result to curved/moving domains and material interfaces.',
+    'BRIDGE_EXACT_BALANCE_TO_NUMERICAL_RESIDUAL': 'Derive paper-specific storage, flux and source error budgets from the adopted discretization and solver.',
+    'BALANCE_CLASSICAL_MASS': 'Bind a typed density/flux/source field, time derivative and geometry to the generic box theorem.',
+    'BALANCE_LINEAR_MOMENTUM': 'Connect the stress-divergence and body-force field law to multidimensional traction fluxes.',
+    'BALANCE_ANGULAR_MOMENTUM': 'Prove the tensor angular-momentum balance and paper-specific torque/interface conditions.',
+    'BALANCE_ENERGY_ENTROPY': 'Connect spatial energy flux and nonnegative entropy production to material and heat closures.',
+    'BALANCE_CHARGE': 'Connect Maxwell charge continuity to physical current flux and interface/boundary terms.',
+    'BALANCE_CHEMICAL_SPECIES': 'Prove species and elemental invariants for the chosen reaction network and transport closure.',
+    'APPROX_NEWTONIAN_GRAVITY': 'Prove the weak-field, low-speed limit with an explicit bound on omitted relativistic terms.',
+    'APPROX_RADIATIVE_TRANSFER': 'Derive absorption, emission and scattering transfer under stated electromagnetic/material regimes.',
+    'APPROX_SHALLOW_ICE_SHELF': 'Prove depth integration, stress scaling, Glen/Weertman closure, moving boundary and grounding-line conditions.',
+    'APPROX_ELASTIC_WAVES': 'Extend the 1-D constant-modulus Hooke derivation to 3-D tensor elasticity, interfaces and attenuation.',
+    'APPROX_QUASISTATIC_EM': 'Bound neglected displacement current and bind conductivity, permeability and boundary conditions.',
+    'APPROX_FLUID_HYDROSTATIC': 'Bound vertical-acceleration terms and bind density, free surface, pressure boundary and stratification.',
+    'APPROX_POROUS_FLOW': 'Bind permeability/porosity, multiphase closure and heterogeneous boundary/interface conditions.',
+    'APPROX_REACTIVE_TRANSPORT': 'Bind reaction kinetics/equilibrium and prove positivity and mass preservation for coupled transport.',
+    'APPROX_SEDIMENT_TRANSPORT': 'Bind entrainment/deposition thresholds, grain mixture law and moving-bed regime.',
+    'APPROX_ECOLOGICAL_PROCESS': 'No source-specific biological mechanism, state variables or closure has a reusable proof interface.',
+    'APPROX_GEOCHRONOLOGY': 'No source-specific decay/preservation and clock-calibration law is formally linked to observations.',
+    'METHOD_FINITE_VOLUME': 'Prove paper flux consistency, stability, convergence, mesh geometry and each numerical error budget.',
+    'METHOD_FINITE_ELEMENT': 'Bind weak form, element spaces, quadrature, solver and a posteriori reliability to the paper PDE.',
+    'METHOD_TIME_EVOLUTION': 'Bind time integrator and step regime; prove stability and accumulated temporal error.',
+    'METHOD_UNCERTAINTY_OBSERVATION': 'Bind observation operator, dependence structure, calibration and scientifically justified tolerance.',
+}
+
+for name, obligation in OPEN_OBLIGATIONS.items():
+    NODES[name]['open_obligation'] = obligation
+
 SUBFIELDS = {
     'Soil Science': ['ROUTE_SOIL'],
     'Geology': ['ROUTE_GEOLOGY'],
@@ -353,6 +401,12 @@ def encoded(value):
 
 
 def validate_graph():
+    shared = {name for name, item in NODES.items()
+              if item['kind'] not in ('paper_route', 'paper_assumption')}
+    if set(OPEN_OBLIGATIONS) != shared:
+        raise ValueError(f'untracked shared proof obligations: {shared ^ set(OPEN_OBLIGATIONS)}')
+    if any(not text.strip() for text in OPEN_OBLIGATIONS.values()):
+        raise ValueError('blank shared proof obligation')
     visiting, visited = set(), set()
 
     def visit(name):
@@ -562,6 +616,9 @@ def main():
             'source_checked_partial_specific_dependency_ids':
                 specific_dependencies,
             'route_selection_semantics': route_semantics,
+            'candidate_shared_dependency_ids': sorted(
+                name for name in closure
+                if NODES[name]['kind'] not in ('paper_route', 'paper_assumption')),
             'candidate_fundamental_dependency_ids': sorted(
                 name for name in closure
                 if NODES[name]['kind'] in ('fundamental_law', 'classical_limit')),
