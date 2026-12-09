@@ -8,7 +8,8 @@ import GeoLean.Physics.MagnetostaticLaplace
 Eqs. (11) and (13). Both proposed edge filters have the printed form
 `2 atan (tanh (2(-λ + vertical / horizontal)))`, with different inputs.
 
-The theorem checks range and shared-unit scaling of the printed transform.
+The theorems check range, shared-unit scaling and the exact zero and positive
+response thresholds of the printed transform.
 It does not prove the potential field arises from Maxwell or gravity field
 equations, that the horizontal denominator is nonzero in measured data, that
 Hilbert transforms or derivatives are discretized correctly, or that peaks
@@ -46,6 +47,69 @@ theorem filter_common_unit_invariant
   simp only [filter]
   congr 2
   field_simp
+
+/-- The printed Gudermannian-domain transform crosses zero exactly when
+its vertical-to-horizontal derivative ratio equals the selected `λ`.
+The nonzero horizontal gradient is required by the physical formula. -/
+theorem filter_zero_iff_ratio_eq_lambda
+    (lambda vertical horizontal : ℝ)
+    (horizontalNonzero : horizontal ≠ 0) :
+    filter lambda vertical horizontal = 0 ↔
+      vertical = lambda * horizontal := by
+  constructor
+  · intro hzero
+    have hangle : Real.arctan
+        (Real.tanh (2 * (-lambda + vertical / horizontal))) = 0 := by
+      unfold filter at hzero
+      linarith
+    have htanh : Real.tanh (2 * (-lambda + vertical / horizontal)) = 0 :=
+      Real.arctan_eq_zero_iff.mp hangle
+    rw [Real.tanh_eq_sinh_div_cosh] at htanh
+    have hcosh : Real.cosh (2 * (-lambda + vertical / horizontal)) ≠ 0 :=
+      ne_of_gt (Real.cosh_pos _)
+    have hsinh : Real.sinh (2 * (-lambda + vertical / horizontal)) = 0 := by
+      exact (div_eq_zero_iff).mp htanh |>.resolve_right hcosh
+    have hargument := Real.sinh_eq_zero.mp hsinh
+    have hratio : vertical / horizontal = lambda := by linarith
+    exact (div_eq_iff horizontalNonzero).mp hratio
+  · intro hproduct
+    have hratio : vertical / horizontal = lambda :=
+      (div_eq_iff horizontalNonzero).mpr hproduct
+    simp [filter, hratio]
+
+/-- The response's sign is determined by the same ratio threshold.
+This is an exact property of Eq. (11)/(13), not an edge-location theorem. -/
+theorem filter_positive_iff_ratio_gt_lambda
+    (lambda vertical horizontal : ℝ)
+    (horizontalPositive : 0 < horizontal) :
+    0 < filter lambda vertical horizontal ↔
+      lambda * horizontal < vertical := by
+  let argument := 2 * (-lambda + vertical / horizontal)
+  have htanh_pos : 0 < Real.tanh argument ↔ 0 < argument := by
+    rw [Real.tanh_eq_sinh_div_cosh,
+      div_pos_iff_of_pos_right (Real.cosh_pos argument),
+      Real.sinh_pos_iff]
+  constructor
+  · intro hfilter
+    have hangle : 0 < Real.arctan (Real.tanh argument) := by
+      unfold filter at hfilter
+      dsimp [argument] at hfilter ⊢
+      linarith
+    have harg := htanh_pos.mp (Real.arctan_pos.mp hangle)
+    dsimp [argument] at harg
+    have hratio : lambda < vertical / horizontal := by linarith
+    exact (lt_div_iff₀ horizontalPositive).mp hratio
+  · intro hproduct
+    have hratio : lambda < vertical / horizontal :=
+      (lt_div_iff₀ horizontalPositive).mpr hproduct
+    have harg : 0 < argument := by
+      dsimp [argument]
+      linarith
+    have hangle : 0 < Real.arctan (Real.tanh argument) :=
+      Real.arctan_pos.mpr (htanh_pos.mpr harg)
+    unfold filter
+    dsimp [argument] at hangle
+    linarith
 
 /-- Eq. (11): GDT uses the vertical and horizontal gradients of T. -/
 noncomputable def gdt (lambda verticalT horizontalT : ℝ) : ℝ :=
@@ -215,6 +279,8 @@ theorem gdhFromDerivatives_unit_invariant
 #print axioms gdt_range
 #print axioms gdh_range
 #print axioms gdt_common_unit_invariant
+#print axioms filter_zero_iff_ratio_eq_lambda
+#print axioms filter_positive_iff_ratio_gt_lambda
 #print axioms gdh_common_unit_invariant
 #print axioms sourceT_eq_sum_squares
 #print axioms horizontalGradient_scale
