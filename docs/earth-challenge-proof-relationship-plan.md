@@ -20,8 +20,13 @@ unchanged in the external corpus. Its viscoelastic Eqs. (2)–(6), temporal
 regularity, solver and numerical validation are not yet proved as a system.
 Another page-3 addendum encodes Eq. (5) exactly and proves its decomposition
 into elastic stress rate plus explicit attenuation and memory terms. This is
-an algebraic constitutive subclaim: Eq. (6) memory dynamics and the coupling
-to the displacement field remain open.
+an algebraic constitutive subclaim: a continuous Eq. (6) solution and the
+coupling to the displacement field remain open.
+An Eq. (6) addendum encodes each diagonal and shear memory drive and proves
+that the one-step Crank–Nicolson update satisfies the corresponding midpoint
+equation under a fixed drive. It also proves preservation of zero memory in
+the zero-attenuation limit. Changing drives, full grid coupling and numerical
+accuracy remain open.
 An additive Thetis receipt binds printed page 4361, Eqs. (1)–(4), to a
 fixed-depth horizontal-component theorem composing conservative mass and
 vertical momentum balances, exact hydrostatic reduction, the moving-surface

@@ -43,6 +43,7 @@ import GeoLean.Physics.LinearElasticWave
 import GeoLean.Physics.IsotropicElasticDisplacement
 import GeoLean.Dynamics.OpenSWPCFieldToBox
 import GeoLean.Dynamics.OpenSWPCGZBElasticLimit
+import GeoLean.Dynamics.OpenSWPCGZBMemory
 import GeoLean.Dynamics.ThetisHydrostaticPressure
 import GeoLean.Hydrogeology.DarcyTravel
 import GeoLean.Hydrogeology.TheisSource

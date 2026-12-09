@@ -1,3 +1,4 @@
+import GeoLean.Continuum.MovingUpperLimit
 import Mathlib.Data.Real.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
@@ -8,13 +9,14 @@ import Mathlib.Tactic
 The Úa Compendium v2019b, Chapter 1.4, physical PDF page 17 (printed page 5),
 derives its Eq. (1.16) from local continuity Eq. (1.13), kinematic surface
 conditions (1.14)–(1.15), and the moving-boundary flux derivative. The
-theorems below check the algebra of that derivation pointwise and prove
-vertical integration of the local field equation. General moving-boundary
-horizontal differentiation remains a premise; a depth-uniform velocity and
-constant-density special case is proved separately. The scalar `rho` and `densityRate`
-describe values uniform through the vertical column at the point considered;
-horizontal variation is permitted in the general column balance. The
-underlying LARMIP-2 Úa configuration remains a separate proof obligation.
+theorems below check the algebra of that derivation pointwise, prove vertical
+integration of the local field equation, and prove the general two-moving-
+boundary horizontal derivative conditionally on explicit local regularity
+hypotheses. A depth-uniform velocity and constant-density special case is also
+proved separately. The scalar `rho` and `densityRate` describe values uniform
+through the vertical column at the point considered; horizontal variation is
+permitted in the general column balance. The regularity hypotheses and the
+underlying LARMIP-2 Úa configuration remain separate proof obligations.
 -/
 
 namespace GeoLean.Dynamics.UaMassContinuity
@@ -186,6 +188,92 @@ theorem depth_integrated_mass_from_pointwise_field_law
     hlocal movingBoundaryLeibniz surfaceKinematic bedKinematic
     thicknessRateIdentity
 
+/-- General vertically varying flux form of the compendium's Eq. (1.16), from
+Eqs. (1.13)–(1.15) and `qx = ∫ z in b..s, rho * u`. The shared moving-bounds
+theorem proves `d_x qx = ∫ d_x(rho * u) + rho * u_s * d_xs - rho * u_b * d_xb`
+from the stated regularity hypotheses. Here `surfaceAdvection` and
+`bedAdvection` are the boundary horizontal-velocity/slope products. The scalar
+`rho` and `densityRate` are uniform through the column; no depth-uniform
+horizontal velocity is assumed, and no LARMIP-2 regularity is asserted. -/
+theorem depth_integrated_mass_from_pointwise_field_law_and_moving_bounds
+    (bed surface : ℝ → ℝ)
+    (horizontalFlux horizontalDivergence : ℝ → ℝ → ℝ)
+    (verticalFlux verticalFluxDerivative : ℝ → ℝ)
+    (rho lower upper x radius bound densityRate bedSlope surfaceSlope
+      surfaceTimeRate bedTimeRate verticalBed verticalSurface
+      surfaceAdvection bedAdvection surfaceMassBalance basalMassBalance : ℝ)
+    (radiusPositive : 0 < radius)
+    (bedMem : ∀ y ∈ Metric.ball x radius, bed y ∈ Icc lower upper)
+    (surfaceMem : ∀ y ∈ Metric.ball x radius, surface y ∈ Icc lower upper)
+    (horizontalFluxMeasurable : ∀ y ∈ Metric.ball x radius,
+      AEStronglyMeasurable (horizontalFlux y)
+        (volume.restrict (Icc lower upper)))
+    (horizontalFluxIntegrable : ∀ y ∈ Metric.ball x radius,
+      Integrable (horizontalFlux y) (volume.restrict (Icc lower upper)))
+    (horizontalDivergenceMeasurable :
+      AEStronglyMeasurable (horizontalDivergence x)
+        (volume.restrict (Icc lower upper)))
+    (rateBound : ∀ z ∈ Icc lower upper, ∀ y ∈ Metric.ball x radius,
+      ‖horizontalDivergence y z‖ ≤ bound)
+    (pointwiseDerivative : ∀ z ∈ Icc lower upper,
+      ∀ y ∈ Metric.ball x radius,
+        HasDerivAt (fun w => horizontalFlux w z)
+          (horizontalDivergence y z) y)
+    (bedDerivative : HasDerivAt bed bedSlope x)
+    (surfaceDerivative : HasDerivAt surface surfaceSlope x)
+    (upperBoundaryMeasurable :
+      StronglyMeasurableAtFilter (horizontalFlux x) (nhds (surface x)))
+    (upperBoundaryContinuous : ContinuousAt (horizontalFlux x) (surface x))
+    (lowerBoundaryMeasurable :
+      StronglyMeasurableAtFilter (horizontalFlux x) (nhds (bed x)))
+    (lowerBoundaryContinuous : ContinuousAt (horizontalFlux x) (bed x))
+    (horizontalIntegrable : IntervalIntegrable (horizontalDivergence x)
+      volume (bed x) (surface x))
+    (verticalIntegrable : IntervalIntegrable verticalFluxDerivative
+      volume (bed x) (surface x))
+    (verticalDerivative : ∀ z ∈ uIcc (bed x) (surface x),
+      HasDerivAt verticalFlux (verticalFluxDerivative z) z)
+    (localFieldLaw : ∀ z,
+      horizontalDivergence x z + verticalFluxDerivative z + densityRate = 0)
+    (upperHorizontalFlux :
+      horizontalFlux x (surface x) * surfaceSlope = rho * surfaceAdvection)
+    (lowerHorizontalFlux :
+      horizontalFlux x (bed x) * bedSlope = rho * bedAdvection)
+    (upperVerticalFlux : verticalFlux (surface x) = rho * verticalSurface)
+    (lowerVerticalFlux : verticalFlux (bed x) = rho * verticalBed)
+    (surfaceKinematic :
+      surfaceTimeRate + surfaceAdvection - verticalSurface =
+        surfaceMassBalance)
+    (bedKinematic :
+      bedTimeRate + bedAdvection - verticalBed = -basalMassBalance) :
+    rho * (surfaceTimeRate - bedTimeRate) +
+      deriv (fun y => ∫ z in bed y..surface y, horizontalFlux y z) x +
+        (surface x - bed x) * densityRate =
+      rho * (surfaceMassBalance + basalMassBalance) := by
+  have hflux :=
+    GeoLean.Continuum.MovingUpperLimit.hasDerivAt_integral_moving_bounds_of_dominated_loc_of_deriv_le
+      lower upper x radius bound bedSlope surfaceSlope bed surface
+      horizontalFlux horizontalDivergence radiusPositive bedMem surfaceMem
+      horizontalFluxMeasurable horizontalFluxIntegrable
+      horizontalDivergenceMeasurable rateBound pointwiseDerivative
+      bedDerivative surfaceDerivative upperBoundaryMeasurable
+      upperBoundaryContinuous lowerBoundaryMeasurable lowerBoundaryContinuous
+  have hLeibniz :
+      deriv (fun y => ∫ z in bed y..surface y, horizontalFlux y z) x =
+        (∫ z in bed x..surface x, horizontalDivergence x z) +
+          rho * surfaceAdvection - rho * bedAdvection := by
+    rw [hflux.deriv, upperHorizontalFlux, lowerHorizontalFlux]
+  exact depth_integrated_mass_from_pointwise_field_law
+    (bed x) (surface x) rho (surface x - bed x)
+    (surfaceTimeRate - bedTimeRate) densityRate
+    (deriv (fun y => ∫ z in bed y..surface y, horizontalFlux y z) x)
+    verticalSurface verticalBed surfaceAdvection bedAdvection
+    surfaceTimeRate bedTimeRate surfaceMassBalance basalMassBalance
+    (horizontalDivergence x) verticalFlux verticalFluxDerivative
+    horizontalIntegrable verticalIntegrable verticalDerivative localFieldLaw
+    rfl upperVerticalFlux lowerVerticalFlux hLeibniz surfaceKinematic
+    bedKinematic rfl
+
 /-- In the depth-uniform horizontal-velocity, locally constant-density SSA
 regime, the depth-integrated mass law follows from pointwise continuity,
 vertical-flux calculus, moving-boundary calculus, and the two kinematic
@@ -330,6 +418,7 @@ theorem depth_uniform_two_horizontal_mass_from_pointwise_field_law
 #print axioms stationary_density_depth_integrated_mass
 #print axioms vertical_integral_of_local_continuity
 #print axioms depth_integrated_mass_from_pointwise_field_law
+#print axioms depth_integrated_mass_from_pointwise_field_law_and_moving_bounds
 #print axioms depth_uniform_flux_moving_boundary_derivative
 #print axioms depth_uniform_mass_from_pointwise_field_law
 #print axioms depth_uniform_two_horizontal_mass_from_pointwise_field_law
