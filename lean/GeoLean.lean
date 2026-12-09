@@ -33,7 +33,9 @@ import GeoLean.Units
 import GeoLean.Physics
 import GeoLean.Continuum.LocalFieldToCellBalance
 import GeoLean.Continuum.LocalFieldToBoxBalance
+import GeoLean.Continuum.TimeDependentBoxBalance
 import GeoLean.Numerics.ContinuousToNumericalResidual
+import GeoLean.Numerics.TimeDependentBoxResidual
 import GeoLean.Physics.LinearElasticWave
 import GeoLean.Hydrogeology.DarcyTravel
 import GeoLean.Hydrogeology.TheisSource

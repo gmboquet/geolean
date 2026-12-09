@@ -507,6 +507,29 @@
       "open_obligation": "Extend the rectangular smooth-field divergence result to curved/moving domains and material interfaces.",
       "requires": []
     },
+    "BRIDGE_TIME_DERIVATIVE_TO_INVENTORY": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Continuum.TimeDependentBoxBalance"
+      ],
+      "open_obligation": "Extend the fixed-box dominated derivative result to moving domains, weak solutions and paper-specific regularity.",
+      "requires": [
+        "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
+      ]
+    },
+    "BRIDGE_TIME_FIELD_TO_NUMERICAL_RESIDUAL": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Numerics.TimeDependentBoxResidual"
+      ],
+      "open_obligation": "Bind a source-specific field law and prove numerical rate, flux and source error bounds for the actual solver.",
+      "requires": [
+        "BRIDGE_TIME_DERIVATIVE_TO_INVENTORY",
+        "BRIDGE_EXACT_BALANCE_TO_NUMERICAL_RESIDUAL"
+      ]
+    },
     "INPUT_BIOLOGICAL_MECHANISM": {
       "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
