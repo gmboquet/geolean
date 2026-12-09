@@ -34,6 +34,7 @@ import GeoLean.Physics
 import GeoLean.Continuum.LocalFieldToCellBalance
 import GeoLean.Continuum.LocalFieldToBoxBalance
 import GeoLean.Continuum.TimeDependentBoxBalance
+import GeoLean.Continuum.MassContinuityBox
 import GeoLean.Numerics.ContinuousToNumericalResidual
 import GeoLean.Numerics.TimeDependentBoxResidual
 import GeoLean.Physics.LinearElasticWave
