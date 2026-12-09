@@ -307,6 +307,23 @@ theorem unweighted_mean_volume_estimator_residual
   intro cell _
   ring
 
+/-- Physical PDF p. 14, Figure 9: the pan-Antarctic volume is the sum of
+six sector volume estimators. This identity shows exactly when summing
+sector products differs from multiplying total area by one basin mean. -/
+theorem sector_volume_sum_minus_basin_product
+    {Region : Type*} (regions : Finset Region)
+    (iceArea meanThickness : Region → ℝ) (basinMeanThickness : ℝ) :
+    (∑ region ∈ regions,
+      regionalVolumeEstimator (iceArea region) (meanThickness region)) -
+      (∑ region ∈ regions, iceArea region) * basinMeanThickness =
+    ∑ region ∈ regions,
+      iceArea region * (meanThickness region - basinMeanThickness) := by
+  unfold regionalVolumeEstimator
+  rw [Finset.sum_mul, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro region _
+  ring
+
 /-- Eq. (2) has exact linear sensitivity to snow freeboard. -/
 theorem equation_7_snow_freeboard_increment
     (waterDensity iceDensity snowDensity snowFreeboard snowDepth increment : ℝ)
@@ -625,6 +642,7 @@ theorem equation_8_printed_fractional_volume_uncertainty
 #print axioms regional_ice_area_nonnegative
 #print axioms regional_ice_area_bounded_by_grid_area
 #print axioms unweighted_mean_volume_estimator_residual
+#print axioms sector_volume_sum_minus_basin_product
 #print axioms equation_7_snow_freeboard_increment
 #print axioms equation_7_snow_depth_increment
 #print axioms equation_7_snow_density_increment
