@@ -18,11 +18,13 @@ One additive OpenSWPC receipt binds its printed page-3 Eq. (1) to a new
 three-dimensional fixed-box momentum theorem; the primary receipt remains
 unchanged in the external corpus. Its viscoelastic Eqs. (2)–(6), temporal
 regularity, solver and numerical validation remain open.
-An additive Thetis receipt binds printed page 4361, Eqs. (2)–(3), to the
-proved horizontal derivative of its actual moving-surface anomaly integral
-and the resulting pressure-gradient identity. Local regularity and domination
-remain explicit hypotheses; hydrostatic error, tracer coupling, DG operators,
-time integration and numerical validation remain open.
+An additive Thetis receipt binds printed page 4361, Eqs. (1)–(4), to the
+proved horizontal derivative of its actual moving-surface anomaly integral,
+the resulting pressure-gradient identity, and its substitution into the
+source's horizontal momentum component with atmospheric pressure neglected.
+Local regularity and domination remain explicit hypotheses; the vertical and
+horizontal chains still need composition, while hydrostatic error, tracer
+coupling, DG operators, time integration and numerical validation remain open.
 There are **zero** verified complete proofs from fundamental physics to a paper's
 theory. The per-paper [route register](../provenance/earth-challenge/paper_routes.jsonl.gz)
 distinguishes 10 source-checked partial routes, 90,767 topic-label candidate
@@ -122,6 +124,7 @@ are separate graph edges when the scientific claim requires them.
 | Time-dependent field to inventory derivative | Time derivative of density under a fixed-box integral plus local box law → `dM/dt + outward flux = integrated source` | `TimeDependentBoxBalance` proves differentiation under the integral from local domination and integrability hypotheses, then composes it with `BoxLaw.exact_balance` | Prove Reynolds transport for moving domains and weak-field variants; bind the paper's density regularity, time scale and material law. |
 | Fixed-box mass inventory | Local `∂tρ + div(ρu) = s` → total-mass derivative plus outward mass flux equals integrated source | `MassContinuityBox` proves this in any positive finite dimension under explicit spatial and temporal regularity; it includes the 3-D case | Bind each paper's density, velocity, source, composition and regime; extend to moving and discontinuous domains. |
 | Reaction-network species invariant | Paper-supplied stoichiometric coefficients and conserved elemental or mass weights → reaction sources cancel in the weighted local species balance | `SpeciesReactionInvariant` proves both finite-network cancellation and the local storage/divergence identity, with external sources retained | Bind each paper's species, reaction network, units, transport law, domain, boundary fluxes and any unmodeled phase transfer. |
+
 | Exact balance to numerical residual | Exact control-volume balance plus separate storage, flux and source approximation errors → a bound on the computed conservation residual | `ContinuousToNumericalResidual` proves the sum-of-errors bound and composes it with a validated `BoxLaw`; all three tolerances remain hypotheses | Connect each tolerance to consistency, quadrature, solver, roundoff and observation estimates for the paper's algorithm and domain. |
 | Time-dependent field to numerical residual | Local field law plus dominated time derivative, exact box balance and numerical error estimates → bounded computed inventory residual | `TimeDependentBoxResidual` composes the proved field-to-inventory chain with the numerical error theorem | Supply paper-specific initial/boundary data and independently justified rate, flux and source tolerances; extend beyond fixed boxes. |
 | Classical continuum limit | Quantum, relativity and Standard Model laws → coarse-grained matter and momentum balances where that deeper bridge is claimed | Two-state Schrödinger norm, 1+1 Lorentz interval and separate balance lemmas only | Define the adopted species, no-transmutation regime, frame and scale separation. Most paper routes start from an explicitly stated local conservation law instead of claiming a full Standard Model limit. Full Standard Model formalization is absent. |
@@ -138,6 +141,9 @@ are separate graph edges when the scientific claim requires them.
 The existing modules in each row are pointers to **conditional** results. The
 catalog validates that every pointer exists; it does not upgrade those
 results to foundational proofs.
+The reaction-network module's Lean output and standard-axiom audit are retained
+in the external corpus at `proof_evidence/shared/species_reaction_invariant.json`.
+This is a shared conditional proof receipt, not a paper proof or certificate.
 
 ## Paper-by-paper work order
 

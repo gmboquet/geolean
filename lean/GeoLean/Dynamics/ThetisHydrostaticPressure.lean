@@ -512,6 +512,69 @@ theorem momentum_reduction_component
   rw [hydrostaticGradient, atmosphereNeglected] at originalMomentum
   simpa [add_assoc] using originalMomentum
 
+/-- Source Eq. (4) on one fixed-depth horizontal slice, with the pressure
+column written using the actual moving free-surface anomaly integral. The
+horizontal pressure gradient is supplied by Eq. (2), including the integral
+and moving-boundary contributions from Eq. (3); substituting it into the
+original horizontal momentum component and neglecting atmospheric pressure
+gives the surface and baroclinic gradients below. This componentwise scalar
+statement is not a proof of the complete three-dimensional paper model. -/
+theorem momentum_reduction_component_of_moving_surface
+    (lower upper referenceDensity gravity depth x radius bound surfaceRate
+      atmosphereDerivative acceleration advection verticalTransport coriolis
+      horizontalViscosity verticalViscosity : ℝ)
+    (surface atmosphere : ℝ → ℝ) (anomaly anomalyX : ℝ → ℝ → ℝ)
+    (densityPositive : 0 < referenceDensity)
+    (radiusPositive : 0 < radius)
+    (depthMem : depth ∈ Set.Icc lower upper)
+    (surfaceMem : ∀ y ∈ Metric.ball x radius, surface y ∈ Set.Icc lower upper)
+    (anomalyMeasurable : ∀ y ∈ Metric.ball x radius,
+      MeasureTheory.AEStronglyMeasurable (anomaly y)
+        (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (anomalyIntegrable : ∀ y ∈ Metric.ball x radius,
+      MeasureTheory.Integrable (anomaly y)
+        (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (anomalyXMeasurable : MeasureTheory.AEStronglyMeasurable (anomalyX x)
+      (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (rateBound : ∀ z ∈ Set.Icc lower upper, ∀ y ∈ Metric.ball x radius,
+      ‖anomalyX y z‖ ≤ bound)
+    (pointwiseDerivative : ∀ z ∈ Set.Icc lower upper,
+      ∀ y ∈ Metric.ball x radius,
+        HasDerivAt (fun w => anomaly w z) (anomalyX y z) y)
+    (surfaceDerivative : HasDerivAt surface surfaceRate x)
+    (boundaryMeasurable :
+      StronglyMeasurableAtFilter (anomaly x) (nhds (surface x)))
+    (boundaryContinuous : ContinuousAt (anomaly x) (surface x))
+    (atmosphereDifferentiable : HasDerivAt atmosphere atmosphereDerivative x)
+    (originalMomentum : acceleration + advection + verticalTransport +
+        coriolis +
+          deriv (columnPressure referenceDensity gravity depth surface
+            (fun y => ∫ z in depth..surface y, anomaly y z) atmosphere) x /
+            referenceDensity =
+        horizontalViscosity + verticalViscosity)
+    (atmosphereNeglected : atmosphereDerivative = 0) :
+    acceleration + advection + verticalTransport + coriolis +
+      gravity * surfaceRate + gravity *
+        (((∫ z in depth..surface x, anomalyX x z) +
+          anomaly x (surface x) * surfaceRate) / referenceDensity) =
+        horizontalViscosity + verticalViscosity := by
+  have hydrostaticGradient :=
+    horizontal_pressure_gradient_component_of_moving_surface
+      lower upper referenceDensity gravity depth x radius bound surfaceRate
+      atmosphereDerivative surface atmosphere anomaly anomalyX densityPositive
+      radiusPositive depthMem surfaceMem anomalyMeasurable anomalyIntegrable
+      anomalyXMeasurable rateBound pointwiseDerivative surfaceDerivative
+      boundaryMeasurable boundaryContinuous atmosphereDifferentiable
+  exact momentum_reduction_component referenceDensity gravity acceleration
+    advection verticalTransport coriolis surfaceRate
+    (((∫ z in depth..surface x, anomalyX x z) +
+      anomaly x (surface x) * surfaceRate) / referenceDensity)
+    atmosphereDerivative horizontalViscosity verticalViscosity
+    (deriv (columnPressure referenceDensity gravity depth surface
+      (fun y => ∫ z in depth..surface y, anomaly y z) atmosphere) x)
+    originalMomentum hydrostaticGradient atmosphereNeglected
+
+#print axioms momentum_reduction_component_of_moving_surface
 #print axioms baroclinic_head_derivative
 #print axioms vertical_balance_from_momentum
 #print axioms advective_vertical_momentum_from_conservative_balances

@@ -998,6 +998,19 @@
     "INPUT_SAMPLING_DEPENDENCE",
     "INPUT_BIOLOGICAL_MECHANISM"
   ],
+  "shared_conditional_proof_evidence": {
+    "BALANCE_CHEMICAL_SPECIES": [
+      {
+        "path_in_external_corpus": "proof_evidence/shared/species_reaction_invariant.json",
+        "sha256": "59c986cb30f4c8607d93539557ea3036a5255d01e29faad6c9d72d817bda88e4",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Continuum.SpeciesReactionInvariant.weighted_reaction_source_zero",
+          "GeoLean.Continuum.SpeciesReactionInvariant.weighted_local_species_balance"
+        ]
+      }
+    ]
+  },
   "source_checked_partial_route_overrides": {
     "OA-GEO-W2120013349": [
       "ROUTE_ECOLOGY"

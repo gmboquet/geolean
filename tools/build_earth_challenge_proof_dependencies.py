@@ -838,11 +838,34 @@ def main():
     with gzip.GzipFile(filename='', mode='wb', fileobj=buffer, mtime=0) as stream:
         stream.write(raw_register)
     compressed = buffer.getvalue()
+    shared_receipt_path = 'proof_evidence/shared/species_reaction_invariant.json'
+    shared_receipt_raw = (args.corpus_root / shared_receipt_path).read_bytes()
+    shared_receipt = json.loads(shared_receipt_raw)
+    if (shared_receipt['status'] != 'KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM' or
+            shared_receipt['module_path_in_geolean'] !=
+                'lean/GeoLean/Continuum/SpeciesReactionInvariant.lean' or
+            digest((REPO / shared_receipt['module_path_in_geolean']).read_bytes()) !=
+                shared_receipt['module_sha256'] or
+            digest((args.corpus_root /
+                    shared_receipt['lean_output_path_in_external_corpus']).read_bytes()) !=
+                shared_receipt['lean_output_sha256'] or
+            shared_receipt['complete_paper_theory_proof_verified'] or
+            shared_receipt['full_scicert_certificate_issued']):
+        raise ValueError('shared species reaction proof evidence drift')
+    shared_proof_evidence = {
+        'BALANCE_CHEMICAL_SPECIES': [{
+            'path_in_external_corpus': shared_receipt_path,
+            'sha256': digest(shared_receipt_raw),
+            'status': shared_receipt['status'],
+            'theorems': shared_receipt['theorems'],
+        }],
+    }
     catalog = {
         'format': 'geolean-earth-challenge-proof-relationship-catalog/1',
         'generated_lean_module': 'GeoLean.Proof.EarthChallengeDependencyCatalog',
         'edge_meaning': 'claim requires prerequisite; a catalog edge is an obligation, not an established theorem',
         'nodes': NODES,
+        'shared_conditional_proof_evidence': shared_proof_evidence,
         'openalex_primary_subfield_candidate_routes': SUBFIELDS,
         'earth_challenge_owner_field_candidate_routes': FIELD_ROUTES,
         'source_checked_partial_route_overrides': SOURCE_OVERRIDES,
@@ -866,6 +889,8 @@ def main():
         'source_method_page_candidate_index_sha256': method_lead_sha,
         'source_equation_text_lead_index_sha256': equation_lead_sha,
         'source_physics_premise_text_lead_index_sha256': premise_lead_sha,
+        'shared_conditional_proof_evidence_receipts':
+            sum(len(items) for items in shared_proof_evidence.values()),
         'unverified_page_lead_coverage_counts': {
             'page_preserving_text': sum(bool(r['source_proof_text_lead_status'])
                                         for r in records),
