@@ -29,19 +29,26 @@ paper adds hydrostatic and finite-element obligations, while the grain-shape
 paper adds a sediment-transport closure and does not inherit a finite-volume
 solver merely from its subfield.
 Each paper row carries candidate fundamental laws, continuum balances and
-paper-assumption types obtained from the route closure. For an alternative
+paper-assumption types obtained from the route closure, plus the complete
+candidate shared-dependency ID list for joining to each catalog obligation.
+For an alternative
 route set, these lists are a union of possibilities, not a conjunction of
 proved requirements. The original PDF and source-theory receipt hashes are
 retained for the 10 source-checked cases.
 
 The [catalog](../provenance/earth-challenge/proof_relationship_catalog.json)
-has 45 shared dependency types and 17 geoscience route types. Its edges point
+has 45 non-route dependency types (35 shared physics/mathematics/method types
+and 10 source-bound assumption types) and 17 geoscience route types. Its edges point
 from a claim to a required prerequisite. GeoLean's
 [`DependencyRelations.lean`](../lean/GeoLean/Proof/DependencyRelations.lean)
 formalizes transitive reachability and proves that one missing reachable
 prerequisite prevents a claim from being ready. The catalog does not assert
 that a linked Lean module proves the entire node: `SCOPED_LEAN_SUBCLAIM` and
 `SHARED_BRIDGE_PARTIAL` identify reusable results with explicit premises.
+Every shared type has an `open_obligation` describing the next missing link.
+`SOURCE_BINDING_REQUIRED` marks a paper assumption that needs a page-anchored
+value or law; `SOURCE_ROUTE_REVIEW_REQUIRED` marks a route awaiting original
+source review. Neither state is counted as a missing Lean theorem.
 The generated
 [`EarthChallengeDependencyCatalog.lean`](../lean/GeoLean/Proof/EarthChallengeDependencyCatalog.lean)
 contains every shared and route node and its direct edges. Lean checks a

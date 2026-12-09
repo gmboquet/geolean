@@ -236,6 +236,7 @@
       "formalization_status": "UNIMPLEMENTED",
       "kind": "approximation",
       "lean_modules": [],
+      "open_obligation": "No source-specific biological mechanism, state variables or closure has a reusable proof interface.",
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "BALANCE_ENERGY_ENTROPY",
@@ -251,6 +252,7 @@
         "GeoLean.Physics.LinearElasticWave",
         "GeoLean.Physics.IsotropicElasticWaves"
       ],
+      "open_obligation": "Extend the 1-D constant-modulus Hooke derivation to 3-D tensor elasticity, interfaces and attenuation.",
       "requires": [
         "BALANCE_LINEAR_MOMENTUM",
         "BALANCE_ANGULAR_MOMENTUM",
@@ -266,6 +268,7 @@
       "lean_modules": [
         "GeoLean.Dynamics.ThetisHydrostaticPressure"
       ],
+      "open_obligation": "Bound vertical-acceleration terms and bind density, free surface, pressure boundary and stratification.",
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "BALANCE_LINEAR_MOMENTUM",
@@ -281,6 +284,7 @@
       "formalization_status": "UNIMPLEMENTED",
       "kind": "approximation",
       "lean_modules": [],
+      "open_obligation": "No source-specific decay/preservation and clock-calibration law is formally linked to observations.",
       "requires": [
         "ROOT_STANDARD_MODEL",
         "INPUT_COMPOSITION",
@@ -292,6 +296,7 @@
       "formalization_status": "UNIMPLEMENTED",
       "kind": "approximation",
       "lean_modules": [],
+      "open_obligation": "Prove the weak-field, low-speed limit with an explicit bound on omitted relativistic terms.",
       "requires": [
         "ROOT_RELATIVITY",
         "INPUT_DOMAIN_GEOMETRY",
@@ -304,6 +309,7 @@
       "lean_modules": [
         "GeoLean.Hydrogeology.DarcyTravel"
       ],
+      "open_obligation": "Bind permeability/porosity, multiphase closure and heterogeneous boundary/interface conditions.",
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "INPUT_CONSTITUTIVE_LAW",
@@ -317,6 +323,7 @@
       "lean_modules": [
         "GeoLean.Physics.SimPEGMaxwellElimination"
       ],
+      "open_obligation": "Bound neglected displacement current and bind conductivity, permeability and boundary conditions.",
       "requires": [
         "ROOT_MAXWELL",
         "BALANCE_CHARGE",
@@ -329,6 +336,7 @@
       "formalization_status": "UNIMPLEMENTED",
       "kind": "approximation",
       "lean_modules": [],
+      "open_obligation": "Derive absorption, emission and scattering transfer under stated electromagnetic/material regimes.",
       "requires": [
         "ROOT_MAXWELL",
         "BALANCE_ENERGY_ENTROPY",
@@ -343,6 +351,7 @@
       "lean_modules": [
         "GeoLean.Coupling.ReactionConstitutiveBalance"
       ],
+      "open_obligation": "Bind reaction kinetics/equilibrium and prove positivity and mass preservation for coupled transport.",
       "requires": [
         "BALANCE_CHEMICAL_SPECIES",
         "BALANCE_ENERGY_ENTROPY",
@@ -356,6 +365,7 @@
       "lean_modules": [
         "GeoLean.Geophysics.GrainShapeTransport"
       ],
+      "open_obligation": "Bind entrainment/deposition thresholds, grain mixture law and moving-bed regime.",
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "BALANCE_LINEAR_MOMENTUM",
@@ -370,6 +380,7 @@
         "GeoLean.Dynamics.UaMassContinuity",
         "GeoLean.Dynamics.UaSSAScaling"
       ],
+      "open_obligation": "Prove depth integration, stress scaling, Glen/Weertman closure, moving boundary and grounding-line conditions.",
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "BALANCE_LINEAR_MOMENTUM",
@@ -389,6 +400,7 @@
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance"
       ],
+      "open_obligation": "Prove the tensor angular-momentum balance and paper-specific torque/interface conditions.",
       "requires": [
         "ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION",
         "INPUT_DOMAIN_GEOMETRY",
@@ -402,6 +414,7 @@
         "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Physics.MaxwellChargeContinuity"
       ],
+      "open_obligation": "Connect Maxwell charge continuity to physical current flux and interface/boundary terms.",
       "requires": [
         "ROOT_MAXWELL",
         "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
@@ -414,6 +427,7 @@
         "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Coupling.ReactionConstitutiveBalance"
       ],
+      "open_obligation": "Prove species and elemental invariants for the chosen reaction network and transport closure.",
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "ROOT_LOCAL_ELEMENTAL_CONSERVATION",
@@ -429,6 +443,7 @@
         "GeoLean.Continuum.OrientedMeshConservation",
         "GeoLean.Dynamics.UaMassContinuity"
       ],
+      "open_obligation": "Bind a typed density/flux/source field, time derivative and geometry to the generic box theorem.",
       "requires": [
         "ROOT_LOCAL_MASS_CONSERVATION",
         "INPUT_COMPOSITION",
@@ -442,6 +457,7 @@
         "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Continuum.CoupledEnergy"
       ],
+      "open_obligation": "Connect spatial energy flux and nonnegative entropy production to material and heat closures.",
       "requires": [
         "ROOT_THERMODYNAMICS",
         "ROOT_LOCAL_ENERGY_CONSERVATION",
@@ -455,6 +471,7 @@
         "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Dynamics.UaSSAScaling"
       ],
+      "open_obligation": "Connect the stress-divergence and body-force field law to multidimensional traction fluxes.",
       "requires": [
         "ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION",
         "INPUT_DOMAIN_GEOMETRY",
@@ -467,6 +484,7 @@
       "lean_modules": [
         "GeoLean.Numerics.ContinuousToNumericalResidual"
       ],
+      "open_obligation": "Derive paper-specific storage, flux and source error budgets from the adopted discretization and solver.",
       "requires": [
         "BRIDGE_LOCAL_CONSERVATION_TO_BOX"
       ]
@@ -477,6 +495,7 @@
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToCellBalance"
       ],
+      "open_obligation": "Extend the fixed-interval result to moving boundaries and justify time differentiation under the integral.",
       "requires": []
     },
     "BRIDGE_LOCAL_CONSERVATION_TO_BOX": {
@@ -485,64 +504,65 @@
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance"
       ],
+      "open_obligation": "Extend the rectangular smooth-field divergence result to curved/moving domains and material interfaces.",
       "requires": []
     },
     "INPUT_BIOLOGICAL_MECHANISM": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
     },
     "INPUT_BOUNDARY_CONDITION": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
     },
     "INPUT_COMPOSITION": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
     },
     "INPUT_CONSTITUTIVE_LAW": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
     },
     "INPUT_COUPLING": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
     },
     "INPUT_DOMAIN_GEOMETRY": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
     },
     "INPUT_INITIAL_CONDITION": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
     },
     "INPUT_OBSERVATION_OPERATOR": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
     },
     "INPUT_REGIME_SCALE": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
     },
     "INPUT_SAMPLING_DEPENDENCE": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
       "requires": []
@@ -551,6 +571,7 @@
       "formalization_status": "UNIMPLEMENTED",
       "kind": "classical_limit",
       "lean_modules": [],
+      "open_obligation": "Prove a controlled coarse-grained limit for the selected species, frame and scale; no universal limit is available.",
       "requires": [
         "ROOT_QUANTUM",
         "ROOT_RELATIVITY",
@@ -564,6 +585,7 @@
         "GeoLean.FEM.WeakSolution",
         "GeoLean.FEM.Reliability"
       ],
+      "open_obligation": "Bind weak form, element spaces, quadrature, solver and a posteriori reliability to the paper PDE.",
       "requires": [
         "INPUT_DOMAIN_GEOMETRY",
         "INPUT_BOUNDARY_CONDITION"
@@ -577,6 +599,7 @@
         "GeoLean.Continuum.OrientedMeshConservation",
         "GeoLean.Numerics.ContinuousToNumericalResidual"
       ],
+      "open_obligation": "Prove paper flux consistency, stability, convergence, mesh geometry and each numerical error budget.",
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "INPUT_DOMAIN_GEOMETRY",
@@ -589,6 +612,7 @@
       "lean_modules": [
         "GeoLean.Dynamics.ValidatedEvolution"
       ],
+      "open_obligation": "Bind time integrator and step regime; prove stability and accumulated temporal error.",
       "requires": [
         "INPUT_INITIAL_CONDITION",
         "INPUT_REGIME_SCALE"
@@ -600,6 +624,7 @@
       "lean_modules": [
         "GeoLean.Statistics.JointRisk"
       ],
+      "open_obligation": "Bind observation operator, dependence structure, calibration and scientifically justified tolerance.",
       "requires": [
         "INPUT_OBSERVATION_OPERATOR",
         "INPUT_REGIME_SCALE",
@@ -610,30 +635,35 @@
       "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
       "kind": "fundamental_law",
       "lean_modules": [],
+      "open_obligation": "Bind angular momentum and couple-stress assumptions; prove stress symmetry where used.",
       "requires": []
     },
     "ROOT_LOCAL_ELEMENTAL_CONSERVATION": {
       "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
       "kind": "fundamental_law",
       "lean_modules": [],
+      "open_obligation": "Bind the conserved elements, stoichiometry, species fluxes and reaction sources.",
       "requires": []
     },
     "ROOT_LOCAL_ENERGY_CONSERVATION": {
       "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
       "kind": "fundamental_law",
       "lean_modules": [],
+      "open_obligation": "Bind the energy definition, heat/work fluxes, source terms and reference frame.",
       "requires": []
     },
     "ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION": {
       "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
       "kind": "fundamental_law",
       "lean_modules": [],
+      "open_obligation": "Bind the paper force density, stress tensor, frame and local momentum equation.",
       "requires": []
     },
     "ROOT_LOCAL_MASS_CONSERVATION": {
       "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
       "kind": "fundamental_law",
       "lean_modules": [],
+      "open_obligation": "Bind the paper material species, transport frame and local continuity equation to a source anchor.",
       "requires": []
     },
     "ROOT_MAXWELL": {
@@ -643,6 +673,7 @@
         "GeoLean.Physics.MaxwellChargeContinuity",
         "GeoLean.Physics.MagnetostaticLaplace"
       ],
+      "open_obligation": "Derive continuum differential charge continuity and boundary/interface conditions from Maxwell fields.",
       "requires": []
     },
     "ROOT_QUANTUM": {
@@ -651,6 +682,7 @@
       "lean_modules": [
         "GeoLean.Physics.TwoStateSchrodinger"
       ],
+      "open_obligation": "Formalize the applicable many-body or field model and its scale limit; current two-state norm lemma is scoped.",
       "requires": []
     },
     "ROOT_RELATIVITY": {
@@ -659,12 +691,14 @@
       "lean_modules": [
         "GeoLean.Physics.LorentzInterval"
       ],
+      "open_obligation": "Formalize the field equations and controlled weak-field limit where a paper invokes gravity.",
       "requires": []
     },
     "ROOT_STANDARD_MODEL": {
       "formalization_status": "UNIMPLEMENTED",
       "kind": "fundamental_law",
       "lean_modules": [],
+      "open_obligation": "No Standard Model field theory or controlled coarse-graining proof is formalized.",
       "requires": []
     },
     "ROOT_THERMODYNAMICS": {
@@ -673,10 +707,11 @@
       "lean_modules": [
         "GeoLean.Physics.ThermodynamicPair"
       ],
+      "open_obligation": "Formalize spatial first/second laws with entropy production, material state and phase regimes.",
       "requires": []
     },
     "ROUTE_ASTROPARTICLE": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -688,7 +723,7 @@
       ]
     },
     "ROUTE_ATMOSPHERE": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -698,7 +733,7 @@
       ]
     },
     "ROUTE_CLIMATE": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -708,7 +743,7 @@
       ]
     },
     "ROUTE_ECOLOGY": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -716,7 +751,7 @@
       ]
     },
     "ROUTE_EM": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -726,7 +761,7 @@
       ]
     },
     "ROUTE_GEOCHEMISTRY": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -736,7 +771,7 @@
       ]
     },
     "ROUTE_GEOLOGY": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -745,7 +780,7 @@
       ]
     },
     "ROUTE_HYDROLOGY": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -755,7 +790,7 @@
       ]
     },
     "ROUTE_ICE": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -766,7 +801,7 @@
       ]
     },
     "ROUTE_INVERSE_METHOD": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -775,7 +810,7 @@
       ]
     },
     "ROUTE_OCEAN": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -785,7 +820,7 @@
       ]
     },
     "ROUTE_PALEONTOLOGY": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -794,7 +829,7 @@
       ]
     },
     "ROUTE_PLANETARY": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -803,7 +838,7 @@
       ]
     },
     "ROUTE_POLLUTION": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -813,7 +848,7 @@
       ]
     },
     "ROUTE_SEDIMENT": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -824,7 +859,7 @@
       ]
     },
     "ROUTE_SEISMIC": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
@@ -834,7 +869,7 @@
       ]
     },
     "ROUTE_SOIL": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
       "lean_modules": [],
       "requires": [
