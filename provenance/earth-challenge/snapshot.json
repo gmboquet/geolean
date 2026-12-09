@@ -1,6 +1,14 @@
 {
   "all_paper_specific_dependencies_extracted": false,
   "complete_fundamental_to_paper_lean_proofs": 0,
+  "cross_doi_title_candidate_index_sha256": "76ea2ff7892973c21067d4d081aceac08d80bbec42674332e70b8f22c11485ea",
+  "cross_doi_title_family_evidence_counts": {
+    "cross_doi_normalized_title_groups": 166,
+    "records_in_cross_doi_title_groups": 337,
+    "records_in_verified_identical_pdf_byte_groups": 15,
+    "title_only_groups_remain_unresolved": 159,
+    "verified_identical_original_pdf_byte_groups": 7
+  },
   "duplicate_doi_family_count": 64,
   "duplicate_families_with_candidate_route_disagreement": 15,
   "duplicate_families_with_verified_identical_original_pdf_bytes": 22,
@@ -75,8 +83,8 @@
     "ROUTE_SOIL": 5268
   },
   "records_in_duplicate_doi_families": 129,
-  "register_gzip_sha256": "62173483278c472dd2d6ba9f1ae7eb55821d906aa465b6f7683d318e5847b248",
-  "register_uncompressed_sha256": "0317d2c0eaa9b4dc0e7076118e439eac5c98d81bb61bea51a8e2858d0e59fb56",
+  "register_gzip_sha256": "a90b439d0a62b4b92c89854c4d83715464064f8c7e11a8a78d3b9e7fbc50917b",
+  "register_uncompressed_sha256": "8ba9ecd3d4c5ca6c8f6b0633ddd6ed65268044219cccaf12648390ff7afe7800",
   "reusable_shared_dependency_node_count": 39,
   "route_node_count": 17,
   "routing_basis_counts": {

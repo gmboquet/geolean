@@ -1,0 +1,11 @@
+{
+  "candidate_index_sha256": "76ea2ff7892973c21067d4d081aceac08d80bbec42674332e70b8f22c11485ea",
+  "cross_doi_normalized_title_groups": 166,
+  "format": "geolean-cross-doi-title-summary/1",
+  "records_in_cross_doi_title_groups": 337,
+  "records_in_verified_identical_pdf_byte_groups": 15,
+  "source_register_sha256": "4ddaeead9ef986ea924c4413a48b9ef81f94000fead300c4e7cd5d21fe139fe9",
+  "title_only_groups_remain_unresolved": 159,
+  "unique_pdf_payloads_rehashed": 7,
+  "verified_identical_original_pdf_byte_groups": 7
+}

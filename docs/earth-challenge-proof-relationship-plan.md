@@ -94,6 +94,15 @@ Actual payload hashes establish 24 identical original-PDF byte groups across
 22 families; six of those families still have conflicting candidate routes.
 This permits reuse of the exact PDF review while leaving manuscript,
 supplement and scientific version equivalence unresolved.
+The [cross-DOI title queue](../provenance/earth-challenge/cross_doi_title_candidates.json)
+adds 166 normalized-title collision groups spanning 337 records. Seven groups
+contain 15 records linked by seven rehashed, identical original-PDF payloads;
+these share an exact document version despite differing DOI-family keys.
+The other 159 title-only groups remain unresolved, including serial papers
+whose metadata omit distinguishing subtitles. The per-source register retains
+the original DOI-family key, the candidate title fingerprint, any verified
+exact-PDF version hash and the evidence level separately. A title match alone
+never merges families or admits a proof.
 
 ## Proof graph
 

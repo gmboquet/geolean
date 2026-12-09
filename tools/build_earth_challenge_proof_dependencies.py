@@ -15,6 +15,8 @@ import functools
 import re
 from pathlib import Path
 
+from index_earth_challenge_cross_doi_titles import title_key
+
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / 'provenance/earth-challenge'
 DEFAULT_CORPUS = Path('/Volumes/KINGSTON/earth_challenge_experiments')
@@ -626,6 +628,49 @@ def main():
     source_rows = [json.loads(line) for line in source_raw.splitlines()]
     if len(source_rows) != 93975 or len({r['source_id'] for r in source_rows}) != len(source_rows):
         raise ValueError('Earth Challenge source inventory drift or duplicate IDs')
+    source_by_id = {row['source_id']: row for row in source_rows}
+    cross_title_raw = (OUT / 'cross_doi_title_candidates.json').read_bytes()
+    cross_title_index = json.loads(cross_title_raw)
+    cross_title_summary = json.loads(
+        (OUT / 'cross_doi_title_candidate_summary.json').read_bytes())
+    if (cross_title_index['source_register_sha256'] != digest(source_raw) or
+            cross_title_summary['source_register_sha256'] != digest(source_raw) or
+            cross_title_summary['candidate_index_sha256'] != digest(cross_title_raw)):
+        raise ValueError('cross-DOI title family candidates do not match source register')
+    cross_title_by_id = {}
+    exact_pdf_version_by_id = collections.defaultdict(set)
+    for group in cross_title_index['groups']:
+        ids = group['source_ids']
+        if (len(ids) < 2 or len(set(ids)) != len(ids) or
+                not set(ids) <= set(source_by_id) or
+                {source_by_id[source_id]['doi_family'] for source_id in ids} !=
+                    set(group['doi_family_keys']) or
+                len(group['doi_family_keys']) < 2):
+            raise ValueError('cross-DOI title candidate membership drift')
+        for source_id in ids:
+            key = title_key(source_by_id[source_id]['title'])
+            if (source_id in cross_title_by_id or not key or
+                    digest(key.encode()) != group['title_fingerprint_sha256']):
+                raise ValueError(f'{source_id}: cross-DOI title fingerprint drift')
+            cross_title_by_id[source_id] = group
+        for pdf_group in group['verified_identical_pdf_byte_groups']:
+            if (not pdf_group['same_document_version_verified'] or
+                    pdf_group['status'] != 'IDENTICAL_ORIGINAL_PDF_BYTES_VERIFIED' or
+                    len(pdf_group['source_ids']) < 2 or
+                    not set(pdf_group['source_ids']) <= set(ids) or
+                    len({source_by_id[source_id]['doi_family']
+                         for source_id in pdf_group['source_ids']}) < 2):
+                raise ValueError('cross-DOI exact-PDF group drift')
+            for source_id in pdf_group['source_ids']:
+                exact_pdf_version_by_id[source_id].add(
+                    pdf_group['original_pdf_sha256'])
+    if (len(cross_title_index['groups']) !=
+            cross_title_summary['cross_doi_normalized_title_groups'] or
+            len(cross_title_by_id) !=
+            cross_title_summary['records_in_cross_doi_title_groups'] or
+            len(exact_pdf_version_by_id) !=
+            cross_title_summary['records_in_verified_identical_pdf_byte_groups']):
+        raise ValueError('cross-DOI title candidate summary drift')
     text_lead_path = args.corpus_root / 'source_proof_text_leads.jsonl.gz'
     text_lead_raw = text_lead_path.read_bytes()
     text_lead_summary = json.loads((args.corpus_root /
@@ -658,7 +703,7 @@ def main():
     if (len(owner_fields) != len(owner_catalog['problems']) or
             set(owner_fields.values()) != set(FIELD_ROUTES)):
         raise ValueError('Earth Challenge owner-field route map drift')
-    by_id = {row['source_id']: row for row in source_rows}
+    by_id = source_by_id
     if not set(SOURCE_OVERRIDES) <= set(by_id):
         raise ValueError('source-checked route override absent from corpus')
     records = []
@@ -670,6 +715,8 @@ def main():
     source_checked_reuse = collections.Counter()
     for row in sorted(source_rows, key=lambda value: value['source_id']):
         source_id = row['source_id']
+        cross_title = cross_title_by_id.get(source_id)
+        exact_pdf_versions = sorted(exact_pdf_version_by_id.get(source_id, set()))
         text_lead = text_leads_by_id.get(source_id)
         method_lead = method_leads.get(source_id) if text_lead else None
         equation_lead = equation_leads.get(source_id) if text_lead else None
@@ -782,6 +829,29 @@ def main():
         record = {
             'source_id': source_id,
             'doi_family': row.get('doi_family'),
+            'cross_doi_title_candidate_fingerprint_sha256':
+                cross_title['title_fingerprint_sha256'] if cross_title else None,
+            'cross_doi_title_candidate_index_path':
+                'cross_doi_title_candidates.json' if cross_title else None,
+            'exact_original_pdf_document_version_sha256': exact_pdf_versions,
+            'paper_family_identity_evidence_status': (
+                'EXACT_ORIGINAL_PDF_DOCUMENT_VERSION_VERIFIED'
+                if exact_pdf_versions else
+                'CROSS_DOI_TITLE_MATCH_REVIEW_REQUIRED'
+                if cross_title else
+                'PAPER_PDF_DOI_TEXT_MATCH_RECORDED'
+                if row.get('canonical_doi_printed_in_pdf') is True else
+                'TITLE_KEY_ONLY_UNVERIFIED'
+                if row.get('doi_family', '').startswith('title:') else
+                'DOI_KEY_METADATA_ONLY'),
+            'paper_family_next_action': (
+                'RECONCILE_DOI_ALIAS_MANUSCRIPT_SUPPLEMENT_AND_CODE_VERSION'
+                if exact_pdf_versions else
+                'CHECK_ORIGINAL_TITLE_SUBTITLE_AUTHORS_AND_DOI_BEFORE_MERGE'
+                if cross_title else
+                'VERIFY_SOURCE_IDENTITY_AND_VERSION_WITH_ORIGINAL'
+                if row.get('doi_family', '').startswith('title:') else
+                None),
             'owner_problem_ids': row.get('owner_problem_ids', []),
             'record_origin': row['record_origin'],
             'screen_category': row['screen_category'],
@@ -934,6 +1004,14 @@ def main():
         'format': 'geolean-earth-challenge-proof-relationship-snapshot/1',
         'source_register_external_relative_path': 'geoscience_goal_register.jsonl',
         'source_register_sha256': digest(source_raw),
+        'cross_doi_title_candidate_index_sha256': digest(cross_title_raw),
+        'cross_doi_title_family_evidence_counts': {
+            key: cross_title_summary[key] for key in (
+                'cross_doi_normalized_title_groups',
+                'records_in_cross_doi_title_groups',
+                'verified_identical_original_pdf_byte_groups',
+                'records_in_verified_identical_pdf_byte_groups',
+                'title_only_groups_remain_unresolved')},
         'source_proof_text_lead_index_gzip_sha256': digest(text_lead_raw),
         'source_proof_text_lead_records': len(text_lead_rows),
         'source_method_page_candidate_index_sha256': method_lead_sha,

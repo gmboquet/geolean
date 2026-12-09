@@ -1030,7 +1030,7 @@
     "BALANCE_CHEMICAL_SPECIES": [
       {
         "path_in_external_corpus": "proof_evidence/shared/species_reaction_invariant.json",
-        "sha256": "59c986cb30f4c8607d93539557ea3036a5255d01e29faad6c9d72d817bda88e4",
+        "sha256": "2ae7ab0f978cc05f71ee2a0206fb80378c5ce9ceaf8aa6cb4fb46f106e230fed",
         "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
         "theorems": [
           "GeoLean.Continuum.SpeciesReactionInvariant.weighted_reaction_source_zero",
