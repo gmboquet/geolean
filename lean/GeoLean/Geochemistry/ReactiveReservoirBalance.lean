@@ -97,7 +97,7 @@ def carbonateInitialPct : List ℚ :=
 
 theorem printed_table_volume_closes :
     siliciclasticInitialPct.sum = 100 ∧ carbonateInitialPct.sum = 100 := by
-  decide
+  norm_num [siliciclasticInitialPct, carbonateInitialPct, List.sum_cons]
 
 /-- Charge per formula unit for Table 1's smectite sheet and the supplied
     interlayer cation. The hydroxyl groups contribute two further oxygen and
@@ -109,7 +109,7 @@ def smectiteCharge (interlayerCount interlayerValence : ℚ) : ℚ :=
     The charge test uses Na⁺ and Ca²⁺ valences at that same occupancy. -/
 theorem printed_calcium_smectite_charge :
     smectiteCharge 0.145 1 = -0.145 ∧ smectiteCharge 0.145 2 = 0 := by
-  decide
+  norm_num [smectiteCharge]
 
 end Xiao
 
