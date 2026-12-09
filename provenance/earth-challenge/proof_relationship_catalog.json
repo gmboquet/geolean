@@ -1000,6 +1000,17 @@
     "INPUT_BIOLOGICAL_MECHANISM"
   ],
   "shared_conditional_proof_evidence": {
+    "APPROX_ELASTIC_WAVES": [
+      {
+        "path_in_external_corpus": "proof_evidence/shared/isotropic_elastic_displacement.json",
+        "sha256": "3d7175258ed78d78b9e0b9119154a3820df37483e43cf73c79f5599c785869f3",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Physics.IsotropicElasticDisplacement.isotropic_stress_divergence_identity",
+          "GeoLean.Physics.IsotropicElasticDisplacement.displacement_wave_equation_of_momentum"
+        ]
+      }
+    ],
     "BALANCE_CHEMICAL_SPECIES": [
       {
         "path_in_external_corpus": "proof_evidence/shared/species_reaction_invariant.json",
