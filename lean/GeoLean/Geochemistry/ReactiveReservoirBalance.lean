@@ -39,9 +39,12 @@ theorem global_component_balance (mesh : Mesh Cell Edge) (weight : Species → �
     (fun c => localBalance c i)
   have reactionCancels :
       (∑ i, weight i * (∑ c, ∑ j, stoich j i * rate c j)) = 0 := by
-    simp_rw [mul_sum]
-    rw [sum_comm]
-    exact sum_eq_zero fun c _ => weighted_reaction_source_zero weight stoich (rate c) conserved
+    calc
+      _ = ∑ i, ∑ c, weight i * (∑ j, stoich j i * rate c j) :=
+        sum_congr rfl fun _ _ => mul_sum _ _ _
+      _ = ∑ c, ∑ i, weight i * (∑ j, stoich j i * rate c j) := sum_comm
+      _ = 0 := sum_eq_zero fun c _ =>
+        weighted_reaction_source_zero weight stoich (rate c) conserved
   calc
     _ = (∑ i, weight i * (∑ c, before c i)) +
         ∑ i, duration * (weight i * (∑ c, ∑ j, stoich j i * rate c j) +
