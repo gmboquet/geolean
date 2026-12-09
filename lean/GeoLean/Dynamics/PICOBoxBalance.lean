@@ -4,8 +4,10 @@ import Mathlib.Tactic
 # PICO ocean-box conservation and approximation identities
 
 Reese et al., The Cryosphere 12 (2018), DOI 10.5194/tc-12-1969-2018,
-physical PDF pp. 3–5, 13–14. Equations (1)–(4), (10), and
-Appendix (A1)–(A13) with Appendix B's idealized ring geometry.
+physical PDF pp. 3–5, 13–14. Conditional consequences of main-text
+equations (1)–(13), Appendix (A1)–(A13), and Appendix B's idealized
+ring geometry. The source's constitutive and discretization rules are
+explicit premises, not consequences of field conservation alone.
 
 These are exact algebraic consequences of the paper's declared box transports,
 interface-flux conditions and linearized equation of state. They expose the
@@ -427,6 +429,187 @@ theorem appendix_B_equal_half_circle_ring_area
   field_simp
   ring
 
+/-- Lower and upper edges of main-text Eq. (11), for a shelf with `n`
+boxes and box index `k` counted from the grounding line. -/
+noncomputable def equation11Lower (n k : ℝ) : ℝ :=
+  1 - Real.sqrt ((n - k + 1) / n)
+
+noncomputable def equation11Upper (n k : ℝ) : ℝ :=
+  1 - Real.sqrt ((n - k) / n)
+
+/-- A valid Eq. (11) box interval lies inside the relative-distance
+domain and has its endpoints in the printed order. -/
+theorem equation_11_box_interval_ordered
+    (n k : ℝ) (hn : 0 < n) (hkmin : 1 ≤ k) (hkmax : k ≤ n) :
+    0 ≤ equation11Lower n k ∧
+      equation11Lower n k ≤ equation11Upper n k ∧
+      equation11Upper n k ≤ 1 := by
+  unfold equation11Lower equation11Upper
+  have hlow_nonneg : 0 ≤ (n - k) / n := by
+    apply div_nonneg
+    · linarith
+    · exact le_of_lt hn
+  have hhigh_nonneg : 0 ≤ (n - k + 1) / n := by
+    apply div_nonneg
+    · linarith
+    · exact le_of_lt hn
+  have hhigh_le_one : (n - k + 1) / n ≤ 1 := by
+    apply (div_le_iff₀ hn).2
+    linarith
+  have hlow_le_high : (n - k) / n ≤ (n - k + 1) / n := by
+    apply (div_le_div_iff₀ hn hn).2
+    nlinarith [sq_pos_of_pos hn]
+  have hroot_le_one := Real.sqrt_le_sqrt hhigh_le_one
+  have hroot_order := Real.sqrt_le_sqrt hlow_le_high
+  have hroot_nonneg := Real.sqrt_nonneg ((n - k) / n)
+  simp only [Real.sqrt_one] at hroot_le_one
+  constructor
+  · linarith
+  constructor
+  · linarith
+  · linarith
+
+/-- Adjacent Eq. (11) intervals share their algebraic boundary. -/
+theorem equation_11_adjacent_box_edges (n k : ℝ) :
+    equation11Upper n k = equation11Lower n (k + 1) := by
+  unfold equation11Upper equation11Lower
+  congr 1
+  congr 1
+  ring
+
+/-- Main-text Eq. (6) follows from equal interface heat fluxes after
+identifying density ratio `ν=ρᵢ/ρw` and latent scale `λ=L/cp`.
+The equality of fluxes is a physical boundary condition, not a theorem
+deduced from the bulk conservation equations. -/
+theorem equation_6_from_interface_heat_flux
+    (rhoWater rhoIce heatCapacity latentHeat nu lambda heatExchange
+      boundaryTemperature waterTemperature melt : ℝ)
+    (hwater : rhoWater ≠ 0) (hcapacity : heatCapacity ≠ 0)
+    (hratio : rhoIce = nu * rhoWater)
+    (hlatent : latentHeat = lambda * heatCapacity)
+    (hflux : rhoWater * heatCapacity * heatExchange *
+      (boundaryTemperature - waterTemperature) =
+      -rhoIce * latentHeat * melt) :
+    heatExchange * (boundaryTemperature - waterTemperature) =
+      -nu * lambda * melt := by
+  rw [hratio, hlatent] at hflux
+  have hfactor : rhoWater * heatCapacity *
+      (heatExchange * (boundaryTemperature - waterTemperature) +
+        nu * lambda * melt) = 0 := by
+    nlinarith [hflux]
+  have hnonzero : rhoWater * heatCapacity ≠ 0 := mul_ne_zero hwater hcapacity
+  have hsum := (mul_eq_zero.mp hfactor).resolve_left hnonzero
+  linarith
+
+/-- Main-text Eq. (7) follows analogously from equality of interface salt
+fluxes under the stated ice-to-water density ratio. -/
+theorem equation_7_from_interface_salt_flux
+    (rhoWater rhoIce nu saltExchange boundarySalinity waterSalinity melt : ℝ)
+    (hwater : rhoWater ≠ 0)
+    (hratio : rhoIce = nu * rhoWater)
+    (hflux : rhoWater * saltExchange *
+      (boundarySalinity - waterSalinity) =
+      -rhoIce * boundarySalinity * melt) :
+    saltExchange * (boundarySalinity - waterSalinity) =
+      -nu * boundarySalinity * melt := by
+  rw [hratio] at hflux
+  have hfactor : rhoWater *
+      (saltExchange * (boundarySalinity - waterSalinity) +
+        nu * boundarySalinity * melt) = 0 := by
+    nlinarith [hflux]
+  have hsum := (mul_eq_zero.mp hfactor).resolve_left hwater
+  linarith
+
+/-- Main-text Eq. (8) is an algebraic consequence of the effective heat
+flux law and the *additional* approximation that the freezing relation (5)
+uses ambient rather than boundary-layer salinity. -/
+theorem equation_8_simplified_melt_from_heat_flux
+    (effectiveExchange latentScale freezingSlope freezingIntercept
+      pressureCoefficient pressure ambientSalinity boundaryTemperature
+      waterTemperature melt : ℝ)
+    (hlatent : latentScale ≠ 0)
+    (hfreeze : boundaryTemperature =
+      freezingSlope * ambientSalinity + freezingIntercept -
+        pressureCoefficient * pressure)
+    (hflux : effectiveExchange *
+      (boundaryTemperature - waterTemperature) =
+      -latentScale * melt) :
+    melt = -effectiveExchange / latentScale *
+      (freezingSlope * ambientSalinity + freezingIntercept -
+        pressureCoefficient * pressure - waterTemperature) := by
+  rw [hfreeze] at hflux
+  field_simp [hlatent]
+  nlinarith [hflux]
+
+/-- Main-text Eq. (13) is Eq. (8) evaluated at each ice-grid cell.
+The pressure, salinity and temperature fields may vary over the shelf;
+the local effective interface-flux premise is kept explicit. -/
+theorem equation_13_pointwise_melt_from_flux
+    {Grid : Type*} (salinity pressure temperature melt : Grid → ℝ)
+    (effectiveExchange latentScale freezingSlope freezingIntercept
+      pressureCoefficient : ℝ)
+    (hlatent : latentScale ≠ 0)
+    (hflux : ∀ point : Grid,
+      effectiveExchange *
+        (freezingSlope * salinity point + freezingIntercept -
+          pressureCoefficient * pressure point - temperature point) =
+      -latentScale * melt point)
+    (point : Grid) :
+    melt point = -effectiveExchange / latentScale *
+      (freezingSlope * salinity point + freezingIntercept -
+        pressureCoefficient * pressure point - temperature point) := by
+  exact equation_8_simplified_melt_from_heat_flux
+    effectiveExchange latentScale freezingSlope freezingIntercept
+    pressureCoefficient (pressure point) (salinity point)
+    (freezingSlope * salinity point + freezingIntercept -
+      pressureCoefficient * pressure point) (temperature point)
+    (melt point) hlatent rfl (hflux point)
+
+/-- The finite-cell interpretation of the spatial box average in Eq. (12).
+The source's weighting and handling of empty boxes remain external choices. -/
+noncomputable def equation12BoxMean {Grid : Type*}
+    (cells : Finset Grid) (value : Grid → ℝ) : ℝ :=
+  (∑ point ∈ cells, value point) / cells.card
+
+/-- Eq. (12) preserves a constant temperature or salinity field on a
+nonempty box, a basic consistency condition for any discretization. -/
+theorem equation_12_constant_box_mean
+    {Grid : Type*} (cells : Finset Grid) (constant : ℝ)
+    (hne : cells.Nonempty) :
+    equation12BoxMean cells (fun _ => constant) = constant := by
+  have hcard : (cells.card : ℝ) ≠ 0 := by
+    exact_mod_cast Finset.card_ne_zero.mpr hne
+  simp [equation12BoxMean, Finset.sum_const, nsmul_eq_mul, hcard]
+
+/-- The continuous expression *before* rounding in Eq. (9) lies between
+one and the configured maximum when shelf and domain distances are valid.
+The paper does not specify a tie-breaking convention for its `rd` operator. -/
+theorem equation_9_pre_round_box_count_bounds
+    (shelfMaxDistance domainMaxDistance maximumBoxes : ℝ)
+    (hshelf : 0 ≤ shelfMaxDistance)
+    (hdomain : 0 < domainMaxDistance)
+    (hwithin : shelfMaxDistance ≤ domainMaxDistance)
+    (hboxes : 1 ≤ maximumBoxes) :
+    1 ≤ 1 + Real.sqrt (shelfMaxDistance / domainMaxDistance) *
+      (maximumBoxes - 1) ∧
+    1 + Real.sqrt (shelfMaxDistance / domainMaxDistance) *
+      (maximumBoxes - 1) ≤ maximumBoxes := by
+  have hratio_nonneg : 0 ≤ shelfMaxDistance / domainMaxDistance :=
+    div_nonneg hshelf (le_of_lt hdomain)
+  have hratio_le_one : shelfMaxDistance / domainMaxDistance ≤ 1 := by
+    apply (div_le_iff₀ hdomain).2
+    simpa using hwithin
+  have hroot_nonneg := Real.sqrt_nonneg (shelfMaxDistance / domainMaxDistance)
+  have hroot_le_one := Real.sqrt_le_sqrt hratio_le_one
+  simp only [Real.sqrt_one] at hroot_le_one
+  constructor
+  · nlinarith
+  · have hproduct : 0 ≤
+        (maximumBoxes - 1) *
+          (1 - Real.sqrt (shelfMaxDistance / domainMaxDistance)) := by
+      exact mul_nonneg (by linarith) (by linarith)
+    nlinarith
+
 #print axioms overturning_from_linear_equation_of_state
 #print axioms positive_overturning_from_density_contrast
 #print axioms steady_heat_balance_residual
@@ -451,5 +634,13 @@ theorem appendix_B_equal_half_circle_ring_area
 #print axioms equation_10_relative_distance_in_unit_interval
 #print axioms appendix_B_radius_square
 #print axioms appendix_B_equal_half_circle_ring_area
+#print axioms equation_11_box_interval_ordered
+#print axioms equation_11_adjacent_box_edges
+#print axioms equation_6_from_interface_heat_flux
+#print axioms equation_7_from_interface_salt_flux
+#print axioms equation_8_simplified_melt_from_heat_flux
+#print axioms equation_13_pointwise_melt_from_flux
+#print axioms equation_12_constant_box_mean
+#print axioms equation_9_pre_round_box_count_bounds
 
 end GeoLean.Dynamics.PICOBoxBalance
