@@ -37,6 +37,7 @@ import GeoLean.Continuum.TimeDependentBoxBalance
 import GeoLean.Numerics.ContinuousToNumericalResidual
 import GeoLean.Numerics.TimeDependentBoxResidual
 import GeoLean.Physics.LinearElasticWave
+import GeoLean.Dynamics.OpenSWPCFieldToBox
 import GeoLean.Hydrogeology.DarcyTravel
 import GeoLean.Hydrogeology.TheisSource
 import GeoLean.Structural.Orientation

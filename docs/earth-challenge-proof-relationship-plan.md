@@ -14,6 +14,10 @@ previously reviewed Earth Challenge records and 90,777 newer metadata
 candidates. Of the latter, 13,461 have a PDF with title and structure checked.
 Only 10 sources currently have a source-bound partial theory receipt. Their
 original PDFs have SHA-256 values rechecked when the graph is regenerated.
+One additive OpenSWPC receipt binds its printed page-3 Eq. (1) to a new
+three-dimensional fixed-box momentum theorem; the primary receipt remains
+unchanged in the external corpus. Its viscoelastic Eqs. (2)–(6), temporal
+regularity, solver and numerical validation remain open.
 There are **zero** verified complete proofs from fundamental physics to a paper's
 theory. The per-paper [route register](../provenance/earth-challenge/paper_routes.jsonl.gz)
 distinguishes 10 source-checked partial routes, 90,767 topic-label candidate
