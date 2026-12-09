@@ -51,6 +51,29 @@ theorem polarDirection_unit (i : Fin 12) :
     ‖polarDirection i‖ = 1 := by
   exact Complex.norm_exp_ofReal_mul_I (monthAngle i)
 
+/-- Source Eq. (1) and Eq. (4) use real cosine and sine components.
+This bridges the complex-vector implementation to the printed coordinates. -/
+theorem resultant_components (monthly : Fin 12 → ℝ) :
+    (resultant monthly polarDirection).re =
+        ∑ i, monthly i * Real.cos (monthAngle i) ∧
+      (resultant monthly polarDirection).im =
+        ∑ i, monthly i * Real.sin (monthAngle i) := by
+  constructor
+  · simp [resultant, polarDirection]
+  · simp [resultant, polarDirection]
+
+/-- The `1/12` in litterfall Eq. (1) produces precisely the source's
+mean-vector coordinates. -/
+theorem litterfall_mean_components (monthly : Fin 12 → ℝ) :
+    ((1 / 12 : ℝ) • resultant monthly polarDirection).re =
+        (∑ i, monthly i * Real.cos (monthAngle i)) / 12 ∧
+      ((1 / 12 : ℝ) • resultant monthly polarDirection).im =
+        (∑ i, monthly i * Real.sin (monthAngle i)) / 12 := by
+  obtain ⟨hre, him⟩ := resultant_components monthly
+  constructor
+  · simp [hre, div_eq_mul_inv, mul_comm]
+  · simp [him, div_eq_mul_inv, mul_comm]
+
 theorem resultant_norm_le_total
     (monthly : Fin 12 → ℝ) (direction : Fin 12 → ℂ)
     (monthlyNonnegative : ∀ i, 0 ≤ monthly i)
@@ -118,6 +141,8 @@ theorem rainfall_sum_index_in_unit_interval
 #print axioms meanIndex_eq_index
 #print axioms polarDirection_unit
 #print axioms polarDirection_eq_cos_sin
+#print axioms resultant_components
+#print axioms litterfall_mean_components
 #print axioms litterfall_mean_index_in_unit_interval
 #print axioms rainfall_sum_index_in_unit_interval
 
