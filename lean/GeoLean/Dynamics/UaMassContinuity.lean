@@ -9,7 +9,9 @@ derives its Eq. (1.16) from local continuity Eq. (1.13), kinematic surface
 conditions (1.14)–(1.15), and the moving-boundary flux derivative. The
 theorem below checks the algebra of that derivation pointwise. Its premises
 state the vertical integration of the local field equation and the Leibniz
-rule for moving upper/lower surfaces. Those analytic steps and the underlying
+rule for moving upper/lower surfaces. The scalar `rho` and `densityRate`
+describe values uniform through the vertical column at the point considered;
+horizontal variation is permitted. Those analytic steps and the underlying
 LARMIP-2 Úa configuration remain separate proof obligations.
 -/
 
