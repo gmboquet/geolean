@@ -30,7 +30,7 @@ theorem pooling_can_reverse_gas_water_trend :
       gas 0 < gas 1 ∧ water 0 < water 1 ∧
       gas 2 < gas 3 ∧ water 2 < water 3 ∧ pooledCrossProduct gas water < 0 := by
   refine ⟨![1, 2, 8, 9], ![8, 9, 1, 2], ?_⟩
-  norm_num [pooledCrossProduct, Fin.sum_univ_succ]
+  norm_num [pooledCrossProduct, Fin.sum_univ_succ] <;> decide
 
 /-- The confusion matrices in the core-structure study use counts by
 true and assigned class. Overall accuracy averages class recalls with
@@ -142,7 +142,6 @@ theorem printed_bulk_formula_is_shear {young poisson lame shear : ℝ}
       (printed = hydrostaticBulk ↔ poisson = 1/8) := by
   dsimp only
   have printedDenominator : 0 < 2 * (1 + poisson) := by linarith
-  have bulkDenominator : 0 < 3 * (1 - 2 * poisson) := by linarith
   have shearLaw : young = 2 * (1 + poisson) * shear := by
     linear_combination axialStress + zeroLateralStress
   have bulkLaw : young = 3 * (1 - 2 * poisson) * (lame + 2 * shear / 3) := by
@@ -170,14 +169,14 @@ theorem printed_bulk_formula_is_shear {young poisson lame shear : ℝ}
 /-- On the same binary 3D segmentation support, the Dice coefficient in
 the reported attention U-Net loss equals 2 IoU / (1 + IoU). -/
 theorem dice_from_intersection_over_union {overlap predicted truth : ℝ}
-    (overlapNonnegative : 0 ≤ overlap) (overlapBound : overlap ≤ predicted)
-    (truthNonnegative : 0 ≤ truth) (positiveUnion : 0 < predicted + truth - overlap) :
+    (overlapNonnegative : 0 ≤ overlap) (positiveUnion : 0 < predicted + truth - overlap) :
     let iou := overlap / (predicted + truth - overlap)
     2 * overlap / (predicted + truth) = 2 * iou / (1 + iou) := by
   dsimp only
   have positiveSum : 0 < predicted + truth := by linarith
   have positiveFactor : 0 < 1 + overlap / (predicted + truth - overlap) :=
     add_pos_of_pos_of_nonneg (by norm_num) (div_nonneg overlapNonnegative positiveUnion.le)
-  field_simp [positiveSum.ne', positiveFactor.ne', positiveUnion.ne'] <;> ring
+  field_simp [positiveSum.ne', positiveFactor.ne', positiveUnion.ne']
+  ring
 
 end GeoLean.Statistics.XiaoLearningChecks
