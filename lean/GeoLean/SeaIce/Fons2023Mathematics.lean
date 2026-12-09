@@ -143,6 +143,22 @@ noncomputable def waveform
     (responseConvolution (responseConvolution pulse roughness) heightDensity)
     snowScattering
 
+/-- Eq. (4) from the stated serial radar-stage coupling. Each stage's
+impulse response is a physical input; associating four stages as written
+does not infer their kernel shapes from Maxwell's equations. -/
+theorem equation_4_from_serial_response_coupling
+    (pulse roughness heightDensity snowScattering : ℝ → ℝ)
+    (firstStage secondStage measuredWaveform : ℝ → ℝ)
+    (firstCoupling : firstStage = responseConvolution pulse roughness)
+    (secondCoupling : secondStage =
+      responseConvolution firstStage heightDensity)
+    (snowCoupling : measuredWaveform =
+      responseConvolution secondStage snowScattering) :
+    measuredWaveform = waveform pulse roughness heightDensity
+      snowScattering := by
+  rw [snowCoupling, secondCoupling, firstCoupling]
+  rfl
+
 /-- The declared Eq. (4) model has zero return when its snow-scattering
 response is zero. This is a consistency theorem, not a scattering derivation. -/
 theorem equation_4_zero_scattering_response
@@ -601,6 +617,7 @@ theorem equation_8_printed_fractional_volume_uncertainty
 #print axioms equation_2_snow_freeboard_from_force_balance
 #print axioms equation_3_zero_ice_freeboard
 #print axioms equation_4_zero_scattering_response
+#print axioms equation_4_from_serial_response_coupling
 #print axioms equation_4_linear_incident_response
 #print axioms equations_5_6_corrected_elevation
 #print axioms seasonal_density_interpolation_endpoints
