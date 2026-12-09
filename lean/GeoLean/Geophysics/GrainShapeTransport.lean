@@ -338,6 +338,46 @@ theorem no_lift_shields_from_conventional
   unfold noLiftShields conventionalShields
   field_simp
 
+/-- With the source's no-lift approximation, stationary Eq. (7) determines
+the conventional critical Shields number from drag and contact friction.
+This is the force-law step behind the threshold scaling in Eqs. (4), (12),
+and (13), rather than merely a change of fitted parameters. -/
+theorem critical_shields_from_no_lift_balance
+    (dragCoefficient friction stress solidDensity fluidDensity gravity
+      diameter angle : ℝ)
+    (hdrag : dragCoefficient ≠ 0)
+    (hdensity : solidDensity - fluidDensity ≠ 0)
+    (hgravity : gravity ≠ 0) (hdiameter : diameter ≠ 0)
+    (hbalance :
+      3 * dragCoefficient * stress =
+        4 * (solidDensity - fluidDensity) * gravity * diameter *
+          Real.cos angle * (friction - Real.tan angle)) :
+    conventionalShields stress solidDensity fluidDensity gravity diameter =
+      4 * Real.cos angle * (friction - Real.tan angle) /
+        (3 * dragCoefficient) := by
+  unfold conventionalShields
+  field_simp
+  nlinarith [hbalance]
+
+/-- Comparing the no-lift stationary threshold for an arbitrary grain with
+the reference sphere gives the paper's `μ*/C*` scaling. Both threshold
+formulae must refer to the same bed angle and equivalent-diameter regime. -/
+theorem no_lift_reference_threshold_scaling
+    (drag dragSphere friction frictionSphere angle critical criticalSphere : ℝ)
+    (hdrag : drag ≠ 0) (hdragSphere : dragSphere ≠ 0)
+    (hfrictionSphere : frictionSphere - Real.tan angle ≠ 0)
+    (hcritical : critical =
+      4 * Real.cos angle * (friction - Real.tan angle) / (3 * drag))
+    (hreference : criticalSphere =
+      4 * Real.cos angle * (frictionSphere - Real.tan angle) /
+        (3 * dragSphere)) :
+    critical =
+      (normalizedFriction friction frictionSphere angle /
+        normalizedDrag drag dragSphere) * criticalSphere := by
+  rw [hcritical, hreference]
+  unfold normalizedFriction normalizedDrag
+  field_simp
+
 /-- Eqs. (5)–(7) composed: stationarity plus Newton's law, the stated
 drag/lift/contact closures, spherical area and volume, and the shear-velocity
 relation yield a complete Shields number of one at threshold. -/
@@ -470,6 +510,8 @@ theorem settling_correlation_inversion (logBase W D : ℝ)
 #print axioms lift_omission_relative
 #print axioms lift_omission_error_bound
 #print axioms no_lift_shields_from_conventional
+#print axioms critical_shields_from_no_lift_balance
+#print axioms no_lift_reference_threshold_scaling
 #print axioms complete_shields_from_stationary_newton
 #print axioms settling_drag_from_terminal_balance
 #print axioms settling_correlation_inversion
