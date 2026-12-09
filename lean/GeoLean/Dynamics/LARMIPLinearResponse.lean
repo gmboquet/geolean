@@ -140,11 +140,21 @@ theorem recover_response_from_switch_on
   rw [switchOnDerivative.deriv]
   field_simp [forcingNonzero]
 
+/-- Eqs. (1)–(4) do not determine a numerical response kernel from a
+switch-on forcing alone: two continuous kernels yield different one-year
+outputs under the same unit forcing. A simulator or observed response is a
+separate scientific input. -/
+theorem response_kernel_not_identified_by_forcing :
+    switchOnResponse 1 (fun _ => 0) 1 ≠
+      switchOnResponse 1 (fun _ => 1) 1 := by
+  simp [switch_on_equals_integrated_response]
+
 #print axioms switch_on_equals_integrated_response
 #print axioms recover_response_from_switch_on
 #print axioms melt_from_global_eq_product
 #print axioms melt_from_global_add
 #print axioms sea_level_from_global_factorization
 #print axioms discrete_sea_level_from_linear_causal_ice_response
+#print axioms response_kernel_not_identified_by_forcing
 
 end GeoLean.Dynamics.LARMIPLinearResponse
