@@ -395,6 +395,30 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def verified_pdf_hashes(corpus_root, source_id, payload_cache):
+    """Return original PDF payload hashes only after checking their bytes."""
+    assets_path = corpus_root / 'references' / source_id / 'assets.json'
+    if not assets_path.is_file():
+        return set()
+    hashes = set()
+    for asset in json.loads(assets_path.read_bytes()):
+        if (asset.get('status') != 'VERIFIED_PORTABLE' or
+                not asset.get('original_path', '').lower().endswith('.pdf')):
+            continue
+        expected = asset.get('sha256')
+        payload_path = asset.get('payload_path')
+        if (not isinstance(expected, str) or len(expected) != 64 or
+                payload_path != f'payloads/sha256/{expected[:2]}/{expected}'):
+            raise ValueError(f'{source_id}: invalid original PDF payload pointer')
+        if expected not in payload_cache:
+            path = corpus_root / payload_path
+            payload_cache[expected] = path.is_file() and digest(path.read_bytes()) == expected
+        if not payload_cache[expected]:
+            raise ValueError(f'{source_id}: original PDF payload hash drift: {expected}')
+        hashes.add(expected)
+    return hashes
+
+
 def encoded(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True,
                        separators=(',', ':')) + '\n').encode()
@@ -655,9 +679,20 @@ def main():
         if record['doi_family']:
             family_members[record['doi_family']].append(record)
     duplicate_families = []
+    payload_cache = {}
     for family_id, members in sorted(family_members.items()):
         if len(members) < 2:
             continue
+        pdf_groups = collections.defaultdict(list)
+        for member in members:
+            for pdf_hash in verified_pdf_hashes(args.corpus_root,
+                                                member['source_id'], payload_cache):
+                pdf_groups[pdf_hash].append(member['source_id'])
+        identical_pdf_groups = [
+            {'sha256': pdf_hash, 'source_ids': sorted(source_ids)}
+            for pdf_hash, source_ids in sorted(pdf_groups.items())
+            if len(source_ids) >= 2
+        ]
         duplicate_families.append({
             'doi_family': family_id,
             'source_ids': [member['source_id'] for member in members],
@@ -665,6 +700,7 @@ def main():
                 member['source_id']: member['route_ids'] for member in members},
             'route_sets_disagree': len({tuple(member['route_ids'])
                                         for member in members}) > 1,
+            'verified_identical_original_pdf_groups': identical_pdf_groups,
             'same_paper_version_verified': False,
         })
     buffer = io.BytesIO()
@@ -704,8 +740,19 @@ def main():
                                                  for f in duplicate_families),
         'duplicate_families_with_candidate_route_disagreement':
             sum(f['route_sets_disagree'] for f in duplicate_families),
+        'duplicate_families_with_verified_identical_original_pdf_bytes':
+            sum(bool(f['verified_identical_original_pdf_groups'])
+                for f in duplicate_families),
+        'verified_identical_original_pdf_byte_groups':
+            sum(len(f['verified_identical_original_pdf_groups'])
+                for f in duplicate_families),
         'route_node_count': sum(node['kind'] == 'paper_route' for node in NODES.values()),
         'shared_dependency_node_count': sum(node['kind'] != 'paper_route' for node in NODES.values()),
+        'reusable_shared_dependency_node_count': sum(
+            node['kind'] not in ('paper_route', 'paper_assumption')
+            for node in NODES.values()),
+        'paper_assumption_type_count': sum(
+            node['kind'] == 'paper_assumption' for node in NODES.values()),
         'generated_lean_catalog_sha256': digest(generated_lean_catalog()),
         'routing_basis_counts': dict(sorted(routing.items())),
         'screen_category_counts': dict(sorted(status.items())),
