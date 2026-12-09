@@ -101,7 +101,7 @@
     "VISUALLY_SCREENED_BACKGROUND_OR_RESULTS_PAGE_ONLY": 3,
     "VISUALLY_SCREENED_METHOD_PAGE_ONLY": 8
   },
-  "shared_conditional_proof_evidence_receipts": 3,
+  "shared_conditional_proof_evidence_receipts": 4,
   "shared_dependency_node_count": 49,
   "source_checked_original_pdfs_sha256_verified": 10,
   "source_checked_partial_route_reuse_count_by_node": {
