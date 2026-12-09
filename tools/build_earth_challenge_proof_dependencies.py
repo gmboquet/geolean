@@ -433,6 +433,8 @@ SOURCE_PROOF_ADDENDA = {
 }
 
 SHARED_PROOF_RECEIPTS = {
+    'BALANCE_ENERGY_ENTROPY': [
+        'proof_evidence/shared/spatial_entropy_balance.json'],
     'BALANCE_CHARGE': [
         'proof_evidence/shared/maxwell_continuum_charge.json'],
     'BALANCE_CHEMICAL_SPECIES': [

@@ -1037,6 +1037,17 @@
           "GeoLean.Continuum.SpeciesReactionInvariant.weighted_local_species_balance"
         ]
       }
+    ],
+    "BALANCE_ENERGY_ENTROPY": [
+      {
+        "path_in_external_corpus": "proof_evidence/shared/spatial_entropy_balance.json",
+        "sha256": "9825fca565ebaca3eee06b89bf12140557c3711bde75770f95c878a211f883f3",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Continuum.SpatialEntropyBalance.entropy_ledger_with_production",
+          "GeoLean.Continuum.SpatialEntropyBalance.entropy_inequality_of_nonnegative_production"
+        ]
+      }
     ]
   },
   "source_checked_partial_route_overrides": {

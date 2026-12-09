@@ -160,6 +160,9 @@ addendum and Lean output in its external reference package.
 The 3-D Maxwell charge-continuity and fixed-box proof has a shared receipt at
 `proof_evidence/shared/maxwell_continuum_charge.json`; it does not bind any
 paper's electromagnetic material law or boundary conditions.
+The spatial entropy ledger and inequality have a shared receipt at
+`proof_evidence/shared/spatial_entropy_balance.json`; they retain the
+material production and flux closure as source-specific obligations.
 
 ## Paper-by-paper work order
 
