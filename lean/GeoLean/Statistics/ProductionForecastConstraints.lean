@@ -58,6 +58,34 @@ theorem cumulative_within_supply {initial terminal : Inventory}
   obtain ⟨nonnegative, _, balance⟩ := trajectory_conserves trace initialStock
   linarith
 
+/-- Normalize the first of two observations using the population mean and
+    variance computed from both records. -/
+noncomputable def fullTraceFirstZScore (past future : ℝ) : ℝ :=
+  let mean := (past + future) / 2
+  (past - mean) / Real.sqrt (((past - mean)^2 + (future - mean)^2) / 2)
+
+/-- A changed future observation can change a standardized input available
+    at forecast issue time even with an identical observed prefix. This
+    applies to Eq. (9) when the scaler is fitted before the temporal split. -/
+theorem full_trace_zscore_uses_future (past difference : ℝ) (positive : 0 < difference) :
+    fullTraceFirstZScore past (past + difference) = -1 ∧
+      fullTraceFirstZScore past (past - difference) = 1 := by
+  have scaled (future : ℝ) :
+      fullTraceFirstZScore past future =
+        -((future - past) / 2) / |(future - past) / 2| := by
+    have center : past - (past + future) / 2 = -((future - past) / 2) := by ring
+    have variance :
+        ((past - (past + future) / 2)^2 + (future - (past + future) / 2)^2) / 2 =
+          ((future - past) / 2)^2 := by ring
+    dsimp only [fullTraceFirstZScore]
+    rw [variance, Real.sqrt_sq_eq_abs, center]
+  have halfPositive : 0 < difference / 2 := by positivity
+  have above : (past + difference - past) / 2 = difference / 2 := by ring
+  have below : (past - difference - past) / 2 = -(difference / 2) := by ring
+  constructor
+  · rw [scaled, above, abs_of_pos halfPositive, neg_div, div_self halfPositive.ne']
+  · rw [scaled, below, neg_neg, abs_neg, abs_of_pos halfPositive, div_self halfPositive.ne']
+
 section Attention
 
 variable {Index : Type*} [Fintype Index]
@@ -109,6 +137,7 @@ end Attention
 
 #print axioms trajectory_conserves
 #print axioms cumulative_within_supply
+#print axioms full_trace_zscore_uses_future
 #print axioms attention_weight_pos
 #print axioms attention_weights_sum_one
 #print axioms attention_context_bounds
