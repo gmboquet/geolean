@@ -185,11 +185,54 @@ theorem vertical_momentum_reduction_error_bound
     _ ≤ epsilon ^ 2 * bound :=
       mul_le_mul_of_nonneg_right hdeltaSquare boundNonnegative
 
+/-- Composed proof from the 3-D vertical momentum field balance to a bound
+on the reduced SSA vertical equation. It still requires the source's
+coordinate/stress derivative scalings and a model-specific gradient bound. -/
+theorem vertical_reduction_error_bound_from_field_balance
+    (delta epsilon horizontalLength rho gravity stressScale
+      physicalShearGradientX physicalShearGradientY
+      physicalVerticalStressGradient scaledShearGradientX
+      scaledShearGradientY scaledVerticalStressGradient cosineTilt bound : ℝ)
+    (deltaPositive : 0 < delta)
+    (epsilonNonnegative : 0 ≤ epsilon)
+    (deltaSmall : delta ≤ epsilon)
+    (lengthPositive : 0 < horizontalLength)
+    (rhoPositive : 0 < rho)
+    (gravityPositive : 0 < gravity)
+    (stressScaleLaw : stressScale = rho * gravity * delta * horizontalLength)
+    (physicalVerticalMomentum :
+      physicalShearGradientX + physicalShearGradientY +
+        physicalVerticalStressGradient = rho * gravity * cosineTilt)
+    (scaleX : physicalShearGradientX * horizontalLength =
+      stressScale * delta * scaledShearGradientX)
+    (scaleY : physicalShearGradientY * horizontalLength =
+      stressScale * delta * scaledShearGradientY)
+    (scaleZ : physicalVerticalStressGradient * delta * horizontalLength =
+      stressScale * scaledVerticalStressGradient)
+    (gradientBound :
+      |scaledShearGradientX + scaledShearGradientY| ≤ bound)
+    (boundNonnegative : 0 ≤ bound) :
+    |scaledVerticalStressGradient - cosineTilt| ≤
+      epsilon ^ 2 * bound := by
+  have hscaled := scaled_vertical_momentum_from_field_balance
+    delta horizontalLength rho gravity stressScale
+    physicalShearGradientX physicalShearGradientY
+    physicalVerticalStressGradient scaledShearGradientX
+    scaledShearGradientY scaledVerticalStressGradient cosineTilt
+    deltaPositive lengthPositive rhoPositive gravityPositive
+    stressScaleLaw physicalVerticalMomentum scaleX scaleY scaleZ
+  exact vertical_momentum_reduction_error_bound
+    delta epsilon scaledShearGradientX scaledShearGradientY
+    scaledVerticalStressGradient cosineTilt bound hscaled
+    (le_of_lt deltaPositive) epsilonNonnegative deltaSmall
+    gradientBound boundNonnegative
+
 #print axioms vertical_momentum_reduction_residual
 #print axioms vertical_momentum_reduction_error_bound
 #print axioms scaled_vertical_momentum_from_field_balance
 #print axioms scaled_x_momentum_from_field_balance
 #print axioms scaled_y_momentum_from_field_balance
 #print axioms scaled_x_momentum_source_form
+#print axioms vertical_reduction_error_bound_from_field_balance
 
 end GeoLean.Dynamics.UaSSAScaling
