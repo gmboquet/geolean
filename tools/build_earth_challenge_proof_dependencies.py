@@ -1,0 +1,659 @@
+#!/usr/bin/env python3
+"""Build a source-indexed, explicitly provisional proof dependency graph.
+
+The external Earth Challenge register is read-only. This tool stores only
+source IDs, routing evidence, and reusable dependency types in GeoLean.
+"""
+
+import argparse
+import collections
+import gzip
+import hashlib
+import io
+import json
+import functools
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+OUT = REPO / 'provenance/earth-challenge'
+DEFAULT_CORPUS = Path('/Volumes/KINGSTON/earth_challenge_experiments')
+EARTH_PROJECT_CATALOG = Path('/Users/grantboquet/git/earth_challenge/challenges/catalog.json')
+
+
+def node(kind, requires=(), modules=(), status='UNIMPLEMENTED'):
+    return {'kind': kind, 'requires': list(requires),
+            'lean_modules': list(modules), 'formalization_status': status}
+
+
+# Edges express proof obligations, never a claim that the edge is established.
+NODES = {
+    'ROOT_QUANTUM': node('fundamental_law', modules=[
+        'GeoLean.Physics.TwoStateSchrodinger'], status='SCOPED_LEAN_SUBCLAIM'),
+    'ROOT_MAXWELL': node('fundamental_law', modules=[
+        'GeoLean.Physics.MaxwellChargeContinuity',
+        'GeoLean.Physics.MagnetostaticLaplace'], status='SCOPED_LEAN_SUBCLAIM'),
+    'ROOT_THERMODYNAMICS': node('fundamental_law', modules=[
+        'GeoLean.Physics.ThermodynamicPair'], status='SCOPED_LEAN_SUBCLAIM'),
+    'ROOT_RELATIVITY': node('fundamental_law', modules=[
+        'GeoLean.Physics.LorentzInterval'], status='SCOPED_LEAN_SUBCLAIM'),
+    'ROOT_STANDARD_MODEL': node('fundamental_law'),
+    'ROOT_LOCAL_MASS_CONSERVATION': node('fundamental_law',
+        status='STARTING_PHYSICS_LAW_ASSUMED'),
+    'ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION': node('fundamental_law',
+        status='STARTING_PHYSICS_LAW_ASSUMED'),
+    'ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION': node('fundamental_law',
+        status='STARTING_PHYSICS_LAW_ASSUMED'),
+    'ROOT_LOCAL_ENERGY_CONSERVATION': node('fundamental_law',
+        status='STARTING_PHYSICS_LAW_ASSUMED'),
+    'ROOT_LOCAL_ELEMENTAL_CONSERVATION': node('fundamental_law',
+        status='STARTING_PHYSICS_LAW_ASSUMED'),
+    'LIMIT_CLASSICAL_CONTINUUM': node('classical_limit',
+        ['ROOT_QUANTUM', 'ROOT_RELATIVITY', 'ROOT_STANDARD_MODEL']),
+    'INPUT_DOMAIN_GEOMETRY': node('paper_assumption'),
+    'INPUT_COMPOSITION': node('paper_assumption'),
+    'INPUT_CONSTITUTIVE_LAW': node('paper_assumption'),
+    'INPUT_INITIAL_CONDITION': node('paper_assumption'),
+    'INPUT_BOUNDARY_CONDITION': node('paper_assumption'),
+    'INPUT_COUPLING': node('paper_assumption'),
+    'INPUT_REGIME_SCALE': node('paper_assumption'),
+    'INPUT_OBSERVATION_OPERATOR': node('paper_assumption'),
+    'INPUT_SAMPLING_DEPENDENCE': node('paper_assumption'),
+    'INPUT_BIOLOGICAL_MECHANISM': node('paper_assumption'),
+    'BALANCE_CLASSICAL_MASS': node('continuum_balance',
+        ['ROOT_LOCAL_MASS_CONSERVATION', 'INPUT_COMPOSITION'],
+        ['GeoLean.Continuum.OrientedMeshConservation',
+         'GeoLean.Dynamics.UaMassContinuity'], 'SHARED_BRIDGE_PARTIAL'),
+    'BALANCE_LINEAR_MOMENTUM': node('continuum_balance',
+        ['ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION',
+         'INPUT_DOMAIN_GEOMETRY'],
+        ['GeoLean.Dynamics.UaSSAScaling'], 'SHARED_BRIDGE_PARTIAL'),
+    'BALANCE_ANGULAR_MOMENTUM': node('continuum_balance',
+        ['ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION',
+         'INPUT_DOMAIN_GEOMETRY']),
+    'BALANCE_ENERGY_ENTROPY': node('continuum_balance',
+        ['ROOT_THERMODYNAMICS', 'ROOT_LOCAL_ENERGY_CONSERVATION'],
+        ['GeoLean.Continuum.CoupledEnergy'], 'SHARED_BRIDGE_PARTIAL'),
+    'BALANCE_CHARGE': node('continuum_balance', ['ROOT_MAXWELL'],
+        ['GeoLean.Physics.MaxwellChargeContinuity'], 'SHARED_BRIDGE_PARTIAL'),
+    'BALANCE_CHEMICAL_SPECIES': node('continuum_balance',
+        ['BALANCE_CLASSICAL_MASS', 'ROOT_LOCAL_ELEMENTAL_CONSERVATION',
+         'INPUT_COMPOSITION'],
+        ['GeoLean.Coupling.ReactionConstitutiveBalance'], 'SHARED_BRIDGE_PARTIAL'),
+    'APPROX_NEWTONIAN_GRAVITY': node('approximation',
+        ['ROOT_RELATIVITY',
+         'INPUT_DOMAIN_GEOMETRY', 'INPUT_REGIME_SCALE']),
+    'APPROX_RADIATIVE_TRANSFER': node('approximation',
+        ['ROOT_MAXWELL', 'BALANCE_ENERGY_ENTROPY',
+         'INPUT_COMPOSITION', 'INPUT_CONSTITUTIVE_LAW',
+         'INPUT_REGIME_SCALE']),
+    'APPROX_SHALLOW_ICE_SHELF': node('approximation',
+        ['BALANCE_CLASSICAL_MASS', 'BALANCE_LINEAR_MOMENTUM',
+         'BALANCE_ANGULAR_MOMENTUM', 'APPROX_NEWTONIAN_GRAVITY',
+         'INPUT_DOMAIN_GEOMETRY', 'INPUT_CONSTITUTIVE_LAW',
+         'INPUT_INITIAL_CONDITION', 'INPUT_BOUNDARY_CONDITION',
+         'INPUT_REGIME_SCALE'],
+        ['GeoLean.Dynamics.UaMassContinuity', 'GeoLean.Dynamics.UaSSAScaling'],
+        'SHARED_BRIDGE_PARTIAL'),
+    'APPROX_ELASTIC_WAVES': node('approximation',
+        ['BALANCE_LINEAR_MOMENTUM', 'BALANCE_ANGULAR_MOMENTUM',
+         'BALANCE_ENERGY_ENTROPY',
+         'INPUT_CONSTITUTIVE_LAW', 'INPUT_INITIAL_CONDITION',
+         'INPUT_BOUNDARY_CONDITION'],
+        ['GeoLean.Physics.IsotropicElasticWaves'], 'SHARED_BRIDGE_PARTIAL'),
+    'APPROX_QUASISTATIC_EM': node('approximation',
+        ['ROOT_MAXWELL', 'BALANCE_CHARGE', 'INPUT_CONSTITUTIVE_LAW',
+         'INPUT_REGIME_SCALE', 'INPUT_BOUNDARY_CONDITION'],
+        ['GeoLean.Physics.SimPEGMaxwellElimination'], 'SHARED_BRIDGE_PARTIAL'),
+    'APPROX_FLUID_HYDROSTATIC': node('approximation',
+        ['BALANCE_CLASSICAL_MASS', 'BALANCE_LINEAR_MOMENTUM',
+         'BALANCE_ENERGY_ENTROPY', 'APPROX_NEWTONIAN_GRAVITY',
+         'INPUT_REGIME_SCALE',
+         'INPUT_DOMAIN_GEOMETRY', 'INPUT_BOUNDARY_CONDITION'],
+        ['GeoLean.Dynamics.ThetisHydrostaticPressure'], 'SHARED_BRIDGE_PARTIAL'),
+    'APPROX_POROUS_FLOW': node('approximation',
+        ['BALANCE_CLASSICAL_MASS', 'INPUT_CONSTITUTIVE_LAW',
+         'INPUT_DOMAIN_GEOMETRY', 'INPUT_BOUNDARY_CONDITION'],
+        ['GeoLean.Hydrogeology.DarcyTravel'], 'SHARED_BRIDGE_PARTIAL'),
+    'APPROX_REACTIVE_TRANSPORT': node('approximation',
+        ['BALANCE_CHEMICAL_SPECIES', 'BALANCE_ENERGY_ENTROPY',
+         'INPUT_CONSTITUTIVE_LAW', 'INPUT_COUPLING'],
+        ['GeoLean.Coupling.ReactionConstitutiveBalance'], 'SHARED_BRIDGE_PARTIAL'),
+    'APPROX_SEDIMENT_TRANSPORT': node('approximation',
+        ['BALANCE_CLASSICAL_MASS', 'BALANCE_LINEAR_MOMENTUM',
+         'INPUT_CONSTITUTIVE_LAW', 'INPUT_REGIME_SCALE'],
+        ['GeoLean.Geophysics.GrainShapeTransport'], 'SHARED_BRIDGE_PARTIAL'),
+    'APPROX_ECOLOGICAL_PROCESS': node('approximation',
+        ['BALANCE_CLASSICAL_MASS', 'BALANCE_ENERGY_ENTROPY',
+         'INPUT_CONSTITUTIVE_LAW', 'INPUT_BIOLOGICAL_MECHANISM',
+         'INPUT_COUPLING'],
+        status='UNIMPLEMENTED'),
+    'APPROX_GEOCHRONOLOGY': node('approximation',
+        ['ROOT_STANDARD_MODEL', 'INPUT_COMPOSITION',
+         'INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE'],
+        status='UNIMPLEMENTED'),
+    'METHOD_FINITE_VOLUME': node('numerical_method',
+        ['BALANCE_CLASSICAL_MASS', 'INPUT_DOMAIN_GEOMETRY'],
+        ['GeoLean.Continuum.OrientedMeshConservation'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_FINITE_ELEMENT': node('numerical_method',
+        ['INPUT_DOMAIN_GEOMETRY', 'INPUT_BOUNDARY_CONDITION'],
+        ['GeoLean.FEM.WeakSolution', 'GeoLean.FEM.Reliability'],
+        'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_TIME_EVOLUTION': node('numerical_method',
+        ['INPUT_INITIAL_CONDITION', 'INPUT_REGIME_SCALE'],
+        ['GeoLean.Dynamics.ValidatedEvolution'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_UNCERTAINTY_OBSERVATION': node('numerical_method',
+        ['INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE',
+         'INPUT_SAMPLING_DEPENDENCE'],
+        ['GeoLean.Statistics.JointRisk'], 'SHARED_BRIDGE_PARTIAL'),
+    'ROUTE_ICE': node('paper_route',
+        ['BALANCE_CLASSICAL_MASS', 'BALANCE_LINEAR_MOMENTUM',
+         'INPUT_CONSTITUTIVE_LAW', 'INPUT_DOMAIN_GEOMETRY']),
+    'ROUTE_SEISMIC': node('paper_route',
+        ['BALANCE_LINEAR_MOMENTUM', 'INPUT_CONSTITUTIVE_LAW',
+         'INPUT_DOMAIN_GEOMETRY']),
+    'ROUTE_EM': node('paper_route',
+        ['ROOT_MAXWELL', 'INPUT_COMPOSITION', 'INPUT_DOMAIN_GEOMETRY']),
+    'ROUTE_OCEAN': node('paper_route',
+        ['BALANCE_CLASSICAL_MASS', 'BALANCE_ENERGY_ENTROPY',
+         'INPUT_DOMAIN_GEOMETRY']),
+    'ROUTE_ATMOSPHERE': node('paper_route',
+        ['BALANCE_CLASSICAL_MASS', 'BALANCE_ENERGY_ENTROPY',
+         'INPUT_COMPOSITION']),
+    'ROUTE_HYDROLOGY': node('paper_route',
+        ['BALANCE_CLASSICAL_MASS', 'INPUT_DOMAIN_GEOMETRY',
+         'INPUT_BOUNDARY_CONDITION']),
+    'ROUTE_SEDIMENT': node('paper_route',
+        ['BALANCE_CLASSICAL_MASS', 'BALANCE_LINEAR_MOMENTUM',
+         'INPUT_CONSTITUTIVE_LAW', 'INPUT_REGIME_SCALE']),
+    'ROUTE_GEOCHEMISTRY': node('paper_route',
+        ['BALANCE_CHEMICAL_SPECIES', 'BALANCE_ENERGY_ENTROPY',
+         'INPUT_COMPOSITION']),
+    'ROUTE_SOIL': node('paper_route',
+        ['BALANCE_CLASSICAL_MASS', 'INPUT_COMPOSITION',
+         'INPUT_DOMAIN_GEOMETRY']),
+    'ROUTE_ECOLOGY': node('paper_route',
+        ['INPUT_BIOLOGICAL_MECHANISM']),
+    'ROUTE_CLIMATE': node('paper_route',
+        ['BALANCE_ENERGY_ENTROPY', 'INPUT_COUPLING',
+         'INPUT_REGIME_SCALE']),
+    'ROUTE_GEOLOGY': node('paper_route',
+        ['INPUT_DOMAIN_GEOMETRY', 'INPUT_COMPOSITION']),
+    'ROUTE_PLANETARY': node('paper_route',
+        ['INPUT_DOMAIN_GEOMETRY', 'INPUT_COMPOSITION']),
+    'ROUTE_POLLUTION': node('paper_route',
+        ['BALANCE_CHEMICAL_SPECIES', 'INPUT_COMPOSITION',
+         'INPUT_COUPLING']),
+    'ROUTE_PALEONTOLOGY': node('paper_route',
+        ['INPUT_DOMAIN_GEOMETRY', 'INPUT_OBSERVATION_OPERATOR']),
+    'ROUTE_ASTROPARTICLE': node('paper_route',
+        ['ROOT_QUANTUM', 'ROOT_RELATIVITY', 'ROOT_STANDARD_MODEL',
+         'INPUT_DOMAIN_GEOMETRY', 'INPUT_OBSERVATION_OPERATOR']),
+    'ROUTE_INVERSE_METHOD': node('paper_route',
+        ['INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE']),
+}
+
+SUBFIELDS = {
+    'Soil Science': ['ROUTE_SOIL'],
+    'Geology': ['ROUTE_GEOLOGY'],
+    'Geophysics': ['ROUTE_SEISMIC', 'ROUTE_EM'],
+    'Oceanography': ['ROUTE_OCEAN'],
+    'Earth-Surface Processes': ['ROUTE_SEDIMENT'],
+    'Water Science and Technology': ['ROUTE_HYDROLOGY'],
+    'Atmospheric Science': ['ROUTE_ATMOSPHERE'],
+    'Pollution': ['ROUTE_POLLUTION'],
+    'Space and Planetary Science': ['ROUTE_PLANETARY'],
+    'Environmental Chemistry': ['ROUTE_GEOCHEMISTRY'],
+    'Environmental Engineering': ['ROUTE_POLLUTION', 'ROUTE_HYDROLOGY'],
+    'Geochemistry and Petrology': ['ROUTE_GEOCHEMISTRY', 'ROUTE_GEOLOGY'],
+    'Nature and Landscape Conservation': ['ROUTE_ECOLOGY'],
+    'Ecology': ['ROUTE_ECOLOGY'],
+    'Global and Planetary Change': ['ROUTE_CLIMATE'],
+    'Waste Management and Disposal': ['ROUTE_POLLUTION'],
+    'Paleontology': ['ROUTE_PALEONTOLOGY'],
+    'Ecological Modeling': ['ROUTE_ECOLOGY'],
+}
+
+# These Earth Challenge problem fields propose routes for legacy papers with
+# an owner problem but no OpenAlex subfield. They do not verify paper physics.
+FIELD_ROUTES = {
+    'Abrupt water release and landscape cascades': ['ROUTE_HYDROLOGY', 'ROUTE_SEDIMENT'],
+    'Adaptation and systemic Earth risk': ['ROUTE_CLIMATE', 'ROUTE_ECOLOGY'],
+    'Agroecology and food-system resilience': ['ROUTE_SOIL', 'ROUTE_ECOLOGY'],
+    'Aquatic ecology, biogeochemistry and environmental hazards': ['ROUTE_ECOLOGY', 'ROUTE_GEOCHEMISTRY', 'ROUTE_POLLUTION'],
+    'Astrochemistry and organic geochemistry': ['ROUTE_GEOCHEMISTRY', 'ROUTE_PLANETARY'],
+    'Atmospheric chemistry, aerosols and dust': ['ROUTE_ATMOSPHERE', 'ROUTE_GEOCHEMISTRY'],
+    'Atmospheric electricity': ['ROUTE_EM', 'ROUTE_ATMOSPHERE'],
+    'Atmospheric molecular chemistry': ['ROUTE_ATMOSPHERE', 'ROUTE_GEOCHEMISTRY'],
+    'Atmospheric water and precipitation': ['ROUTE_ATMOSPHERE', 'ROUTE_HYDROLOGY'],
+    'Biomineralization': ['ROUTE_GEOCHEMISTRY', 'ROUTE_ECOLOGY'],
+    'Biosphere energetics and nutrients': ['ROUTE_ECOLOGY', 'ROUTE_GEOCHEMISTRY'],
+    'Climate dynamics, causation and control': ['ROUTE_CLIMATE'],
+    'Coasts, deltas and relative sea level': ['ROUTE_OCEAN', 'ROUTE_SEDIMENT'],
+    'Community ecology and ecosystem function': ['ROUTE_ECOLOGY'],
+    'Compound Earth-system extremes': ['ROUTE_CLIMATE', 'ROUTE_HYDROLOGY'],
+    'Cryosphere': ['ROUTE_ICE'],
+    'Deep Earth and planetary materials': ['ROUTE_GEOLOGY', 'ROUTE_PLANETARY'],
+    'Deep biosphere': ['ROUTE_ECOLOGY', 'ROUTE_GEOLOGY'],
+    'Developmental biophysics': ['ROUTE_ECOLOGY'],
+    'Disease ecology and environmental health': ['ROUTE_ECOLOGY', 'ROUTE_POLLUTION'],
+    'Earthquakes and rupture': ['ROUTE_SEISMIC', 'ROUTE_GEOLOGY'],
+    'Environmental and engineering geology': ['ROUTE_GEOLOGY', 'ROUTE_POLLUTION'],
+    'Environmental biochemistry': ['ROUTE_GEOCHEMISTRY', 'ROUTE_ECOLOGY'],
+    'Environmental virology': ['ROUTE_ECOLOGY'],
+    'Episodic greenhouse-gas exchange': ['ROUTE_CLIMATE', 'ROUTE_GEOCHEMISTRY'],
+    'Evolutionary dynamics': ['ROUTE_ECOLOGY', 'ROUTE_PALEONTOLOGY'],
+    'Geoarchaeology and human–Earth history': ['ROUTE_GEOLOGY', 'ROUTE_PALEONTOLOGY'],
+    'Geohealth': ['ROUTE_ECOLOGY', 'ROUTE_POLLUTION'],
+    'Geological time and Earth history': ['ROUTE_GEOLOGY', 'ROUTE_PALEONTOLOGY'],
+    'Hidden Earth and observational identifiability': ['ROUTE_GEOLOGY', 'ROUTE_SEISMIC', 'ROUTE_EM'],
+    'High-energy astroparticle physics': ['ROUTE_ASTROPARTICLE'],
+    'Hydrology and groundwater': ['ROUTE_HYDROLOGY'],
+    'Inverse problems and observation design': ['ROUTE_INVERSE_METHOD'],
+    'Lakes and limnogeology': ['ROUTE_HYDROLOGY', 'ROUTE_OCEAN'],
+    'Land, ecosystems and inland-water carbon': ['ROUTE_ECOLOGY', 'ROUTE_GEOCHEMISTRY'],
+    'Landscape and sediment dynamics': ['ROUTE_SEDIMENT'],
+    'Life–Earth evolution and biosignatures': ['ROUTE_PALEONTOLOGY', 'ROUTE_ECOLOGY'],
+    'Molecular geoscience': ['ROUTE_GEOCHEMISTRY'],
+    'Nuclear astrophysics and cosmochemistry': ['ROUTE_ASTROPARTICLE', 'ROUTE_PLANETARY'],
+    'Ocean biogeochemistry and crustal exchange': ['ROUTE_OCEAN', 'ROUTE_GEOCHEMISTRY'],
+    'Ocean physics and seafloor': ['ROUTE_OCEAN'],
+    'Origins of life': ['ROUTE_ECOLOGY', 'ROUTE_GEOCHEMISTRY', 'ROUTE_PLANETARY'],
+    'Paleontology and the history of life': ['ROUTE_PALEONTOLOGY'],
+    'Photosynthetic energy conversion': ['ROUTE_ECOLOGY', 'ROUTE_GEOCHEMISTRY'],
+    'Planet formation and comparative worlds': ['ROUTE_PLANETARY'],
+    'Planetary biosignatures': ['ROUTE_PLANETARY', 'ROUTE_ECOLOGY'],
+    'Planetary surfaces and regolith': ['ROUTE_PLANETARY', 'ROUTE_SEDIMENT'],
+    'Reactive transport and self-organizing pathways': ['ROUTE_GEOCHEMISTRY', 'ROUTE_HYDROLOGY'],
+    'Resources, subsurface use and intervention': ['ROUTE_GEOLOGY', 'ROUTE_HYDROLOGY'],
+    'Rock and mineral processes': ['ROUTE_GEOLOGY', 'ROUTE_GEOCHEMISTRY'],
+    'Sedimentary basins and diagenesis': ['ROUTE_GEOLOGY', 'ROUTE_SEDIMENT'],
+    'Slope failure and debris flows': ['ROUTE_SEDIMENT', 'ROUTE_GEOLOGY'],
+    'Soils and the critical zone': ['ROUTE_SOIL'],
+    'Solar–terrestrial electrical coupling': ['ROUTE_EM', 'ROUTE_PLANETARY'],
+    'Space weather and upper atmosphere': ['ROUTE_EM', 'ROUTE_PLANETARY'],
+    'Surface transport and pattern formation': ['ROUTE_SEDIMENT'],
+    'Tectonics and continental evolution': ['ROUTE_GEOLOGY', 'ROUTE_SEISMIC'],
+    'Tsunamis and disaster cascades': ['ROUTE_OCEAN', 'ROUTE_SEISMIC'],
+    'Volcanoes and magmatism': ['ROUTE_GEOLOGY', 'ROUTE_GEOCHEMISTRY'],
+    'Weather and predictability': ['ROUTE_ATMOSPHERE'],
+}
+
+# These routes are supported by a source-specific receipt, yet remain partial.
+SOURCE_OVERRIDES = {
+    'OA-GEO-W2120013349': ['ROUTE_ECOLOGY'],
+    'OA-GEO-W2529422904': ['ROUTE_EM'],
+    'OA-GEO-W2732270144': ['ROUTE_OCEAN', 'ROUTE_ICE'],
+    'OA-GEO-W2738226874': ['ROUTE_SEISMIC'],
+    'OA-GEO-W2770840879': ['ROUTE_OCEAN'],
+    'OA-GEO-W2946141553': ['ROUTE_ICE', 'ROUTE_CLIMATE'],
+    'OA-GEO-W3141646501': ['ROUTE_GEOCHEMISTRY'],
+    'OA-GEO-W4315588586': ['ROUTE_SEDIMENT'],
+    'OA-GEO-W4387494495': ['ROUTE_EM'],
+    'OA-GEO-W7160082619': ['ROUTE_GEOLOGY'],
+}
+
+# Source-checked method choices are additional obligations, not discharges.
+SOURCE_SPECIFIC_DEPENDENCIES = {
+    'OA-GEO-W2120013349': [],
+    'OA-GEO-W2529422904': ['APPROX_QUASISTATIC_EM'],
+    'OA-GEO-W2732270144': ['INPUT_COUPLING', 'INPUT_CONSTITUTIVE_LAW'],
+    'OA-GEO-W2738226874': ['APPROX_ELASTIC_WAVES', 'METHOD_TIME_EVOLUTION'],
+    'OA-GEO-W2770840879': ['APPROX_FLUID_HYDROSTATIC', 'METHOD_FINITE_ELEMENT',
+                           'METHOD_TIME_EVOLUTION'],
+    'OA-GEO-W2946141553': ['APPROX_SHALLOW_ICE_SHELF',
+                           'METHOD_TIME_EVOLUTION',
+                           'METHOD_UNCERTAINTY_OBSERVATION'],
+    'OA-GEO-W3141646501': ['INPUT_CONSTITUTIVE_LAW',
+                           'INPUT_REGIME_SCALE'],
+    'OA-GEO-W4315588586': ['APPROX_SEDIMENT_TRANSPORT'],
+    'OA-GEO-W4387494495': ['ROOT_MAXWELL'],
+    'OA-GEO-W7160082619': ['BALANCE_LINEAR_MOMENTUM',
+                           'BALANCE_ENERGY_ENTROPY',
+                           'METHOD_TIME_EVOLUTION'],
+}
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def encoded(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True,
+                       separators=(',', ':')) + '\n').encode()
+
+
+def validate_graph():
+    visiting, visited = set(), set()
+
+    def visit(name):
+        if name not in NODES:
+            raise ValueError(f'unknown dependency node: {name}')
+        if name in visiting:
+            raise ValueError(f'dependency cycle at {name}')
+        if name in visited:
+            return
+        visiting.add(name)
+        for dependency in NODES[name]['requires']:
+            visit(dependency)
+        visiting.remove(name)
+        visited.add(name)
+
+    for name in NODES:
+        visit(name)
+    for routes in [*SUBFIELDS.values(), *FIELD_ROUTES.values(),
+                   *SOURCE_OVERRIDES.values()]:
+        if any(NODES[route]['kind'] != 'paper_route' for route in routes):
+            raise ValueError(f'non-route assigned to paper: {routes}')
+    if set(SOURCE_SPECIFIC_DEPENDENCIES) != set(SOURCE_OVERRIDES):
+        raise ValueError('source-specific dependency and route overrides differ')
+    for dependencies in SOURCE_SPECIFIC_DEPENDENCIES.values():
+        if any(dependency not in NODES for dependency in dependencies):
+            raise ValueError(f'unknown source-specific dependency: {dependencies}')
+    for name, item in NODES.items():
+        for module in item['lean_modules']:
+            source = REPO / 'lean' / Path(*module.split('.')).with_suffix('.lean')
+            if not source.is_file():
+                raise ValueError(f'{name}: missing GeoLean module {module}')
+
+
+def dependency_closure(routes):
+    result = set()
+
+    def visit(name):
+        if name in result:
+            return
+        result.add(name)
+        for prerequisite in NODES[name]['requires']:
+            visit(prerequisite)
+
+    for route in routes:
+        visit(route)
+    return result
+
+
+def generated_lean_catalog():
+    @functools.lru_cache(None)
+    def rank(name):
+        return 1 + max((rank(dep) for dep in NODES[name]['requires']),
+                       default=-1)
+
+    names = sorted(NODES)
+    lines = [
+        'import GeoLean.Proof.DependencyRelations',
+        'import Mathlib.Tactic',
+        '',
+        '/-! Generated by tools/build_earth_challenge_proof_dependencies.py.',
+        'These edges are planning obligations; they do not discharge paper physics. -/',
+        '',
+        'namespace GeoLean.Proof.EarthChallengeDependencyCatalog',
+        '',
+        'inductive Node where',
+    ]
+    lines.extend(f'  | {name}' for name in names)
+    lines.extend(['  deriving DecidableEq, Repr', '',
+                  'def prerequisites : Node → List Node'])
+    for name in names:
+        deps = ', '.join('.' + dep for dep in NODES[name]['requires'])
+        lines.append(f'  | .{name} => [{deps}]')
+    lines.extend(['',
+                  'def requires (claim prerequisite : Node) : Prop :=',
+                  '  prerequisite ∈ prerequisites claim',
+                  '', 'def rank : Node → Nat'])
+    lines.extend(f'  | .{name} => {rank(name)}' for name in names)
+    lines.extend([
+        '',
+        'theorem direct_rank_decreases :',
+        '    ∀ claim prerequisite, requires claim prerequisite →',
+        '      rank prerequisite < rank claim := by',
+        '  intro claim',
+        '  cases claim <;> simp [requires, prerequisites, rank]',
+        '',
+        'theorem no_dependency_cycle (claim : Node) :',
+        '    ¬DependencyRelations.Depends requires claim claim :=',
+        '  DependencyRelations.no_dependency_cycle rank direct_rank_decreases claim',
+        '',
+        '#print axioms no_dependency_cycle',
+        '',
+        'end GeoLean.Proof.EarthChallengeDependencyCatalog',
+        '',
+    ])
+    return '\n'.join(lines).encode()
+
+
+def write_or_check(path, raw, check):
+    if check:
+        if not path.is_file() or path.read_bytes() != raw:
+            raise ValueError(f'dependency artifact drift: {path}')
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--corpus-root', type=Path, default=DEFAULT_CORPUS)
+    parser.add_argument('--earth-project-catalog', type=Path,
+                        default=EARTH_PROJECT_CATALOG)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    validate_graph()
+    source_path = args.corpus_root / 'geoscience_goal_register.jsonl'
+    source_raw = source_path.read_bytes()
+    source_rows = [json.loads(line) for line in source_raw.splitlines()]
+    if len(source_rows) != 93975 or len({r['source_id'] for r in source_rows}) != len(source_rows):
+        raise ValueError('Earth Challenge source inventory drift or duplicate IDs')
+    observed_subfields = {r['primary_subfield'] for r in source_rows
+                          if r.get('primary_subfield')}
+    if observed_subfields != set(SUBFIELDS):
+        raise ValueError(f'unmapped or stale subfield labels: {observed_subfields ^ set(SUBFIELDS)}')
+    owner_catalog_raw = args.earth_project_catalog.read_bytes()
+    owner_catalog = json.loads(owner_catalog_raw)
+    owner_fields = {item['problem_id']: item['field']
+                    for item in owner_catalog['problems']}
+    if (len(owner_fields) != len(owner_catalog['problems']) or
+            set(owner_fields.values()) != set(FIELD_ROUTES)):
+        raise ValueError('Earth Challenge owner-field route map drift')
+    by_id = {row['source_id']: row for row in source_rows}
+    if not set(SOURCE_OVERRIDES) <= set(by_id):
+        raise ValueError('source-checked route override absent from corpus')
+    records = []
+    routing = collections.Counter()
+    status = collections.Counter()
+    subfields = collections.Counter()
+    pdf_status = collections.Counter()
+    potential_reuse = collections.Counter()
+    source_checked_reuse = collections.Counter()
+    for row in sorted(source_rows, key=lambda value: value['source_id']):
+        source_id = row['source_id']
+        receipt_path = (row.get('source_theory_proof_receipt_path') or
+                        row.get('source_anchored_theory_receipt_path'))
+        receipt_sha = None
+        assumption_evidence = None
+        original_pdf_path = None
+        original_pdf_sha = None
+        if receipt_path:
+            receipt = args.corpus_root / receipt_path
+            if not receipt.is_file():
+                raise ValueError(f'{source_id}: proof receipt missing')
+            receipt_raw = receipt.read_bytes()
+            receipt_sha = digest(receipt_raw)
+            receipt_data = json.loads(receipt_raw)
+            original_pdf_path = (receipt_data.get('original_pdf_path') or
+                                 receipt_data.get('paper_pdf_path'))
+            original_pdf_sha = (receipt_data.get('original_pdf_sha256') or
+                                receipt_data.get('paper_pdf_sha256'))
+            if (not original_pdf_path or not original_pdf_sha or
+                    digest((args.corpus_root / original_pdf_path).read_bytes()) !=
+                    original_pdf_sha):
+                raise ValueError(f'{source_id}: original paper PDF identity drift')
+            assumption_evidence = {
+                key: receipt_data[key]
+                for key in ('paper_domain', 'derivation_regime',
+                            'inputs_not_derivable_from_conservation_laws',
+                            'scientific_premises_not_derived',
+                            'field_law_core_premises')
+                if key in receipt_data
+            }
+        if source_id in SOURCE_OVERRIDES:
+            if not receipt_path:
+                raise ValueError(f'{source_id}: source-checked route lacks receipt')
+            routes = SOURCE_OVERRIDES[source_id]
+            basis = 'SOURCE_CHECKED_PARTIAL_THEORY'
+            route_semantics = 'JOINT_PARTIAL_SOURCE_ROUTE'
+            specific_dependencies = SOURCE_SPECIFIC_DEPENDENCIES[source_id]
+        elif row.get('primary_subfield'):
+            routes = SUBFIELDS[row['primary_subfield']]
+            basis = 'TOPIC_LABEL_CANDIDATE_ONLY'
+            route_semantics = 'ALTERNATIVES_REQUIRE_SOURCE_SELECTION'
+            specific_dependencies = []
+        elif any(owner in owner_fields for owner in row.get('owner_problem_ids', [])):
+            routes = sorted({route for owner in row['owner_problem_ids']
+                             if owner in owner_fields
+                             for route in FIELD_ROUTES[owner_fields[owner]]})
+            basis = 'EARTH_CHALLENGE_OWNER_FIELD_CANDIDATE'
+            route_semantics = 'ALTERNATIVES_REQUIRE_SOURCE_SELECTION'
+            specific_dependencies = []
+        else:
+            routes = []
+            basis = 'UNROUTED_SOURCE_REVIEW_REQUIRED'
+            route_semantics = 'NO_ROUTE_SELECTED'
+            specific_dependencies = []
+        if row['complete_paper_theory_proof_verified'] and basis != 'SOURCE_CHECKED_PARTIAL_THEORY':
+            raise ValueError(f'{source_id}: complete proof without source route')
+        closure = dependency_closure([*routes, *specific_dependencies])
+        record = {
+            'source_id': source_id,
+            'doi_family': row.get('doi_family'),
+            'owner_problem_ids': row.get('owner_problem_ids', []),
+            'record_origin': row['record_origin'],
+            'screen_category': row['screen_category'],
+            'primary_subfield': row.get('primary_subfield'),
+            'route_ids': routes,
+            'source_checked_partial_specific_dependency_ids':
+                specific_dependencies,
+            'route_selection_semantics': route_semantics,
+            'candidate_fundamental_dependency_ids': sorted(
+                name for name in closure
+                if NODES[name]['kind'] in ('fundamental_law', 'classical_limit')),
+            'candidate_continuum_balance_dependency_ids': sorted(
+                name for name in closure
+                if NODES[name]['kind'] == 'continuum_balance'),
+            'candidate_paper_assumption_types': sorted(
+                name for name in closure
+                if NODES[name]['kind'] == 'paper_assumption'),
+            'routing_basis': basis,
+            'source_theory_receipt_path_in_external_corpus': receipt_path,
+            'source_theory_receipt_sha256': receipt_sha,
+            'original_pdf_path_in_external_corpus': original_pdf_path,
+            'original_pdf_sha256': original_pdf_sha,
+            'source_checked_partial_assumption_evidence': assumption_evidence,
+            'paper_specific_domain_composition_initial_boundary_coupling_fully_bound': False,
+            'complete_fundamental_to_paper_lean_proof_verified':
+                row['complete_paper_theory_proof_verified'],
+            'next_action': row['next_action'],
+        }
+        records.append(record)
+        for dependency in closure:
+            potential_reuse[dependency] += 1
+            if basis == 'SOURCE_CHECKED_PARTIAL_THEORY':
+                source_checked_reuse[dependency] += 1
+        routing[basis] += 1
+        status[row['screen_category']] += 1
+        pdf_status[row.get('new_openalex_pdf_recovery_status') or 'MISSING'] += 1
+        if row.get('primary_subfield'):
+            subfields[row['primary_subfield']] += 1
+    raw_register = b''.join(encoded(record) for record in records)
+    family_members = collections.defaultdict(list)
+    for record in records:
+        if record['doi_family']:
+            family_members[record['doi_family']].append(record)
+    duplicate_families = []
+    for family_id, members in sorted(family_members.items()):
+        if len(members) < 2:
+            continue
+        duplicate_families.append({
+            'doi_family': family_id,
+            'source_ids': [member['source_id'] for member in members],
+            'candidate_routes_by_source': {
+                member['source_id']: member['route_ids'] for member in members},
+            'route_sets_disagree': len({tuple(member['route_ids'])
+                                        for member in members}) > 1,
+            'same_paper_version_verified': False,
+        })
+    buffer = io.BytesIO()
+    with gzip.GzipFile(filename='', mode='wb', fileobj=buffer, mtime=0) as stream:
+        stream.write(raw_register)
+    compressed = buffer.getvalue()
+    catalog = {
+        'format': 'geolean-earth-challenge-proof-relationship-catalog/1',
+        'generated_lean_module': 'GeoLean.Proof.EarthChallengeDependencyCatalog',
+        'edge_meaning': 'claim requires prerequisite; a catalog edge is an obligation, not an established theorem',
+        'nodes': NODES,
+        'openalex_primary_subfield_candidate_routes': SUBFIELDS,
+        'earth_challenge_owner_field_candidate_routes': FIELD_ROUTES,
+        'source_checked_partial_route_overrides': SOURCE_OVERRIDES,
+        'source_checked_partial_specific_dependency_overrides':
+            SOURCE_SPECIFIC_DEPENDENCIES,
+        'paper_assumption_types_select_only_when_applicable': [
+            'INPUT_DOMAIN_GEOMETRY', 'INPUT_COMPOSITION',
+            'INPUT_CONSTITUTIVE_LAW', 'INPUT_INITIAL_CONDITION',
+            'INPUT_BOUNDARY_CONDITION',
+            'INPUT_COUPLING', 'INPUT_REGIME_SCALE',
+            'INPUT_OBSERVATION_OPERATOR',
+            'INPUT_SAMPLING_DEPENDENCE',
+            'INPUT_BIOLOGICAL_MECHANISM'],
+    }
+    summary = {
+        'format': 'geolean-earth-challenge-proof-relationship-snapshot/1',
+        'source_register_external_relative_path': 'geoscience_goal_register.jsonl',
+        'source_register_sha256': digest(source_raw),
+        'earth_challenge_owner_catalog_external_relative_path': 'challenges/catalog.json',
+        'earth_challenge_owner_catalog_sha256': digest(owner_catalog_raw),
+        'paper_records': len(records),
+        'unique_doi_families_present': len({r['doi_family'] for r in records
+                                            if r['doi_family']}),
+        'duplicate_doi_family_count': len(duplicate_families),
+        'records_in_duplicate_doi_families': sum(len(f['source_ids'])
+                                                 for f in duplicate_families),
+        'duplicate_families_with_candidate_route_disagreement':
+            sum(f['route_sets_disagree'] for f in duplicate_families),
+        'route_node_count': sum(node['kind'] == 'paper_route' for node in NODES.values()),
+        'shared_dependency_node_count': sum(node['kind'] != 'paper_route' for node in NODES.values()),
+        'generated_lean_catalog_sha256': digest(generated_lean_catalog()),
+        'routing_basis_counts': dict(sorted(routing.items())),
+        'screen_category_counts': dict(sorted(status.items())),
+        'pdf_recovery_status_counts': dict(sorted(pdf_status.items())),
+        'topic_subfield_counts': dict(sorted(subfields.items())),
+        'potential_route_reuse_count_by_node': dict(sorted(potential_reuse.items())),
+        'source_checked_partial_route_reuse_count_by_node':
+            dict(sorted(source_checked_reuse.items())),
+        'source_checked_partial_theory_receipts': sum(bool(r['source_theory_receipt_path_in_external_corpus'])
+                                                       for r in records),
+        'source_checked_original_pdfs_sha256_verified': sum(bool(r['original_pdf_sha256'])
+                                                            for r in records),
+        'complete_fundamental_to_paper_lean_proofs': sum(r['complete_fundamental_to_paper_lean_proof_verified']
+                                                         for r in records),
+        'all_paper_specific_dependencies_extracted': False,
+        'register_uncompressed_sha256': digest(raw_register),
+        'register_gzip_sha256': digest(compressed),
+    }
+    write_or_check(OUT / 'proof_relationship_catalog.json',
+                   json.dumps(catalog, ensure_ascii=False, indent=2,
+                              sort_keys=True).encode() + b'\n', args.check)
+    write_or_check(OUT / 'paper_routes.jsonl.gz', compressed, args.check)
+    write_or_check(REPO / 'lean/GeoLean/Proof/EarthChallengeDependencyCatalog.lean',
+                   generated_lean_catalog(), args.check)
+    write_or_check(OUT / 'duplicate_doi_families.json',
+                   json.dumps(duplicate_families, ensure_ascii=False, indent=2,
+                              sort_keys=True).encode() + b'\n', args.check)
+    write_or_check(OUT / 'snapshot.json',
+                   json.dumps(summary, ensure_ascii=False, indent=2,
+                              sort_keys=True).encode() + b'\n', args.check)
+    print(json.dumps({key: summary[key] for key in
+                      ('paper_records', 'routing_basis_counts',
+                       'source_checked_partial_theory_receipts',
+                       'complete_fundamental_to_paper_lean_proofs')}, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,946 @@
+{
+  "earth_challenge_owner_field_candidate_routes": {
+    "Abrupt water release and landscape cascades": [
+      "ROUTE_HYDROLOGY",
+      "ROUTE_SEDIMENT"
+    ],
+    "Adaptation and systemic Earth risk": [
+      "ROUTE_CLIMATE",
+      "ROUTE_ECOLOGY"
+    ],
+    "Agroecology and food-system resilience": [
+      "ROUTE_SOIL",
+      "ROUTE_ECOLOGY"
+    ],
+    "Aquatic ecology, biogeochemistry and environmental hazards": [
+      "ROUTE_ECOLOGY",
+      "ROUTE_GEOCHEMISTRY",
+      "ROUTE_POLLUTION"
+    ],
+    "Astrochemistry and organic geochemistry": [
+      "ROUTE_GEOCHEMISTRY",
+      "ROUTE_PLANETARY"
+    ],
+    "Atmospheric chemistry, aerosols and dust": [
+      "ROUTE_ATMOSPHERE",
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Atmospheric electricity": [
+      "ROUTE_EM",
+      "ROUTE_ATMOSPHERE"
+    ],
+    "Atmospheric molecular chemistry": [
+      "ROUTE_ATMOSPHERE",
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Atmospheric water and precipitation": [
+      "ROUTE_ATMOSPHERE",
+      "ROUTE_HYDROLOGY"
+    ],
+    "Biomineralization": [
+      "ROUTE_GEOCHEMISTRY",
+      "ROUTE_ECOLOGY"
+    ],
+    "Biosphere energetics and nutrients": [
+      "ROUTE_ECOLOGY",
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Climate dynamics, causation and control": [
+      "ROUTE_CLIMATE"
+    ],
+    "Coasts, deltas and relative sea level": [
+      "ROUTE_OCEAN",
+      "ROUTE_SEDIMENT"
+    ],
+    "Community ecology and ecosystem function": [
+      "ROUTE_ECOLOGY"
+    ],
+    "Compound Earth-system extremes": [
+      "ROUTE_CLIMATE",
+      "ROUTE_HYDROLOGY"
+    ],
+    "Cryosphere": [
+      "ROUTE_ICE"
+    ],
+    "Deep Earth and planetary materials": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_PLANETARY"
+    ],
+    "Deep biosphere": [
+      "ROUTE_ECOLOGY",
+      "ROUTE_GEOLOGY"
+    ],
+    "Developmental biophysics": [
+      "ROUTE_ECOLOGY"
+    ],
+    "Disease ecology and environmental health": [
+      "ROUTE_ECOLOGY",
+      "ROUTE_POLLUTION"
+    ],
+    "Earthquakes and rupture": [
+      "ROUTE_SEISMIC",
+      "ROUTE_GEOLOGY"
+    ],
+    "Environmental and engineering geology": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_POLLUTION"
+    ],
+    "Environmental biochemistry": [
+      "ROUTE_GEOCHEMISTRY",
+      "ROUTE_ECOLOGY"
+    ],
+    "Environmental virology": [
+      "ROUTE_ECOLOGY"
+    ],
+    "Episodic greenhouse-gas exchange": [
+      "ROUTE_CLIMATE",
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Evolutionary dynamics": [
+      "ROUTE_ECOLOGY",
+      "ROUTE_PALEONTOLOGY"
+    ],
+    "Geoarchaeology and human–Earth history": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_PALEONTOLOGY"
+    ],
+    "Geohealth": [
+      "ROUTE_ECOLOGY",
+      "ROUTE_POLLUTION"
+    ],
+    "Geological time and Earth history": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_PALEONTOLOGY"
+    ],
+    "Hidden Earth and observational identifiability": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_SEISMIC",
+      "ROUTE_EM"
+    ],
+    "High-energy astroparticle physics": [
+      "ROUTE_ASTROPARTICLE"
+    ],
+    "Hydrology and groundwater": [
+      "ROUTE_HYDROLOGY"
+    ],
+    "Inverse problems and observation design": [
+      "ROUTE_INVERSE_METHOD"
+    ],
+    "Lakes and limnogeology": [
+      "ROUTE_HYDROLOGY",
+      "ROUTE_OCEAN"
+    ],
+    "Land, ecosystems and inland-water carbon": [
+      "ROUTE_ECOLOGY",
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Landscape and sediment dynamics": [
+      "ROUTE_SEDIMENT"
+    ],
+    "Life–Earth evolution and biosignatures": [
+      "ROUTE_PALEONTOLOGY",
+      "ROUTE_ECOLOGY"
+    ],
+    "Molecular geoscience": [
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Nuclear astrophysics and cosmochemistry": [
+      "ROUTE_ASTROPARTICLE",
+      "ROUTE_PLANETARY"
+    ],
+    "Ocean biogeochemistry and crustal exchange": [
+      "ROUTE_OCEAN",
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Ocean physics and seafloor": [
+      "ROUTE_OCEAN"
+    ],
+    "Origins of life": [
+      "ROUTE_ECOLOGY",
+      "ROUTE_GEOCHEMISTRY",
+      "ROUTE_PLANETARY"
+    ],
+    "Paleontology and the history of life": [
+      "ROUTE_PALEONTOLOGY"
+    ],
+    "Photosynthetic energy conversion": [
+      "ROUTE_ECOLOGY",
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Planet formation and comparative worlds": [
+      "ROUTE_PLANETARY"
+    ],
+    "Planetary biosignatures": [
+      "ROUTE_PLANETARY",
+      "ROUTE_ECOLOGY"
+    ],
+    "Planetary surfaces and regolith": [
+      "ROUTE_PLANETARY",
+      "ROUTE_SEDIMENT"
+    ],
+    "Reactive transport and self-organizing pathways": [
+      "ROUTE_GEOCHEMISTRY",
+      "ROUTE_HYDROLOGY"
+    ],
+    "Resources, subsurface use and intervention": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_HYDROLOGY"
+    ],
+    "Rock and mineral processes": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Sedimentary basins and diagenesis": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_SEDIMENT"
+    ],
+    "Slope failure and debris flows": [
+      "ROUTE_SEDIMENT",
+      "ROUTE_GEOLOGY"
+    ],
+    "Soils and the critical zone": [
+      "ROUTE_SOIL"
+    ],
+    "Solar–terrestrial electrical coupling": [
+      "ROUTE_EM",
+      "ROUTE_PLANETARY"
+    ],
+    "Space weather and upper atmosphere": [
+      "ROUTE_EM",
+      "ROUTE_PLANETARY"
+    ],
+    "Surface transport and pattern formation": [
+      "ROUTE_SEDIMENT"
+    ],
+    "Tectonics and continental evolution": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_SEISMIC"
+    ],
+    "Tsunamis and disaster cascades": [
+      "ROUTE_OCEAN",
+      "ROUTE_SEISMIC"
+    ],
+    "Volcanoes and magmatism": [
+      "ROUTE_GEOLOGY",
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Weather and predictability": [
+      "ROUTE_ATMOSPHERE"
+    ]
+  },
+  "edge_meaning": "claim requires prerequisite; a catalog edge is an obligation, not an established theorem",
+  "format": "geolean-earth-challenge-proof-relationship-catalog/1",
+  "generated_lean_module": "GeoLean.Proof.EarthChallengeDependencyCatalog",
+  "nodes": {
+    "APPROX_ECOLOGICAL_PROCESS": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "approximation",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "BALANCE_ENERGY_ENTROPY",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_BIOLOGICAL_MECHANISM",
+        "INPUT_COUPLING"
+      ]
+    },
+    "APPROX_ELASTIC_WAVES": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "approximation",
+      "lean_modules": [
+        "GeoLean.Physics.IsotropicElasticWaves"
+      ],
+      "requires": [
+        "BALANCE_LINEAR_MOMENTUM",
+        "BALANCE_ANGULAR_MOMENTUM",
+        "BALANCE_ENERGY_ENTROPY",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_INITIAL_CONDITION",
+        "INPUT_BOUNDARY_CONDITION"
+      ]
+    },
+    "APPROX_FLUID_HYDROSTATIC": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "approximation",
+      "lean_modules": [
+        "GeoLean.Dynamics.ThetisHydrostaticPressure"
+      ],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "BALANCE_LINEAR_MOMENTUM",
+        "BALANCE_ENERGY_ENTROPY",
+        "APPROX_NEWTONIAN_GRAVITY",
+        "INPUT_REGIME_SCALE",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_BOUNDARY_CONDITION"
+      ]
+    },
+    "APPROX_GEOCHRONOLOGY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "approximation",
+      "lean_modules": [],
+      "requires": [
+        "ROOT_STANDARD_MODEL",
+        "INPUT_COMPOSITION",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "APPROX_NEWTONIAN_GRAVITY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "approximation",
+      "lean_modules": [],
+      "requires": [
+        "ROOT_RELATIVITY",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "APPROX_POROUS_FLOW": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "approximation",
+      "lean_modules": [
+        "GeoLean.Hydrogeology.DarcyTravel"
+      ],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_BOUNDARY_CONDITION"
+      ]
+    },
+    "APPROX_QUASISTATIC_EM": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "approximation",
+      "lean_modules": [
+        "GeoLean.Physics.SimPEGMaxwellElimination"
+      ],
+      "requires": [
+        "ROOT_MAXWELL",
+        "BALANCE_CHARGE",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_REGIME_SCALE",
+        "INPUT_BOUNDARY_CONDITION"
+      ]
+    },
+    "APPROX_RADIATIVE_TRANSFER": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "approximation",
+      "lean_modules": [],
+      "requires": [
+        "ROOT_MAXWELL",
+        "BALANCE_ENERGY_ENTROPY",
+        "INPUT_COMPOSITION",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "APPROX_REACTIVE_TRANSPORT": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "approximation",
+      "lean_modules": [
+        "GeoLean.Coupling.ReactionConstitutiveBalance"
+      ],
+      "requires": [
+        "BALANCE_CHEMICAL_SPECIES",
+        "BALANCE_ENERGY_ENTROPY",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_COUPLING"
+      ]
+    },
+    "APPROX_SEDIMENT_TRANSPORT": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "approximation",
+      "lean_modules": [
+        "GeoLean.Geophysics.GrainShapeTransport"
+      ],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "BALANCE_LINEAR_MOMENTUM",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "APPROX_SHALLOW_ICE_SHELF": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "approximation",
+      "lean_modules": [
+        "GeoLean.Dynamics.UaMassContinuity",
+        "GeoLean.Dynamics.UaSSAScaling"
+      ],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "BALANCE_LINEAR_MOMENTUM",
+        "BALANCE_ANGULAR_MOMENTUM",
+        "APPROX_NEWTONIAN_GRAVITY",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_INITIAL_CONDITION",
+        "INPUT_BOUNDARY_CONDITION",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "BALANCE_ANGULAR_MOMENTUM": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "continuum_balance",
+      "lean_modules": [],
+      "requires": [
+        "ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION",
+        "INPUT_DOMAIN_GEOMETRY"
+      ]
+    },
+    "BALANCE_CHARGE": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "continuum_balance",
+      "lean_modules": [
+        "GeoLean.Physics.MaxwellChargeContinuity"
+      ],
+      "requires": [
+        "ROOT_MAXWELL"
+      ]
+    },
+    "BALANCE_CHEMICAL_SPECIES": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "continuum_balance",
+      "lean_modules": [
+        "GeoLean.Coupling.ReactionConstitutiveBalance"
+      ],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "ROOT_LOCAL_ELEMENTAL_CONSERVATION",
+        "INPUT_COMPOSITION"
+      ]
+    },
+    "BALANCE_CLASSICAL_MASS": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "continuum_balance",
+      "lean_modules": [
+        "GeoLean.Continuum.OrientedMeshConservation",
+        "GeoLean.Dynamics.UaMassContinuity"
+      ],
+      "requires": [
+        "ROOT_LOCAL_MASS_CONSERVATION",
+        "INPUT_COMPOSITION"
+      ]
+    },
+    "BALANCE_ENERGY_ENTROPY": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "continuum_balance",
+      "lean_modules": [
+        "GeoLean.Continuum.CoupledEnergy"
+      ],
+      "requires": [
+        "ROOT_THERMODYNAMICS",
+        "ROOT_LOCAL_ENERGY_CONSERVATION"
+      ]
+    },
+    "BALANCE_LINEAR_MOMENTUM": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "continuum_balance",
+      "lean_modules": [
+        "GeoLean.Dynamics.UaSSAScaling"
+      ],
+      "requires": [
+        "ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION",
+        "INPUT_DOMAIN_GEOMETRY"
+      ]
+    },
+    "INPUT_BIOLOGICAL_MECHANISM": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_BOUNDARY_CONDITION": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_COMPOSITION": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_CONSTITUTIVE_LAW": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_COUPLING": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_DOMAIN_GEOMETRY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_INITIAL_CONDITION": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_OBSERVATION_OPERATOR": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_REGIME_SCALE": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_SAMPLING_DEPENDENCE": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "requires": []
+    },
+    "LIMIT_CLASSICAL_CONTINUUM": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "classical_limit",
+      "lean_modules": [],
+      "requires": [
+        "ROOT_QUANTUM",
+        "ROOT_RELATIVITY",
+        "ROOT_STANDARD_MODEL"
+      ]
+    },
+    "METHOD_FINITE_ELEMENT": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.FEM.WeakSolution",
+        "GeoLean.FEM.Reliability"
+      ],
+      "requires": [
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_BOUNDARY_CONDITION"
+      ]
+    },
+    "METHOD_FINITE_VOLUME": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Continuum.OrientedMeshConservation"
+      ],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "INPUT_DOMAIN_GEOMETRY"
+      ]
+    },
+    "METHOD_TIME_EVOLUTION": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Dynamics.ValidatedEvolution"
+      ],
+      "requires": [
+        "INPUT_INITIAL_CONDITION",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "METHOD_UNCERTAINTY_OBSERVATION": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Statistics.JointRisk"
+      ],
+      "requires": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "INPUT_SAMPLING_DEPENDENCE"
+      ]
+    },
+    "ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION": {
+      "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
+      "kind": "fundamental_law",
+      "lean_modules": [],
+      "requires": []
+    },
+    "ROOT_LOCAL_ELEMENTAL_CONSERVATION": {
+      "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
+      "kind": "fundamental_law",
+      "lean_modules": [],
+      "requires": []
+    },
+    "ROOT_LOCAL_ENERGY_CONSERVATION": {
+      "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
+      "kind": "fundamental_law",
+      "lean_modules": [],
+      "requires": []
+    },
+    "ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION": {
+      "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
+      "kind": "fundamental_law",
+      "lean_modules": [],
+      "requires": []
+    },
+    "ROOT_LOCAL_MASS_CONSERVATION": {
+      "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
+      "kind": "fundamental_law",
+      "lean_modules": [],
+      "requires": []
+    },
+    "ROOT_MAXWELL": {
+      "formalization_status": "SCOPED_LEAN_SUBCLAIM",
+      "kind": "fundamental_law",
+      "lean_modules": [
+        "GeoLean.Physics.MaxwellChargeContinuity",
+        "GeoLean.Physics.MagnetostaticLaplace"
+      ],
+      "requires": []
+    },
+    "ROOT_QUANTUM": {
+      "formalization_status": "SCOPED_LEAN_SUBCLAIM",
+      "kind": "fundamental_law",
+      "lean_modules": [
+        "GeoLean.Physics.TwoStateSchrodinger"
+      ],
+      "requires": []
+    },
+    "ROOT_RELATIVITY": {
+      "formalization_status": "SCOPED_LEAN_SUBCLAIM",
+      "kind": "fundamental_law",
+      "lean_modules": [
+        "GeoLean.Physics.LorentzInterval"
+      ],
+      "requires": []
+    },
+    "ROOT_STANDARD_MODEL": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "fundamental_law",
+      "lean_modules": [],
+      "requires": []
+    },
+    "ROOT_THERMODYNAMICS": {
+      "formalization_status": "SCOPED_LEAN_SUBCLAIM",
+      "kind": "fundamental_law",
+      "lean_modules": [
+        "GeoLean.Physics.ThermodynamicPair"
+      ],
+      "requires": []
+    },
+    "ROUTE_ASTROPARTICLE": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "ROOT_QUANTUM",
+        "ROOT_RELATIVITY",
+        "ROOT_STANDARD_MODEL",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_OBSERVATION_OPERATOR"
+      ]
+    },
+    "ROUTE_ATMOSPHERE": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "BALANCE_ENERGY_ENTROPY",
+        "INPUT_COMPOSITION"
+      ]
+    },
+    "ROUTE_CLIMATE": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_ENERGY_ENTROPY",
+        "INPUT_COUPLING",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "ROUTE_ECOLOGY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "INPUT_BIOLOGICAL_MECHANISM"
+      ]
+    },
+    "ROUTE_EM": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "ROOT_MAXWELL",
+        "INPUT_COMPOSITION",
+        "INPUT_DOMAIN_GEOMETRY"
+      ]
+    },
+    "ROUTE_GEOCHEMISTRY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_CHEMICAL_SPECIES",
+        "BALANCE_ENERGY_ENTROPY",
+        "INPUT_COMPOSITION"
+      ]
+    },
+    "ROUTE_GEOLOGY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_COMPOSITION"
+      ]
+    },
+    "ROUTE_HYDROLOGY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_BOUNDARY_CONDITION"
+      ]
+    },
+    "ROUTE_ICE": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "BALANCE_LINEAR_MOMENTUM",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_DOMAIN_GEOMETRY"
+      ]
+    },
+    "ROUTE_INVERSE_METHOD": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "ROUTE_OCEAN": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "BALANCE_ENERGY_ENTROPY",
+        "INPUT_DOMAIN_GEOMETRY"
+      ]
+    },
+    "ROUTE_PALEONTOLOGY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_OBSERVATION_OPERATOR"
+      ]
+    },
+    "ROUTE_PLANETARY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_COMPOSITION"
+      ]
+    },
+    "ROUTE_POLLUTION": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_CHEMICAL_SPECIES",
+        "INPUT_COMPOSITION",
+        "INPUT_COUPLING"
+      ]
+    },
+    "ROUTE_SEDIMENT": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "BALANCE_LINEAR_MOMENTUM",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "ROUTE_SEISMIC": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_LINEAR_MOMENTUM",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_DOMAIN_GEOMETRY"
+      ]
+    },
+    "ROUTE_SOIL": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "paper_route",
+      "lean_modules": [],
+      "requires": [
+        "BALANCE_CLASSICAL_MASS",
+        "INPUT_COMPOSITION",
+        "INPUT_DOMAIN_GEOMETRY"
+      ]
+    }
+  },
+  "openalex_primary_subfield_candidate_routes": {
+    "Atmospheric Science": [
+      "ROUTE_ATMOSPHERE"
+    ],
+    "Earth-Surface Processes": [
+      "ROUTE_SEDIMENT"
+    ],
+    "Ecological Modeling": [
+      "ROUTE_ECOLOGY"
+    ],
+    "Ecology": [
+      "ROUTE_ECOLOGY"
+    ],
+    "Environmental Chemistry": [
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "Environmental Engineering": [
+      "ROUTE_POLLUTION",
+      "ROUTE_HYDROLOGY"
+    ],
+    "Geochemistry and Petrology": [
+      "ROUTE_GEOCHEMISTRY",
+      "ROUTE_GEOLOGY"
+    ],
+    "Geology": [
+      "ROUTE_GEOLOGY"
+    ],
+    "Geophysics": [
+      "ROUTE_SEISMIC",
+      "ROUTE_EM"
+    ],
+    "Global and Planetary Change": [
+      "ROUTE_CLIMATE"
+    ],
+    "Nature and Landscape Conservation": [
+      "ROUTE_ECOLOGY"
+    ],
+    "Oceanography": [
+      "ROUTE_OCEAN"
+    ],
+    "Paleontology": [
+      "ROUTE_PALEONTOLOGY"
+    ],
+    "Pollution": [
+      "ROUTE_POLLUTION"
+    ],
+    "Soil Science": [
+      "ROUTE_SOIL"
+    ],
+    "Space and Planetary Science": [
+      "ROUTE_PLANETARY"
+    ],
+    "Waste Management and Disposal": [
+      "ROUTE_POLLUTION"
+    ],
+    "Water Science and Technology": [
+      "ROUTE_HYDROLOGY"
+    ]
+  },
+  "paper_assumption_types_select_only_when_applicable": [
+    "INPUT_DOMAIN_GEOMETRY",
+    "INPUT_COMPOSITION",
+    "INPUT_CONSTITUTIVE_LAW",
+    "INPUT_INITIAL_CONDITION",
+    "INPUT_BOUNDARY_CONDITION",
+    "INPUT_COUPLING",
+    "INPUT_REGIME_SCALE",
+    "INPUT_OBSERVATION_OPERATOR",
+    "INPUT_SAMPLING_DEPENDENCE",
+    "INPUT_BIOLOGICAL_MECHANISM"
+  ],
+  "source_checked_partial_route_overrides": {
+    "OA-GEO-W2120013349": [
+      "ROUTE_ECOLOGY"
+    ],
+    "OA-GEO-W2529422904": [
+      "ROUTE_EM"
+    ],
+    "OA-GEO-W2732270144": [
+      "ROUTE_OCEAN",
+      "ROUTE_ICE"
+    ],
+    "OA-GEO-W2738226874": [
+      "ROUTE_SEISMIC"
+    ],
+    "OA-GEO-W2770840879": [
+      "ROUTE_OCEAN"
+    ],
+    "OA-GEO-W2946141553": [
+      "ROUTE_ICE",
+      "ROUTE_CLIMATE"
+    ],
+    "OA-GEO-W3141646501": [
+      "ROUTE_GEOCHEMISTRY"
+    ],
+    "OA-GEO-W4315588586": [
+      "ROUTE_SEDIMENT"
+    ],
+    "OA-GEO-W4387494495": [
+      "ROUTE_EM"
+    ],
+    "OA-GEO-W7160082619": [
+      "ROUTE_GEOLOGY"
+    ]
+  },
+  "source_checked_partial_specific_dependency_overrides": {
+    "OA-GEO-W2120013349": [],
+    "OA-GEO-W2529422904": [
+      "APPROX_QUASISTATIC_EM"
+    ],
+    "OA-GEO-W2732270144": [
+      "INPUT_COUPLING",
+      "INPUT_CONSTITUTIVE_LAW"
+    ],
+    "OA-GEO-W2738226874": [
+      "APPROX_ELASTIC_WAVES",
+      "METHOD_TIME_EVOLUTION"
+    ],
+    "OA-GEO-W2770840879": [
+      "APPROX_FLUID_HYDROSTATIC",
+      "METHOD_FINITE_ELEMENT",
+      "METHOD_TIME_EVOLUTION"
+    ],
+    "OA-GEO-W2946141553": [
+      "APPROX_SHALLOW_ICE_SHELF",
+      "METHOD_TIME_EVOLUTION",
+      "METHOD_UNCERTAINTY_OBSERVATION"
+    ],
+    "OA-GEO-W3141646501": [
+      "INPUT_CONSTITUTIVE_LAW",
+      "INPUT_REGIME_SCALE"
+    ],
+    "OA-GEO-W4315588586": [
+      "APPROX_SEDIMENT_TRANSPORT"
+    ],
+    "OA-GEO-W4387494495": [
+      "ROOT_MAXWELL"
+    ],
+    "OA-GEO-W7160082619": [
+      "BALANCE_LINEAR_MOMENTUM",
+      "BALANCE_ENERGY_ENTROPY",
+      "METHOD_TIME_EVOLUTION"
+    ]
+  }
+}

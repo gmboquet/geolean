@@ -5,6 +5,8 @@ import GeoLean.Wire.Graph.GeneratedView
 import GeoLean.Wire.Graph.ConfirmedRoot
 import GeoLean.Wire.Graph.PresentationEncoding
 import GeoLean.Proof.ControlledStudy
+import GeoLean.Proof.DependencyRelations
+import GeoLean.Proof.EarthChallengeDependencyCatalog
 import GeoLean.Proof.ControlledStudyOriginals
 import GeoLean.Proof.ControlledStudyCoupledRoot
 import GeoLean.Proof.ControlledStudyRefinedRoot

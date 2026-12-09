@@ -8,6 +8,12 @@ The [GeoLean tutorial](docs/guide.md) starts with a Lean conservation proof
 and follows a geoscience study through numerical verification, uncertainty,
 observation-based validation, and replay.
 
+The [Earth Challenge proof-relationship plan](docs/earth-challenge-proof-relationship-plan.md)
+indexes source-to-physics obligations across the external geoscience corpus.
+Its per-paper routes distinguish source-checked partial theory from topic-only
+candidates, and its shared graph lists the fundamental, continuum, closure,
+approximation, and numerical dependencies that GeoLean must prove or discharge.
+
 `GeoLean.Continuum.OrientedMeshConservation` proves that signed transfers
 cancel on any finite directed cell mesh. It also derives a global inventory
 balance from explicit local balances, handles changing cell volumes, and bounds

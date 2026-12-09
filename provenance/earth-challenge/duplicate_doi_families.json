@@ -1,0 +1,1167 @@
+[
+  {
+    "candidate_routes_by_source": {
+      "DP1366": [
+        "ROUTE_SEDIMENT"
+      ],
+      "DP1732": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1007/bf00373790",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1366",
+      "DP1732"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI124": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ],
+      "DP1583": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1007/s10682-026-10405-3",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI124",
+      "DP1583"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP654": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PLANETARY"
+      ],
+      "DP914": [
+        "ROUTE_ASTROPARTICLE",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1016/0031-9201(81)90046-7",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP654",
+      "DP914"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI114": [
+        "ROUTE_OCEAN"
+      ],
+      "DP1506": [
+        "ROUTE_OCEAN"
+      ]
+    },
+    "doi_family": "doi:10.1016/j.chaos.2026.118374",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI114",
+      "DP1506"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI73": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_POLLUTION"
+      ],
+      "DP1050": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_POLLUTION"
+      ]
+    },
+    "doi_family": "doi:10.1021/acs.est.4c13284",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI73",
+      "DP1050"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI81": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_POLLUTION"
+      ],
+      "DP1051": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_POLLUTION"
+      ]
+    },
+    "doi_family": "doi:10.1021/acs.est.6c06032",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI81",
+      "DP1051"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP211": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_HYDROLOGY"
+      ],
+      "GH101": [
+        "ROUTE_GEOCHEMISTRY",
+        "ROUTE_HYDROLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2008wr007002",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP211",
+      "GH101"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1221": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ],
+      "R105": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2020gl091220",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1221",
+      "R105"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1711": [
+        "ROUTE_GEOCHEMISTRY",
+        "ROUTE_GEOLOGY"
+      ],
+      "MA076": [
+        "ROUTE_GEOCHEMISTRY",
+        "ROUTE_GEOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2023gc011279",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1711",
+      "MA076"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP658": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PLANETARY"
+      ],
+      "R057": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2024gc011507",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP658",
+      "R057"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP864": [
+        "ROUTE_CLIMATE"
+      ],
+      "MA006": [
+        "ROUTE_CLIMATE"
+      ]
+    },
+    "doi_family": "doi:10.1029/2024gl112295",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP864",
+      "MA006"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1515": [
+        "ROUTE_OCEAN"
+      ],
+      "R244": [
+        "ROUTE_OCEAN"
+      ]
+    },
+    "doi_family": "doi:10.1029/2024jc020985",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1515",
+      "R244"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI186": [
+        "ROUTE_SEDIMENT"
+      ],
+      "DP1362": [
+        "ROUTE_SEDIMENT"
+      ]
+    },
+    "doi_family": "doi:10.1029/2024jf007759",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI186",
+      "DP1362"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI43": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ],
+      "DP1760": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2024jh000151",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI43",
+      "DP1760"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1172": [
+        "ROUTE_ICE"
+      ],
+      "R304": [
+        "ROUTE_ICE"
+      ]
+    },
+    "doi_family": "doi:10.1029/2024wr037885",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1172",
+      "R304"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1660": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ],
+      "R370": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2024wr039452",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1660",
+      "R370"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1550": [
+        "ROUTE_EM",
+        "ROUTE_GEOLOGY",
+        "ROUTE_SEISMIC"
+      ],
+      "MA047": [
+        "ROUTE_EM",
+        "ROUTE_GEOLOGY",
+        "ROUTE_SEISMIC"
+      ]
+    },
+    "doi_family": "doi:10.1029/2025ea004545",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1550",
+      "MA047"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI140": [
+        "ROUTE_HYDROLOGY"
+      ],
+      "DP965": [
+        "ROUTE_HYDROLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2025gl118317",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI140",
+      "DP965"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI106": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PLANETARY"
+      ],
+      "DP659": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2025jb033024",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI106",
+      "DP659"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1763": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ],
+      "LC020": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2025sw004364",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1763",
+      "LC020"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1762": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ],
+      "MA100": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2025sw004544",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1762",
+      "MA100"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI44": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ],
+      "DP1761": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2025sw004900",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI44",
+      "DP1761"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1720": [
+        "ROUTE_GEOCHEMISTRY"
+      ],
+      "MA059": [
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2025wr040484",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1720",
+      "MA059"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1681": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_HYDROLOGY"
+      ],
+      "LC019": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_HYDROLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2026ef008158",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1681",
+      "LC019"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1230": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ],
+      "LC007": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2026ms005767",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1230",
+      "LC007"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI90": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ],
+      "DP1770": [
+        "ROUTE_EM",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1029/2026sw004994",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI90",
+      "DP1770"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP707": [
+        "ROUTE_PALEONTOLOGY"
+      ],
+      "K01": [
+        "ROUTE_PALEONTOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1038/nature08745",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP707",
+      "K01"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1631": [
+        "ROUTE_PLANETARY",
+        "ROUTE_SEDIMENT"
+      ],
+      "S127": [
+        "ROUTE_PLANETARY",
+        "ROUTE_SEDIMENT"
+      ]
+    },
+    "doi_family": "doi:10.1038/nature13153",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1631",
+      "S127"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1574": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY",
+        "ROUTE_PLANETARY"
+      ],
+      "L01": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1038/nchem.2202",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1574",
+      "L01"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1053": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ],
+      "T043": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1038/s41467-020-19744-3",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1053",
+      "T043"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1212": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_POLLUTION"
+      ],
+      "T019": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_POLLUTION"
+      ]
+    },
+    "doi_family": "doi:10.1038/s41467-022-31940-x",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1212",
+      "T019"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "MA009": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_SEISMIC"
+      ],
+      "R26-CSEP": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_SEISMIC"
+      ]
+    },
+    "doi_family": "doi:10.1038/s41467-026-76243-7",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "MA009",
+      "R26-CSEP"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1621": [
+        "ROUTE_PLANETARY"
+      ],
+      "T030": [
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1038/s41550-023-02160-0",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1621",
+      "T030"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1580": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ],
+      "MA048": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1038/s41586-023-06411-y",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1580",
+      "MA048"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1581": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ],
+      "MA049": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1038/s41586-023-06412-x",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1581",
+      "MA049"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP708": [
+        "ROUTE_PALEONTOLOGY"
+      ],
+      "K02": [
+        "ROUTE_PALEONTOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1038/s43247-024-01983-7",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP708",
+      "K02"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI245": [
+        "ROUTE_CLIMATE"
+      ],
+      "MA025": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1073/pnas.2106140118",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI245",
+      "MA025"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI19": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ],
+      "DP1054": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1073/pnas.2407652121",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI19",
+      "DP1054"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI207": [
+        "ROUTE_GEOCHEMISTRY"
+      ],
+      "DP1722": [
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1073/pnas.2504109122",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI207",
+      "DP1722"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI209": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ],
+      "DP1731": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1103/physreve.98.043311",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI209",
+      "DP1731"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1571": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY",
+        "ROUTE_PLANETARY"
+      ],
+      "L04": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY",
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "doi:10.1126/science.adt2760",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1571",
+      "L04"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI89": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_HYDROLOGY"
+      ],
+      "DP1651": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_HYDROLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1130/g53947.1",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI89",
+      "DP1651"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI275": [],
+      "SEQ-GC036-SIGNOR1982": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1130/spe190-p291",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI275",
+      "SEQ-GC036-SIGNOR1982"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI14": [
+        "ROUTE_ATMOSPHERE",
+        "ROUTE_ECOLOGY",
+        "ROUTE_EM"
+      ],
+      "DP401": [
+        "ROUTE_ATMOSPHERE",
+        "ROUTE_EM"
+      ]
+    },
+    "doi_family": "doi:10.1175/waf-d-22-0019.1",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI14",
+      "DP401"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI165": [
+        "ROUTE_CLIMATE",
+        "ROUTE_ECOLOGY"
+      ],
+      "DP1701": [
+        "ROUTE_CLIMATE",
+        "ROUTE_ECOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.1186/s42408-023-00241-z",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI165",
+      "DP1701"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI274": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ],
+      "DP1261": [
+        "ROUTE_HYDROLOGY",
+        "ROUTE_OCEAN"
+      ]
+    },
+    "doi_family": "doi:10.1214/11-ba618",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI274",
+      "DP1261"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1585": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ],
+      "N01": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ]
+    },
+    "doi_family": "doi:10.1371/journal.pbio.0060102",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1585",
+      "N01"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1001": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_SEISMIC"
+      ],
+      "MA093": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_SEISMIC"
+      ]
+    },
+    "doi_family": "doi:10.21420/9bmk-zk64",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1001",
+      "MA093"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1422": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ],
+      "MA037": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ]
+    },
+    "doi_family": "doi:10.3389/fspas.2026.1695325",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1422",
+      "MA037"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI235": [
+        "ROUTE_SOIL"
+      ],
+      "DP1751": [
+        "ROUTE_SOIL"
+      ]
+    },
+    "doi_family": "doi:10.3390/atmos15070843",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI235",
+      "DP1751"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1520": [
+        "ROUTE_CLIMATE",
+        "ROUTE_HYDROLOGY"
+      ],
+      "MA045": [
+        "ROUTE_CLIMATE",
+        "ROUTE_HYDROLOGY"
+      ]
+    },
+    "doi_family": "doi:10.3390/rs18071097",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1520",
+      "MA045"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "NBS2-MORENO-2017": [
+        "ROUTE_ECOLOGY",
+        "ROUTE_GEOCHEMISTRY"
+      ],
+      "R354": []
+    },
+    "doi_family": "title:anthropogenic ecosystem disturbance and the recovery debt",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "NBS2-MORENO-2017",
+      "R354"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "FD110": [],
+      "FD303": []
+    },
+    "doi_family": "title:aquifer compaction due to groundwater pumping",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "FD110",
+      "FD303"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI218": [
+        "ROUTE_PLANETARY"
+      ],
+      "DP756": [
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "title:experimental quantification of hydrogen content in the earth s core",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI218",
+      "DP756"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP760": [
+        "ROUTE_PLANETARY"
+      ],
+      "GH116": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_PALEONTOLOGY"
+      ]
+    },
+    "doi_family": "title:extraterrestrial cause for the cretaceous tertiary extinction",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP760",
+      "GH116"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "MA003": [
+        "ROUTE_OCEAN",
+        "ROUTE_SEDIMENT"
+      ],
+      "R268": []
+    },
+    "doi_family": "title:global subsidence of river deltas",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "MA003",
+      "R268"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "FD119": [],
+      "FD305": []
+    },
+    "doi_family": "title:ingredients for life at enceladus",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "FD119",
+      "FD305"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI35": [
+        "ROUTE_HYDROLOGY"
+      ],
+      "NBS-WATER-MCLSTM-2021": []
+    },
+    "doi_family": "title:mc lstm mass conserving lstm",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI35",
+      "NBS-WATER-MCLSTM-2021"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP1003": [
+        "ROUTE_GEOCHEMISTRY",
+        "ROUTE_GEOLOGY",
+        "ROUTE_PLANETARY",
+        "ROUTE_SEISMIC"
+      ],
+      "GH239": []
+    },
+    "doi_family": "title:modeling of rock friction 1 experimental results and constitutive equations",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP1003",
+      "GH239"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "AI219": [
+        "ROUTE_PLANETARY"
+      ],
+      "DP755": [
+        "ROUTE_PLANETARY"
+      ]
+    },
+    "doi_family": "title:nitrogen isotope evidence for earth s heterogeneous accretion of volatiles",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "AI219",
+      "DP755"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "GH031": [],
+      "GH241": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_HYDROLOGY"
+      ]
+    },
+    "doi_family": "title:phreeqc mcq 200 a diagnostic benchmark for tool augmented scientific simulator agents",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "GH031",
+      "GH241"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "ED002": [],
+      "FD101": [],
+      "GH019": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_SEISMIC"
+      ]
+    },
+    "doi_family": "title:reid s elastic rebound theory",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "ED002",
+      "FD101",
+      "GH019"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "DP555": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_SEDIMENT"
+      ],
+      "GH234": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_SEDIMENT"
+      ]
+    },
+    "doi_family": "title:some remarks on the development of sedimentary basins",
+    "route_sets_disagree": false,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "DP555",
+      "GH234"
+    ]
+  },
+  {
+    "candidate_routes_by_source": {
+      "CE053": [
+        "ROUTE_ATMOSPHERE",
+        "ROUTE_ECOLOGY"
+      ],
+      "PR008": [
+        "ROUTE_ATMOSPHERE",
+        "ROUTE_CLIMATE",
+        "ROUTE_ECOLOGY",
+        "ROUTE_EM",
+        "ROUTE_HYDROLOGY"
+      ]
+    },
+    "doi_family": "title:wmo world weather research programme",
+    "route_sets_disagree": true,
+    "same_paper_version_verified": false,
+    "source_ids": [
+      "CE053",
+      "PR008"
+    ]
+  }
+]
