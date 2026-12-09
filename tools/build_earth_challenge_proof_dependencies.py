@@ -70,6 +70,9 @@ NODES = {
     'BRIDGE_LOCAL_CONSERVATION_TO_BOX': node('mathematical_bridge',
         modules=['GeoLean.Continuum.LocalFieldToBoxBalance'],
         status='SHARED_BRIDGE_PARTIAL'),
+    'BRIDGE_MOVING_UPPER_LIMIT': node('mathematical_bridge',
+        modules=['GeoLean.Continuum.MovingUpperLimit'],
+        status='SHARED_BRIDGE_PARTIAL'),
     'BRIDGE_TIME_DERIVATIVE_TO_INVENTORY': node('mathematical_bridge',
         ['BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
         ['GeoLean.Continuum.TimeDependentBoxBalance'],
@@ -121,6 +124,7 @@ NODES = {
         ['BALANCE_CLASSICAL_MASS', 'ROOT_LOCAL_ELEMENTAL_CONSERVATION',
          'INPUT_COMPOSITION', 'BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
         ['GeoLean.Continuum.LocalFieldToBoxBalance',
+         'GeoLean.Continuum.SpeciesReactionInvariant',
          'GeoLean.Coupling.ReactionConstitutiveBalance'],
         'SHARED_BRIDGE_PARTIAL'),
     'APPROX_NEWTONIAN_GRAVITY': node('approximation',
@@ -259,6 +263,7 @@ OPEN_OBLIGATIONS = {
     'LIMIT_CLASSICAL_CONTINUUM': 'Prove a controlled coarse-grained limit for the selected species, frame and scale; no universal limit is available.',
     'BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL': 'Extend the fixed-interval result to moving boundaries and justify time differentiation under the integral.',
     'BRIDGE_LOCAL_CONSERVATION_TO_BOX': 'Extend the rectangular smooth-field divergence result to curved/moving domains and material interfaces.',
+    'BRIDGE_MOVING_UPPER_LIMIT': 'Bind paper regularity witnesses; extend the dominated one-sided result to two moving boundaries, curved domains, interfaces and weak fields.',
     'BRIDGE_TIME_DERIVATIVE_TO_INVENTORY': 'Extend the fixed-box dominated derivative result to moving domains, weak solutions and paper-specific regularity.',
     'BRIDGE_EXACT_BALANCE_TO_NUMERICAL_RESIDUAL': 'Derive paper-specific storage, flux and source error budgets from the adopted discretization and solver.',
     'BRIDGE_TIME_FIELD_TO_NUMERICAL_RESIDUAL': 'Bind a source-specific field law and prove numerical rate, flux and source error bounds for the actual solver.',
@@ -395,7 +400,8 @@ SOURCE_SPECIFIC_DEPENDENCIES = {
     'OA-GEO-W2529422904': ['APPROX_QUASISTATIC_EM'],
     'OA-GEO-W2732270144': ['INPUT_COUPLING', 'INPUT_CONSTITUTIVE_LAW'],
     'OA-GEO-W2738226874': ['APPROX_ELASTIC_WAVES', 'METHOD_TIME_EVOLUTION'],
-    'OA-GEO-W2770840879': ['APPROX_FLUID_HYDROSTATIC', 'METHOD_FINITE_ELEMENT',
+    'OA-GEO-W2770840879': ['APPROX_FLUID_HYDROSTATIC',
+                           'BRIDGE_MOVING_UPPER_LIMIT', 'METHOD_FINITE_ELEMENT',
                            'METHOD_TIME_EVOLUTION'],
     'OA-GEO-W2946141553': ['APPROX_SHALLOW_ICE_SHELF',
                            'METHOD_TIME_EVOLUTION',
@@ -414,6 +420,8 @@ SOURCE_SPECIFIC_DEPENDENCIES = {
 SOURCE_PROOF_ADDENDA = {
     'OA-GEO-W2738226874': [
         'references/OA-GEO-W2738226874/openswpc_field_to_box_addendum.json'],
+    'OA-GEO-W2770840879': [
+        'references/OA-GEO-W2770840879/thetis_moving_surface_addendum.json'],
 }
 
 
@@ -443,6 +451,18 @@ def verified_pdf_hashes(corpus_root, source_id, payload_cache):
             raise ValueError(f'{source_id}: original PDF payload hash drift: {expected}')
         hashes.add(expected)
     return hashes
+
+
+def read_hash_bound_source_index(corpus_root, basename, summary_sha_key):
+    raw = (corpus_root / f'{basename}.jsonl').read_bytes()
+    summary = json.loads((corpus_root / f'{basename}_summary.json').read_bytes())
+    if digest(raw) != summary[summary_sha_key]:
+        raise ValueError(f'{basename}: source index hash drift')
+    rows = [json.loads(line) for line in raw.splitlines()]
+    by_id = {row['source_id']: row for row in rows}
+    if len(by_id) != len(rows):
+        raise ValueError(f'{basename}: duplicate source IDs')
+    return by_id, digest(raw)
 
 
 def encoded(value):
@@ -538,6 +558,7 @@ def generated_lean_catalog():
     lines.extend(f'  | .{name} => {rank(name)}' for name in names)
     lines.extend([
         '',
+        'set_option maxHeartbeats 800000 in',
         'theorem direct_rank_decreases :',
         '    ∀ claim prerequisite, requires claim prerequisite →',
         '      rank prerequisite < rank claim := by',
@@ -578,6 +599,27 @@ def main():
     source_rows = [json.loads(line) for line in source_raw.splitlines()]
     if len(source_rows) != 93975 or len({r['source_id'] for r in source_rows}) != len(source_rows):
         raise ValueError('Earth Challenge source inventory drift or duplicate IDs')
+    text_lead_path = args.corpus_root / 'source_proof_text_leads.jsonl.gz'
+    text_lead_raw = text_lead_path.read_bytes()
+    text_lead_summary = json.loads((args.corpus_root /
+        'source_proof_text_leads_summary.json').read_bytes())
+    if (text_lead_summary['source_register_sha256'] != digest(source_raw) or
+            text_lead_summary['index_gzip_sha256'] != digest(text_lead_raw)):
+        raise ValueError('source proof text leads do not match the source register')
+    text_lead_rows = [json.loads(line) for line in gzip.decompress(text_lead_raw).splitlines()]
+    text_leads_by_id = {row['source_id']: row for row in text_lead_rows}
+    if (len(text_lead_rows) != text_lead_summary['verified_text_sources_indexed'] or
+            len(text_leads_by_id) != len(text_lead_rows)):
+        raise ValueError('source proof text lead count or IDs drift')
+    if any(set(row['candidate_dependency_text_leads']) - set(NODES)
+           for row in text_lead_rows):
+        raise ValueError('source proof text leads refer to unknown dependency nodes')
+    method_leads, method_lead_sha = read_hash_bound_source_index(
+        args.corpus_root, 'openalex_novel_method_page_leads', 'lead_index_sha256')
+    equation_leads, equation_lead_sha = read_hash_bound_source_index(
+        args.corpus_root, 'openalex_geoscience_equation_leads', 'lead_index_sha256')
+    premise_leads, premise_lead_sha = read_hash_bound_source_index(
+        args.corpus_root, 'openalex_physics_premise_text_leads', 'index_sha256')
     observed_subfields = {r['primary_subfield'] for r in source_rows
                           if r.get('primary_subfield')}
     if observed_subfields != set(SUBFIELDS):
@@ -601,6 +643,16 @@ def main():
     source_checked_reuse = collections.Counter()
     for row in sorted(source_rows, key=lambda value: value['source_id']):
         source_id = row['source_id']
+        text_lead = text_leads_by_id.get(source_id)
+        method_lead = method_leads.get(source_id) if text_lead else None
+        equation_lead = equation_leads.get(source_id) if text_lead else None
+        premise_lead = premise_leads.get(source_id) if text_lead else None
+        if text_lead and text_lead['paper_pdf_sha256'] != row.get('paper_pdf_sha256'):
+            raise ValueError(f'{source_id}: source proof text PDF identity drift')
+        for name, item in (('method', method_lead), ('equation', equation_lead),
+                           ('premise', premise_lead)):
+            if item and item['paper_pdf_sha256'] != row.get('paper_pdf_sha256'):
+                raise ValueError(f'{source_id}: {name} page index PDF identity drift')
         receipt_path = (row.get('source_theory_proof_receipt_path') or
                         row.get('source_anchored_theory_receipt_path'))
         receipt_sha = None
@@ -659,6 +711,7 @@ def main():
                 'physical_pdf_page': addendum['physical_pdf_page'],
                 'equation_number': addendum['equation_number'],
                 'status': 'SOURCE_ANCHORED_CONDITIONAL_SUBCLAIM',
+                'next_action': addendum.get('next_action'),
             })
         if source_id in SOURCE_OVERRIDES:
             if not receipt_path:
@@ -717,10 +770,29 @@ def main():
             'original_pdf_sha256': original_pdf_sha,
             'source_checked_partial_assumption_evidence': assumption_evidence,
             'source_checked_proof_addenda': addenda,
+            'source_proof_text_lead_index_path_in_external_corpus':
+                'source_proof_text_leads.jsonl.gz' if text_lead else None,
+            'candidate_dependency_text_lead_node_ids':
+                sorted(text_lead['candidate_dependency_text_leads']) if text_lead else [],
+            'method_heading_physical_pages_from_unverified_text':
+                text_lead['method_heading_physical_pages'] if text_lead else [],
+            'candidate_method_physical_pages_from_unverified_text': sorted({
+                page['physical_pdf_page']
+                for page in method_lead['candidate_pages']}) if method_lead else [],
+            'candidate_equation_physical_pages_from_unverified_text': sorted({
+                lead['physical_pdf_page']
+                for lead in equation_lead['equation_text_leads']}) if equation_lead else [],
+            'candidate_premise_kind_pages_from_unverified_text': {
+                kind: sorted({lead['physical_pdf_page'] for lead in leads})
+                for kind, leads in sorted(premise_lead['premise_and_workflow_text_leads'].items())
+                if leads} if premise_lead else {},
+            'source_proof_text_lead_status':
+                'UNVERIFIED_TEXT_LEADS_ONLY' if text_lead else None,
             'paper_specific_domain_composition_initial_boundary_coupling_fully_bound': False,
             'complete_fundamental_to_paper_lean_proof_verified':
                 row['complete_paper_theory_proof_verified'],
-            'next_action': row['next_action'],
+            'next_action': next((item['next_action'] for item in reversed(addenda)
+                                 if item['next_action']), row['next_action']),
         }
         records.append(record)
         for dependency in closure:
@@ -789,6 +861,23 @@ def main():
         'format': 'geolean-earth-challenge-proof-relationship-snapshot/1',
         'source_register_external_relative_path': 'geoscience_goal_register.jsonl',
         'source_register_sha256': digest(source_raw),
+        'source_proof_text_lead_index_gzip_sha256': digest(text_lead_raw),
+        'source_proof_text_lead_records': len(text_lead_rows),
+        'source_method_page_candidate_index_sha256': method_lead_sha,
+        'source_equation_text_lead_index_sha256': equation_lead_sha,
+        'source_physics_premise_text_lead_index_sha256': premise_lead_sha,
+        'unverified_page_lead_coverage_counts': {
+            'page_preserving_text': sum(bool(r['source_proof_text_lead_status'])
+                                        for r in records),
+            'method_candidate': sum(bool(r['candidate_method_physical_pages_from_unverified_text'])
+                                    for r in records),
+            'equation_candidate': sum(bool(r['candidate_equation_physical_pages_from_unverified_text'])
+                                      for r in records),
+            'premise_candidate': sum(bool(r['candidate_premise_kind_pages_from_unverified_text'])
+                                     for r in records),
+            'dependency_word_candidate': sum(bool(r['candidate_dependency_text_lead_node_ids'])
+                                             for r in records),
+        },
         'earth_challenge_owner_catalog_external_relative_path': 'challenges/catalog.json',
         'earth_challenge_owner_catalog_sha256': digest(owner_catalog_raw),
         'paper_records': len(records),

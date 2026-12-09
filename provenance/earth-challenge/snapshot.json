@@ -7,7 +7,7 @@
   "earth_challenge_owner_catalog_external_relative_path": "challenges/catalog.json",
   "earth_challenge_owner_catalog_sha256": "be9576ac1c79e75dfb762db1b71af7091d431209426b9557f67992e394372027",
   "format": "geolean-earth-challenge-proof-relationship-snapshot/1",
-  "generated_lean_catalog_sha256": "39640155812e2b35d646b4b48d3e7dfe74902cb03ed4a01268f2d2f685d9c0d7",
+  "generated_lean_catalog_sha256": "f2d671b57ec89c1ed3182a3d72fb9ae90ddb47887661e8b09b1ff4a50ca4b825",
   "paper_assumption_type_count": 10,
   "paper_records": 93975,
   "pdf_recovery_status_counts": {
@@ -32,6 +32,7 @@
     "BALANCE_LINEAR_MOMENTUM": 10821,
     "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL": 2,
     "BRIDGE_LOCAL_CONSERVATION_TO_BOX": 63487,
+    "BRIDGE_MOVING_UPPER_LIMIT": 1,
     "INPUT_BIOLOGICAL_MECHANISM": 14455,
     "INPUT_BOUNDARY_CONDITION": 10567,
     "INPUT_COMPOSITION": 69106,
@@ -74,9 +75,9 @@
     "ROUTE_SOIL": 5268
   },
   "records_in_duplicate_doi_families": 129,
-  "register_gzip_sha256": "1fcecd4bfe1595c10501ae243734fc86c17b4516304db7d1befdb83a1b5aeeac",
-  "register_uncompressed_sha256": "9941d32c0ebf9a46735585caa11dd2499f439531aab3cdbfe856fcfeb761397d",
-  "reusable_shared_dependency_node_count": 38,
+  "register_gzip_sha256": "a584de95fb7d65d17a475be49258e4fa7ab0bf8beed68414cb1d8dabc6bd3cb0",
+  "register_uncompressed_sha256": "73805e6aa0d009e57f5dd638103899abd50bf51da051fd8799aa4a3077564500",
+  "reusable_shared_dependency_node_count": 39,
   "route_node_count": 17,
   "routing_basis_counts": {
     "EARTH_CHALLENGE_OWNER_FIELD_CANDIDATE": 2528,
@@ -100,7 +101,7 @@
     "VISUALLY_SCREENED_BACKGROUND_OR_RESULTS_PAGE_ONLY": 3,
     "VISUALLY_SCREENED_METHOD_PAGE_ONLY": 8
   },
-  "shared_dependency_node_count": 48,
+  "shared_dependency_node_count": 49,
   "source_checked_original_pdfs_sha256_verified": 10,
   "source_checked_partial_route_reuse_count_by_node": {
     "APPROX_ELASTIC_WAVES": 1,
@@ -117,6 +118,7 @@
     "BALANCE_LINEAR_MOMENTUM": 6,
     "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL": 2,
     "BRIDGE_LOCAL_CONSERVATION_TO_BOX": 8,
+    "BRIDGE_MOVING_UPPER_LIMIT": 1,
     "INPUT_BIOLOGICAL_MECHANISM": 1,
     "INPUT_BOUNDARY_CONDITION": 4,
     "INPUT_COMPOSITION": 8,
@@ -149,7 +151,12 @@
     "ROUTE_SEISMIC": 1
   },
   "source_checked_partial_theory_receipts": 10,
-  "source_checked_proof_addenda": 1,
+  "source_checked_proof_addenda": 2,
+  "source_equation_text_lead_index_sha256": "2cff93f3344d9322dfb6adfeb30b03cb7c628b9fcd32beb77af58f02b24ec8b0",
+  "source_method_page_candidate_index_sha256": "19df0fa21603032f52a1503e5ff981211e3a94dfcbbb0de95f8fa781fddd75fd",
+  "source_physics_premise_text_lead_index_sha256": "bb19abbcc4403cf2225cad78f2ef051388a70bc9f5cc124dda2f992302455794",
+  "source_proof_text_lead_index_gzip_sha256": "45415eb713546b039c104ac85189b8d4d2364869f92655fc6532450adff480d6",
+  "source_proof_text_lead_records": 13461,
   "source_register_external_relative_path": "geoscience_goal_register.jsonl",
   "source_register_sha256": "4ddaeead9ef986ea924c4413a48b9ef81f94000fead300c4e7cd5d21fe139fe9",
   "topic_subfield_counts": {
@@ -173,5 +180,12 @@
     "Water Science and Technology": 5150
   },
   "unique_doi_families_present": 93910,
+  "unverified_page_lead_coverage_counts": {
+    "dependency_word_candidate": 2001,
+    "equation_candidate": 5232,
+    "method_candidate": 7546,
+    "page_preserving_text": 13461,
+    "premise_candidate": 11428
+  },
   "verified_identical_original_pdf_byte_groups": 24
 }
