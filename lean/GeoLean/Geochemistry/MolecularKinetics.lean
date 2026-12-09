@@ -133,12 +133,35 @@ theorem silicate_acid_paths_balanced :
       ⟨1, 0, 1, 1, 0⟩ + ⟨0, 1, 1, 2, 1⟩ := by
   decide
 
-/-- Xiao and Lasaga (1996), printed barriers in kcal/mol. This orders the
-    inputs to a common-prefactor rate law; the paper's potential-energy
-    barriers alone do not identify activation free energies or prefactors. -/
+/-- Xiao and Lasaga (1996), printed zero-point-corrected MP2 barriers in
+    kcal/mol. Activation free energies and rate prefactors would require
+    additional thermodynamic and kinetic inputs. -/
 theorem quartz_printed_barriers_ordered :
     (449 / 100 : ℚ) < 1891 / 100 := by
   norm_num
+
+/-- A column of a printed activation-energy table in kcal/mol. -/
+structure BarrierTableEntry where
+  electronic : ℚ
+  zeroPointCorrection : ℚ
+  corrected : ℚ
+
+private def quartzFirstSaddle : Fin 3 → BarrierTableEntry :=
+  ![⟨16.63, -0.57, 16.06⟩, ⟨21.60, -0.57, 21.03⟩, ⟨19.48, -0.57, 18.91⟩]
+
+private def quartzSecondSaddle : Fin 3 → BarrierTableEntry :=
+  ![⟨13.56, -2.00, 11.56⟩, ⟨5.68, -2.00, 3.68⟩, ⟨6.49, -2.00, 4.49⟩]
+
+/-- Tables 4 and 5 of Xiao and Lasaga (1996). Reconstruct all six
+    zero-point corrections and bound the corrected energy gap within each
+    reported method. The two saddle energies use their respective precursors. -/
+theorem quartz_barrier_table_arithmetic (method : Fin 3) :
+    let first := quartzFirstSaddle method
+    let second := quartzSecondSaddle method
+    first.electronic + first.zeroPointCorrection = first.corrected ∧
+      second.electronic + second.zeroPointCorrection = second.corrected ∧
+      (4.50 : ℚ) ≤ first.corrected - second.corrected := by
+  fin_cases method <;> norm_num [quartzFirstSaddle, quartzSecondSaddle]
 
 end Xiao
 
@@ -151,5 +174,6 @@ end Xiao
 #print axioms Xiao.quartz_alkaline_paths_balanced
 #print axioms Xiao.silicate_acid_paths_balanced
 #print axioms Xiao.quartz_printed_barriers_ordered
+#print axioms Xiao.quartz_barrier_table_arithmetic
 
 end GeoLean.Geochemistry.MolecularKinetics
