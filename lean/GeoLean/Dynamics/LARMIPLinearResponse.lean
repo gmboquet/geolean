@@ -119,6 +119,56 @@ theorem linear_scaling_when_alpha_zero (t : ℝ) (responseEight : ℝ → ℝ) :
   · rw [paper_equation_six]
     norm_num
 
+/-- The fitted exponent's sign has the paper-stated meaning for a positive
+8 m/year response: positive is superlinear and negative is sublinear under
+doubled forcing. -/
+theorem exponent_classifies_sixteen_scaling
+    (alpha t : ℝ) (responseEight : ℝ → ℝ)
+    (positiveResponse : 0 < responseEight t) :
+    (0 < alpha → 2 * responseEight t <
+      scaledResponseSixteen alpha responseEight t) ∧
+    (alpha < 0 → scaledResponseSixteen alpha responseEight t <
+      2 * responseEight t) := by
+  constructor
+  · intro ha
+    have hpow : (2 : ℝ) ^ (1 : ℝ) < (2 : ℝ) ^ (1 + alpha) :=
+      Real.rpow_lt_rpow_of_exponent_lt (by norm_num) (by linarith)
+    rw [Real.rpow_one] at hpow
+    rw [paper_equation_six]
+    exact mul_lt_mul_of_pos_right hpow positiveResponse
+  · intro ha
+    have hpow : (2 : ℝ) ^ (1 + alpha) < (2 : ℝ) ^ (1 : ℝ) :=
+      Real.rpow_lt_rpow_of_exponent_lt (by norm_num) (by linarith)
+    rw [Real.rpow_one] at hpow
+    rw [paper_equation_six]
+    exact mul_lt_mul_of_pos_right hpow positiveResponse
+
+theorem exponent_classifies_four_scaling
+    (alpha t : ℝ) (responseEight : ℝ → ℝ)
+    (positiveResponse : 0 < responseEight t) :
+    (0 < alpha → scaledResponseFour alpha responseEight t <
+      responseEight t / 2) ∧
+    (alpha < 0 → responseEight t / 2 <
+      scaledResponseFour alpha responseEight t) := by
+  have hhalf : (2 : ℝ) ^ (-1 : ℝ) = 1 / 2 := by
+    rw [Real.rpow_neg_one]
+    norm_num
+  constructor
+  · intro ha
+    have hpow : (2 : ℝ) ^ (-(1 + alpha)) < (2 : ℝ) ^ (-1 : ℝ) :=
+      Real.rpow_lt_rpow_of_exponent_lt (by norm_num) (by linarith)
+    rw [hhalf] at hpow
+    rw [paper_equation_five]
+    have h := mul_lt_mul_of_pos_right hpow positiveResponse
+    nlinarith
+  · intro ha
+    have hpow : (2 : ℝ) ^ (-1 : ℝ) < (2 : ℝ) ^ (-(1 + alpha)) :=
+      Real.rpow_lt_rpow_of_exponent_lt (by norm_num) (by linarith)
+    rw [hhalf] at hpow
+    rw [paper_equation_five]
+    have h := mul_lt_mul_of_pos_right hpow positiveResponse
+    nlinarith
+
 /-- Integrated basal-melt forcing in one sampled time interval. The time
 step carries units of years when basal melt has units of metres per year. -/
 def sampledIntegratedMelt {n : ℕ} (timeStep alpha beta delay : ℝ)
@@ -272,6 +322,8 @@ theorem mass_conservation_alone_does_not_select_response :
 #print axioms paper_equation_five
 #print axioms paper_equation_six
 #print axioms linear_scaling_when_alpha_zero
+#print axioms exponent_classifies_sixteen_scaling
+#print axioms exponent_classifies_four_scaling
 #print axioms discrete_sea_level_from_linear_causal_ice_response
 #print axioms notebook_sea_level_from_strict_causal_ice_response
 #print axioms five_sector_notebook_projection
