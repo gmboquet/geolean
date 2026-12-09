@@ -15,7 +15,7 @@ import functools
 import re
 from pathlib import Path
 
-from index_earth_challenge_cross_doi_titles import title_key
+from index_earth_challenge_cross_doi_titles import assets_for_source, file_sha, title_key
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / 'provenance/earth-challenge'
@@ -647,6 +647,12 @@ def main():
                     set(group['doi_family_keys']) or
                 len(group['doi_family_keys']) < 2):
             raise ValueError('cross-DOI title candidate membership drift')
+        for source_id, manifest_sha in group['source_assets_manifest_sha256'].items():
+            manifest_path = (args.corpus_root / 'references' /
+                             source_id / 'assets.json')
+            if (source_id not in ids or not manifest_path.is_file() or
+                    digest(manifest_path.read_bytes()) != manifest_sha):
+                raise ValueError(f'{source_id}: cross-DOI asset manifest drift')
         for source_id in ids:
             key = title_key(source_by_id[source_id]['title'])
             if (source_id in cross_title_by_id or not key or
@@ -654,6 +660,7 @@ def main():
                 raise ValueError(f'{source_id}: cross-DOI title fingerprint drift')
             cross_title_by_id[source_id] = group
         for pdf_group in group['verified_identical_pdf_byte_groups']:
+            pdf_hash = pdf_group['original_pdf_sha256']
             if (not pdf_group['same_document_version_verified'] or
                     pdf_group['status'] != 'IDENTICAL_ORIGINAL_PDF_BYTES_VERIFIED' or
                     len(pdf_group['source_ids']) < 2 or
@@ -661,9 +668,16 @@ def main():
                     len({source_by_id[source_id]['doi_family']
                          for source_id in pdf_group['source_ids']}) < 2):
                 raise ValueError('cross-DOI exact-PDF group drift')
+            payload = (args.corpus_root / 'payloads' / 'sha256' /
+                       pdf_hash[:2] / pdf_hash)
+            if not payload.is_file() or file_sha(payload) != pdf_hash:
+                raise ValueError(f'cross-DOI exact-PDF payload drift: {pdf_hash}')
             for source_id in pdf_group['source_ids']:
-                exact_pdf_version_by_id[source_id].add(
-                    pdf_group['original_pdf_sha256'])
+                pdfs, manifest_sha = assets_for_source(args.corpus_root, source_id)
+                if (pdf_hash not in pdfs or
+                        manifest_sha != group['source_assets_manifest_sha256'].get(source_id)):
+                    raise ValueError(f'{source_id}: cross-DOI PDF asset evidence drift')
+                exact_pdf_version_by_id[source_id].add(pdf_hash)
     if (len(cross_title_index['groups']) !=
             cross_title_summary['cross_doi_normalized_title_groups'] or
             len(cross_title_by_id) !=
