@@ -37,6 +37,7 @@ NODES = {
         'GeoLean.Physics.TwoStateSchrodinger'], status='SCOPED_LEAN_SUBCLAIM'),
     'ROOT_MAXWELL': node('fundamental_law', modules=[
         'GeoLean.Physics.MaxwellChargeContinuity',
+        'GeoLean.Physics.MaxwellContinuumCharge',
         'GeoLean.Physics.MagnetostaticLaplace'], status='SCOPED_LEAN_SUBCLAIM'),
     'ROOT_THERMODYNAMICS': node('fundamental_law', modules=[
         'GeoLean.Physics.ThermodynamicPair'], status='SCOPED_LEAN_SUBCLAIM'),
@@ -120,7 +121,8 @@ NODES = {
     'BALANCE_CHARGE': node('continuum_balance',
         ['ROOT_MAXWELL', 'BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
         ['GeoLean.Continuum.LocalFieldToBoxBalance',
-         'GeoLean.Physics.MaxwellChargeContinuity'], 'SHARED_BRIDGE_PARTIAL'),
+         'GeoLean.Physics.MaxwellChargeContinuity',
+         'GeoLean.Physics.MaxwellContinuumCharge'], 'SHARED_BRIDGE_PARTIAL'),
     'BALANCE_CHEMICAL_SPECIES': node('continuum_balance',
         ['BALANCE_CLASSICAL_MASS', 'ROOT_LOCAL_ELEMENTAL_CONSERVATION',
          'INPUT_COMPOSITION', 'BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
@@ -253,7 +255,7 @@ NODES = {
 # their entire node. Every shared type retains its next missing dependency.
 OPEN_OBLIGATIONS = {
     'ROOT_QUANTUM': 'Formalize the applicable many-body or field model and its scale limit; current two-state norm lemma is scoped.',
-    'ROOT_MAXWELL': 'Derive continuum differential charge continuity and boundary/interface conditions from Maxwell fields.',
+    'ROOT_MAXWELL': 'Bind the differential Ampere-Maxwell and Gauss premises to actual fields with justified temporal/spatial derivative interchange; extend the charge theorem to weak fields and material interfaces.',
     'ROOT_THERMODYNAMICS': 'Formalize spatial first/second laws with entropy production, material state and phase regimes.',
     'ROOT_RELATIVITY': 'Formalize the field equations and controlled weak-field limit where a paper invokes gravity.',
     'ROOT_STANDARD_MODEL': 'No Standard Model field theory or controlled coarse-graining proof is formalized.',
@@ -274,7 +276,7 @@ OPEN_OBLIGATIONS = {
     'BALANCE_LINEAR_MOMENTUM': 'Connect the stress-divergence and body-force field law to multidimensional traction fluxes.',
     'BALANCE_ANGULAR_MOMENTUM': 'Prove the tensor angular-momentum balance and paper-specific torque/interface conditions.',
     'BALANCE_ENERGY_ENTROPY': 'Connect spatial energy flux and nonnegative entropy production to material and heat closures.',
-    'BALANCE_CHARGE': 'Connect Maxwell charge continuity to physical current flux and interface/boundary terms.',
+    'BALANCE_CHARGE': 'Bind the proved 3-D box charge balance to source-specific current, charge, boundary/interface laws and any material or numerical approximation.',
     'BALANCE_CHEMICAL_SPECIES': 'Prove species and elemental invariants for the chosen reaction network and transport closure.',
     'APPROX_NEWTONIAN_GRAVITY': 'Prove the weak-field, low-speed limit with an explicit bound on omitted relativistic terms.',
     'APPROX_RADIATIVE_TRANSFER': 'Derive absorption, emission and scattering transfer under stated electromagnetic/material regimes.',
