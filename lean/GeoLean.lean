@@ -99,6 +99,7 @@ import GeoLean.Dynamics.LinearMassBalanceResponse
 import GeoLean.Dynamics.FiniteVolumeIceMass
 import GeoLean.Dynamics.LARMIPLinearResponse
 import GeoLean.Dynamics.LinearStateSpaceResponse
+import GeoLean.Dynamics.UaMassContinuity
 import GeoLean.Statistics.ProcedureCoverage
 import GeoLean.Statistics.CompleteExecutionSource
 import GeoLean.Statistics.JointRisk
