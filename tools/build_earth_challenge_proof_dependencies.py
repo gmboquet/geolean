@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 import functools
+import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -426,9 +427,24 @@ SOURCE_PROOF_ADDENDA = {
         'references/OA-GEO-W2770840879/thetis_moving_surface_addendum.json'],
 }
 
+SHARED_PROOF_RECEIPTS = {
+    'BALANCE_CHEMICAL_SPECIES': [
+        'proof_evidence/shared/species_reaction_invariant.json'],
+    'APPROX_ELASTIC_WAVES': [
+        'proof_evidence/shared/isotropic_elastic_displacement.json'],
+}
+
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def printed_lean_axioms(raw):
+    return {
+        theorem.decode(): {item.strip() for item in axioms.decode().split(',')}
+        for theorem, axioms in re.findall(
+            rb"'([^']+)' depends on axioms: \[([^\]]+)\]", raw, re.DOTALL)
+    }
 
 
 def verified_pdf_hashes(corpus_root, source_id, payload_cache):
@@ -703,6 +719,18 @@ def main():
                     digest((REPO / addendum['geolean_module_path']).read_bytes()) !=
                     addendum.get('geolean_module_sha256')):
                 raise ValueError(f'{source_id}: proof addendum Lean module drift')
+            if addendum.get('lean_output_path_in_external_corpus'):
+                lean_output = (args.corpus_root /
+                    addendum['lean_output_path_in_external_corpus']).read_bytes()
+                expected_theorems = {addendum['theorem']}
+                if addendum.get('additional_theorem'):
+                    expected_theorems.add(addendum['additional_theorem'])
+                printed = printed_lean_axioms(lean_output)
+                if (digest(lean_output) != addendum.get('lean_output_sha256') or
+                        not expected_theorems <= set(printed) or
+                        any(printed[name] != set(addendum['theorem_axioms'])
+                            for name in expected_theorems)):
+                    raise ValueError(f'{source_id}: proof addendum Lean output drift')
             if (addendum.get('complete_paper_theory_proof_verified') or
                     addendum.get('full_scicert_certificate_issued')):
                 raise ValueError(f'{source_id}: addendum cannot assert complete proof or certificate')
@@ -840,28 +868,39 @@ def main():
     with gzip.GzipFile(filename='', mode='wb', fileobj=buffer, mtime=0) as stream:
         stream.write(raw_register)
     compressed = buffer.getvalue()
-    shared_receipt_path = 'proof_evidence/shared/species_reaction_invariant.json'
-    shared_receipt_raw = (args.corpus_root / shared_receipt_path).read_bytes()
-    shared_receipt = json.loads(shared_receipt_raw)
-    if (shared_receipt['status'] != 'KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM' or
-            shared_receipt['module_path_in_geolean'] !=
-                'lean/GeoLean/Continuum/SpeciesReactionInvariant.lean' or
-            digest((REPO / shared_receipt['module_path_in_geolean']).read_bytes()) !=
-                shared_receipt['module_sha256'] or
-            digest((args.corpus_root /
-                    shared_receipt['lean_output_path_in_external_corpus']).read_bytes()) !=
-                shared_receipt['lean_output_sha256'] or
-            shared_receipt['complete_paper_theory_proof_verified'] or
-            shared_receipt['full_scicert_certificate_issued']):
-        raise ValueError('shared species reaction proof evidence drift')
-    shared_proof_evidence = {
-        'BALANCE_CHEMICAL_SPECIES': [{
-            'path_in_external_corpus': shared_receipt_path,
-            'sha256': digest(shared_receipt_raw),
-            'status': shared_receipt['status'],
-            'theorems': shared_receipt['theorems'],
-        }],
-    }
+    shared_proof_evidence = {}
+    for dependency_id, paths in sorted(SHARED_PROOF_RECEIPTS.items()):
+        if dependency_id not in NODES:
+            raise ValueError(f'{dependency_id}: unknown shared proof dependency')
+        shared_proof_evidence[dependency_id] = []
+        for shared_receipt_path in paths:
+            shared_receipt_raw = (args.corpus_root / shared_receipt_path).read_bytes()
+            shared_receipt = json.loads(shared_receipt_raw)
+            lean_output = (args.corpus_root /
+                shared_receipt['lean_output_path_in_external_corpus']).read_bytes()
+            printed = printed_lean_axioms(lean_output)
+            expected_axioms = set(shared_receipt['reported_axioms'])
+            if (shared_receipt['status'] !=
+                    'KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM' or
+                    shared_receipt['module_path_in_geolean'] not in [
+                        f"lean/{module.replace('.', '/')}.lean"
+                        for module in NODES[dependency_id]['lean_modules']] or
+                    digest((REPO / shared_receipt['module_path_in_geolean']).read_bytes()) !=
+                    shared_receipt['module_sha256'] or
+                    digest(lean_output) != shared_receipt['lean_output_sha256'] or
+                    set(printed) != set(shared_receipt['theorems']) or
+                    not expected_axioms <= {'propext', 'Classical.choice',
+                                             'Quot.sound'} or
+                    any(axioms != expected_axioms for axioms in printed.values()) or
+                    shared_receipt['complete_paper_theory_proof_verified'] or
+                    shared_receipt['full_scicert_certificate_issued']):
+                raise ValueError(f'{dependency_id}: shared proof evidence drift')
+            shared_proof_evidence[dependency_id].append({
+                'path_in_external_corpus': shared_receipt_path,
+                'sha256': digest(shared_receipt_raw),
+                'status': shared_receipt['status'],
+                'theorems': shared_receipt['theorems'],
+            })
     catalog = {
         'format': 'geolean-earth-challenge-proof-relationship-catalog/1',
         'generated_lean_module': 'GeoLean.Proof.EarthChallengeDependencyCatalog',

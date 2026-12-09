@@ -675,6 +675,118 @@ theorem momentum_reduction_component_of_vertical_and_moving_surface
     surfaceDerivative boundaryMeasurable boundaryContinuous
     atmosphereDifferentiable originalColumnMomentum atmosphereNeglected
 
+/-- On one fixed-depth horizontal component, conservative mass and vertical
+momentum balances together with the componentwise product rules imply the
+advective vertical momentum premise of the moving-surface reduction. In the
+exact hydrostatic regime, composing these results yields Eq. (4) directly
+from the conservative balances, without a separate vertical momentum premise. -/
+theorem momentum_reduction_component_of_conservative_balances_and_moving_surface
+    (verticalDomain : Set ℝ)
+    (lower upper referenceDensity gravity depth x radius bound surfaceRate
+      atmosphereDerivative acceleration advection verticalTransport coriolis
+      horizontalViscosity verticalViscosity : ℝ)
+    (surface atmosphere : ℝ → ℝ)
+    (pressure verticalVelocity densityRate horizontalMassDivergence
+      verticalMassDivergence conservativeMomentumRate
+      horizontalMomentumDivergence verticalMomentumDivergence velocityRate
+      horizontalAdvection verticalAdvection verticalViscousForce
+      pressureDerivative anomaly anomalyX : ℝ → ℝ → ℝ)
+    (domainOpen : IsOpen verticalDomain)
+    (domainConnected : IsPreconnected verticalDomain)
+    (densityPositive : 0 < referenceDensity)
+    (radiusPositive : 0 < radius)
+    (depthMem : depth ∈ Set.Icc lower upper)
+    (surfaceMem : ∀ y ∈ Metric.ball x radius, surface y ∈ Set.Icc lower upper)
+    (surfaceInDomain : ∀ y ∈ Metric.ball x radius, surface y ∈ verticalDomain)
+    (depthInDomain : ∀ y ∈ Metric.ball x radius, depth ∈ verticalDomain)
+    (anomalyContinuous : ∀ y ∈ Metric.ball x radius, Continuous (anomaly y))
+    (massConservation : ∀ y ∈ Metric.ball x radius, ∀ z ∈ verticalDomain,
+      densityRate y z + horizontalMassDivergence y z +
+        verticalMassDivergence y z = 0)
+    (momentumConservation : ∀ y ∈ Metric.ball x radius, ∀ z ∈ verticalDomain,
+      conservativeMomentumRate y z + horizontalMomentumDivergence y z +
+        verticalMomentumDivergence y z =
+      -pressureDerivative y z - gravity * (referenceDensity + anomaly y z) +
+        verticalViscousForce y z)
+    (timeProduct : ∀ y ∈ Metric.ball x radius, ∀ z ∈ verticalDomain,
+      conservativeMomentumRate y z =
+        (referenceDensity + anomaly y z) * velocityRate y z +
+          verticalVelocity y z * densityRate y z)
+    (horizontalProduct : ∀ y ∈ Metric.ball x radius, ∀ z ∈ verticalDomain,
+      horizontalMomentumDivergence y z =
+        (referenceDensity + anomaly y z) * horizontalAdvection y z +
+          verticalVelocity y z * horizontalMassDivergence y z)
+    (verticalProduct : ∀ y ∈ Metric.ball x radius, ∀ z ∈ verticalDomain,
+      verticalMomentumDivergence y z =
+        (referenceDensity + anomaly y z) * verticalAdvection y z +
+          verticalVelocity y z * verticalMassDivergence y z)
+    (hydrostaticMaterialAcceleration : ∀ y ∈ Metric.ball x radius,
+      ∀ z ∈ verticalDomain,
+        velocityRate y z + horizontalAdvection y z + verticalAdvection y z = 0)
+    (hydrostaticViscousForce : ∀ y ∈ Metric.ball x radius,
+      ∀ z ∈ verticalDomain, verticalViscousForce y z = 0)
+    (pressureDifferentiable : ∀ y ∈ Metric.ball x radius,
+      ∀ z ∈ verticalDomain,
+        HasDerivAt (pressure y) (pressureDerivative y z) z)
+    (surfacePressure : ∀ y ∈ Metric.ball x radius,
+      pressure y (surface y) = atmosphere y)
+    (anomalyMeasurable : ∀ y ∈ Metric.ball x radius,
+      MeasureTheory.AEStronglyMeasurable (anomaly y)
+        (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (anomalyIntegrable : ∀ y ∈ Metric.ball x radius,
+      MeasureTheory.Integrable (anomaly y)
+        (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (anomalyXMeasurable : MeasureTheory.AEStronglyMeasurable (anomalyX x)
+      (MeasureTheory.volume.restrict (Set.Icc lower upper)))
+    (rateBound : ∀ z ∈ Set.Icc lower upper, ∀ y ∈ Metric.ball x radius,
+      ‖anomalyX y z‖ ≤ bound)
+    (pointwiseDerivative : ∀ z ∈ Set.Icc lower upper,
+      ∀ y ∈ Metric.ball x radius,
+        HasDerivAt (fun w => anomaly w z) (anomalyX y z) y)
+    (surfaceDerivative : HasDerivAt surface surfaceRate x)
+    (boundaryMeasurable :
+      StronglyMeasurableAtFilter (anomaly x) (nhds (surface x)))
+    (boundaryContinuous : ContinuousAt (anomaly x) (surface x))
+    (atmosphereDifferentiable : HasDerivAt atmosphere atmosphereDerivative x)
+    (originalMomentum : acceleration + advection + verticalTransport +
+        coriolis + deriv (fun y => pressure y depth) x / referenceDensity =
+        horizontalViscosity + verticalViscosity)
+    (atmosphereNeglected : atmosphereDerivative = 0) :
+    acceleration + advection + verticalTransport + coriolis +
+      gravity * surfaceRate + gravity *
+        (((∫ z in depth..surface x, anomalyX x z) +
+          anomaly x (surface x) * surfaceRate) / referenceDensity) =
+        horizontalViscosity + verticalViscosity := by
+  have verticalMomentum : ∀ y ∈ Metric.ball x radius, ∀ z ∈ verticalDomain,
+      (referenceDensity + anomaly y z) *
+          (velocityRate y z + horizontalAdvection y z + verticalAdvection y z) =
+        -pressureDerivative y z - gravity * (referenceDensity + anomaly y z) +
+          verticalViscousForce y z := by
+    intro y hy z hz
+    exact advective_vertical_momentum_from_conservative_balances
+      (referenceDensity + anomaly y z) (verticalVelocity y z) (densityRate y z)
+      (horizontalMassDivergence y z) (verticalMassDivergence y z)
+      (conservativeMomentumRate y z) (horizontalMomentumDivergence y z)
+      (verticalMomentumDivergence y z) (velocityRate y z)
+      (horizontalAdvection y z) (verticalAdvection y z) (pressureDerivative y z)
+      gravity (verticalViscousForce y z) (massConservation y hy z hz)
+      (momentumConservation y hy z hz) (timeProduct y hy z hz)
+      (horizontalProduct y hy z hz) (verticalProduct y hy z hz)
+  exact momentum_reduction_component_of_vertical_and_moving_surface
+    verticalDomain lower upper referenceDensity gravity depth x radius bound
+    surfaceRate atmosphereDerivative acceleration advection verticalTransport
+    coriolis horizontalViscosity verticalViscosity surface atmosphere pressure
+    (fun y z => velocityRate y z + horizontalAdvection y z + verticalAdvection y z)
+    verticalViscousForce pressureDerivative anomaly anomalyX domainOpen
+    domainConnected densityPositive radiusPositive depthMem surfaceMem
+    surfaceInDomain depthInDomain anomalyContinuous verticalMomentum
+    hydrostaticMaterialAcceleration hydrostaticViscousForce
+    pressureDifferentiable surfacePressure anomalyMeasurable anomalyIntegrable
+    anomalyXMeasurable rateBound pointwiseDerivative surfaceDerivative
+    boundaryMeasurable boundaryContinuous atmosphereDifferentiable
+    originalMomentum atmosphereNeglected
+
+#print axioms momentum_reduction_component_of_conservative_balances_and_moving_surface
 #print axioms momentum_reduction_component_of_vertical_and_moving_surface
 #print axioms momentum_reduction_component_of_moving_surface
 #print axioms baroclinic_head_derivative

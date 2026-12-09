@@ -23,12 +23,12 @@ into elastic stress rate plus explicit attenuation and memory terms. This is
 an algebraic constitutive subclaim: Eq. (6) memory dynamics and the coupling
 to the displacement field remain open.
 An additive Thetis receipt binds printed page 4361, Eqs. (1)–(4), to a
-fixed-depth horizontal-component theorem composing exact vertical hydrostatic
-momentum, the moving-surface anomaly derivative, and the source's momentum
-reduction with atmospheric pressure neglected. Local regularity and domination
-remain explicit hypotheses; conservative mass and weak-form links, hydrostatic
-error, tracer coupling, DG operators, time integration and numerical validation
-remain open.
+fixed-depth horizontal-component theorem composing conservative mass and
+vertical momentum balances, exact hydrostatic reduction, the moving-surface
+anomaly derivative, and the source's momentum reduction with atmospheric
+pressure neglected. Local regularity, product rules and domination remain
+explicit hypotheses; weak-form links, hydrostatic error, tracer coupling, DG
+operators, time integration and numerical validation remain open.
 There are **zero** verified complete proofs from fundamental physics to a paper's
 theory. The per-paper [route register](../provenance/earth-challenge/paper_routes.jsonl.gz)
 distinguishes 10 source-checked partial routes, 90,767 topic-label candidate
@@ -148,6 +148,10 @@ results to foundational proofs.
 The reaction-network module's Lean output and standard-axiom audit are retained
 in the external corpus at `proof_evidence/shared/species_reaction_invariant.json`.
 This is a shared conditional proof receipt, not a paper proof or certificate.
+The 3-D isotropic elastic identity has the same type of receipt at
+`proof_evidence/shared/isotropic_elastic_displacement.json`. OpenSWPC's exact
+Eq. (5) elastic-plus-attenuation decomposition has a separate source-bound
+addendum and Lean output in its external reference package.
 
 ## Paper-by-paper work order
 
