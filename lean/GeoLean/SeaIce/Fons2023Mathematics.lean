@@ -1,5 +1,6 @@
 import Mathlib
 import GeoLean.SeaIce.HydrostaticThickness
+import GeoLean.Dynamics.ThetisHydrostaticPressure
 
 /-!
 # Fons et al. (2023), CryoSat-2 sea-ice thickness mathematics
@@ -16,6 +17,90 @@ namespace GeoLean.SeaIce.Fons2023Mathematics
 
 open GeoLean.SeaIce.HydrostaticThickness
 open MeasureTheory
+
+/-- Fons Eq. (1) connected to conservative mass and vertical momentum.
+The spatial domain is an open, connected vertical column containing the
+water surface and ice keel. Constant water density is the composition model;
+zero vertical material acceleration and vertical viscous force specify the
+hydrostatic approximation. The final `staticMomentum` premise is the
+ice-and-snow column's force balance, including its snow load. -/
+theorem equation_1_from_conservative_mass_and_vertical_momentum
+    (verticalDomain : Set ℝ)
+    (pressure verticalVelocity densityRate horizontalMassDivergence
+      verticalMassDivergence conservativeMomentumRate
+      horizontalMomentumDivergence verticalMomentumDivergence velocityRate
+      horizontalAdvection verticalAdvection pressureDerivative
+      verticalViscousForce : ℝ → ℝ)
+    (gravity waterDensity iceDensity snowDensity iceFreeboard snowDepth
+      iceThickness columnArea : ℝ)
+    (domainOpen : IsOpen verticalDomain)
+    (domainConnected : IsPreconnected verticalDomain)
+    (surfaceInDomain : (0 : ℝ) ∈ verticalDomain)
+    (keelInDomain : -(iceThickness - iceFreeboard) ∈ verticalDomain)
+    (gravityNonzero : gravity ≠ 0)
+    (densityGap : waterDensity - iceDensity ≠ 0)
+    (areaNonzero : columnArea ≠ 0)
+    (massConservation : ∀ z ∈ verticalDomain,
+      densityRate z + horizontalMassDivergence z + verticalMassDivergence z = 0)
+    (momentumConservation : ∀ z ∈ verticalDomain,
+      conservativeMomentumRate z + horizontalMomentumDivergence z +
+        verticalMomentumDivergence z =
+      -pressureDerivative z - gravity * waterDensity + verticalViscousForce z)
+    (timeProduct : ∀ z ∈ verticalDomain,
+      conservativeMomentumRate z =
+        waterDensity * velocityRate z + verticalVelocity z * densityRate z)
+    (horizontalProduct : ∀ z ∈ verticalDomain,
+      horizontalMomentumDivergence z =
+        waterDensity * horizontalAdvection z +
+          verticalVelocity z * horizontalMassDivergence z)
+    (verticalProduct : ∀ z ∈ verticalDomain,
+      verticalMomentumDivergence z =
+        waterDensity * verticalAdvection z +
+          verticalVelocity z * verticalMassDivergence z)
+    (hydrostaticMaterialAcceleration : ∀ z ∈ verticalDomain,
+      velocityRate z + horizontalAdvection z + verticalAdvection z = 0)
+    (hydrostaticViscousForce : ∀ z ∈ verticalDomain,
+      verticalViscousForce z = 0)
+    (pressureDifferentiable : ∀ z ∈ verticalDomain,
+      HasDerivAt pressure (pressureDerivative z) z)
+    (surfacePressure : pressure 0 = 0)
+    (staticMomentum :
+      pressure (-(iceThickness - iceFreeboard)) * columnArea =
+      (gravity * iceDensity * iceThickness +
+        gravity * snowDensity * snowDepth) * columnArea) :
+    iceThickness = fromIceFreeboard waterDensity iceDensity snowDensity
+      iceFreeboard snowDepth := by
+  have hcolumn :=
+    GeoLean.Dynamics.ThetisHydrostaticPressure.column_pressure_from_conservative_balances_and_integral
+      verticalDomain pressure (fun _ => waterDensity) verticalVelocity
+      densityRate horizontalMassDivergence verticalMassDivergence
+      conservativeMomentumRate horizontalMomentumDivergence
+      verticalMomentumDivergence velocityRate horizontalAdvection
+      verticalAdvection pressureDerivative verticalViscousForce gravity
+      0 0 (-(iceThickness - iceFreeboard)) domainOpen domainConnected
+      surfaceInDomain keelInDomain continuous_const massConservation
+      momentumConservation timeProduct horizontalProduct verticalProduct
+      hydrostaticMaterialAcceleration hydrostaticViscousForce
+      pressureDifferentiable surfacePressure
+  have hconstant :
+      (∫ z in (-(iceThickness - iceFreeboard))..(0 : ℝ), waterDensity) =
+        waterDensity * (iceThickness - iceFreeboard) := by
+    simp only [intervalIntegral.integral_const, smul_eq_mul]
+    ring
+  rw [hconstant] at hcolumn
+  have hpressure :
+      pressure (-(iceThickness - iceFreeboard)) =
+        gravity * waterDensity * (iceThickness - iceFreeboard) := by
+    simpa only [zero_add, mul_assoc] using hcolumn
+  have hcancel := (mul_right_cancel₀ areaNonzero) staticMomentum
+  rw [hpressure] at hcancel
+  have hforce :
+      gravity * waterDensity * (iceThickness - iceFreeboard) =
+        gravity * (iceDensity * iceThickness + snowDensity * snowDepth) := by
+    nlinarith [hcancel]
+  exact (floating_column_force_balance_iff_eq1 gravity waterDensity
+    iceDensity snowDensity iceFreeboard snowDepth iceThickness
+    gravityNonzero densityGap).mp hforce
 
 /-- For a homogeneous, static seawater column with depth coordinate positive
 downward, the vertical momentum equation is `dp/dz = rho * gravity`.
@@ -628,6 +713,7 @@ theorem equation_8_printed_fractional_volume_uncertainty
           rw [Real.sqrt_div hnonnegative]
     _ = _ := by rw [hratio]
 
+#print axioms equation_1_from_conservative_mass_and_vertical_momentum
 #print axioms pressure_from_static_momentum_gradient
 #print axioms equation_1_from_pressure_gradient_and_static_momentum
 #print axioms equation_1_ice_freeboard_from_force_balance
