@@ -840,7 +840,10 @@ def main():
                 'CROSS_DOI_TITLE_MATCH_REVIEW_REQUIRED'
                 if cross_title else
                 'PAPER_PDF_DOI_TEXT_MATCH_RECORDED'
-                if row.get('canonical_doi_printed_in_pdf') is True else
+                if (row.get('canonical_doi_printed_in_pdf') is True and
+                    row.get('paper_pdf_path') and
+                    row.get('new_openalex_pdf_recovery_status') ==
+                        'TITLE_AND_PDF_STRUCTURE_VERIFIED') else
                 'TITLE_KEY_ONLY_UNVERIFIED'
                 if row.get('doi_family', '').startswith('title:') else
                 'DOI_KEY_METADATA_ONLY'),
