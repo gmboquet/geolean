@@ -3,12 +3,15 @@ import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Differentiation of an interval integral with a moving upper limit
+# Differentiation of interval integrals with moving limits
 
-The main theorem separates the parameter derivative on the fixed interval at
-the base point from the fundamental-theorem contribution of the moving upper
-endpoint. The remaining mixed correction is proved to be second order using
-the same local derivative domination hypothesis.
+The moving-upper-limit theorem separates the parameter derivative on the fixed
+interval at the base point from the fundamental-theorem contribution of the
+moving endpoint. The remaining mixed correction is proved to be second order
+using the same local derivative domination hypothesis. Two applications on a
+common fixed window then prove the corresponding two-moving-boundary rule,
+conditionally on explicit measurability, integrability, derivative-bound, and
+boundary regularity hypotheses.
 -/
 
 namespace GeoLean.Continuum.MovingUpperLimit
@@ -146,6 +149,82 @@ theorem hasDerivAt_integral_moving_upper_of_dominated_loc_of_deriv_le
   simpa only [add_zero] using
     ((fixedPart.add boundaryPart).add correctionPart).congr_of_eventuallyEq decomposition
 
+/-- Differentiate `y ↦ ∫ z in bed y..surface y, anomaly y z` at `x`.
+
+Both moving boundaries are handled by two applications of the moving-upper-
+limit theorem. All vertical regularity is required on one fixed window
+containing both nearby boundary elevations. The horizontal derivative is
+locally bounded by a constant on that window, and both boundary profiles
+satisfy the local measurability and continuity premises needed by FTC-1. -/
+theorem hasDerivAt_integral_moving_bounds_of_dominated_loc_of_deriv_le
+    (lower upper x radius bound bedRate surfaceRate : ℝ)
+    (bed surface : ℝ → ℝ) (anomaly anomalyX : ℝ → ℝ → ℝ)
+    (radiusPositive : 0 < radius)
+    (bedMem : ∀ y ∈ Metric.ball x radius, bed y ∈ Icc lower upper)
+    (surfaceMem : ∀ y ∈ Metric.ball x radius, surface y ∈ Icc lower upper)
+    (anomalyMeasurable : ∀ y ∈ Metric.ball x radius,
+      AEStronglyMeasurable (anomaly y) (volume.restrict (Icc lower upper)))
+    (anomalyIntegrable : ∀ y ∈ Metric.ball x radius,
+      Integrable (anomaly y) (volume.restrict (Icc lower upper)))
+    (anomalyXMeasurable : AEStronglyMeasurable (anomalyX x)
+      (volume.restrict (Icc lower upper)))
+    (rateBound : ∀ z ∈ Icc lower upper, ∀ y ∈ Metric.ball x radius,
+      ‖anomalyX y z‖ ≤ bound)
+    (pointwiseDerivative : ∀ z ∈ Icc lower upper,
+      ∀ y ∈ Metric.ball x radius,
+        HasDerivAt (fun w => anomaly w z) (anomalyX y z) y)
+    (bedDerivative : HasDerivAt bed bedRate x)
+    (surfaceDerivative : HasDerivAt surface surfaceRate x)
+    (upperBoundaryMeasurable :
+      StronglyMeasurableAtFilter (anomaly x) (𝓝 (surface x)))
+    (upperBoundaryContinuous : ContinuousAt (anomaly x) (surface x))
+    (lowerBoundaryMeasurable :
+      StronglyMeasurableAtFilter (anomaly x) (𝓝 (bed x)))
+    (lowerBoundaryContinuous : ContinuousAt (anomaly x) (bed x)) :
+    HasDerivAt (fun y => ∫ z in bed y..surface y, anomaly y z)
+      ((∫ z in bed x..surface x, anomalyX x z) +
+        anomaly x (surface x) * surfaceRate -
+        anomaly x (bed x) * bedRate) x := by
+  have xMem : x ∈ Metric.ball x radius := Metric.mem_ball_self radiusPositive
+  have window_uIoc {a b : ℝ} (ha : a ∈ Icc lower upper)
+      (hb : b ∈ Icc lower upper) : Ι a b ⊆ Icc lower upper :=
+    uIoc_subset_uIcc.trans (uIcc_subset_Icc ha hb)
+  have intervalIntegrable_anomaly (y : ℝ) (hy : y ∈ Metric.ball x radius)
+      {a b : ℝ} (ha : a ∈ Icc lower upper) (hb : b ∈ Icc lower upper) :
+      IntervalIntegrable (anomaly y) volume a b :=
+    intervalIntegrable_iff.mpr
+      (IntegrableOn.mono_set (anomalyIntegrable y hy) (window_uIoc ha hb))
+  have upperPart : HasDerivAt
+      (fun y => ∫ z in bed x..surface y, anomaly y z)
+      ((∫ z in bed x..surface x, anomalyX x z) +
+        anomaly x (surface x) * surfaceRate) x :=
+    hasDerivAt_integral_moving_upper_of_dominated_loc_of_deriv_le
+      lower upper (bed x) x radius bound surfaceRate surface anomaly anomalyX
+      radiusPositive (bedMem x xMem) surfaceMem anomalyMeasurable
+      anomalyIntegrable anomalyXMeasurable rateBound pointwiseDerivative
+      surfaceDerivative upperBoundaryMeasurable upperBoundaryContinuous
+  have lowerPart : HasDerivAt
+      (fun y => ∫ z in bed x..bed y, anomaly y z)
+      ((∫ z in bed x..bed x, anomalyX x z) +
+        anomaly x (bed x) * bedRate) x :=
+    hasDerivAt_integral_moving_upper_of_dominated_loc_of_deriv_le
+      lower upper (bed x) x radius bound bedRate bed anomaly anomalyX
+      radiusPositive (bedMem x xMem) bedMem anomalyMeasurable
+      anomalyIntegrable anomalyXMeasurable rateBound pointwiseDerivative
+      bedDerivative lowerBoundaryMeasurable lowerBoundaryContinuous
+  have decomposition : (fun y => ∫ z in bed y..surface y, anomaly y z) =ᶠ[𝓝 x]
+      (fun y => (∫ z in bed x..surface y, anomaly y z) -
+        ∫ z in bed x..bed y, anomaly y z) := by
+    filter_upwards [Metric.ball_mem_nhds x radiusPositive] with y hy
+    have hBed : IntervalIntegrable (anomaly y) volume (bed x) (bed y) :=
+      intervalIntegrable_anomaly y hy (bedMem x xMem) (bedMem y hy)
+    have hSurface : IntervalIntegrable (anomaly y) volume (bed y) (surface y) :=
+      intervalIntegrable_anomaly y hy (bedMem y hy) (surfaceMem y hy)
+    linarith [intervalIntegral.integral_add_adjacent_intervals hBed hSurface]
+  simpa only [intervalIntegral.integral_same, zero_add, add_sub_assoc] using
+    (upperPart.sub lowerPart).congr_of_eventuallyEq decomposition
+
 #print axioms hasDerivAt_integral_moving_upper_of_dominated_loc_of_deriv_le
+#print axioms hasDerivAt_integral_moving_bounds_of_dominated_loc_of_deriv_le
 
 end GeoLean.Continuum.MovingUpperLimit

@@ -422,7 +422,8 @@ SOURCE_SPECIFIC_DEPENDENCIES = {
 SOURCE_PROOF_ADDENDA = {
     'OA-GEO-W2738226874': [
         'references/OA-GEO-W2738226874/openswpc_field_to_box_addendum.json',
-        'references/OA-GEO-W2738226874/openswpc_eq5_elastic_decomposition_addendum.json'],
+        'references/OA-GEO-W2738226874/openswpc_eq5_elastic_decomposition_addendum.json',
+        'references/OA-GEO-W2738226874/openswpc_eq6_memory_cn_addendum.json'],
     'OA-GEO-W2770840879': [
         'references/OA-GEO-W2770840879/thetis_moving_surface_addendum.json'],
 }
