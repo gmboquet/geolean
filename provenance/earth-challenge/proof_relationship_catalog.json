@@ -1013,6 +1013,18 @@
         ]
       }
     ],
+    "BALANCE_CHARGE": [
+      {
+        "path_in_external_corpus": "proof_evidence/shared/maxwell_continuum_charge.json",
+        "sha256": "1e95ddf90d384d4dfb38ab8c93db2d19b6f15aa28d8446383f898f56ad785ae9",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Physics.MaxwellContinuumCharge.divergence_curl_zero",
+          "GeoLean.Physics.MaxwellContinuumCharge.charge_continuity_of_ampere_and_gauss",
+          "GeoLean.Physics.MaxwellContinuumCharge.charge_box_balance_of_ampere_and_gauss"
+        ]
+      }
+    ],
     "BALANCE_CHEMICAL_SPECIES": [
       {
         "path_in_external_corpus": "proof_evidence/shared/species_reaction_invariant.json",
