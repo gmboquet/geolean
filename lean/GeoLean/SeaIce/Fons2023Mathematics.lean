@@ -528,6 +528,60 @@ theorem three_channel_squared_error_decomposition
     _ = _ := by
       simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
 
+/-- For normalized finite-sample weights, the cross moment is the centered
+covariance plus the product of the two error means. Thus zero covariance
+alone does not remove a cross term when systematic biases remain. This
+identity applies to the uncertainty quadratures in Eqs. (7) and (8). -/
+theorem weighted_cross_moment_eq_covariance_plus_bias_product
+    {Sample : Type*} (samples : Finset Sample)
+    (weight firstError secondError : Sample → ℝ)
+    (firstMean secondMean : ℝ)
+    (weightTotal : (∑ s ∈ samples, weight s) = 1)
+    (firstMeanIdentity :
+      (∑ s ∈ samples, weight s * firstError s) = firstMean)
+    (secondMeanIdentity :
+      (∑ s ∈ samples, weight s * secondError s) = secondMean) :
+    (∑ s ∈ samples, weight s * firstError s * secondError s) =
+      (∑ s ∈ samples, weight s *
+        (firstError s - firstMean) * (secondError s - secondMean)) +
+      firstMean * secondMean := by
+  calc
+    _ = ∑ s ∈ samples,
+        (weight s * (firstError s - firstMean) *
+          (secondError s - secondMean) +
+         secondMean * (weight s * firstError s) +
+         firstMean * (weight s * secondError s) -
+         firstMean * secondMean * weight s) := by
+      apply Finset.sum_congr rfl
+      intro s _
+      ring
+    _ = _ := by
+      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+        ← Finset.mul_sum]
+      rw [weightTotal, firstMeanIdentity, secondMeanIdentity]
+      ring
+
+/-- A vanishing centered covariance removes a quadrature cross term only
+when the corresponding product of error means also vanishes. -/
+theorem weighted_cross_moment_zero_of_covariance_and_bias_product_zero
+    {Sample : Type*} (samples : Finset Sample)
+    (weight firstError secondError : Sample → ℝ)
+    (firstMean secondMean : ℝ)
+    (weightTotal : (∑ s ∈ samples, weight s) = 1)
+    (firstMeanIdentity :
+      (∑ s ∈ samples, weight s * firstError s) = firstMean)
+    (secondMeanIdentity :
+      (∑ s ∈ samples, weight s * secondError s) = secondMean)
+    (covarianceZero :
+      (∑ s ∈ samples, weight s *
+        (firstError s - firstMean) * (secondError s - secondMean)) = 0)
+    (biasProductZero : firstMean * secondMean = 0) :
+    (∑ s ∈ samples, weight s * firstError s * secondError s) = 0 := by
+  rw [weighted_cross_moment_eq_covariance_plus_bias_product samples weight
+    firstError secondError firstMean secondMean weightTotal
+    firstMeanIdentity secondMeanIdentity, covarianceZero, biasProductZero]
+  ring
+
 noncomputable def eq7DepthSlope
     (waterDensity iceDensity snowDensity : ℝ) : ℝ :=
   snowDensity / (waterDensity - iceDensity) -
@@ -607,6 +661,74 @@ theorem equation_7_from_zero_cross_channel_moments
   simp [equation7ReportedVariance]
   ring
 
+/-- Eq. (7) from normalized finite-sample uncertainties and zero centered
+covariances, with the additional bias-product conditions needed to make
+their raw cross moments vanish. This exposes the statistical assumptions
+behind the paper's quadrature instead of assuming pointwise error products
+vanish. -/
+theorem equation_7_from_zero_covariance_and_bias_products
+    {Sample : Type*} (samples : Finset Sample)
+    (weight depthError snowDensityError iceDensityError : Sample → ℝ)
+    (waterDensity iceDensity snowDensity snowFreeboard snowDepth
+      depthSigma snowDensitySigma iceDensitySigma
+      depthMean snowDensityMean iceDensityMean : ℝ)
+    (weightTotal : (∑ s ∈ samples, weight s) = 1)
+    (depthMeanIdentity :
+      (∑ s ∈ samples, weight s * depthError s) = depthMean)
+    (snowDensityMeanIdentity :
+      (∑ s ∈ samples, weight s * snowDensityError s) = snowDensityMean)
+    (iceDensityMeanIdentity :
+      (∑ s ∈ samples, weight s * iceDensityError s) = iceDensityMean)
+    (depthMoment :
+      (∑ s ∈ samples, weight s * depthError s ^ 2) = depthSigma ^ 2)
+    (snowDensityMoment :
+      (∑ s ∈ samples, weight s * snowDensityError s ^ 2) =
+        snowDensitySigma ^ 2)
+    (iceDensityMoment :
+      (∑ s ∈ samples, weight s * iceDensityError s ^ 2) =
+        iceDensitySigma ^ 2)
+    (depthSnowCovarianceZero :
+      (∑ s ∈ samples, weight s * (depthError s - depthMean) *
+        (snowDensityError s - snowDensityMean)) = 0)
+    (depthIceCovarianceZero :
+      (∑ s ∈ samples, weight s * (depthError s - depthMean) *
+        (iceDensityError s - iceDensityMean)) = 0)
+    (snowIceCovarianceZero :
+      (∑ s ∈ samples, weight s *
+        (snowDensityError s - snowDensityMean) *
+        (iceDensityError s - iceDensityMean)) = 0)
+    (depthSnowBiasProductZero : depthMean * snowDensityMean = 0)
+    (depthIceBiasProductZero : depthMean * iceDensityMean = 0)
+    (snowIceBiasProductZero : snowDensityMean * iceDensityMean = 0) :
+    (∑ s ∈ samples, weight s *
+      (eq7DepthSlope waterDensity iceDensity snowDensity * depthError s +
+        eq7SnowDensitySlope waterDensity iceDensity snowDepth *
+          snowDensityError s +
+        eq7IceDensitySlope waterDensity iceDensity snowDensity snowFreeboard
+          snowDepth * iceDensityError s) ^ 2) =
+      equation7ReportedVariance waterDensity iceDensity snowDensity
+        snowFreeboard snowDepth depthSigma snowDensitySigma iceDensitySigma := by
+  have depthSnowCross :=
+    weighted_cross_moment_zero_of_covariance_and_bias_product_zero
+      samples weight depthError snowDensityError depthMean snowDensityMean
+      weightTotal depthMeanIdentity snowDensityMeanIdentity
+      depthSnowCovarianceZero depthSnowBiasProductZero
+  have depthIceCross :=
+    weighted_cross_moment_zero_of_covariance_and_bias_product_zero
+      samples weight depthError iceDensityError depthMean iceDensityMean
+      weightTotal depthMeanIdentity iceDensityMeanIdentity
+      depthIceCovarianceZero depthIceBiasProductZero
+  have snowIceCross :=
+    weighted_cross_moment_zero_of_covariance_and_bias_product_zero
+      samples weight snowDensityError iceDensityError snowDensityMean
+      iceDensityMean weightTotal snowDensityMeanIdentity
+      iceDensityMeanIdentity snowIceCovarianceZero snowIceBiasProductZero
+  exact equation_7_from_zero_cross_channel_moments samples weight
+    depthError snowDensityError iceDensityError waterDensity iceDensity
+    snowDensity snowFreeboard snowDepth depthSigma snowDensitySigma
+    iceDensitySigma depthMoment snowDensityMoment iceDensityMoment
+    depthSnowCross depthIceCross snowIceCross
+
 /-- The volume product contains a second-order area-by-thickness error
 term. Eq. (8) uses only the first-order fractional terms. -/
 theorem equation_8_exact_volume_fractional_error
@@ -678,6 +800,44 @@ theorem equation_8_from_zero_cross_fractional_errors
       thicknessMoment, areaMoment, crossMoment]
   simp
 
+/-- Eq. (8)'s first-order fractional RMS from a normalized sample ensemble.
+Zero centered area/thickness covariance is sufficient only together with
+zero product of their fractional-error means. The second-order product
+error remains an independent approximation recorded above. -/
+theorem equation_8_from_zero_covariance_and_bias_product
+    {Sample : Type*} (samples : Finset Sample)
+    (weight thicknessFractionError areaFractionError : Sample → ℝ)
+    (thicknessFractionSigma areaFractionSigma
+      thicknessFractionMean areaFractionMean : ℝ)
+    (weightTotal : (∑ s ∈ samples, weight s) = 1)
+    (thicknessMeanIdentity :
+      (∑ s ∈ samples, weight s * thicknessFractionError s) =
+        thicknessFractionMean)
+    (areaMeanIdentity :
+      (∑ s ∈ samples, weight s * areaFractionError s) = areaFractionMean)
+    (thicknessMoment :
+      (∑ s ∈ samples, weight s * thicknessFractionError s ^ 2) =
+        thicknessFractionSigma ^ 2)
+    (areaMoment :
+      (∑ s ∈ samples, weight s * areaFractionError s ^ 2) =
+        areaFractionSigma ^ 2)
+    (covarianceZero :
+      (∑ s ∈ samples, weight s *
+        (thicknessFractionError s - thicknessFractionMean) *
+        (areaFractionError s - areaFractionMean)) = 0)
+    (biasProductZero : thicknessFractionMean * areaFractionMean = 0) :
+    Real.sqrt (∑ s ∈ samples, weight s *
+      (thicknessFractionError s + areaFractionError s) ^ 2) =
+    Real.sqrt (thicknessFractionSigma ^ 2 + areaFractionSigma ^ 2) := by
+  have crossMoment :=
+    weighted_cross_moment_zero_of_covariance_and_bias_product_zero
+      samples weight thicknessFractionError areaFractionError
+      thicknessFractionMean areaFractionMean weightTotal
+      thicknessMeanIdentity areaMeanIdentity covarianceZero biasProductZero
+  exact equation_8_from_zero_cross_fractional_errors samples weight
+    thicknessFractionError areaFractionError thicknessFractionSigma
+    areaFractionSigma thicknessMoment areaMoment crossMoment
+
 /-- Physical PDF p. 8, Eq. (8) in the paper's exact printed variables.
 The numerator is the quadrature of the two first-order product
 sensitivities; the exact product perturbation retains a second-order term
@@ -736,11 +896,15 @@ theorem equation_8_printed_fractional_volume_uncertainty
 #print axioms equation_7_ice_density_linearization_residual
 #print axioms three_channel_squared_error_decomposition
 #print axioms equation_7_printed_ice_density_slope
+#print axioms weighted_cross_moment_eq_covariance_plus_bias_product
+#print axioms weighted_cross_moment_zero_of_covariance_and_bias_product_zero
 #print axioms equation_7_from_zero_cross_channel_moments
+#print axioms equation_7_from_zero_covariance_and_bias_products
 #print axioms equation_8_exact_volume_fractional_error
 #print axioms equation_8_positive_volume_absolute_value
 #print axioms two_channel_squared_error_decomposition
 #print axioms equation_8_from_zero_cross_fractional_errors
+#print axioms equation_8_from_zero_covariance_and_bias_product
 #print axioms equation_8_printed_fractional_volume_uncertainty
 
 end GeoLean.SeaIce.Fons2023Mathematics
