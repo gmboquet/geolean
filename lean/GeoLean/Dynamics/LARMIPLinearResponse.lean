@@ -5,7 +5,8 @@ import Mathlib.Tactic
 # LARMIP-2 switch-on forcing and response-function recovery
 
 Levermann et al., Earth System Dynamics 11 (2020), DOI
-10.5194/esd-11-35-2020, physical PDF p. 8 (printed p. 42), Eqs. (3)–(4).
+10.5194/esd-11-35-2020, physical PDF pp. 6 and 8 (printed pp. 40 and 42),
+Eqs. (1)–(4).
 
 The paper assumes linear, time-translation-invariant response of ice-sheet
 discharge to basal-melt anomalies. The first theorem shows that its Eq. (3)
@@ -22,6 +23,39 @@ remain source-specific scientific obligations.
 namespace GeoLean.Dynamics.LARMIPLinearResponse
 
 open intervalIntegral
+
+/-- Source Eq. (1): region- and CMIP5-model-specific delayed linear scaling
+from global surface-temperature anomaly to subsurface ocean anomaly. -/
+def oceanAnomaly (alpha delay : ℝ) (globalAnomaly : ℝ → ℝ) (t : ℝ) : ℝ :=
+  alpha * globalAnomaly (t - delay)
+
+/-- Source Eq. (2): basal melt anomaly under the paper's linear sensitivity
+closure. The coefficient `beta` is an empirical input. -/
+def meltAnomaly (beta oceanTemperatureAnomaly : ℝ) : ℝ :=
+  beta * oceanTemperatureAnomaly
+
+/-- Eqs. (1) and (2) compose to the basal-melt forcing used by Eq. (3). -/
+def meltFromGlobal (alpha beta delay : ℝ)
+    (globalAnomaly : ℝ → ℝ) (t : ℝ) : ℝ :=
+  meltAnomaly beta (oceanAnomaly alpha delay globalAnomaly t)
+
+theorem melt_from_global_eq_product
+    (alpha beta delay : ℝ) (globalAnomaly : ℝ → ℝ) (t : ℝ) :
+    meltFromGlobal alpha beta delay globalAnomaly t =
+      beta * alpha * globalAnomaly (t - delay) := by
+  unfold meltFromGlobal meltAnomaly oceanAnomaly
+  ring
+
+/-- The source's two linear closures preserve superposition for a fixed
+region, delay and coefficients. This does not assert that observed ocean or
+ice-sheet dynamics are linear. -/
+theorem melt_from_global_add
+    (alpha beta delay : ℝ) (globalA globalB : ℝ → ℝ) (t : ℝ) :
+    meltFromGlobal alpha beta delay (globalA + globalB) t =
+      meltFromGlobal alpha beta delay globalA t +
+        meltFromGlobal alpha beta delay globalB t := by
+  simp [melt_from_global_eq_product, Pi.add_apply]
+  ring
 
 noncomputable def convolution (forcing response : ℝ → ℝ) (t : ℝ) : ℝ :=
   ∫ τ in (0 : ℝ)..t, forcing τ * response (t - τ)
@@ -59,5 +93,7 @@ theorem recover_response_from_switch_on
 
 #print axioms switch_on_equals_integrated_response
 #print axioms recover_response_from_switch_on
+#print axioms melt_from_global_eq_product
+#print axioms melt_from_global_add
 
 end GeoLean.Dynamics.LARMIPLinearResponse
