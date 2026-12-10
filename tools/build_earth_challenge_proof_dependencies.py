@@ -17,6 +17,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from check_earth_challenge_complete_theories import verified_completions
+from trace_earth_challenge_physics import DependencyGraph, register_summary
 from index_earth_challenge_cross_doi_titles import assets_for_source, file_sha, title_key
 
 REPO = Path(__file__).resolve().parents[1]
@@ -53,6 +54,7 @@ NODES = {
     'ROOT_QUANTUM': node('fundamental_law', modules=[
         'GeoLean.Physics.TwoStateSchrodinger'], status='SCOPED_LEAN_SUBCLAIM'),
     'ROOT_MAXWELL': node('fundamental_law', modules=[
+        'GeoLean.Physics.MaxwellCellCharge',
         'GeoLean.Physics.MaxwellChargeContinuity',
         'GeoLean.Physics.MaxwellContinuumCharge',
         'GeoLean.Physics.MagnetostaticLaplace'], status='SCOPED_LEAN_SUBCLAIM'),
@@ -65,7 +67,7 @@ NODES = {
     'ROOT_STANDARD_MODEL': node('fundamental_law'),
     'ROOT_LOCAL_MASS_CONSERVATION': node('fundamental_law',
         status='STARTING_PHYSICS_LAW_ASSUMED'),
-    'ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION': node('fundamental_law',
+    'ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION': node('fundamental_law', modules=['GeoLean.Physics.NewtonianMomentum'],
         status='STARTING_PHYSICS_LAW_ASSUMED'),
     'ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION': node('fundamental_law',
         status='STARTING_PHYSICS_LAW_ASSUMED'),
@@ -144,7 +146,8 @@ NODES = {
          'BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
         ['GeoLean.Continuum.LocalFieldToBoxBalance',
          'GeoLean.Dynamics.UaSSAScaling',
-         'GeoLean.Dynamics.OpenSWPCFieldToBox'], 'SHARED_BRIDGE_PARTIAL'),
+         'GeoLean.Dynamics.OpenSWPCFieldToBox',
+         'GeoLean.Physics.NewtonianMomentum'], 'SHARED_BRIDGE_PARTIAL'),
     'BALANCE_OPEN_SYSTEM_RECOIL': node('continuum_balance',
         ['ROOT_LOCAL_MASS_CONSERVATION', 'ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION',
          'INPUT_BOUNDARY_CONDITION'],
@@ -177,7 +180,8 @@ NODES = {
         ['ROOT_MAXWELL', 'BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
         ['GeoLean.Continuum.LocalFieldToBoxBalance',
          'GeoLean.Physics.MaxwellChargeContinuity',
-         'GeoLean.Physics.MaxwellContinuumCharge'], 'SHARED_BRIDGE_PARTIAL'),
+         'GeoLean.Physics.MaxwellContinuumCharge',
+         'GeoLean.Physics.MaxwellCellCharge'], 'SHARED_BRIDGE_PARTIAL'),
     'BALANCE_CHEMICAL_SPECIES': node('continuum_balance',
         ['BALANCE_CLASSICAL_MASS', 'ROOT_LOCAL_ELEMENTAL_CONSERVATION',
          'INPUT_COMPOSITION', 'BRIDGE_LOCAL_CONSERVATION_TO_BOX'],
@@ -188,7 +192,8 @@ NODES = {
         'SHARED_BRIDGE_PARTIAL'),
     'APPROX_NEWTONIAN_GRAVITY': node('approximation',
         ['ROOT_RELATIVITY',
-         'INPUT_DOMAIN_GEOMETRY', 'INPUT_REGIME_SCALE']),
+         'INPUT_DOMAIN_GEOMETRY', 'INPUT_REGIME_SCALE'],
+        ['GeoLean.Physics.NewtonianColumnGravity'], 'SHARED_BRIDGE_PARTIAL'),
     'APPROX_RADIATIVE_TRANSFER': node('approximation',
         ['ROOT_MAXWELL', 'BALANCE_ENERGY_ENTROPY',
          'INPUT_COMPOSITION', 'INPUT_CONSTITUTIVE_LAW',
@@ -226,7 +231,9 @@ NODES = {
          'INPUT_REGIME_SCALE',
          'INPUT_DOMAIN_GEOMETRY', 'INPUT_BOUNDARY_CONDITION'],
         ['GeoLean.Dynamics.ThetisHydrostaticPressure',
-         'GeoLean.Continuum.HydrostaticColumnError'], 'SHARED_BRIDGE_PARTIAL'),
+         'GeoLean.Continuum.HydrostaticColumnError',
+         'GeoLean.Physics.NewtonianColumnGravity',
+         'GeoLean.SeaIce.LayerMomentumThickness'], 'SHARED_BRIDGE_PARTIAL'),
     'APPROX_POROUS_FLOW': node('approximation',
         ['BALANCE_CLASSICAL_MASS', 'INPUT_CONSTITUTIVE_LAW',
          'INPUT_DOMAIN_GEOMETRY', 'INPUT_BOUNDARY_CONDITION'],
@@ -248,7 +255,7 @@ NODES = {
     'APPROX_GEOCHRONOLOGY': node('approximation',
         ['ROOT_STANDARD_MODEL', 'INPUT_COMPOSITION',
          'INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE'],
-        status='UNIMPLEMENTED'),
+        ['GeoLean.Geochemistry.RadiometricIsochron'], 'SHARED_BRIDGE_PARTIAL'),
     'METHOD_FINITE_VOLUME': node('numerical_method',
         ['BALANCE_CLASSICAL_MASS', 'INPUT_DOMAIN_GEOMETRY',
          'BRIDGE_EXACT_BALANCE_TO_NUMERICAL_RESIDUAL'],
@@ -983,7 +990,7 @@ OPEN_OBLIGATIONS = {
     'ROOT_RELATIVITY': 'Formalize the field equations and controlled weak-field limit where a paper invokes gravity.',
     'ROOT_STANDARD_MODEL': 'No Standard Model field theory or controlled coarse-graining proof is formalized.',
     'ROOT_LOCAL_MASS_CONSERVATION': 'Bind the paper material species, transport frame and local continuity equation to a source anchor.',
-    'ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION': 'Bind the paper force density, stress tensor, frame and local momentum equation.',
+    'ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION': 'The finite-particle result follows from Newton’s second and third laws in an inertial frame. A continuum application still needs its force density, stress tensor, frame and local momentum equation.',
     'ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION': 'Bind the source angular momentum law and identify any intrinsic spin, body couples or couple tractions before using Cauchy stress symmetry.',
     'ROOT_LOCAL_ENERGY_CONSERVATION': 'Bind the energy definition, heat/work fluxes, source terms and reference frame.',
     'ROOT_LOCAL_ELEMENTAL_CONSERVATION': 'Bind the conserved elements, stoichiometry, species fluxes and reaction sources.',
@@ -1008,7 +1015,7 @@ OPEN_OBLIGATIONS = {
     'BALANCE_ENERGY_ENTROPY': 'Bind energy storage, work, heat sources and boundary fluxes to the source. For one-dimensional Fourier conduction, justify local equilibrium, positive temperature, nonnegative conductivity and the regularity needed for the interval inequality. Supply other production or interface laws when present.',
     'BALANCE_CHARGE': 'Bind the proved 3-D box charge balance to source-specific current, charge, boundary/interface laws and any material or numerical approximation.',
     'BALANCE_CHEMICAL_SPECIES': 'Bind species, stoichiometry and transport fluxes to the source. For smooth one-dimensional Fick diffusion identify the diffusivity and its spatial derivative. Supply reaction sources, interface fluxes and elemental invariants where applicable.',
-    'APPROX_NEWTONIAN_GRAVITY': 'Prove the weak-field, low-speed limit with an explicit bound on omitted relativistic terms.',
+    'APPROX_NEWTONIAN_GRAVITY': 'The radial pressure bound starts from the inverse-square force law. Derive the weak-field, low-speed limit and bound omitted relativistic terms when the source requires it.',
     'APPROX_RADIATIVE_TRANSFER': 'Derive absorption, emission and scattering transfer under stated electromagnetic/material regimes.',
     'APPROX_SHALLOW_ICE_SHELF': 'Prove depth integration, stress scaling, Glen/Weertman closure, moving boundary and grounding-line conditions.',
     'APPROX_ELASTIC_WAVES': 'For the homogeneous isotropic displacement equation bind the Hooke law, displacement derivatives, commuting mixed partials and linear momentum. Supply heterogeneous coefficients, interfaces, anisotropy or attenuation when required by the source.',
@@ -1018,7 +1025,7 @@ OPEN_OBLIGATIONS = {
     'APPROX_REACTIVE_TRANSPORT': 'Bind reaction kinetics/equilibrium and prove positivity and mass preservation for coupled transport.',
     'APPROX_SEDIMENT_TRANSPORT': 'Bind entrainment/deposition thresholds, grain mixture law and moving-bed regime.',
     'APPROX_ECOLOGICAL_PROCESS': 'No source-specific biological mechanism, state variables or closure has a reusable proof interface.',
-    'APPROX_GEOCHRONOLOGY': 'No source-specific decay/preservation and clock-calibration law is formally linked to observations.',
+    'APPROX_GEOCHRONOLOGY': 'Bind the decay rate, closed-system retention, isotope observations and initial daughter information. The exact isochron uses coeval samples and stationary survival; microscopic decay rates and measurement errors are open.',
     'METHOD_FINITE_VOLUME': 'Prove paper flux consistency, stability, convergence, mesh geometry and each numerical error budget.',
     'METHOD_FINITE_ELEMENT': 'Bind weak form, element spaces, quadrature, solver and a posteriori reliability to the paper PDE.',
     'METHOD_TIME_EVOLUTION': 'Bind time integrator and step regime; prove stability and accumulated temporal error. Vector implicit-Euler finite-step accumulation is proved for supplied iterates under source regularity, actual residual bounds and per-step small-step conditions, including nonuniform meshes; fixed-point existence, Newton convergence, adaptive step selection, a continuous-time or mesh limit and paper-specific solver correspondence remain open.',
@@ -2784,6 +2791,7 @@ def main():
             'source_proof_text_lead_status':
                 'UNVERIFIED_TEXT_LEADS_ONLY' if text_lead else None,
             'paper_specific_domain_composition_initial_boundary_coupling_fully_bound': False,
+            'complete_mathematical_theory_proof_verified': False,
             'complete_fundamental_to_paper_lean_proof_verified': False,
             'next_action': next((item['next_action'] for item in reversed(addenda)
                                  if item['next_action']),
@@ -2815,7 +2823,9 @@ def main():
         for record, _, _ in completion_candidates:
             record['complete_theory_evidence'] = completions[record['source_id']]
             record['paper_specific_domain_composition_initial_boundary_coupling_fully_bound'] = True
-            record['complete_fundamental_to_paper_lean_proof_verified'] = True
+            record['complete_mathematical_theory_proof_verified'] = True
+            record['complete_fundamental_to_paper_lean_proof_verified'] = (
+                'physical_basis' in record['complete_theory_evidence'])
             record['next_action'] = 'RETAIN_PROOF_EVIDENCE_FOR_INDEPENDENT_SCICERT_VALIDATION'
     raw_register = b''.join(encoded(record) for record in records)
     family_members = collections.defaultdict(list)
@@ -3000,11 +3010,16 @@ def main():
         'source_reviewed_workflow_original_pdfs_sha256_verified': sum(
             r['routing_basis'] == 'SOURCE_REVIEWED_ELIGIBLE_WORKFLOW' and
             bool(r['original_pdf_sha256']) for r in records),
+        'complete_mathematical_theory_proofs': sum(
+            r['complete_mathematical_theory_proof_verified'] for r in records),
+        'complete_physics_only_paper_families': len({
+            r['complete_theory_evidence']['canonical_family'] for r in records
+            if r['complete_fundamental_to_paper_lean_proof_verified']}),
         'complete_fundamental_to_paper_lean_proofs': sum(r['complete_fundamental_to_paper_lean_proof_verified']
                                                          for r in records),
         'complete_distinct_paper_families': len({
             r['complete_theory_evidence']['canonical_family'] for r in records
-            if r['complete_fundamental_to_paper_lean_proof_verified']}),
+            if r['complete_mathematical_theory_proof_verified']}),
         'all_paper_specific_dependencies_extracted': False,
         'register_uncompressed_sha256': digest(raw_register),
         'register_gzip_sha256': digest(compressed),
@@ -3020,9 +3035,12 @@ def main():
     write_or_check(OUT / 'snapshot.json',
                    json.dumps(summary, ensure_ascii=False, indent=2,
                               sort_keys=True).encode() + b'\n', args.check)
+    trace = register_summary(OUT, DependencyGraph(catalog), catalog)
+    write_or_check(OUT / 'physics_trace_summary.json',
+                   (json.dumps(trace, indent=2, sort_keys=True) + '\n').encode(), args.check)
     print(json.dumps({key: summary[key] for key in
                       ('paper_records', 'routing_basis_counts',
-                       'source_checked_partial_theory_receipts',
+                       'source_checked_partial_theory_receipts', 'complete_mathematical_theory_proofs',
                        'complete_fundamental_to_paper_lean_proofs')}, sort_keys=True))
 
 

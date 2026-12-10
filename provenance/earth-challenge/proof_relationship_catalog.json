@@ -269,7 +269,9 @@
       "kind": "approximation",
       "lean_modules": [
         "GeoLean.Dynamics.ThetisHydrostaticPressure",
-        "GeoLean.Continuum.HydrostaticColumnError"
+        "GeoLean.Continuum.HydrostaticColumnError",
+        "GeoLean.Physics.NewtonianColumnGravity",
+        "GeoLean.SeaIce.LayerMomentumThickness"
       ],
       "open_obligation": "The shared column defect is controlled by the vertical force residual at fixed density and surface pressure. Bind the source regime, derive its residual budget and bound the horizontal pressure-gradient error.",
       "requires": [
@@ -284,10 +286,12 @@
       ]
     },
     "APPROX_GEOCHRONOLOGY": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "approximation",
-      "lean_modules": [],
-      "open_obligation": "No source-specific decay/preservation and clock-calibration law is formally linked to observations.",
+      "lean_modules": [
+        "GeoLean.Geochemistry.RadiometricIsochron"
+      ],
+      "open_obligation": "Bind the decay rate, closed-system retention, isotope observations and initial daughter information. The exact isochron uses coeval samples and stationary survival; microscopic decay rates and measurement errors are open.",
       "requires": [
         "ROOT_STANDARD_MODEL",
         "INPUT_COMPOSITION",
@@ -296,10 +300,12 @@
       ]
     },
     "APPROX_NEWTONIAN_GRAVITY": {
-      "formalization_status": "UNIMPLEMENTED",
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "approximation",
-      "lean_modules": [],
-      "open_obligation": "Prove the weak-field, low-speed limit with an explicit bound on omitted relativistic terms.",
+      "lean_modules": [
+        "GeoLean.Physics.NewtonianColumnGravity"
+      ],
+      "open_obligation": "The radial pressure bound starts from the inverse-square force law. Derive the weak-field, low-speed limit and bound omitted relativistic terms when the source requires it.",
       "requires": [
         "ROOT_RELATIVITY",
         "INPUT_DOMAIN_GEOMETRY",
@@ -422,7 +428,8 @@
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Physics.MaxwellChargeContinuity",
-        "GeoLean.Physics.MaxwellContinuumCharge"
+        "GeoLean.Physics.MaxwellContinuumCharge",
+        "GeoLean.Physics.MaxwellCellCharge"
       ],
       "open_obligation": "Bind the proved 3-D box charge balance to source-specific current, charge, boundary/interface laws and any material or numerical approximation.",
       "requires": [
@@ -485,7 +492,8 @@
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Dynamics.UaSSAScaling",
-        "GeoLean.Dynamics.OpenSWPCFieldToBox"
+        "GeoLean.Dynamics.OpenSWPCFieldToBox",
+        "GeoLean.Physics.NewtonianMomentum"
       ],
       "open_obligation": "Connect the stress-divergence and body-force field law to multidimensional traction fluxes.",
       "requires": [
@@ -2699,8 +2707,10 @@
     "ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION": {
       "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
       "kind": "fundamental_law",
-      "lean_modules": [],
-      "open_obligation": "Bind the paper force density, stress tensor, frame and local momentum equation.",
+      "lean_modules": [
+        "GeoLean.Physics.NewtonianMomentum"
+      ],
+      "open_obligation": "The finite-particle result follows from Newton’s second and third laws in an inertial frame. A continuum application still needs its force density, stress tensor, frame and local momentum equation.",
       "requires": []
     },
     "ROOT_LOCAL_MASS_CONSERVATION": {
@@ -2714,6 +2724,7 @@
       "formalization_status": "SCOPED_LEAN_SUBCLAIM",
       "kind": "fundamental_law",
       "lean_modules": [
+        "GeoLean.Physics.MaxwellCellCharge",
         "GeoLean.Physics.MaxwellChargeContinuity",
         "GeoLean.Physics.MaxwellContinuumCharge",
         "GeoLean.Physics.MagnetostaticLaplace"

@@ -1,7 +1,9 @@
 {
   "all_paper_specific_dependencies_extracted": false,
   "complete_distinct_paper_families": 2,
-  "complete_fundamental_to_paper_lean_proofs": 2,
+  "complete_fundamental_to_paper_lean_proofs": 0,
+  "complete_mathematical_theory_proofs": 2,
+  "complete_physics_only_paper_families": 0,
   "cross_doi_title_candidate_index_sha256": "76ea2ff7892973c21067d4d081aceac08d80bbec42674332e70b8f22c11485ea",
   "cross_doi_title_family_evidence_counts": {
     "cross_doi_normalized_title_groups": 166,
@@ -273,8 +275,8 @@
     "ROUTE_WEIGHTED_ARITHMETIC_WATER_QUALITY": 1
   },
   "records_in_duplicate_doi_families": 129,
-  "register_gzip_sha256": "73bb90efd70ab91feb49df9e89b9fd8486758c2dc5738d7bc67138c9457b9dc6",
-  "register_uncompressed_sha256": "19dd749e10b6b55218a6c63ad0d54a220a735b700a99fda0b282f978c3542496",
+  "register_gzip_sha256": "7aa01eaa1cb8a17e9bea04d6d5d8d3497dfe194b3e28980cb6bf31ab0aa347a8",
+  "register_uncompressed_sha256": "d745e7168740d29f64d7756897c5cc19c2647068f4819d33116dd7422a07a652",
   "registered_proof_receipts_in_aggregate": 301,
   "reusable_shared_dependency_node_count": 199,
   "route_node_count": 44,

@@ -87,7 +87,7 @@ def build(corpus):
         anchor_count += len(anchors)
         rights[audit['rights_status']] += 1
         completion = route.get('complete_theory_evidence')
-        complete = route['complete_fundamental_to_paper_lean_proof_verified']
+        complete = route['complete_mathematical_theory_proof_verified']
         if complete != bool(completion):
             raise ValueError(f'{source_id}: inconsistent proof completion in source register')
         records.append({

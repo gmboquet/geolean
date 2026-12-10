@@ -12,6 +12,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from physical_basis import PHYSICAL_SCOPES, basis_checks
+
 AUDIT_PREFIX = 'earth-theorem-audit '
 STANDARD_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 LEAN_NAME = re.compile(r'GeoLean(?:\.[A-Za-z_][A-Za-z_0-9\x27]*)+\Z')
@@ -129,9 +131,12 @@ def reviewed_plan(corpus_root, binding, source, closure, nodes):
         if node['kind'] == 'paper_route':
             check(method == 'paper_theorem', source_id, f'route {name} lacks a paper theorem')
         elif method == 'source_hypothesis':
+            scope = review.get('physical_scope')
+            explicit_root = isinstance(scope, str) and scope in PHYSICAL_SCOPES and (
+                name == PHYSICAL_SCOPES[scope][-1] and node['kind'] == 'fundamental_law')
             binder_index = item['binder_index']
             check(node['kind'] == 'paper_assumption' or
-                  node['formalization_status'] == 'STARTING_PHYSICS_LAW_ASSUMED', source_id,
+                  node['formalization_status'] == 'STARTING_PHYSICS_LAW_ASSUMED' or explicit_root, source_id,
                   f'{name} cannot be discharged by a paper hypothesis')
             check(type(binder_index) is int and 0 <= binder_index < len(assumptions),
                   source_id, f'{name} does not bind a theorem parameter')
@@ -149,12 +154,13 @@ def reviewed_plan(corpus_root, binding, source, closure, nodes):
     return review, references
 
 
-def lean_reports(repo, requests):
+def lean_reports(repo, requests, physical_checks=()):
     driver = [
         'import GeoLean',
         'import GeoLean.Proof.EarthChallengeTheoremAudit',
         '',
     ]
+    driver.extend(physical_checks)
     for theorem, references in requests.items():
         check(all(LEAN_NAME.fullmatch(name) for name in {theorem} | references),
               'Earth Challenge theorem audit', 'invalid Lean identifier in audit request')
@@ -173,7 +179,7 @@ def lean_reports(repo, requests):
         ]
         check(not bad_reports and 'declaration uses \x27sorry\x27' not in build.stdout,
               'Earth Challenge aggregate', f'nonstandard axioms or unfinished proof: {bad_reports}')
-        output = subprocess.run(['lake', 'env', 'lean', '--json', str(path)], cwd=repo,
+        output = subprocess.run(['lake', 'env', 'lean', '-t', '0', '--json', str(path)], cwd=repo,
                                 capture_output=True, text=True)
         check(output.returncode == 0, 'Earth Challenge theorem audit',
               output.stdout + output.stderr)
@@ -217,27 +223,32 @@ def verified_completions(repo, corpus_root, candidates, nodes):
     if not candidates:
         return {}
     requests = {}
+    physical_checks = []
     plans = []
     for source, binding, closure in candidates:
         review, references = reviewed_plan(corpus_root, binding, source, closure, nodes)
         root = review['paper_theorem']
+        statements, certificate = basis_checks(review, nodes)
+        physical_checks.extend(statements)
+        if certificate:
+            requests.setdefault(certificate, set())
         requests.setdefault(root['theorem'], set()).update(references)
         for theorem in references:
             requests.setdefault(theorem, set())
-        plans.append((review, binding, references))
+        plans.append((review, binding, references, certificate))
     before_build = {}
-    for review, _, _ in plans:
+    for review, _, _, _ in plans:
         modules = review['lean_module_sha256']
         actual = module_source_hashes(repo, modules, before_build)
         check(actual == modules, review['source_id'],
               'reviewed module digest or import inventory drift')
-    reports = lean_reports(repo, requests)
+    reports = lean_reports(repo, requests, physical_checks)
 
     completed = {}
     family_keys = {}
     version_keys = {}
     after_build = {}
-    for review, binding, references in plans:
+    for review, binding, references, certificate in plans:
         source_id = review['source_id']
         canonical = review['canonical_family']
         check(family_keys.setdefault(review['doi_family'], canonical) == canonical and
@@ -252,6 +263,8 @@ def verified_completions(repo, corpus_root, candidates, nodes):
 
         root = check_statement(review['paper_theorem'])
         live_modules = {root['module']} | {reports[name]['module'] for name in references}
+        if certificate:
+            live_modules.add(reports[certificate]['module'])
         actual = module_source_hashes(repo, live_modules, after_build)
         check(actual == review['lean_module_sha256'], source_id,
               'live proof modules differ from the reviewed import inventory')
@@ -279,4 +292,8 @@ def verified_completions(repo, corpus_root, candidates, nodes):
             'checked_dependency_ids': sorted(review['dependency_discharges']),
             'checked_claim_ids': sorted(review['claims']),
         }
+        if certificate:
+            completed[source_id]['physical_basis'] = {
+                'scope': review['physical_scope'], 'certificate': certificate,
+            }
     return completed
