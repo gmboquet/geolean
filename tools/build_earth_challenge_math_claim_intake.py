@@ -86,6 +86,10 @@ def build(corpus):
             })
         anchor_count += len(anchors)
         rights[audit['rights_status']] += 1
+        completion = route.get('complete_theory_evidence')
+        complete = route['complete_fundamental_to_paper_lean_proof_verified']
+        if complete != bool(completion):
+            raise ValueError(f'{source_id}: inconsistent proof completion in source register')
         records.append({
             'format': 'geolean-earth-challenge-math-claim-intake/1',
             'source_id': source_id,
@@ -95,8 +99,9 @@ def build(corpus):
             'rights_audit_status_for_asset_reuse': audit['rights_status'],
             'mathematical_claim_intake_status': 'NOT_GATED_BY_PDF_ASSET_REUSE_RIGHTS',
             'candidate_equation_anchors': anchors,
-            'paper_claim_source_checked': False,
-            'complete_paper_theory_proof_verified': False,
+            'paper_claim_source_checked': complete,
+            'complete_paper_theory_proof_verified': complete,
+            **({'complete_theory_review_sha256': completion['review_sha256']} if complete else {}),
             'full_scicert_certificate_issued': False,
         })
     data = ''.join(json.dumps(r, ensure_ascii=False, sort_keys=True,
@@ -120,7 +125,8 @@ def build(corpus):
         'source_equation_leads_sha256': equation_sha,
         'index_gzip_sha256': sha(compressed),
         'source_prose_or_figure_bytes_reproduced': False,
-        'complete_paper_theory_proofs_verified': 0,
+        'complete_paper_theory_proofs_verified': sum(
+            r['complete_paper_theory_proof_verified'] for r in records),
         'full_scicert_certificates_issued': 0,
     }
     return compressed, (json.dumps(summary, indent=2, sort_keys=True) + '\n').encode(), summary

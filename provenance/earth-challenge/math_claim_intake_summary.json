@@ -1,9 +1,9 @@
 {
   "candidate_equation_anchors_unverified": 40253,
-  "complete_paper_theory_proofs_verified": 0,
+  "complete_paper_theory_proofs_verified": 2,
   "format": "geolean-earth-challenge-math-claim-intake-summary/1",
   "full_scicert_certificates_issued": 0,
-  "index_gzip_sha256": "8fef70191a93bfb16dd77ea775cc7f235fa24c0847815fbafd0aebd5297e4f58",
+  "index_gzip_sha256": "bb1a4167c12a90d357b47b0bb3d4c8b02e13a39127a86f543c6a757f189103f9",
   "intact_original_pdf_sources_indexed": 13461,
   "missing_original_pdf_payload_source_ids": [
     "OA-GEO-W2921283133"

@@ -114,6 +114,53 @@ theorem appendix_A8_relative_error
   field_simp
   ring
 
+/-- Source anchor: Reese et al. (2018), physical PDF p. 13, Appendix (A8).
+The exact salinity drop is `y = S*x/(νλ+x)` and (A8) replaces it by
+`S*x/(νλ)` under the printed regime `x ≪ νλ`.  Writing `ε` for an explicit
+bound on `x/(νλ)`, the approximation-minus-exact error is nonnegative and at
+most `ε*y`.  Nonnegative salinity and temperature drop and positive `νλ` are
+premises; the theorem does not assert the empirical smallness of `x`. -/
+theorem appendix_A8_approximation_error_bound
+    (upstreamSalinity temperatureDrop latentScale errorBound : ℝ)
+    (salinityNonnegative : 0 ≤ upstreamSalinity)
+    (temperatureDropNonnegative : 0 ≤ temperatureDrop)
+    (latentScalePositive : 0 < latentScale)
+    (approximationRegime : temperatureDrop ≤ errorBound * latentScale) :
+    0 ≤ upstreamSalinity * temperatureDrop / latentScale -
+        upstreamSalinity * temperatureDrop / (latentScale + temperatureDrop) ∧
+      upstreamSalinity * temperatureDrop / latentScale -
+        upstreamSalinity * temperatureDrop / (latentScale + temperatureDrop) ≤
+      errorBound * (upstreamSalinity * temperatureDrop /
+        (latentScale + temperatureDrop)) := by
+  have denominatorPositive : 0 < latentScale + temperatureDrop :=
+    add_pos_of_pos_of_nonneg latentScalePositive temperatureDropNonnegative
+  have latentScaleNonzero : latentScale ≠ 0 := ne_of_gt latentScalePositive
+  have denominatorNonzero : latentScale + temperatureDrop ≠ 0 :=
+    ne_of_gt denominatorPositive
+  have exactNonnegative :
+      0 ≤ upstreamSalinity * temperatureDrop / (latentScale + temperatureDrop) :=
+    div_nonneg (mul_nonneg salinityNonnegative temperatureDropNonnegative)
+      (le_of_lt denominatorPositive)
+  have ratioNonnegative : 0 ≤ temperatureDrop / latentScale :=
+    div_nonneg temperatureDropNonnegative (le_of_lt latentScalePositive)
+  have ratioLe : temperatureDrop / latentScale ≤ errorBound :=
+    (div_le_iff₀ latentScalePositive).2 approximationRegime
+  have errorFactorization :
+      upstreamSalinity * temperatureDrop / latentScale -
+        upstreamSalinity * temperatureDrop / (latentScale + temperatureDrop) =
+      (upstreamSalinity * temperatureDrop / (latentScale + temperatureDrop)) *
+        (temperatureDrop / latentScale) := by
+    field_simp [latentScaleNonzero, denominatorNonzero]
+    ring
+  rw [errorFactorization]
+  constructor
+  · exact mul_nonneg exactNonnegative ratioNonnegative
+  · calc
+      _ ≤ (upstreamSalinity * temperatureDrop /
+          (latentScale + temperatureDrop)) * errorBound :=
+        mul_le_mul_of_nonneg_left ratioLe exactNonnegative
+      _ = _ := mul_comm _ _
+
 /-- The common freezing-temperature expression in Appendix (A5) becomes
 `T* + x - a y` after the source's substitutions preceding (A6). -/
 theorem appendix_freezing_difference_substitution
@@ -188,6 +235,41 @@ theorem appendix_exact_salinity_drop
     have hz := (mul_eq_zero.mp hqrelation).resolve_left hq
     nlinarith [hz]
   exact (eq_div_iff hden).2 (by nlinarith [hlinear])
+
+/-- Source anchor: Reese et al. (2018), physical PDF p. 13, Appendix (A6)--(A8).
+The exact salinity drop derived from (A6) and (A7) is bounded against its (A8)
+approximation.  The error is nonnegative and at most `errorBound` times the
+exact drop whenever `temperatureDrop / latentScale ≤ errorBound`.  The regime
+is an explicit premise, not an asserted empirical epsilon for the paper's runs. -/
+theorem appendix_A8_source_salinity_drop_error_bound
+    (q g1 latentScale upstreamSalinity temperatureDrop salinityDrop
+      freezingDifference errorBound : ℝ)
+    (hq : q ≠ 0)
+    (salinityNonnegative : 0 ≤ upstreamSalinity)
+    (temperatureDropNonnegative : 0 ≤ temperatureDrop)
+    (latentScalePositive : 0 < latentScale)
+    (approximationRegime : temperatureDrop ≤ errorBound * latentScale)
+    (hA6 : q * temperatureDrop + g1 * freezingDifference = 0)
+    (hA7 : q * salinityDrop +
+      (g1 / latentScale) * (upstreamSalinity - salinityDrop) *
+        freezingDifference = 0) :
+    0 ≤ upstreamSalinity * temperatureDrop / latentScale - salinityDrop ∧
+      upstreamSalinity * temperatureDrop / latentScale - salinityDrop ≤
+        errorBound * salinityDrop := by
+  have denominatorPositive : 0 < latentScale + temperatureDrop :=
+    add_pos_of_pos_of_nonneg latentScalePositive temperatureDropNonnegative
+  have latentScaleNonzero : latentScale ≠ 0 := ne_of_gt latentScalePositive
+  have denominatorNonzero : latentScale + temperatureDrop ≠ 0 :=
+    ne_of_gt denominatorPositive
+  have exactDrop : salinityDrop =
+      upstreamSalinity * temperatureDrop /
+        (latentScale + temperatureDrop) :=
+    appendix_exact_salinity_drop q g1 latentScale upstreamSalinity temperatureDrop
+      salinityDrop freezingDifference hq latentScaleNonzero denominatorNonzero hA6 hA7
+  rw [exactDrop]
+  exact appendix_A8_approximation_error_bound upstreamSalinity temperatureDrop
+    latentScale errorBound salinityNonnegative temperatureDropNonnegative
+    latentScalePositive approximationRegime
 
 /-- Appendix (A13): for boxes after the grounding-line box, inserting the
 *approximated* (A8) salinity drop into (A6) gives the closed temperature
@@ -616,10 +698,12 @@ theorem equation_9_pre_round_box_count_bounds
 #print axioms steady_salt_balance_residual
 #print axioms appendix_A8_approximation_error
 #print axioms appendix_A8_relative_error
+#print axioms appendix_A8_approximation_error_bound
 #print axioms appendix_freezing_difference_substitution
 #print axioms appendix_A6_from_heat_balance
 #print axioms appendix_A7_from_salt_balance
 #print axioms appendix_exact_salinity_drop
+#print axioms appendix_A8_source_salinity_drop_error_bound
 #print axioms appendix_A13_temperature_drop
 #print axioms appendix_A12_positive_branch_root
 #print axioms appendix_A12_negative_branch_root
