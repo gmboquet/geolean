@@ -4,7 +4,31 @@ The current additions establish exact conservation consequences of declared
 field-equation updates. They are library lemmas, not complete proofs of
 individual Earth-science papers.
 
-## Current modules
+## Review of shared physical assumptions, 10 December 2026
+
+The review followed the catalog’s ten starting laws, eight continuum balances,
+eleven approximation families and classical-limit entry. Five links had
+existing mathematical consumers and could be developed from explicit local
+laws using the fields and operators already in the library.
+
+| Existing result and gap | Derivation available through `import GeoLean` | Premises the application supplies |
+| --- | --- | --- |
+| The diffusion and heat balances took the derivative of flux as an input. | [ConstitutiveFluxDerivatives](../lean/GeoLean/Physics/ConstitutiveFluxDerivatives.lean) differentiates the one-dimensional law `J = −D c′` or `q = −k T′`. Variable coefficients contribute `D′ c′` and `k′ T′`. The constant-coefficient results feed the original balances. The space-time versions give the pointwise time derivatives of concentration and temperature. | Local conservation, a differentiable material coefficient, a twice spatially differentiable profile at the point, and volumetric caloric storage for heat, and positive heat capacity when solving for the temperature rate. [Fick’s law](https://www.doitpoms.ac.uk/tlplib/diffusion/printall.php) |
+| The spatial entropy ledger required a sign for the production term. | [FourierEntropy](../lean/GeoLean/Physics/FourierEntropy.lean) differentiates `q/T` and derives production `k (T′)²/T²` from thermal energy balance. The interval inequality includes the entropy carried across each boundary at its own temperature. | Stationary rigid medium of fixed composition, local equilibrium, absolute temperature above zero, nonnegative scalar conductivity and interval integrability. [Local equilibrium and entropy flux](https://press.anu.edu.au/downloads/press/p47571/html/ch02s02.html) |
+| The angular-momentum entry pointed to a general divergence theorem. The elasticity result took stress divergence as a tensor expression. | [CauchyAngularMomentum](../lean/GeoLean/Physics/CauchyAngularMomentum.lean) differentiates the lever arm in the moment of traction. Along a material trajectory the velocity products cancel. Given linear momentum, local angular balance is equivalent to symmetric Cauchy stress. Differentiating Hooke stress also supplies the divergence in the existing displacement wave equation. | Inertial Cartesian coordinates, a regular stress field and ordinary contact traction with no independent spin or couples. The wave specialization adds constant Lamé coefficients, infinitesimal strain, a displacement gradient and commuting mixed derivatives. [Cauchy equations of motion, §2.4.3](https://solidmechanics.org/Text/Chapter2_4/Chapter2_4.htm) |
+| The layered Darcy calculation started with total series resistance and the end-to-end head drop. | [DarcyLayerBalance](../lean/GeoLean/Hydrogeology/DarcyLayerBalance.lean) uses steady discharge continuity, each layer’s Darcy law and head continuity. The unique signed flux is the existing model prediction. Compatible interface heads can be reconstructed. | Saturated, source-free incompressible flow, positive constant cross section, positive layer lengths and conductivities, perfect hydraulic contact, and heads on a common datum and valid model inputs (including effective porosity). [USGS MODFLOW 6, §4, conductance in series](https://pubs.usgs.gov/tm/06/a55/tm6a55.pdf#page=65) |
+| The SimPEG E–B elimination began after the displacement current was dropped. | [QuasistaticDisplacementCurrent](../lean/GeoLean/Physics/QuasistaticDisplacementCurrent.lean) retains that term in Ampère’s equation and identifies the signed residual in the reduced quasistatic equation. For scalar homogeneous materials, `abs(ω) ε ≤ η σ` bounds the omitted current by a fraction η of the conductive current. | Harmonic fields, linear material response and compatible discrete operators. Turning an equation residual into a field error also requires stability of the selected operator. [Heagy et al., E–B formulation](https://doi.org/10.1016/j.cageo.2017.06.018) |
+
+Other catalog routes already expose separate obligations. For example, fixed-box
+mass continuity needs the chosen density and mass flux, the reaction-network
+balance needs conserved stoichiometric weights, and the hydrostatic pressure
+error needs a bound on omitted vertical forces. The classical-limit, radiative
+transfer and geochronology entries still require model-specific derivations.
+The [proof relationship catalog](../provenance/earth-challenge/proof_relationship_catalog.json)
+records those open obligations. An Earth or laboratory application also needs
+its own material parameters, geometry, measurements and error evidence.
+
+## Previously documented modules
 
 - `GeoLean.Continuum.PeriodicFiniteVolumeConservation` proves the finite-row
   divergence cancellation, source-bearing inventory balance, and source-free

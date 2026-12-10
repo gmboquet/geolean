@@ -75,6 +75,10 @@ import GeoLean.Numerics.VectorImplicitEulerAccumulation
 import GeoLean.Numerics.VectorNonuniformImplicitEulerAccumulation
 import GeoLean.Numerics.VectorNonuniformImplicitEulerLowerBound
 import GeoLean.Physics.LinearElasticWave
+import GeoLean.Physics.ConstitutiveFluxDerivatives
+import GeoLean.Physics.FourierEntropy
+import GeoLean.Physics.CauchyAngularMomentum
+import GeoLean.Physics.QuasistaticDisplacementCurrent
 import GeoLean.Physics.MaxwellContinuumCharge
 import GeoLean.Physics.IsotropicElasticDisplacement
 import GeoLean.Physics.SimPEGMaxwellEnergy
@@ -127,6 +131,7 @@ import GeoLean.Dynamics.YangtzeReservoirStorageConvexity
 import GeoLean.Dynamics.YangtzeSedimentBudget
 import GeoLean.Dynamics.YangtzeSedimentMonotonicity
 import GeoLean.Hydrogeology.DarcyTravel
+import GeoLean.Hydrogeology.DarcyLayerBalance
 import GeoLean.Hydrogeology.TheisSource
 import GeoLean.Structural.Orientation
 import GeoLean.Physics.AcousticReflection

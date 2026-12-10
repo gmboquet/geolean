@@ -251,9 +251,10 @@
       "lean_modules": [
         "GeoLean.Physics.LinearElasticWave",
         "GeoLean.Physics.IsotropicElasticDisplacement",
-        "GeoLean.Physics.IsotropicElasticWaves"
+        "GeoLean.Physics.IsotropicElasticWaves",
+        "GeoLean.Physics.CauchyAngularMomentum"
       ],
-      "open_obligation": "Connect the 3-D constant-coefficient small-strain stress identity to actual differentiable fields; add heterogeneous coefficients, interfaces, anisotropy, attenuation and source-specific regimes.",
+      "open_obligation": "For the homogeneous isotropic displacement equation bind the Hooke law, displacement derivatives, commuting mixed partials and linear momentum. Supply heterogeneous coefficients, interfaces, anisotropy or attenuation when required by the source.",
       "requires": [
         "BALANCE_LINEAR_MOMENTUM",
         "BALANCE_ANGULAR_MOMENTUM",
@@ -309,9 +310,10 @@
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "approximation",
       "lean_modules": [
-        "GeoLean.Hydrogeology.DarcyTravel"
+        "GeoLean.Hydrogeology.DarcyTravel",
+        "GeoLean.Hydrogeology.DarcyLayerBalance"
       ],
-      "open_obligation": "Bind permeability/porosity, multiphase closure and heterogeneous boundary/interface conditions.",
+      "open_obligation": "For the steady saturated series model bind layer lengths, conductivities and boundary heads, and justify steady source-free volume balance, constant cross section and hydraulic contact. Bind effective porosities for transit times. Supply other closures or interface laws when used by the source.",
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "INPUT_CONSTITUTIVE_LAW",
@@ -326,9 +328,10 @@
         "GeoLean.Physics.SimPEGMaxwellElimination",
         "GeoLean.Physics.SimPEGMaxwellEnergy",
         "GeoLean.Physics.DiagonalMassPositivity",
-        "GeoLean.Physics.SimPEGDiagonalUniqueness"
+        "GeoLean.Physics.SimPEGDiagonalUniqueness",
+        "GeoLean.Physics.QuasistaticDisplacementCurrent"
       ],
-      "open_obligation": "Bound neglected displacement current and bind conductivity, permeability and boundary conditions.",
+      "open_obligation": "Justify the displacement-current bound from the operating frequency and material response, and bind permeability and boundary data. For the discrete residual bind the mass and curl operators. A field-error claim also requires stability.",
       "requires": [
         "ROOT_MAXWELL",
         "BALANCE_CHARGE",
@@ -403,9 +406,10 @@
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "continuum_balance",
       "lean_modules": [
-        "GeoLean.Continuum.LocalFieldToBoxBalance"
+        "GeoLean.Continuum.LocalFieldToBoxBalance",
+        "GeoLean.Physics.CauchyAngularMomentum"
       ],
-      "open_obligation": "Prove the tensor angular-momentum balance and paper-specific torque/interface conditions.",
+      "open_obligation": "Bind the local linear and angular momentum laws for the chosen stress and frame. The smooth Cartesian Cauchy result assumes ordinary contact traction and no independent spin or couples. Supply torque and traction jump conditions where interfaces occur.",
       "requires": [
         "ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION",
         "INPUT_DOMAIN_GEOMETRY",
@@ -432,9 +436,10 @@
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Continuum.SpeciesReactionInvariant",
-        "GeoLean.Coupling.ReactionConstitutiveBalance"
+        "GeoLean.Coupling.ReactionConstitutiveBalance",
+        "GeoLean.Physics.ConstitutiveFluxDerivatives"
       ],
-      "open_obligation": "Prove species and elemental invariants for the chosen reaction network and transport closure.",
+      "open_obligation": "Bind species, stoichiometry and transport fluxes to the source. For smooth one-dimensional Fick diffusion identify the diffusivity and its spatial derivative. Supply reaction sources, interface fluxes and elemental invariants where applicable.",
       "requires": [
         "BALANCE_CLASSICAL_MASS",
         "ROOT_LOCAL_ELEMENTAL_CONSERVATION",
@@ -463,9 +468,11 @@
       "lean_modules": [
         "GeoLean.Continuum.LocalFieldToBoxBalance",
         "GeoLean.Continuum.CoupledEnergy",
-        "GeoLean.Continuum.SpatialEntropyBalance"
+        "GeoLean.Continuum.SpatialEntropyBalance",
+        "GeoLean.Physics.ConstitutiveFluxDerivatives",
+        "GeoLean.Physics.FourierEntropy"
       ],
-      "open_obligation": "Bind the proved entropy inequality and generic energy box law to source-specific material, heat/work flux, interfaces and production closure.",
+      "open_obligation": "Bind energy storage, work, heat sources and boundary fluxes to the source. For one-dimensional Fourier conduction, justify local equilibrium, positive temperature, nonnegative conductivity and the regularity needed for the interval inequality. Supply other production or interface laws when present.",
       "requires": [
         "ROOT_THERMODYNAMICS",
         "ROOT_LOCAL_ENERGY_CONSERVATION",
@@ -2672,7 +2679,7 @@
       "formalization_status": "STARTING_PHYSICS_LAW_ASSUMED",
       "kind": "fundamental_law",
       "lean_modules": [],
-      "open_obligation": "Bind angular momentum and couple-stress assumptions; prove stress symmetry where used.",
+      "open_obligation": "Bind the source angular momentum law and identify any intrinsic spin, body couples or couple tractions before using Cauchy stress symmetry.",
       "requires": []
     },
     "ROOT_LOCAL_ELEMENTAL_CONSERVATION": {
@@ -2744,9 +2751,10 @@
       "kind": "fundamental_law",
       "lean_modules": [
         "GeoLean.Physics.ThermodynamicPair",
-        "GeoLean.Continuum.SpatialEntropyBalance"
+        "GeoLean.Continuum.SpatialEntropyBalance",
+        "GeoLean.Physics.FourierEntropy"
       ],
-      "open_obligation": "Bind the spatial entropy ledger to actual energy/heat fields and constitutive production; formalize material state, phase regimes and the full first/second-law coupling.",
+      "open_obligation": "Bind the material state and applicable energy, heat and entropy laws. The Fourier conduction subcase assumes a rigid medium, positive absolute temperature and local equilibrium. Supply work, phase and composition terms where present.",
       "requires": []
     },
     "ROUTE_AFFINE_NOISE_EFFICIENCY": {

@@ -1,6 +1,11 @@
 import GeoLean.Statistics.E2EAffineContext
 import GeoLean.Statistics.E2EAffineProducer
 import GeoLeanExamples
+import GeoLean.Hydrogeology.DarcyLayerBalance
+import GeoLean.Physics.CauchyAngularMomentum
+import GeoLean.Physics.ConstitutiveFluxDerivatives
+import GeoLean.Physics.FourierEntropy
+import GeoLean.Physics.QuasistaticDisplacementCurrent
 import GeoLeanExamples.Bernoulli
 import GeoLean.Semantics
 import GeoLean.General.ScientificTypes
@@ -810,3 +815,30 @@ import GeoLean.OneStrata.R01.ProtectedProxyLossSource
 #print axioms GeoLean.Validation.AssemblageObservation.CheckedSelectedOriginalStudy.result_sound
 #print axioms GeoLean.Validation.AssemblageObservation.replaySelectedOriginalStudy_selection_refusal
 #print axioms GeoLean.Validation.AssemblageObservation.CheckedSelectedOriginalStudy.report_exact_sources
+
+#print axioms GeoLean.Hydrogeology.DarcyTravel.layerHeadPath_iff_balance
+#print axioms GeoLean.Hydrogeology.DarcyTravel.Model.layerHeadPath_iff_flux
+#print axioms GeoLean.Hydrogeology.DarcyTravel.steadyLayerPath_iff_common_flux
+#print axioms GeoLean.Hydrogeology.DarcyTravel.Model.steadyLayerPath_iff_flux
+#print axioms GeoLean.Physics.CauchyAngularMomentum.coordinateLine_zero
+#print axioms GeoLean.Physics.CauchyAngularMomentum.moment_flux_divergence
+#print axioms GeoLean.Physics.CauchyAngularMomentum.angular_balance_iff_symmetric
+#print axioms GeoLean.Physics.CauchyAngularMomentum.orbital_moment_derivative
+#print axioms GeoLean.Physics.CauchyAngularMomentum.trajectory_angular_balance_iff_symmetric
+#print axioms GeoLean.Physics.CauchyAngularMomentum.hooke_symmetric
+#print axioms GeoLean.Physics.CauchyAngularMomentum.divergence_hooke
+#print axioms GeoLean.Physics.CauchyAngularMomentum.hooke_balance_and_wave_equation
+#print axioms GeoLean.Physics.ConstitutiveFluxDerivatives.concentration_evolution
+#print axioms GeoLean.Physics.ConstitutiveFluxDerivatives.temperature_evolution
+#print axioms GeoLean.Physics.ConstitutiveFluxDerivatives.flux_derivative_of_gradient_law
+#print axioms GeoLean.Physics.ConstitutiveFluxDerivatives.diffusion_of_variable_fick
+#print axioms GeoLean.Physics.ConstitutiveFluxDerivatives.heat_of_variable_fourier
+#print axioms GeoLean.Physics.ConstitutiveFluxDerivatives.flux_derivative_of_constant_gradient_law
+#print axioms GeoLean.Physics.ConstitutiveFluxDerivatives.diffusion_of_constant_fick
+#print axioms GeoLean.Physics.ConstitutiveFluxDerivatives.heat_of_constant_fourier
+#print axioms GeoLean.Physics.FourierEntropy.local_entropy_balance
+#print axioms GeoLean.Physics.FourierEntropy.local_entropy_inequality
+#print axioms GeoLean.Physics.FourierEntropy.cell_entropy_inequality
+#print axioms GeoLean.Physics.QuasistaticDisplacementCurrent.current_bound
+#print axioms GeoLean.Physics.QuasistaticDisplacementCurrent.reduced_residual_eq
+#print axioms GeoLean.Physics.QuasistaticDisplacementCurrent.reduced_residual_bound
