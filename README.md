@@ -22,6 +22,24 @@ mesh, physical field law,
 material closure, boundary conditions, units and tolerance evidence remain
 premises for each scientific application.
 
+## Computational geoscience
+
+Import `GeoLean.ComputationalGeoscience` for the full collection, or start with a field module.
+
+| Scientific question | Lean entry point |
+| --- | --- |
+| How do molecular energies, reaction paths, and rate laws constrain reactions? | [Molecular kinetics](lean/GeoLean/Geochemistry/MolecularKinetics.lean) |
+| How do isotope inventories and exchange models constrain measured ratios? | [Isotope geochemistry](lean/GeoLean/Geochemistry/IsotopeGeochemistry.lean) |
+| How do reactions and boundary fluxes change storage in porous media? | [Reactive transport](lean/GeoLean/Geochemistry/ReactiveTransport.lean) |
+| Which elastic moduli follow from P- and S-wave slownesses? | [Elastic well logs](lean/GeoLean/Geophysics/ElasticWellLogs.lean) |
+| How are forecasts, classifications, and segmentations scored? | [Statistical learning](lean/GeoLean/Statistics/MachineLearning.lean) |
+
+For the Mt. Simon study, the [radial field budget](lean/GeoLean/Hydrogeology/MtSimon/CarbonBudget.lean)
+sets out the domain, initial inventory, and boundary fluxes. It imports the
+[local conservation law](lean/GeoLean/Continuum/LocalFieldToCellBalance.lean).
+The [mesh budget](lean/GeoLean/Hydrogeology/MtSimon/MeshBudget.lean) combines
+the field result with cell balances and bounds the error in retained carbon.
+
 ## Build and check
 
 Install Lean through Elan. This repository pins Lean 4.24.0 and the exact Mathlib and transitive dependency revisions.

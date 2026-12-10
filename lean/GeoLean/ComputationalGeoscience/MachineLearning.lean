@@ -1,5 +1,7 @@
-import GeoLean.Statistics.ProductionForecastConstraints
-import GeoLean.Statistics.XiaoLearningChecks
-import GeoLean.Statistics.XiaoLearningDerivations
+import GeoLean.Geophysics.ElasticWellLogs
+import GeoLean.Geophysics.WellTopPicks
+import GeoLean.Oil.PetroleumOntology
+import GeoLean.Oil.ShaleGasProduction
+import GeoLean.Statistics.MachineLearning
 
-/-! # Machine learning and statistical inference in geoscience -/
+/-! # Machine learning and its applications to geoscience observations and production -/
