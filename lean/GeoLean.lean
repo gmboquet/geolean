@@ -44,6 +44,7 @@ import GeoLean.Continuum.SpeciesReactionInvariant
 import GeoLean.Geochemistry.MolecularKinetics
 import GeoLean.Geochemistry.ReactiveReservoirBalance
 import GeoLean.Statistics.ProductionForecastConstraints
+import GeoLean.XiaoPublications
 import GeoLean.Continuum.SpatialEntropyBalance
 import GeoLean.Continuum.OpenSystemMomentum
 import GeoLean.Geophysics.GrainShapeFlumeStress
