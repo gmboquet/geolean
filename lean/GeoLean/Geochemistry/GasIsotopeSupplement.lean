@@ -1,0 +1,146 @@
+import GeoLean.Geochemistry.StableIsotopeFractionation
+
+namespace GeoLean.Geochemistry.GasIsotopeSupplement
+
+open GeoLean.Geochemistry.StableIsotopeFractionation
+open Set
+
+/-- Thiagarajan et al. SI Appendix p. 3, epsilon in per mille from two delta
+values on one positive standard. Numerator species is the first subscript. -/
+noncomputable def eps (a b : ℝ) : ℝ := 1000 * ((1000 + a) / (1000 + b) - 1)
+
+theorem eps_from_measurements {ra rb standard : ℝ} (hb : 0 < rb) (hs : 0 < standard) :
+    1000 * (ra / rb - 1) = eps (delta ra standard) (delta rb standard) := by
+  unfold eps
+  rw [fractionation_from_delta hb hs]
+
+/-- Dataset S2 p. 1, first Haynesville row, normalized by its own methane or
+ethane value. These two results can be compared on one sampled gas. -/
+theorem haynesville_observed_epsilon {methane ethane propane standard : ℝ}
+    (mp : 0 < methane) (ep : 0 < ethane) (sp : 0 < standard)
+    (c1 : delta methane standard = -38.78) (c2 : delta ethane standard = -19.88)
+    (c3 : delta propane standard = -15.54) :
+    1000 * (ethane / methane - 1) = 945000 / 48061 ∧
+    1000 * (propane / ethane - 1) = 108500 / 24503 := by
+  rw [eps_from_measurements mp sp, eps_from_measurements ep sp, c1, c2, c3]
+  norm_num [eps]
+
+/-- Dataset S1 p. 1, all Haynesville methane apparent temperatures and their
+one-SE errors, Celsius. The hull avoids linking rows by field name or row order. -/
+theorem haynesville_temperature_hull {temperature center se : ℝ}
+    (sourceRow : (center, se) ∈ ([(198,15), (185,15), (169,13), (189,14), (207,15)] :
+      List (ℝ × ℝ))) (error : |temperature - center| ≤ se) :
+    temperature ∈ Icc 156 222 := by
+  simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at sourceRow
+  obtain ⟨lo, hi⟩ := abs_le.mp error
+  rcases sourceRow with h|h|h|h|h <;> obtain ⟨rfl,rfl⟩ := h <;> constructor <;> linarith
+
+/-- If both methane measurements target the same underlying δ¹³C within
+their stated error scales, the first S2 Haynesville row admits exactly one S1
+candidate among the five produced gases. This is a conditional data linkage. -/
+theorem haynesville_carbon_match {common c1temp c1delta c1se : ℝ}
+    (row : (c1delta, c1temp, c1se) ∈
+      ([(-38.91,198,15), (-35.24,185,15), (-35.96,169,13), (-35.43,189,14),
+        (-35.40,207,15)] : List (ℝ × ℝ × ℝ)))
+    (s1 : |common - c1delta| ≤ 0.5) (s2 : |common - (-38.78)| ≤ 0.5) :
+    c1temp = 198 ∧ c1se = 15 := by
+  obtain ⟨a,b⟩ := abs_le.mp s1
+  obtain ⟨c,d⟩ := abs_le.mp s2
+  simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at row
+  rcases row with h|h|h|h|h <;> obtain ⟨rfl,rfl,rfl⟩ := h
+  · exact ⟨rfl,rfl⟩
+  all_goals exfalso; linarith
+
+/-- Dataset S3 pp. 4–5, integer temperature rows 156 through 222 inclusive.
+Columns are carbon epsilon C2−C1 and C3−C2 in tenths of a per mille. -/
+def carbonTenths : List (ℕ × ℕ) :=
+  [(73, 26), (72, 26), (72, 25), (71, 25), (71, 25), (71, 25), (70, 25),
+   (70, 25), (69, 24), (69, 24), (69, 24), (68, 24), (68, 24), (67, 24),
+   (67, 24), (67, 24), (66, 23), (66, 23), (66, 23), (65, 23), (65, 23),
+   (64, 23), (64, 23), (64, 22), (63, 22), (63, 22), (63, 22), (62, 22),
+   (62, 22), (62, 22), (61, 22), (61, 21), (61, 21), (60, 21), (60, 21),
+   (60, 21), (59, 21), (59, 21), (59, 21), (58, 20), (58, 20), (58, 20),
+   (57, 20), (57, 20), (57, 20), (56, 20), (56, 20), (56, 20), (55, 19),
+   (55, 19), (55, 19), (55, 19), (54, 19), (54, 19), (54, 19), (53, 19),
+   (53, 19), (53, 19), (53, 18), (52, 18), (52, 18), (52, 18), (51, 18),
+   (51, 18), (51, 18), (51, 18), (50, 18)]
+
+theorem equilibrium_table_range :
+    carbonTenths.length = 67 ∧
+      ∀ p ∈ carbonTenths, 50 ≤ p.1 ∧ p.1 ≤ 73 ∧ 18 ≤ p.2 ∧ p.2 ≤ 26 := by
+  decide
+
+/-- Use the authors' measurement and DFT errors as separate rectangular
+sensitivity bounds (SI Appendix p. 3). Allow 0.05 for rounding S3 epsilon.
+For the S2 first Haynesville gas, methane versus ethane remains separated
+at every tabulated temperature within the S1 one-SE temperature hull. -/
+theorem haynesville_ethane_methane_separation
+    {methane ethane standard model : ℝ} {p : ℕ × ℕ}
+    (mp : 0 < methane) (sp : 0 < standard)
+    (c1 : |delta methane standard - (-38.78)| ≤ 0.5)
+    (c2 : |delta ethane standard - (-19.88)| ≤ 0.5)
+    (row : p ∈ carbonTenths)
+    (modelError : |model - p.1 / (10 : ℝ)| ≤ 2.05) :
+    model + 9 < 1000 * (ethane / methane - 1) := by
+  obtain ⟨c1lo, c1hi⟩ := abs_le.mp c1
+  have c2lo := (abs_le.mp c2).1
+  have tab : (p.1 : ℝ) ≤ 73 := by exact_mod_cast (equilibrium_table_range.2 p row).2.1
+  have modelHi := (abs_le.mp modelError).2
+  have denom : 0 < 1000 + delta methane standard := by linarith
+  have ratio : 1.0186 < (1000 + delta ethane standard) / (1000 + delta methane standard) := by
+    apply (lt_div_iff₀ denom).2
+    linarith
+  rw [eps_from_measurements mp sp]
+  unfold eps
+  linarith
+
+/-- The same sample can agree with the C3−C2 range. The witness moves
+ethane and propane deltas by +0.5 and −0.5 respectively, and stays within
+the representative ±2 per mille DFT interval of every checked S3 grid row. -/
+theorem haynesville_propane_ethane_overlap {p : ℕ × ℕ} (row : p ∈ carbonTenths) :
+    ∃ e c : ℝ, |e - (-19.88)| ≤ 0.5 ∧ |c - (-15.54)| ≤ 0.5 ∧
+      |eps c e - p.2 / (10 : ℝ)| ≤ 2 := by
+  have lo : 18 ≤ (p.2 : ℝ) := by exact_mod_cast (equilibrium_table_range.2 p row).2.2.1
+  have hi : (p.2 : ℝ) ≤ 26 := by exact_mod_cast (equilibrium_table_range.2 p row).2.2.2
+  refine ⟨-19.38, -16.04, by norm_num, by norm_num, ?_⟩
+  rw [abs_le]
+  norm_num [eps]
+  constructor <;> linarith
+
+/-- Convert Turner's 1000 log(alpha) in the later independent fits to the
+epsilon convention used in Dataset S3. -/
+noncomputable def logToEps (x : ℝ) : ℝ := 1000 * (Real.exp (x / 1000) - 1)
+
+theorem logToEps_correct {alpha : ℝ} (h : 0 < alpha) :
+    logToEps (1000 * Real.log alpha) = 1000 * (alpha - 1) := by
+  simp [logToEps, Real.exp_log h]
+
+/-- At the matching 150 °C row, S3 prints 4.7 (D C3−C2) and 40.5
+(D C2−C1). Allowing table rounding of 0.05, the later nominal fits yield
+opposite sign for the first and a separation above 9 per mille for the second.
+These offsets alone are smaller than the representative ±30 DFT uncertainty. -/
+theorem later_fits_vs_dataset3 {old32 old21 : ℝ}
+    (s32 : |old32 - 4.7| ≤ 0.05) (s21 : |old21 - 40.5| ≤ 0.05) :
+    logToEps (propaneEthaneFit 423.15) < 0 ∧ 0 < old32 ∧
+      old21 + 9 < logToEps (ethaneMethaneFit 423.15) := by
+  obtain ⟨_, h32, h21, _⟩ := later_hydrogen_fits_at_150_C
+  have negExp := Real.exp_lt_one_iff.mpr (show propaneEthaneFit 423.15 / 1000 < 0 by linarith)
+  have lowExp := Real.add_one_le_exp (ethaneMethaneFit 423.15 / 1000)
+  unfold logToEps
+  constructor
+  · linarith
+  constructor
+  · linarith [(abs_le.mp s32).1]
+  · linarith [(abs_le.mp s21).2]
+
+#print axioms eps_from_measurements
+#print axioms haynesville_observed_epsilon
+#print axioms haynesville_carbon_match
+#print axioms haynesville_temperature_hull
+#print axioms equilibrium_table_range
+#print axioms haynesville_ethane_methane_separation
+#print axioms haynesville_propane_ethane_overlap
+#print axioms logToEps_correct
+#print axioms later_fits_vs_dataset3
+
+end GeoLean.Geochemistry.GasIsotopeSupplement
