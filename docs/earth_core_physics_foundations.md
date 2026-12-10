@@ -4,6 +4,63 @@ The current additions establish exact conservation consequences of declared
 field-equation updates. They are library lemmas, not complete proofs of
 individual Earth-science papers.
 
+## Which conclusions follow from the laws alone?
+
+The [catalog trace](../provenance/earth-challenge/physics_trace_summary.json)
+covers 93,975 source records. Each of the 93,301 routed records reaches at
+least one source input on every candidate branch. The 674 others have no
+route. A required input can sometimes be derived from a deeper physical
+model. Actual initial states, loads and observations need independent
+information whenever different lawful states give different answers.
+
+Two complete mathematical reviews cover forecast efficiency and paired-error
+attribution. Their dependency lists contain no basic physical law. The
+[snapshot](../provenance/earth-challenge/snapshot.json) records two complete
+mathematical theories and zero verified whole-paper derivations from physics
+alone. Source-specificity, standard kernel axioms and an equation appearing
+in a physics paper each answer different questions.
+
+| Consequence | Starting point and extent |
+| --- | --- |
+| [Total linear momentum](../lean/GeoLean/Physics/NewtonianMomentum.lean) | For a fixed finite collection in an inertial frame, sum Newton’s second law over the bodies. Equal and opposite internal forces cancel, so the rate of total momentum equals the net applied force. With the same zero forces, two lawful histories can have different total momenta. |
+| [Cell charge continuity](../lean/GeoLean/Physics/MaxwellCellCharge.lean) | Gauss’s law at both endpoints and the face-integrated Ampère–Maxwell law give the charge change from the outward current. The counterexamples show which equality can fail if either law is dropped. |
+| [A floating snow–ice column](../lean/GeoLean/SeaIce/LayerMomentumThickness.lean) | Integrate local vertical momentum in snow, ice and water, match interface tractions and derive the thickness formulas. At one metre of ice freeboard, different snow loads support equilibria with 13 and 16 metres of ice. Density, load and geometry still matter. |
+| [Pressure under radial gravity](../lean/GeoLean/Physics/NewtonianColumnGravity.lean) | Newtonian gravitation and local static fluid momentum give an exact pressure excess for a homogeneous exterior radial column. Using gravity at its outer radius incurs a fractional error equal to thickness divided by outer radius when the excess is positive. [Newtonian force law](https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface) |
+| [An isotope clock](../lean/GeoLean/Geochemistry/RadiometricIsochron.lean) | Stationary parent survival and retained daughter production give the closed-system isochron. With the same final parent and daughter inventories and unit rate, different inherited inventories permit elapsed times log(2) and log(3). Matched coeval samples with a common initial daughter ratio supply the information for an exact age. [Vermeesch, equations 9–10](https://pieter-vermeesch.es.ucl.ac.uk/papers/VermeeschGSF2018/) |
+
+For the first two results, the [physical consequence certificate](../lean/GeoLean/Proof/PhysicalConsequence.lean)
+requires a theorem over every raw state satisfying the specified laws, an
+actual state satisfying those laws and a raw state violating the conclusion.
+Fields vary freely within the stated model representation. A pinned whole-paper
+review requesting one of the [registered physical scopes](../tools/physical_basis.py)
+must bind the law premise and pass the kernel type check for the root and
+every listed claim. These initial scopes each cover one observable. A new
+physical scope needs a reviewed choice of state, laws and observable so that
+a calibration or loading assumption cannot be hidden in their definitions.
+
+For any source or node, inspect the candidate branches and their leaves from the
+GeoLean root. The default command summarizes the whole retained register.
+
+```sh
+python3 tools/trace_earth_challenge_physics.py --source OA-GEO-W2954648193
+python3 tools/trace_earth_challenge_physics.py --node APPROX_GEOCHRONOLOGY
+```
+
+The [theorem inspector](../tools/inspect_theorem_premises.py) reads the
+built aggregate from Lean. It reports the actual typed parameters and
+conclusion of any public theorem, and identifies tracked modules outside
+that import environment. The [source import trace](../tools/trace_lean_source_imports.py)
+reads every tracked Lean header and can show a path to an indexed law module.
+All catalog modules currently attached to a basic law are publicly imported.
+An import makes a result available for use. Structure-valued parameters can themselves contain
+premises. A count of proposition binders cannot establish physical scope.
+
+```sh
+lake build GeoLean GeoLean.Proof.EarthChallengeTheoremAudit
+python3 tools/inspect_theorem_premises.py --theorem GeoLean.Physics.NewtonianMomentum.total_balance
+python3 tools/trace_lean_source_imports.py --module GeoLean.Physics.PotentialFieldGudermannian
+```
+
 ## Review of shared physical assumptions, 10 December 2026
 
 The review followed the catalog’s ten starting laws, eight continuum balances,

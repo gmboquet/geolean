@@ -79,6 +79,15 @@ import GeoLean.Physics.LinearElasticWave
 import GeoLean.Physics.ConstitutiveFluxDerivatives
 import GeoLean.Physics.FourierEntropy
 import GeoLean.Physics.CauchyAngularMomentum
+import GeoLean.Geochemistry.RadiometricIsochron
+import GeoLean.Physics.MaxwellCellCharge
+import GeoLean.Physics.LorentzInterval
+import GeoLean.Physics.MagnetostaticLaplace
+import GeoLean.Physics.ThermodynamicPair
+import GeoLean.Physics.TwoStateSchrodinger
+import GeoLean.Physics.NewtonianColumnGravity
+import GeoLean.Physics.NewtonianMomentum
+import GeoLean.SeaIce.LayerMomentumThickness
 import GeoLean.Physics.QuasistaticDisplacementCurrent
 import GeoLean.Physics.MaxwellContinuumCharge
 import GeoLean.Physics.IsotropicElasticDisplacement

@@ -348,7 +348,10 @@ catalog page, IUCN announcement and a special-issue editorial lack standalone
 scientific workflows, while the Tristan source lacks a source-bounded
 mathematical theory despite its observational workflow.
 There are **two** distinct paper families with verified complete Lean proofs of
-their mathematical theories. Robeson and Willmott's `paper_theory` discharges
+their mathematical theories. Both proofs concern statistical observables.
+The [physics review](earth_core_physics_foundations.md) traces all 93,975
+registered source routes and records zero verified whole-paper conclusions
+from basic physics alone. Robeson and Willmott's `paper_theory` discharges
 Eqs. (1)–(17) for the finite paired-record metrics,
 intercept-bearing least-squares fit, MSE partition, bias and slope relations,
 zero-denominator convention, and exact three-component MAE allocation. The

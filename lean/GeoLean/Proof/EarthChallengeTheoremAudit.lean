@@ -73,4 +73,92 @@ elab "#earth_theorem_audit " theoremName:ident " uses " "[" names:ident,* "]" : 
     ("checked_uses", toJson (requirements.map (·.toString)))]
   logInfo m!"earth-theorem-audit {payload.compress}"
 
+/-- Reverse kernel-dependency edges. A module can reach a target only if it
+imports the target's defining module (possibly transitively). Private and
+generated declarations participate as intermediate nodes. -/
+private def reversePhysicalEdges (env : Environment) (laws : Array Name) :
+    NameMap (List Name) := Id.run do
+  let mut possible : NameSet := .ofList (laws.toList.filterMap (moduleOf env))
+  for i in [:env.header.modules.size] do
+    let some mod := env.header.modules[i]? | continue
+    let modName := mod.module
+    if env.header.moduleData[i]!.imports.any (fun dep => possible.contains dep.module) then
+      possible := possible.insert modName
+  let mut users : NameMap (List Name) := {}
+  for (name, info) in env.constants.toList do
+    let some modName := moduleOf env name | continue
+    unless possible.contains modName && (`GeoLean).isPrefixOf modName do continue
+    for dep in info.getUsedConstantsAsSet do
+      users := users.insert dep (name :: (users.getD dep []))
+  return users
+
+private partial def reverseReachable (users : NameMap (List Name)) (pending : List Name)
+    (seen : NameSet) : NameSet :=
+  match pending with
+  | [] => seen
+  | name :: rest =>
+    if seen.contains name then reverseReachable users rest seen
+    else reverseReachable users (users.getD name [] ++ rest) (seen.insert name)
+
+/-- References describe kernel expression dependencies, including project
+declarations referred to by types and proof terms. A reference alone does
+not establish that a theorem follows from a law without other premises. -/
+private def lawReferences (name : Name) (info : ConstantInfo) (laws : Array Name)
+    (reaches : NameMap NameSet) : Json := Id.run do
+  let mut directType : Array String := #[]
+  let mut directProof : Array String := #[]
+  let mut indirect : Array String := #[]
+  if laws.any (fun law => (reaches.getD law {}).contains name) then
+    let types := info.type.getUsedConstants
+    let proof := ((info.value? (allowOpaque := true)).map Expr.getUsedConstants).getD #[]
+    for law in laws do
+      if types.contains law then directType := directType.push law.toString
+      if proof.contains law then directProof := directProof.push law.toString
+      let via := fun dep => dep != law && (reaches.getD law {}).contains dep
+      if types.any via || proof.any via then indirect := indirect.push law.toString
+  return Json.mkObj [("direct_type", toJson directType), ("direct_proof", toJson directProof),
+                     ("via_project_declaration", toJson indirect)]
+
+private def emitPremises (requested : String) (laws : Array Name) : CommandElabM Unit := do
+  let env ← getEnv
+  for law in laws do
+    unless (moduleOf env law).any (fun m => (`GeoLean).isPrefixOf m) do
+      throwError "unknown imported GeoLean law {law}"
+  let mut reaches : NameMap NameSet := {}
+  if !laws.isEmpty then
+    let users := reversePhysicalEdges env laws
+    for law in laws do
+      reaches := reaches.insert law (reverseReachable users [law] {})
+  let mut names := #[]
+  for (name, info) in env.constants.toList do
+    let .thmInfo _ := info | continue
+    if name.isInternal || name.isInternalDetail || isPrivateName name then continue
+    let some modName := moduleOf env name | continue
+    unless (`GeoLean).isPrefixOf modName do continue
+    if !requested.isEmpty && modName.toString != requested &&
+        !modName.toString.startsWith (requested ++ ".") then continue
+    names := names.push name
+  let modules := env.allImportedModuleNames.filter (fun n => (`GeoLean).isPrefixOf n)
+  logInfo m!"geolean-modules {toJson (modules.map Name.toString)}"
+  for name in names.qsort (fun a b => a.toString < b.toString) do
+    let some info := env.find? name | continue
+    let some modName := moduleOf env name | continue
+    let refs := lawReferences name info laws reaches
+    let row ← liftTermElabM <| withOptions (fun opts => opts.setBool `pp.fullNames true) do
+      Meta.forallTelescope info.type fun xs conclusion => do
+        let binders ← xs.mapM fun x => do
+          let decl ← x.fvarId!.getDecl
+          pure <| Json.mkObj [("name", toJson decl.userName.toString),
+            ("type", toJson (← Meta.ppExpr decl.type).pretty),
+            ("proposition", toJson (← Meta.isProp decl.type))]
+        pure <| Json.mkObj [("module", toJson modName.toString), ("theorem", toJson name.toString),
+          ("law_references", refs), ("binders", toJson binders), ("conclusion", toJson (← Meta.ppExpr conclusion).pretty)]
+    logInfo m!"geolean-premises {row.compress}"
+
+elab "#geolean_premises " modulePrefix:str : command =>
+  emitPremises modulePrefix.getString #[]
+
+elab "#geolean_premises " modulePrefix:str " tracing " "[" laws:ident,* "]" : command =>
+  emitPremises modulePrefix.getString (laws.getElems.map (·.getId))
+
 end GeoLean.Proof.EarthChallengeTheoremAudit

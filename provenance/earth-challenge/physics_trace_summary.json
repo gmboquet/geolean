@@ -1,0 +1,120 @@
+{
+  "catalog_nodes": 253,
+  "catalog_sha256": "c2be2fa2eeaefba2ea45ba41649873393e5df5429c9b93aba9effe75a1de8332",
+  "catalog_terminal_count": 30,
+  "catalog_terminals": {
+    "assumed_physical_laws": [
+      "ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION",
+      "ROOT_LOCAL_ELEMENTAL_CONSERVATION",
+      "ROOT_LOCAL_ENERGY_CONSERVATION",
+      "ROOT_LOCAL_LINEAR_MOMENTUM_CONSERVATION",
+      "ROOT_LOCAL_MASS_CONSERVATION"
+    ],
+    "mathematical_or_method_leaves": [
+      "BRIDGE_ABSOLUTE_ERROR_ALLOCATION",
+      "BRIDGE_FINITE_MEASURE_MIXTURE",
+      "BRIDGE_FLAT_PRIOR_RANKING",
+      "BRIDGE_GAUSSIAN_EXPONENTIAL_TILT",
+      "BRIDGE_LOCAL_CONSERVATION_TO_1D_CELL",
+      "BRIDGE_LOCAL_CONSERVATION_TO_BOX",
+      "BRIDGE_MOVING_UPPER_LIMIT",
+      "BRIDGE_POSITIVE_CUBIC_RESPONSE",
+      "METHOD_GEOMETRIC_SERIES_REMAINDER",
+      "METHOD_POLYNOMIAL_SIMPSON_QUADRATURE"
+    ],
+    "physical_law_families_with_scoped_results": [
+      "ROOT_MAXWELL",
+      "ROOT_QUANTUM",
+      "ROOT_RELATIVITY",
+      "ROOT_THERMODYNAMICS"
+    ],
+    "source_inputs": [
+      "INPUT_BIOLOGICAL_MECHANISM",
+      "INPUT_BOUNDARY_CONDITION",
+      "INPUT_COMPOSITION",
+      "INPUT_CONSTITUTIVE_LAW",
+      "INPUT_COUPLING",
+      "INPUT_DOMAIN_GEOMETRY",
+      "INPUT_INITIAL_CONDITION",
+      "INPUT_OBSERVATION_OPERATOR",
+      "INPUT_REGIME_SCALE",
+      "INPUT_SAMPLING_DEPENDENCE"
+    ],
+    "unimplemented_physical_laws": [
+      "ROOT_STANDARD_MODEL"
+    ]
+  },
+  "evidence_scope": "catalog_obligations_only",
+  "format": "geolean-earth-challenge-physics-trace-summary/1",
+  "paper_records": 93975,
+  "register_gzip_sha256": "7aa01eaa1cb8a17e9bea04d6d5d8d3497dfe194b3e28980cb6bf31ab0aa347a8",
+  "routes_without_a_physical_law_in_catalog_closure": [
+    "ROUTE_AFFINE_NOISE_EFFICIENCY",
+    "ROUTE_BINARY_FORECAST_SKILL",
+    "ROUTE_CRPS_ENSEMBLE_ESTIMATION",
+    "ROUTE_CSGD_PRECIPITATION_POSTPROCESSING",
+    "ROUTE_DAILY_TEMPERATURE_RANGE_BIAS_CORRECTION",
+    "ROUTE_DETRITAL_WASSERSTEIN",
+    "ROUTE_ECOLOGY",
+    "ROUTE_ENSEMBLE_FORECAST_POSTPROCESSING",
+    "ROUTE_ERROR_LIKELIHOOD_RANKING",
+    "ROUTE_GEOLOGY",
+    "ROUTE_HEATWAVE_SOFTWARE",
+    "ROUTE_HISTORICAL_RUNOFF_SCORE_COMPARISON",
+    "ROUTE_HYDROGRAPH_SCORE_SENSITIVITY",
+    "ROUTE_INVERSE_METHOD",
+    "ROUTE_MODEL_EVALUATION",
+    "ROUTE_MULTIVARIATE_CLIMATE_QUANTILE_MAPPING",
+    "ROUTE_MULTIVARIATE_PROPER_SCORING",
+    "ROUTE_OBSERVED_THRESHOLD_EVENTS",
+    "ROUTE_PAIRED_ERROR_ATTRIBUTION",
+    "ROUTE_PAIRED_ERROR_MAGNITUDE_COMPARISON",
+    "ROUTE_PAIRED_ERROR_NORM_AND_GAUSSIAN_SAMPLING",
+    "ROUTE_PALEONTOLOGY",
+    "ROUTE_PLANETARY",
+    "ROUTE_PRECIPITATION_QUANTILE_DELTA_MAPPING",
+    "ROUTE_QQE_WATER_SCARCITY",
+    "ROUTE_RUNOFF_EFFICIENCY_DECOMPOSITION",
+    "ROUTE_TRANSFORMED_DISCHARGE_EFFICIENCY",
+    "ROUTE_VARIOGRAM_FORECAST_VERIFICATION",
+    "ROUTE_WEIGHTED_ARITHMETIC_WATER_QUALITY"
+  ],
+  "source_counts_by_branches_reaching_physical_laws": {
+    "all_branches": 57524,
+    "no_branch": 29669,
+    "no_route": 674,
+    "some_branches": 6108
+  },
+  "source_counts_by_branches_requiring_source_inputs": {
+    "all_branches": 93301,
+    "no_route": 674
+  },
+  "source_counts_by_route_semantics": {
+    "ALTERNATIVES_REQUIRE_SOURCE_SELECTION": 93245,
+    "JOINT_PARTIAL_SOURCE_ROUTE": 10,
+    "NO_ROUTE_SELECTED": 670,
+    "NO_STANDALONE_PAPER_THEORY": 4,
+    "ORIGINAL_PAGE_REVIEWED_PARTIAL_WORKFLOW_ROUTE": 46
+  },
+  "source_counts_by_semantics_and_law_reach": {
+    "ALTERNATIVES_REQUIRE_SOURCE_SELECTION": {
+      "all_branches": 57494,
+      "no_branch": 29643,
+      "some_branches": 6108
+    },
+    "JOINT_PARTIAL_SOURCE_ROUTE": {
+      "all_branches": 9,
+      "no_branch": 1
+    },
+    "NO_ROUTE_SELECTED": {
+      "no_route": 670
+    },
+    "NO_STANDALONE_PAPER_THEORY": {
+      "no_route": 4
+    },
+    "ORIGINAL_PAGE_REVIEWED_PARTIAL_WORKFLOW_ROUTE": {
+      "all_branches": 21,
+      "no_branch": 25
+    }
+  }
+}
