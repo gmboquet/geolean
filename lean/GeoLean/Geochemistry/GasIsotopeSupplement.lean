@@ -254,3 +254,32 @@ theorem hydrogen_at_200C {eq kin rev : ℝ}
 #print axioms hydrogen_at_200C
 
 end GeoLean.Geochemistry.GasIsotopeSupplement
+
+namespace GeoLean.Geochemistry.GasIsotopeSupplement
+
+/-- The SI Appendix's printed radical equations 41 and 60 have hydrogen
+defects +1 and −2 per forward extent. With zero aggregate defect from the
+other 77 reactions, the closed inventory is constant only under a specific
+relation between these two extents. Signed extents allow reverse reactions. -/
+theorem radical_hydrogen_balance (initial final extent41 extent60 other : ℝ)
+    (remaining : other = 0)
+    (ledger : final = initial + ((4 + 1) - 4) * extent41 +
+        ((6 + 1) - 9) * extent60 + other) :
+    final = initial ↔ extent41 = 2 * extent60 := by
+  constructor <;> intro h <;> linarith
+
+/-- Dataset S3. The checked lower bound for the CO₂/methane carbon
+fractionation exceeds the product of the two corresponding upper bounds
+via ethane. Even a different perturbation for each ratio cannot reconcile
+these three claims with one set of positive isotope ratios. -/
+theorem incompatible_carbon_cycle {carbon methane ethane lower upper₁ upper₂ : ℝ}
+    (hc : 0 < carbon) (hm : 0 < methane) (he : 0 < ethane)
+    (direct : lower ≤ carbon / methane)
+    (first : carbon / ethane ≤ upper₁) (second : ethane / methane ≤ upper₂)
+    (gap : 0.5048425 ≤ 1000 * (lower - upper₁ * upper₂)) : False := by
+  have order := mul_le_mul first second (div_pos he hm).le ((div_pos hc he).le.trans first)
+  rw [show carbon / ethane * (ethane / methane) = carbon / methane by
+    field_simp] at order
+  linarith
+
+end GeoLean.Geochemistry.GasIsotopeSupplement
