@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
 
 /-! # Spatial averaging of Monod and bimolecular rates -/
@@ -137,5 +138,120 @@ theorem weighted_bimolecular_closure (w a b : I → ℝ) (k A B : ℝ)
 #print axioms weighted_monod_bias
 #print axioms displacement_variance_step
 #print axioms weighted_bimolecular_closure
+
+end GeoLean.Geochemistry.ReactiveTransport.ReactionUpscaling
+
+/-! Particle exchange and a linear stochastic limit for effective reactive transport. -/
+namespace GeoLean.Geochemistry.ReactiveTransport.ReactionUpscaling
+
+open Finset Filter
+
+variable {ι : Type*} [Fintype ι]
+
+/-- Diffusive contribution to mᵢ dAᵢ/dt on a closed particle graph.
+The coefficient includes −D_eff times the radial kernel derivative factor. -/
+def exchange (K : ι → ι → ℝ) (u : ι → ℝ) (i : ι) : ℝ :=
+  ∑ j, K i j * (u j - u i)
+
+theorem closed_exchange (K : ι → ι → ℝ) (u : ι → ℝ)
+    (symm : ∀ i j, K i j = K j i) :
+    ∑ i, exchange K u i = 0 := by
+  unfold exchange
+  have h : ∑ i, ∑ j, K i j * (u j - u i) = -(∑ i, ∑ j, K i j * (u j - u i)) := by
+    nth_rw 1 [sum_comm]
+    rw [← sum_neg_distrib]
+    apply sum_congr rfl
+    intro i _
+    rw [← sum_neg_distrib]
+    apply sum_congr rfl
+    intro j _
+    rw [symm j i]
+    ring
+  linarith
+
+theorem dissipation (K : ι → ι → ℝ) (u : ι → ℝ)
+    (symm : ∀ i j, K i j = K j i) (pos : ∀ i j, 0 ≤ K i j) :
+    ∑ i, u i * exchange K u i ≤ 0 := by
+  simp only [exchange, mul_sum]
+  have h : (∑ i, ∑ j, u i * (K i j * (u j - u i))) +
+      (∑ i, ∑ j, u j * (K j i * (u i - u j))) ≤ 0 := by
+    rw [← sum_add_distrib]
+    apply sum_nonpos
+    intro i _
+    rw [← sum_add_distrib]
+    apply sum_nonpos
+    intro j _
+    rw [symm j i]
+    nlinarith [mul_nonneg (pos i j) (sq_nonneg (u i - u j))]
+  rw [sum_comm (f := fun i j => u j * (K j i * (u i - u j)))] at h
+  linarith
+
+/-- Either reagent and C form a conserved equivalent inventory. Boundary
+fluxes, sources and changing particle membership must be counted separately. -/
+theorem inventory (K : ι → ι → ℝ) (u c mass rate du dc : ι → ℝ)
+    (symm : ∀ i j, K i j = K j i)
+    (consume : ∀ i, mass i * du i = exchange K u i - rate i)
+    (make : ∀ i, mass i * dc i = exchange K c i + rate i) :
+    ∑ i, mass i * (du i + dc i) = 0 := by
+  simp_rw [mul_add, consume, make, sub_add_add_cancel]
+  rw [sum_add_distrib, closed_exchange K u symm, closed_exchange K c symm, add_zero]
+
+/-- A purely transported gradient can widen a mean plume without molecular
+mixing. For complementary normalized tracers the excess is a sum of squares. -/
+theorem segregation (a w : ι → ℝ) (mean : ℝ)
+    (normalized : ∑ i, w i = 1) (avg : ∑ i, w i * a i = mean) :
+    mean * (1 - mean) - ∑ i, w i * (a i * (1 - a i)) =
+      ∑ i, w i * (a i - mean)^2 := by
+  have h : ∀ i, w i * (a i - mean)^2 =
+      w i * a i * (1 - 2 * mean) + w i * mean^2 - w i * (a i * (1 - a i)) := by
+    intro i
+    ring
+  simp_rw [h]
+  rw [sum_sub_distrib, sum_add_distrib, ← sum_mul, ← sum_mul, avg, normalized]
+  ring
+
+/-- For stationary velocity covariance V exp(−γ|τ|), integrate covariance
+twice with zero initial displacement. The result has the Einstein slope. -/
+noncomputable def spread (V γ t : ℝ) : ℝ :=
+  2 * V / γ * (t - (1 - Real.exp (-γ * t)) / γ)
+
+theorem spread_zero (V γ : ℝ) : spread V γ 0 = 0 := by
+  simp [spread]
+
+theorem spread_slope (V γ t : ℝ) (pos : 0 < γ) :
+    HasDerivAt (spread V γ) (2 * V / γ * (1 - Real.exp (-γ * t))) t := by
+  have e := (((hasDerivAt_id' t).const_mul (-γ)).exp)
+  have h := ((hasDerivAt_id' t).sub ((e.const_sub 1).div_const γ)).const_mul (2 * V / γ)
+  convert h using 1
+  field_simp
+
+theorem einstein_limit (V γ : ℝ) (pos : 0 < γ) :
+    Tendsto (deriv (spread V γ)) atTop (nhds (2 * V / γ)) := by
+  have h := Real.tendsto_exp_atBot.comp
+    (tendsto_id.atTop_mul_const_of_neg (neg_neg_of_pos pos))
+  have h' : Tendsto (fun t => Real.exp (-γ * t)) atTop (nhds 0) := by
+    simpa only [Function.comp_def, id_eq, mul_comm] using h
+  have lim := (tendsto_const_nhds (x := 2 * V / γ)).mul
+    ((tendsto_const_nhds (x := (1 : ℝ))).sub h')
+  rw [show deriv (spread V γ) = fun t => 2 * V / γ * (1 - Real.exp (-γ * t))
+    from funext fun t => (spread_slope V γ t pos).deriv]
+  simpa using lim
+
+/-- Conditional on additive, independent zero-mean innovations of variance
+σ²dt, explicit Euler has a timestep-dependent stationary variance. -/
+theorem euler_variance {γ dt V σ : ℝ} (g : 0 < γ) (h : 0 < dt) (stable : dt * γ < 2)
+    (update : V = (1 - γ * dt)^2 * V + σ^2 * dt) :
+    V = σ^2 / (γ * (2 - dt * γ)) := by
+  have hd : 0 < 2 - dt * γ := by linarith
+  rw [eq_div_iff (by positivity : γ * (2 - dt * γ) ≠ 0)]
+  apply mul_left_cancel₀ h.ne'
+  linarith
+
+theorem euler_bias {γ dt σ : ℝ} (g : 0 < γ) (h : 0 < dt) (stable : dt * γ < 2)
+    (forcing : 0 < σ) :
+    σ^2 / (2 * γ) < σ^2 / (γ * (2 - dt * γ)) := by
+  have hd : 0 < 2 - dt * γ := by linarith
+  apply div_lt_div_of_pos_left (by positivity) (by positivity)
+  nlinarith [mul_pos h (sq_pos_of_pos g)]
 
 end GeoLean.Geochemistry.ReactiveTransport.ReactionUpscaling

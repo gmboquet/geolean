@@ -170,3 +170,76 @@ theorem thiadiamondoid_unbounded_extent
 #print axioms thiadiamondoid_unbounded_extent
 
 end GeoLean.Geochemistry.XiaoMolecularDerivations
+
+/-! Proxy sulfur inventories and assay limits for thermochemical sulfate reduction. -/
+namespace GeoLean.Geochemistry.MolecularKinetics.OrganicReactions
+
+open GeoLean.Geochemistry.XiaoMolecularChecks
+
+/-- All quantities here are moles of S per common reference parcel.
+The retained proxy sulfur P is bounded by pLo and pHi. Its nonlocal and
+pre-existing part I lies in [iLo,iHi]. The yield includes retention.
+The sulfate pool is closed to further sulfate entry or exit. -/
+theorem fractional_extent {Q R X P I pLo pHi iLo iHi y yLo yHi : ℝ}
+    (feed : 0 < Q) (remaining : 0 ≤ R) (consumed : 0 ≤ X)
+    (balance : Q = R + X) (proxy : P = I + y*X)
+    (pl : pLo ≤ P) (ph : P ≤ pHi) (il : iLo ≤ I) (ih : I ≤ iHi)
+    (yp : 0 < yLo) (yl : yLo ≤ y) (yh : y ≤ yHi) :
+    max 0 ((pLo-iHi)/yHi/Q) ≤ X/Q ∧ X/Q ≤ min 1 ((pHi-iLo)/yLo/Q) := by
+  have e := extent_bounds_from_proxy (observed := P-I)
+    consumed yp yl yh (by linarith)
+  refine ⟨max_le (div_nonneg consumed feed.le) ?_,
+    le_min ((div_le_one feed).mpr (by linarith)) ?_⟩
+  · exact div_le_div_of_nonneg_right
+      ((div_le_div_of_nonneg_right (sub_le_sub pl ih)
+        (yp.le.trans (yl.trans yh))).trans e.1) feed.le
+  · exact div_le_div_of_nonneg_right
+      (e.2.trans (div_le_div_of_nonneg_right (sub_le_sub ph il) yp.le)) feed.le
+
+/-- Fixed positive formation yield, unknown proxy import and proxy loss.
+For every feasible extent, nonnegative sulfur inventories can match the
+same proxy result. Imports and losses need not both be positive. -/
+theorem open_proxy_budget {Q P y X : ℝ}
+    (p : 0 ≤ P) (lo : 0 < y) (hi : y ≤ 1) (x : 0 ≤ X) (limit : X ≤ Q) :
+    ∃ R I L other : ℝ, 0 ≤ R ∧ 0 ≤ I ∧ 0 ≤ L ∧ L ≤ y*X ∧ 0 ≤ other ∧ I*L = 0 ∧
+      R + X = Q ∧ P + L = I + y*X ∧ Q + I = R + P + L + other := by
+  have h : 0 ≤ X-y*X := by nlinarith
+  rcases le_total (y*X) P with hle | hge
+  · refine ⟨Q-X, P-y*X, 0, X-y*X, sub_nonneg.mpr limit,
+      sub_nonneg.mpr hle, le_rfl, mul_nonneg lo.le x, h, ?_, ?_, ?_, ?_⟩ <;> ring
+  · refine ⟨Q-X, 0, y*X-P, X-y*X, sub_nonneg.mpr limit, le_rfl,
+      sub_nonneg.mpr hge, sub_le_self _ p, h, ?_, ?_, ?_, ?_⟩ <;> ring
+
+/-- Whenever the measured two- and three-cage panels are fully included
+in the low-volatility panel, adding the selected one-cage mass cannot
+decrease their sum. -/
+theorem subset_mass {one two three low : ℝ}
+    (nonneg : 0 ≤ one) (account : low = one + two + three) :
+    two + three ≤ low := by linarith
+
+/-- Wei et al., Table 2. All three deficits survive rounding. -/
+theorem printed_deficits {cL c2 c3 nL n2 n3 bL b2 b3 : ℝ}
+    (hc : cL ≤ 14.5) (hc2 : 16.5 ≤ c2) (hc3 : 0 ≤ c3)
+    (hn : nL ≤ 27.5) (hn2 : 26.5 ≤ n2) (hn3 : 3.5 ≤ n3)
+    (hb : bL ≤ 166.5) (hb2 : 72.5 ≤ b2) (hb3 : 94.5 ≤ b3) :
+    2 ≤ c2+c3-cL ∧ 2.5 ≤ n2+n3-nL ∧ 0.5 ≤ b2+b3-bL := by
+  constructor
+  · linarith
+  · constructor <;> linarith
+
+/-- Even after the missing larger cages are restored, a strict positive
+call from a measured subset remains positive at sufficient recovery.
+The multiplier converts a reported lower bound to a true lower bound. -/
+theorem subset_screen {reported gain measured rest cut : ℝ}
+    (pos : 0 < reported) (g : cut/reported < gain)
+    (support : gain*reported ≤ measured) (other : 0 ≤ rest) :
+    cut < measured + rest := by
+  linarith [(div_lt_iff₀ pos).mp g]
+
+/-- Tarim ZG46 in the manuscript, Table 2 precision. Exact 9:1 mass
+mixing on a common oil mass basis overpredicts the measured one-cage sum. -/
+theorem mixing_gap {light heavy observed : ℝ}
+    (l : 18.015 ≤ light) (h : 1936.635 ≤ heavy) (o : observed ≤ 195.795) :
+    14.082 ≤ (9*light+heavy)/10-observed := by linarith
+
+end GeoLean.Geochemistry.MolecularKinetics.OrganicReactions
