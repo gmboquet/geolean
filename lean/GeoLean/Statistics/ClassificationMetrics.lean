@@ -157,3 +157,82 @@ theorem core_mean_discrepancy (total average : ℚ)
   linarith [(abs_le.mp input).2, (abs_le.mp output).1]
 
 end GeoLean.Statistics.ClassificationMetrics
+
+/-! Well overlap and image-classification controls for sedimentary structures. -/
+namespace GeoLean.Statistics.ClassificationMetrics.CoreStructure
+
+/-- Successive same-class, same-well selections from a test quota without
+replacement are no more likely than the first. -/
+theorem test_draw {n m j : ℝ} (hj : 0 ≤ j) (hj' : j < m) (h : n ≤ m) :
+    (n-j)/(m-j) ≤ n/m := by
+  apply (div_le_div_iff₀ (by linarith : 0 < m-j) (by linarith : 0 < m)).mpr
+  nlinarith [mul_le_mul_of_nonneg_right h hj]
+
+/-- With a test probability bound at most one half, the contribution
+from a whole well of k images is bounded by the one-image bound. -/
+theorem well_contribution (k : ℕ) {p : ℝ} (hp : 0 ≤ p) (small : p ≤ 1/2) :
+    (k:ℝ) * p ^ k ≤ p := by
+  induction k with
+  | zero => simpa using hp
+  | succ k ih =>
+    cases k with
+    | zero => simp
+    | succ j =>
+      push_cast
+      rw [pow_succ]
+      have hj : 0 ≤ (j:ℝ) := by positivity
+      have h : ((j:ℝ) + 1 + 1) * p ≤ (j:ℝ) + 1 := by
+        nlinarith [mul_le_mul_of_nonneg_left small (show 0 ≤ (j:ℝ)+1+1 by linarith)]
+      push_cast at ih
+      nlinarith [mul_le_mul_of_nonneg_right h (pow_nonneg hp (j+1))]
+
+/-- Conditioned on Table 1 stratification, at most 1.014% of original
+test images in expectation can come from completely withheld wells. -/
+theorem seven_well_limit (size : Fin 7 → ℕ) (prob : Fin 7 → ℝ)
+    (h : ∀ i, prob i ≤ (49/162 : ℝ) ^ size i) :
+    (∑ i, (size i : ℝ) * prob i) / 209 < 0.01014 := by
+  have b : ∀ i, (size i : ℝ) * prob i ≤ 49/162 := fun i =>
+    le_trans (mul_le_mul_of_nonneg_left (h i) (by positivity))
+      (well_contribution _ (by norm_num) (by norm_num))
+  have total := Finset.sum_le_sum (s := Finset.univ) (fun i _ => b i)
+  norm_num at total
+  linarith
+
+/-- Test count edits can add at most one C or W appearance per operation. -/
+theorem roster_edit_floor {edits : ℕ}
+    (h : 601 + 1081 ≤ 11 * (49 + 97) + edits) : 76 ≤ edits := by omega
+
+/-- With projected coordinates free of lens distortion, perspective
+preserves collinearity of a spatially straight trace at positive depths. -/
+theorem camera_line {x y z u v w t : ℝ}
+    (hz : 0 < z) (hw : 0 < w) (hd : 0 < (1-t)*z+t*w) :
+    (((1-t)*x+t*u)/((1-t)*z+t*w) - x/z) * (v/w-y/z) =
+      (((1-t)*y+t*v)/((1-t)*z+t*w) - y/z) * (u/w-x/z) := by
+  field_simp
+  ring
+
+/-- Per-coordinate perturbation of one integer embedding product. -/
+theorem embedding_product {a b c d M e : ℝ} (ha : |a| ≤ M) (hd : |d| ≤ M)
+    (u : |a-c| ≤ e) (v : |b-d| ≤ e) :
+    |a*b-c*d| ≤ 2*M*e := by
+  have hm : 0 ≤ M := le_trans (abs_nonneg a) ha
+  have he : 0 ≤ e := le_trans (abs_nonneg (a-c)) u
+  calc
+    _ = |a*(b-d) + (a-c)*d| := by ring_nf
+    _ ≤ |a*(b-d)| + |(a-c)*d| := abs_add_le _ _
+    _ ≤ M*e + e*M := by
+      rw [abs_mul, abs_mul]
+      exact add_le_add (mul_le_mul ha v (abs_nonneg _) hm) (mul_le_mul u hd (abs_nonneg _) he)
+    _ = _ := by ring
+
+/-- The margin bound in sixfold integer score units. -/
+theorem margin_robust {a b x y : ℝ}
+    (lead : 12288000000 < a-b)
+    (first : |a-x| ≤ 6*512*2*1000000) (second : |b-y| ≤ 6*512*2*1000000) : y < x := by
+  linarith [(abs_le.mp first).2, (abs_le.mp second).1]
+
+/-- One changed annotation can add at most one well-equivalent hit. -/
+theorem adverse_under_one_change {hits : ℝ} (bound : hits ≤ 4 + 1) :
+    hits / 9 < 0.8696 := by linarith
+
+end GeoLean.Statistics.ClassificationMetrics.CoreStructure

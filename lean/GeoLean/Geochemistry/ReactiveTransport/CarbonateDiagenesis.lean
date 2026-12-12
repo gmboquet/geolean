@@ -350,3 +350,76 @@ theorem freshwater_head (p₀ p g salt head : ℚ) (gravity : 0 < g)
   constructor <;> linarith [density.1, density.2]
 
 end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+/-! Reflux end members. Volume fractions refer to unit bulk rock unless a
+solid fraction is named. Mineral volumes are in hundredths of cm³/mol. -/
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis.RefluxProfiles
+
+/-- Convert a two-for-one calcite replacement balance to the mineral
+fractions of the solid reported on the depth profiles. Only anhydrite
+may add non-carbonate solid. The initial solid has 1% dolomite. -/
+theorem profile_balance {initial final d a replaced : ℝ}
+    (calcite : (1 - initial) * 0.99 - (1 - final) * (1 - d - a) = 7386 * replaced)
+    (dolomite : (1 - final) * d - (1 - initial) * 0.01 = 6434 * replaced) :
+    (1 - final) * (6434 * (1 - a) + 952 * d) = (1 - initial) * (6434 + 952 * 0.01) := by
+  linarith only [calcite, dolomite]
+
+/-- The profile inversion is unique when some carbonate remains. -/
+theorem profile_inversion {initial final d a : ℝ}
+    (carbon : (1 - final) * (6434 * (1 - a) + 952 * d) =
+      (1 - initial) * (6434 + 952 * 0.01))
+    (positive : 0 < 6434 * (1 - a) + 952 * d) :
+    final = 1 - (1 - initial) * (6434 + 952 * 0.01) / (6434 * (1 - a) + 952 * d) := by
+  have h := (eq_div_iff positive.ne').mpr carbon
+  linarith only [h]
+
+theorem profile_pore_loss {initial final d a : ℝ}
+    (carbon : (1 - final) * (6434 * (1 - a) + 952 * d) =
+      (1 - initial) * (6434 + 952 * 0.01))
+    (solid : 0 < 1 - initial)
+    (positive : 0 < 6434 * (1 - a) + 952 * d) :
+    final < initial ↔ 952 * (d - 0.01) < 6434 * a := by
+  have eq : (initial - final) * (6434 * (1 - a) + 952 * d) =
+      (1 - initial) * (6434 * a - 952 * (d - 0.01)) := by linarith only [carbon]
+  rw [← sub_pos, ← mul_pos_iff_of_pos_right positive, eq, mul_pos_iff_of_pos_left solid, sub_pos]
+
+/-- The literal rational exponent 2.26 = 113/50 cannot give a real
+fiftieth root of the 113th power of 1 − Ω in supersaturation. -/
+theorem supersaturated_power_impossible {omega : ℝ} (supersaturated : 1 < omega) :
+    ¬ ∃ r : ℝ, r ^ 50 = (1 - omega) ^ 113 := by
+  rintro ⟨r, h⟩
+  have hn : (1 - omega) ^ 113 < 0 :=
+    (show Odd 113 by decide).pow_neg (sub_neg.mpr supersaturated)
+  have hp : 0 ≤ r ^ 50 := (show Even 50 by decide).pow_nonneg r
+  linarith only [hp, h, hn]
+
+/-- Time in kyr and advance in m per 100 kyr. A single constant-speed
+interpretation of the reported front misses even a relaxed 130 m ceiling. -/
+theorem constant_advance_overshoot {onset speed start depth : ℝ}
+    (t : onset ≤ 335.5) (v : 21.5 ≤ speed) (z : 0 ≤ start)
+    (at_one_myr : depth = start + (1000 - onset) * speed / 100) :
+    142.8 < depth := by
+  have h := mul_le_mul (show (664.5 : ℝ) ≤ 1000 - onset by linarith) v
+    (by norm_num) (by linarith : 0 ≤ 1000 - onset)
+  linarith only [h, z, at_one_myr]
+
+/-- One square metre of a section with the stated inventory floors.
+The hypotheses allow background magnesium in up to 400 m³ of seawater. -/
+theorem section_minimum_feed {initial volume replacement remainder : ℝ}
+    (before : initial ≤ 55.1 * 400) (amount : 2700000 ≤ replacement)
+    (nonneg : 0 ≤ remainder)
+    (balance : initial + 137 * volume = replacement + remainder) :
+    19547 < volume := by
+  have bound := XiaoTransportChecks.reflux_magnesium_limits_replacement nonneg balance
+  linarith only [before, amount, bound]
+
+/-- A constant-volume precursor with ≥35% pores cannot supply the
+entire altered Arab C dolomite volume by calcite replacement. -/
+theorem arab_c_additional_dolomite {initial altered additional : ℝ}
+    (fresh : 35 ≤ initial) (plug : 74.75 ≤ altered)
+    (capacity : 7386 * (altered - additional) ≤ 6434 * (100 - initial)) :
+    18.12 < additional := by
+  linarith only [fresh, plug, capacity]
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis.RefluxProfiles
