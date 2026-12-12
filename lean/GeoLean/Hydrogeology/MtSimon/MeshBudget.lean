@@ -254,3 +254,37 @@ theorem constant_storage_test (massPerRadiusSquared : ℚ)
   linarith
 
 end GeoLean.Geochemistry.InjectedCarbonMeshBudget.Run
+
+namespace GeoLean.Geochemistry.InjectedCarbonMeshBudget.Run
+
+/-- Table 1 read literally with the water saturation in the denominator.
+On the entire interval above the pole, including the initial condition,
+the printed Corey relative permeability is negative. -/
+theorem literal_corey_negative (s : ℚ) (above : 0.35 < s) :
+    let u := (s - 0.3) / (s - 0.3 - 0.05)
+    (1-u)^2 * (1-u^2) < 0 := by
+  intro u
+  have h : 1 < u := (lt_div_iff₀ (by linarith : 0 < s - 0.3 - 0.05)).mpr (by linarith)
+  exact mul_neg_of_pos_of_neg (sq_pos_of_ne_zero (sub_ne_zero.mpr h.ne)) (by nlinarith)
+
+/-- Fig. A1. Use mol and kilograms of solvent. Nonnegative export and
+storage outside the observed annulus can only increase the required other
+input. All source terms include pre-existing tracer or boundary supply. -/
+theorem bromide_deficit (annulus injected other storedOutside exported : ℚ)
+    (balance : annulus + storedOutside + exported = injected + other)
+    (s : 0 ≤ storedOutside) (e : 0 ≤ exported)
+    (plateau : 3.14 * 10 * (1700^2-100^2) * 0.10 * 0.8 * 800 * 0.0008 ≤ annulus)
+    (schedule : injected ≤ 0.5 * 366 * 86400 * 100 * 0.0011) :
+    2890886.4 ≤ other := by
+  linarith
+
+/-- Day 95 at one radius. A single pressure change in MPa used for both
+depths cannot have error below half the separation on both measurements. -/
+theorem pressure_transfer_floor (p upper lower separation : ℚ)
+    (measured : separation ≤ upper - lower) :
+    separation / 2 ≤ max |p - upper| |p - lower| := by
+  by_contra! bad
+  obtain ⟨a,b⟩ := max_lt_iff.mp bad
+  linarith [(abs_lt.mp a).1, (abs_lt.mp b).2]
+
+end GeoLean.Geochemistry.InjectedCarbonMeshBudget.Run
