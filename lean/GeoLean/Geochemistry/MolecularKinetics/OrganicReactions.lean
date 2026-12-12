@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic
 
@@ -243,3 +244,134 @@ theorem mixing_gap {light heavy observed : ℝ}
     14.082 ≤ (9*light+heavy)/10-observed := by linarith
 
 end GeoLean.Geochemistry.MolecularKinetics.OrganicReactions
+
+namespace GeoLean.Geochemistry.MolecularKinetics.OrganicReactions.Petroleum
+
+/-- The r-th correction term for a linear temperature ramp.
+B = E/R in kelvin. The front factor A and inverse heating rate
+are applied outside the primitive. -/
+noncomputable def rampTerm (B : ℝ) (r : ℕ) (t : ℝ) :=
+  Real.exp (-B/t) * t^(r+2) / B^(r+1)
+
+theorem ramp_derivative {B t : ℝ} (hb : 0 < B) (ht : 0 < t) (r : ℕ) :
+    HasDerivAt (rampTerm B r)
+      (Real.exp (-B/t) * ((t/B)^r + (r+2 : ℝ)*(t/B)^(r+1))) t := by
+  unfold rampTerm
+  have d := (((hasDerivAt_const t (-B)).div (hasDerivAt_id' t) ht.ne').exp.mul
+    ((hasDerivAt_id' t).pow (r+2))).div_const (B^(r+1))
+  convert d using 1
+  simp only [show r+2-1 = r+1 by omega, Pi.div_apply, Pi.pow_apply, Nat.cast_add,
+    Nat.cast_ofNat, div_pow, pow_succ]
+  field_simp
+  ring
+
+/-- Consecutive upper and lower antiderivative differences enclose
+the definite integral by derivative comparison. -/
+theorem ramp_bracket {a b : ℝ} {L U J k l u : ℝ → ℝ}
+    (ab : a ≤ b)
+    (dl : ∀ t ∈ Set.Icc a b, HasDerivAt L (l t) t)
+    (du : ∀ t ∈ Set.Icc a b, HasDerivAt U (u t) t)
+    (dj : ∀ t ∈ Set.Icc a b, HasDerivAt J (k t) t)
+    (bounds : ∀ t ∈ Set.Icc a b, l t ≤ k t ∧ k t ≤ u t) :
+    L b - L a ≤ J b - J a ∧ J b - J a ≤ U b - U a := by
+  have compare : ∀ f g : ℝ → ℝ,
+      (∀ t ∈ Set.Icc a b, HasDerivAt f (g t) t) →
+      (∀ t ∈ Set.Icc a b, 0 ≤ g t) → f a ≤ f b := by
+    intro f g d h
+    have mono : MonotoneOn f (Set.Icc a b) :=
+      monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc a b)
+        (fun t ht => (d t ht).continuousAt.continuousWithinAt)
+        (fun t ht => (d t (interior_subset ht)).hasDerivWithinAt)
+        (fun t ht => h t (interior_subset ht))
+    exact mono (Set.left_mem_Icc.mpr ab) (Set.right_mem_Icc.mpr ab) ab
+  have lo := compare (J-L) (k-l) (fun t ht => (dj t ht).sub (dl t ht))
+    (fun t ht => sub_nonneg.mpr (bounds t ht).1)
+  have hi := compare (U-J) (u-k) (fun t ht => (du t ht).sub (dj t ht))
+    (fun t ht => sub_nonneg.mpr (bounds t ht).2)
+  simp only [Pi.sub_apply] at lo hi
+  constructor <;> linarith
+
+/-- For any nonnegative production term, a closed inventory governed
+by one effective loss rate cannot fall below its homogeneous solution.
+H is the cumulative exposure, and N and N' use a common feed mass. -/
+theorem survival_lower_bound {N S k H : ℝ → ℝ} {a b : ℝ}
+    (ab : a ≤ b) (start : H a = 0)
+    (s : ∀ t ∈ Set.Icc a b, 0 ≤ S t)
+    (exposure : ∀ t ∈ Set.Icc a b, HasDerivAt H (k t) t)
+    (balance : ∀ t ∈ Set.Icc a b, HasDerivAt N (S t - k t*N t) t) :
+    N a * Real.exp (-H b) ≤ N b := by
+  have d : ∀ t ∈ Set.Icc a b,
+      HasDerivAt (fun u => N u * Real.exp (H u)) (S t * Real.exp (H t)) t := by
+    intro t ht
+    convert (balance t ht).mul (exposure t ht).exp using 1
+    ring
+  have mono : MonotoneOn (fun u => N u * Real.exp (H u)) (Set.Icc a b) := by
+    apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc a b)
+      (fun t ht => (d t ht).continuousAt.continuousWithinAt)
+      (fun t ht => (d t (interior_subset ht)).hasDerivWithinAt)
+    exact fun t ht => mul_nonneg (s t (interior_subset ht)) (Real.exp_pos _).le
+  have h := mono (Set.left_mem_Icc.mpr ab) (Set.right_mem_Icc.mpr ab) ab
+  simp only [start, Real.exp_zero, mul_one] at h
+  rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _)]
+  exact h
+
+/-- A homogeneous pool has this solution for differentiable accumulated
+exposure, including non-isothermal histories. -/
+theorem pool_solution {H : ℝ → ℝ} {t k : ℝ} (initial : ℝ)
+    (h : HasDerivAt H k t) :
+    HasDerivAt (fun s => initial * Real.exp (-H s))
+      (-k * (initial * Real.exp (-H t))) t := by
+  convert h.neg.exp.const_mul initial using 1
+  simp only [Pi.neg_apply]
+  ring
+
+/-- Direct cleavage and radical abstraction both consume one ethane.
+This is the balance for the ethane-origin atoms.
+An abstracted H atom from the ethane appears in the methane. -/
+theorem ethane_inventory {feed ethane cleavage abstraction methyl ethyl donated : ℝ}
+    (mass : feed = ethane + cleavage + abstraction)
+    (m : methyl = 2*cleavage) (e : ethyl = abstraction) (h : donated = abstraction) :
+    2*feed = 2*ethane + methyl + 2*ethyl ∧
+    6*feed = 6*ethane + 3*methyl + 5*ethyl + donated := by
+  constructor <;> linarith
+
+/-- If K is the light-isotope exposure and the heavy rate multiplier
+is α, the instantaneous product ratio relative to the feed is as below. -/
+theorem instantaneous_isotope_ratio {light heavy k α K : ℝ}
+    (hl : 0 < light) (hh : 0 < heavy) (hk : 0 < k) :
+    ((α*k)*(heavy * Real.exp (-(α*K)))) / (k*(light * Real.exp (-K))) /
+       (heavy/light) = α * Real.exp ((1-α)*K) := by
+  rw [show (1-α)*K = -(α*K) - (-K) by ring, Real.exp_sub]
+  field_simp
+
+/-- Fig. 18, 20% light conversion. The printed β-scission factor
+rounded to 0.962 cannot give the reported −22‰ instantaneous
+composition for a feed at 0‰. -/
+theorem rayleigh_methane {α : ℝ} (lo : 0.9615 ≤ α) (hi : α ≤ 0.9625) :
+    1000*(α * Real.exp ((1-α)*Real.log (5/4)) - 1) < -28 := by
+  have l : Real.log (5/4) ≤ 0.25 := by
+    linarith [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 5/4)]
+  let x := (1-α)*Real.log (5/4)
+  have u : x ≤ 0.009625 := by
+    unfold x
+    nlinarith [mul_le_mul_of_nonneg_left l (show 0 ≤ 1-α by linarith)]
+  have lower := Real.add_one_le_exp (-x)
+  rw [Real.exp_neg] at lower
+  have p := Real.exp_pos x
+  have e : Real.exp x ≤ 1.0098 := by
+    have h := (le_inv_comm₀ (show 0 < -x + 1 by linarith) p).mp lower
+    rw [inv_eq_one_div, le_div_iff₀ (by linarith : 0 < -x + 1)] at h
+    nlinarith
+  change 1000*(α * Real.exp x - 1) < -28
+  linarith [mul_le_mul_of_nonneg_right hi p.le]
+
+/-- Signed slope for the chapter's linear isotope model on 1/n. -/
+theorem isotope_slope {n marked parent : ℝ} (pos : 0 < n) :
+    (marked + (n-1)*parent)/n = parent + (marked-parent)*(1/n) := by
+  field_simp
+  ring
+
+/-- Eq. 29 as printed. A spectator R cannot balance the heavy label. -/
+theorem isotope_defect (heavyR : ℕ) : heavyR + 1 ≠ heavyR + 2 := by omega
+
+end GeoLean.Geochemistry.MolecularKinetics.OrganicReactions.Petroleum
