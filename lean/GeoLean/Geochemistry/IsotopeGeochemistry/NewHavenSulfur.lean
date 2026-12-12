@@ -288,3 +288,141 @@ theorem new_haven_iron_uncertainty {gas aerosol fe oh : ℝ}
 #print axioms new_haven_iron_uncertainty
 
 end GeoLean.Geochemistry.SulfurOxidationInversion
+
+namespace GeoLean.Geochemistry.IsotopeGeochemistry.NewHavenSulfur.SulfurScavenging
+
+open GeoLean.Geochemistry.SulfurOxidationMixing (mixedAlpha)
+
+/-- Normalize all 32S rates by the homogeneous rate.
+A and B are Tanaka et al.'s heterogeneous/homogeneous and cloud/heterogeneous ratios. -/
+theorem normalized_inventory {g t c h w z : ℝ} (hg : 0 < g) (ht : 0 < t)
+    (hc : 0 ≤ c) :
+    let a := t/g
+    let b := c/t
+    mixedAlpha g t c h w z * (1+a+a*b) = h+a*w+a*b*z := by
+  dsimp only [mixedAlpha]
+  have s : 0 < g+t+c := by positivity
+  field_simp
+
+/-- Eq. 12 inverted with distinct cloud and heterogeneous endmembers. -/
+theorem generalized_cloud_odds {a b h w z q : ℝ} (ha : 0 < a) (sep : q ≠ z)
+    (mix : q * (1+a+a*b) = h+a*w+a*b*z) :
+    b = (h + a*w - q*(1+a)) / ((q-z)*a) := by
+  apply (eq_div_iff (mul_ne_zero (sub_ne_zero.mpr sep) ha.ne')).mpr
+  linarith
+
+/-- The printed Eq. 17 requires equal cloud and heterogeneous endmembers
+when both pathways are present and alpha1=h, alpha2=w. -/
+theorem printed_cloud_odds_iff {a b h w z q : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (sep : q ≠ w)
+    (mix : q * (1+a+a*b) = h+a*w+a*b*z) :
+    b = (h-q)/((q-w)*a) - 1 ↔ z = w := by
+  rw [eq_sub_iff_add_eq, eq_div_iff (mul_ne_zero (sub_ne_zero.mpr sep) ha.ne')]
+  constructor
+  · intro p
+    apply mul_left_cancel₀ (mul_pos ha hb).ne'
+    linarith
+  · rintro rfl
+    linarith
+
+/-- From Eq. 12 and Eq. 16, the rain ratio is affine in the fraction
+p of light sulfur entering precipitation via the cloud sink. -/
+theorem rain_ratio {a b h w q p : ℝ} (ha : 0 < a) (hb : 0 ≤ b)
+    (mix : q * (1+a+a*b) = h+a*w+a*b*w)
+    (share : p = a*b/(1+a+a*b)) :
+    q * (1+a) = (1-p)*h + (a+p)*w := by
+  have pos : 0 < 1+a+a*b := by positivity
+  rw [share]
+  field_simp
+  linear_combination (1+a)*mix
+
+/-- Over the stated endmember, source and A sensitivity ranges,
+any event rounding to at least 28 percent requires rain above +6 per mil.
+The bound is independent of the date assigned to a July symbol. -/
+theorem large_share_rain_floor {a h w p q gas rain : ℝ}
+    (ha : 0.48 ≤ a) (hh : 0.9905 ≤ h) (hw : 1.0155 ≤ w)
+    (pl : 0.275 ≤ p) (pu : p ≤ 1) (gl : 2.8 ≤ gas)
+    (model : q * (1+a) = (1-p)*h + (a+p)*w)
+    (obs : 1000 + rain = (1000+gas)*q) :
+    6 < rain := by
+  have m := mul_le_mul_of_nonneg_left hh (sub_nonneg.mpr pu)
+  have n := mul_le_mul_of_nonneg_left hw (show 0 ≤ a+p by linarith)
+  have r : 1.0032 ≤ q := by
+    apply le_of_mul_le_mul_right _ (show 0 < 1+a by linarith)
+    linarith
+  linarith [mul_le_mul (show 1002.8 ≤ 1000+gas by linarith) r
+    (by norm_num : (0:ℝ) ≤ 1.0032) (by linarith : 0 ≤ 1000+gas)]
+
+/-- With no upstream sulfur input during transit, heavy-favoring loss
+alone cannot raise residual gas delta. The accumulated heavy hazard can
+differ from the light hazard by any nonnegative amount. -/
+theorem gas_depletion {light heavy up down : ℝ}
+    (order : light ≤ heavy) (gas : 0 < 1000+up)
+    (loss : 1000+down = (1000+up) * Real.exp (-heavy) / Real.exp (-light)) :
+    down ≤ up := by
+  have h := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (neg_le_neg order)) gas.le
+  linarith [loss,
+    (div_le_iff₀ (Real.exp_pos (-light))).mpr h]
+
+/-- A positive observed downwind shift requires a minimum source
+contrast times source light-sulfur fraction, even allowing cloud loss. -/
+theorem source_requirement {up after down source f : ℝ}
+    (loss : after ≤ up) (le : f ≤ 1)
+    (mix : down = (1-f)*after + f*source) :
+    down-up ≤ f*(source-up) := by
+  linarith [mul_le_mul_of_nonneg_left loss (sub_nonneg.mpr le)]
+
+/-- With the same remaining light fraction f in two serial collectors,
+the second product is offset from the first by residual enrichment.
+The equations here are in isotope ratios normalized to the initial feed. -/
+theorem two_collectors {f remaining first second : ℝ}
+    (one : first*(1-f) = 1-remaining)
+    (two : second*f = first*remaining)
+    (separate : first^2 ≠ second) :
+    f = first * (first-1) / (first^2-second) := by
+  apply (eq_div_iff (sub_ne_zero.mpr separate)).mpr
+  linear_combination -first*one - two
+
+/-- A third pathway that lies on the segment between two endmembers
+is indistinguishable from their mixture on both isotope axes. -/
+theorem two_isotope_ambiguity {u v x y t a b : ℝ}
+    (one : a = u + t*(x-u)) (two : b = v + t*(y-v))
+    (f g : ℝ) :
+    ((1-f-g)*u + f*x + g*a, (1-f-g)*v + f*y + g*b) =
+    ((1-(f+t*g))*u + (f+t*g)*x, (1-(f+t*g))*v + (f+t*g)*y) := by
+  rw [one, two]
+  congr 1 <;> ring
+
+/-- Any common aerosol composition, source gas and cloud factor yield
+one affine relation between light-isotope share and rain delta. This
+does not require the cloud and heterogeneous factors to coincide. -/
+theorem common_rain_line {gas aerosol cloud rain p q : ℝ}
+    (mix : q = (1-p)*aerosol + p*cloud)
+    (obs : 1000 + rain = (1000+gas)*q) :
+    rain = ((1000+gas)*aerosol-1000) + ((1000+gas)*(cloud-aerosol))*p := by
+  rw [mix] at obs
+  linarith
+
+/-- Figure 2, June 6, July 14 and August 12, and Table 2. The
+upper bound on July uses the higher of the two date-compatible
+filled markers. Even a free intercept and slope require a uniform
+rain error exceeding 0.78 per mil. Percentages are rounded to units. -/
+theorem three_event_incompatibility {u m p q r e : ℝ}
+    (june : p ≤ 0.055)
+    (july : 0.275 ≤ q)
+    (aug : 0.325 ≤ r) (aug' : r ≤ 0.335)
+    (one : 3.217 - e ≤ u+m*p)
+    (one' : u+m*p ≤ 3.218 + e)
+    (two : u+m*q ≤ 4.408 + e)
+    (three : 6.725 - e ≤ u+m*r) :
+    0.78 < e := by
+  by_cases s : 0 ≤ m
+  · have l := mul_le_mul_of_nonneg_left (show 0.22 ≤ q-p by linarith) s
+    have h := mul_le_mul_of_nonneg_left (show r-q ≤ 0.06 by linarith) s
+    linarith
+  · have neg := mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge s)
+      (show 0 ≤ r-p by linarith)
+    -- For a decreasing line, use the upper June reading.
+    linarith
+
+end GeoLean.Geochemistry.IsotopeGeochemistry.NewHavenSulfur.SulfurScavenging
