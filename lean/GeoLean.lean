@@ -45,6 +45,7 @@ import GeoLean.Geochemistry.MolecularKinetics
 import GeoLean.Geochemistry.ReactiveReservoirBalance
 import GeoLean.Geochemistry.MtSimonCarbonBudget
 import GeoLean.Statistics.ProductionForecastConstraints
+import GeoLean.Statistics.ProductionScores
 import GeoLean.ComputationalGeoscience
 import GeoLean.Continuum.SpatialEntropyBalance
 import GeoLean.Continuum.OpenSystemMomentum
