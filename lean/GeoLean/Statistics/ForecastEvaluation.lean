@@ -117,3 +117,22 @@ theorem weirong_no_common_roster {Case : Type*} [Fintype Case] [Nonempty Case]
 #print axioms weirong_no_common_roster
 
 end GeoLean.Statistics.XiaoLearningDerivations
+
+namespace GeoLean.Statistics.ForecastEvaluation
+
+/-- Paired absolute errors at the same observation. Perturbing a meter
+reading by at most radius changes the error difference by at most twice
+that radius. This is conditional on fixed forecasts and fixed support. -/
+theorem paired_absolute_error_stability (forecast baseline measured actual radius : ℝ)
+    (meter : |measured - actual| ≤ radius) :
+    |(|forecast - measured| - |baseline - measured|) -
+      (|forecast - actual| - |baseline - actual|)| ≤ 2 * radius := by
+  have bound (q : ℝ) : abs (|q - measured| - |q - actual|) ≤ radius := by
+    apply (abs_abs_sub_abs_le _ _).trans
+    rw [show q - measured - (q - actual) = -(measured - actual) by ring, abs_neg]
+    exact meter
+  rcases abs_le.mp (bound forecast) with ⟨hl, hu⟩
+  rcases abs_le.mp (bound baseline) with ⟨bl, bu⟩
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+end GeoLean.Statistics.ForecastEvaluation

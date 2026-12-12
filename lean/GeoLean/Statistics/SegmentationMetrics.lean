@@ -96,3 +96,40 @@ theorem attention_fault_dice_loss_bounds {Voxel : Type*} [Fintype Voxel]
 #print axioms attention_fault_dice_loss_bounds
 
 end GeoLean.Statistics.XiaoLearningDerivations
+
+namespace GeoLean.Statistics.SegmentationMetrics
+
+/-- If every voxel belongs to at most one patch, the map from labeled
+patch positions to original voxel coordinates is injective. The 730
+training and 182 validation cubes in IMAGE 2024 cannot meet this condition
+inside one 401 × 501 × 501 grid. Overlap may occur within a split. -/
+theorem tahe_patch_addresses_repeat
+    (address : Fin (730 + 182) × Fin (128 ^ 3) → Fin (401 * 501 * 501)) :
+    ¬ Function.Injective address := by
+  intro distinct
+  have capacity := Fintype.card_le_of_injective address distinct
+  rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Fintype.card_fin] at capacity
+  norm_num at capacity
+
+/-- A label derived entirely by thresholding the same response is
+compatible with two different geological truths. Even perfect label fit
+leaves the true fault error undetermined without an observation model. -/
+theorem surrogate_truth_nonidentification {Voxel : Type*} (response : Voxel → ℝ)
+    (survey : Finset Voxel) (nonempty : survey.Nonempty) :
+    let predicted := survey.filter (fun i => (-0.5 : ℝ) < response i)
+    ∃ first second : Finset Voxel, first ⊆ survey ∧ second ⊆ survey ∧
+      predicted = first ∧ (∀ i ∈ survey, i ∈ predicted ↔ i ∉ second) ∧ first ≠ second := by
+  classical
+  intro predicted
+  refine ⟨predicted, survey \ predicted, Finset.filter_subset _ _, Finset.sdiff_subset,
+    rfl, ?_, ?_⟩
+  · intro i hi
+    simp [hi]
+  · obtain ⟨i, hi⟩ := nonempty
+    intro equality
+    have h : i ∈ predicted ↔ i ∉ predicted := by
+      conv => lhs; rw [equality]
+      simp [hi]
+    exact not_iff_self h.symm
+
+end GeoLean.Statistics.SegmentationMetrics

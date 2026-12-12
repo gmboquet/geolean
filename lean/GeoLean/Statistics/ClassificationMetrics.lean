@@ -85,3 +85,43 @@ theorem core_facies_reported_configuration_means :
 #print axioms core_facies_reported_configuration_means
 
 end GeoLean.Statistics.XiaoLearningDerivations
+
+namespace GeoLean.Statistics.ClassificationMetrics
+
+/-- Every image contributes exactly one true and one predicted label.
+Pooling before scoring makes micro F1 equal to accuracy. -/
+theorem micro_f1_from_counts (correct entries : ℚ) (positive : 0 < entries)
+    (fp fn : ℚ) (falsePositives : fp = entries - correct)
+    (falseNegatives : fn = entries - correct) :
+    2 * correct / (2 * correct + fp + fn) = correct / entries := by
+  rw [falsePositives, falseNegatives]
+  have denominator : 2 * correct + (entries - correct) + (entries - correct) =
+      2 * entries := by ring
+  rw [denominator]
+  field_simp
+
+/-- URTeC 5375, Fig. 4A–B, also the 2023 sedimentology paper, Fig. 7.
+All nine entries count predictions, including repeated use of a photograph.
+Both printed F1 values agree with micro pooling. Neither displayed total
+can arise by repeating the corresponding fixed printed test size. -/
+theorem core_pooled_scores_and_rosters :
+    let original := (538 + 30 + 33 + 29 + 996 + 56 + 14 + 139 + 474 : ℚ)
+    let retained := (415 + 16 + 21 + 37 + 810 + 34 + 10 + 85 + 412 : ℚ)
+    |100 * (538 + 996 + 474) / original - 86.96| < 0.005 ∧
+    |100 * (415 + 810 + 412) / retained - 88.97| < 0.005 ∧
+    original - 11 * (49 + 97 + 63) = 10 ∧
+    retained - 10 * (44 + 87 + 50) = 30 := by
+  norm_num
+
+/-- Two classifiers on different rosters cannot be ranked on the original
+population without information about the omitted cases. With the measured
+retained success fraction, this is the exact break-even criterion. -/
+theorem full_roster_reversal {kept dropped : ℚ} (keptPositive : 0 < kept)
+    (droppedPositive : 0 < dropped) (original retained omitted : ℚ) :
+    original < (kept * retained + dropped * omitted) / (kept + dropped) ↔
+      original + kept * (original - retained) / dropped < omitted := by
+  rw [lt_div_iff₀ (add_pos keptPositive droppedPositive), ← lt_sub_iff_add_lt',
+    div_lt_iff₀ droppedPositive]
+  constructor <;> intro h <;> linarith
+
+end GeoLean.Statistics.ClassificationMetrics
