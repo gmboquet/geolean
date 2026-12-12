@@ -451,3 +451,37 @@ theorem tengiz_tenth_bed {a ratio : ℚ} (grain : 1 ≤ a ∧ a ≤ 1000)
   constructor <;> linarith [grain.1, grain.2]
 
 end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+/-- Early burial. With 1% seed dolomite, two-for-one replacement and
+nonnegative anhydrite, a gain of 13 absolute porosity points is impossible.
+This does not exclude a *relative* gain of 13 percent. -/
+theorem burial_pore_ceiling {h p d a : ℝ}
+    (initial : 0 ≤ h ∧ h < 1) (final : p ≤ 1)
+    (solid : d + a ≤ 1) (cement : 0 ≤ a)
+    (carbon : (1 - p) * (6434 * (1 - a) + 952 * d) =
+      (1 - h) * (6434 + 952 * 0.01)) :
+    p - h ≤ 0.99 * (1 - h) * (1 - 6434 / 7386) ∧ p - h < 0.13 := by
+  have maxvol : 6434 * (1 - a) + 952 * d ≤ 7386 := by linarith
+  have limit := mul_le_mul_of_nonneg_left maxvol (sub_nonneg.mpr final)
+  constructor <;> linarith only [carbon, limit, initial.1]
+
+/-- One m³ of initial rock with 41.73% pores, 99% of the solid calcite.
+Two calcite moles (73.86 cm³) consume one Mg. Even if all initial pore
+water contributes, the seawater volume must exceed 144 m³. -/
+theorem burial_minimum_feed {mol water exported : ℚ}
+    (exchange : 73.86 * mol = 1000000 * (1 - 0.4173) * 0.99)
+    (balance : 54 * (0.4173 + water) = mol + exported) (rest : 0 ≤ exported) :
+    7800 < mol ∧ 144 < water := by
+  constructor <;> linarith
+
+/-- Fixed water volume with initial Mg, Ca and sulfate of 54, 9 and 28
+mmol/L. Count anhydrite precipitation separately from calcite exchange. -/
+theorem burial_water_closure {mg ca sulfate replacement cement : ℚ}
+    (magnesium : mg = 54 - replacement) (calcium : ca = 9 + replacement - cement)
+    (sulfur : sulfate = 28 - cement) :
+    (ca - 9) + (28 - sulfate) = 54 - mg := by
+  linarith
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
