@@ -423,3 +423,31 @@ theorem arab_c_additional_dolomite {initial altered additional : ℝ}
   linarith only [fresh, plug, capacity]
 
 end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis.RefluxProfiles
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+/-- Tengiz Fig. 18B. For continuous layers the common tangential
+gradient gives the arithmetic mean conductivity. Equal normal flux
+makes resistances additive. Mud permeability is 10⁻⁵ D and horizontal
+grain permeability is 1 D. This bound holds at every thickness fraction. -/
+theorem tengiz_layer_bound {f a kx kz : ℚ}
+    (mud : 0 ≤ f ∧ f ≤ 1) (grain : 1 ≤ a ∧ a ≤ 1000)
+    (parallel : kx = 1 - f + f / 100000)
+    (series : 1 / kz = (1 - f) * a + 100000 * f) :
+    kx / kz ≤ 26000 := by
+  have h : 0 ≤ 1 - f := sub_nonneg.mpr mud.2
+  have width := mul_le_mul_of_nonneg_left grain.2 h
+  have k : 0 ≤ kx := by linarith [mud.1]
+  rw [div_eq_mul_one_div, series]
+  apply le_trans (mul_le_mul_of_nonneg_left (add_le_add_right width _) k)
+  rw [parallel]
+  nlinarith only [sq_nonneg (2*f - 1), mud.1, mul_nonneg mud.1 h]
+
+/-- In the stated ten-percent continuous bed geometry the ratio ranges
+from 9000 to 9811, inclusive of both limiting grain anisotropies. -/
+theorem tengiz_tenth_bed {a ratio : ℚ} (grain : 1 ≤ a ∧ a ≤ 1000)
+    (law : ratio = (0.9 + 0.1 / 100000) * (0.9 * a + 10000)) :
+    9000 < ratio ∧ ratio < 9811 := by
+  constructor <;> linarith [grain.1, grain.2]
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
