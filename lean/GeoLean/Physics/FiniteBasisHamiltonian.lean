@@ -56,3 +56,26 @@ namespace GeoLean.Physics.FiniteBasisHamiltonian
 export GeoLean.Geochemistry.MolecularKinetics (expectation energy_lower_bound ground_state_of_shift)
 
 end GeoLean.Physics.FiniteBasisHamiltonian
+
+/-! Variational comparison of nested finite bases. -/
+namespace GeoLean.Geochemistry.MolecularKinetics
+
+/-- A non-orthogonal basis may be enlarged by an embedding preserving both
+quadratic forms. At fixed Hamiltonian the old minimum becomes an upper bound
+for the new minimum. The shifted positive semidefinite matrix supplies the
+lower bound. This does not cover a change of electronic-structure method. -/
+theorem nested_finite_energies {I J : Type} [Fintype I] [Fintype J]
+    {small S : Matrix I I ℝ} {large L : Matrix J J ℝ} {es el lower : ℝ}
+    (embed : (I → ℝ) → (J → ℝ))
+    (norm : ∀ v, expectation L (embed v) = expectation S v)
+    (energy : ∀ v, expectation large (embed v) = expectation small v)
+    (hs : IsLeast (expectation small '' {v | expectation S v = 1}) es)
+    (hl : IsLeast (expectation large '' {v | expectation L v = 1}) el)
+    (cert : (large - lower • L).PosSemidef) :
+    lower ≤ el ∧ el ≤ es := by
+  obtain ⟨v,hv,rfl⟩ := hs.1
+  obtain ⟨w,hw,rfl⟩ := hl.1
+  exact ⟨energy_lower_bound large L lower cert w hw,
+    hl.2 ⟨embed v, (norm v).trans hv, energy v⟩⟩
+
+end GeoLean.Geochemistry.MolecularKinetics

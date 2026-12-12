@@ -354,3 +354,88 @@ theorem quartz_steady_isotope_gap
 #print axioms quartz_steady_isotope_gap
 
 end GeoLean.Geochemistry.XiaoMolecularDerivations
+
+/-! Alkaline hydrolysis in Felipe, Xiao and Kubicki, chapter 14. -/
+namespace GeoLean.Geochemistry.MolecularKinetics.SilicateReactions
+
+/-- Eq. 63, last reaction as printed, with arbitrary positive
+weights on hydrogen and oxygen. One H₂O inventory is missing. -/
+theorem alkaline_inventory_defect {h o si : ℝ} (hh : 0 < h) (ho : 0 < o) :
+    let left := (6*h+2*si+7*o) + (o+h) + (2*h+o)
+    let right := (4*h+si+4*o) + (3*h+si+4*o)
+    left-right = 2*h+o ∧ right < left := by
+  dsimp
+  constructor <;> linarith
+
+end GeoLean.Geochemistry.MolecularKinetics.SilicateReactions
+
+/-! Stability, barrier sensitivity and detailed balance for pentacoordinate silicon. -/
+namespace GeoLean.Geochemistry.MolecularKinetics.SilicateReactions
+
+/-- A positive computed curvature, bounded quadratic error and a cubic
+remainder give a strict energy rise at every tested nonzero displacement.
+For a downhill direction apply this statement to the negated energy. -/
+theorem energy_rise {difference radius curvature eta C residual : ℝ}
+    (r : 0 < radius)
+    (local_model : |difference - curvature * radius^2 / 2| ≤
+       residual * radius + eta * radius^2 / 2 + C * radius^3)
+    (margin : 2 * residual + eta * radius + 2 * C * radius^2 < curvature * radius) :
+    0 < difference := by
+  linarith [(abs_le.mp local_model).1, mul_lt_mul_of_pos_right margin r]
+
+/-- If the reconstructed ion and saddle energies represent the same two
+states and reference as the quoted barrier, even the lower edge of the
+nearest-tenth reading needs a discrepancy exceeding 0.00339 hartree in at
+least one energy. This is a necessary discrepancy, not an error estimate. -/
+theorem barrier_discrepancy {ion saddle factor : ℝ}
+    (upper : factor ≤ 27.21139) (pos : 0 < factor)
+    (printed : 0.85 ≤ factor * (saddle - ion)) :
+    0.00339 < |saddle + 667.324638812| ∨ 0.00339 < |ion + 667.349091892| := by
+  by_contra! h
+  have gap : saddle - ion ≤ 0.03123308 := by
+    linarith [(abs_le.mp h.1).2, (abs_le.mp h.2).1]
+  have q := (mul_le_mul_of_nonneg_left gap pos.le).trans
+    (mul_le_mul_of_nonneg_right upper (by norm_num))
+  linarith
+
+/-- On the same perturbation model, the two optimized states have an
+unambiguous energy order if the individual errors are below the stated
+threshold. The condition needs an external error bound for application. -/
+theorem endpoint_order {ion hydrated : ℝ}
+    (a : |ion + 667.349091892| ≤ 0.001088)
+    (b : |hydrated + 667.346915800| ≤ 0.001088) : ion < hydrated := by
+  linarith [(abs_le.mp a).2, (abs_le.mp b).1]
+
+/-- Common transition state and thermal prefactor. The product/reactant
+equilibrium ratio and activated/reactant quotient require different
+numerators. Factors include the chosen energy zeros and partition weights. -/
+theorem detailed_balance {thermal ts hydrated ion : ℝ}
+    (a : 0 < hydrated) (b : 0 < ion) :
+    thermal * (ts / hydrated) = ion / hydrated * (thermal * (ts / ion)) := by
+  field_simp
+
+/-- With detailed balance the published rounded reverse association data
+constrain the dissociation rate at 300 K even without partition sums. -/
+theorem dissociation_300 {K assoc diss : ℝ}
+    (lo : 7.75e-12 ≤ K) (hi : K ≤ 7.85e-12)
+    (a : 7.75e-8 ≤ assoc) (b : assoc ≤ 7.85e-8)
+    (balance : assoc = K * diss) : 9872 < diss ∧ diss < 10130 := by
+  have k : 0 < K := by linarith
+  constructor
+  · by_contra! h
+    linarith [mul_le_mul_of_nonneg_left h k.le]
+  · by_contra! h
+    linarith [mul_le_mul_of_nonneg_left h k.le]
+
+theorem dissociation_500 {K assoc diss : ℝ}
+    (lo : 4.05e-8 ≤ K) (hi : K ≤ 4.15e-8)
+    (a : 6.75e-4 ≤ assoc) (b : assoc ≤ 6.85e-4)
+    (balance : assoc = K * diss) : 16265 < diss ∧ diss < 16914 := by
+  have k : 0 < K := by linarith
+  constructor
+  · by_contra! h
+    linarith [mul_le_mul_of_nonneg_left h k.le]
+  · by_contra! h
+    linarith [mul_le_mul_of_nonneg_left h k.le]
+
+end GeoLean.Geochemistry.MolecularKinetics.SilicateReactions
