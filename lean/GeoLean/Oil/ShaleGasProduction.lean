@@ -147,3 +147,49 @@ theorem marcellus_printed_scenarios :
 #print axioms marcellus_printed_scenarios
 
 end GeoLean.Statistics.XiaoLearningDerivations
+
+namespace GeoLean.Oil.ShaleGasProduction
+
+/-- Production and supply are amounts per period on the same gas basis.
+The condition at time zero is prescribed, and the boundary terms may
+include inflow and metered offtake throughout the horizon. -/
+theorem balance_to_prefix (stock supply production : ℕ → ℚ)
+    (step : ∀ t, stock (t+1) = stock t + supply t - production t) (n : ℕ) :
+    stock n + ∑ i ∈ Finset.range n, production i =
+      stock 0 + ∑ i ∈ Finset.range n, supply i := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, step]
+    linarith
+
+/-- An exact criterion for a multi-step predictor with no unaccounted
+source. A terminal check alone cannot enforce the intermediate stocks. -/
+theorem feasible_prefixes (stock supply production : ℕ → ℚ)
+    (step : ∀ t, stock (t+1) = stock t + supply t - production t) (h : ℕ) :
+    (∀ n ≤ h, 0 ≤ stock n) ↔
+      ∀ n ≤ h, (∑ i ∈ Finset.range n, production i) ≤
+        stock 0 + ∑ i ∈ Finset.range n, supply i := by
+  constructor <;> intro hyp n hn <;> linarith [balance_to_prefix stock supply production step n, hyp n hn]
+
+/-- First Marcellus year. The smallest rounded reported water ratio
+exceeds saturation even at the largest admissible vapor mole fraction. -/
+theorem year_one_liquid (water vapor liquid y : ℚ) (waterLo : 0.065 ≤ water)
+    (composition : y ≤ 0.035) (bound : vapor * (1-y) ≤ y)
+    (gas : 0 ≤ vapor) (split : water = liquid + vapor) :
+    0.02873 < liquid := by
+  nlinarith [mul_le_mul_of_nonneg_left composition gas]
+
+/-- A shrinking interval need not improve calibration on withheld
+producers. At fixed observations coverage is antitone under inclusion. -/
+theorem nested_eur_coverage {Well : Type*} (held : Finset Well)
+    (actual lo hi lo' hi' : Well → ℚ)
+    (lower : ∀ w, lo w ≤ lo' w) (upper : ∀ w, hi' w ≤ hi w) :
+    (held.filter fun w => lo' w ≤ actual w ∧ actual w ≤ hi' w).card ≤
+      (held.filter fun w => lo w ≤ actual w ∧ actual w ≤ hi w).card := by
+  apply Finset.card_le_card
+  intro w hw
+  obtain ⟨h, left, right⟩ := Finset.mem_filter.mp hw
+  exact Finset.mem_filter.mpr ⟨h, (lower w).trans left, right.trans (upper w)⟩
+
+end GeoLean.Oil.ShaleGasProduction

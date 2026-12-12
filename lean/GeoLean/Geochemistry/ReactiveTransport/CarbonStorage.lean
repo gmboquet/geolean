@@ -326,3 +326,146 @@ theorem case_four_from_cells (adsorbed residual dissolved free : ℚ)
 end NewAlbany
 
 end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
+
+section ChapterBudgets
+
+variable {Cell Edge Species Reaction : Type} [Fintype Cell] [Fintype Edge]
+  [Fintype Species] [Fintype Reaction] [DecidableEq Cell]
+  (run : InjectionRun Cell Edge Species Reaction)
+
+/-- Chapter 1, pp. 11–14 and Table 1.8. Use integrated cell balances
+in Mt CO₂-equivalent, with 365 days per year. For the final listed total
+to be exhaustive, nearly all injected label must have left the domain.
+The share printed for the gas phase is inconsistent independently of
+that export, even allowing half a last digit in all three numbers. -/
+theorem songliao_export_and_share (gas share : ℚ)
+    (schedule : run.total run.source = 20 * 86400 * 365 * 100 / 10^9)
+    (stock : |run.total run.stock - 0.64| ≤ 0.005)
+    (mobile : |gas - 0.29| ≤ 0.005) (pct : |share - 41.02| ≤ 0.005) :
+    (62.427 ≤ run.total run.sink ∧ run.total run.sink ≤ 62.437) ∧
+      share * run.total run.stock < 100 * gas := by
+  rcases abs_le.mp stock with ⟨lo, hi⟩
+  have m := mul_le_mul_of_nonneg_right
+    (show share ≤ 41.025 by linarith [(abs_le.mp pct).2])
+    (show 0 ≤ run.total run.stock by linarith)
+  exact ⟨⟨by linarith [run.closes], by linarith [run.closes]⟩,
+    by linarith [(abs_le.mp mobile).1]⟩
+
+/-- Chapter 2, Sleipner schedule on p. 72. At the time of the reported
+mineral share, net export and non-mineral stores together must exceed
+24.25 Mt on an injected-label basis. With no lateral export the bound
+applies to the retained non-mineral stores alone. -/
+theorem sleipner_nonmineral_budget (mineral : ℚ)
+    (schedule : run.total run.source = 25)
+    (limited : mineral < 0.03 * run.total run.source) :
+    24.25 < run.total run.stock - mineral + run.total run.sink ∧
+    (run.total run.sink = 0 → 24.25 < run.total run.stock - mineral) := by
+  constructor
+  · linarith [run.closes]
+  · intro closed
+    linarith [run.closes]
+
+end ChapterBudgets
+
+#print axioms songliao_export_and_share
+#print axioms sleipner_nonmineral_budget
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
+
+open GeoLean.Continuum.OrientedMeshConservation
+
+namespace NewAlbany
+
+/-- Case 1, 30 yr of depletion, pp. 117–118. Free gas moves through
+the fracture/matrix mesh, adsorbed methane is immobile. Desorption is
+an integrated signed exchange. In particular the result also holds
+when some cells readsorb methane. The only boundary flux is production.
+Inventories and cumulative flows are on a common standard volume basis. -/
+theorem depletion_from_cells {Cell Edge : Type}
+    [Fintype Cell] [Fintype Edge] [DecidableEq Cell]
+    (mesh : Mesh Cell Edge) (flux : Edge → ℚ)
+    (gas₀ gas₁ sorbed₀ sorbed₁ desorb produced : Cell → ℚ)
+    (gas : ∀ c, gas₁ c = afterStep mesh flux gas₀ desorb (fun _ => 0) produced 1 c)
+    (surface : ∀ c, sorbed₁ c = sorbed₀ c - desorb c)
+    (ogip : |((∑ c, gas₀ c) + (∑ c, sorbed₀ c)) - 2667.04| ≤ 0.005)
+    (adsorbed : |(∑ c, sorbed₀ c) - 1901.06| ≤ 0.005)
+    (production : |(∑ c, produced c) - 266.05| ≤ 0.005)
+    (exchange : |(∑ c, desorb c) - 164.16| ≤ 0.005) :
+    |(∑ c, gas₁ c) - 664.09| ≤ 0.020 ∧
+    |(∑ c, sorbed₁ c) - 1736.90| ≤ 0.010 ∧
+    |((∑ c, gas₁ c) + (∑ c, sorbed₁ c)) - 2400.99| ≤ 0.010 := by
+  have mobile := global_inventory_from_local_balance mesh flux gas₀ gas₁ desorb
+    (fun _ => 0) produced 1 gas
+  simp only [Finset.sum_const_zero, add_zero, one_mul] at mobile
+  have bound := Finset.sum_congr (s₁ := Finset.univ) rfl (fun c _ => surface c)
+  rw [Finset.sum_sub_distrib] at bound
+  rcases abs_le.mp ogip with ⟨_, _⟩
+  rcases abs_le.mp adsorbed with ⟨_, _⟩
+  rcases abs_le.mp production with ⟨_, _⟩
+  rcases abs_le.mp exchange with ⟨_, _⟩
+  simp only [abs_le]
+  constructor
+  · constructor <;> linarith
+  · constructor <;> constructor <;> linarith
+
+/-- Test the exact rate-cap interpretation with a five-year window at
+most 1830 days long (even allowing five leap days). The unit is MMscf
+for the modeled fracture stage. The printed rate may instead be rounded. -/
+theorem rate_cap_conflict (days : ℕ) (volume : Fin days → ℚ)
+    (window : days ≤ 1830) (cap : ∀ d, volume d ≤ 0.1)
+    (caseTwo : |(∑ d, volume d) - 183.82| ≤ 0.005) : False := by
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun d _ => cap d)
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h
+  have hd : (days : ℚ) ≤ 1830 := by exact_mod_cast window
+  linarith [(abs_le.mp caseTwo).1]
+
+end NewAlbany
+
+/-- McElmo tracer control, Gilfillan et al. (2009), Table 1. Each well
+retains a fraction of the same source CO₂/³He ratio. Conservative He
+and positive remaining CO₂ at YB-2 allow a relative loss estimate that
+eliminates the unknown source ratio. Ratios are in units of 10⁹.
+Use the two reported one-sigma ranges as deterministic intervals. -/
+theorem mcelmo_relative_loss (source high low : ℚ)
+    (positive : 0 < source)
+    (yb : |source * high - 8.74| ≤ 0.20)
+    (he : |source * low - 0.68| ≤ 0.15) :
+    0.9028 < 1 - low / high ∧ 1 - low / high < 0.9408 := by
+  rcases abs_le.mp yb with ⟨y₁, y₂⟩
+  rcases abs_le.mp he with ⟨h₁, h₂⟩
+  have highPos : 0 < high := (mul_pos_iff_of_pos_left positive).mp (by linarith)
+  constructor
+  · rw [lt_sub_comm, div_lt_iff₀ highPos]
+    apply (mul_lt_mul_iff_right₀ positive).mp
+    linarith
+  · rw [sub_lt_comm, lt_div_iff₀ highPos]
+    apply (mul_lt_mul_iff_right₀ positive).mp
+    linarith
+
+/-- Assume the same annulus, same time and same porosity observable on
+two meshes. Each error allowance bounds one computed result against
+the common target. The result does not assume an order of convergence. -/
+theorem refinement_error_floor (a b truth ea eb : ℚ)
+    (low : |a - truth| ≤ ea) (high : |b - truth| ≤ eb) :
+    |a - b| ≤ ea + eb := by
+  rcases abs_le.mp low with ⟨_, _⟩
+  rcases abs_le.mp high with ⟨_, _⟩
+  apply abs_le.mpr
+  constructor <;> linarith
+
+/-- Carbonate with H₂S at 100 years in the independently reconstructed
+four-grid study. The range reported for the same annulus exceeds 0.31512.
+At least one mesh error exceeds 0.15756 porosity fraction, regardless
+of the unknown common reference value. -/
+theorem acid_gas_carbonate_floor (a b truth : ℚ)
+    (spread : 0.31512 < b - a) :
+    0.15756 < |a - truth| ∨ 0.15756 < |b - truth| := by
+  by_contra! h
+  have d := refinement_error_floor b a truth _ _ h.2 h.1
+  linarith [(abs_le.mp d).2]
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage

@@ -60,3 +60,28 @@ theorem shap_complete_order_average {Feature Order : Type*} [DecidableEq Feature
 #print axioms shap_complete_order_average
 
 end GeoLean.Statistics.XiaoLearningDerivations
+
+namespace GeoLean.Statistics.FeatureAttribution
+
+/-- Independent perturbations of the response and reference. A positive
+predicted improvement guarantees actual gain only above their joint
+uncertainty. The candidate policy must also be feasible. -/
+theorem gain_enclosure {design baseline truth control r s : ℚ}
+    (candidate : |design - truth| ≤ r) (reference : |baseline - control| ≤ s) :
+    design - baseline - (r+s) ≤ truth - control ∧
+    truth - control ≤ design - baseline + (r+s) := by
+  rcases abs_le.mp candidate with ⟨_, _⟩
+  rcases abs_le.mp reference with ⟨_, _⟩
+  constructor <;> linarith
+
+/-- Pointwise optimality across all wells implies aggregate improvement
+over a feasible baseline for each well. Aggregate improvement alone does
+not certify those per-well inequalities. -/
+theorem aggregate_gain {I : Type*} [Fintype I] {D : Type*}
+    (feasible : I → D → Prop) (value : I → D → ℝ)
+    (chosen baseline : I → D) (allowed : ∀ i, feasible i (baseline i))
+    (best : ∀ i d, feasible i d → value i d ≤ value i (chosen i)) :
+    ∑ i, value i (baseline i) ≤ ∑ i, value i (chosen i) :=
+  Finset.sum_le_sum fun i _ => best i _ (allowed i)
+
+end GeoLean.Statistics.FeatureAttribution

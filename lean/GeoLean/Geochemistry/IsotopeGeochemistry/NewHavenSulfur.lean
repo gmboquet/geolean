@@ -180,3 +180,111 @@ theorem laboratory_endmembers_exclude_table1_difference
 #print axioms laboratory_endmembers_exclude_table1_difference
 
 end GeoLean.Geochemistry.SulfurOxidationInversion
+
+namespace GeoLean.Geochemistry.SulfurOxidationInversion
+
+open GeoLean.Geochemistry.SulfurOxidationMixing (mixedAlpha)
+
+/-- Harris (2012) Table 4 against the 1994 gas-phase estimate. Allow
+half a last place at 25 °C, a change of 0.00001 per degree and twice
+the reported chamber standard deviation at each temperature. -/
+theorem chamber_oh_gaps {central a19 a38 o19 o38 : ℝ}
+    (printed : |central - 0.991| ≤ 0.0005)
+    (t19 : |a19 - central| ≤ 6 * 0.00001)
+    (t38 : |a38 - central| ≤ 13 * 0.00001)
+    (obs19 : |o19 - 1.0113| ≤ 2 * 0.0024)
+    (obs38 : |o38 - 1.0052| ≤ 2 * 0.0028) :
+    0.01494 ≤ o19 - a19 ∧ 0.00797 ≤ o38 - a38 := by
+  constructor <;> linarith [(abs_le.mp printed).2, (abs_le.mp t19).2,
+    (abs_le.mp t38).2, (abs_le.mp obs19).1, (abs_le.mp obs38).1]
+
+/-- Table 1, measured gas and aerosol delta values with a ±0.25 per mille
+sensitivity and the original heterogeneous endmember with ±0.001. Include
+both data errors simultaneously, with the gas value also in the denominator. -/
+theorem new_haven_odds_enclosures {gas aerosol wet : ℝ}
+    (wetLo : 1.0155 ≤ wet) (wetHi : wet ≤ 1.0175) :
+    (|gas - 3.4| ≤ 0.25 → |aerosol - 4| ≤ 0.25 →
+      aerosolOdds 0.991 wet gas aerosol ∈ Set.Icc 0.5229 0.701) ∧
+    (|gas - 3| ≤ 0.25 → |aerosol - 3.1| ≤ 0.25 →
+      aerosolOdds 0.991 wet gas aerosol ∈ Set.Icc 0.4805 0.6442) := by
+  constructor
+  · intro hg ha
+    obtain ⟨g1,g2⟩ := abs_le.mp hg
+    obtain ⟨a1,a2⟩ := abs_le.mp ha
+    have pos : 0 < 1000 + gas := by linarith
+    have low : 100375 / 100365 ≤ relativeAlpha gas aerosol :=
+      (le_div_iff₀ pos).mpr (by linarith)
+    have high : relativeAlpha gas aerosol ≤ 100425 / 100315 :=
+      (div_le_iff₀ pos).mpr (by linarith)
+    have gap : 0 < wet - relativeAlpha gas aerosol := by linarith
+    exact ⟨(le_div_iff₀ gap).mpr (by linarith), (div_le_iff₀ gap).mpr (by linarith)⟩
+  · intro hg ha
+    obtain ⟨g1,g2⟩ := abs_le.mp hg
+    obtain ⟨a1,a2⟩ := abs_le.mp ha
+    have pos : 0 < 1000 + gas := by linarith
+    have low : 100285 / 100325 ≤ relativeAlpha gas aerosol :=
+      (le_div_iff₀ pos).mpr (by linarith)
+    have high : relativeAlpha gas aerosol ≤ 100335 / 100275 :=
+      (div_le_iff₀ pos).mpr (by linarith)
+    have gap : 0 < wet - relativeAlpha gas aerosol := by linarith
+    exact ⟨(le_div_iff₀ gap).mpr (by linarith), (div_le_iff₀ gap).mpr (by linarith)⟩
+
+/-- The August upper corner is attainable by positive light-sulfur rates.
+The 0.65 upper estimate is therefore sensitive to the measurement bounds. -/
+theorem august_perturbed_witness :
+    ∃ ratio : ℝ, 0.7009 < ratio ∧
+      mixedAlpha 1 ratio 0 0.991 1.0155 0 = relativeAlpha 3.15 4.25 := by
+  exact ⟨aerosolOdds 0.991 1.0155 3.15 4.25, by norm_num [aerosolOdds, relativeAlpha, mixedAlpha]⟩
+
+/-- Two distinct normalized allocations of light sulfur produce the same
+measured ratio. The first combines iron and OH, the second iron and
+peroxide/ozone. The common Fe endmember is fixed across both allocations. -/
+theorem iron_pathway_ambiguity {fe observation oh aqueous : ℝ}
+    (light : fe < observation) (heavy : observation < oh) (ordered : oh < aqueous) :
+    ∃ f g : ℝ, 0 < f ∧ f < g ∧ g < 1 ∧
+      mixedAlpha f (1-f) 0 fe oh 0 = observation ∧
+      mixedAlpha g (1-g) 0 fe aqueous 0 = observation := by
+  have a := sub_pos.mpr (light.trans heavy)
+  have b := sub_pos.mpr ((light.trans heavy).trans ordered)
+  have construct (x : ℝ) (p : 0 < x-fe) :
+      mixedAlpha ((x-observation)/(x-fe)) (1-(x-observation)/(x-fe)) 0 fe x 0 =
+        observation := by
+    unfold mixedAlpha
+    rw [add_sub_cancel, add_zero, div_one]
+    field_simp
+    ring
+  refine ⟨(oh-observation)/(oh-fe), (aqueous-observation)/(aqueous-fe),
+    div_pos (sub_pos.mpr heavy) a, (div_lt_div_iff₀ a b).mpr ?_,
+    (div_lt_one b).mpr (by linarith), construct oh a, construct aqueous b⟩
+  linarith [mul_pos (sub_pos.mpr light) (sub_pos.mpr ordered)]
+
+/-- Both New Haven measurement boxes. The Fe and OH intervals use the
+19 °C Harris chamber values ± one reported standard deviation. The
+aqueous factor is the nominal 19 °C regression. Field applicability of
+these laboratory endmembers remains an independent premise. -/
+theorem new_haven_iron_uncertainty {gas aerosol fe oh : ℝ}
+    (row : (|gas - 3.4| ≤ 0.25 ∧ |aerosol - 4| ≤ 0.25) ∨
+      (|gas - 3| ≤ 0.25 ∧ |aerosol - 3.1| ≤ 0.25))
+    (iron : |fe - 0.9894| ≤ 0.0043) (hydroxyl : |oh - 1.0113| ≤ 0.0024) :
+    ∃ f g : ℝ, 0 < f ∧ f < g ∧ g < 1 ∧
+      mixedAlpha f (1-f) 0 fe oh 0 = relativeAlpha gas aerosol ∧
+      mixedAlpha g (1-g) 0 fe (1.0167 - 0.000087*19) 0 = relativeAlpha gas aerosol := by
+  obtain ⟨hlo,hhi⟩ := abs_le.mp hydroxyl
+  have upper := (abs_le.mp iron).2
+  rcases row with ⟨g,a⟩|⟨g,a⟩
+  all_goals
+    obtain ⟨g1,g2⟩ := abs_le.mp g
+    obtain ⟨a1,a2⟩ := abs_le.mp a
+    have pos : 0 < 1000 + gas := by linarith
+    apply iron_pathway_ambiguity
+    · exact lt_of_le_of_lt (by linarith : fe ≤ 0.9937) ((lt_div_iff₀ pos).mpr (by linarith))
+    · exact lt_of_lt_of_le ((div_lt_iff₀ pos).mpr (by linarith)) (by linarith : 1.0089 ≤ oh)
+    · linarith
+
+#print axioms chamber_oh_gaps
+#print axioms new_haven_odds_enclosures
+#print axioms august_perturbed_witness
+#print axioms iron_pathway_ambiguity
+#print axioms new_haven_iron_uncertainty
+
+end GeoLean.Geochemistry.SulfurOxidationInversion

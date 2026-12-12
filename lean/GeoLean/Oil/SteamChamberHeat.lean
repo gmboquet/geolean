@@ -102,3 +102,63 @@ theorem sagd_incompatible_closed_corner (T : ℝ → ℝ → ℝ) (left steam re
 #print axioms sagd_incompatible_closed_corner
 
 end GeoLean.Geochemistry.XiaoTransportChapters
+
+namespace GeoLean.Oil.SteamChamberHeat
+
+/-- Chapter 6, Eq. (6.20), fixed unit interval benchmark. With Δt = h²/4,
+the centered conservative face flux for Tₜ = ∂ₓ(Tₓ + T) gives exactly this
+three-point recurrence. The weights are nonnegative for h ≤ 2. -/
+theorem centered_heat_flux (l m r h : ℝ) (pos : 0 < h) :
+    m + h / 4 * (((r - m) / h + (m + r) / 2) -
+      ((m - l) / h + (l + m) / 2)) =
+      (1 / 4 - h / 8) * l + m / 2 + (1 / 4 + h / 8) * r := by
+  field_simp
+  ring
+
+/-- A posteriori maximum-norm bound for every step on a finite interval.
+Here e is the signed difference of two trajectories. The residual is the
+difference of their one-step defects. The boundary tolerance also covers
+the two initial corners. No regularity of the initial trace is needed.
+Taking both tolerances zero gives uniqueness on this mesh. -/
+theorem centered_heat_error (e : ℕ → ℕ → ℝ) (cells steps : ℕ) (h ε δ : ℝ)
+    (grid : 0 < h) (stable : h ≤ 2) (defect : 0 ≤ δ)
+    (initial : ∀ i ≤ cells, |e 0 i| ≤ ε)
+    (left : ∀ t ≤ steps, |e t 0| ≤ ε)
+    (right : ∀ t ≤ steps, |e t cells| ≤ ε)
+    (interior : ∀ t < steps, ∀ i, 0 < i → i < cells →
+      |e (t+1) i - ((1/4-h/8)*e t (i-1) + e t i / 2 + (1/4+h/8)*e t (i+1))| ≤ δ) :
+    ∀ t ≤ steps, ∀ i ≤ cells, |e t i| ≤ ε + t * δ := by
+  intro t
+  induction t with
+  | zero => simpa using (fun (_ : 0 ≤ steps) => initial)
+  | succ t ih =>
+    intro ht i hi
+    have grow : ε ≤ ε + (↑(t+1 : ℕ) : ℝ) * δ :=
+      le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg _) defect)
+    by_cases il : i = 0
+    · subst i
+      exact (left _ ht).trans grow
+    by_cases ir : i = cells
+    · subst i
+      exact (right _ ht).trans grow
+    have prev := ih (by omega)
+    have a : (0 : ℝ) ≤ 1/4-h/8 := by linarith
+    have b : (0 : ℝ) ≤ 1/4+h/8 := by linarith
+    have l := mul_le_mul_of_nonneg_left (prev (i-1) (by omega)) a
+    have r := mul_le_mul_of_nonneg_left (prev (i+1) (by omega)) b
+    have m := prev i hi
+    have step := interior t ht i (by omega) (by omega)
+    have L := abs_le.mp (show |(1/4-h/8)*e t (i-1)| ≤ _ from by
+      rw [abs_mul, abs_of_nonneg a])
+    have R := abs_le.mp (show |(1/4+h/8)*e t (i+1)| ≤ _ from by
+      rw [abs_mul, abs_of_nonneg b])
+    rcases abs_le.mp step with ⟨s₁, s₂⟩
+    rcases abs_le.mp m with ⟨m₁, m₂⟩
+    rw [Nat.cast_succ]
+    apply abs_le.mpr
+    constructor <;> linarith only [l, r, L.1, L.2, R.1, R.2, m₁, m₂, s₁, s₂]
+
+#print axioms centered_heat_flux
+#print axioms centered_heat_error
+
+end GeoLean.Oil.SteamChamberHeat

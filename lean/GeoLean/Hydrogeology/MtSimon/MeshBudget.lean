@@ -217,3 +217,40 @@ end Run
 #print axioms Run.threshold_cells_inside
 
 end GeoLean.Geochemistry.InjectedCarbonMeshBudget
+
+namespace GeoLean.Geochemistry.InjectedCarbonMeshBudget.Run
+
+variable {Cell Edge Reaction : Type} [Fintype Cell] [Fintype Reaction] [DecidableEq Cell]
+  (m : GeoLean.Geochemistry.InjectedCarbonMeshBudget.Run Cell Edge Reaction)
+
+/-- A saturation contour requires a lower bound on mass per unit gas
+saturation at the resolved cell. It combines bulk volume, porosity, gas
+density and the fraction of the gas attributable to the injected label.
+Allow an absolute saturation observation error before thresholding. -/
+theorem gas_contour_inside (n : ℕ) (inside : Finset Cell) (lower cutoff error : ℚ)
+    (nonnegative : ∀ c i, 0 ≤ m.amount n c i)
+    (tail : m.regional (Finset.univ \ inside) n < lower*(cutoff-error))
+    (positive : 0 ≤ lower) (valid : error ≤ cutoff)
+    (c : Cell) (factor saturation observed : ℚ)
+    (conversion : lower ≤ factor)
+    (phase : m.amount n c 0 = factor*saturation)
+    (measured : |observed - saturation| ≤ error) (seen : cutoff ≤ observed) : c ∈ inside := by
+  have sat : cutoff-error ≤ saturation := by linarith [(abs_le.mp measured).2]
+  apply m.threshold_cells_inside n inside _ nonnegative tail
+  calc
+    lower*(cutoff-error) ≤ factor*saturation :=
+      mul_le_mul conversion sat (by linarith) (positive.trans conversion)
+    _ = m.amount n c 0 := phase.symm
+    _ ≤ ∑ i, m.amount n c i := Finset.single_le_sum
+      (fun i _ => nonnegative c i) (Finset.mem_univ _)
+
+/-- A spatially uniform cylindrical approximation with fixed retained
+mass per area, zero initial label and no export. If the two printed
+central radii are treated as exact, no single positive constant can
+satisfy both injection balances. -/
+theorem constant_storage_test (massPerRadiusSquared : ℚ)
+    (ten : massPerRadiusSquared * 700^2 = 31526 * 10)
+    (hundred : massPerRadiusSquared * 2200^2 = 31526 * 100) : False := by
+  linarith
+
+end GeoLean.Geochemistry.InjectedCarbonMeshBudget.Run

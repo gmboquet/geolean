@@ -133,3 +133,42 @@ theorem surrogate_truth_nonidentification {Voxel : Type*} (response : Voxel → 
     exact not_iff_self h.symm
 
 end GeoLean.Statistics.SegmentationMetrics
+
+namespace GeoLean.Statistics.SegmentationMetrics
+
+/-- Relaxing the ant-tracking threshold adds a disjoint band of voxels.
+An exact condition for strict improvement in Dice against a fixed
+independent interpretation. All sizes are on the same survey. -/
+theorem dice_threshold_improves (hits predicted truth added recovered : ℚ)
+    (denom : 0 < predicted + truth) (more : 0 ≤ added) :
+    2*hits/(predicted+truth) < 2*(hits+recovered)/(predicted+added+truth) ↔
+    hits*added < recovered*(predicted+truth) := by
+  rw [div_lt_div_iff₀ denom (by linarith : 0 < predicted+added+truth)]
+  constructor <;> intro h <;> linarith
+
+/-- Under pooled binary pixel accuracy, accuracy and IoU identify the
+union and true-positive fractions. Separate sample averages or multiclass
+accuracy need not satisfy these identities. -/
+theorem pooled_overlap {tp fp fn total accuracy iou : ℚ}
+    (a : 0 < total) (b : 0 < tp+fp+fn) (imperfect : iou < 1)
+    (score : accuracy = 1-(fp+fn)/total) (overlap : iou = tp/(tp+fp+fn)) :
+    (tp+fp+fn)/total = (1-accuracy)/(1-iou) ∧
+      tp/total = iou*((1-accuracy)/(1-iou)) := by
+  have h : (tp+fp+fn)/total = (1-accuracy)/(1-iou) := by
+    rw [eq_div_iff (sub_pos.mpr imperfect).ne', score, overlap]
+    field_simp
+    ring
+  refine ⟨h, ?_⟩
+  rw [← h, overlap]
+  field_simp
+
+/-- Point-count validation on an aligned section. Reallocating at most
+d mineral pixels out of n can change a class fraction by at most d/n. -/
+theorem class_fraction_error {n tp fp fn d : ℚ} (total : 0 < n)
+    (extra : 0 ≤ fp) (missed : 0 ≤ fn) (errors : fp+fn ≤ d) :
+    |(tp + fp)/n - (tp + fn)/n| ≤ d/n := by
+  rw [← sub_div, abs_div, abs_of_pos total]
+  apply div_le_div_of_nonneg_right _ total.le
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+end GeoLean.Statistics.SegmentationMetrics
