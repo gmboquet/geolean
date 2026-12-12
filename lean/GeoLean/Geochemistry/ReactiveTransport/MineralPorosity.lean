@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic
 
 /-! # Mineral volumes and porosity on a fixed bulk support -/
@@ -185,5 +186,122 @@ theorem b75_permeability_gap (ki kf initial final : ℚ)
     unfold permeabilityUpdate
     gcongr
   linarith
+
+end GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
+
+namespace GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
+
+/-- At fixed volume, x moles of aragonite become x moles of calcite.
+Assume the extent is feasible and the supplied molar volumes are fixed. -/
+theorem aragonite_stabilization (bulk solid x va vc : ℝ) (hb : 0 < bulk)
+    (hx : 0 < x) (hv : va < vc) :
+    let old := 1 - solid / bulk
+    let updated := 1 - (solid - x * va + x * vc) / bulk
+    updated = old - x * (vc - va) / bulk ∧ updated < old := by
+  dsimp only
+  constructor
+  · ring
+  · rw [sub_lt_sub_iff_left, div_lt_div_iff_of_pos_right hb]
+    linarith [mul_lt_mul_of_pos_left hv hx]
+
+/-- Capping cement at the pore fraction leaves nonnegative pores, keeps
+the cement nonnegative and conserves total volume on a fixed support. -/
+theorem capped_marine_cement (φ k t : ℝ) (hp : 0 ≤ φ) (hk : 0 ≤ k) (ht : 0 ≤ t) :
+    0 ≤ min φ (k*t) ∧ 0 ≤ max (φ - k*t) 0 ∧
+    min φ (k*t) + max (φ - k*t) 0 = φ := by
+  refine ⟨le_min hp (mul_nonneg hk ht), le_max_right _ _, ?_⟩
+  rcases le_total φ (k*t) with h | h
+  · rw [min_eq_left h, max_eq_right (sub_nonpos.mpr h), add_zero]
+  · rw [min_eq_right h, max_eq_left (sub_nonneg.mpr h)]
+    ring
+
+/-- Continuous accretion at a constant, nonnegative bulk supply rate q.
+Bracketing the integrated pore volume by each order of the two split
+updates gives the exact gap, even when pores close within an age bin. -/
+theorem marine_cohort_bounds (φ k q h : ℝ) (n : ℕ) (hp : 0 ≤ φ)
+    (hk : 0 ≤ k) (hq : 0 ≤ q) (hh : 0 ≤ h) :
+    let g := fun a : ℝ => max (φ - k*a) 0
+    let a := fun i : ℕ => (i : ℝ)*h
+    let lo := q * h * ∑ i ∈ Finset.range n, g (a (i+1))
+    let hi := q * h * ∑ i ∈ Finset.range n, g (a i)
+    let exactPore := q * ∫ x in (0 : ℝ)..a n, g x
+    lo ≤ exactPore ∧ exactPore ≤ hi ∧ hi - lo = q*h*min φ (k*a n) := by
+  intro g a lo hi exactPore
+  have cont : Continuous g := by unfold g; fun_prop
+  have mono : Antitone g := by
+    intro x y hxy
+    exact max_le_max (sub_le_sub_left (mul_le_mul_of_nonneg_left hxy hk) φ) le_rfl
+  have decomp := intervalIntegral.sum_integral_adjacent_intervals
+    (μ := MeasureTheory.volume) (f := g) (a := a) (n := n)
+    (fun i _ => cont.intervalIntegrable _ _)
+  have zero : a 0 = 0 := by simp [a]
+  rw [zero] at decomp
+  have width (i : ℕ) : a (i+1) - a i = h := by simp [a, add_mul]
+  have order (i : ℕ) : a i ≤ a (i+1) := sub_nonneg.mp ((width i).symm ▸ hh)
+  refine ⟨?_, ?_, ?_⟩
+  · unfold lo exactPore
+    rw [← decomp, mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ hq
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ => ?_
+    have bound := intervalIntegral.integral_mono_on (order i)
+      (continuous_const (y := g (a (i+1))) |>.intervalIntegrable _ _)
+      (cont.intervalIntegrable _ _) (fun x hx => mono hx.2)
+      (μ := MeasureTheory.volume)
+    rwa [intervalIntegral.integral_const, smul_eq_mul, width] at bound
+  · unfold hi exactPore
+    rw [← decomp, mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ hq
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ => ?_
+    have bound := intervalIntegral.integral_mono_on (order i)
+      (cont.intervalIntegrable _ _)
+      (continuous_const (y := g (a i)) |>.intervalIntegrable _ _)
+      (fun x hx => mono hx.1) (μ := MeasureTheory.volume)
+    rwa [intervalIntegral.integral_const, smul_eq_mul, width] at bound
+  · unfold hi lo
+    rw [← mul_sub, ← Finset.sum_sub_distrib,
+      Finset.sum_range_sub' (fun i => g (a i)), zero]
+    have eq := (capped_marine_cement φ k (a n) hp hk (by unfold a; positivity)).2.2
+    have init : g 0 = φ := by simp [g, hp]
+    rw [init]
+    congr 1
+    unfold g
+    linarith
+
+
+/-- Closed form for the continuous age integral used in the discrete
+bound above. The fraction of each cohort stops falling at zero. -/
+theorem marine_cohort_integral (φ k T : ℝ) (hp : 0 ≤ φ) (hk : 0 < k) (ht : 0 ≤ T) :
+    let A := min T (φ/k)
+    (∫ x in (0 : ℝ)..T, max (φ - k*x) 0) = φ*A - k*A^2/2 := by
+  intro A
+  have ha : 0 ≤ A := le_min ht (div_nonneg hp hk.le)
+  have hab : A ≤ T := min_le_left _ _
+  have cont : Continuous (fun x : ℝ => max (φ - k*x) 0) := by fun_prop
+  have low : (∫ x in (0 : ℝ)..A, max (φ - k*x) 0) = ∫ x in (0 : ℝ)..A, φ - k*x := by
+    apply intervalIntegral.integral_congr
+    intro x hx
+    rw [Set.uIcc_of_le ha] at hx
+    have hxk := (le_div_iff₀ hk).mp (le_trans hx.2 (min_le_right T (φ/k)))
+    exact max_eq_left (by linarith)
+  have high : (∫ x in A..T, max (φ - k*x) 0) = 0 := by
+    by_cases h : T ≤ φ/k
+    · rw [show A = T from min_eq_left h, intervalIntegral.integral_same]
+    have heq : (∫ x in A..T, max (φ - k*x) 0) = ∫ _ in A..T, (0 : ℝ) := by
+      apply intervalIntegral.integral_congr
+      intro x hx
+      rw [Set.uIcc_of_le hab] at hx
+      have he : A = φ/k := min_eq_right (le_of_not_ge h)
+      have hxk := (div_le_iff₀ hk).mp (he ▸ hx.1 : φ/k ≤ x)
+      exact max_eq_right (by linarith)
+    rw [heq, intervalIntegral.integral_zero]
+  rw [← intervalIntegral.integral_add_adjacent_intervals
+      (cont.intervalIntegrable 0 A) (cont.intervalIntegrable A T), low, high,
+    intervalIntegral.integral_sub (continuous_const.intervalIntegrable _ _)
+      ((continuous_const.mul continuous_id').intervalIntegrable _ _),
+    intervalIntegral.integral_const, smul_eq_mul, intervalIntegral.integral_const_mul,
+    integral_id]
+  ring
 
 end GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
