@@ -586,6 +586,19 @@
         "INPUT_SAMPLING_DEPENDENCE"
       ]
     },
+    "BRIDGE_AVAILABLE_STATION_COMPOSITION": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Geophysics.AvailableStationComposition"
+      ],
+      "open_obligation": "Bind a nonempty station roster at each time, nonzero latitude cosines and aligned disturbances. Bound errors due to missing stations and normalization.",
+      "requires": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_COUPLING",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
     "BRIDGE_BETA_LAW": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "mathematical_bridge",
@@ -694,6 +707,15 @@
         "INPUT_BOUNDARY_CONDITION",
         "INPUT_REGIME_SCALE"
       ]
+    },
+    "BRIDGE_ELMAN_RECURRENT_FORECAST": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Numerics.ElmanForecast"
+      ],
+      "open_obligation": "Bind state dimensions, inputs, divisors, activation, weights and initial context. Bound numerical error through the recurrent horizon.",
+      "requires": []
     },
     "BRIDGE_EMPIRICAL_CRPS_FITTING": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
@@ -840,6 +862,17 @@
         "INPUT_REGIME_SCALE"
       ]
     },
+    "BRIDGE_FINITE_FOURIER_2D": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Numerics.FiniteFourier2D"
+      ],
+      "open_obligation": "The full finite transform has an inverse with explicit normalization. Bind both sample axes, phase signs, normalization and the error from truncating modes on the actual data.",
+      "requires": [
+        "INPUT_REGIME_SCALE"
+      ]
+    },
     "BRIDGE_FINITE_MEASURE_MIXTURE": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "mathematical_bridge",
@@ -867,13 +900,17 @@
         "GeoLean.Numerics.TimeIntegratedInventoryResidual",
         "GeoLean.Numerics.TimeIntegratedBoxResidual",
         "GeoLean.Numerics.TrapezoidalPolynomialError",
+        "GeoLean.Numerics.TrapezoidalError",
         "GeoLean.Numerics.SimpsonPolynomialError",
+        "GeoLean.Numerics.SimpsonError",
+        "GeoLean.Numerics.CompositeSimpsonError",
         "GeoLean.Numerics.CompositeSimpsonPolynomialError",
         "GeoLean.Numerics.CompositeSimpsonConvergence",
         "GeoLean.Numerics.CompositeTrapezoidalPolynomialError",
-        "GeoLean.Numerics.CompositeTrapezoidalConvergence"
+        "GeoLean.Numerics.CompositeTrapezoidalConvergence",
+        "GeoLean.Numerics.CompositeTrapezoidalError"
       ],
-      "open_obligation": "Derive the three finite-time storage, integrated-flux and integrated-source tolerances for the actual time integrator, quadrature and solver.",
+      "open_obligation": "General one-panel and composite trapezoidal second-derivative bounds and uniform-refinement limits, plus general one-panel and composite Simpson fourth-derivative identities, bounds and uniform-refinement limits, are proved under explicit derivative, integrability, mesh and envelope hypotheses. Bind those hypotheses and derive the three finite-time storage, integrated-flux and integrated-source tolerances for the actual time integrator, quadrature and solver; source-specific rounding, stability and solver correspondence remain open.",
       "requires": [
         "BRIDGE_FINITE_TIME_INVENTORY",
         "BRIDGE_EXACT_BALANCE_TO_NUMERICAL_RESIDUAL"
@@ -1262,6 +1299,31 @@
         "METHOD_CONTINUOUS_RANKED_PROBABILITY_SCORE"
       ]
     },
+    "BRIDGE_MICROTREMOR_HVSR": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.ComputationalGeoscience.MicrotremorHVSR"
+      ],
+      "open_obligation": "Bounded scalar HVSR, period, window-count, SESAME and vulnerability formulas are proved with strict thresholds and distinct printed/prose readings. Raw miniSEED records, spectral processing, peak picking, interpolation, source notation discrepancies and observational validation remain open.",
+      "requires": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ]
+    },
+    "BRIDGE_MORPHOMETRIC_RATIOS": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Hydrology.MorphometricRatios"
+      ],
+      "open_obligation": "Positive-area, perimeter and length ratios, rescaling and half-up display intervals are proved for bounded morphometric algebra. Bind coherent physical units and actual indexed stream data before using these identities as a DEM/GIS derivation.",
+      "requires": [
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
     "BRIDGE_MOVING_UPPER_LIMIT": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "mathematical_bridge",
@@ -1305,6 +1367,15 @@
         "INPUT_REGIME_SCALE"
       ]
     },
+    "BRIDGE_OCCUPANCY_DURATIONS": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.ComputationalGeoscience.OccupancyDurations"
+      ],
+      "open_obligation": "Exact occupancy-duration equations, sign domains and rounding bounds are proved. External OctoMap/global-volume semantics, l_free sign conventions, per-scan aggregation and convergence remain source-anchored open dependencies.",
+      "requires": []
+    },
     "BRIDGE_ODDS_RATIO_ROC": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "mathematical_bridge",
@@ -1335,6 +1406,18 @@
         "GeoLean.Statistics.PairedAffineInvariance"
       ],
       "open_obligation": "Bind paired records, the common gain and shift, and the source standard-deviation and mean denominator guards. The common-scale score identities do not supply a result for changing pairs or observation error.",
+      "requires": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "BRIDGE_PERCENTAGE_DISCORDANCE": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Geochronology.PercentageDiscordance"
+      ],
+      "open_obligation": "Signed percentage discordance is proved under explicit same-row, common-unit and nonzero-207Pb*/206Pb*-date premises, including equivalent, cleared, sign and Ma-rescaling forms. These scalar identities do not derive geochronology or uncertainty propagation.",
       "requires": [
         "INPUT_OBSERVATION_OPERATOR",
         "INPUT_REGIME_SCALE"
@@ -1656,6 +1739,20 @@
         "METHOD_CONTINUOUS_RANKED_PROBABILITY_SCORE"
       ]
     },
+    "BRIDGE_WEIGHTED_NEXUS_ALGEBRA": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "mathematical_bridge",
+      "lean_modules": [
+        "GeoLean.Statistics.WeightedArithmeticIndex",
+        "GeoLean.Statistics.WeightedArithmeticIndexError"
+      ],
+      "open_obligation": "Reusable normalized-score weighted means, weight-sum-one reduction, [0,1] bounds and uniform error preservation are proved. Patel-specific ratings and outer sums are excluded; bind actual indicator populations, weights and units.",
+      "requires": [
+        "INPUT_REGIME_SCALE",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_SAMPLING_DEPENDENCE"
+      ]
+    },
     "INPUT_BIOLOGICAL_MECHANISM": {
       "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
@@ -1692,10 +1789,38 @@
       "lean_modules": [],
       "requires": []
     },
+    "INPUT_EVALUATION_PARTITION": {
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "open_obligation": "Provide the training, validation and evaluation intervals. Check for overlap, repeated events and leakage through preprocessing.",
+      "requires": []
+    },
+    "INPUT_FORECAST_TIME_CONVENTION": {
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "open_obligation": "Align each input hour with its one-hour-ahead target and establish the measurement availability cutoff.",
+      "requires": []
+    },
     "INPUT_INITIAL_CONDITION": {
       "formalization_status": "SOURCE_BINDING_REQUIRED",
       "kind": "paper_assumption",
       "lean_modules": [],
+      "requires": []
+    },
+    "INPUT_INITIAL_CONTEXT_AND_WARMUP": {
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "open_obligation": "Supply the initial hidden state, warm-up interval, reset times and missing-input policy for each evaluated sequence.",
+      "requires": []
+    },
+    "INPUT_NORMALIZATION_CONSTANTS": {
+      "formalization_status": "SOURCE_BINDING_REQUIRED",
+      "kind": "paper_assumption",
+      "lean_modules": [],
+      "open_obligation": "Bind nonzero divisors and target scale to the units, hourly averaging and transformations used to train the network.",
       "requires": []
     },
     "INPUT_OBSERVATION_OPERATOR": {
@@ -1751,6 +1876,17 @@
         "INPUT_BOUNDARY_CONDITION",
         "INPUT_REGIME_SCALE",
         "INPUT_COUPLING"
+      ]
+    },
+    "METHOD_ANNUAL_ABSOLUTE_INDEX_AGGREGATION": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "numerical_method",
+      "lean_modules": [],
+      "open_obligation": "Recover year boundaries, the hourly observation mask and gap weights. Compute absolute values before averaging and verify which hours enter each annual estimate.",
+      "requires": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
       ]
     },
     "METHOD_BETA_CRPS_REFERENCE": {
@@ -1938,6 +2074,21 @@
         "INPUT_DOMAIN_GEOMETRY"
       ]
     },
+    "METHOD_EL_GAFY2017_INDICATOR_AND_FOOTPRINT_ALGEBRA": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Hydrology.ElGafy2017NexusIndicators",
+        "GeoLean.Hydrology.ElGafy2017FootprintAccounting"
+      ],
+      "open_obligation": "Bounded Eqs. (1)–(12), (15) and (16) algebra is proved with explicit denominator, finite-set and unit premises. Printed grouping, notation and unit discrepancies remain unrepaired; raw CAPMAS/EAS/WMRI inputs, external energy closures, normalization populations, uncertainty and replay remain open.",
+      "requires": [
+        "BRIDGE_WEIGHTED_NEXUS_ALGEBRA",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_CONSTITUTIVE_LAW",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ]
+    },
     "METHOD_ENERGY_SCORE": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "numerical_method",
@@ -1979,6 +2130,15 @@
         "INPUT_OBSERVATION_OPERATOR",
         "INPUT_SAMPLING_DEPENDENCE"
       ]
+    },
+    "METHOD_ERROR_SIGN_CONVENTION": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Geophysics.Pallocchia2006EDDA"
+      ],
+      "open_obligation": "The printed percentage error divides by a signed bin centre. Recover the reporting convention for negative and zero centres and reproduce the published bin scores.",
+      "requires": []
     },
     "METHOD_EXPONENTIAL_MIDPOINT_BINS": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
@@ -2140,6 +2300,21 @@
         "METHOD_GEOMETRIC_SERIES_REMAINDER"
       ]
     },
+    "METHOD_GEHRUNG_OCCUPANCY_DURATIONS": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.ComputationalGeoscience.Gehrung2017OccupancyDurations"
+      ],
+      "open_obligation": "All 16 printed Table 1 entries equal exact unrounded products; seven noninteger B–D entries differ from literal full-product ceilings. Two-pass scanning, raycasting, labeling, replay and observational validation remain open.",
+      "requires": [
+        "BRIDGE_OCCUPANCY_DURATIONS",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "INPUT_SAMPLING_DEPENDENCE"
+      ]
+    },
     "METHOD_GENERALIZED_PARETO_CRPS_REFERENCE": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "numerical_method",
@@ -2165,9 +2340,12 @@
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "numerical_method",
       "lean_modules": [
-        "GeoLean.Statistics.ZamoNaveauGeneralizedExtremeValueReference"
+        "GeoLean.Statistics.ZamoNaveauGeneralizedExtremeValueReference",
+        "GeoLean.Statistics.GumbelExponentialIntegral",
+        "GeoLean.Statistics.GumbelCRPS",
+        "GeoLean.Statistics.ZamoNaveauGumbelReference"
       ],
-      "open_obligation": "Derive finite-score and support conditions for each extreme-value shape, including the zero-shape exponential-integral formula and the incomplete gamma expression. Check the cited journal equations and numerical regimes.",
+      "open_obligation": "The zero-shape Gumbel exponential-integral formula is proved for every real location and observation and positive scale, bound to Friederichs–Thorarinsdottir arXiv v3 Eq. (10). The nonzero-shape incomplete-gamma expression, support boundaries and finite-score conditions remain open. Resolve the cited Wiley publisher-version comparison and check numerical regimes and finite-precision evaluation before replay.",
       "requires": [
         "BRIDGE_GENERALIZED_EXTREME_VALUE_CRPS",
         "METHOD_CONTINUOUS_RANKED_PROBABILITY_SCORE",
@@ -2188,6 +2366,20 @@
         "INPUT_OBSERVATION_OPERATOR",
         "INPUT_SAMPLING_DEPENDENCE",
         "INPUT_REGIME_SCALE"
+      ]
+    },
+    "METHOD_GILGEL_ABAY_MORPHOMETRY": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Hydrology.GilgelAbayMorphometry"
+      ],
+      "open_obligation": "Nineteen printed scalars from Gilgel Abay Tables 1–2 are checked. The source-defined texture N1/P and elongation with Lb=93 are proved inconsistent with the printed 1.17 and 0.49; separately named Nu=662 and 141-km alternatives are not substitutions. DEM/GIS replay, summation indices, unit reconciliation and hydrologic validation remain open.",
+      "requires": [
+        "BRIDGE_MORPHOMETRIC_RATIOS",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
       ]
     },
     "METHOD_GR4J_CATCHMENT_REPLAY": {
@@ -2249,6 +2441,48 @@
         "INPUT_REGIME_SCALE"
       ]
     },
+    "METHOD_KARINEN_MURSULA_2005_AP_LAWS": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Geophysics.KarinenMursula2005ApLaws"
+      ],
+      "open_obligation": "The two rounded laws use annual mean absolute Dst in nT. Recover annual Dst and Ap observations, reproduce each period fit and bound prediction uncertainty.",
+      "requires": [
+        "METHOD_ANNUAL_ABSOLUTE_INDEX_AGGREGATION",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ]
+    },
+    "METHOD_KARINEN_MURSULA_2005_FOURIER": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Geophysics.KarinenMursula2005Fourier"
+      ],
+      "open_obligation": "Resolve the printed transform normalization and selection of the 7 by 7 modes. Check the reconstructed quiet variation against the original 12 by 24 grid.",
+      "requires": [
+        "BRIDGE_FINITE_FOURIER_2D",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
+    "METHOD_KARINEN_MURSULA_2005_STATION_COMPOSITION": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Geophysics.KarinenMursula2005StationComposition"
+      ],
+      "open_obligation": "Recover station baselines, quiet variation, time alignment and latitude corrections. Test the two averaging orders against source Dst records with changing station availability.",
+      "requires": [
+        "BRIDGE_AVAILABLE_STATION_COMPOSITION",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_COUPLING",
+        "INPUT_REGIME_SCALE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ]
+    },
     "METHOD_LINEAR_CDF_INTERPOLATION": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "numerical_method",
@@ -2265,9 +2499,16 @@
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "numerical_method",
       "lean_modules": [
-        "GeoLean.Statistics.LogisticCRPS"
+        "GeoLean.Statistics.LogisticCRPS",
+        "GeoLean.Statistics.Taillardat2016PointMassLogisticCRPS",
+        "GeoLean.Statistics.TruncatedLogisticLaw",
+        "GeoLean.Statistics.TruncatedLogisticCRPS",
+        "GeoLean.Statistics.Taillardat2016TruncatedLogisticCRPS",
+        "GeoLean.Statistics.Taillardat2016SquareRootPointMassLogisticTail",
+        "GeoLean.Statistics.LogLogisticAnalyticBridges",
+        "GeoLean.Statistics.LogLogisticHypergeometricBridge"
       ],
-      "open_obligation": "Taillardat Appendix B(g) is proved from the two squared-CDF tails for every real observation and positive scale. Appendix B(h–k) still requires separate truncated, transformed and mixed-atom laws; fitted inputs, hypergeometric or dilogarithm terms, numerical enclosures and replay remain open.",
+      "open_obligation": "Taillardat Appendix B(g) is proved from the two squared-CDF tails for every real observation and positive scale. Appendix B(j) is proved for the zero-censored logistic law with its retained zero atom and nonnegative observations. Appendix B(h) has a proved corrected conditional-law formula and counterexamples refuting the literal print. B(k) now has a registered corrected alternative tail evaluation and closed form for nonnegative observations; the literal printed formula remains refuted. B(i) has registered complete first and CDF-weighted first moments, a lower-first-moment beta-CDF reduction, and an independently audited incomplete-beta/hypergeometric identification yielding the positive lower first moment. Its AnalyticBridges inhabitant remains open pending a separately audited composition, so the printed formula remains conditional. Fitted inputs, numerical enclosures and replay remain open.",
       "requires": [
         "BRIDGE_LOGISTIC_LAW",
         "BRIDGE_SCALAR_CRPS_SURVIVAL"
@@ -2322,6 +2563,27 @@
         "INPUT_SAMPLING_DEPENDENCE"
       ]
     },
+    "METHOD_NETWORK_RECURRENCE": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Geophysics.Pallocchia2006EDDA"
+      ],
+      "open_obligation": "Reconstruct hourly inputs and context through gaps. Check each one-hour forecast against an independent run and score only the declared evaluation windows.",
+      "requires": [
+        "BRIDGE_ELMAN_RECURRENT_FORECAST",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_NORMALIZATION_CONSTANTS",
+        "INPUT_INITIAL_CONTEXT_AND_WARMUP",
+        "INPUT_FORECAST_TIME_CONVENTION",
+        "INPUT_EVALUATION_PARTITION",
+        "INPUT_REGIME_SCALE",
+        "METHOD_TRAINING_TARGET_NORMALIZATION",
+        "METHOD_ERROR_SIGN_CONVENTION",
+        "METHOD_VARIANCE_CONVENTION",
+        "METHOD_OPTIMIZATION_REPRODUCIBILITY"
+      ]
+    },
     "METHOD_NPDFT_RANDOM_ROTATION_CONVERGENCE": {
       "formalization_status": "UNIMPLEMENTED",
       "kind": "numerical_method",
@@ -2331,6 +2593,15 @@
         "INPUT_DOMAIN_GEOMETRY",
         "INPUT_SAMPLING_DEPENDENCE",
         "BRIDGE_REAL_LAW_QUANTILE"
+      ]
+    },
+    "METHOD_OPTIMIZATION_REPRODUCIBILITY": {
+      "formalization_status": "UNIMPLEMENTED",
+      "kind": "numerical_method",
+      "lean_modules": [],
+      "open_obligation": "Recover the training inputs, parameter initialization, optimization sequence and stopping rule. Compare the resulting weights with the published rounded matrix.",
+      "requires": [
+        "METHOD_TRAINING_TARGET_NORMALIZATION"
       ]
     },
     "METHOD_ORIGIN_LINEAR_FIT": {
@@ -2548,6 +2819,19 @@
         "METHOD_TRUNCATED_NORMAL_CRPS_REFERENCE"
       ]
     },
+    "METHOD_SUSILO2024_MICROTREMOR": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.ComputationalGeoscience.Susilo2024Microtremor"
+      ],
+      "open_obligation": "Ten printed Table 1 stations have exact period and prose/table-A0 vulnerability checks; selected Table 2 and crack-site discrepancies are preserved. Raw spectra, processing controls, classification closure, interpolation, uncertainty and independent validation remain open.",
+      "requires": [
+        "BRIDGE_MICROTREMOR_HVSR",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE"
+      ]
+    },
     "METHOD_TEMPERATURE_RANGE_QUANTILE_CORRECTION": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "numerical_method",
@@ -2603,6 +2887,15 @@
         "BRIDGE_FINITE_TIME_TO_NUMERICAL_RESIDUAL"
       ]
     },
+    "METHOD_TRAINING_TARGET_NORMALIZATION": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Geophysics.Pallocchia2006EDDA"
+      ],
+      "open_obligation": "Resolve whether the EDDA training objective uses physical Dst or targets normalized by Nr4. Check both interpretations against recorded losses.",
+      "requires": []
+    },
     "METHOD_TRUNCATED_NORMAL_CRPS_REFERENCE": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
       "kind": "numerical_method",
@@ -2628,6 +2921,15 @@
         "INPUT_REGIME_SCALE",
         "INPUT_SAMPLING_DEPENDENCE"
       ]
+    },
+    "METHOD_VARIANCE_CONVENTION": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Geophysics.Pallocchia2006EDDA"
+      ],
+      "open_obligation": "Identify the event windows, observations and variance divisor. Verify the positive variance premise and replay normalized mean square error per event.",
+      "requires": []
     },
     "METHOD_VARIOGRAM_MOMENT_ERROR": {
       "formalization_status": "SHARED_BRIDGE_PARTIAL",
@@ -2681,6 +2983,20 @@
       "requires": [
         "INPUT_DOMAIN_GEOMETRY",
         "INPUT_OBSERVATION_OPERATOR"
+      ]
+    },
+    "METHOD_YARRABUBBA_DISCORDANCE": {
+      "formalization_status": "SHARED_BRIDGE_PARTIAL",
+      "kind": "numerical_method",
+      "lean_modules": [
+        "GeoLean.Geochronology.YarrabubbaDiscordance"
+      ],
+      "open_obligation": "The two supplement rows 14YB07-z1.1 and 14YB07-m3.2 have exact rational discordance values 30900/2539 and -7000/757 with proved signs; the other 61 rows are listed but not computed. Geochronological reduction, regression, uncertainty, iSALE, replay and observational validation remain open.",
+      "requires": [
+        "BRIDGE_PERCENTAGE_DISCORDANCE",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
       ]
     },
     "ROOT_LOCAL_ANGULAR_MOMENTUM_CONSERVATION": {
@@ -2990,6 +3306,16 @@
         "METHOD_PAIRED_SCORE_OPTIMIZATION"
       ]
     },
+    "ROUTE_GEHRUNG_OCCUPANCY_DURATIONS": {
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
+      "kind": "paper_route",
+      "lean_modules": [
+        "GeoLean.ComputationalGeoscience.Gehrung2017OccupancyDurations"
+      ],
+      "requires": [
+        "METHOD_GEHRUNG_OCCUPANCY_DURATIONS"
+      ]
+    },
     "ROUTE_GEOCHEMISTRY": {
       "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
@@ -3007,6 +3333,16 @@
       "requires": [
         "INPUT_DOMAIN_GEOMETRY",
         "INPUT_COMPOSITION"
+      ]
+    },
+    "ROUTE_GILGEL_ABAY_MORPHOMETRY": {
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
+      "kind": "paper_route",
+      "lean_modules": [
+        "GeoLean.Hydrology.GilgelAbayMorphometry"
+      ],
+      "requires": [
+        "METHOD_GILGEL_ABAY_MORPHOMETRY"
       ]
     },
     "ROUTE_HEATWAVE_SOFTWARE": {
@@ -3275,6 +3611,16 @@
         "INPUT_DOMAIN_GEOMETRY"
       ]
     },
+    "ROUTE_SUSILO2024_MICROTREMOR": {
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
+      "kind": "paper_route",
+      "lean_modules": [
+        "GeoLean.ComputationalGeoscience.Susilo2024Microtremor"
+      ],
+      "requires": [
+        "METHOD_SUSILO2024_MICROTREMOR"
+      ]
+    },
     "ROUTE_TRANSFORMED_DISCHARGE_EFFICIENCY": {
       "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
       "kind": "paper_route",
@@ -3328,6 +3674,27 @@
       ],
       "requires": [
         "METHOD_WEIGHTED_ARITHMETIC_WATER_QUALITY"
+      ]
+    },
+    "ROUTE_WFE_INDICATOR_ALGEBRA_AND_FOOTPRINT_AGGREGATION": {
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
+      "kind": "paper_route",
+      "lean_modules": [
+        "GeoLean.Hydrology.ElGafy2017NexusIndicators",
+        "GeoLean.Hydrology.ElGafy2017FootprintAccounting"
+      ],
+      "requires": [
+        "METHOD_EL_GAFY2017_INDICATOR_AND_FOOTPRINT_ALGEBRA"
+      ]
+    },
+    "ROUTE_YARRABUBBA_DISCORDANCE": {
+      "formalization_status": "SOURCE_ROUTE_REVIEW_REQUIRED",
+      "kind": "paper_route",
+      "lean_modules": [
+        "GeoLean.Geochronology.YarrabubbaDiscordance"
+      ],
+      "requires": [
+        "METHOD_YARRABUBBA_DISCORDANCE"
       ]
     }
   },
@@ -3400,7 +3767,11 @@
     "INPUT_REGIME_SCALE",
     "INPUT_OBSERVATION_OPERATOR",
     "INPUT_SAMPLING_DEPENDENCE",
-    "INPUT_BIOLOGICAL_MECHANISM"
+    "INPUT_BIOLOGICAL_MECHANISM",
+    "INPUT_NORMALIZATION_CONSTANTS",
+    "INPUT_INITIAL_CONTEXT_AND_WARMUP",
+    "INPUT_FORECAST_TIME_CONVENTION",
+    "INPUT_EVALUATION_PARTITION"
   ],
   "shared_conditional_proof_evidence": {
     "APPROX_ELASTIC_WAVES": [
@@ -3915,6 +4286,31 @@
         ]
       },
       {
+        "path_in_external_corpus": "proof_evidence/shared/simpson_error.json",
+        "sha256": "906a22b5f23ace369da04f333c720de3797ff6c0b88b03b999d38ef6467c22ee",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Numerics.SimpsonError.integral_simpsonLeftKernel",
+          "GeoLean.Numerics.SimpsonError.integral_simpsonRightKernel",
+          "GeoLean.Numerics.SimpsonError.simpson_sub_integral_eq_integral_kernels_mul",
+          "GeoLean.Numerics.SimpsonError.abs_simpson_sub_integral_le"
+        ]
+      },
+      {
+        "path_in_external_corpus": "proof_evidence/shared/composite_simpson_error.json",
+        "sha256": "9b056b4277eef922cd5a7c15ee9a867cb2633348683ba45d881b888b6a2a44ef",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Numerics.CompositeSimpsonError.abs_compositeSimpson_sub_integral_le",
+          "GeoLean.Numerics.CompositeSimpsonError.compositeSimpson_sub_integral_eq_sum",
+          "GeoLean.Numerics.CompositeSimpsonError.abs_compositeSimpson_sub_integral_le_terminal",
+          "GeoLean.Numerics.CompositeSimpsonError.abs_uniformCompositeSimpson_sub_integral_le",
+          "GeoLean.Numerics.CompositeSimpsonError.tendsto_abs_uniformCompositeSimpson_sub_integral",
+          "GeoLean.Numerics.CompositeSimpsonError.tendsto_uniformCompositeSimpson_sub_integral",
+          "GeoLean.Numerics.CompositeSimpsonError.tendsto_uniformCompositeSimpson"
+        ]
+      },
+      {
         "path_in_external_corpus": "proof_evidence/shared/composite_simpson_polynomial_error.json",
         "sha256": "e9f84bc8789ed0a2381ccde38a699f01b01cc7857dc9fb0e0f9eed43acb6a4fe",
         "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
@@ -3974,6 +4370,30 @@
           "GeoLean.Numerics.CompositeTrapezoidalConvergence.tendsto_uniformCompositeTrapezoid_quadratic",
           "GeoLean.Numerics.CompositeTrapezoidalConvergence.tendsto_abs_uniformCompositeTrapezoid_quadratic_error",
           "GeoLean.Numerics.CompositeTrapezoidalConvergence.tendsto_uniformCompositeTrapezoid_affine"
+        ]
+      },
+      {
+        "path_in_external_corpus": "proof_evidence/trapezoidal_registration_2026-12-11/shared/trapezoidal_error.json",
+        "sha256": "0591979f9e642702afd2a29f66b72a62e75a08e4503fac8ff7c0be87a4596481",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Numerics.TrapezoidalError.integral_trapezoidalKernel",
+          "GeoLean.Numerics.TrapezoidalError.trapezoid_sub_integral_eq_integral_kernel_mul",
+          "GeoLean.Numerics.TrapezoidalError.abs_trapezoid_sub_integral_le"
+        ]
+      },
+      {
+        "path_in_external_corpus": "proof_evidence/trapezoidal_registration_2026-12-11/shared/composite_trapezoidal_error.json",
+        "sha256": "0cbcd617108ca6ae21493423f0f00e4e56bae95d743997ea01267877ac3f83ee",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Numerics.CompositeTrapezoidalError.compositeTrapezoid_sub_integral_eq_sum",
+          "GeoLean.Numerics.CompositeTrapezoidalError.abs_compositeTrapezoid_sub_integral_le",
+          "GeoLean.Numerics.CompositeTrapezoidalError.abs_compositeTrapezoid_sub_integral_le_terminal",
+          "GeoLean.Numerics.CompositeTrapezoidalError.abs_uniformCompositeTrapezoid_sub_integral_le",
+          "GeoLean.Numerics.CompositeTrapezoidalError.tendsto_abs_uniformCompositeTrapezoid_sub_integral",
+          "GeoLean.Numerics.CompositeTrapezoidalError.tendsto_uniformCompositeTrapezoid_sub_integral",
+          "GeoLean.Numerics.CompositeTrapezoidalError.tendsto_uniformCompositeTrapezoid"
         ]
       }
     ],
@@ -4978,6 +5398,35 @@
         ]
       }
     ],
+    "BRIDGE_WEIGHTED_NEXUS_ALGEBRA": [
+      {
+        "path_in_external_corpus": "proof_evidence/shared/weighted_arithmetic_index.json",
+        "sha256": "bbcee9ed7529c8872f518d505a40345b297b9d53b2a94f04539f8b478db94fdb",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Statistics.WeightedArithmeticIndex.unitWeights_sum",
+          "GeoLean.Statistics.WeightedArithmeticIndex.printedSubindex_of_weights_sum_one",
+          "GeoLean.Statistics.WeightedArithmeticIndex.printedWqi_eq_card",
+          "GeoLean.Statistics.WeightedArithmeticIndex.printedWqi_normalized_weights",
+          "GeoLean.Statistics.WeightedArithmeticIndex.printedSubindex_mem_Icc",
+          "GeoLean.Statistics.WeightedArithmeticIndex.qualityRating_ideal",
+          "GeoLean.Statistics.WeightedArithmeticIndex.qualityRating_standard",
+          "GeoLean.Statistics.WeightedArithmeticIndex.qualityRating_zero_ideal",
+          "GeoLean.Statistics.WeightedArithmeticIndex.ph_qualityRating",
+          "GeoLean.Statistics.WeightedArithmeticIndex.qualityRating_strictMono"
+        ]
+      },
+      {
+        "path_in_external_corpus": "proof_evidence/shared/weighted_arithmetic_index_error.json",
+        "sha256": "0fd322da3395d3542a070999f9c4e449ab20a978b9e4ee117962ceb24f1e15d1",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Statistics.WeightedArithmeticIndexError.abs_qualityRating_sub_le",
+          "GeoLean.Statistics.WeightedArithmeticIndexError.abs_printedSubindex_sub_le",
+          "GeoLean.Statistics.WeightedArithmeticIndexError.abs_printedWqi_sub_le"
+        ]
+      }
+    ],
     "METHOD_ABSOLUTE_POWER_HYDROGRAPH_SCORE": [
       {
         "path_in_external_corpus": "proof_evidence/shared/hydrograph_score.json",
@@ -5344,6 +5793,33 @@
         "theorems": [
           "GeoLean.Numerics.GeometricSeriesRemainder.term_bound",
           "GeoLean.Numerics.GeometricSeriesRemainder.partial_sum_remainder"
+        ]
+      }
+    ],
+    "METHOD_GEV_CRPS_REFERENCE": [
+      {
+        "path_in_external_corpus": "proof_evidence/shared/gumbel_exponential_integral.json",
+        "sha256": "b1fb4382fb55dda3d5f712f82b2150fc5c2b320b5479c74ca9881386f8e5f9f9",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Statistics.GumbelExponentialIntegral.integrable_log_expMeasure",
+          "GeoLean.Statistics.GumbelExponentialIntegral.integral_log_expMeasure",
+          "GeoLean.Statistics.GumbelExponentialIntegral.integrable_log_mul_exp_expMeasure",
+          "GeoLean.Statistics.GumbelExponentialIntegral.integral_log_mul_exp_expMeasure",
+          "GeoLean.Statistics.GumbelExponentialIntegral.upper_log_expMeasure"
+        ]
+      },
+      {
+        "path_in_external_corpus": "proof_evidence/shared/gumbel_crps.json",
+        "sha256": "1861dc55f850a2e8d3c21b196dc7de746c7d4bb803b134787f9aec35508605af",
+        "status": "KERNEL_CHECKED_SHARED_CONDITIONAL_SUBCLAIM",
+        "theorems": [
+          "GeoLean.Statistics.GumbelCRPS.integrable_id_zero",
+          "GeoLean.Statistics.GumbelCRPS.first_moment_zero",
+          "GeoLean.Statistics.GumbelCRPS.lower_first_moment_at_coordinate_zero",
+          "GeoLean.Statistics.GumbelCRPS.cdf_weighted_first_moment_zero",
+          "GeoLean.Statistics.GumbelCRPS.left_cdf_weighted_first_moment_zero",
+          "GeoLean.Statistics.GumbelCRPS.score_at_coordinate_zero"
         ]
       }
     ],
@@ -5982,6 +6458,24 @@
     ]
   },
   "source_reviewed_eligible_workflow_routes": {
+    "AI284": {
+      "dependencies": [
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_BIOLOGICAL_MECHANISM",
+        "INPUT_REGIME_SCALE",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "INPUT_COMPOSITION",
+        "INPUT_COUPLING",
+        "INPUT_INITIAL_CONDITION",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "source_reviews/original_page/AI284_2026-12-11.normalized.json",
+      "routes": [
+        "ROUTE_PALEONTOLOGY",
+        "ROUTE_ECOLOGY"
+      ]
+    },
     "OA-GEO-W1018198118": {
       "dependencies": [
         "BALANCE_CLASSICAL_MASS",
@@ -6014,6 +6508,21 @@
       "review_path": "references/OA-GEO-W1084865476/original_workflow_review.json",
       "routes": [
         "ROUTE_QQE_WATER_SCARCITY"
+      ]
+    },
+    "OA-GEO-W1527223577": {
+      "dependencies": [
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_COMPOSITION",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_INITIAL_CONDITION",
+        "INPUT_COUPLING",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W1527223577/original_workflow_review.json",
+      "routes": [
+        "ROUTE_INVERSE_METHOD"
       ]
     },
     "OA-GEO-W1586733597": {
@@ -6103,6 +6612,28 @@
         "ROUTE_PAIRED_ERROR_NORM_AND_GAUSSIAN_SAMPLING"
       ]
     },
+    "OA-GEO-W2127403333": {
+      "dependencies": [
+        "BALANCE_ENERGY_ENTROPY",
+        "INPUT_COMPOSITION",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_INITIAL_CONDITION",
+        "INPUT_BOUNDARY_CONDITION",
+        "INPUT_COUPLING",
+        "INPUT_REGIME_SCALE",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_TIME_EVOLUTION",
+        "METHOD_FINITE_PAIRED_RMSE",
+        "METHOD_PAIRED_FORECAST_EFFICIENCY",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W2127403333/original_workflow_review.json",
+      "routes": [
+        "ROUTE_HYDROLOGY",
+        "ROUTE_MODEL_EVALUATION"
+      ]
+    },
     "OA-GEO-W2127901650": {
       "dependencies": [
         "BALANCE_CLASSICAL_MASS",
@@ -6160,6 +6691,26 @@
         "ROUTE_DAILY_TEMPERATURE_RANGE_BIAS_CORRECTION"
       ]
     },
+    "OA-GEO-W2133144388": {
+      "dependencies": [
+        "BALANCE_LINEAR_MOMENTUM",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_COMPOSITION",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_INITIAL_CONDITION",
+        "INPUT_COUPLING",
+        "INPUT_REGIME_SCALE",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_PAIRED_LEAST_SQUARES",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W2133144388/original_workflow_review.json",
+      "routes": [
+        "ROUTE_PLANETARY",
+        "ROUTE_INVERSE_METHOD"
+      ]
+    },
     "OA-GEO-W2138763184": {
       "dependencies": [
         "METHOD_HBV_DISTRIBUTED_CALIBRATION",
@@ -6175,6 +6726,23 @@
       "review_path": "references/OA-GEO-W2147746661/original_workflow_review.json",
       "routes": [
         "ROUTE_HYDROGRAPH_SCORE_SENSITIVITY"
+      ]
+    },
+    "OA-GEO-W2153985013": {
+      "dependencies": [
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_INITIAL_CONDITION",
+        "INPUT_BOUNDARY_CONDITION",
+        "INPUT_COUPLING",
+        "INPUT_REGIME_SCALE",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_TIME_EVOLUTION",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W2153985013/original_workflow_review.json",
+      "routes": [
+        "ROUTE_PLANETARY"
       ]
     },
     "OA-GEO-W2180039777": {
@@ -6228,7 +6796,9 @@
       ]
     },
     "OA-GEO-W2296277783": {
-      "dependencies": [],
+      "dependencies": [
+        "BRIDGE_LEFT_CENSORED_REAL_LAW"
+      ],
       "review_path": "references/OA-GEO-W2296277783/original_workflow_review.json",
       "routes": [
         "ROUTE_ENSEMBLE_FORECAST_POSTPROCESSING"
@@ -6253,11 +6823,72 @@
         "ROUTE_HYDROLOGY"
       ]
     },
+    "OA-GEO-W2424453843": {
+      "dependencies": [
+        "INPUT_COMPOSITION",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W2424453843/original_workflow_review.json",
+      "routes": [
+        "ROUTE_GEOCHEMISTRY",
+        "ROUTE_GEOLOGY"
+      ]
+    },
+    "OA-GEO-W2585039702": {
+      "dependencies": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_COMPOSITION",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_INITIAL_CONDITION",
+        "INPUT_COUPLING",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "source_reviews/OA-GEO-W2585039702.json",
+      "routes": [
+        "ROUTE_INVERSE_METHOD"
+      ]
+    },
     "OA-GEO-W2597689547": {
       "dependencies": [],
       "review_path": "references/OA-GEO-W2597689547/original_workflow_review.json",
       "routes": [
         "ROUTE_MULTIVARIATE_CLIMATE_QUANTILE_MAPPING"
+      ]
+    },
+    "OA-GEO-W2603766597": {
+      "dependencies": [
+        "INPUT_DOMAIN_GEOMETRY",
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_REGIME_SCALE",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W2603766597/original_workflow_review.json",
+      "routes": [
+        "ROUTE_WFE_INDICATOR_ALGEBRA_AND_FOOTPRINT_AGGREGATION"
+      ]
+    },
+    "OA-GEO-W2620757719": {
+      "dependencies": [
+        "INPUT_CONSTITUTIVE_LAW",
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_TIME_EVOLUTION",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W2620757719/original_workflow_review.json",
+      "routes": [
+        "ROUTE_GEHRUNG_OCCUPANCY_DURATIONS"
       ]
     },
     "OA-GEO-W2769752211": {
@@ -6326,6 +6957,31 @@
       "review_path": "references/OA-GEO-W2954648193/original_workflow_review.json",
       "routes": [
         "ROUTE_MODEL_EVALUATION"
+      ]
+    },
+    "OA-GEO-W3001225883": {
+      "dependencies": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W3001225883/original_workflow_review.json",
+      "routes": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_YARRABUBBA_DISCORDANCE"
+      ]
+    },
+    "OA-GEO-W3173464304": {
+      "dependencies": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W3173464304/original_workflow_review.json",
+      "routes": [
+        "ROUTE_GEOLOGY",
+        "ROUTE_GILGEL_ABAY_MORPHOMETRY"
       ]
     },
     "OA-GEO-W3176554301": {
@@ -6461,6 +7117,21 @@
         "ROUTE_GEOCHEMISTRY"
       ]
     },
+    "OA-GEO-W4399539013": {
+      "dependencies": [
+        "INPUT_OBSERVATION_OPERATOR",
+        "INPUT_REGIME_SCALE",
+        "INPUT_COUPLING",
+        "INPUT_SAMPLING_DEPENDENCE",
+        "METHOD_UNCERTAINTY_OBSERVATION"
+      ],
+      "review_path": "references/OA-GEO-W4399539013/original_workflow_review.json",
+      "routes": [
+        "ROUTE_SEISMIC",
+        "ROUTE_GEOLOGY",
+        "ROUTE_SUSILO2024_MICROTREMOR"
+      ]
+    },
     "OA-GEO-W4400193469": {
       "dependencies": [],
       "review_path": "references/OA-GEO-W4400193469/original_workflow_review.json",
@@ -6487,6 +7158,7 @@
   },
   "source_reviewed_workflow_exclusions": {
     "NBS-IUCN-STANDARD-2025": "references/NBS-IUCN-STANDARD-2025/proof_workflow_exclusion.json",
+    "OA-GEO-W1572665370": "references/OA-GEO-W1572665370/proof_workflow_exclusion.json",
     "OA-GEO-W3119249089": "references/OA-GEO-W3119249089/proof_workflow_exclusion.json",
     "OA-GEO-W978601029": "references/OA-GEO-W978601029/proof_workflow_exclusion.json",
     "SEQ-GC025-GEOSDATA": "references/SEQ-GC025-GEOSDATA/proof_workflow_exclusion.json"

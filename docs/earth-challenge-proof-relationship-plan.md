@@ -500,7 +500,7 @@ are separate graph edges when the scientific claim requires them.
 | Time-dependent field to numerical residual | Local field law plus dominated time derivative, exact box balance and numerical error estimates → bounded computed inventory residual | `TimeDependentBoxResidual` composes the proved field-to-inventory chain with the numerical error theorem | Supply paper-specific initial/boundary data and independently justified rate, flux and source tolerances; extend beyond fixed boxes. |
 | Finite-time inventory and numerical residual | Inventory-rate law over an oriented time interval → finite storage/integrated-flux/integrated-source balance and a computed residual bound | `TimeIntegratedInventoryBalance` proves the finite-time identity and its `TimeBoxLaw` form; `TimeIntegratedInventoryResidual` and `TimeIntegratedBoxResidual` bound the computed residual by storage, flux and source tolerances. `TrapezoidalPolynomialError` proves affine exactness, the signed quadratic error `c2 * (b-a)^3 / 6`, and its absolute bound over arbitrary oriented intervals. `CompositeTrapezoidalPolynomialError` sums these identities over uniform oriented meshes, proving signed error `N * c2 * h^3 / 6`, terminal error `c2 * (b-a) * h^2 / 6`, and both exact absolute-error forms. `CompositeTrapezoidalConvergence` proves quadratic error `c2 * (b-a)^3 / 6 * N^(-2)`, inverse-square signed and absolute error convergence, quadratic approximation convergence, and eventual affine convergence. `SimpsonPolynomialError` proves cubic exactness, the signed quartic error `c4 * (b-a)^5 / 120`, and its exact absolute value. `CompositeSimpsonPolynomialError` proves composite cubic exactness, signed error `N * c4 * h^5 / 120`, terminal error `c4 * (b-a) * h^4 / 120`, and both exact absolute-error forms. `CompositeSimpsonConvergence` additionally proves quartic error `c4 * (b-a)^5 / 120 * N^(-4)`, inverse-fourth-power signed and absolute error convergence, quartic approximation convergence, and eventual cubic convergence | Derive the three tolerances from the actual time integrator, quadrature and solver; extend to moving domains and weak solutions. These quadrature results are polynomial-specific, not general twice- or four-times-differentiable error or convergence theorems. |
 | Explicit-Euler local and accumulated error | Exact ODE plus trajectory-wise time/state Lipschitz bounds → local defect, finite-step global error and final-time convergence under explicit mesh hypotheses | The scalar and complete-real-normed-vector residual and accumulation modules prove defect identities, `L*h^2/2` local bounds and `(L*h^2/2) * ∑ (1+h*K)^i`; both convergence modules prove closed-form, exponential-in-time and fixed-horizon `O(h)` bounds for positive steps; both limit modules prove final-time error convergence for uniform meshes `h_N = T/N`, `N ≥ 1`, under mesh-uniform hypotheses. `VectorNonuniformExplicitEulerAccumulation` proves the propagated nonuniform-mesh defect sum and the fixed-horizon bound `(L/2)*H*T*exp(K*T)` for maximum step `H`; `VectorNonuniformExplicitEulerLimit` proves final-time error convergence for a mesh sequence when every finite-mesh hypothesis holds uniformly and the maximum steps tend to zero | Bind each paper's exact trajectory, integrability, constants and actual mesh sequence. These results do not assert unconditional stability or paper validation. |
-| Implicit-Euler residual and accumulated error | Exact ODE, trajectory-wise time/state Lipschitz bounds, small-step conditions and supplied implicit iterates → one-step residual/error bounds and equal-step or nonuniform-mesh finite error accumulation | `VectorImplicitEulerResidual` proves the exact backward-Euler residual/error decomposition, oriented-integral local defect, `L*h^2/2` local bound, `h*K` map-contraction bound, a posteriori distance to an explicitly assumed implicit fixed point, and one-step bounds retaining arbitrary residuals. `VectorImplicitEulerAccumulation` proves the equal-step global bound for exact initial data and a uniform residual bound `R`. `VectorNonuniformImplicitEulerAccumulation` proves the per-step residual contribution sum with propagated factors `1/(1-h_j*K)`, plus a common-denominator, maximum-step geometric-sum corollary. `VectorNonuniformImplicitEulerLowerBound` weakens the common-denominator premise to `0 < q ≤ 1-h_i*K`, allowing varying denominators in the same geometric-sum bound | Fixed-point existence, actual nonlinear-solver residuals, Newton convergence, adaptive step selection, a continuous-time or mesh limit and paper-specific solver correspondence remain open. Source regularity, integrability, Lipschitz constants, exact initial data and positive small-step denominators are explicit hypotheses; nonuniform corollaries additionally require their stated common-denominator or lower-denominator and maximum-step bounds. |
+| Implicit-Euler residual, accumulated error and uniform-mesh limit | Exact ODE, trajectory-wise time/state Lipschitz bounds, small-step conditions and supplied implicit iterates → one-step residual/error bounds, finite error accumulation and final-time convergence | `VectorImplicitEulerResidual` proves the exact backward-Euler residual/error decomposition, oriented-integral local defect, `L*h^2/2` local bound, `h*K` map-contraction bound, a posteriori distance to an explicitly assumed implicit fixed point, and one-step bounds retaining arbitrary residuals. `VectorImplicitEulerAccumulation` proves the equal-step global bound for exact initial data and a uniform residual bound `R`. `VectorNonuniformImplicitEulerAccumulation` proves the per-step residual contribution sum with propagated factors `1/(1-h_j*K)`; `VectorNonuniformImplicitEulerLowerBound` provides the varying-denominator corollary. `VectorImplicitEulerLimit` proves the exponential fixed-horizon envelope and final-time convergence for uniform meshes with exactly zero implicit residuals | Fixed-point existence, actual nonlinear-solver residuals and their limits, Newton convergence, adaptive step selection, nonuniform-mesh limits and paper-specific solver correspondence remain open. Source regularity, integrability, Lipschitz constants, exact initial data and positive small-step denominators are explicit hypotheses. |
 | Classical continuum limit | Quantum, relativity and Standard Model laws → coarse-grained matter and momentum balances where that deeper bridge is claimed | Two-state Schrödinger norm, 1+1 Lorentz interval and separate balance lemmas only | Define the adopted species, no-transmutation regime, frame and scale separation. Most paper routes start from an explicitly stated local conservation law instead of claiming a full Standard Model limit. Full Standard Model formalization is absent. |
 | Electromagnetism | Maxwell equations → charge continuity, quasistatic and potential-field limits | `MaxwellContinuumCharge` derives continuous 3-D local charge continuity and a fixed-box balance from differentiated Ampère–Maxwell, Gauss and mixed-derivative regularity; discrete charge-continuity and scoped magnetostatic/SimPEG results remain separate | Bind actual fields and derivative interchange; prove field-to-weak/discrete correspondence, boundary/interface laws, displacement-current error and conductivity/permeability assumptions. |
 | Thermodynamics | First and second laws → heat and entropy balance | `SpatialEntropyBalance` proves an exact fixed-box entropy ledger and inequality from a local balance with nonnegative production; two-compartment and coupled-energy subclaims remain separate | Bind actual entropy/energy fields, equation of state, heat capacity, Fourier/radiative closure, interfaces and phase change. |
@@ -1233,10 +1233,10 @@ It moves to `FULL_CERTIFICATE` only through SciCert's independent numerical,
 observational and acceptance gates. Missing data and discrepant source
 versions remain visible blockers.
 
-The current aggregate build, axiom, completion and diff-check logs are preserved
-outside Git under
+The last exported and verified aggregate build, axiom, completion and diff-check
+logs are preserved outside Git under
 `/Volumes/KINGSTON/earth_challenge_experiments/proof_evidence/aggregate_2026-12-10_crps_reconstruction/`.
-The latest build completed 8,321 jobs. Its audit contains 4,751 aggregate axiom
+That exported build completed 8,413 jobs. Its audit contains 5,000 aggregate axiom
 reports, all confined to `propext`, `Classical.choice` and `Quot.sound`, with no
 `sorryAx` report; this is a build-log report count, not a unique-declaration
 total. Separate direct inventories cover 30 wavelet, 43 CRPS-estimator, 49
@@ -1245,14 +1245,235 @@ CRPS-quantile/reference, 50 tied-quantile, one regular-tail, 23 Gaussian-mixture
 22 square-root-truncated-normal/shared, 40 generalized-Pareto/shared, 30
 Beta/shared, 12 forest-quantile/shared, five fair-CRPS, 48 rank-diagnostic/shared,
 36 Gamma/shared, 59 logistic/shared, 30 censored-Gamma/shared, 57 CSG-regression/
-shared and 97 overlapping CSG-preprocessing/figure public declarations. Package
-inventories overlap and must not be summed. The import checker covered 285
-registered receipts. The regenerated register has 44 source-reviewed eligible
+shared and 97 overlapping CSG-preprocessing/figure public declarations. Further
+overlapping inventories cover 14 Gumbel/shared, 33 B(h)/shared, 20 B(j), 60
+bounded-B(k), six Simpson and seven composite-Simpson declarations. Package
+inventories overlap and must not be summed. The import checker covered 313
+registered receipts. The regenerated register has 46 source-reviewed eligible
 workflows and still only two complete distinct paper families. Export verification
-passed all 285 receipt hashes, 277 current module hashes and 44 external evidence
-hashes with no stale-register mismatch. No full SciCert certificate has been
-issued. This is an implementation audit only; it does not discharge any
-source-specific scientific or validation obligation.
+covered all 313 receipt hashes, 303 current module hashes and 13,018 external
+evidence hashes with no stale-register mismatch. The final manifest hashes are
+recorded with the export result rather than embedded in this hashed document.
+The earlier 8,321-job, 285-receipt export is preserved separately in the
+`aggregate_2026-12-10_crps_reconstruction_historical_8321_jobs_285_receipts`
+directory. No full SciCert certificate has been issued. This is an implementation
+audit only; it does not discharge any source-specific scientific or validation
+obligation.
+
+A newer local candidate integrates QQE water-scarcity accounting, circular CRPS
+and nonzero-shape GEV receipts. Registration and import checking passed 301
+receipts with no missing imports; the register has 46 source-reviewed eligible
+workflows and still two complete distinct paper families. Its aggregate build
+completed 8,334 jobs, and its audit contains 4,795 reports using only the three
+permitted axioms with no `sorryAx`; completion and diff checks are empty. Direct
+inventories add 44 QQE/shared, 28 circular/shared, 32 nonzero-GEV/shared, 90
+unique Cannon declarations across overlapping package views, and 277 unique
+FUSE declarations across 342 package memberships. These counts are not additive.
+The exact candidate logs remain in `build/earth_challenge_*candidate.log`.
+The corpus subsequently became available again. Resumed register and import
+checks passed with 301 registered receipts and no missing imports. Earlier
+unmounted-corpus tracebacks remain preserved in
+`build/earth_challenge_*postcompaction_check.log`. Subsequent root integrations
+below do not increase the registered-receipt or complete-family counts.
+
+The preserved Gumbel CRPS and Taillardat Appendix B(h), B(j) and B(k)
+packages have now completed bounded source registration; B(i) remains
+conditional and unregistered. Trust-zero Lean rechecks exited successfully for
+all five packages. Independent module-scoped audits pass for Gumbel's 14
+declarations, B(h)'s 33 public declarations and B(j)'s 20 public declarations,
+including exact axiom inventories and forbidden-construct scans. B(j) passed
+all 16 quadrature cases. The B(h) registration binds the corrected
+conditional-law formula and three counterexample/refutation theorems to the
+publisher VOR, physical page 17 / printed page 2391; it never treats the
+literal publisher formula as valid. B(j) binds the nonnegative left-censored
+logistic law, retained zero atom and printed score on physical page 18 /
+printed page 2392. Gumbel registration covers only zero-shape Eq. (10), bound
+to Friederichs--Thorarinsdottir arXiv v3; the Wiley publisher-version
+comparison remains unresolved. These registrations are conditional subclaims,
+not complete-paper verification, numerical replay or certification.
+
+The B(i) independent audit covers 40 source declarations and 71 environment
+declarations. Its candidate preserves the printed formula conditionally on
+`AnalyticBridges a b`; the first moment, CDF-weighted first moment and positive-
+observation lower first moment remain explicit premises, with no inhabitant
+asserted. None of these conditional results increases the complete-family count.
+
+The shared `GeoLean.Numerics.FiniteSumError` module proves four vector-sum,
+real-sum, product and finite-dot-product perturbation bounds. Its product and
+dot-product bounds retain the quadratic cross-error term, and all local error
+envelopes are explicit hypotheses rather than inferred rounding guarantees.
+Independent audit passed with no mathematical or Lean defects, and the module is
+now admitted to the aggregate root. Its initial elaboration failure is preserved
+in `build/finite_sum_error_initial_failure.log`.
+
+`VectorImplicitEulerLimit` proves the fixed-horizon envelope
+`(L*T*h + 2*N*R) * exp(2*K*T)` and final-time convergence for supplied uniform
+backward-Euler iterates with exactly zero implicit residuals. Independent audit
+confirmed the small-step estimate, geometric sum and exact residual
+interpretation; the module is now admitted to the aggregate root.
+`VectorImplicitEulerResidualLimit` proves the same limit when the actual
+residuals satisfy `N * R_N → 0`. Its independent audit confirmed the envelope,
+squeeze argument and sole public declaration, and it is also root-integrated.
+Fixed-point existence, nonlinear-solver convergence and mechanisms producing the
+residual sequence remain open.
+
+`TrapezoidalError` proves the general oriented Peano-kernel remainder identity
+and the standard `M * (b-a)^3 / 12` one-panel bound. `CompositeTrapezoidalError`
+adds seven public theorems: exact panel-error decomposition, the composite
+`N*M*h^3/12` and terminal `M*(b-a)*h^2/12` bounds, the uniform-mesh estimate and
+all three refinement-limit forms. Independent audits passed for both modules,
+including all 12 public declarations across the pair, and both are admitted to
+the aggregate root. Both modules and their two new shared receipts are now
+registered on the existing `BRIDGE_FINITE_TIME_TO_NUMERICAL_RESIDUAL` node;
+register generation, `--check`, completion and diff checks pass, and import
+validation covers 303 receipts with no missing imports. No paper family was
+marked complete. Reversed-mesh and degenerate-interval convenience corollaries
+remain outside the composite module's scope.
+
+`SimpsonError` adds six public declarations: the two explicit Peano kernels,
+their oriented `/5760` half-panel integrals, the general fourth-derivative
+remainder identity and the standard `M * (b-a)^5 / 2880` bound. A separate
+independent audit passed fresh builds, exact signature and permitted-axiom
+checks, forbidden-construct scans and a nonzero-quartic non-vacuity witness;
+its initial audit-harness failure and corrected retry are preserved under
+`proof_evidence/simpson_error_independent_audit_2026-12-11/`.
+`CompositeSimpsonError` adds seven public theorems: exact panel-error
+decomposition, `N*M*h^5/2880` and terminal `M*(b-a)*h^4/2880` bounds, the
+uniform-mesh estimate and all three refinement-limit forms. Its independent
+audit passed, including exact-rational tightness checks for `N = 1, 2, 4, 8`.
+Both modules are root-integrated and registered on
+`BRIDGE_FINITE_TIME_TO_NUMERICAL_RESIDUAL`. Register generation, `--check`,
+completion and diff checks pass; import validation covers 306 receipts with no
+missing imports at that stage. The aggregate build with both modules completed
+8,413 jobs and its audit contains 5,000 reports using only the permitted axioms
+with no `sorryAx`. Source-specific rounding, stability and solver correspondence
+remain open, and no paper family was marked complete.
+
+The B(k) package covers 60 declarations across its law, dilogarithm and CRPS
+modules. A 3,211-job trust-zero build and genuinely independent audit passed,
+with all 60 signatures recovered and only the permitted axioms. The positive
+score identity, finite dilogarithm formula, squared-survival integrability and
+origin counterexample to the literal printed expression are proved, and the
+three modules are admitted to the aggregate root. A fresh original-source review
+resolved the published VOR and inspected Appendix B(k) on physical page 18 /
+printed page 2392. It confirmed the nonnegative law, zero atom, finite-part
+results and the source-origin counterexample: the printed expression at
+`a=0, b=1, y=0` is negative while the formal score is positive. Three portable
+module-scoped addenda now register exactly 20 declarations each. Their artifact
+validation passed, the literal printed formula is explicitly refuted, and
+register generation, `--check`, completion and diff checks pass with 309
+aggregate-checked receipts at that stage. `tailConstant`, the Basel/tail-limit
+bridge and a corrected closed form remain open and unassumed; this bounded
+registration is not a complete B(k) closed-form or paper-family result.
+
+An unregistered Mt. Simon candidate,
+`GeoLean.Geochemistry.MtSimonCarbonBudget`, states the radial four-pool carbon
+balance for a 10 m layer out to 10 km and composes injection and shut-in windows.
+Its explicit hypotheses include pool conservation, signed exchange, cylindrical
+face flux, inlet rate, advective export, dispersion and zero far-field gradient;
+tonnes per bulk cubic metre and years are documented in the module. Independent
+audit covered all 10 source-authored declarations with trust-zero and permitted-
+axiom checks. The module is now reachable from `GeoLean`. After the subsequent
+B(h), B(k), finite-sum, implicit-Euler, trapezoidal and composite-trapezoidal
+admissions, the current aggregate build completed 8,409 jobs and its audit
+contains 4,987 reports using only the three permitted axioms with no `sorryAx`.
+The proved result is a signed inventory/export
+identity, not a nonnegative-retention or zero-export claim. The initial
+elaboration failure was preserved as an explicitly reconstructed log in
+`build/mtsimon_carbon_budget_initial_failure_reconstructed.log`. No local
+Liu--Lu--Zhu--Xiao (2011) source-family route or original-page evidence was
+found, so source acceptance and registration remain open and the complete-family
+count is unchanged. A bounded source review preserved the article identity,
+abstract evidence and access attempts in
+`proof_evidence/mtsimon_carbon_budget_source_review_2026-12-11/`; it confirmed
+that the proved identity does not establish nonnegative retention, zero export
+or any paper-reported retention fraction.
+
+`Taillardat2016SquareRootPointMassLogisticTail` is now root-integrated and
+registered after an independent mathematical, source and axiom audit of all 36
+public declarations. It proves `tailConstant_eq`,
+`score_eq_correctedClosedForm`, the alternating-square Basel sum, softplus
+integrals and the required tail limits. The result is a corrected alternative
+closed form for nonnegative observations on the implemented real dilogarithm
+branch; the literal printed B(k) formula remains refuted, and no general complex
+`Li₂` bridge or complete-paper claim is made.
+
+`LogLogisticAnalyticBridges` is also root-integrated and registered after an
+independent audit of all 15 public declarations. It proves the B(i) first and
+CDF-weighted first moments using a quantile pushforward and beta-law moments,
+and reduces the positive-observation lower first moment to a beta CDF.
+`LogLogisticHypergeometricBridge` proves the incomplete-beta/hypergeometric
+identification and the positive-observation lower first moment. The independently
+audited `LogLogisticUnconditional` composition is now admitted: its three
+declarations construct the `AnalyticBridges` inhabitant and prove the literal
+printed B(i) reference formula for positive and nonnegative observations without
+weakening the source hypotheses. The zero-observation extension is proved, but
+no negative-observation extension or complete-paper result is claimed.
+
+`MorphometricRatios` and `GilgelAbayMorphometry` passed an independent audit of
+all 59 public declarations and are registered through a paper-specific route.
+The source module checks 19 printed scalars and proves that the source-defined
+texture and elongation values do not produce the printed 1.17 and 0.49. The
+separately named Nu=662 and 141-km alternatives are discrepancy-localizing facts,
+not silent repairs. DEM/GIS replay, summation indices, unit reconciliation and
+hydrologic validation remain open.
+
+`PercentageDiscordance` and `YarrabubbaDiscordance` are also admitted after an
+independent 26-declaration audit. The exact values for supplement rows
+14YB07-z1.1 and 14YB07-m3.2 are `30900/2539` and `-7000/757`, with proved signs;
+the other 61 rows are listed but not computed. Registration preserves all 16
+source-module declarations, including its four types. Geochronological reduction,
+uncertainty propagation, regression, iSALE, replay and validation remain open.
+
+The microtremor HVSR and Susilo packages are admitted after independent audit of
+69 explicit plus 30 generated declarations. Strict SESAME bounds, distinct
+printed/prose formulas and table defects remain explicit. The Gehrung occupancy
+package is admitted after a 59-declaration audit: all 16 printed Table 1 entries
+equal exact unrounded products, while seven noninteger B–D entries differ from
+literal full-product ceilings. Raw spectral processing, OctoMap semantics,
+aggregation, convergence, replay and observational validation remain open.
+
+The two El-Gafy modules are admitted through a dedicated water–food–energy route
+after an independent 40-declaration audit. They reuse the weighted-index modules
+without importing Patel-specific water-quality conclusions. Printed grouping,
+notation and unit discrepancies are preserved; raw inputs, external closures,
+normalization populations, uncertainty and replay remain open.
+
+Source screening resolved AI158 to DOI `10.1029/2025GL120746` and AI175 to
+DOI `10.1016/j.epsl.2024.119165`; the two records are distinct paper families.
+Their preserved reports under `proof_evidence/source_screening_2026-12-11/`
+record unavailable original article pages and no justified route or exclusion
+binding. Equations were not inferred from code, supplements or text leads.
+Original-page reviews subsequently bound the Profeta crustal-thickness, Yang
+logistic-subsidence and AI284 TRiPS workflows with their source discrepancies and
+replay holds. The seven-page Waterborne Viruses Pearls article
+`OA-GEO-W1572665370` is excluded by a source-backed review: it contains no
+standalone quantitative scientific workflow.
+
+The serialized registration stages cover 305 receipts after B(j), 306 after
+composite Simpson, 309 after bounded B(k), 312 after Gumbel, 313 after B(h),
+315 after the corrected B(k) tail and bounded B(i) analytic bridges, 316 after
+the B(i) hypergeometric bridge, 318 after Gilgel Abay, 320 after Yarrabubba, 322
+after microtremor, 324 after occupancy durations, 326 after water–food–energy,
+and 327 after the unconditional B(i) composition. Generation, deterministic
+`--check`, import, completion and diff checks pass with 327 receipts, 58
+source-reviewed eligible workflows and five source-reviewed ineligible sources.
+The aggregate build completes 8,429 jobs and its audit has 5,045 reports, no
+nonstandard axioms and no `sorryAx`. The verified 316-receipt checkpoint remains
+preserved at `proof_evidence/aggregate_2026-12-11_hypergeometric_bridge/` and does
+not cover these later admissions.
+
+The five-module Dst reconstruction and hybrid river-temperature packages passed
+their independent bounded audits and await registration-compatible addenda. The
+EDDA and Grad–Shafranov packages also passed; their prepared paper-specific
+routes and addenda await admission. The ionospheric-tomography Lean modules
+passed all 58 signature and axiom checks, but the independent audit rejected the
+original addendum for omitting four public simp theorems. That failed inventory
+remains visible and is being repaired without changing the proofs. The normalized
+cyclone-DGPI review remains visibly unbound pending its audit and a bounded
+diagnostic-index route. Every stage still reports exactly two complete distinct
+mathematical-theory paper families and no complete fundamental-to-paper proof.
+Conditional registrations do not change that count.
 
 The Kingston corpus retains the Knoben scope's aggregate log, theorem
 inventory and finite dependency-checker replay in
