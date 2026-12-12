@@ -121,6 +121,53 @@ theorem methane_oh_curvature_required {low high laboratory c : ℝ}
     13 / 120 ≤ c := by
   linarith [methane_oh_interpolation_gap at293 at298 at296]
 
+/-- Kubicki, Xiao and Lasaga (1993), p. 3852. Apply the two displayed
+definitions to the same partition-function ratio, with one common
+temperature-independent prefactor (including degeneracies) and an
+activation energy in kelvin. All reported K and k values permit independent
+rounding in their last digit. The small observed growth bounds E₀/k_B. -/
+theorem printed_silicon_rate_bound {k₃ k₅ K₃ K₅ A E : ℝ}
+    (low₃ : 7.75e-8 ≤ k₃) (high₅ : k₅ ≤ 6.85e-4)
+    (highK₃ : K₃ ≤ 7.85e-12) (lowK₅ : 4.05e-8 ≤ K₅)
+    (positive : 0 < K₃)
+    (first : k₃ = A*300*K₃*Real.exp (-E/300))
+    (second : k₅ = A*500*K₅*Real.exp (-E/500)) :
+    E < 21 := by
+  have growth : k₃ * (500*K₅) * Real.exp (E/750) = k₅ * (300*K₃) := by
+    rw [first,second]
+    calc
+      _ = A*300*K₃*(500*K₅)*(Real.exp (-E/300) * Real.exp (E/750)) := by ring
+      _ = _ := by
+        rw [← Real.exp_add, show -E/300 + E/750 = -E/500 by ring]
+        ring
+  by_contra! bad
+  have ratio : 1.028 ≤ Real.exp (E/750) := by linarith [Real.add_one_le_exp (E/750)]
+  have lower : 7.75e-8 * (500 * 4.05e-8) * 1.028 ≤ k₃ * (500*K₅) * Real.exp (E/750) := by
+    have : 0 ≤ k₃ := by linarith
+    have : 0 ≤ K₅ := by linarith
+    gcongr
+  have upper : k₅ * (300*K₃) ≤ 6.85e-4 * (300 * 7.85e-12) := by
+    apply le_trans (mul_le_mul_of_nonneg_right high₅ (by positivity : 0 ≤ 300*K₃))
+    gcongr
+  linarith
+
+/-- At 300 K, even a conservative 21 K upper bound on the reduced
+activation energy forces a very small frequency prefactor A in s⁻¹ K⁻¹.
+In particular this excludes k_B/h times a unit degeneracy ratio. -/
+theorem printed_silicon_prefactor_bound {k₃ K₃ A E : ℝ}
+    (upper : k₃ ≤ 7.85e-8) (lower : 7.75e-12 ≤ K₃) (small : E < 21)
+    (rate : k₃ = A*300*K₃*Real.exp (-E/300)) :
+    A < 37 := by
+  by_contra! bad
+  have factor : 0.93 ≤ Real.exp (-E/300) := by linarith [Real.add_one_le_exp (-E/300)]
+  have estimate : 37*300*7.75e-12*0.93 ≤ A*300*K₃*Real.exp (-E/300) := by
+    have : 0 ≤ A := by linarith
+    have : 0 ≤ K₃ := by linarith
+    gcongr
+  linarith
+
+#print axioms printed_silicon_rate_bound
+#print axioms printed_silicon_prefactor_bound
 #print axioms transition_rate_ratio_enclosure
 #print axioms methane_oh_interpolation_gap
 #print axioms methane_oh_curvature_required
