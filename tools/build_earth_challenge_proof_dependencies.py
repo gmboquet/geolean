@@ -119,11 +119,15 @@ NODES = {
         ['GeoLean.Numerics.TimeIntegratedInventoryResidual',
          'GeoLean.Numerics.TimeIntegratedBoxResidual',
          'GeoLean.Numerics.TrapezoidalPolynomialError',
+         'GeoLean.Numerics.TrapezoidalError',
          'GeoLean.Numerics.SimpsonPolynomialError',
+         'GeoLean.Numerics.SimpsonError',
+         'GeoLean.Numerics.CompositeSimpsonError',
          'GeoLean.Numerics.CompositeSimpsonPolynomialError',
          'GeoLean.Numerics.CompositeSimpsonConvergence',
          'GeoLean.Numerics.CompositeTrapezoidalPolynomialError',
-         'GeoLean.Numerics.CompositeTrapezoidalConvergence'],
+         'GeoLean.Numerics.CompositeTrapezoidalConvergence',
+         'GeoLean.Numerics.CompositeTrapezoidalError'],
         'SHARED_BRIDGE_PARTIAL'),
     'BRIDGE_COLUMN_DEPTH_AVERAGE': node('mathematical_bridge',
         ['INPUT_DOMAIN_GEOMETRY'],
@@ -647,14 +651,24 @@ NODES = {
     'METHOD_GEV_CRPS_REFERENCE': node('numerical_method',
         ['BRIDGE_GENERALIZED_EXTREME_VALUE_CRPS', 'METHOD_CONTINUOUS_RANKED_PROBABILITY_SCORE',
          'BRIDGE_REAL_LAW_QUANTILE'],
-        ['GeoLean.Statistics.ZamoNaveauGeneralizedExtremeValueReference'],
+        ['GeoLean.Statistics.ZamoNaveauGeneralizedExtremeValueReference',
+         'GeoLean.Statistics.GumbelExponentialIntegral',
+         'GeoLean.Statistics.GumbelCRPS',
+         'GeoLean.Statistics.ZamoNaveauGumbelReference'],
         'SHARED_BRIDGE_PARTIAL'),
     'BRIDGE_LOGISTIC_LAW': node('mathematical_bridge',
         ['METHOD_CONTINUOUS_RANKED_PROBABILITY_SCORE'],
         ['GeoLean.Statistics.LogisticLaw'], 'SHARED_BRIDGE_PARTIAL'),
     'METHOD_LOGISTIC_CRPS_REFERENCES': node('numerical_method',
         ['BRIDGE_LOGISTIC_LAW', 'BRIDGE_SCALAR_CRPS_SURVIVAL'],
-        ['GeoLean.Statistics.LogisticCRPS'], 'SHARED_BRIDGE_PARTIAL'),
+        ['GeoLean.Statistics.LogisticCRPS',
+         'GeoLean.Statistics.Taillardat2016PointMassLogisticCRPS',
+         'GeoLean.Statistics.TruncatedLogisticLaw',
+         'GeoLean.Statistics.TruncatedLogisticCRPS',
+         'GeoLean.Statistics.Taillardat2016TruncatedLogisticCRPS',
+         'GeoLean.Statistics.Taillardat2016SquareRootPointMassLogisticTail',
+         'GeoLean.Statistics.LogLogisticAnalyticBridges',
+         'GeoLean.Statistics.LogLogisticHypergeometricBridge'], 'SHARED_BRIDGE_PARTIAL'),
     'BRIDGE_CIRCULAR_ANGULAR_DISTANCE': node('mathematical_bridge',
         ['INPUT_DOMAIN_GEOMETRY', 'INPUT_REGIME_SCALE'],
         ['GeoLean.Statistics.CircularCRPS'], 'SHARED_BRIDGE_PARTIAL'),
@@ -724,6 +738,88 @@ NODES = {
     'METHOD_QQE_WATER_SCARCITY_CHECKS': node('numerical_method',
         ['BRIDGE_QQE_ACCOUNTING_ALGEBRA', 'INPUT_OBSERVATION_OPERATOR'],
         ['GeoLean.Hydrology.Liu2016WaterScarcity'], 'SHARED_BRIDGE_PARTIAL'),
+    'BRIDGE_MORPHOMETRIC_RATIOS': node('mathematical_bridge',
+        ['INPUT_DOMAIN_GEOMETRY', 'INPUT_REGIME_SCALE'],
+        ['GeoLean.Hydrology.MorphometricRatios'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_GILGEL_ABAY_MORPHOMETRY': node('numerical_method',
+        ['BRIDGE_MORPHOMETRIC_RATIOS', 'INPUT_OBSERVATION_OPERATOR',
+         'INPUT_SAMPLING_DEPENDENCE', 'METHOD_UNCERTAINTY_OBSERVATION'],
+        ['GeoLean.Hydrology.GilgelAbayMorphometry'], 'SHARED_BRIDGE_PARTIAL'),
+    'BRIDGE_PERCENTAGE_DISCORDANCE': node('mathematical_bridge',
+        ['INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE'],
+        ['GeoLean.Geochronology.PercentageDiscordance'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_YARRABUBBA_DISCORDANCE': node('numerical_method',
+        ['BRIDGE_PERCENTAGE_DISCORDANCE', 'INPUT_OBSERVATION_OPERATOR',
+         'INPUT_SAMPLING_DEPENDENCE', 'METHOD_UNCERTAINTY_OBSERVATION'],
+        ['GeoLean.Geochronology.YarrabubbaDiscordance'], 'SHARED_BRIDGE_PARTIAL'),
+    'BRIDGE_MICROTREMOR_HVSR': node('mathematical_bridge',
+        ['INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE',
+         'METHOD_UNCERTAINTY_OBSERVATION'],
+        ['GeoLean.ComputationalGeoscience.MicrotremorHVSR'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_SUSILO2024_MICROTREMOR': node('numerical_method',
+        ['BRIDGE_MICROTREMOR_HVSR', 'INPUT_OBSERVATION_OPERATOR',
+         'INPUT_REGIME_SCALE'],
+        ['GeoLean.ComputationalGeoscience.Susilo2024Microtremor'], 'SHARED_BRIDGE_PARTIAL'),
+    'BRIDGE_OCCUPANCY_DURATIONS': node('mathematical_bridge', [],
+        ['GeoLean.ComputationalGeoscience.OccupancyDurations'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_GEHRUNG_OCCUPANCY_DURATIONS': node('numerical_method',
+        ['BRIDGE_OCCUPANCY_DURATIONS', 'INPUT_CONSTITUTIVE_LAW',
+         'INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE',
+         'INPUT_SAMPLING_DEPENDENCE'],
+        ['GeoLean.ComputationalGeoscience.Gehrung2017OccupancyDurations'], 'SHARED_BRIDGE_PARTIAL'),
+    'BRIDGE_WEIGHTED_NEXUS_ALGEBRA': node('mathematical_bridge',
+        ['INPUT_REGIME_SCALE', 'INPUT_OBSERVATION_OPERATOR',
+         'INPUT_SAMPLING_DEPENDENCE'],
+        ['GeoLean.Statistics.WeightedArithmeticIndex',
+         'GeoLean.Statistics.WeightedArithmeticIndexError'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_EL_GAFY2017_INDICATOR_AND_FOOTPRINT_ALGEBRA': node('numerical_method',
+        ['BRIDGE_WEIGHTED_NEXUS_ALGEBRA', 'INPUT_DOMAIN_GEOMETRY',
+         'INPUT_CONSTITUTIVE_LAW', 'METHOD_UNCERTAINTY_OBSERVATION'],
+        ['GeoLean.Hydrology.ElGafy2017NexusIndicators',
+         'GeoLean.Hydrology.ElGafy2017FootprintAccounting'], 'SHARED_BRIDGE_PARTIAL'),
+    'BRIDGE_FINITE_FOURIER_2D': node('mathematical_bridge',
+        ['INPUT_REGIME_SCALE'], ['GeoLean.Numerics.FiniteFourier2D'],
+        'SHARED_BRIDGE_PARTIAL'),
+    'BRIDGE_AVAILABLE_STATION_COMPOSITION': node('mathematical_bridge',
+        ['INPUT_OBSERVATION_OPERATOR', 'INPUT_COUPLING', 'INPUT_REGIME_SCALE'],
+        ['GeoLean.Geophysics.AvailableStationComposition'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_ANNUAL_ABSOLUTE_INDEX_AGGREGATION': node('numerical_method',
+        ['INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE',
+         'METHOD_UNCERTAINTY_OBSERVATION']),
+    'METHOD_KARINEN_MURSULA_2005_FOURIER': node('numerical_method',
+        ['BRIDGE_FINITE_FOURIER_2D', 'INPUT_OBSERVATION_OPERATOR',
+         'INPUT_REGIME_SCALE'],
+        ['GeoLean.Geophysics.KarinenMursula2005Fourier'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_KARINEN_MURSULA_2005_STATION_COMPOSITION': node('numerical_method',
+        ['BRIDGE_AVAILABLE_STATION_COMPOSITION', 'INPUT_OBSERVATION_OPERATOR',
+         'INPUT_COUPLING', 'INPUT_REGIME_SCALE', 'METHOD_UNCERTAINTY_OBSERVATION'],
+        ['GeoLean.Geophysics.KarinenMursula2005StationComposition'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_KARINEN_MURSULA_2005_AP_LAWS': node('numerical_method',
+        ['METHOD_ANNUAL_ABSOLUTE_INDEX_AGGREGATION', 'INPUT_OBSERVATION_OPERATOR',
+         'INPUT_REGIME_SCALE', 'METHOD_UNCERTAINTY_OBSERVATION'],
+        ['GeoLean.Geophysics.KarinenMursula2005ApLaws'], 'SHARED_BRIDGE_PARTIAL'),
+    'BRIDGE_ELMAN_RECURRENT_FORECAST': node('mathematical_bridge', [],
+        ['GeoLean.Numerics.ElmanForecast'], 'SHARED_BRIDGE_PARTIAL'),
+    'INPUT_NORMALIZATION_CONSTANTS': node('paper_assumption'),
+    'INPUT_INITIAL_CONTEXT_AND_WARMUP': node('paper_assumption'),
+    'INPUT_FORECAST_TIME_CONVENTION': node('paper_assumption'),
+    'INPUT_EVALUATION_PARTITION': node('paper_assumption'),
+    'METHOD_TRAINING_TARGET_NORMALIZATION': node('numerical_method', [],
+        ['GeoLean.Geophysics.Pallocchia2006EDDA'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_ERROR_SIGN_CONVENTION': node('numerical_method', [],
+        ['GeoLean.Geophysics.Pallocchia2006EDDA'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_VARIANCE_CONVENTION': node('numerical_method', [],
+        ['GeoLean.Geophysics.Pallocchia2006EDDA'], 'SHARED_BRIDGE_PARTIAL'),
+    'METHOD_OPTIMIZATION_REPRODUCIBILITY': node('numerical_method',
+        ['METHOD_TRAINING_TARGET_NORMALIZATION']),
+    'METHOD_NETWORK_RECURRENCE': node('numerical_method',
+        ['BRIDGE_ELMAN_RECURRENT_FORECAST', 'INPUT_OBSERVATION_OPERATOR',
+         'INPUT_NORMALIZATION_CONSTANTS', 'INPUT_INITIAL_CONTEXT_AND_WARMUP',
+         'INPUT_FORECAST_TIME_CONVENTION', 'INPUT_EVALUATION_PARTITION',
+         'INPUT_REGIME_SCALE', 'METHOD_TRAINING_TARGET_NORMALIZATION',
+         'METHOD_ERROR_SIGN_CONVENTION', 'METHOD_VARIANCE_CONVENTION',
+         'METHOD_OPTIMIZATION_REPRODUCIBILITY'],
+        ['GeoLean.Geophysics.Pallocchia2006EDDA'], 'SHARED_BRIDGE_PARTIAL'),
     'BRIDGE_CUMULATIVE_DELAY_ROUTING': node('mathematical_bridge',
         ['INPUT_INITIAL_CONDITION', 'INPUT_BOUNDARY_CONDITION', 'INPUT_REGIME_SCALE'],
         ['GeoLean.Dynamics.CausalDiscreteConvolution', 'GeoLean.Dynamics.CumulativeDelayRouting'],
@@ -835,6 +931,22 @@ NODES = {
          'INPUT_REGIME_SCALE']),
     'ROUTE_GEOLOGY': node('paper_route',
         ['INPUT_DOMAIN_GEOMETRY', 'INPUT_COMPOSITION']),
+    'ROUTE_GILGEL_ABAY_MORPHOMETRY': node('paper_route',
+        ['METHOD_GILGEL_ABAY_MORPHOMETRY'],
+        ['GeoLean.Hydrology.GilgelAbayMorphometry']),
+    'ROUTE_YARRABUBBA_DISCORDANCE': node('paper_route',
+        ['METHOD_YARRABUBBA_DISCORDANCE'],
+        ['GeoLean.Geochronology.YarrabubbaDiscordance']),
+    'ROUTE_SUSILO2024_MICROTREMOR': node('paper_route',
+        ['METHOD_SUSILO2024_MICROTREMOR'],
+        ['GeoLean.ComputationalGeoscience.Susilo2024Microtremor']),
+    'ROUTE_GEHRUNG_OCCUPANCY_DURATIONS': node('paper_route',
+        ['METHOD_GEHRUNG_OCCUPANCY_DURATIONS'],
+        ['GeoLean.ComputationalGeoscience.Gehrung2017OccupancyDurations']),
+    'ROUTE_WFE_INDICATOR_ALGEBRA_AND_FOOTPRINT_AGGREGATION': node('paper_route',
+        ['METHOD_EL_GAFY2017_INDICATOR_AND_FOOTPRINT_ALGEBRA'],
+        ['GeoLean.Hydrology.ElGafy2017NexusIndicators',
+         'GeoLean.Hydrology.ElGafy2017FootprintAccounting']),
     'ROUTE_PLANETARY': node('paper_route',
         ['INPUT_DOMAIN_GEOMETRY', 'INPUT_COMPOSITION']),
     'ROUTE_OUTGASSING_RECOIL_INFERENCE': node('paper_route',
@@ -1002,7 +1114,7 @@ OPEN_OBLIGATIONS = {
     'BRIDGE_EXACT_BALANCE_TO_NUMERICAL_RESIDUAL': 'Derive paper-specific storage, flux and source error budgets from the adopted discretization and solver.',
     'BRIDGE_TIME_FIELD_TO_NUMERICAL_RESIDUAL': 'Bind a source-specific field law and prove numerical rate, flux and source error bounds for the actual solver.',
     'BRIDGE_FINITE_TIME_INVENTORY': 'Bind finite-time integrability and derivative witnesses for source-specific moving domains, weak solutions and interfaces.',
-    'BRIDGE_FINITE_TIME_TO_NUMERICAL_RESIDUAL': 'Derive the three finite-time storage, integrated-flux and integrated-source tolerances for the actual time integrator, quadrature and solver.',
+    'BRIDGE_FINITE_TIME_TO_NUMERICAL_RESIDUAL': 'General one-panel and composite trapezoidal second-derivative bounds and uniform-refinement limits, plus general one-panel and composite Simpson fourth-derivative identities, bounds and uniform-refinement limits, are proved under explicit derivative, integrability, mesh and envelope hypotheses. Bind those hypotheses and derive the three finite-time storage, integrated-flux and integrated-source tolerances for the actual time integrator, quadrature and solver; source-specific rounding, stability and solver correspondence remain open.',
     'BRIDGE_COLUMN_DEPTH_AVERAGE': 'Bind the wet column, profile and quadrature to the source. Derive error estimates for the actual discrete depth-average operator.',
     'BALANCE_CLASSICAL_MASS': 'Bind a typed density, flux, source and geometry; distinguish steady, transient, weak and moving-domain regimes.',
     'BALANCE_TIME_DEPENDENT_MASS_INVENTORY': 'Bind source-specific density, velocity, mass source and dominated regularity; extend to moving domains and interfaces.',
@@ -1140,9 +1252,9 @@ OPEN_OBLIGATIONS = {
     'METHOD_PRECIPITATION_CSGD_REGRESSION': 'Eqs. (11)–(15) give positive latent gamma parameters and compose with Eq. (10) for nonnegative observations, given positive climatology denominators, admissible predictors and published coefficient bounds. Recover the original fit, fixed climatological shift, dry-cell pooling, monthly leave-one-year-out masks, fitted parameters and verification results.',
     'METHOD_PRECIPITATION_CSGD_PREPROCESSED_SCORE': 'The already supplied positive ranks and admissible upper fit yield nonnegative adjusted precipitation. With admissible original predictors and regression parameters the composed score is Eq. (10). Fitting the ranks and coefficients and validating the numerical evaluation remain open.',
     'METHOD_PRECIPITATION_CSGD_FIGURE_CONFIGURATION': 'The zeros for coefficients 3, 4 and 8 printed on pp. 4585–4586 remove the forecast mean from the fitted law when water is fixed. Figure 5 and the Figure 6 experiment describe varying that mean alone. The untransformed five-member values on p. 4585 use the distinct-pair divisor 20. Eq. (6) gives 3.2 and 1.84 with divisor 25. Recover the original coefficients and confirm the dispersion convention before replay.',
-    'METHOD_GEV_CRPS_REFERENCE': 'Derive finite-score and support conditions for each extreme-value shape, including the zero-shape exponential-integral formula and the incomplete gamma expression. Check the cited journal equations and numerical regimes.',
+    'METHOD_GEV_CRPS_REFERENCE': 'The zero-shape Gumbel exponential-integral formula is proved for every real location and observation and positive scale, bound to Friederichs–Thorarinsdottir arXiv v3 Eq. (10). The nonzero-shape incomplete-gamma expression, support boundaries and finite-score conditions remain open. Resolve the cited Wiley publisher-version comparison and check numerical regimes and finite-precision evaluation before replay.',
     'BRIDGE_LOGISTIC_LAW': 'Bind a real location, positive scale and whole-real support. The sigmoid CDF has an atomless normalized density, first moment equal to the location, and softplus half-line moments. Location, scale and observation share units; the standardized coordinate is dimensionless.',
-    'METHOD_LOGISTIC_CRPS_REFERENCES': 'Taillardat Appendix B(g) is proved from the two squared-CDF tails for every real observation and positive scale. Appendix B(h–k) still requires separate truncated, transformed and mixed-atom laws; fitted inputs, hypergeometric or dilogarithm terms, numerical enclosures and replay remain open.',
+    'METHOD_LOGISTIC_CRPS_REFERENCES': 'Taillardat Appendix B(g) is proved from the two squared-CDF tails for every real observation and positive scale. Appendix B(j) is proved for the zero-censored logistic law with its retained zero atom and nonnegative observations. Appendix B(h) has a proved corrected conditional-law formula and counterexamples refuting the literal print. B(k) now has a registered corrected alternative tail evaluation and closed form for nonnegative observations; the literal printed formula remains refuted. B(i) has registered complete first and CDF-weighted first moments, a lower-first-moment beta-CDF reduction, and an independently audited incomplete-beta/hypergeometric identification yielding the positive lower first moment. Its AnalyticBridges inhabitant remains open pending a separately audited composition, so the printed formula remains conditional. Fitted inputs, numerical enclosures and replay remain open.',
     'BRIDGE_CIRCULAR_ANGULAR_DISTANCE': 'Directions use radians on AddCircle (2*pi), with wrapped metric in [0,pi]. The deterministic and independent-pair energy algebra is proved; general Fourier propriety and von Mises evaluation remain open.',
     'METHOD_CIRCULAR_CONTINUOUS_RANKED_PROBABILITY_SCORE': 'Grimit et al. Eqs. (7)–(8), reached from Taillardat Appendix B(m), use the angular energy score and all ordered ensemble pairs. Bind a nonempty ensemble and the original forecast and observation arrays before replay.',
     'BRIDGE_CIRCULAR_UNIFORM_HAAR_SCORE': 'The normalized circular Haar law has observation and independent-pair angular expectations pi/2 and exact score pi/4. This uniform result does not prove general propriety or a von Mises closed form.',
@@ -1166,6 +1278,28 @@ OPEN_OBLIGATIONS = {
     'BRIDGE_TWO_LAYER_SOIL_WATER_BALANCE': 'The local and integrated pre-routing ledger are proved. Bind areal inventory units and internal transfers to the physical catchment. Routed outlet budgets additionally need initial routing storage and the mass left in the routing tail.',
     'BRIDGE_QQE_ACCOUNTING_ALGEBRA': 'Liu et al. Eqs. (2)–(6) give denominator-guarded quantity and quality ratios, fractional-percentage Tennant accounting and unit-coherent grey-water dilution. Eq. (5) needs Pij/100 and Eq. (6) needs an explicit factor 1000 in the printed kg/yr, mg/L to m3/yr units. APEX, raw arrays and rounded case-study replay remain unbound.',
     'METHOD_QQE_WATER_SCARCITY_CHECKS': 'The source module checks exact synthetic arithmetic for Table 1 Good-habitat percentages and Eqs. (2), (3), (5) and (6). These are not the reported Huangqihai values. Recover APEX code/version, calibration, raw monthly flows, withdrawals, loads and sector tables before execution or observational validation.',
+    'BRIDGE_MORPHOMETRIC_RATIOS': 'Positive-area, perimeter and length ratios, rescaling and half-up display intervals are proved for bounded morphometric algebra. Bind coherent physical units and actual indexed stream data before using these identities as a DEM/GIS derivation.',
+    'METHOD_GILGEL_ABAY_MORPHOMETRY': 'Nineteen printed scalars from Gilgel Abay Tables 1–2 are checked. The source-defined texture N1/P and elongation with Lb=93 are proved inconsistent with the printed 1.17 and 0.49; separately named Nu=662 and 141-km alternatives are not substitutions. DEM/GIS replay, summation indices, unit reconciliation and hydrologic validation remain open.',
+    'BRIDGE_PERCENTAGE_DISCORDANCE': 'Signed percentage discordance is proved under explicit same-row, common-unit and nonzero-207Pb*/206Pb*-date premises, including equivalent, cleared, sign and Ma-rescaling forms. These scalar identities do not derive geochronology or uncertainty propagation.',
+    'METHOD_YARRABUBBA_DISCORDANCE': 'The two supplement rows 14YB07-z1.1 and 14YB07-m3.2 have exact rational discordance values 30900/2539 and -7000/757 with proved signs; the other 61 rows are listed but not computed. Geochronological reduction, regression, uncertainty, iSALE, replay and observational validation remain open.',
+    'BRIDGE_MICROTREMOR_HVSR': 'Bounded scalar HVSR, period, window-count, SESAME and vulnerability formulas are proved with strict thresholds and distinct printed/prose readings. Raw miniSEED records, spectral processing, peak picking, interpolation, source notation discrepancies and observational validation remain open.',
+    'METHOD_SUSILO2024_MICROTREMOR': 'Ten printed Table 1 stations have exact period and prose/table-A0 vulnerability checks; selected Table 2 and crack-site discrepancies are preserved. Raw spectra, processing controls, classification closure, interpolation, uncertainty and independent validation remain open.',
+    'BRIDGE_OCCUPANCY_DURATIONS': 'Exact occupancy-duration equations, sign domains and rounding bounds are proved. External OctoMap/global-volume semantics, l_free sign conventions, per-scan aggregation and convergence remain source-anchored open dependencies.',
+    'METHOD_GEHRUNG_OCCUPANCY_DURATIONS': 'All 16 printed Table 1 entries equal exact unrounded products; seven noninteger B–D entries differ from literal full-product ceilings. Two-pass scanning, raycasting, labeling, replay and observational validation remain open.',
+    'BRIDGE_WEIGHTED_NEXUS_ALGEBRA': 'Reusable normalized-score weighted means, weight-sum-one reduction, [0,1] bounds and uniform error preservation are proved. Patel-specific ratings and outer sums are excluded; bind actual indicator populations, weights and units.',
+    'METHOD_EL_GAFY2017_INDICATOR_AND_FOOTPRINT_ALGEBRA': 'Bounded Eqs. (1)–(12), (15) and (16) algebra is proved with explicit denominator, finite-set and unit premises. Printed grouping, notation and unit discrepancies remain unrepaired; raw CAPMAS/EAS/WMRI inputs, external energy closures, normalization populations, uncertainty and replay remain open.',
+    'BRIDGE_FINITE_FOURIER_2D': 'The full finite transform has an inverse with explicit normalization. Bind both sample axes, phase signs, normalization and the error from truncating modes on the actual data.',
+    'BRIDGE_AVAILABLE_STATION_COMPOSITION': 'Bind a nonempty station roster at each time, nonzero latitude cosines and aligned disturbances. Bound errors due to missing stations and normalization.',
+    'METHOD_ANNUAL_ABSOLUTE_INDEX_AGGREGATION': 'Recover year boundaries, the hourly observation mask and gap weights. Compute absolute values before averaging and verify which hours enter each annual estimate.',
+    'METHOD_KARINEN_MURSULA_2005_FOURIER': 'Resolve the printed transform normalization and selection of the 7 by 7 modes. Check the reconstructed quiet variation against the original 12 by 24 grid.',
+    'METHOD_KARINEN_MURSULA_2005_STATION_COMPOSITION': 'Recover station baselines, quiet variation, time alignment and latitude corrections. Test the two averaging orders against source Dst records with changing station availability.',
+    'METHOD_KARINEN_MURSULA_2005_AP_LAWS': 'The two rounded laws use annual mean absolute Dst in nT. Recover annual Dst and Ap observations, reproduce each period fit and bound prediction uncertainty.',
+    'BRIDGE_ELMAN_RECURRENT_FORECAST': 'Bind state dimensions, inputs, divisors, activation, weights and initial context. Bound numerical error through the recurrent horizon.',
+    'METHOD_TRAINING_TARGET_NORMALIZATION': 'Resolve whether the EDDA training objective uses physical Dst or targets normalized by Nr4. Check both interpretations against recorded losses.',
+    'METHOD_ERROR_SIGN_CONVENTION': 'The printed percentage error divides by a signed bin centre. Recover the reporting convention for negative and zero centres and reproduce the published bin scores.',
+    'METHOD_VARIANCE_CONVENTION': 'Identify the event windows, observations and variance divisor. Verify the positive variance premise and replay normalized mean square error per event.',
+    'METHOD_OPTIMIZATION_REPRODUCIBILITY': 'Recover the training inputs, parameter initialization, optimization sequence and stopping rule. Compare the resulting weights with the published rounded matrix.',
+    'METHOD_NETWORK_RECURRENCE': 'Reconstruct hourly inputs and context through gaps. Check each one-hour forecast against an independent run and score only the declared evaluation windows.',
     'BRIDGE_CUMULATIVE_DELAY_ROUTING': 'Successive cumulative fractions give a causal convolution and queue recurrence with exact outlet plus pending mass. Bind the time convention, prehistory or empty initial queue, and any supplied CDF error and cutoff bounds.',
     'METHOD_FUSE_GAMMA_ROUTING': 'Clark Eqs. (13a)–(13b) give the rate as shape over mean delay. A daily routing ledger covers the printed shape 3 and separately models the public NCAR shape 2.5 with cutoff normalization. Bind each original executable, exact initial and final queue, routing parameters and numerical CDF errors.',
     'METHOD_FUSE_TOPOGRAPHIC_RUNOFF': 'The printed shifted gamma terrain law, power mean, and TOPMODEL surface runoff and baseflow are checked under their positive-storage and moment conditions. The infinite moment requires terrain scale smaller than the baseflow exponent. Table bounds admit divergence. The public finite midpoint cutoff uses a separate approximate normalizer. Bind study topology, terrain units, accepted parameter draws, closure version and floating-point error.',
@@ -1186,7 +1320,16 @@ OPEN_OBLIGATIONS = {
     'BRIDGE_EVENT_PREFIX_CUMULATIVE': 'Bind sampling intervals and anomaly units and determine whether the source reports a terminal sum or a maximum of running sums. The equality criterion requires nonnegative suffix sums after every nonempty prefix.',
 }
 
-for name, obligation in OPEN_OBLIGATIONS.items():
+# The forecast inputs are paper-specific assumptions. Keep them separate from
+# the shared methods whose open obligations are required by validate_graph.
+FORECAST_INPUT_OBLIGATIONS = {
+    'INPUT_NORMALIZATION_CONSTANTS': 'Bind nonzero divisors and target scale to the units, hourly averaging and transformations used to train the network.',
+    'INPUT_INITIAL_CONTEXT_AND_WARMUP': 'Supply the initial hidden state, warm-up interval, reset times and missing-input policy for each evaluated sequence.',
+    'INPUT_FORECAST_TIME_CONVENTION': 'Align each input hour with its one-hour-ahead target and establish the measurement availability cutoff.',
+    'INPUT_EVALUATION_PARTITION': 'Provide the training, validation and evaluation intervals. Check for overlap, repeated events and leakage through preprocessing.',
+}
+
+for name, obligation in (OPEN_OBLIGATIONS | FORECAST_INPUT_OBLIGATIONS).items():
     NODES[name]['open_obligation'] = obligation
 
 SUBFIELDS = {
@@ -1354,7 +1497,7 @@ SOURCE_REVIEWED_WORKFLOWS = {
     'OA-GEO-W2296277783': {
         'review_path': 'references/OA-GEO-W2296277783/original_workflow_review.json',
         'routes': ['ROUTE_ENSEMBLE_FORECAST_POSTPROCESSING'],
-        'dependencies': [],
+        'dependencies': ['BRIDGE_LEFT_CENSORED_REAL_LAW'],
     },
     'OA-GEO-W1907702319': {
         'review_path': 'references/OA-GEO-W1907702319/original_workflow_review_with_gev_return_levels.json',
@@ -1617,6 +1760,108 @@ SOURCE_REVIEWED_WORKFLOWS = {
             'BRIDGE_AUTOREGRESSIVE_COVARIANCE', 'BRIDGE_EMPIRICAL_QUANTILE',
             'METHOD_UNCERTAINTY_OBSERVATION'],
     },
+    'OA-GEO-W3173464304': {
+        'review_path': 'references/OA-GEO-W3173464304/original_workflow_review.json',
+        'routes': ['ROUTE_GEOLOGY', 'ROUTE_GILGEL_ABAY_MORPHOMETRY'],
+        'dependencies': [
+            'INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE',
+            'INPUT_SAMPLING_DEPENDENCE', 'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W2153985013': {
+        'review_path': 'references/OA-GEO-W2153985013/original_workflow_review.json',
+        'routes': ['ROUTE_PLANETARY'],
+        'dependencies': [
+            'INPUT_CONSTITUTIVE_LAW', 'INPUT_INITIAL_CONDITION',
+            'INPUT_BOUNDARY_CONDITION', 'INPUT_COUPLING', 'INPUT_REGIME_SCALE',
+            'INPUT_OBSERVATION_OPERATOR', 'INPUT_SAMPLING_DEPENDENCE',
+            'METHOD_TIME_EVOLUTION', 'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W3001225883': {
+        'review_path': 'references/OA-GEO-W3001225883/original_workflow_review.json',
+        'routes': ['ROUTE_GEOLOGY', 'ROUTE_YARRABUBBA_DISCORDANCE'],
+        'dependencies': [
+            'INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE',
+            'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W2620757719': {
+        'review_path': 'references/OA-GEO-W2620757719/original_workflow_review.json',
+        'routes': ['ROUTE_GEHRUNG_OCCUPANCY_DURATIONS'],
+        'dependencies': [
+            'INPUT_CONSTITUTIVE_LAW', 'INPUT_OBSERVATION_OPERATOR',
+            'INPUT_REGIME_SCALE', 'INPUT_SAMPLING_DEPENDENCE',
+            'METHOD_TIME_EVOLUTION', 'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W4399539013': {
+        'review_path': 'references/OA-GEO-W4399539013/original_workflow_review.json',
+        'routes': ['ROUTE_SEISMIC', 'ROUTE_GEOLOGY', 'ROUTE_SUSILO2024_MICROTREMOR'],
+        'dependencies': [
+            'INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE',
+            'INPUT_COUPLING', 'INPUT_SAMPLING_DEPENDENCE',
+            'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W2603766597': {
+        'review_path': 'references/OA-GEO-W2603766597/original_workflow_review.json',
+        'routes': ['ROUTE_WFE_INDICATOR_ALGEBRA_AND_FOOTPRINT_AGGREGATION'],
+        'dependencies': [
+            'INPUT_DOMAIN_GEOMETRY', 'INPUT_CONSTITUTIVE_LAW',
+            'INPUT_REGIME_SCALE', 'INPUT_OBSERVATION_OPERATOR',
+            'INPUT_SAMPLING_DEPENDENCE', 'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W2424453843': {
+        'review_path': 'references/OA-GEO-W2424453843/original_workflow_review.json',
+        'routes': ['ROUTE_GEOCHEMISTRY', 'ROUTE_GEOLOGY'],
+        'dependencies': [
+            'INPUT_COMPOSITION', 'INPUT_CONSTITUTIVE_LAW', 'INPUT_DOMAIN_GEOMETRY',
+            'INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE',
+            'INPUT_SAMPLING_DEPENDENCE', 'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W2585039702': {
+        'review_path': 'source_reviews/OA-GEO-W2585039702.json',
+        'routes': ['ROUTE_INVERSE_METHOD'],
+        'dependencies': [
+            'INPUT_OBSERVATION_OPERATOR', 'INPUT_REGIME_SCALE',
+            'INPUT_DOMAIN_GEOMETRY', 'INPUT_COMPOSITION', 'INPUT_CONSTITUTIVE_LAW',
+            'INPUT_INITIAL_CONDITION', 'INPUT_COUPLING', 'INPUT_SAMPLING_DEPENDENCE',
+            'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'AI284': {
+        'review_path': 'source_reviews/original_page/AI284_2026-12-11.normalized.json',
+        'routes': ['ROUTE_PALEONTOLOGY', 'ROUTE_ECOLOGY'],
+        'dependencies': [
+            'INPUT_DOMAIN_GEOMETRY', 'INPUT_OBSERVATION_OPERATOR',
+            'INPUT_BIOLOGICAL_MECHANISM', 'INPUT_REGIME_SCALE',
+            'INPUT_SAMPLING_DEPENDENCE', 'INPUT_COMPOSITION', 'INPUT_COUPLING',
+            'INPUT_INITIAL_CONDITION', 'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W1527223577': {
+        'review_path': 'references/OA-GEO-W1527223577/original_workflow_review.json',
+        'routes': ['ROUTE_INVERSE_METHOD'],
+        'dependencies': [
+            'INPUT_DOMAIN_GEOMETRY', 'INPUT_COMPOSITION', 'INPUT_CONSTITUTIVE_LAW',
+            'INPUT_INITIAL_CONDITION', 'INPUT_COUPLING',
+            'INPUT_SAMPLING_DEPENDENCE', 'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W2133144388': {
+        'review_path': 'references/OA-GEO-W2133144388/original_workflow_review.json',
+        'routes': ['ROUTE_PLANETARY', 'ROUTE_INVERSE_METHOD'],
+        'dependencies': [
+            'BALANCE_LINEAR_MOMENTUM', 'INPUT_DOMAIN_GEOMETRY',
+            'INPUT_COMPOSITION', 'INPUT_CONSTITUTIVE_LAW',
+            'INPUT_INITIAL_CONDITION', 'INPUT_COUPLING', 'INPUT_REGIME_SCALE',
+            'INPUT_OBSERVATION_OPERATOR', 'INPUT_SAMPLING_DEPENDENCE',
+            'METHOD_PAIRED_LEAST_SQUARES', 'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
+    'OA-GEO-W2127403333': {
+        'review_path': 'references/OA-GEO-W2127403333/original_workflow_review.json',
+        'routes': ['ROUTE_HYDROLOGY', 'ROUTE_MODEL_EVALUATION'],
+        'dependencies': [
+            'BALANCE_ENERGY_ENTROPY', 'INPUT_COMPOSITION',
+            'INPUT_CONSTITUTIVE_LAW', 'INPUT_INITIAL_CONDITION',
+            'INPUT_BOUNDARY_CONDITION', 'INPUT_COUPLING', 'INPUT_REGIME_SCALE',
+            'INPUT_OBSERVATION_OPERATOR', 'INPUT_SAMPLING_DEPENDENCE',
+            'METHOD_TIME_EVOLUTION', 'METHOD_FINITE_PAIRED_RMSE',
+            'METHOD_PAIRED_FORECAST_EFFICIENCY', 'METHOD_UNCERTAINTY_OBSERVATION'],
+    },
 }
 
 # Additive source-anchored proof evidence lives with the corpus, not in Git.
@@ -1650,7 +1895,8 @@ SOURCE_PROOF_ADDENDA = {
         'references/OA-GEO-W2769752211/crps_generalized_pareto_reference_addendum.json',
         'references/OA-GEO-W2769752211/crps_beta_reference_current_beta_law_addendum.json',
         'references/OA-GEO-W2769752211/crps_gamma_density_moment_reference_addendum.json',
-        'references/OA-GEO-W2769752211/crps_generalized_extreme_value_reference_addendum.json'],
+        'references/OA-GEO-W2769752211/crps_generalized_extreme_value_reference_addendum.json',
+        'references/OA-GEO-W2769752211/crps_gumbel_reference_addendum.json'],
     'OA-GEO-W2296277783': [
         'references/OA-GEO-W2296277783/beta_crps_current_beta_law_addendum.json',
         'references/OA-GEO-W2296277783/forest_quantiles_addendum.json',
@@ -1658,6 +1904,15 @@ SOURCE_PROOF_ADDENDA = {
         'references/OA-GEO-W2296277783/fair_crps_addendum.json',
         'references/OA-GEO-W2296277783/rank_diagnostics_addendum.json',
         'references/OA-GEO-W2296277783/logistic_crps_addendum.json',
+        'references/OA-GEO-W2296277783/taillardat2016_appendix_bj_addendum.json',
+        'references/OA-GEO-W2296277783/taillardat2016_appendix_bh_addendum.json',
+        'references/OA-GEO-W2296277783/taillardat2016_appendix_bk_law_addendum.json',
+        'references/OA-GEO-W2296277783/taillardat2016_appendix_bk_dilog_addendum.json',
+        'references/OA-GEO-W2296277783/taillardat2016_appendix_bk_crps_addendum.json',
+        'references/OA-GEO-W2296277783/taillardat2016_appendix_bk_tail_addendum.json',
+        'references/OA-GEO-W2296277783/taillardat2016_appendix_bi_analytic_bridges_addendum.json',
+        'references/OA-GEO-W2296277783/taillardat2016_appendix_bi_hypergeometric_addendum.json',
+        'references/OA-GEO-W2296277783/taillardat2016_appendix_bi_unconditional_registration_addendum.json',
         'references/OA-GEO-W2769752211/cited_grimit_uw_tr493/circular_crps_addendum.json'],
     'OA-GEO-W1907702319': [
         'references/OA-GEO-W1907702319/quantile_delta_with_gev_return_levels_addendum.json',
@@ -1811,6 +2066,21 @@ SOURCE_PROOF_ADDENDA = {
         'references/OA-GEO-W4225152696/soil_equation_eight_discrepancy_addendum.json'],
     'OA-GEO-W2089487061': [
         'references/OA-GEO-W2089487061/soil_phosphorus_saturation_addendum.json'],
+    'OA-GEO-W3173464304': [
+        'references/OA-GEO-W3173464304/morphometric_ratios_registration_addendum.json',
+        'references/OA-GEO-W3173464304/gilgel_abay_morphometry_registration_addendum.json'],
+    'OA-GEO-W3001225883': [
+        'references/OA-GEO-W3001225883/percentage_discordance_registration_addendum.json',
+        'references/OA-GEO-W3001225883/yarrabubba_discordance_registration_addendum.json'],
+    'OA-GEO-W4399539013': [
+        'references/OA-GEO-W4399539013/microtremor_hvsr_reusable_registration_addendum.json',
+        'references/OA-GEO-W4399539013/susilo2024_microtremor_registration_addendum.json'],
+    'OA-GEO-W2620757719': [
+        'references/OA-GEO-W2620757719/occupancy_durations_registration_addendum.json',
+        'references/OA-GEO-W2620757719/gehrung2017_occupancy_durations_registration_addendum.json'],
+    'OA-GEO-W2603766597': [
+        'references/OA-GEO-W2603766597/el_gafy2017_nexus_indicators_registration_addendum.json',
+        'references/OA-GEO-W2603766597/el_gafy2017_footprint_accounting_registration_addendum.json'],
 }
 
 WORKFLOW_EXCLUSIONS = {
@@ -1822,6 +2092,8 @@ WORKFLOW_EXCLUSIONS = {
         'references/SEQ-GC025-GEOSDATA/proof_workflow_exclusion.json',
     'OA-GEO-W978601029':
         'references/OA-GEO-W978601029/proof_workflow_exclusion.json',
+    'OA-GEO-W1572665370':
+        'references/OA-GEO-W1572665370/proof_workflow_exclusion.json',
 }
 
 SHARED_PROOF_RECEIPTS = {
@@ -1885,6 +2157,9 @@ SHARED_PROOF_RECEIPTS = {
         'proof_evidence/shared/generalized_extreme_value_law.json'],
     'BRIDGE_GENERALIZED_EXTREME_VALUE_CRPS': [
         'proof_evidence/shared/generalized_extreme_value_crps.json'],
+    'METHOD_GEV_CRPS_REFERENCE': [
+        'proof_evidence/shared/gumbel_exponential_integral.json',
+        'proof_evidence/shared/gumbel_crps.json'],
     'BRIDGE_GAMMA_EXPONENTIAL_MOMENT': ['proof_evidence/fuse_topographic_2026-12-10/shared/gamma_exponential_moment.json'],
     'METHOD_EXPONENTIAL_MIDPOINT_BINS': ['proof_evidence/fuse_topographic_2026-12-10/shared/exponential_midpoint_bins.json'],
     'BRIDGE_GEV_RETURN_LEVEL': ['proof_evidence/cannon_gev_return_levels_2026-12-10/shared/gev_return_level.json'],
@@ -1969,6 +2244,9 @@ SHARED_PROOF_RECEIPTS = {
         'proof_evidence/shared/weighted_arithmetic_index_error.json',
         'proof_evidence/shared/weighted_arithmetic_index_weight_error.json',
         'proof_evidence/shared/weighted_arithmetic_index_combined_error.json'],
+    'BRIDGE_WEIGHTED_NEXUS_ALGEBRA': [
+        'proof_evidence/shared/weighted_arithmetic_index.json',
+        'proof_evidence/shared/weighted_arithmetic_index_error.json'],
     'BRIDGE_AFFINE_ERROR_MOMENTS': [
         'proof_evidence/shared/affine_error_moments.json'],
     'METHOD_PAIRED_FORECAST_EFFICIENCY': [
@@ -2012,10 +2290,14 @@ SHARED_PROOF_RECEIPTS = {
         'proof_evidence/shared/time_integrated_box_residual.json',
         'proof_evidence/shared/trapezoidal_polynomial_error.json',
         'proof_evidence/shared/simpson_polynomial_error.json',
+        'proof_evidence/shared/simpson_error.json',
+        'proof_evidence/shared/composite_simpson_error.json',
         'proof_evidence/shared/composite_simpson_polynomial_error.json',
         'proof_evidence/shared/composite_simpson_convergence.json',
         'proof_evidence/shared/composite_trapezoidal_polynomial_error.json',
-        'proof_evidence/shared/composite_trapezoidal_convergence.json'],
+        'proof_evidence/shared/composite_trapezoidal_convergence.json',
+        'proof_evidence/trapezoidal_registration_2026-12-11/shared/trapezoidal_error.json',
+        'proof_evidence/trapezoidal_registration_2026-12-11/shared/composite_trapezoidal_error.json'],
 }
 
 
@@ -2175,6 +2457,9 @@ def validate_graph():
         raise ValueError(f'untracked shared proof obligations: {shared ^ set(OPEN_OBLIGATIONS)}')
     if any(not text.strip() for text in OPEN_OBLIGATIONS.values()):
         raise ValueError('blank shared proof obligation')
+    if any(NODES[key]['kind'] != 'paper_assumption' or not text.strip()
+           for key, text in FORECAST_INPUT_OBLIGATIONS.items()):
+        raise ValueError('invalid forecast input obligation')
     visiting, visited = set(), set()
 
     def visit(name):
@@ -2524,10 +2809,16 @@ def main():
             if citation_record:
                 record_raw = (args.corpus_root / citation_record['path']).read_bytes()
                 citation = json.loads(record_raw)['message']
+                citation_page = citation.get('page')
+                pagination_matches = (
+                    review_pdf['printed_pages'] == citation_page
+                    if citation_page is not None else
+                    review_pdf['printed_pages'] is None and
+                    citation.get('article-number') is not None)
                 if (digest(record_raw) != citation_record['sha256'] or
                         f"doi:{citation['DOI'].casefold()}" != row.get('doi_family') or
                         review_pdf['printed_title'] not in citation['title'] or
-                        review_pdf['printed_pages'] != citation['page'] or
+                        not pagination_matches or
                         review_pdf['printed_volume'] != citation['volume']):
                     raise ValueError(f'{source_id}: publisher bibliographic evidence drift')
                 reviewed_version_sha = original_pdf_sha
@@ -2624,7 +2915,8 @@ def main():
                     addendum['lean_output_path_in_external_corpus']).read_bytes()
                 expected_theorems = {addendum['theorem'],
                                      *addendum.get('additional_theorems', []),
-                                     *addendum.get('definitions', [])}
+                                     *addendum.get('definitions', []),
+                                     *addendum.get('types', [])}
                 if addendum.get('additional_theorem'):
                     expected_theorems.add(addendum['additional_theorem'])
                 printed = printed_lean_axioms(lean_output)
@@ -2923,13 +3215,7 @@ def main():
         'staged_shared_receipts_pending_admission_by_node': pending_shared_evidence,
         'source_reviewed_workflow_exclusions': WORKFLOW_EXCLUSIONS,
         'paper_assumption_types_select_only_when_applicable': [
-            'INPUT_DOMAIN_GEOMETRY', 'INPUT_COMPOSITION',
-            'INPUT_CONSTITUTIVE_LAW', 'INPUT_INITIAL_CONDITION',
-            'INPUT_BOUNDARY_CONDITION',
-            'INPUT_COUPLING', 'INPUT_REGIME_SCALE',
-            'INPUT_OBSERVATION_OPERATOR',
-            'INPUT_SAMPLING_DEPENDENCE',
-            'INPUT_BIOLOGICAL_MECHANISM'],
+            key for key, item in NODES.items() if item['kind'] == 'paper_assumption'],
     }
     summary = {
         'format': 'geolean-earth-challenge-proof-relationship-snapshot/1',
