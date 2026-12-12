@@ -485,3 +485,46 @@ theorem burial_water_closure {mg ca sulfate replacement cement : ℚ}
   linarith
 
 end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+/-- Eq. 2, South Atlantic. For each Table 1 carbonate facies the
+directional log permeability in mD is at most the grainstone horizontal
+value. Use fractional porosity. -/
+theorem atlantic_log_bound {p a b logK : ℚ} (pores : 0 ≤ p)
+    (facies : (a = 10 ∧ b = -5) ∨ (a = 12.3 ∧ b = -3.5) ∨
+      (a = 9.5 ∧ b = -3.8) ∨ (a = 9 ∧ b = -5.5))
+    (horizontal : logK ≤ a * p + b + 3) :
+    logK ≤ 12.3 * p - 0.5 := by
+  rcases facies with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> linarith
+
+/-- Transfer to a deep A7 marker even allowing a further decade increase.
+The uncertainties in the digitized inputs are hypotheses. -/
+theorem atlantic_a7_gap {p model observed : ℚ}
+    (phi : p ≤ 0.07534) (reading : 2.45333 ≤ observed)
+    (envelope : model ≤ 12.3 * p - 0.5 + 1) :
+    1.0266 < observed - model := by
+  linarith
+
+/-- Constant density 1000 kg/m³, outward water volume per year and
+a linear equilibrium response of −10⁻⁶ mol/kg/K. Steady water
+conservation cancels both reference temperature and concentration.
+Positive net uptake is precipitation in mol/yr. -/
+theorem atlantic_thermal_uptake {F : Type*} (faces : Finset F) (q t : F → ℚ)
+    (c ref : ℚ) (steady : ∑ i ∈ faces, q i = 0) :
+    -1000 * (∑ i ∈ faces, q i * (c - 0.000001 * t i)) =
+      0.001 * ∑ i ∈ faces, q i * (t i - ref) := by
+  have h (u : F → ℚ) (v w : ℚ) :
+      ∑ i ∈ faces, q i * (v + w * u i) = w * ∑ i ∈ faces, q i * u i := by
+    calc
+      _ = ∑ i ∈ faces, (q i * v + w * (q i * u i)) :=
+        Finset.sum_congr rfl (fun _ _ => by ring)
+      _ = _ := by rw [Finset.sum_add_distrib, ← Finset.sum_mul, steady,
+        zero_mul, zero_add, Finset.mul_sum]
+  have l := h t c (-0.000001)
+  have r := h t (-ref) 1
+  simp only [one_mul, neg_mul, ← sub_eq_add_neg, neg_add_eq_sub] at l r
+  rw [l, r]
+  ring
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
