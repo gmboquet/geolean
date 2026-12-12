@@ -469,3 +469,89 @@ theorem acid_gas_carbonate_floor (a b truth : ℚ)
   linarith [(abs_le.mp d).2]
 
 end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonStorage.NewAlbany
+
+/-- Pure methane at pressure p is an upper bound on the loading with
+competitive carbon dioxide at the same total pressure. a and b are
+the dimensionless CH₄ and CO₂ partial activities, respectively. -/
+theorem pure_methane_bound {capacity a b full : ℚ}
+    (capacity0 : 0 ≤ capacity) (ha : 0 ≤ a) (hb : 0 ≤ b) (mix : a ≤ full) :
+    capacity * a / (1 + a + b) ≤ capacity * full / (1 + full) := by
+  apply (div_le_div_iff₀ (by linarith : 0 < 1 + a + b) (by linarith : 0 < 1 + full)).mpr
+  have h := mul_le_mul_of_nonneg_left mix capacity0
+  have f : 0 ≤ full := ha.trans mix
+  linarith [mul_nonneg (mul_nonneg capacity0 f) hb]
+
+/-- Broadened upper inputs in psia and scf/short ton for Table 1.
+The reference depth may be anywhere in a 101 ft interval and the
+pressure may include a 15 psi surface offset. -/
+theorem initial_loading {capacity B p a b : ℚ}
+    (cap : 0 ≤ capacity ∧ capacity ≤ 119.55)
+    (affinity : 0 ≤ B ∧ B ≤ 0.0011195)
+    (pressure : 0 ≤ p ∧ p ≤ 533)
+    (methane : 0 ≤ a ∧ a ≤ B*p) (other : 0 ≤ b) :
+    capacity * a / (1 + a + b) < 44.677 := by
+  refine lt_of_le_of_lt (pure_methane_bound cap.1 methane.1 other methane.2) ?_
+  have pos := mul_nonneg affinity.1 pressure.1
+  have bound := mul_le_mul affinity.2 pressure.2 pressure.1 (by norm_num)
+  have top := mul_le_mul_of_nonneg_right cap.2 pos
+  apply (div_lt_iff₀ (by linarith : 0 < 1 + B*p)).mpr
+  linarith
+
+/-- Upper rock mass in short tons from the domain volume. A bulk density
+bound is conservative for grain density with nonnegative void volume. -/
+theorem initial_rock_mass {acres thickness density tons : ℚ}
+    (area : 0 ≤ acres ∧ acres ≤ 63) (depth : 0 ≤ thickness ∧ thickness ≤ 101)
+    (rho : 0 ≤ density ∧ density ≤ 2450)
+    (geometry : tons * 907.18474 ≤ acres * thickness * density * 43560 * 0.3048^3) :
+    tons < 21196543 := by
+  have s := mul_le_mul area.2 depth.2 depth.1 (by norm_num)
+  have m := mul_le_mul s rho.2 rho.1 (by norm_num)
+  linarith
+
+/-- Both fracture and matrix rock mass must be charged to the same
+volume. No volume may be counted twice. The gap is in MMscf. -/
+theorem initial_deficit {Cell : Type} [Fintype Cell]
+    (mass load : Cell → ℚ) (printed : ℚ)
+    (amount : ∀ i, 0 ≤ mass i) (total : (∑ i, mass i) ≤ 21196543)
+    (limits : ∀ i, load i ≤ 44.677)
+    (reported : |printed - 1901.06| ≤ 0.005) :
+    954 < printed - (∑ i, mass i * load i) / 1000000 := by
+  have h := Finset.sum_le_sum (s := Finset.univ)
+    (fun i _ => mul_le_mul_of_nonneg_left (limits i) (amount i))
+  rw [← Finset.sum_mul] at h
+  linarith [(abs_le.mp reported).1]
+
+/-- The Fig. 9c marker, even scaled ten times from one layer, leaves
+an unaccounted standard-volume transfer or terminal store. -/
+theorem case_four_after_breakthrough {Cell Edge Species Reaction : Type}
+    [Fintype Cell] [Fintype Edge] [Fintype Species] [Fintype Reaction] [DecidableEq Cell]
+    (run : InjectionRun Cell Edge Species Reaction)
+    (adsorbed residual dissolved free produced : ℚ)
+    (input : |run.total run.source - 184.82| ≤ 0.005)
+    (sorption : |adsorbed - 173.12| ≤ 0.005)
+    (trapped : |residual - 0.65| ≤ 0.005)
+    (solute : |dissolved - 2.00| ≤ 0.005)
+    (mobile : |free - 8.05| ≤ 0.005)
+    (exported : produced ≤ 0.056371) :
+    0.9186 < (run.total run.stock - (adsorbed + residual + dissolved + free)) +
+      (run.total run.sink - produced) := by
+  have h := case_four_unallocated _ _ _ _ _ input sorption trapped solute mobile
+  linarith [run.closes, h.1]
+
+/-- KGS 2005 Appendix B, core 119139-2A, at 365 psia. The
+unmodified paper CH₄ law overpredicts despite last-digit rounding. -/
+theorem blocher_transfer {capacity B p uptake : ℚ}
+    (cap : 119.45 ≤ capacity) (affinity : 0.0011185 ≤ B)
+    (pressure : 364.5 ≤ p) (observed : uptake ≤ 13.45) :
+    21.14 < capacity * (B*p) / (1 + B*p) - uptake := by
+  have h := mul_le_mul affinity pressure (by norm_num) (by linarith)
+  have pos : 0 < B*p := by linarith
+  have q := mul_le_mul_of_nonneg_right cap pos.le
+  have gt : 34.59 < capacity * (B*p) / (1 + B*p) := by
+    apply (lt_div_iff₀ (by linarith : 0 < 1 + B*p)).mpr
+    linarith
+  linarith
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage.NewAlbany
