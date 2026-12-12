@@ -1,3 +1,4 @@
+import GeoLean.Geochemistry.ReactiveTransport.ComponentBalance
 import Mathlib.Tactic
 
 /-! # Carbon inventories, gas sorption, and mineral trapping in reservoirs -/
@@ -173,3 +174,155 @@ theorem two_mineral_trapping_capacity (anorthite illite reactedA reactedI : ℚ)
 #print axioms two_mineral_trapping_capacity
 
 end GeoLean.Geochemistry.XiaoTransportChapters
+
+/-! ## From local species balances to reported injected-carbon inventories -/
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
+
+open GeoLean.Continuum.OrientedMeshConservation
+open GeoLean.Geochemistry.ReactiveReservoirBalance
+
+/-- On a finite oriented mesh take one reporting interval as the unit
+of time. Fluxes, reaction extents and boundary transfers are integrated
+over that interval. Before injection there is no injected-carbon label.
+The cumulative input includes every source of that label. Production
+and any other outward transfer are counted in the export. -/
+structure InjectionRun (Cell Edge Species Reaction : Type)
+    [Fintype Cell] [Fintype Edge] [Fintype Species] [Fintype Reaction] [DecidableEq Cell] where
+  mesh : Mesh Cell Edge
+  weight : Species → ℚ
+  stoich : Reaction → Species → ℚ
+  extent : Cell → Reaction → ℚ
+  flux : Species → Edge → ℚ
+  stock : Cell → Species → ℚ
+  source : Cell → Species → ℚ
+  sink : Cell → Species → ℚ
+  conserved : ∀ j, ∑ i, weight i * stoich j i = 0
+  balance : ∀ cell i, stock cell i = afterStep mesh (flux i) (fun _ => 0)
+    (fun c => ∑ j, stoich j i * extent c j) (fun c => source c i) (fun c => sink c i) 1 cell
+
+namespace InjectionRun
+
+variable {Cell Edge Species Reaction : Type} [Fintype Cell] [Fintype Edge]
+  [Fintype Species] [Fintype Reaction] [DecidableEq Cell]
+  (run : InjectionRun Cell Edge Species Reaction)
+
+def total (inventory : Cell → Species → ℚ) : ℚ :=
+  ∑ i, run.weight i * (∑ c, inventory c i)
+
+/-- Internal face flux and transfer between carriers cancel exactly.
+The conclusion uses the standard volume of the injected carbon label. -/
+theorem closes : run.total run.source = run.total run.stock + run.total run.sink := by
+  have h := global_component_balance run.mesh run.weight run.stoich run.extent run.flux
+    (fun _ _ => 0) run.stock run.source run.sink 1 run.conserved run.balance
+  simp only [Finset.sum_const_zero, mul_zero, zero_add, one_mul] at h
+  unfold total
+  linarith
+
+end InjectionRun
+
+/-!
+Liu et al. (2013), pp. 117–118. Stocks and cumulative flows below use the
+same standard-volume basis, in MMscf. Each printed two-decimal number is
+allowed an independent half-last-place error. These checks use the printed
+endpoints and explicitly state the stock and flow assumptions.
+-/
+namespace NewAlbany
+
+open GeoLean.Geochemistry.XiaoReservoirInitialData
+
+/-- Under a common 30-year production definition, the Case 1 totals in
+sections 4.1 and 4.2 have disjoint rounding intervals. -/
+theorem incompatible_case_one (production : ℚ)
+    (first : |production - 266.05| ≤ 0.005)
+    (second : |production - 263.96| ≤ 0.005) : False := by
+  linarith [(abs_le.mp first).1, (abs_le.mp second).2]
+
+/-- Once total injected CO₂ is the only source of the label, disjoint
+terminal adsorbed, free and residual inventories plus nonnegative export
+cannot account for the reported Case 3 totals. -/
+theorem incompatible_case_three (injected adsorbed free residual exported : ℚ)
+    (input : |injected - 180.80| ≤ 0.005)
+    (sorption : |adsorbed - 172.80| ≤ 0.005)
+    (mobile : |free - 7.64| ≤ 0.005)
+    (trapped : |residual - 0.40| ≤ 0.005)
+    (export_nonneg : 0 ≤ exported)
+    (budget : injected = adsorbed + free + residual + exported) : False := by
+  linarith [(abs_le.mp input).2, (abs_le.mp sorption).1,
+    (abs_le.mp mobile).1, (abs_le.mp trapped).1]
+
+/-- The Case 4 one-layer calculation was scaled by ten in the report.
+An additional sink or export of at least 0.975 MMscf is needed to close
+the printed partition at that scale. -/
+theorem case_four_unallocated (injected adsorbed residual dissolved free : ℚ)
+    (input : |injected - 184.82| ≤ 0.005)
+    (sorption : |adsorbed - 173.12| ≤ 0.005)
+    (trapped : |residual - 0.65| ≤ 0.005)
+    (solute : |dissolved - 2.00| ≤ 0.005)
+    (mobile : |free - 8.05| ≤ 0.005) :
+    0.975 ≤ injected - (adsorbed + residual + dissolved + free) ∧
+    injected - (adsorbed + residual + dissolved + free) ≤ 1.025 := by
+  rcases abs_le.mp input with ⟨_, _⟩
+  rcases abs_le.mp sorption with ⟨_, _⟩
+  rcases abs_le.mp trapped with ⟨_, _⟩
+  rcases abs_le.mp solute with ⟨_, _⟩
+  rcases abs_le.mp mobile with ⟨_, _⟩
+  constructor <;> linarith
+
+/-- Direct transfer of the Table 1 pure-gas law to the pressure in
+Nuttall (2013), KGS RI 17, abstract, on a common scf/ton basis. -/
+theorem blan_nominal_gap : 77 < newAlbanyCO2Loading 812 1 - 137.7 := by
+  norm_num [newAlbanyCO2Loading, newAlbanyDenominator]
+
+/-- At the lower printed limits of all three positive inputs the
+loading is still above 214.65. The comparison uses the upper reported
+isotherm estimate, including only display precision. -/
+theorem blan_transfer_gap (capacity affinity pressure estimate : ℚ)
+    (cap : 510.05 ≤ capacity) (aff : 0.0008955 ≤ affinity)
+    (press : 811.5 ≤ pressure) (reading : estimate ≤ 137.75) :
+    76.9 < capacity * (affinity * pressure) / (1 + affinity * pressure) - estimate := by
+  have product_bound : (0.0008955 : ℚ) * 811.5 ≤ affinity * pressure :=
+    mul_le_mul aff press (by norm_num) (by linarith)
+  have positive : 0 < affinity * pressure := by linarith
+  have capacity_bound := mul_le_mul_of_nonneg_right cap positive.le
+  have bound : 214.65 < capacity * (affinity * pressure) / (1 + affinity * pressure) := by
+    apply (lt_div_iff₀ (by linarith : 0 < 1 + affinity * pressure)).mpr
+    linarith
+  linarith
+
+variable {Cell Edge Species Reaction : Type} [Fintype Cell] [Fintype Edge]
+  [Fintype Species] [Fintype Reaction] [DecidableEq Cell]
+  (run : InjectionRun Cell Edge Species Reaction)
+
+/-- Even allowing additional unreported stocks, the Case 3 figures
+cannot be outputs of a conservative mesh with nonnegative net export. -/
+theorem case_three_from_cells (adsorbed free residual : ℚ)
+    (input : |run.total run.source - 180.80| ≤ 0.005)
+    (sorption : |adsorbed - 172.80| ≤ 0.005)
+    (mobile : |free - 7.64| ≤ 0.005)
+    (trapped : |residual - 0.40| ≤ 0.005)
+    (disjoint : adsorbed + free + residual ≤ run.total run.stock)
+    (outward : 0 ≤ run.total run.sink) : False := by
+  apply incompatible_case_three _ _ _ _ (run.total run.sink +
+    (run.total run.stock - (adsorbed + free + residual))) input sorption mobile trapped
+  · exact add_nonneg outward (sub_nonneg.mpr disjoint)
+  · linarith [run.closes]
+
+/-- With no unreported stocks, the scaled Case 4 partition requires
+this interval for export through all production and domain boundaries.
+Consequently a no-export model cannot yield these observations. -/
+theorem case_four_from_cells (adsorbed residual dissolved free : ℚ)
+    (input : |run.total run.source - 184.82| ≤ 0.005)
+    (sorption : |adsorbed - 173.12| ≤ 0.005)
+    (trapped : |residual - 0.65| ≤ 0.005)
+    (solute : |dissolved - 2.00| ≤ 0.005)
+    (mobile : |free - 8.05| ≤ 0.005)
+    (exhaustive : run.total run.stock = adsorbed + residual + dissolved + free) :
+    0.975 ≤ run.total run.sink ∧ run.total run.sink ≤ 1.025 := by
+  have bounds := case_four_unallocated _ _ _ _ _ input sorption trapped solute mobile
+  rw [run.closes, exhaustive, add_sub_cancel_left] at bounds
+  exact bounds
+
+end NewAlbany
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
