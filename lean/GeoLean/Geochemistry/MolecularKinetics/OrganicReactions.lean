@@ -86,3 +86,87 @@ theorem thiadiamondoid_sulfur_budget {initial measured loss other extent : ℝ}
 #print axioms thiadiamondoid_sulfur_budget
 
 end GeoLean.Geochemistry.XiaoMolecularDerivations
+
+namespace GeoLean.Geochemistry.XiaoMolecularDerivations
+
+/-- Two competing first-order irreversible reactions. Each thermal stage uses
+its own rates in inverse time and its own positive exposure. The residual feed
+is order independent, while the cumulative yield of channel one remembers
+which stage acted first. This formula uses the conserved basis of
+`competing_cracking_channels` and no feed addition between stages. -/
+theorem thermal_stage_order
+    {feed a b c d s t : ℝ}
+    (positive : 0 < feed) (a0 : 0 ≤ a) (b0 : 0 ≤ b) (c0 : 0 ≤ c) (d0 : 0 ≤ d)
+    (aTotal : 0 < a+b) (bTotal : 0 < c+d) (sPos : 0 < s) (tPos : 0 < t)
+    (selectivity : c * b < a * d) :
+    let u := Real.exp (-(a+b)*s)
+    let v := Real.exp (-(c+d)*t)
+    let firstA := fun m : ℝ => a/(a+b)*(m-m*u)
+    let firstB := fun m : ℝ => c/(c+d)*(m-m*v)
+    let excess := (firstA feed + firstB (feed*u)) - (firstB feed + firstA (feed*v))
+    feed*u*v = feed*v*u ∧
+    excess = feed*(1-u)*(1-v)*(a/(a+b)-c/(c+d)) ∧ 0 < excess ∧
+    0 ≤ a/(a+b) ∧ a/(a+b) ≤ 1 ∧ 0 ≤ c/(c+d) ∧ c/(c+d) ≤ 1 := by
+  dsimp only
+  have split : 0 < a/(a+b)-c/(c+d) := by
+    exact sub_pos.mpr ((div_lt_div_iff₀ bTotal aTotal).2 (by linarith))
+  have u : 0 < 1 - Real.exp (-(a+b)*s) := by
+    rw [sub_pos, Real.exp_lt_one_iff]
+    exact mul_neg_of_neg_of_pos (neg_neg_of_pos aTotal) sPos
+  have v : 0 < 1 - Real.exp (-(c+d)*t) := by
+    rw [sub_pos, Real.exp_lt_one_iff]
+    exact mul_neg_of_neg_of_pos (neg_neg_of_pos bTotal) tPos
+  refine ⟨by ring, by ring, ?_, div_nonneg a0 aTotal.le, (div_le_one aTotal).2 (by linarith),
+    div_nonneg c0 bTotal.le, (div_le_one bTotal).2 (by linarith)⟩
+  linarith [mul_pos (mul_pos (mul_pos positive u) v) split]
+
+/-- Ch. 11, p. 398, Table 1. Both G2 values for ethane C–H are at least
+102.6 kcal/mol before rounding. Compare to the ATcT 298.15 K gas reference,
+in kJ/mol, conditional on the same thermochemical convention. -/
+theorem ethane_g2_reference_gap {printed calculation reference : ℝ}
+    (method : printed = 102.6 ∨ printed = 102.7)
+    (rounding : |calculation - printed| ≤ 0.05)
+    (atct : |reference - 421.77| ≤ 0.26) :
+    1.68 < calculation - reference / 4.184 := by
+  rw [lt_sub_comm, div_lt_iff₀ (by norm_num : (0 : ℝ) < 4.184)]
+  rcases method with rfl|rfl <;> linarith [(abs_le.mp rounding).1, (abs_le.mp atct).2]
+
+/-- The 30 ppm rule remains separating over the two labelled groups under
+any additive perturbation smaller than 3 ppm, including reporting error.
+This is a sharp strict-separation radius because Table 2 contains (27,44). -/
+theorem thiadiamondoid_low_volatility_margin :
+    (∀ p ∈ unaltered, ∀ v : ℝ, |v - p.1| < 3 → v < 30) ∧
+    (∀ p ∈ altered, ∀ v : ℝ, |v - p.1| < 3 → 30 < v) ∧
+    (∃ p ∈ unaltered, |(30 : ℝ) - p.1| = 3) := by
+  refine ⟨?_, ?_, ⟨(27,44), by decide, by norm_num⟩⟩
+  · intro p member v uncertainty
+    have hi : (p.1 : ℝ) ≤ 27 := by exact_mod_cast (thiadiamondoid_table2.1 p member).1
+    linarith [(abs_lt.mp uncertainty).2]
+  · intro p member v uncertainty
+    have lo : (43 : ℝ) ≤ p.1 := by exact_mod_cast (thiadiamondoid_table2.2.1 p member).1
+    linarith [(abs_lt.mp uncertainty).1]
+
+/-- Even with no external sulfur addition after the initial inventory,
+arbitrarily large sulfate consumption can fit the same retained proxy increment
+if the net yield has no positive lower bound. The unretained fraction goes
+to the other sulfur products. No finite feed inventory is imposed here. -/
+theorem thiadiamondoid_unbounded_extent
+    {initial measured : ℝ} (increase : initial < measured) (limit : ℝ) :
+    ∃ extent yield other : ℝ, limit < extent ∧ 0 < extent ∧
+      0 < yield ∧ yield ≤ 1 ∧ 0 ≤ other ∧
+      measured - initial = yield * extent ∧ initial + extent = measured + other := by
+  let extent := measured - initial + |limit| + 1
+  have pos : 0 < extent := by unfold extent; linarith [abs_nonneg limit]
+  have hi : measured - initial ≤ extent := by unfold extent; linarith [abs_nonneg limit]
+  refine ⟨extent, (measured-initial)/extent, extent-(measured-initial), ?_, pos,
+    div_pos (sub_pos.mpr increase) pos, (div_le_one pos).2 hi, sub_nonneg.mpr hi,
+    (div_mul_cancel₀ _ pos.ne').symm, by ring⟩
+  unfold extent
+  linarith [le_abs_self limit]
+
+#print axioms thermal_stage_order
+#print axioms ethane_g2_reference_gap
+#print axioms thiadiamondoid_low_volatility_margin
+#print axioms thiadiamondoid_unbounded_extent
+
+end GeoLean.Geochemistry.XiaoMolecularDerivations

@@ -39,3 +39,25 @@ theorem petro_part_of_does_not_entail_subclass :
 #print axioms petro_part_of_does_not_entail_subclass
 
 end GeoLean.Statistics.XiaoLearningDerivations
+
+namespace GeoLean.Oil.PetroleumOntology
+
+/-- Table 2's hierarchical edges inherit membership along arbitrary
+finite chains. Associative edges must be excluded from this closure. -/
+theorem hierarchical_membership {C Entity : Type*} (parent : C → C → Prop)
+    (members : C → Set Entity) (rule : ∀ a b, parent a b → members a ⊆ members b)
+    {a b : C} (path : Relation.ReflTransGen parent a b) :
+    members a ⊆ members b := by
+  induction path with
+  | refl => exact Set.Subset.rfl
+  | tail _ edge ih => exact ih.trans (rule _ _ edge)
+
+/-- If sedimentary and hydatogenous rock are aliases at class level,
+deduplicated answer sets are invariant under substitution, even with
+an additional source filter. A lexical edge alone does not assert this. -/
+theorem synonym_query {Entity : Type*} (sedimentary hydatogenous eligible : Set Entity)
+    (forward : sedimentary ⊆ hydatogenous) (back : hydatogenous ⊆ sedimentary) :
+    sedimentary ∩ eligible = hydatogenous ∩ eligible := by
+  rw [Set.Subset.antisymm forward back]
+
+end GeoLean.Oil.PetroleumOntology

@@ -125,3 +125,35 @@ theorem full_roster_reversal {kept dropped : ℚ} (keptPositive : 0 < kept)
   constructor <;> intro h <;> linarith
 
 end GeoLean.Statistics.ClassificationMetrics
+
+namespace GeoLean.Statistics.ClassificationMetrics
+
+/-- If the omitted images are the union of all original error sets,
+every original prediction on a retained image is correct. Repeated
+presentations of one image may be indexed by different trial IDs. -/
+theorem filtering_all_errors {Image Trial Label : Type*} (photo : Trial → Image)
+    (actual : Image → Label) (prediction : Trial → Label) (omitted : Set Image)
+    (policy : ∀ t, prediction t ≠ actual (photo t) → photo t ∈ omitted)
+    (t : Trial) (retained : photo t ∉ omitted) :
+    prediction t = actual (photo t) := by
+  by_contra mistake
+  exact retained (policy t mistake)
+
+/-- Class-specific support check. Original test errors in Fig. 4 total
+301, including 63 on carbonaceous, 85 on wavy, and 153 on parallel.
+Table 1 omits just 16, 32 and 43 images from the three classes. -/
+theorem repeat_error_floor (carbon wavy parallel : ℕ)
+    (first : 30+33 ≤ (162-146)*carbon)
+    (second : 29+56 ≤ (323-291)*wavy)
+    (third : 14+139 ≤ (210-167)*parallel) :
+    4 ≤ carbon ∧ 3 ≤ wavy ∧ 4 ≤ parallel := by omega
+
+/-- Allow independent half-last-place rounding on all eleven percentages
+and on their mean. Even the maximum feasible mean misses the reported one. -/
+theorem core_mean_discrepancy (total average : ℚ)
+    (input : |total - (89.82+88.36+88.73+92.73+91.27+90.91+88.00+90.18+90.18+89.82+89.09)| ≤
+      11 * 0.005) (output : |average - 90.01| ≤ 0.005) :
+    0.0827 < average - total / 11 := by
+  linarith [(abs_le.mp input).2, (abs_le.mp output).1]
+
+end GeoLean.Statistics.ClassificationMetrics

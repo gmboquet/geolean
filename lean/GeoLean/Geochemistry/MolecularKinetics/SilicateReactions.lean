@@ -263,3 +263,94 @@ theorem quartz_table6_serial_witness :
 #print axioms quartz_table6_serial_witness
 
 end GeoLean.Geochemistry.XiaoMolecularDerivations
+
+namespace GeoLean.Geochemistry.XiaoMolecularDerivations
+
+open GeoLean.Geochemistry.MolecularKinetics.Xiao (pentacoordinateWavenumbers)
+
+/-- Kubicki et al. Table 1. In mass-weighted internal coordinates let q be the squared
+displacement. Allow half a wavenumber for every printed mode and a perturbation of
+the harmonic quadratic form of at most η q, including off-diagonal coupling. The
+Taylor remainder is cubic in displacement when bounded by C r q. -/
+theorem pentacoordinate_perturbed_energy
+    (x ν : Fin pentacoordinateWavenumbers.length → ℝ)
+    {c q r η C perturbation remainder energyChange : ℝ}
+    (scale : 0 < c) (nonzero : 0 < q) (norm : q = ∑ i, x i ^ 2)
+    (printed : ∀ i, |ν i - (pentacoordinateWavenumbers.get i : ℝ)| ≤ 0.5)
+    (matrixError : |perturbation| ≤ η * q)
+    (cubicError : |remainder| ≤ C * r * q)
+    (margin : η + 2 * C * r < (c * 153.5)^2)
+    (stationaryExpansion : energyChange =
+      ((∑ i, (c * ν i)^2 * x i^2) + perturbation) / 2 + remainder) :
+    0 < energyChange := by
+  have minimum : ∀ i : Fin pentacoordinateWavenumbers.length,
+      154 ≤ pentacoordinateWavenumbers.get i := by decide
+  have bound : (c * 153.5)^2 * q ≤ ∑ i, (c * ν i)^2 * x i^2 := by
+    rw [norm, Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+    have floor : (154 : ℝ) ≤ (pentacoordinateWavenumbers.get i : ℝ) := by
+      exact_mod_cast minimum i
+    have hi : 153.5 ≤ ν i := by linarith [(abs_le.mp (printed i)).1]
+    exact pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left hi scale.le) 2
+  linarith [(abs_le.mp matrixError).1, (abs_le.mp cubicError).1,
+    mul_lt_mul_of_pos_right margin nonzero]
+
+/-- Xiao and Lasaga (1994), Table 17. For additive channels, f is the fraction
+of deuterated flux following the neutral pathway. The 30 and 60 °C columns
+alone require at least this much uniform extra error in the measured isotope
+ratios if the share is temperature-independent. All six entries allow rounding. -/
+theorem acid_fixed_share_minimum_error
+    {f n30 a30 n60 a60 radius : ℝ}
+    (hf : 0 ≤ f) (ha : f ≤ 1)
+    (neutral30 : 5.555 ≤ n30) (acid30 : 0.755 ≤ a30)
+    (neutral60 : n60 ≤ 4.935) (acid60 : a60 ≤ 0.785)
+    (fit30 : f * n30 + (1 - f) * a30 ≤ 1.005 + radius)
+    (fit60 : 1.275 - radius ≤ f * n60 + (1 - f) * a60) :
+    2629 / 17900 ≤ radius := by
+  have h30 : 4.8 * f ≤ 0.25 + radius := by
+    linarith [mul_le_mul_of_nonneg_left neutral30 hf,
+      mul_le_mul_of_nonneg_left acid30 (sub_nonneg.mpr ha)]
+  have h60 : 0.49 - radius ≤ 4.15 * f := by
+    linarith [mul_le_mul_of_nonneg_left neutral60 hf,
+      mul_le_mul_of_nonneg_left acid60 (sub_nonneg.mpr ha)]
+  linarith
+
+/-- For any positive D rates the two-step serial throughput ratio is bounded
+below by both steps' common lower bound. The inequality is strict if the first
+step is strictly above the bound. -/
+theorem quartz_serial_ratio_floor {a b x y bound : ℝ}
+    (aPos : 0 < a) (bPos : 0 < b) (lo : 0 < bound)
+    (first : bound < x) (second : bound ≤ y) :
+    bound < ((x*a)*(y*b)/(x*a+y*b)) / (a*b/(a+b)) := by
+  have xPos := lo.trans first
+  have yPos := lo.trans_le second
+  have ratio : ((x*a)*(y*b)/(x*a+y*b)) / (a*b/(a+b)) =
+      x*y*(a+b)/(x*a+y*b) := by
+    field_simp
+  rw [ratio]
+  apply (lt_div_iff₀ (by positivity)).2
+  linarith [mul_le_mul_of_nonneg_left second (mul_pos xPos aPos).le,
+    mul_lt_mul_of_pos_left first (mul_pos yPos bPos)]
+
+/-- Table 6, 1996. Across all six rounded columns the serial site model
+misses the one quoted H/D comparison by more than 0.15. Site availability
+and intermediate concentration are solved independently in each solvent. -/
+theorem quartz_steady_isotope_gap
+    {a b x y h d freeH boundH freeD boundD observation : ℝ}
+    (aPos : 0 < a) (bPos : 0 < b)
+    (first : 1.195 ≤ x) (second : 0.895 ≤ y) (measured : observation ≤ 0.745)
+    (sitesH : freeH + boundH = 1) (sitesD : freeD + boundD = 1)
+    (h1 : h = x*a * freeH) (h2 : h = y*b * boundH)
+    (d1 : d = a * freeD) (d2 : d = b * boundD) :
+    observation + 0.15 < h/d := by
+  rw [quartz_serial_throughput (mul_pos (by linarith) aPos) (mul_pos (by linarith) bPos)
+      sitesH h1 h2, quartz_serial_throughput aPos bPos sitesD d1 d2]
+  exact lt_of_le_of_lt (by linarith : observation + 0.15 ≤ 0.895)
+    (quartz_serial_ratio_floor aPos bPos (by norm_num) (by linarith) second)
+
+#print axioms pentacoordinate_perturbed_energy
+#print axioms acid_fixed_share_minimum_error
+#print axioms quartz_serial_ratio_floor
+#print axioms quartz_steady_isotope_gap
+
+end GeoLean.Geochemistry.XiaoMolecularDerivations

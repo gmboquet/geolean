@@ -144,3 +144,113 @@ theorem later_fits_vs_dataset3 {old32 old21 : ℝ}
 #print axioms later_fits_vs_dataset3
 
 end GeoLean.Geochemistry.GasIsotopeSupplement
+
+namespace GeoLean.Geochemistry.GasIsotopeSupplement
+
+open Set
+
+/-- Eliminate one uncertain numerator. All isotope amounts here are the
+positive, dimensionless 1000 + δ values in the SI fractionation definition. -/
+theorem numerator_window {e a b l h : ℝ}
+    (ep : 0 < e) (ordered : a ≤ b) (lp : 0 < l) (bounds : l ≤ h) :
+    (∃ x ∈ Icc a b, x / e ∈ Icc l h) ↔ e ∈ Icc (a/h) (b/l) := by
+  have hp := lp.trans_le bounds
+  simp only [mem_Icc, le_div_iff₀ ep, div_le_iff₀ ep, div_le_iff₀ hp, le_div_iff₀ lp]
+  constructor
+  · rintro ⟨x, ⟨xa,xb⟩, xl,xh⟩
+    constructor <;> linarith
+  · rintro ⟨eh,el⟩
+    exact ⟨max a (l*e), ⟨le_max_left _ _, max_le ordered (by linarith)⟩,
+      le_max_right _ _, max_le (by linarith) (mul_le_mul_of_nonneg_right bounds ep.le)⟩
+
+/-- Eliminate the methane denominator when testing ethane/methane.
+Reversal swaps the endpoints and changes division into multiplication. -/
+theorem denominator_window {e a b l h : ℝ}
+    (ep : 0 < e) (ap : 0 < a) (ordered : a ≤ b) (lp : 0 < l) (bounds : l ≤ h) :
+    (∃ x ∈ Icc a b, e / x ∈ Icc l h) ↔ e ∈ Icc (a*l) (b*h) := by
+  have hp := lp.trans_le bounds
+  constructor
+  · rintro ⟨x, ⟨xa,xb⟩, xl,xh⟩
+    have xp := ap.trans_le xa
+    exact ⟨by linarith [(le_div_iff₀ xp).mp xl, mul_le_mul_of_nonneg_left xa lp.le],
+      by linarith [(div_le_iff₀ xp).mp xh, mul_le_mul_of_nonneg_left xb hp.le]⟩
+  · rintro ⟨el,eh⟩
+    have m : 0 < max a (e/h) := ap.trans_le (le_max_left _ _)
+    have upper : max a (e/h) ≤ e/l :=
+      max_le ((le_div_iff₀ lp).mpr el) (div_le_div_of_nonneg_left ep.le lp bounds)
+    refine ⟨max a (e/h), ⟨le_max_left _ _, max_le ordered ((div_le_iff₀ hp).mpr eh)⟩,
+      (le_div_iff₀ m).mpr ?_, (div_le_iff₀ m).mpr ?_⟩
+    · rw [mul_comm]
+      exact (le_div_iff₀ lp).mp upper
+    · rw [mul_comm]
+      exact (div_le_iff₀ hp).mp (le_max_right _ _)
+
+/-- The same ethane measurement must work for both isotope contrasts.
+Applied to the methane or butane window and the propane window, this is
+the exact finite-temperature interval test used on the S2 measurements. -/
+theorem common_ethane_test {a b c d g h : ℝ} {P Q : ℝ → Prop}
+    (positive : 0 < a)
+    (first : ∀ e, 0 < e → (P e ↔ e ∈ Icc c d))
+    (second : ∀ e, 0 < e → (Q e ↔ e ∈ Icc g h)) :
+    (∃ e ∈ Icc a b, P e ∧ Q e) ↔ max a (max c g) ≤ min b (min d h) := by
+  constructor
+  · rintro ⟨e, ⟨ea,eb⟩, p,q⟩
+    obtain ⟨ec,ed⟩ := (first e (positive.trans_le ea)).mp p
+    obtain ⟨eg,eh⟩ := (second e (positive.trans_le ea)).mp q
+    exact (max_le ea (max_le ec eg)).trans (le_min eb (le_min ed eh))
+  · intro ok
+    let e := max a (max c g)
+    have lo : a ≤ e := le_max_left _ _
+    have hi : e ≤ min b (min d h) := ok
+    have mid : max c g ≤ e := le_max_right _ _
+    have both : e ≤ min d h := hi.trans (min_le_right _ _)
+    exact ⟨e, ⟨lo, hi.trans (min_le_left _ _)⟩, (first e (positive.trans_le lo)).mpr
+      ⟨(le_max_left _ _).trans mid, both.trans (min_le_left _ _)⟩,
+      (second e (positive.trans_le lo)).mpr
+      ⟨(le_max_right _ _).trans mid, both.trans (min_le_right _ _)⟩⟩
+
+/-- Compare S3 and S4 with a reversed experimental fractionation. The
+ratio between model and experiment is the product of two positive factors.
+Use 1 - 1/z ≤ log z ≤ z - 1 rather than evaluating floating-point logs. -/
+private theorem log_contrast {eq kin rev : ℝ}
+    (ep : 0 < eq) (kp : 0 < kin) (rp : 0 < rev)
+    (lo : 0.997 ≤ eq * rev) (hi : eq * rev ≤ 1.002)
+    (contrast : 1.046 ≤ kin * rev) :
+    |1000 * Real.log eq + 1000 * Real.log rev| < 3.1 ∧
+      43 < 1000 * Real.log kin + 1000 * Real.log rev := by
+  rw [← mul_add, ← mul_add, ← Real.log_mul ep.ne' rp.ne', ← Real.log_mul kp.ne' rp.ne']
+  have floor (z : ℝ) (zp : 0 < z) : 1 - 1/z ≤ Real.log z := by
+    have h := Real.log_le_sub_one_of_pos (inv_pos.mpr zp)
+    rw [Real.log_inv] at h
+    rw [one_div]
+    linarith
+  have leq : 1/(eq*rev) < 1.0031 := (div_lt_iff₀ (mul_pos ep rp)).mpr (by linarith)
+  have lkin : 1/(kin*rev) < 0.957 := (div_lt_iff₀ (mul_pos kp rp)).mpr (by linarith)
+  exact ⟨abs_lt.mpr ⟨by linarith [floor _ (mul_pos ep rp)],
+    by linarith [Real.log_le_sub_one_of_pos (mul_pos ep rp)]⟩,
+    by linarith [floor _ (mul_pos kp rp)]⟩
+
+/-- Xie (2024) as reported by Turner (2025) §4.1. C3/C2 and C3/C1 hydrogen,
+200 °C. Each tabulated epsilon, including the reversed experimental one,
+may vary by 0.05 per mille. The bounds concern the reported central values
+and decimal precision. Laboratory and electronic errors are separate. -/
+theorem hydrogen_at_200C {eq kin rev : ℝ}
+    (row : (eq ∈ Icc 1.00295 1.00305 ∧ kin ∈ Icc 1.05245 1.05255 ∧
+              rev ∈ Icc 0.99435 0.99445) ∨
+           (eq ∈ Icc 1.03365 1.03375 ∧ kin ∈ Icc 1.18875 1.18885 ∧
+              rev ∈ Icc 0.96815 0.96825)) :
+    |1000 * Real.log eq + 1000 * Real.log rev| < 3.1 ∧
+      43 < 1000 * Real.log kin + 1000 * Real.log rev := by
+  rcases row with ⟨⟨e,f⟩,⟨k,_⟩,⟨r,s⟩⟩ | ⟨⟨e,f⟩,⟨k,_⟩,⟨r,s⟩⟩
+  all_goals
+    apply log_contrast (by linarith) (by linarith) (by linarith)
+    · linarith [mul_le_mul e r (by norm_num) (by linarith)]
+    · linarith [mul_le_mul f s (by linarith) (by norm_num)]
+    · linarith [mul_le_mul k r (by norm_num) (by linarith)]
+
+#print axioms numerator_window
+#print axioms denominator_window
+#print axioms common_ethane_test
+#print axioms hydrogen_at_200C
+
+end GeoLean.Geochemistry.GasIsotopeSupplement

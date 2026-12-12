@@ -136,3 +136,79 @@ theorem paired_absolute_error_stability (forecast baseline measured actual radiu
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 end GeoLean.Statistics.ForecastEvaluation
+
+namespace GeoLean.Statistics.ForecastEvaluation
+
+/-- Appendix B. A reference center chosen from the printed axes can only
+increase the denominator used to bound the usual pooled R² from above. -/
+theorem centered_scatter_le {I : Type*} [Fintype I] (x : I → ℚ) (mean c : ℚ)
+    (centered : ∑ i, (x i - mean) = 0) :
+    ∑ i, (x i - mean)^2 ≤ ∑ i, (x i - c)^2 := by
+  have h : ∀ i, (x i - c)^2 =
+      (x i - mean)^2 + (2 * (mean - c)) * (x i - mean) + (mean - c)^2 := by
+    intro i; ring
+  simp only [h, Finset.sum_add_distrib, ← Finset.mul_sum, centered, mul_zero, add_zero]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+
+/-- One lower bound on absolute residual and one upper bound on distance
+to c for each well. Use zero and the entire frame for unresolved wells. -/
+theorem plotted_pooled_ceiling {I : Type*} [Fintype I]
+    (x y lower radius : I → ℚ) (mean c : ℚ)
+    (centered : ∑ i, (x i - mean) = 0)
+    (positive : 0 < ∑ i, (x i - mean)^2)
+    (residual : ∀ i, 0 ≤ lower i ∧ lower i ≤ |y i - x i|)
+    (within : ∀ i, |x i - c| ≤ radius i) :
+    1 - (∑ i, (y i - x i)^2) / (∑ i, (x i - mean)^2) ≤
+    1 - (∑ i, (lower i)^2) / (∑ i, (radius i)^2) := by
+  have bound : ∑ i, (x i - mean)^2 ≤ ∑ i, (radius i)^2 := by
+    apply (centered_scatter_le x mean c centered).trans
+    refine Finset.sum_le_sum fun i _ => ?_
+    simpa using pow_le_pow_left₀ (abs_nonneg _) (within i) 2
+  have error : ∑ i, (lower i)^2 ≤ ∑ i, (y i - x i)^2 := by
+    refine Finset.sum_le_sum fun i _ => ?_
+    simpa using pow_le_pow_left₀ (residual i).1 (residual i).2 2
+  apply sub_le_sub_left
+  exact (div_le_div_of_nonneg_left (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    positive bound).trans (div_le_div_of_nonneg_right error positive.le)
+
+/-- A selected pair of dark pixels separated by more than one marker
+diameter in a single coordinate cannot represent the same well marker. -/
+theorem different_markers {x y center radius : ℚ}
+    (first : |x - center| ≤ radius) (second : |y - center| ≤ radius) :
+    |x - y| ≤ 2 * radius := by
+  rcases abs_le.mp first with ⟨_, _⟩
+  rcases abs_le.mp second with ⟨_, _⟩
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+/-- For nonnegative volume measurements clipping a negative forecast
+changes absolute loss by exactly the magnitude of the negative part. -/
+theorem nonnegative_projection (p y : ℝ) (observed : 0 ≤ y) :
+    |p - y| - |max p 0 - y| = max (-p) 0 ∧ (max p 0 - y)^2 ≤ (p - y)^2 := by
+  rcases le_total 0 p with h | h
+  · simp [max_eq_left h, max_eq_right (neg_nonpos.mpr h)]
+  · rw [max_eq_right h, max_eq_left (neg_nonneg.mpr h),
+      abs_of_nonpos (by linarith : p - y ≤ 0), abs_of_nonpos (by linarith : (0 : ℝ) - y ≤ 0)]
+    exact ⟨by ring, by nlinarith [mul_nonpos_of_nonpos_of_nonneg h observed]⟩
+
+/-- The paired loss increases with the reading when the model forecast
+is below the comparator. Reversing their roles reverses the ordering.
+This gives the exact adverse endpoint for each fixed pair of forecasts. -/
+theorem paired_loss_order {p b x y : ℚ} (models : p ≤ b) (readings : x ≤ y) :
+    |p-x| - |b-x| ≤ |p-y| - |b-y| := by
+  rw [abs_eq_max_neg, abs_eq_max_neg, abs_eq_max_neg, abs_eq_max_neg]
+  simp only [max_def]
+  split_ifs <;> linarith
+
+/-- For a fixed decline curve shape, the normal equation yields the
+global least-squares amplitude, including on a nonnegative feasible set
+when the fitted amplitude is nonnegative. -/
+theorem decline_fit {I : Type*} [Fintype I] (shape history : I → ℝ)
+    (a b : ℝ) (normal : ∑ i, shape i * (a * shape i - history i) = 0) :
+    (∑ i, (b * shape i - history i)^2) - (∑ i, (a * shape i - history i)^2) =
+    (b - a)^2 * (∑ i, (shape i)^2) := by
+  have h (i : I) : (b * shape i - history i)^2 - (a * shape i - history i)^2 =
+      (b - a)^2 * (shape i)^2 + 2*(b-a)*(shape i * (a*shape i - history i)) := by ring
+  rw [← Finset.sum_sub_distrib]
+  simp only [h, Finset.sum_add_distrib, ← Finset.mul_sum, normal, mul_zero, add_zero]
+
+end GeoLean.Statistics.ForecastEvaluation

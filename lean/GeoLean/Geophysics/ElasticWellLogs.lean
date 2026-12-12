@@ -86,3 +86,30 @@ export GeoLean.Statistics.XiaoLearningDerivations (dynamic_moduli_from_wave_bala
 export GeoLean.Statistics.XiaoLearningChecks (printed_bulk_formula_is_shear)
 
 end GeoLean.Geophysics.ElasticWellLogs
+
+namespace GeoLean.Geophysics.ElasticWellLogs
+
+/-- If density is in g/cm³ and slowness in µs/ft, the shear modulus in
+GPa needs a factor of 92903.04. Using µs/m instead changes the factor. -/
+theorem shear_log_units (rho dt : ℚ) (positive : 0 < dt) :
+    (1000*rho) / (dt * 0.000001 / 0.3048)^2 / 1000000000 =
+      92903.04 * rho / dt^2 := by
+  field_simp
+  ring
+
+/-- Positive Lamé bulk modulus is stricter than merely ordering the
+slownesses. This tests whether the measured P and S pair can represent
+a stable isotropic medium in the wave-balance formula. -/
+theorem bulk_stable {rho p s : ℝ} (r : 0 < rho) (hp : 0 < p) (hs : 0 < s) :
+    0 < rho / p^2 - 4*(rho/s^2)/3 ↔ 4*p^2 < 3*s^2 := by
+  rw [sub_pos]
+  field_simp
+
+/-- The P/S pick ratio directly orders the reconstructed Poisson ratio
+on the positive-denominator branch. -/
+theorem poisson_ratio_order {a b : ℚ} (ha : 1 < a) (hb : 1 < b) :
+    (a-2)/(2*(a-1)) ≤ (b-2)/(2*(b-1)) ↔ a ≤ b := by
+  rw [div_le_div_iff₀ (by linarith : 0 < 2*(a-1)) (by linarith : 0 < 2*(b-1))]
+  constructor <;> intro h <;> linarith
+
+end GeoLean.Geophysics.ElasticWellLogs

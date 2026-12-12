@@ -92,3 +92,73 @@ theorem wetland_effluent_median_errors :
 #print axioms wetland_effluent_median_errors
 
 end GeoLean.Geochemistry.XiaoTransportChapters
+
+namespace GeoLean.Geochemistry.ReactiveTransport.AqueousReactions
+
+/-- Chapter 5, §5.3.7. Integrated variable-water sulfate inventory.
+All amounts are moles per common support. Even constant molality can
+coexist with unequal net mineral supply and reduction whenever the
+solvent inventory changes. Positive boundary transfer is inward. -/
+theorem sulfate_integrated_budget (water conc mineral boundary reduced : ℕ → ℝ)
+    (n : ℕ) (balance : ∀ t < n,
+      water (t+1) * conc (t+1) = water t * conc t + mineral t + boundary t - reduced t) :
+    (∑ t ∈ Finset.range n, reduced t) =
+      (∑ t ∈ Finset.range n, (mineral t + boundary t)) +
+        water 0 * conc 0 - water n * conc n := by
+  let f := fun i => water i * conc i
+  have h : (∑ t ∈ Finset.range n, (mineral t + boundary t - reduced t)) = f n - f 0 := by
+    rw [← Finset.sum_range_sub f n]
+    apply Finset.sum_congr rfl
+    intro t ht
+    dsimp [f]
+    rw [balance t (Finset.mem_range.mp ht)]
+    ring
+  rw [Finset.sum_sub_distrib] at h
+  dsimp [f] at h
+  linarith
+
+/-- Chapter 9. Water and nitrogen budgets over an arbitrary sequence
+of wetland doses. Inlet and outlet concentrations are flow-weighted
+over each interval. Emitted nitrogen is retained in the accounting.
+Additional nitrogen species, assimilation and sorption are excluded. -/
+theorem wetland_dose_budget
+    (water nh no gas added drained inNH outNH inNO outNO nit den : ℕ → ℝ) (n : ℕ)
+    (hydraulic : ∀ i < n, water (i+1) = water i + added i - drained i)
+    (ammonium : ∀ i < n, water (i+1)*nh (i+1) =
+      water i * nh i + added i * inNH i - drained i * outNH i - nit i)
+    (nitrate : ∀ i < n, water (i+1)*no (i+1) =
+      water i * no i + added i * inNO i + nit i - den i - drained i * outNO i)
+    (emitted : ∀ i < n, gas (i+1) = gas i + den i) :
+    water n - water 0 = ∑ i ∈ Finset.range n, (added i - drained i) ∧
+    (water n * (nh n + no n) + gas n) - (water 0 * (nh 0 + no 0) + gas 0) =
+      ∑ i ∈ Finset.range n, (added i * (inNH i + inNO i) - drained i * (outNH i + outNO i)) := by
+  constructor
+  · rw [← Finset.sum_range_sub water n]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [hydraulic i (Finset.mem_range.mp hi)]
+    ring
+  · let stock := fun i => water i * (nh i + no i) + gas i
+    change stock n - stock 0 = _
+    rw [← Finset.sum_range_sub stock n]
+    apply Finset.sum_congr rfl
+    intro i hi
+    have h := Finset.mem_range.mp hi
+    dsimp [stock]
+    rw [mul_add, ammonium i h, nitrate i h, emitted i h]
+    ring
+
+/-- Chapter 9, Table 9.21, sand simulation 2. If these three components
+exhaust COD on the same basis, half-digit rounding cannot close the reported
+total. The shortfall is at least 0.34 mg/L. -/
+theorem wetland_sand_cod_shortfall (r s i total : ℚ)
+    (hr : |r - 0.14| ≤ 0.005) (hs : |s - 0.01| ≤ 0.005)
+    (hi : |i - 29.4| ≤ 0.05) (ht : |total - 30.0| ≤ 0.05) :
+    0.34 ≤ total - (r+s+i) := by
+  linarith [(abs_le.mp hr).2, (abs_le.mp hs).2, (abs_le.mp hi).2, (abs_le.mp ht).1]
+
+#print axioms sulfate_integrated_budget
+#print axioms wetland_dose_budget
+#print axioms wetland_sand_cod_shortfall
+
+end GeoLean.Geochemistry.ReactiveTransport.AqueousReactions

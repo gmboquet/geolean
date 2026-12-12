@@ -78,3 +78,112 @@ theorem mineral_volume_error_bounds_porosity {bulk solid computed radius : ℚ}
   exact div_le_div_of_nonneg_right solidBound bulkPositive.le
 
 end GeoLean.Geochemistry.XiaoTransportChecks
+
+namespace GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
+
+/-- Chapters 3 and 4. Telescoping accretion, dissolution and cementation
+on a growing support. Each step changes bulk and solid phase volumes
+separately. Interfacial exchanges between subvolumes must already cancel.
+The sign of the *porosity* change depends on both stocks. -/
+theorem accreting_porosity_sign (bulk solid deposited porosity dissolved cement : ℕ → ℝ)
+    (n : ℕ) (first : 0 < bulk 0) (last : 0 < bulk n)
+    (volume : ∀ t < n, bulk (t+1) = bulk t + deposited t)
+    (phase : ∀ t < n, solid (t+1) = solid t +
+      deposited t * (1-porosity t) - dissolved t + cement t) :
+    1 - solid 0 / bulk 0 < 1 - solid n / bulk n ↔
+      0 < ∑ t ∈ Finset.range n, (solid 0 * deposited t -
+        bulk 0 * (deposited t * (1-porosity t) - dissolved t + cement t)) := by
+  let f := fun t => solid 0 * bulk t - bulk 0 * solid t
+  have total : (∑ t ∈ Finset.range n, (solid 0 * deposited t -
+      bulk 0 * (deposited t * (1-porosity t) - dissolved t + cement t))) = f n - f 0 := by
+    rw [← Finset.sum_range_sub f n]
+    apply Finset.sum_congr rfl
+    intro t ht
+    dsimp [f]
+    rw [volume t (Finset.mem_range.mp ht), phase t (Finset.mem_range.mp ht)]
+    ring
+  rw [total, sub_lt_sub_iff_left, div_lt_div_iff₀ last first]
+  dsimp [f]
+  constructor <;> intro h <;> linarith
+
+/-- Chapter 3, p. 118. If local pore-fraction changes vary by 0.05
+percentage points around the quoted 10 kyr values, opening is robust
+above one half fracture support and loss is robust below 7/18. -/
+theorem bypass_porosity_sign (f gain loss : ℝ) (hf : 0 ≤ f) (hm : f ≤ 1)
+    (hg : |gain - 0.5| ≤ 0.05) (hl : |loss - 0.4| ≤ 0.05) :
+    (1/2 < f → 0 < f*gain - (1-f)*loss) ∧
+    (f < 7/18 → f*gain - (1-f)*loss < 0) := by
+  rcases abs_le.mp hg with ⟨a,b⟩
+  rcases abs_le.mp hl with ⟨c,d⟩
+  have p := mul_le_mul_of_nonneg_left a hf
+  have q := mul_le_mul_of_nonneg_left b hf
+  have r := mul_le_mul_of_nonneg_left c (sub_nonneg.mpr hm)
+  have s := mul_le_mul_of_nonneg_left d (sub_nonneg.mpr hm)
+  constructor <;> intro h <;> linarith
+
+#print axioms accreting_porosity_sign
+#print axioms bypass_porosity_sign
+
+end GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
+
+namespace GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
+
+/-- Eq. 4, Whitaker and Xiao (2010), p. 895. Use porosity in percent
+and the same permeability unit before and after alteration. -/
+def permeabilityUpdate (k initial final : ℚ) : ℚ :=
+  k * ((100 - initial) / (100 - final)) ^ 2 * (final / initial) ^ 3
+
+/-- Increasing connected porosity cannot reduce permeability under this
+closure. No fluid-flow or mineral-kinetic parameters enter this implication. -/
+theorem rising_porosity (k initial final : ℚ)
+    (hk : 0 ≤ k) (hi : 0 < initial) (hp : initial ≤ final)
+    (hf : final < 100) : k ≤ permeabilityUpdate k initial final := by
+  have a : 1 ≤ (100 - initial) / (100 - final) := by
+    apply (le_div_iff₀ (by linarith : 0 < 100 - final)).mpr
+    linarith
+  have b : 1 ≤ final / initial := by rw [le_div_iff₀ hi]; linarith
+  calc
+    _ = k * (1 : ℚ)^2 * 1^3 := by ring
+    _ ≤ _ := by unfold permeabilityUpdate; gcongr
+
+/-- Porażyn-2A CO₂-brine exposure, Szuflita (2016), Table 6. Even with
+half a percentage point on each porosity and one mD on each permeability,
+the CS2 post-exposure prediction exceeds the observation by >1.56 mD. -/
+theorem cs2_permeability_gap (ki kf initial final : ℚ)
+    (before : |ki - 5.187| ≤ 1) (after : |kf - 1.620| ≤ 1)
+    (p : |initial - 8.23| ≤ 0.50) (q : |final - 9.38| ≤ 0.50) :
+    1.56 < permeabilityUpdate ki initial final - kf := by
+  rcases abs_le.mp before with ⟨_, _⟩
+  rcases abs_le.mp after with ⟨_, _⟩
+  rcases abs_le.mp p with ⟨_, _⟩
+  rcases abs_le.mp q with ⟨_, _⟩
+  linarith [rising_porosity ki initial final (by linarith) (by linarith)
+    (by linarith) (by linarith)]
+
+/-- The B75 dolomite exposure in Table 9 instead decreases porosity while
+permeability rises. The errors allowed per reading are 0.1 percentage
+point and 0.25 mD, as a deterministic sensitivity calculation. -/
+theorem b75_permeability_gap (ki kf initial final : ℚ)
+    (before : |ki - 19.21| ≤ 0.25) (after : |kf - 19.96| ≤ 0.25)
+    (p : |initial - 22.45| ≤ 0.10) (q : |final - 22.16| ≤ 0.10) :
+    0.25 ≤ kf - permeabilityUpdate ki initial final := by
+  rcases abs_le.mp before with ⟨_, _⟩
+  rcases abs_le.mp after with ⟨_, _⟩
+  rcases abs_le.mp p with ⟨_, _⟩
+  rcases abs_le.mp q with ⟨_, _⟩
+  have a : (100 - initial) / (100 - final) ≤ 1 := by
+    apply (div_le_iff₀ (by linarith : 0 < 100 - final)).mpr
+    linarith
+  have b : final / initial ≤ 1 := by
+    apply (div_le_iff₀ (by linarith : 0 < initial)).mpr
+    linarith
+  have hk : 0 < ki := by linarith
+  have hi : 0 < initial := by linarith
+  have hf : 0 < final := by linarith
+  have ha : 0 < (100 - initial) / (100 - final) := div_pos (by linarith) (by linarith)
+  have m : permeabilityUpdate ki initial final ≤ ki * (1 : ℚ)^2 * 1^3 := by
+    unfold permeabilityUpdate
+    gcongr
+  linarith
+
+end GeoLean.Geochemistry.ReactiveTransport.MineralPorosity

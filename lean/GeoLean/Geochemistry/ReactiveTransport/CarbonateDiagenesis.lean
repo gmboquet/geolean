@@ -1,3 +1,4 @@
+import GeoLean.Continuum.OrientedMeshConservation
 import GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Data.Fin.VecNotation
@@ -178,3 +179,174 @@ theorem fracture_matrix_net_opening (fractureBulk matrixBulk : ℚ)
 #print axioms fracture_matrix_net_opening
 
 end GeoLean.Geochemistry.XiaoTransportChapters
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+open GeoLean.Continuum.OrientedMeshConservation
+open GeoLean.Geochemistry.XiaoReservoirInitialData
+
+/-- Integrated balances for a fixed set of cells. A signed interior transfer
+appears once on each side of an internal interface. Boundary input, export
+and internal consumption are distinct. The signed defect is the discrepancy
+of the implemented update, bounded on each cell in extensive units. -/
+structure Budget (Cell Edge : Type) [Fintype Cell] [Fintype Edge] [DecidableEq Cell] where
+  mesh : Mesh Cell Edge
+  flux : Edge → ℚ
+  initial : Cell → ℚ
+  final : Cell → ℚ
+  feed : Cell → ℚ
+  discharge : Cell → ℚ
+  consumed : Cell → ℚ
+  defect : Cell → ℚ
+  error : Cell → ℚ
+  bound : ∀ c, |defect c| ≤ error c
+  update : ∀ c, final c = initial c + feed c - discharge c - consumed c +
+    incoming mesh flux c - outgoing mesh flux c + defect c
+
+namespace Budget
+
+variable {Cell Edge : Type} [Fintype Cell] [Fintype Edge] [DecidableEq Cell]
+    (b : Budget Cell Edge)
+
+/-- Propagate cellwise errors without cancellation assumptions. -/
+theorem enclosure :
+    |(∑ c, b.final c) + (∑ c, b.discharge c) + (∑ c, b.consumed c) -
+      (∑ c, b.initial c) - (∑ c, b.feed c)| ≤ ∑ c, b.error c := by
+  have h := Finset.sum_congr (s₁ := Finset.univ) rfl (fun c _ => b.update c)
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, total_incoming, total_outgoing] at h
+  rw [h]
+  convert (Finset.abs_sum_le_sum_abs b.defect Finset.univ).trans
+    (Finset.sum_le_sum fun c _ => b.bound c) using 2
+  ring
+
+/-- One mole Mg for each mole of replacement dolomite. Additional Mg
+sinks are allowed. Any internal source of mobilized Mg must be added to
+the available stock before applying this bound. -/
+theorem replacement_limit (extent : Cell → ℚ)
+    (retained : ∀ c, 0 ≤ b.final c) (exported : ∀ c, 0 ≤ b.discharge c)
+    (uptake : ∀ c, extent c ≤ b.consumed c) :
+    (∑ c, extent c) ≤ (∑ c, b.initial c) + (∑ c, b.feed c) + (∑ c, b.error c) := by
+  have h := (abs_le.mp b.enclosure).2
+  have finalNonneg := Finset.sum_nonneg (s := Finset.univ) (fun c _ => retained c)
+  have outNonneg := Finset.sum_nonneg (s := Finset.univ) (fun c _ => exported c)
+  have m := Finset.sum_le_sum (s := Finset.univ) (fun c _ => uptake c)
+  linarith
+
+/-- Jones and Xiao (2005), pp. 580–581. Normalize to 1 L bulk
+initially containing 650 cm³ calcite and 350 mL seawater. Read Table 2
+concentrations as mmol/L and use 36.93 cm³/mol for calcite. Two
+calcites are dissolved per replacement. Even allocating all initial Mg
+to replacement, the 186 ppt brine requirement exceeds 25.9 L if the
+total absolute balance error is at most 1 mmol. -/
+theorem ralph_sink_complete_replacement (extent : Cell → ℚ) (litres : ℚ)
+    (retained : ∀ c, 0 ≤ b.final c) (exported : ∀ c, 0 ≤ b.discharge c)
+    (uptake : ∀ c, extent c ≤ b.consumed c)
+    (initialMg : (∑ c, b.initial c) = 0.35 * 0.0551)
+    (onlyRalphSink : (∑ c, b.feed c) = 0.339 * litres)
+    (complete : 2 * 36.93 * (∑ c, extent c) = 650)
+    (accuracy : (∑ c, b.error c) ≤ 0.001) :
+    25.9 < litres := by
+  linarith [b.replacement_limit extent retained exported uptake]
+
+/-- A 365-day year and a basal flux in mW/m² give 31536 joules per
+m² per year per unit flux. Include all advective and conductive
+nonbasal boundary exchanges in the net outward term. -/
+theorem basal_energy (flux years area outward : ℚ)
+    (base : (∑ c, b.feed c) = flux / 1000 * area * (years * 365 * 86400))
+    (other : (∑ c, b.discharge c) = outward)
+    (noInternalSink : ∀ c, b.consumed c = 0) :
+    |(∑ c, b.final c) - (∑ c, b.initial c) + outward -
+      31536 * flux * area * years| ≤ ∑ c, b.error c := by
+  have h := b.enclosure
+  simp only [base, other, noInternalSink, Finset.sum_const_zero] at h
+  convert h using 2
+  ring
+
+/-- Tengiz at 2 Myr. Rearranging the integrated heat equation fixes
+a test of the excess above the initial thermal state including net
+boundary losses. No assumption of a closed top is made. -/
+theorem tengiz_heat (area outward : ℚ)
+    (base : (∑ c, b.feed c) = 0.044 * area * (2000000 * 365 * 86400))
+    (other : (∑ c, b.discharge c) = outward)
+    (noInternalSink : ∀ c, b.consumed c = 0) :
+    |(∑ c, b.final c) - (∑ c, b.initial c) + outward -
+      2775168000000 * area| ≤ ∑ c, b.error c := by
+  have h := b.basal_energy 44 2000000 area outward (by norm_num at base ⊢; exact base)
+    other noInternalSink
+  convert h using 2
+  ring
+
+end Budget
+
+/-- Figure 4 in Jones and Xiao (2005). Even a fully replaced 1 L
+parcel cannot offset the reported 12 vol% peak anhydrite cement at
+one Myr. Allow a half percentage point of display rounding on that
+peak. Extra dolomite overgrowth can only increase the loss. -/
+theorem anhydrite_peak_pore_loss (replaced overgrowth cement : ℚ)
+    (stock : 2 * 36.93 * replaced ≤ 650) (growth : 0 ≤ overgrowth)
+    (peak : 115 ≤ 45.94 * cement) :
+    ReactiveReservoirBalance.poreFraction 1000
+      (650 - 2 * 36.93 * replaced + 64.34 * (replaced + overgrowth) + 45.94 * cement)
+      < 0.319 := by
+  unfold ReactiveReservoirBalance.poreFraction
+  linarith
+
+/-- The two front criteria on p. 584 differ even for pure replacement
+with no cement. In one litre of bulk, replacing 6.25 mol produces just
+over 400 cm³ dolomite but less than 70% of the remaining solids. -/
+theorem reflux_front_masks_differ :
+    let dolomite : ℚ := 6.25 * 64.34
+    let calcite : ℚ := 650 - 2 * 6.25 * 36.93
+    0 < calcite ∧ 0.40 < dolomite / 1000 ∧ dolomite / (dolomite + calcite) < 0.70 := by
+  norm_num
+
+/-- Two distinct porosities in the South Atlantic study share the same
+fractional compaction law relative to their residual. The ordering of
+absolute porosity does not identify different decay rates. -/
+theorem south_atlantic_equal_fractional_loss (depth : ℝ) :
+    (0.40 - compactedPorosity 0.35 0.50 0.05 depth) / 0.35 =
+    (0.35 - compactedPorosity 0.30 0.50 0.05 depth) / 0.30 := by
+  unfold compactedPorosity
+  ring
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+/-- Humid platform at 100 kyr. At fixed bulk volume sum the two pore
+volumes before taking a fraction. The 40% fracture porosity can coexist
+with a net loss if fractures occupy too little of the rock. -/
+theorem humid_platform_threshold (fraction porosity : ℚ)
+    (partition : porosity = fraction * 0.40 + (1-fraction) * 0.31) :
+    0.35 < porosity ↔ 4/9 < fraction := by
+  constructor <;> intro h <;> linarith
+
+/-- A bound on the volume-weighted mean when the two porosities are
+rounded to whole percentage points. Require both endmember volumes
+nonnegative on the same sample support. -/
+theorem humid_platform_rounding (fraction fracture matrix : ℚ)
+    (bounds : 0 ≤ fraction ∧ fraction ≤ 1)
+    (f : |fracture - 0.40| ≤ 0.005) (m : |matrix - 0.31| ≤ 0.005) :
+    |fraction * fracture + (1-fraction) * matrix - (0.31+0.09*fraction)| ≤ 0.005 := by
+  rcases abs_le.mp f with ⟨a,b⟩
+  rcases abs_le.mp m with ⟨c,d⟩
+  have hn : 0 ≤ 1-fraction := by linarith [bounds.2]
+  apply abs_le.mpr
+  constructor
+  · linarith [mul_le_mul_of_nonneg_left a bounds.1, mul_le_mul_of_nonneg_left c hn]
+  · linarith [mul_le_mul_of_nonneg_left b bounds.1, mul_le_mul_of_nonneg_left d hn]
+
+/-- Fig. 10 sharp-interface specialization with equal surface pressure
+and positive common gravity. Hydrostatic balance on the two columns
+constrains head, conditional on a 15 m interface depth below sea level. -/
+theorem freshwater_head (p₀ p g salt head : ℚ) (gravity : 0 < g)
+    (density : 1025 ≤ salt ∧ salt ≤ 1026)
+    (fresh : p = p₀ + 1000*g*(head+15))
+    (brine : p = p₀ + salt*g*15) :
+    0.375 ≤ head ∧ head ≤ 0.390 := by
+  have h : 1000*(head+15) = salt*15 := by
+    apply mul_left_cancel₀ gravity.ne'
+    linarith
+  constructor <;> linarith [density.1, density.2]
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
