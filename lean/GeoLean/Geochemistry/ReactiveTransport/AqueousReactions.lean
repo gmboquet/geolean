@@ -162,3 +162,40 @@ theorem wetland_sand_cod_shortfall (r s i total : ℚ)
 #print axioms wetland_sand_cod_shortfall
 
 end GeoLean.Geochemistry.ReactiveTransport.AqueousReactions
+
+namespace GeoLean.Geochemistry.ReactiveTransport.AqueousReactions
+
+/-- Hydrotalcite in §5, equation 5.16. Residuals are products less
+reactants. The fixed products are six magnesium ions, one bicarbonate
+and two aluminate ions. Carbon, magnesium and aluminium already balance. -/
+def hydrateResidual (protons waters : ℤ) : ℤ × ℤ × ℤ :=
+  (2 * waters + 1 - (16 + 2 * 4 + protons),
+   waters + 3 + 2 * 2 - (3 + 16 + 4),
+   6 * 2 - 1 - 2 - protons)
+
+theorem printed_hydrate_imbalance :
+    hydrateResidual 13 12 = (-12, -4, -4) := by decide
+
+theorem hydrate_balance_iff (a b : ℤ) :
+    hydrateResidual a b = (0, 0, 0) ↔ a = 9 ∧ b = 16 := by
+  simp only [hydrateResidual, Prod.mk.injEq]
+  omega
+
+/-- Any uncompensated positive extent violates conservation in a
+sealed component balance, independently of the rate law. -/
+theorem hydrate_closed_extent (extent : ℝ)
+    (initial final : ℝ)
+    (hydrogen : final = initial - 12 * extent)
+    (closed : final = initial) : extent = 0 := by linarith
+
+/-- Under the two measured saturation indices the equilibrium
+classification changes even with independent perturbations of 0.03. -/
+theorem anhydrite_signs (p i : ℚ)
+    (pitzer : |p - (-0.662)| ≤ 0.03)
+    (association : |i - 0.037| ≤ 0.03) :
+    p < 0 ∧ 0 < i := by
+  constructor
+  · linarith [(abs_le.mp pitzer).2]
+  · linarith [(abs_le.mp association).1]
+
+end GeoLean.Geochemistry.ReactiveTransport.AqueousReactions

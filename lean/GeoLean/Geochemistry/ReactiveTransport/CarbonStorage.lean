@@ -555,3 +555,164 @@ theorem blocher_transfer {capacity B p uptake : ℚ}
   linarith
 
 end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage.NewAlbany
+
+/-! Annular readouts, sulfur balance and independent mixed-gas controls. -/
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonStorage.AcidGas
+
+/-- In equal-area annular bins the mean is bounded by the two readout sums. -/
+theorem equal_area_enclosure {n : ℕ} (positive : 0 < n)
+    (low actual high : Fin n → ℝ)
+    (bounds : ∀ i, low i ≤ actual i ∧ actual i ≤ high i) :
+    (∑ i, low i) / (n:ℝ) ≤ (∑ i, actual i) / (n:ℝ) ∧
+    (∑ i, actual i) / (n:ℝ) ≤ (∑ i, high i) / (n:ℝ) := by
+  have hn : 0 < (n : ℝ) := by exact_mod_cast positive
+  exact ⟨div_le_div_of_nonneg_right (Finset.sum_le_sum fun i _ => (bounds i).1) hn.le,
+    div_le_div_of_nonneg_right (Finset.sum_le_sum fun i _ => (bounds i).2) hn.le⟩
+
+/-- If a reconstruction and an admissible figure target both approximate the
+same annular value, their two absolute errors must cover the separation. -/
+theorem carbonate_sulfur_error {model plot value : ℝ}
+    (grid : 0.9365910 ≤ model) (trace : plot ≤ 0.2252833) :
+    0.7113077 ≤ |model - value| + |value - plot| := by
+  linarith [le_abs_self (model - value), le_abs_self (value - plot)]
+
+/-- At 100 yr, 0.2–1 m. The initial noncalcite volume is 0.07.
+With all those solids fixed, anhydrite closes the final volume. -/
+theorem sulfur_stock {phi calcite sulfate : ℝ}
+    (porosity : phi ≤ 0.2252833) (remains : calcite ≤ 0.0036874)
+    (volume : phi + calcite + 0.07 + 0.04594 * sulfate = 1) :
+    15.2596 < sulfate := by linarith
+
+/-- Sulfur and electron balances for SO₂ converted into sulfate and H₂S,
+with oxygen as the only external electron acceptor. -/
+theorem sulfur_electron_balance {input sulfate sulfide oxygen : ℝ}
+    (sulfur : input = sulfate + sulfide)
+    (electrons : 2 * sulfate = 6 * sulfide + 4 * oxygen) :
+    oxygen = 2 * sulfate - 1.5 * input ∧
+    (oxygen = 0 → input = 4/3 * sulfate ∧ sulfide = sulfate / 3) ∧
+    (sulfide = 0 → oxygen = sulfate / 2) := by
+  refine ⟨by linarith, ?_, ?_⟩
+  · intro h
+    constructor <;> linarith
+  · intro h
+    linarith
+
+/-- If the conditional integrated stock is supplied only by disproportionation,
+5 wt% of 100 Mt of dry feed limits the uniform completed thickness. -/
+theorem thickness_limit {stock height input : ℝ}
+    (need : 103974.7 ≤ stock) (nonneg : 0 ≤ height)
+    (source : 4 * stock * height ≤ 3 * input) (budget : input * 64.066 ≤ 5000000000) :
+    height < 563 := by
+  linarith [mul_le_mul_of_nonneg_right need nonneg]
+
+/-- Mineral stock and total carbon alone allow all splits of the balance
+between leakage and unmeasured non-mineral storage. -/
+theorem leakage_range {total mineral escaped : ℝ} :
+    (∃ stored : ℝ, 0 ≤ stored ∧ 0 ≤ escaped ∧ total = mineral + stored + escaped) ↔
+    0 ≤ escaped ∧ escaped ≤ total - mineral := by
+  constructor
+  · rintro ⟨stored, hs, he, h⟩
+    exact ⟨he, by linarith⟩
+  · rintro ⟨he, hi⟩
+    exact ⟨total - mineral - escaped, by linarith, he, by ring⟩
+
+/-- An inert, unfractionated plume with at least 18.95 mol% H₂S in
+the source mixture and less than one ppm of H₂S in the sampled gas. -/
+theorem intact_gas_limit {plume fraction background : ℝ}
+    (hp : 0 ≤ plume) (hf : 0.1895 ≤ fraction) (hb : 0 ≤ background)
+    (nd : plume * fraction + background < 1) : plume < 5.278 := by
+  linarith [mul_le_mul_of_nonneg_left hf hp]
+
+/-- Common denominator and common standard molar volume force an identity
+for the two Table 5.5 component columns. -/
+theorem component_ratio_identity {carbon sulfur xC xS vC vS k d : ℝ}
+    (a : vC = carbon * k) (b : vS = sulfur * k)
+    (c : xC = carbon * d) (e : xS = sulfur * d) :
+    xC * vS - xS * vC = 0 := by
+  rw [a, b, c, e]
+  ring
+
+/-- Jacob, Appendices C and D. At the least enriched paired sample, the
+aqueous molar S/C ratio exceeds 1.387 times the nominal 2:98 inlet even
+after the readout and twenty percent sensitivity margins. -/
+theorem aqueous_enrichment {s c : ℝ}
+    (slo : 0.8 * (0.06 - 0.005) ≤ s) (chi : c ≤ 1.2 * (1.29 + 0.005)) :
+    1.387 * c < 49 * s := by linarith
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage.AcidGas
+
+/-! # Natural CO₂ buffering and the 1,000-year transfer contrast
+
+Xiao et al. (2011), Eqs. 1–5, R1–R3, Table 2 and Figs. 3 and 7.
+Image-coordinate bounds are hypotheses, separate from the balance law.
+-/
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonStorage.NaturalCarbon
+
+open GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
+
+/-- An activity form of Eq. 2 with pure calcite. Changing the calcium or
+water activity also changes the fugacity response to halving hydrogen activity. -/
+theorem half_hydrogen {a b K h f g w v : ℝ} (Kpos : 0 < K)
+    (before : K * a * w * f = h ^ 2) (later : K * b * v * g = (h / 2) ^ 2) :
+    4 * b * v * g = a * w * f := by
+  apply mul_left_cancel₀ Kpos.ne'
+  linear_combination 4 * later - before
+
+/-- If R1 uses Table 2's Fe-bearing chlorite instead of the magnesium
+endmember and all five dolomites are ideal CaMg(CO₃)₂, no Fe carrier
+is printed among the products. A closed nonzero extent is impossible. -/
+theorem iron_residual {extent : ℝ} (conserved : 2.5 * extent = 0) :
+    extent = 0 := by linarith
+
+/-- With fixed activities, let a and b denote the log fugacities
+that make R1 and R2 separately equilibrate. The combined reaction
+can have zero affinity despite nonzero, opposite individual affinities. -/
+theorem combined_is_not_joint {a b f : ℝ} (different : b < a)
+    (combined : 5 * (f - a) + 3 * (f - b) = 0) :
+    b < f ∧ f < a ∧ ¬ (5 * (f - a) = 0 ∧ 3 * (f - b) = 0) := by
+  refine ⟨by linarith, by linarith, ?_⟩
+  rintro ⟨ha,hb⟩
+  linarith
+
+/-- Figure 3 at 100 °C. The lower raster coordinate denotes higher pressure.
+Even a four-pixel movement of each marker leaves their log-pressure
+difference at least 34/49 decades. -/
+theorem log_gap_at_100 {y₁ y₂ : ℚ} (r₁ : |y₁ - 257| ≤ 4) (r₂ : |y₂ - 299| ≤ 4) :
+    34 / 49 ≤ (351 - y₁) / 49 - (351 - y₂) / 49 := by
+  linarith [(abs_le.mp r₁).2, (abs_le.mp r₂).1]
+
+/-- Percent injection retained as gas after 1,000 years, from Fig. 7.
+At the displayed scale, a four-pixel offset of either calibrated marker
+cannot bring the zero-background point within half a point of 17%. -/
+theorem figure7 {zero two : ℚ} (z : |zero - 479| ≤ 4) (t : |two - 343| ≤ 4) :
+    120 * (544 - zero) / 515 < 16.5 ∧
+    29.8 < 120 * (544 - two) / 515 - 120 * (544 - zero) / 515 := by
+  constructor <;> linarith [(abs_le.mp z).1, (abs_le.mp t).2]
+
+/-- Each finite run obeys local species balances for a zero-initial
+injected label, in Mt CO₂. The complements include exported label.
+A gas partition shift alone cannot identify the retained non-gas shift
+unless the boundary terms are controlled. -/
+theorem non_gas_plus_export {Cell Edge Species Reaction : Type}
+    [Fintype Cell] [Fintype Edge] [Fintype Species] [Fintype Reaction] [DecidableEq Cell]
+    (base raised : InjectionRun Cell Edge Species Reaction)
+    {zero two gas₀ gas₂ : ℚ}
+    (z : |zero - 479| ≤ 4) (t : |two - 343| ≤ 4)
+    (q₀ : base.total base.source = 0.6 * 10)
+    (q₂ : raised.total raised.source = 0.6 * 10)
+    (partition₀ : gas₀ = 6 * (120 * (544 - zero) / 515) / 100)
+    (partition₂ : gas₂ = 6 * (120 * (544 - two) / 515) / 100) :
+    1.788 < (base.total base.stock - gas₀ + base.total base.sink) -
+      (raised.total raised.stock - gas₂ + raised.total raised.sink) ∧
+    (base.total base.sink = raised.total raised.sink →
+      1.788 < (base.total base.stock - gas₀) - (raised.total raised.stock - gas₂)) := by
+  have gap := (figure7 z t).2
+  have closure₀ := base.closes
+  have closure₂ := raised.closes
+  constructor
+  · linarith
+  · intro equal_export
+    linarith
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage.NaturalCarbon
