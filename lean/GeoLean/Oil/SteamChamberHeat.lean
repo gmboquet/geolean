@@ -162,3 +162,29 @@ theorem centered_heat_error (e : ℕ → ℕ → ℝ) (cells steps : ℕ) (h ε 
 #print axioms centered_heat_error
 
 end GeoLean.Oil.SteamChamberHeat
+
+namespace GeoLean.Oil.SteamChamberHeat
+
+/-- Table 6.2 and Fig. 6.5. At a common volume basis, a material balance
+with nonnegative remaining oil and no external oil input implies a minimum
+number of block equivalents. Each dimension, porosity and saturation is
+allowed its half-last-digit upper value. -/
+theorem recovery_requires_volume (blocks initial remaining produced : ℚ)
+    (balance : initial = remaining + produced)
+    (stock : 0 ≤ remaining)
+    (capacity : initial ≤ blocks * (20.5 * 50.5 * 500.5 * 0.255 * 0.805))
+    (reported : 2450000 * 0.15898725 ≤ produced) :
+    3.66 < blocks := by
+  linarith
+
+/-- Enthalpy in kJ/kg at 2 MPa. The largest quality consistent with
+rounding 0.7 to tenths still gives a lower enthalpy than the 250 °C
+single-phase table value. Table values include rounding allowances. -/
+theorem wet_steam_enthalpy_gap (liquid vapor hot quality : ℚ)
+    (liquidUpper : liquid ≤ 908.505) (vaporUpper : vapor ≤ 2798.35)
+    (hotLower : 2903.15 ≤ hot) (q : 0 ≤ quality) (qu : quality ≤ 0.75) :
+    577.26125 ≤ hot - ((1-quality)*liquid + quality*vapor) := by
+  linarith [mul_le_mul_of_nonneg_left liquidUpper (by linarith : 0 ≤ 1-quality),
+    mul_le_mul_of_nonneg_left vaporUpper q]
+
+end GeoLean.Oil.SteamChamberHeat
