@@ -212,3 +212,98 @@ theorem decline_fit {I : Type*} [Fintype I] (shape history : I → ℝ)
   simp only [h, Finset.sum_add_distrib, ← Finset.mul_sum, normal, mul_zero, add_zero]
 
 end GeoLean.Statistics.ForecastEvaluation
+
+/-! # Two unpictured Weirong test wells in IMAGE 2023 and 2024
+
+Table 3 cannot be a common pooled score under ordinary rounding. Here we
+test the alternative of averaging the four per-well scores equally.
+The identities of the wells and the true aggregation remain unknown.
+-/
+
+namespace GeoLean.Statistics.ForecastEvaluation.Weirong
+
+/-- Table 3 and Figures 3–4 give one-sided bounds on the mean and
+the first two wells. Each displayed number permits half a last place.
+The remaining two wells together favor DCA on MSE and PSL on R². -/
+theorem hidden_totals
+    {d₁ d₂ d₃ d₄ p₁ p₂ p₃ p₄ u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄ : ℝ}
+    (dcaM : (d₁ + d₂ + d₃ + d₄) / 4 ≤ 1.8565)
+    (pslM : 0.9015 ≤ (p₁ + p₂ + p₃ + p₄) / 4)
+    (s₁d : 4.4775 ≤ d₁) (s₂d : 1.6815 ≤ d₂)
+    (s₁p : p₁ ≤ 1.1635) (s₂p : p₂ ≤ 1.0505)
+    (dcaR : (u₁ + u₂ + u₃ + u₄) / 4 ≤ 0.6095)
+    (pslR : 0.8085 ≤ (v₁ + v₂ + v₃ + v₄) / 4)
+    (s₁u : 0.5555 ≤ u₁) (s₂u : 0.6175 ≤ u₂)
+    (s₁v : v₁ ≤ 0.8855) (s₂v : v₂ ≤ 0.7615) :
+    0.125 ≤ (p₃ - d₃) + (p₄ - d₄) ∧
+    0.322 ≤ (v₃ - u₃) + (v₄ - u₄) := by
+  constructor
+  · linarith only [dcaM, pslM, s₁d, s₂d, s₁p, s₂p]
+  · linarith only [dcaR, pslR, s₁u, s₂u, s₁v, s₂v]
+
+/-- Common positive target variance within each well links MSE to R².
+Under the two residual bounds one well must favor DCA by more than
+0.125 MSE and the other must favor PSL by more than 0.322 R². -/
+theorem opposite_winners
+    {d₃ d₄ p₃ p₄ u₃ u₄ v₃ v₄ s₃ s₄ : ℝ}
+    (totals : 0.125 ≤ (p₃ - d₃) + (p₄ - d₄) ∧
+              0.322 ≤ (v₃ - u₃) + (v₄ - u₄))
+    (pos₃ : 0 < s₃) (pos₄ : 0 < s₄)
+    (hd₃ : d₃ = (1 - u₃) * s₃) (hp₃ : p₃ = (1 - v₃) * s₃)
+    (hd₄ : d₄ = (1 - u₄) * s₄) (hp₄ : p₄ = (1 - v₄) * s₄) :
+    (0.125 < p₃ - d₃ ∧ 0.322 < v₄ - u₄) ∨
+    (0.125 < p₄ - d₄ ∧ 0.322 < v₃ - u₃) := by
+  obtain ⟨hm, hr⟩ := totals
+  by_cases h : 0 < v₃ - u₃
+  · right
+    have a : p₃ < d₃ := by nlinarith only [hd₃, hp₃, mul_pos h pos₃]
+    have b : 0.125 < p₄ - d₄ := by linarith
+    refine ⟨b, ?_⟩
+    by_contra! bad
+    have h₄ : 0 ≤ v₄ - u₄ := by linarith
+    nlinarith only [b, hd₄, hp₄, mul_nonneg h₄ pos₄.le]
+  · left
+    have h₄ : 0 < v₄ - u₄ := by linarith
+    have a : p₄ < d₄ := by nlinarith only [hd₄, hp₄, mul_pos h₄ pos₄]
+    have b : 0.125 < p₃ - d₃ := by linarith
+    refine ⟨b, ?_⟩
+    by_contra! bad
+    have h₃ : 0 ≤ v₃ - u₃ := by linarith
+    nlinarith only [b, hd₃, hp₃, mul_nonneg h₃ pos₃.le]
+
+/-- One possible set of target variances for S1 through S4. Infer the two
+unseen MSEs by solving for their sum and variance-normalized sum.
+This is a consistency witness for the score cells alone. -/
+def compatible (m₁ m₂ r₁ r₂ m r : ℚ) : Prop :=
+  let s₁ : ℚ := 10.086
+  let s₂ : ℚ := 4.401
+  let s₃ : ℚ := 1
+  let s₄ : ℚ := 4
+  let t := 4 * m - m₁ - m₂
+  let u := 4 * (1 - r) - m₁ / s₁ - m₂ / s₂
+  let m₃ := (s₄ * u - t) * s₃ / (s₄ - s₃)
+  let m₄ := t - m₃
+  0 ≤ m₃ ∧ 0 ≤ m₄ ∧
+  |1 - m₁ / s₁ - r₁| < 0.0005 ∧ |1 - m₂ / s₂ - r₂| < 0.0005 ∧
+  (m₁ + m₂ + m₃ + m₄) / 4 = m ∧
+  1 - (m₁ / s₁ + m₂ / s₂ + m₃ / s₃ + m₄ / s₄) / 4 = r
+
+/-- DCA, no-static, no-dynamic and full PSL in figure order. -/
+theorem equal_well_witness :
+    compatible 4.478 1.682 0.556 0.618 1.856 0.609 ∧
+    compatible 1.557 1.305 0.846 0.703 1.067 0.773 ∧
+    compatible 1.587 1.318 0.843 0.701 1.219 0.740 ∧
+    compatible 1.163 1.050 0.885 0.761 0.902 0.809 := by
+  norm_num [compatible]
+
+/-- At any negative forecast with magnitude at least ε, clipping to zero
+reduces the squared gas-rate error by at least ε² for nonnegative truth. -/
+theorem clip_loss_gain {truth forecast ε : ℝ} (ht : 0 ≤ truth)
+    (he : 0 ≤ ε) (hf : forecast ≤ -ε) :
+    ε ^ 2 ≤ (forecast - truth) ^ 2 - (max forecast 0 - truth) ^ 2 := by
+  have h : forecast ≤ 0 := by linarith
+  rw [max_eq_right h]
+  nlinarith [mul_nonneg (show 0 ≤ -forecast - ε by linarith)
+      (show 0 ≤ -forecast + ε by linarith), mul_nonpos_of_nonpos_of_nonneg h ht]
+
+end GeoLean.Statistics.ForecastEvaluation.Weirong

@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic
@@ -439,3 +440,238 @@ theorem dissociation_500 {K assoc diss : ℝ}
     linarith [mul_le_mul_of_nonneg_left h k.le]
 
 end GeoLean.Geochemistry.MolecularKinetics.SilicateReactions
+
+namespace GeoLean.Geochemistry.MolecularKinetics.SilicateReactions.AcidHydrolysis
+
+/-- Charge when SiH₃ is replaced by AlH₃ in an isoelectronic capped
+cluster. The attacking species and departing group conserve this charge. -/
+theorem cluster_electrons (al acid : ℤ) :
+    (14 - al) + 14 + 2*8 + (8 + acid) - (acid - al) = 52 ∧
+    (14 + 8 + 4) + ((14 - al) + 8 + (4 + acid) - (acid - al)) = 52 := by
+  constructor <;> ring
+
+/-- Each input and the reported result may independently round to the
+nearest 0.01 kcal/mol. -/
+theorem three_term_rounding {x y z a b c : ℚ}
+    (A : |x-a| ≤ 0.005) (B : |y-b| ≤ 0.005) (C : |z-c| ≤ 0.005)
+    (sum : x+y=z) : |a+b-c| ≤ 0.015 := by
+  rw [abs_le] at *
+  constructor <;> linarith
+
+theorem energy_conflicts :
+    (0.015:ℚ) < |(-52.56) + 2.60 - (-49.98)| ∧
+    (0.015:ℚ) < |(-36.21) + 52.56 - 16.25| ∧
+    (0.015:ℚ) < |(-23.86) + 7.96 - (-16.90)| ∧
+    (0.015:ℚ) < |45.90 - 1.42 - 44.53| := by
+  norm_num
+
+/-- If the three displayed factors exhaust the isotope quotient,
+Table 17's neutral row fails at 20 degrees Celsius. -/
+theorem isotope_product_gap {v e g k : ℚ}
+    (hv : 0 ≤ v ∧ v ≤ 1.385) (he : 0 ≤ e ∧ e ≤ 3.145)
+    (hg : 0 ≤ g ∧ g ≤ 1.305) (hk : 5.805 ≤ k) :
+    0.12 < k - v*e*g := by
+  have a := mul_le_mul hv.2 he.2 he.1 (by norm_num)
+  have b := mul_le_mul a hg.2 hg.1 (by norm_num)
+  linarith
+
+/-- A nonnegative parallel flux mixture is weighted by D fluxes. -/
+theorem two_path_share {nd ad n a : ℚ} (hn : 0 ≤ nd) (ha : 0 ≤ ad)
+    (total : 0 < nd+ad) (ordered : a<n) :
+    let k := (n*nd+a*ad)/(nd+ad)
+    (k-a)/(n-a)=nd/(nd+ad) ∧ 0 ≤ nd/(nd+ad) ∧ nd/(nd+ad) ≤ 1 := by
+  dsimp only
+  have h : n-a ≠ 0 := sub_ne_zero.mpr ordered.ne'
+  refine ⟨?_, div_nonneg hn total.le, (div_le_one total).mpr (by linarith)⟩
+  field_simp
+  ring
+
+/-- Table 18 reuses the same experimental value. Even granting its
+transfer to 20 °C, a neutral share below 5/8 is impossible. -/
+theorem feldspar_share {v a f : ℚ}
+    (low : 0 ≤ f) (high : f ≤ 1)
+    (water : v ≤ 1.725) (acid : a ≤ 1.085)
+    (observation : 1.485 ≤ f*v + (1-f)*a) : 0.625 ≤ f := by
+  linarith [mul_le_mul_of_nonneg_left water low,
+            mul_le_mul_of_nonneg_left acid (sub_nonneg.mpr high)]
+
+/-- Four tetrahedral centers share eight bridging oxygens per formula
+unit. No Al--Al links, four incident links per aluminum, composition
+parameter x from zero to one. -/
+theorem bridge_count {x sa ss : ℚ}
+    (total : sa+ss=8) (al : sa=4*(1+x)) : ss=4*(1-x) := by
+  linarith
+
+/-- Constant reactive site density and chemical environment. Irrespective
+of the relative speed advantage of Si--O--Al, the simple bridge census
+can give a factor at most two across the entire ideal series. -/
+def linkRate (s a x : ℚ) := 4*(1-x)*s+4*(1+x)*a
+
+theorem composition_ratio {s a x y : ℚ}
+    (pos : 0 ≤ s) (fast : s ≤ a) (low : 0 ≤ x) (high : y ≤ 1) :
+    linkRate s a y ≤ 2 * linkRate s a x := by
+  unfold linkRate
+  linarith [mul_nonneg low (sub_nonneg.mpr fast),
+            mul_nonneg (sub_nonneg.mpr high) (sub_nonneg.mpr fast)]
+
+/-- Casey et al. (1991) Tables 2–3. Allow independent one-sigma range
+sensitivities for the printed Si flux and specific area in each sample.
+Any extra positive multiplier needed at Grass Valley relative to
+Keystone must exceed 155 under the constant-chemistry bridge model. -/
+theorem composition_floor {l h gain : ℚ}
+    (lo : l ≤ (1.08+0.6)*0.49/(0.49-0.05))
+    (hi : (643-40)*0.52/(0.52+0.02) ≤ h)
+    (nonneg : 0 ≤ gain) (model : h ≤ gain*(2*l)) : 155 < gain := by
+  have b := mul_le_mul_of_nonneg_left lo nonneg
+  linarith
+
+/-- Two states of a fixed surface. Initially the ratio of protonated to
+neutral sites is u. Multiplying proton activity by f scales the ratio
+to fu. No pKa, site ratio or nonnegative rate constants are fitted. -/
+def turnover (n a u : ℚ) := (n+a*u)/(1+u)
+
+theorem activity_floor {n a u f : ℚ}
+    (nn : 0 ≤ n) (na : 0 ≤ a) (nu : 0 ≤ u)
+    (down : 0 ≤ f) (up : f ≤ 1) :
+    f * turnover n a u ≤ turnover n a (f*u) := by
+  have hu := mul_nonneg down nu
+  have hu' := mul_le_of_le_one_left nu up
+  unfold turnover
+  rw [← mul_div_assoc]
+  have h : f*(n+a*u) ≤ n+a*(f*u) := by
+    linarith [mul_le_of_le_one_left nn up]
+  apply (div_le_div_iff₀ (by linarith : 0 < 1+u) (by linarith : 0 < 1+f*u)).mpr
+  exact (mul_le_mul_of_nonneg_right h (by linarith)).trans
+    (mul_le_mul_of_nonneg_left (by linarith) (add_nonneg nn (mul_nonneg na hu)))
+
+/-- Hellmann et al. (2010), 100 °C acid plateau and final point. For
+a pH increment ≤ 0.2, use an activity ratio ≥ 0.6309. Permit the net
+affinity factor to fall to 0.9999 of its initial value. -/
+theorem albite_transfer {initial final ratio drive : ℚ}
+    (plateau : 5.05 ≤ initial) (slow : final ≤ 2.85)
+    (ph : 0.6309 ≤ ratio) (phi : 0.9999 ≤ drive) :
+    final < 0.895 * (ratio * drive * initial) := by
+  have h := mul_le_mul ph phi (by norm_num) (by linarith)
+  have q := mul_le_mul h plateau (by norm_num) (by linarith)
+  linarith
+
+end GeoLean.Geochemistry.MolecularKinetics.SilicateReactions.AcidHydrolysis
+
+namespace GeoLean.Geochemistry.MolecularKinetics.SilicateReactions.AlkalineQuartz
+
+/-- Steady turnover for an occupied site cycling between a water
+complex A and a pentacoordinate intermediate I. Cleavage renewal is
+instantaneous, and b allows the intermediate to return to A. -/
+theorem reversible_flux {a i k b c j : ℝ}
+    (mass : a+i=1) (balance : k*a=(b+c)*i)
+    (output : j=c*i) (s : 0 < k+b+c) :
+    j = k*c/(k+b+c) := by
+  apply (eq_div_iff s.ne').mpr
+  rw [output]
+  linear_combination k*c*mass - c*balance
+
+/-- With equal positive fractional changes in the forward coefficients,
+the larger gain comes from accelerating formation exactly when it is
+slower than cleavage. No constraint on reverse flux beyond its sign. -/
+theorem rate_control {k b c r : ℝ}
+    (hk : 0 < k) (hb : 0 ≤ b) (hc : 0 < c) (hr : 1 < r) :
+    k*(r*c)/(k+b+r*c) < (r*k)*c/(r*k+b+c) ↔ k < c := by
+  have hp : 0 < r := by linarith
+  rw [show k*(r*c)=r*k*c by ring]
+  rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+  rw [mul_lt_mul_iff_right₀ (by positivity : 0 < r*k*c)]
+  have hmul : (r-1)*k < (r-1)*c ↔ k < c :=
+    mul_lt_mul_iff_right₀ (sub_pos.mpr hr)
+  rw [← hmul]
+  constructor <;> intro h <;> linarith
+
+/-- If the ratio of prefactors is below this threshold, the step with
+the larger barrier need not be slower. E is an energy, u is RT. -/
+theorem rate_order_iff {p q e f u : ℝ} (hp : 0 < p) :
+    p*Real.exp (-e/u) < q*Real.exp (-f/u) ↔
+      Real.exp ((f-e)/u) < q/p := by
+  rw [show (f-e)/u = -e/u - (-f/u) by ring, Real.exp_sub,
+      div_lt_div_iff₀ (Real.exp_pos _) hp]
+  rw [mul_comm p]
+
+/-- In a reversible two-site steady model the reverse H/D rate ratio
+must exceed the product of the forward ratios divided by an observed
+H/D flux ratio below both forward step ratios. -/
+theorem reverse_ratio_requirement {k b c r s t y : ℝ}
+    (hk : 0 < k) (hb : 0 ≤ b) (hc : 0 < c) (hy : 0 < y)
+    (hr : y < r) (hs : y < s)
+    (ratio : y * (r*k+t*b+s*c) = r*s*(k+b+c)) :
+    r*s/y < t := by
+  have rp : 0 < r := by linarith
+  have sp : 0 < s := by linarith
+  rw [div_lt_iff₀ hy]
+  by_contra! h
+  linarith [mul_le_mul_of_nonneg_right h hb,
+    mul_pos (mul_pos rp hk) (sub_pos.mpr hs),
+    mul_pos (mul_pos sp hc) (sub_pos.mpr hr)]
+
+/-- Kinetic example with the printed 20 C forward ratios and the
+printed experimental ratio. The reverse ratio is hypothetical. -/
+theorem reversible_isotope_witness :
+    let b : ℚ := 659/355
+    ((1.25*0.90)/(1.25 + 2*b + 0.90)) / (1/(1+b+1)) = 0.74 := by
+  norm_num
+
+/-- Table 6, TS1. An Arrhenius energy factor E obeys T*log E = const
+if the isotope shift is independent of T. The 20 and 60 degree entries
+violate this condition even after allowing half-unit rounding. -/
+theorem first_energy_shift {a b : ℝ}
+    (ha : 0 < a) (a20 : a ≤ 1.235) (b60 : 1.205 ≤ b) :
+    293.15 * Real.log a < 333.15 * Real.log b := by
+  have x := Real.log_le_log ha a20
+  have y := Real.log_le_log (by norm_num : (0:ℝ) < 1.205) b60
+  have p := Real.log_lt_log (by positivity : (0:ℝ) < (1.235:ℝ)^15)
+    (by norm_num : (1.235:ℝ)^15 < 1.205^17)
+  rw [Real.log_pow, Real.log_pow] at p
+  norm_num at p
+  linarith [Real.log_pos (by norm_num : (1:ℝ) < 1.205)]
+
+/-- Table 6, TS2. The 70 C step ratio requires its energy multiplier
+to exceed 0.84194 after allowing both other factors to round up. -/
+theorem second_energy_floor {e v t : ℝ}
+    (he : 0 < e) (ht : 0 < t)
+    (v70 : v ≤ 1.105) (t70 : t ≤ 1.005)
+    (ratio : 0.935 ≤ v*e*t) :
+    0.84194 < e := by
+  have h := mul_le_mul (mul_le_mul_of_nonneg_right v70 he.le) t70 ht.le
+    (by positivity)
+  linarith
+
+/-- Table 6, TS2. The lower bound forced at 70 C is incompatible with
+the 20 C value under a single temperature-independent energy shift. -/
+theorem second_energy_shift {a b : ℝ}
+    (ha : 0 < a) (a20 : a ≤ 0.815) (b70 : 0.84194 ≤ b) :
+    293.15 * Real.log a < 343.15 * Real.log b := by
+  have x := Real.log_le_log ha a20
+  have y := Real.log_le_log (by norm_num : (0:ℝ) < 0.84194) b70
+  have p := Real.log_lt_log (by positivity : (0:ℝ) < (0.815:ℝ)^11)
+    (by norm_num : (0.815:ℝ)^11 < 0.84194^13)
+  rw [Real.log_pow, Real.log_pow] at p
+  norm_num at p
+  linarith [Real.log_neg (by norm_num : (0:ℝ) < 0.84194) (by norm_num)]
+
+/-- A two-temperature apparent barrier absorbs the site, prefactor and
+driving-force ratio, even with a constant elementary energy E. The u
+variables stand for RT in energy units. -/
+theorem apparent_energy_identity {u v e x y p q : ℝ}
+    (hp : 0 < p) (hq : 0 < q)
+    (cold : x = p*Real.exp (-e/u)) (hot : y = q*Real.exp (-e/v)) :
+    Real.log (y/x) = e*(1/u-1/v) + Real.log (q/p) := by
+  rw [cold, hot, Real.log_div (by positivity) (by positivity),
+    Real.log_mul hq.ne' (by positivity), Real.log_mul hp.ne' (by positivity),
+    Real.log_exp, Real.log_exp, Real.log_div hq.ne' hp.ne']
+  ring
+
+/-- Any positive measured rate can be matched by a free effective site
+and prefactor factor, for any proposed elementary energy. -/
+theorem free_factor {r e u : ℝ} (hr : 0 < r) :
+    ∃ p : ℝ, 0 < p ∧ r = p*Real.exp (-e/u) := by
+  exact ⟨r/Real.exp (-e/u), by positivity,
+    (div_mul_cancel₀ r (Real.exp_pos _).ne').symm⟩
+
+end GeoLean.Geochemistry.MolecularKinetics.SilicateReactions.AlkalineQuartz
