@@ -16,5 +16,8 @@ import GeoLean.Hydrogeology.MtSimon.MeshBudget
 import GeoLean.Oil.SteamChamberHeat
 import GeoLean.Geochemistry.ReactiveTransport.StorageObservations
 import GeoLean.Hydrogeology.PressureObservations
+import GeoLean.Geochemistry.ReactiveTransport.EvolvingPoreVolume
+import GeoLean.Geochemistry.ReactiveTransport.TransportError
+import GeoLean.Hydrogeology.PermeabilityEnvelope
 
 /-! # Reactive transport in porous media -/
