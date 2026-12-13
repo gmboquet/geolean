@@ -528,3 +528,34 @@ theorem atlantic_thermal_uptake {F : Type*} (faces : Finset F) (q t : F → ℚ)
   ring
 
 end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+alias reflux_magnesium_limits_replacement :=
+  GeoLean.Geochemistry.XiaoTransportChecks.reflux_magnesium_limits_replacement
+alias ketton_excludes_constant_rate :=
+  GeoLean.Geochemistry.XiaoTransportChecks.ketton_excludes_constant_rate
+alias ketton_excludes_constant_rate_with_time_rounding :=
+  GeoLean.Geochemistry.XiaoTransportChecks.ketton_excludes_constant_rate_with_time_rounding
+alias ketton_nominal_prediction :=
+  GeoLean.Geochemistry.XiaoTransportChecks.ketton_nominal_prediction
+alias dolomite_replacement_balances :=
+  GeoLean.Geochemistry.XiaoTransportChecks.dolomite_replacement_balances
+
+export GeoLean.Geochemistry.XiaoReservoirInitialData
+  (RefluxStep deliveredMg finalMg compactedPorosity)
+alias integrated_reflux_magnesium :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.integrated_reflux_magnesium
+alias reflux_extent_from_feed :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.reflux_extent_from_feed
+alias reflux_cement_threshold :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.reflux_cement_threshold
+alias tengiz_halite_literal_closure :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.tengiz_halite_literal_closure
+alias south_atlantic_porosity_order :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.south_atlantic_porosity_order
+
+alias fracture_matrix_net_opening :=
+  GeoLean.Geochemistry.XiaoTransportChapters.fracture_matrix_net_opening
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis

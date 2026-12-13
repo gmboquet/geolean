@@ -113,3 +113,13 @@ theorem poisson_ratio_order {a b : ℚ} (ha : 1 < a) (hb : 1 < b) :
   constructor <;> intro h <;> linarith
 
 end GeoLean.Geophysics.ElasticWellLogs
+
+namespace GeoLean.Geophysics.ElasticWellLogs.Inversion
+
+alias dynamic_moduli_from_wave_balance :=
+  GeoLean.Statistics.XiaoLearningDerivations.dynamic_moduli_from_wave_balance
+
+alias printed_bulk_formula_is_shear :=
+  GeoLean.Statistics.XiaoLearningChecks.printed_bulk_formula_is_shear
+
+end GeoLean.Geophysics.ElasticWellLogs.Inversion

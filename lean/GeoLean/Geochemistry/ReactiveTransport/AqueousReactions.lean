@@ -199,3 +199,25 @@ theorem anhydrite_signs (p i : ℚ)
   · linarith [(abs_le.mp association).1]
 
 end GeoLean.Geochemistry.ReactiveTransport.AqueousReactions
+
+namespace GeoLean.Geochemistry.ReactiveTransport.AqueousReactions
+
+export GeoLean.Geochemistry.XiaoTransportChecks
+  (ionicStrength)
+alias carbonate_buffer_fugacity_order :=
+  GeoLean.Geochemistry.XiaoTransportChecks.carbonate_buffer_fugacity_order
+alias undersaturation_drives_dissolution :=
+  GeoLean.Geochemistry.XiaoTransportChecks.undersaturation_drives_dissolution
+alias ionic_strength_scaling :=
+  GeoLean.Geochemistry.XiaoTransportChecks.ionic_strength_scaling
+alias wetland_nitrogen_budget :=
+  GeoLean.Geochemistry.XiaoTransportChecks.wetland_nitrogen_budget
+alias monod_uptake_bounds :=
+  GeoLean.Geochemistry.XiaoTransportChecks.monod_uptake_bounds
+
+alias sulfate_stationary_rate :=
+  GeoLean.Geochemistry.XiaoTransportChapters.sulfate_stationary_rate
+alias wetland_effluent_median_errors :=
+  GeoLean.Geochemistry.XiaoTransportChapters.wetland_effluent_median_errors
+
+end GeoLean.Geochemistry.ReactiveTransport.AqueousReactions

@@ -52,3 +52,10 @@ namespace GeoLean.Physics.ElasticPlaneMode
 export GeoLean.Statistics.XiaoLearningDerivations (PlaneMode stiffness_of_plane_mode)
 
 end GeoLean.Physics.ElasticPlaneMode
+
+namespace GeoLean.Physics.ElasticPlaneMode.Propagation
+
+alias stiffness_of_plane_mode :=
+  GeoLean.Statistics.XiaoLearningDerivations.stiffness_of_plane_mode
+
+end GeoLean.Physics.ElasticPlaneMode.Propagation

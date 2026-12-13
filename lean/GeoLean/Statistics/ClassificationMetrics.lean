@@ -236,3 +236,21 @@ theorem adverse_under_one_change {hits : ℝ} (bound : hits ≤ 4 + 1) :
     hits / 9 < 0.8696 := by linarith
 
 end GeoLean.Statistics.ClassificationMetrics.CoreStructure
+
+namespace GeoLean.Statistics.ClassificationMetrics
+
+alias confusion_accuracy_from_classes :=
+  GeoLean.Statistics.XiaoLearningChecks.confusion_accuracy_from_classes
+alias removing_errors_inflates_retained_accuracy :=
+  GeoLean.Statistics.XiaoLearningChecks.removing_errors_inflates_retained_accuracy
+
+alias core_accuracy_from_printed_supports :=
+  GeoLean.Statistics.XiaoLearningDerivations.core_accuracy_from_printed_supports
+alias core_table2_requires_scoring_roster :=
+  GeoLean.Statistics.XiaoLearningDerivations.core_table2_requires_scoring_roster
+alias sandstone_class_shares_sum_one :=
+  GeoLean.Statistics.XiaoLearningDerivations.sandstone_class_shares_sum_one
+alias core_facies_reported_configuration_means :=
+  GeoLean.Statistics.XiaoLearningDerivations.core_facies_reported_configuration_means
+
+end GeoLean.Statistics.ClassificationMetrics

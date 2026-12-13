@@ -193,3 +193,17 @@ theorem nested_eur_coverage {Well : Type*} (held : Finset Well)
   exact Finset.mem_filter.mpr ⟨h, (lower w).trans left, right.trans (upper w)⟩
 
 end GeoLean.Oil.ShaleGasProduction
+
+namespace GeoLean.Oil.ShaleGasProduction
+
+alias arps_harmonic_rate_nonincreasing :=
+  GeoLean.Statistics.XiaoLearningChecks.arps_harmonic_rate_nonincreasing
+
+alias fayetteville_production_from_pressure :=
+  GeoLean.Statistics.XiaoLearningDerivations.fayetteville_production_from_pressure
+alias marcellus_phase_identifiability :=
+  GeoLean.Statistics.XiaoLearningDerivations.marcellus_phase_identifiability
+alias marcellus_printed_scenarios :=
+  GeoLean.Statistics.XiaoLearningDerivations.marcellus_printed_scenarios
+
+end GeoLean.Oil.ShaleGasProduction

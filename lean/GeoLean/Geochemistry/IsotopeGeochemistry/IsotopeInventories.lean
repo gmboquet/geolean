@@ -101,3 +101,14 @@ theorem gas_equilibrium_heavy_inventories {hA hB lA lB total qA qB thermal : ℝ
 #print axioms gas_equilibrium_heavy_inventories
 
 end GeoLean.Geochemistry.XiaoMolecularDerivations
+
+namespace GeoLean.Geochemistry.IsotopeGeochemistry.IsotopeInventories
+
+alias petroleum_cumulative_isotope_ratio :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.petroleum_cumulative_isotope_ratio
+alias sulfur_empty_box_source_ratio :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.sulfur_empty_box_source_ratio
+alias gas_equilibrium_heavy_inventories :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.gas_equilibrium_heavy_inventories
+
+end GeoLean.Geochemistry.IsotopeGeochemistry.IsotopeInventories

@@ -61,3 +61,13 @@ theorem sdtw_endpoint_stable {Path Depth : Type*} (endpoint : Path → Depth)
     minimum winner, separation candidate h]
 
 end GeoLean.Geophysics.WellTopPicks
+
+namespace GeoLean.Geophysics.WellTopPicks
+
+alias separated_top_intervals_preserve_order :=
+  GeoLean.Statistics.XiaoLearningChecks.separated_top_intervals_preserve_order
+
+alias brf_thickness_uncertainty :=
+  GeoLean.Statistics.XiaoLearningDerivations.brf_thickness_uncertainty
+
+end GeoLean.Geophysics.WellTopPicks

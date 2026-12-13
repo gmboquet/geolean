@@ -716,3 +716,37 @@ theorem non_gas_plus_export {Cell Edge Species Reaction : Type}
     linarith
 
 end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage.NaturalCarbon
+
+namespace GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
+
+export GeoLean.Geochemistry.ReactiveReservoirBalance.Xiao
+  (siliciclasticInitialPct carbonateInitialPct smectiteCharge)
+alias printed_table_volume_closes :=
+  GeoLean.Geochemistry.ReactiveReservoirBalance.Xiao.printed_table_volume_closes
+alias printed_calcium_smectite_charge :=
+  GeoLean.Geochemistry.ReactiveReservoirBalance.Xiao.printed_calcium_smectite_charge
+
+alias trap_partitions_bound_carbon :=
+  GeoLean.Geochemistry.XiaoTransportChecks.trap_partitions_bound_carbon
+alias competitive_langmuir_capacity :=
+  GeoLean.Geochemistry.XiaoTransportChecks.competitive_langmuir_capacity
+
+export GeoLean.Geochemistry.XiaoReservoirInitialData
+  (naturalCO2Solids newAlbanyDenominator newAlbanyCO2Loading newAlbanyCH4Loading)
+alias natural_co2_initial_volume_inconsistent :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.natural_co2_initial_volume_inconsistent
+alias natural_co2_rounding_excludes_closure :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.natural_co2_rounding_excludes_closure
+alias new_albany_loading_threshold :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.new_albany_loading_threshold
+alias new_albany_residual_range :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.new_albany_residual_range
+
+alias songliao_printed_partition :=
+  GeoLean.Geochemistry.XiaoTransportChapters.songliao_printed_partition
+alias songliao_shares_exclude_closure :=
+  GeoLean.Geochemistry.XiaoTransportChapters.songliao_shares_exclude_closure
+alias two_mineral_trapping_capacity :=
+  GeoLean.Geochemistry.XiaoTransportChapters.two_mineral_trapping_capacity
+
+end GeoLean.Geochemistry.ReactiveTransport.CarbonStorage

@@ -188,3 +188,24 @@ theorem wet_steam_enthalpy_gap (liquid vapor hot quality : ℚ)
     mul_le_mul_of_nonneg_left vaporUpper q]
 
 end GeoLean.Oil.SteamChamberHeat
+
+namespace GeoLean.Oil.SteamChamberHeat
+
+export GeoLean.Geochemistry.XiaoHeavyOilHeat
+  (erfc printedTemperature)
+alias moving_traces :=
+  GeoLean.Geochemistry.XiaoHeavyOilHeat.moving_traces
+alias erfc_pos :=
+  GeoLean.Geochemistry.XiaoHeavyOilHeat.erfc_pos
+alias printed_solution_misses_finite_boundary :=
+  GeoLean.Geochemistry.XiaoHeavyOilHeat.printed_solution_misses_finite_boundary
+
+alias steam_exchange_energy_budget :=
+  GeoLean.Geochemistry.XiaoTransportChecks.steam_exchange_energy_budget
+
+alias sagd_fixed_boundary_pullback :=
+  GeoLean.Geochemistry.XiaoTransportChapters.sagd_fixed_boundary_pullback
+alias sagd_incompatible_closed_corner :=
+  GeoLean.Geochemistry.XiaoTransportChapters.sagd_incompatible_closed_corner
+
+end GeoLean.Oil.SteamChamberHeat

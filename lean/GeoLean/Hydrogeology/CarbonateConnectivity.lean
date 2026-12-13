@@ -301,3 +301,14 @@ theorem acceleration_excludes (p q r a b c err : ℚ)
   linarith
 
 end GeoLean.Hydrogeology.CarbonateConnectivity
+
+namespace GeoLean.Hydrogeology.CarbonateConnectivity
+
+export GeoLean.Geochemistry.XiaoCarbonateDomains
+  (sweetEdge)
+alias dolomite_path_from_enclosures :=
+  GeoLean.Geochemistry.XiaoCarbonateDomains.dolomite_path_from_enclosures
+alias dolomite_disconnection_from_enclosures :=
+  GeoLean.Geochemistry.XiaoCarbonateDomains.dolomite_disconnection_from_enclosures
+
+end GeoLean.Hydrogeology.CarbonateConnectivity

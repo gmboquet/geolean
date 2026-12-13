@@ -255,3 +255,16 @@ theorem euler_bias {γ dt σ : ℝ} (g : 0 < γ) (h : 0 < dt) (stable : dt * γ 
   nlinarith [mul_pos h (sq_pos_of_pos g)]
 
 end GeoLean.Geochemistry.ReactiveTransport.ReactionUpscaling
+
+namespace GeoLean.Geochemistry.ReactiveTransport.ReactionUpscaling
+
+alias two_cell_bimolecular_mean_defect :=
+  GeoLean.Geochemistry.XiaoTransportChecks.two_cell_bimolecular_mean_defect
+
+alias segregated_inlet_rate_defect :=
+  GeoLean.Geochemistry.XiaoReservoirInitialData.segregated_inlet_rate_defect
+
+alias monod_upscaling_defect :=
+  GeoLean.Geochemistry.XiaoTransportChapters.monod_upscaling_defect
+
+end GeoLean.Geochemistry.ReactiveTransport.ReactionUpscaling

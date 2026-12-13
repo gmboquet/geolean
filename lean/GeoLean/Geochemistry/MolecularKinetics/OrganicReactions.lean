@@ -375,3 +375,25 @@ theorem isotope_slope {n marked parent : ℝ} (pos : 0 < n) :
 theorem isotope_defect (heavyR : ℕ) : heavyR + 1 ≠ heavyR + 2 := by omega
 
 end GeoLean.Geochemistry.MolecularKinetics.OrganicReactions.Petroleum
+
+namespace GeoLean.Geochemistry.MolecularKinetics.OrganicReactions
+
+alias competing_cracking_channels :=
+  GeoLean.Geochemistry.XiaoMolecularChecks.competing_cracking_channels
+alias extent_bounds_from_proxy :=
+  GeoLean.Geochemistry.XiaoMolecularChecks.extent_bounds_from_proxy
+
+alias thiadiamondoid_table2 :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.thiadiamondoid_table2
+alias thiadiamondoid_sulfur_budget :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.thiadiamondoid_sulfur_budget
+alias thermal_stage_order :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.thermal_stage_order
+alias ethane_g2_reference_gap :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.ethane_g2_reference_gap
+alias thiadiamondoid_low_volatility_margin :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.thiadiamondoid_low_volatility_margin
+alias thiadiamondoid_unbounded_extent :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.thiadiamondoid_unbounded_extent
+
+end GeoLean.Geochemistry.MolecularKinetics.OrganicReactions

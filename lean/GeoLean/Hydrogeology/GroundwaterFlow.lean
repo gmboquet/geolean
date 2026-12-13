@@ -101,3 +101,19 @@ theorem sharp_interface_from_hydrostatics
 #print axioms sharp_interface_from_hydrostatics
 
 end GeoLean.Geochemistry.XiaoCarbonateDomains
+
+namespace GeoLean.Hydrogeology.GroundwaterFlow
+
+alias geothermal_density_drives_flow :=
+  GeoLean.Geochemistry.XiaoTransportChecks.geothermal_density_drives_flow
+alias salinity_can_offset_buoyancy :=
+  GeoLean.Geochemistry.XiaoTransportChecks.salinity_can_offset_buoyancy
+alias series_connection_transmissibility :=
+  GeoLean.Geochemistry.XiaoTransportChecks.series_connection_transmissibility
+alias capillary_entry_blocks_gas :=
+  GeoLean.Geochemistry.XiaoTransportChecks.capillary_entry_blocks_gas
+
+alias sharp_interface_from_hydrostatics :=
+  GeoLean.Geochemistry.XiaoCarbonateDomains.sharp_interface_from_hydrostatics
+
+end GeoLean.Hydrogeology.GroundwaterFlow
