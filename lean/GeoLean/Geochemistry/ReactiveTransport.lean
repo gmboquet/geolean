@@ -10,6 +10,7 @@ import GeoLean.Geochemistry.ReactiveTransport.ReactionUpscaling
 import GeoLean.Hydrogeology.GroundwaterFlow
 import GeoLean.Hydrogeology.SoluteTransport
 import GeoLean.Hydrogeology.CarbonateConnectivity
+import GeoLean.Hydrogeology.ConductanceBounds
 import GeoLean.Hydrogeology.PressureRelaxation
 import GeoLean.Hydrogeology.MtSimon.MeshBudget
 import GeoLean.Oil.SteamChamberHeat
