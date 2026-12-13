@@ -510,3 +510,5 @@ import GeoLean.ComputationalGeoscience
 #print axioms GeoLean.Statistics.SegmentationMetrics.surrogate_label_agreement_limit
 #print axioms GeoLean.Statistics.SegmentationMetrics.surrogate_truth_nonidentification
 #print axioms GeoLean.Statistics.SegmentationMetrics.tahe_patch_addresses_repeat
+#print axioms GeoLean.Hydrogeology.ConductanceBounds.dual_bound
+#print axioms GeoLean.Hydrogeology.ConductanceBounds.enclosure
