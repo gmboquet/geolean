@@ -121,4 +121,32 @@ theorem excludes_implicit (u : ℕ → ℝ) {C K H dt a b c : ℝ} (m : ℕ)
   · exact implicit_solution u cap link step m (fun i hi => scheme i (by omega))
   · rw [implicit_solution u cap link step (2*m) scheme, Nat.mul_comm 2 m, pow_mul]
 
+/-- In the same digitization the smallest signed rise across both
+intervals before padding is 28 pixels. The two endpoint errors can
+cost at most eight more pixels together. -/
+theorem trace_rise {p r pixels scale e₀ e₂ : ℝ}
+    (ink : 28 ≤ pixels) (axes : 0 < scale ∧ scale ≤ 271)
+    (a : e₀ ≤ 4) (c : -4 ≤ e₂)
+    (readout : (r - p) * scale = 50 * (pixels + e₂ - e₀)) :
+    2.21 < r - p := by
+  apply (mul_lt_mul_iff_left₀ axes.1).mp
+  linarith [axes.2]
+
+/-- Signed endpoint rise fixes the direction even when the driving head
+is unknown. Applies to either exponential or implicit decay over the
+observation interval. -/
+theorem any_head_gap {p q r a b c H factor : ℝ}
+    (damping : 0 ≤ factor ∧ factor ≤ 1)
+    (first : H - q = (H - p) * factor)
+    (second : H - r = (H - p) * factor^2)
+    (rise : 2.21 < c-a) (data : 1.47 < a+c-2*b) :
+    0.3675 < |p-a| ∨ 0.3675 < |q-b| ∨ 0.3675 < |r-c| := by
+  by_cases h : p ≤ H
+  · exact trace_gap h first second data
+  have lower : H - p ≤ (H-p)*factor^2 := by
+    have hf : factor^2 ≤ 1 := by nlinarith [damping.1, damping.2]
+    simpa using mul_le_mul_of_nonpos_left hf (sub_nonpos.mpr (le_of_not_ge h))
+  by_contra! bad
+  linarith [(abs_le.mp bad.1).2, (abs_le.mp bad.2.2).1]
+
 end GeoLean.Hydrogeology.PressureRelaxation
