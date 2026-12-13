@@ -195,3 +195,10 @@ theorem nested_mean_bounds {I : Type*} [Fintype I] [Nonempty I]
   exact ⟨monotone _ _ fun i j => (point i j).1, monotone _ _ fun i j => (point i j).2⟩
 
 end GeoLean.Statistics.ProductionForecastConstraints
+
+namespace GeoLean.Statistics.AttentionForecasting
+
+alias volve_affine_decode_negative :=
+  GeoLean.Statistics.XiaoLearningDerivations.volve_affine_decode_negative
+
+end GeoLean.Statistics.AttentionForecasting

@@ -305,3 +305,14 @@ theorem marine_cohort_integral (φ k T : ℝ) (hp : 0 ≤ φ) (hk : 0 < k) (ht :
   ring
 
 end GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
+
+namespace GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
+
+alias replacement_opens_pores_iff :=
+  GeoLean.Geochemistry.XiaoTransportChecks.replacement_opens_pores_iff
+alias deposition_mixes_pore_volume :=
+  GeoLean.Geochemistry.XiaoTransportChecks.deposition_mixes_pore_volume
+alias mineral_volume_error_bounds_porosity :=
+  GeoLean.Geochemistry.XiaoTransportChecks.mineral_volume_error_bounds_porosity
+
+end GeoLean.Geochemistry.ReactiveTransport.MineralPorosity

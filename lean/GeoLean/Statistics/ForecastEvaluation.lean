@@ -307,3 +307,23 @@ theorem clip_loss_gain {truth forecast ε : ℝ} (ht : 0 ≤ truth)
       (show 0 ≤ -forecast + ε by linarith), mul_nonpos_of_nonpos_of_nonneg h ht]
 
 end GeoLean.Statistics.ForecastEvaluation.Weirong
+
+namespace GeoLean.Statistics.ForecastEvaluation
+
+export GeoLean.Statistics.XiaoLearningChecks
+  (pooledCrossProduct)
+alias pooling_can_reverse_gas_water_trend :=
+  GeoLean.Statistics.XiaoLearningChecks.pooling_can_reverse_gas_water_trend
+alias conference_psl_table3_ranking :=
+  GeoLean.Statistics.XiaoLearningChecks.conference_psl_table3_ranking
+alias weirong_table2_ranking :=
+  GeoLean.Statistics.XiaoLearningChecks.weirong_table2_ranking
+
+alias pooled_mse_rsq_identity :=
+  GeoLean.Statistics.XiaoLearningDerivations.pooled_mse_rsq_identity
+alias weirong_table3_incompatible_pooled_scores :=
+  GeoLean.Statistics.XiaoLearningDerivations.weirong_table3_incompatible_pooled_scores
+alias weirong_no_common_roster :=
+  GeoLean.Statistics.XiaoLearningDerivations.weirong_no_common_roster
+
+end GeoLean.Statistics.ForecastEvaluation

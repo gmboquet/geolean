@@ -675,3 +675,47 @@ theorem free_factor {r e u : ℝ} (hr : 0 < r) :
     (div_mul_cancel₀ r (Real.exp_pos _).ne').symm⟩
 
 end GeoLean.Geochemistry.MolecularKinetics.SilicateReactions.AlkalineQuartz
+
+namespace GeoLean.Geochemistry.MolecularKinetics.SilicateReactions
+
+export GeoLean.Geochemistry.MolecularKinetics.Xiao
+  (SilicateFragment pentacoordinateWavenumbers BarrierTableEntry)
+alias pentacoordinate_path_balanced :=
+  GeoLean.Geochemistry.MolecularKinetics.Xiao.pentacoordinate_path_balanced
+alias pentacoordinate_reported_spectrum :=
+  GeoLean.Geochemistry.MolecularKinetics.Xiao.pentacoordinate_reported_spectrum
+alias pentacoordinate_reported_curvature :=
+  GeoLean.Geochemistry.MolecularKinetics.Xiao.pentacoordinate_reported_curvature
+alias quartz_alkaline_paths_balanced :=
+  GeoLean.Geochemistry.MolecularKinetics.Xiao.quartz_alkaline_paths_balanced
+alias silicate_acid_paths_balanced :=
+  GeoLean.Geochemistry.MolecularKinetics.Xiao.silicate_acid_paths_balanced
+alias quartz_printed_barriers_ordered :=
+  GeoLean.Geochemistry.MolecularKinetics.Xiao.quartz_printed_barriers_ordered
+alias quartz_barrier_table_arithmetic :=
+  GeoLean.Geochemistry.MolecularKinetics.Xiao.quartz_barrier_table_arithmetic
+
+alias pentacoordinate_energy_rises :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.pentacoordinate_energy_rises
+alias acid_silicate_neutral_share :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.acid_silicate_neutral_share
+alias acid_silicate_high_temperature_factors :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.acid_silicate_high_temperature_factors
+alias acid_table17_no_common_frequency_factor :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.acid_table17_no_common_frequency_factor
+alias quartz_serial_throughput :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.quartz_serial_throughput
+alias quartz_table6_serial_counterexample :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.quartz_table6_serial_counterexample
+alias quartz_table6_serial_witness :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.quartz_table6_serial_witness
+alias pentacoordinate_perturbed_energy :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.pentacoordinate_perturbed_energy
+alias acid_fixed_share_minimum_error :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.acid_fixed_share_minimum_error
+alias quartz_serial_ratio_floor :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.quartz_serial_ratio_floor
+alias quartz_steady_isotope_gap :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.quartz_steady_isotope_gap
+
+end GeoLean.Geochemistry.MolecularKinetics.SilicateReactions

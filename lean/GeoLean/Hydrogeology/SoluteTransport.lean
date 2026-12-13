@@ -137,3 +137,17 @@ theorem opalinus_tracer_flux (g H Cl I : ℝ) (gradient : 0 < g)
 #print axioms opalinus_tracer_flux
 
 end GeoLean.Hydrogeology.SoluteTransport
+
+namespace GeoLean.Hydrogeology.SoluteTransport
+
+alias linear_sorption_retards_transport :=
+  GeoLean.Geochemistry.XiaoTransportChecks.linear_sorption_retards_transport
+alias two_cell_diffusion_step :=
+  GeoLean.Geochemistry.XiaoTransportChecks.two_cell_diffusion_step
+
+alias groundwater_conservative_mixing :=
+  GeoLean.Geochemistry.XiaoTransportChapters.groundwater_conservative_mixing
+alias barrier_steady_flux :=
+  GeoLean.Geochemistry.XiaoTransportChapters.barrier_steady_flux
+
+end GeoLean.Hydrogeology.SoluteTransport

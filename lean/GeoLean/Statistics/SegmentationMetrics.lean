@@ -240,3 +240,19 @@ theorem patch_count {m n : ℕ} (h : m ≤ n) : m * n * n ≠ 912 := by
   interval_cases n <;> omega
 
 end GeoLean.Statistics.SegmentationMetrics.Fault
+
+namespace GeoLean.Statistics.SegmentationMetrics
+
+alias intersection_over_union_le_precision :=
+  GeoLean.Statistics.XiaoLearningChecks.intersection_over_union_le_precision
+alias surrogate_label_agreement_limit :=
+  GeoLean.Statistics.XiaoLearningChecks.surrogate_label_agreement_limit
+alias dice_from_intersection_over_union :=
+  GeoLean.Statistics.XiaoLearningChecks.dice_from_intersection_over_union
+
+alias ant_tracking_threshold_band :=
+  GeoLean.Statistics.XiaoLearningDerivations.ant_tracking_threshold_band
+alias attention_fault_dice_loss_bounds :=
+  GeoLean.Statistics.XiaoLearningDerivations.attention_fault_dice_loss_bounds
+
+end GeoLean.Statistics.SegmentationMetrics

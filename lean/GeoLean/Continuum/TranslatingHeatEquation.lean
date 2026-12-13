@@ -69,3 +69,12 @@ namespace GeoLean.Continuum.TranslatingHeatEquation
 export GeoLean.Geochemistry.XiaoHeavyOilHeat (moving moving_gradient moving_heat_equation)
 
 end GeoLean.Continuum.TranslatingHeatEquation
+
+namespace GeoLean.Continuum.TranslatingHeatEquation.MovingFrame
+
+alias moving_gradient :=
+  GeoLean.Geochemistry.XiaoHeavyOilHeat.moving_gradient
+alias moving_heat_equation :=
+  GeoLean.Geochemistry.XiaoHeavyOilHeat.moving_heat_equation
+
+end GeoLean.Continuum.TranslatingHeatEquation.MovingFrame

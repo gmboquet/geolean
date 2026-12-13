@@ -85,3 +85,17 @@ theorem aggregate_gain {I : Type*} [Fintype I] {D : Type*}
   Finset.sum_le_sum fun i _ => best i _ (allowed i)
 
 end GeoLean.Statistics.FeatureAttribution
+
+namespace GeoLean.Statistics.FeatureAttribution
+
+alias two_feature_shapley_efficiency :=
+  GeoLean.Statistics.XiaoLearningChecks.two_feature_shapley_efficiency
+
+export GeoLean.Statistics.XiaoLearningDerivations
+  (marginalSum)
+alias shap_marginals_telescope :=
+  GeoLean.Statistics.XiaoLearningDerivations.shap_marginals_telescope
+alias shap_complete_order_average :=
+  GeoLean.Statistics.XiaoLearningDerivations.shap_complete_order_average
+
+end GeoLean.Statistics.FeatureAttribution

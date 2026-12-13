@@ -34,6 +34,30 @@ Import `GeoLean.ComputationalGeoscience` for the full collection, or start with 
 | Which elastic moduli follow from P- and S-wave slownesses? | [Elastic well logs](lean/GeoLean/Geophysics/ElasticWellLogs.lean) |
 | How are forecasts, classifications, and segmentations scored? | [Statistical learning](lean/GeoLean/Statistics/MachineLearning.lean) |
 
+The theorem names follow the scientific topic. For example, use
+[carbonate diagenesis](lean/GeoLean/Geochemistry/ReactiveTransport/CarbonateDiagenesis.lean)
+to bound the moles of dolomite formed from the available magnesium. This
+balance assumes one mole of magnesium per mole of dolomite and includes
+all inputs in the initial inventory and delivered amount.
+
+```lean
+import GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+open GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+
+example {initial delivered dolomite remaining : ℝ}
+    (nonneg : 0 ≤ remaining)
+    (balance : initial + delivered = dolomite + remaining) :
+    dolomite ≤ initial + delivered :=
+  reflux_magnesium_limits_replacement nonneg balance
+```
+
+Use [pressure relaxation](lean/GeoLean/Hydrogeology/PressureRelaxation.lean)
+to compare continuous and implicit responses, [isotope inventories](lean/GeoLean/Geochemistry/IsotopeGeochemistry/IsotopeInventories.lean)
+for heavy and light species balances, and [forecast evaluation](lean/GeoLean/Statistics/ForecastEvaluation.lean)
+for the effect of pooling on scores. Existing import paths remain valid.
+The subject aliases reuse the original proofs and count once in a proof audit.
+
 For the Mt. Simon study, the [radial field budget](lean/GeoLean/Hydrogeology/MtSimon/CarbonBudget.lean)
 sets out the domain, initial inventory, and boundary fluxes. It imports the
 [local conservation law](lean/GeoLean/Continuum/LocalFieldToCellBalance.lean).

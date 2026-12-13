@@ -124,3 +124,13 @@ theorem recognition_bounds (both gain loss neither : ℚ)
   exact ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 end GeoLean.Oil.PetroleumOntology
+
+namespace GeoLean.Oil.PetroleumOntology
+
+alias kind_of_preserves_inherited_type :=
+  GeoLean.Statistics.XiaoLearningChecks.kind_of_preserves_inherited_type
+
+alias petro_part_of_does_not_entail_subclass :=
+  GeoLean.Statistics.XiaoLearningDerivations.petro_part_of_does_not_entail_subclass
+
+end GeoLean.Oil.PetroleumOntology

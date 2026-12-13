@@ -326,3 +326,10 @@ theorem isotope_readings {r a b t : ℝ} (r0 : 0.1615 ≤ r) (r1 : r ≤ 0.2105)
   · linarith [mul_le_mul_of_nonneg_left a1 wa, mul_le_mul_of_nonneg_left b1 wb]
 
 end GeoLean.Geochemistry.MolecularKinetics.TransitionStateTheory
+
+namespace GeoLean.Geochemistry.MolecularKinetics.TransitionStateTheory
+
+alias orbital_rate_from_transition_flux :=
+  GeoLean.Geochemistry.XiaoMolecularDerivations.orbital_rate_from_transition_flux
+
+end GeoLean.Geochemistry.MolecularKinetics.TransitionStateTheory
