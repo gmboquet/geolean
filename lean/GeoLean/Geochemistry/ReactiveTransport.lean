@@ -1,6 +1,7 @@
 import GeoLean.Geochemistry.ReactiveTransport.ComponentBalance
 import GeoLean.Geochemistry.ReactiveTransport.MineralPorosity
 import GeoLean.Geochemistry.ReactiveTransport.CarbonateDiagenesis
+import GeoLean.Geochemistry.ReactiveTransport.LayeredFlow
 import GeoLean.Geochemistry.ReactiveTransport.MagnesiumSupply
 import GeoLean.Geochemistry.ReactiveTransport.CarbonStorage
 import GeoLean.Geochemistry.ReactiveTransport.AqueousReactions
