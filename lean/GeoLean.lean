@@ -42,6 +42,7 @@ import GeoLean.Continuum.TimeIntegratedInventoryBalance
 import GeoLean.Continuum.MassContinuityBox
 import GeoLean.Continuum.SpeciesReactionInvariant
 import GeoLean.Geochemistry.MolecularKinetics
+import GeoLean.Geochemistry.IsotopeGeochemistry.SulfurPathwayBounds
 import GeoLean.Geochemistry.ReactiveReservoirBalance
 import GeoLean.Geochemistry.MtSimonCarbonBudget
 import GeoLean.Statistics.ProductionForecastConstraints
