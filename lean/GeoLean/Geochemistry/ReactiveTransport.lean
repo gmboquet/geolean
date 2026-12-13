@@ -13,5 +13,7 @@ import GeoLean.Hydrogeology.CarbonateConnectivity
 import GeoLean.Hydrogeology.PressureRelaxation
 import GeoLean.Hydrogeology.MtSimon.MeshBudget
 import GeoLean.Oil.SteamChamberHeat
+import GeoLean.Geochemistry.ReactiveTransport.StorageObservations
+import GeoLean.Hydrogeology.PressureObservations
 
 /-! # Reactive transport in porous media -/

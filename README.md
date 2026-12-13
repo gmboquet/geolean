@@ -58,6 +58,18 @@ for heavy and light species balances, and [forecast evaluation](lean/GeoLean/Sta
 for the effect of pooling on scores. Existing import paths remain valid.
 The subject aliases reuse the original proofs and count once in a proof audit.
 
+For a new dataset, supply your own observation bounds and model assumptions.
+The [pressure tests](lean/GeoLean/Hydrogeology/PressureObservations.lean)
+use arbitrary time spacing and error tolerance. The [storage tests](lean/GeoLean/Geochemistry/ReactiveTransport/StorageObservations.lean)
+separate inventory closure from mass-basis conversion.
+[Isotope fractionation](lean/GeoLean/Geochemistry/IsotopeGeochemistry/FractionationConstraints.lean)
+relates observed contrasts to reaction rates, while
+[forecast identifiability](lean/GeoLean/Statistics/ForecastIdentifiability.lean)
+bounds the error forced by two possible futures with identical histories.
+The [SciCert Core field catalog](../scicert-core/reference/geoscience/computational/README.md)
+connects the proofs to input conditions, measurements and unresolved claims
+in a sibling checkout.
+
 For the Mt. Simon study, the [radial field budget](lean/GeoLean/Hydrogeology/MtSimon/CarbonBudget.lean)
 sets out the domain, initial inventory, and boundary fluxes. It imports the
 [local conservation law](lean/GeoLean/Continuum/LocalFieldToCellBalance.lean).
