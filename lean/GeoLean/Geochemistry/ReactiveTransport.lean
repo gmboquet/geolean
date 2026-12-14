@@ -19,5 +19,10 @@ import GeoLean.Hydrogeology.PressureObservations
 import GeoLean.Geochemistry.ReactiveTransport.EvolvingPoreVolume
 import GeoLean.Geochemistry.ReactiveTransport.TransportError
 import GeoLean.Hydrogeology.PermeabilityEnvelope
+import GeoLean.Geochemistry.ReactiveTransport.MineralReplacement
+import GeoLean.Geochemistry.ReactiveTransport.CalciteFlow
+import GeoLean.Geochemistry.ReactiveTransport.ReactiveChannel
+import GeoLean.Geochemistry.BariumExchange
+import GeoLean.Hydrogeology.SoluteInventory
 
 /-! # Reactive transport in porous media -/
