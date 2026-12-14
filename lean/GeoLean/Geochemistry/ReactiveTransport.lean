@@ -24,5 +24,10 @@ import GeoLean.Geochemistry.ReactiveTransport.CalciteFlow
 import GeoLean.Geochemistry.ReactiveTransport.ReactiveChannel
 import GeoLean.Geochemistry.BariumExchange
 import GeoLean.Hydrogeology.SoluteInventory
+import GeoLean.Geochemistry.ReactiveTransport.FeldsparBudget
+import GeoLean.Hydrogeology.DissolutionChannel
+import GeoLean.Geochemistry.ReactiveTransport.CarbonStorage.NaturalCarbon.ClasticGas
+import GeoLean.Geochemistry.BrineEquilibrium
+import GeoLean.Hydrogeology.WetlandTracer
 
 /-! # Reactive transport in porous media -/
