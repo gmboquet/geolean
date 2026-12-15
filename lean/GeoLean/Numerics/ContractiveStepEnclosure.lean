@@ -11,6 +11,7 @@ The observation bound transports this enclosure through a Lipschitz map.
 namespace GeoLean.Numerics.ContractiveStepEnclosure
 
 open Function Set
+open scoped NNReal
 
 theorem fixedPoint_enclosed {X I : Type*} [MetricSpace X] [CompleteSpace X]
     {domain : Set X} (closed : IsClosed domain) (trial : domain)
