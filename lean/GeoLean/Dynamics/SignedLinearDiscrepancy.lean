@@ -1,9 +1,11 @@
 import GeoLean.Dynamics.DissipativeDecay
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 Signed rational bounds for the survival and convolution factors of a
-linearly draining balance. The use of these inequalities for a particular
-model assumes the variation-of-constants identity for its paired paths.
+linearly draining balance. The variation-of-constants theorem supplies
+the identity for any admitted continuous path satisfying the local
+right-derivative balance and weighted forcing integrability.
 -/
 
 namespace GeoLean.Dynamics.SignedLinearDiscrepancy
@@ -96,5 +98,114 @@ theorem signed_convolution {rate t lower upper : ℝ} (forcing : ℝ → ℝ)
         exact mul_le_mul_of_nonneg_left (bounds s hs).2 (Real.exp_pos _).le)
   rw [intervalIntegral.integral_const_mul] at lowerBound upperBound
   exact ⟨lowerBound, upperBound⟩
+
+/-- Interval multiplication for a nonnegative weight and a signed discrepancy.
+The displayed bounds use only the two active corners on each side. -/
+theorem nonnegative_weight_product_bound
+    {weightLower weightUpper weight valueLower valueUpper value : ℝ}
+    (weightNonnegative : 0 ≤ weightLower)
+    (weightFloor : weightLower ≤ weight) (weightCeiling : weight ≤ weightUpper)
+    (valueFloor : valueLower ≤ value) (valueCeiling : value ≤ valueUpper) :
+    min (weightLower * valueLower) (weightUpper * valueLower) ≤ weight * value ∧
+      weight * value ≤ max (weightLower * valueUpper) (weightUpper * valueUpper) := by
+  have nonnegative := weightNonnegative.trans weightFloor
+  constructor
+  · have endpoint := mul_le_mul_of_nonneg_left valueFloor nonnegative
+    rcases le_total 0 valueLower with lowerNonnegative | lowerNonpositive
+    · exact (min_le_left _ _).trans
+        ((mul_le_mul_of_nonneg_right weightFloor lowerNonnegative).trans endpoint)
+    · exact (min_le_right _ _).trans
+        ((mul_le_mul_of_nonpos_right weightCeiling lowerNonpositive).trans endpoint)
+  · have endpoint := mul_le_mul_of_nonneg_left valueCeiling nonnegative
+    rcases le_total 0 valueUpper with upperNonnegative | upperNonpositive
+    · exact endpoint.trans
+        ((mul_le_mul_of_nonneg_right weightCeiling upperNonnegative).trans (le_max_right _ _))
+    · exact endpoint.trans
+        ((mul_le_mul_of_nonpos_right weightFloor upperNonpositive).trans (le_max_left _ _))
+
+/-- The integrating factor is anchored at the requested endpoint. Piecewise
+supports can share endpoint values even when their one-sided rates differ.
+The theorem assumes an existing path and a constant rate on this support. -/
+theorem variation_of_constants
+    (error forcing : ℝ → ℝ) (rate start finish initial : ℝ)
+    (ordered : start ≤ finish)
+    (opening : error start = initial)
+    (continuousError : ContinuousOn error (Set.Icc start finish))
+    (balance : ∀ s ∈ Set.Ioo start finish,
+      HasDerivWithinAt error (forcing s - rate * error s) (Set.Ioi s) s)
+    (integrable : IntervalIntegrable
+      (fun s => Real.exp (-(rate * (finish - s))) * forcing s) volume start finish) :
+    error finish = Real.exp (-(rate * (finish - start))) * initial +
+      ∫ s in start..finish, Real.exp (-(rate * (finish - s))) * forcing s := by
+  let weight := fun s : ℝ => Real.exp (rate * (s - finish))
+  have kernelEq (s : ℝ) : rate * (s - finish) = -(rate * (finish - s)) := by ring
+  have continuousWeight : Continuous weight := by
+    dsimp only [weight]
+    fun_prop
+  have weightDerivative (s : ℝ) : HasDerivAt weight (weight s * rate) s := by
+    simpa only [weight, id_eq, mul_one] using
+      (((hasDerivAt_id s).sub_const finish).const_mul rate).exp
+  have transformedDerivative (s : ℝ) (hs : s ∈ Set.Ioo start finish) :
+      HasDerivWithinAt (fun u => weight u * error u) (weight s * forcing s) (Set.Ioi s) s := by
+    convert (weightDerivative s).hasDerivWithinAt.mul (balance s hs) using 1 <;> ring
+  have integral := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le ordered
+    (continuousWeight.continuousOn.mul continuousError) transformedDerivative
+      (show IntervalIntegrable (fun s => weight s * forcing s) volume start finish from
+        by simpa only [weight, kernelEq] using integrable)
+  have atFinish : weight finish = 1 := by simp [weight]
+  rw [atFinish, one_mul, opening] at integral
+  calc
+    error finish = weight start * initial + ∫ s in start..finish, weight s * forcing s := by
+      linarith only [integral]
+    _ = _ := by simp only [weight, kernelEq]
+
+/-- Reflect the chronological forcing integral into elapsed lag. The same
+reflection preserves integrability for the signed convolution bound. -/
+theorem lag_weighted_forcing (forcing : ℝ → ℝ) (rate start finish : ℝ)
+    (integrable : IntervalIntegrable
+      (fun s => Real.exp (-(rate * (finish - s))) * forcing s) volume start finish) :
+    IntervalIntegrable (fun lag => Real.exp (-(rate * lag)) * forcing (finish - lag))
+      volume 0 (finish - start) ∧
+      (∫ s in start..finish, Real.exp (-(rate * (finish - s))) * forcing s) =
+        ∫ lag in 0..finish - start, Real.exp (-(rate * lag)) * forcing (finish - lag) := by
+  let weighted := fun s : ℝ => Real.exp (-(rate * (finish - s))) * forcing s
+  have reflect (s : ℝ) : finish - (finish - s) = s := by ring
+  constructor
+  · simpa only [weighted, sub_self, reflect] using (integrable.comp_sub_left finish).symm
+  · symm
+    have shifted := intervalIntegral.integral_comp_sub_left weighted
+      (a := (0 : ℝ)) (b := finish - start) finish
+    simpa only [weighted, reflect, sub_zero] using shifted
+
+/-- Subtract two admitted scalar balances and recover the signed convolution
+with the same physical-minus-candidate convention as the opening error. The
+source terms may vary in time within one held rate interval. -/
+theorem paired_variation_of_constants
+    (physical candidate physicalSource candidateSource : ℝ → ℝ)
+    (rate start finish initialError : ℝ)
+    (ordered : start ≤ finish)
+    (opening : physical start - candidate start = initialError)
+    (physicalContinuous : ContinuousOn physical (Set.Icc start finish))
+    (candidateContinuous : ContinuousOn candidate (Set.Icc start finish))
+    (physicalBalance : ∀ s ∈ Set.Ioo start finish,
+      HasDerivWithinAt physical (physicalSource s - rate * physical s) (Set.Ioi s) s)
+    (candidateBalance : ∀ s ∈ Set.Ioo start finish,
+      HasDerivWithinAt candidate (candidateSource s - rate * candidate s) (Set.Ioi s) s)
+    (integrable : IntervalIntegrable
+      (fun s => Real.exp (-(rate * (finish - s))) * (physicalSource s - candidateSource s))
+      volume start finish) :
+    physical finish - candidate finish = Real.exp (-(rate * (finish - start))) * initialError +
+      ∫ lag in 0..finish - start,
+        Real.exp (-(rate * lag)) * (physicalSource (finish - lag) - candidateSource (finish - lag)) := by
+  let forcing := fun s => physicalSource s - candidateSource s
+  have discrepancyBalance (s : ℝ) (hs : s ∈ Set.Ioo start finish) :
+      HasDerivWithinAt (fun u => physical u - candidate u)
+        (forcing s - rate * (physical s - candidate s)) (Set.Ioi s) s := by
+    convert (physicalBalance s hs).sub (candidateBalance s hs) using 1 <;> (dsimp only [forcing]; ring)
+  have exactBalance := variation_of_constants (fun u => physical u - candidate u) forcing
+    rate start finish initialError ordered opening (physicalContinuous.sub candidateContinuous)
+    discrepancyBalance integrable
+  rw [(lag_weighted_forcing forcing rate start finish integrable).2] at exactBalance
+  exact exactBalance
 
 end GeoLean.Dynamics.SignedLinearDiscrepancy
