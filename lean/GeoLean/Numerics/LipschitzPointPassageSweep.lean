@@ -53,8 +53,9 @@ theorem prefixEnvelope_advance {past : Finset ι} (present : past.Nonempty)
 theorem forwardTighten_initial (time lower upper : ι → ℝ) (rate : ℝ≥0) (anchor : ι) :
     lowerEnvelope {anchor} (Finset.singleton_nonempty _) time lower rate (time anchor) = lower anchor ∧
     upperEnvelope {anchor} (Finset.singleton_nonempty _) time upper rate (time anchor) = upper anchor := by
-  simp only [lowerEnvelope, upperEnvelope, Finset.sup'_singleton, Finset.inf'_singleton,
-    sub_self, abs_zero, mul_zero, sub_zero, add_zero, and_self]
+  constructor <;>
+    simp only [lowerEnvelope, upperEnvelope, Finset.sup'_singleton, Finset.inf'_singleton,
+      sub_self, abs_zero, mul_zero, sub_zero, add_zero]
 
 /-- Append the new point after advancing the old prefix cones to its time. -/
 theorem forwardTighten [DecidableEq ι] {past : Finset ι} (present : past.Nonempty)
