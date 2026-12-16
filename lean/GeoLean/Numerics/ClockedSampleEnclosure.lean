@@ -1,3 +1,4 @@
+import GeoLean.Dynamics.SignedLinearDiscrepancy
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
@@ -77,5 +78,28 @@ theorem admissible_anchor_gap
     _ = d + errorA + errorB := by linarith
   have delta := abs_le.mp (slew.trans (mul_le_mul_of_nonneg_left elapsed nonnegative))
   exact max_le (by linarith only [a.1, b.2, delta.2]) (by linarith only [b.1, a.2, delta.1])
+
+/-- Transport a measured value with a signed rate bound through uncertain
+but positively ordered acquisition and observation clocks. -/
+theorem forward_signed_drift_enclosure
+    {acquired time acquisitionLo acquisitionHi queryLo queryHi measured value valueLo valueHi rateLo rateHi : ℝ}
+    (acquisition : acquisitionLo ≤ acquired ∧ acquired ≤ acquisitionHi)
+    (query : queryLo ≤ time ∧ time ≤ queryHi)
+    (forward : acquisitionHi ≤ queryLo)
+    (reading : valueLo ≤ measured ∧ measured ≤ valueHi)
+    (lower : (time - acquired) * rateLo ≤ value - measured)
+    (upper : value - measured ≤ (time - acquired) * rateHi) :
+    valueLo + min ((queryLo - acquisitionHi) * rateLo) ((queryHi - acquisitionLo) * rateLo) ≤ value ∧
+      value ≤ valueHi + max ((queryLo - acquisitionHi) * rateHi) ((queryHi - acquisitionLo) * rateHi) := by
+  have bounds :
+      (queryLo - acquisitionHi) ≤ time - acquired ∧ time - acquired ≤ (queryHi - acquisitionLo) :=
+    ⟨sub_le_sub query.1 acquisition.2, sub_le_sub query.2 acquisition.1⟩
+  have lo := (GeoLean.Dynamics.SignedLinearDiscrepancy.nonnegative_weight_product_bound
+    (sub_nonneg.mpr forward) bounds.1 bounds.2 (le_refl rateLo) (le_refl rateLo)).1.trans lower
+  have hi := upper.trans (GeoLean.Dynamics.SignedLinearDiscrepancy.nonnegative_weight_product_bound
+    (sub_nonneg.mpr forward) bounds.1 bounds.2 (le_refl rateHi) (le_refl rateHi)).2
+  constructor
+  · linarith only [reading.1, lo]
+  · linarith only [reading.2, hi]
 
 end GeoLean.Numerics.ClockedSampleEnclosure
