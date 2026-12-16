@@ -99,4 +99,24 @@ theorem observation_bound {Index : Type*} [Fintype Index]
     (weighted_error_bound (fun i => |weight i|) error radius
       (fun i => abs_nonneg (weight i)) known) supportAllowance)
 
+
+/-- Signed propagation can tighten a storage error using an independent bound
+at exactly the same endpoint. The additive balance is an explicit premise. -/
+theorem additive_error_intersection
+    (opening increment closing openingLower openingUpper incrementLower incrementUpper
+      endpointLower endpointUpper : ℝ)
+    (balance : closing = opening + increment)
+    (initial : openingLower ≤ opening ∧ opening ≤ openingUpper)
+    (defect : incrementLower ≤ increment ∧ increment ≤ incrementUpper)
+    (endpoint : endpointLower ≤ closing ∧ closing ≤ endpointUpper) :
+    max (openingLower + incrementLower) endpointLower ≤ closing ∧
+      closing ≤ min (openingUpper + incrementUpper) endpointUpper := by
+  have lower : openingLower + incrementLower ≤ closing := by
+    rw [balance]
+    exact add_le_add initial.1 defect.1
+  have upper : closing ≤ openingUpper + incrementUpper := by
+    rw [balance]
+    exact add_le_add initial.2 defect.2
+  exact ⟨max_le lower endpoint.1, le_min upper endpoint.2⟩
+
 end GeoLean.Numerics.ComponentErrorAccumulation
