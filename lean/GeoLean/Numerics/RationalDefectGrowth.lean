@@ -36,11 +36,11 @@ def defectRadius (initial : ℝ) (gain defect : ℕ → ℝ) : ℕ → ℝ
   | 0 => initial
   | n + 1 => gain n * (defectRadius initial gain defect n + defect n)
 
-theorem defectRadius_bounds (initial : ℝ) (gain defect actual local : ℕ → ℝ)
+theorem defectRadius_bounds (initial : ℝ) (gain defect actual realizedDefect : ℕ → ℝ)
     (initialBound : actual 0 ≤ initial)
     (nonnegativeGain : ∀ n, 0 ≤ gain n)
-    (localBound : ∀ n, local n ≤ defect n)
-    (stepBound : ∀ n, actual (n + 1) ≤ gain n * (actual n + local n)) :
+    (localBound : ∀ n, realizedDefect n ≤ defect n)
+    (stepBound : ∀ n, actual (n + 1) ≤ gain n * (actual n + realizedDefect n)) :
     ∀ n, actual n ≤ defectRadius initial gain defect n := by
   intro n
   induction n with
