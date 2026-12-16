@@ -31,9 +31,10 @@ theorem predecessor_projection {x nextLow nextHigh incLow incHigh : ℝ}
 
 /-- Exact elimination of a state constrained by its own interval and by
 adjacent increment intervals. Both induced endpoint intervals are needed. -/
-theorem interior_elimination {x z a b c d lower upper : ℝ}
+theorem interior_elimination {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x z a b c d lower upper : K}
     (hab : a ≤ b) (hcd : c ≤ d) (hbox : lower ≤ upper) :
-    (∃ y : ℝ, lower ≤ y ∧ y ≤ upper ∧ a ≤ y - x ∧ y - x ≤ b ∧
+    (∃ y : K, lower ≤ y ∧ y ≤ upper ∧ a ≤ y - x ∧ y - x ≤ b ∧
         c ≤ z - y ∧ z - y ≤ d) ↔
       (lower - b ≤ x ∧ x ≤ upper - a) ∧
       (lower + c ≤ z ∧ z ≤ upper + d) ∧
