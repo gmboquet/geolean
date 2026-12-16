@@ -14,37 +14,37 @@ namespace GeoLean.Numerics.LipschitzPointPassage
 variable {ι : Type*}
 
 theorem prefixEnvelope_advance {past : Finset ι} (present : past.Nonempty)
-    (time lower upper : ι → ℝ) (rate : ℝ≥0) {from to : ℝ}
-    (ordered : from ≤ to) (pastOnly : ∀ k ∈ past, time k ≤ from) :
-    lowerEnvelope past present time lower rate to =
-      lowerEnvelope past present time lower rate from - (rate : ℝ) * (to - from) ∧
-    upperEnvelope past present time upper rate to =
-      upperEnvelope past present time upper rate from + (rate : ℝ) * (to - from) := by
+    (time lower upper : ι → ℝ) (rate : ℝ≥0) {previousTime nextTime : ℝ}
+    (ordered : previousTime ≤ nextTime) (pastOnly : ∀ k ∈ past, time k ≤ previousTime) :
+    lowerEnvelope past present time lower rate nextTime =
+      lowerEnvelope past present time lower rate previousTime - (rate : ℝ) * (nextTime - previousTime) ∧
+    upperEnvelope past present time upper rate nextTime =
+      upperEnvelope past present time upper rate previousTime + (rate : ℝ) * (nextTime - previousTime) := by
   unfold lowerEnvelope upperEnvelope
   constructor
   · apply le_antisymm
     · apply Finset.sup'_le present _
       intro k hk
-      have prev := Finset.le_sup' (fun q => lower q - (rate : ℝ) * |from - time q|) hk
+      have prev := Finset.le_sup' (fun q => lower q - (rate : ℝ) * |previousTime - time q|) hk
       rw [abs_of_nonneg (sub_nonneg.mpr (pastOnly k hk))] at prev
       rw [abs_of_nonneg (sub_nonneg.mpr ((pastOnly k hk).trans ordered))]
       nlinarith only [prev]
     · obtain ⟨k, hk, prev⟩ := Finset.exists_mem_eq_sup' present
-        (fun q => lower q - (rate : ℝ) * |from - time q|)
+        (fun q => lower q - (rate : ℝ) * |previousTime - time q|)
       rw [prev, abs_of_nonneg (sub_nonneg.mpr (pastOnly k hk))]
-      have next := Finset.le_sup' (fun q => lower q - (rate : ℝ) * |to - time q|) hk
+      have next := Finset.le_sup' (fun q => lower q - (rate : ℝ) * |nextTime - time q|) hk
       rw [abs_of_nonneg (sub_nonneg.mpr ((pastOnly k hk).trans ordered))] at next
       nlinarith only [next]
   · apply le_antisymm
     · obtain ⟨k, hk, prev⟩ := Finset.exists_mem_eq_inf' present
-        (fun q => upper q + (rate : ℝ) * |from - time q|)
+        (fun q => upper q + (rate : ℝ) * |previousTime - time q|)
       rw [prev, abs_of_nonneg (sub_nonneg.mpr (pastOnly k hk))]
-      have next := Finset.inf'_le (fun q => upper q + (rate : ℝ) * |to - time q|) hk
+      have next := Finset.inf'_le (fun q => upper q + (rate : ℝ) * |nextTime - time q|) hk
       rw [abs_of_nonneg (sub_nonneg.mpr ((pastOnly k hk).trans ordered))] at next
       nlinarith only [next]
     · apply Finset.le_inf' present _
       intro k hk
-      have prev := Finset.inf'_le (fun q => upper q + (rate : ℝ) * |from - time q|) hk
+      have prev := Finset.inf'_le (fun q => upper q + (rate : ℝ) * |previousTime - time q|) hk
       rw [abs_of_nonneg (sub_nonneg.mpr (pastOnly k hk))] at prev
       rw [abs_of_nonneg (sub_nonneg.mpr ((pastOnly k hk).trans ordered))]
       nlinarith only [prev]
@@ -58,12 +58,12 @@ theorem forwardTighten_initial (time lower upper : ι → ℝ) (rate : ℝ≥0) 
 
 /-- Append the new point after advancing the old prefix cones to its time. -/
 theorem forwardTighten [DecidableEq ι] {past : Finset ι} (present : past.Nonempty)
-    (time lower upper : ι → ℝ) (rate : ℝ≥0) {from : ℝ} {next : ι}
-    (ordered : from ≤ time next) (pastOnly : ∀ k ∈ past, time k ≤ from) :
+    (time lower upper : ι → ℝ) (rate : ℝ≥0) {previousTime : ℝ} {next : ι}
+    (ordered : previousTime ≤ time next) (pastOnly : ∀ k ∈ past, time k ≤ previousTime) :
     lowerEnvelope (insert next past) (Finset.insert_nonempty _ _) time lower rate (time next) =
-      max (lower next) (lowerEnvelope past present time lower rate from - (rate : ℝ) * (time next - from)) ∧
+      max (lower next) (lowerEnvelope past present time lower rate previousTime - (rate : ℝ) * (time next - previousTime)) ∧
     upperEnvelope (insert next past) (Finset.insert_nonempty _ _) time upper rate (time next) =
-      min (upper next) (upperEnvelope past present time upper rate from + (rate : ℝ) * (time next - from)) := by
+      min (upper next) (upperEnvelope past present time upper rate previousTime + (rate : ℝ) * (time next - previousTime)) := by
   have advance := prefixEnvelope_advance present time lower upper rate ordered pastOnly
   have lo : lowerEnvelope (insert next past) (Finset.insert_nonempty _ _) time lower rate (time next) =
       max (lower next) (lowerEnvelope past present time lower rate (time next)) := by
