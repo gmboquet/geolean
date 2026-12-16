@@ -46,6 +46,50 @@ theorem timely_sample {issue s issueEarliest issueLatest sampleEarliest sampleLa
   have enclosure := sample_lead_bounds hi hs
   exact ⟨minLead.trans enclosure.1, enclosure.2.trans maxLead⟩
 
+/-- One guaranteed high on a finite sampling roster gives a least high sample. -/
+theorem first_high_exists {n : ℕ} (value : Fin n → ℝ) (threshold : ℝ)
+    (witness : Fin n) (high : threshold ≤ value witness) :
+    ∃ first, first ≤ witness ∧ threshold ≤ value first ∧
+      ∀ earlier, earlier < first → value earlier < threshold := by
+  classical
+  let hits : Finset (Fin n) := Finset.univ.filter fun i => threshold ≤ value i
+  have witnessMem : witness ∈ hits :=
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, high⟩
+  have nonempty : hits.Nonempty := ⟨witness, witnessMem⟩
+  let first := hits.min' nonempty
+  have firstMem : first ∈ hits := Finset.min'_mem hits nonempty
+  refine ⟨first, Finset.min'_le hits witness witnessMem, (Finset.mem_filter.mp firstMem).2, ?_⟩
+  intro earlier before
+  apply lt_of_not_ge
+  intro earlierHigh
+  have earlierMem : earlier ∈ hits :=
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, earlierHigh⟩
+  exact (not_le_of_gt before) (Finset.min'_le hits earlier earlierMem)
+
+/-- A realization covered by a branch has a timely first high when every
+covering branch guarantees a high and bounds every possible first high.
+Coverage refers to one joint realization of values, threshold and clocks. -/
+theorem covered_branch_first_high_timing {Branch : Type*} {n : ℕ}
+    (value sample earliest latest : Fin n → ℝ)
+    (threshold issue issueEarliest issueLatest minLead maxLead : ℝ)
+    (covers : Branch → Prop) (possibleFirst : Branch → Fin n → Prop)
+    (covered : ∃ b, covers b)
+    (guaranteed : ∀ b, covers b → ∃ i, threshold ≤ value i)
+    (census : ∀ b, covers b → ∀ i, threshold ≤ value i →
+      (∀ j, j < i → value j < threshold) → possibleFirst b i)
+    (issueClock : issueEarliest ≤ issue ∧ issue ≤ issueLatest)
+    (sampleClock : ∀ i, earliest i ≤ sample i ∧ sample i ≤ latest i)
+    (timing : ∀ b, covers b → ∀ i, possibleFirst b i →
+      minLead ≤ earliest i - issueLatest ∧ latest i - issueEarliest ≤ maxLead) :
+    ∃ first, threshold ≤ value first ∧ (∀ j, j < first → value j < threshold) ∧
+      minLead ≤ sample first - issue ∧ sample first - issue ≤ maxLead := by
+  obtain ⟨b, hb⟩ := covered
+  obtain ⟨witness, hw⟩ := guaranteed b hb
+  obtain ⟨first, _, high, prefix⟩ := first_high_exists value threshold witness hw
+  have window := timing b hb first (census b hb first high prefix)
+  have enclosure := sample_lead_bounds issueClock (sampleClock first)
+  exact ⟨first, high, prefix, window.1.trans enclosure.1, enclosure.2.trans window.2⟩
+
 theorem rising_inverse_error {x y valueAtX valueAtY amplitude slope : ℝ}
     (mpos : 0 < slope) (hxy : x ≤ y)
     (growth : slope * (y - x) ≤ valueAtY - valueAtX)
@@ -70,6 +114,8 @@ theorem nonvacuous_forecast {Input State Observation : Type}
 
 #print axioms first_high_outer
 #print axioms timely_sample
+#print axioms first_high_exists
+#print axioms covered_branch_first_high_timing
 #print axioms rising_inverse_error
 #print axioms nonvacuous_forecast
 
