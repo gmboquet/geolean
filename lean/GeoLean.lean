@@ -73,6 +73,7 @@ import GeoLean.Numerics.CompositeTrapezoidalError
 import GeoLean.Numerics.ExplicitEulerResidual
 import GeoLean.Numerics.ConservativeMomentumCone
 import GeoLean.Numerics.InventoryReconstruction
+import GeoLean.Numerics.CappedDonorTransport
 import GeoLean.Numerics.ExplicitEulerAccumulation
 import GeoLean.Numerics.ExplicitEulerConvergence
 import GeoLean.Numerics.ExplicitEulerLimit
