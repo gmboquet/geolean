@@ -78,6 +78,7 @@ import GeoLean.Numerics.PairedInputComparison
 import GeoLean.Numerics.ConservativeInputSupport
 import GeoLean.Numerics.CompartmentCoefficientEnvelope
 import GeoLean.Numerics.PointOutletEnvelope
+import GeoLean.Validation.ClockedLowHistory
 import GeoLean.Numerics.ExplicitEulerAccumulation
 import GeoLean.Numerics.ExplicitEulerConvergence
 import GeoLean.Numerics.ExplicitEulerLimit
