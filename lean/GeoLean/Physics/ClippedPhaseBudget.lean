@@ -1,4 +1,5 @@
 import Mathlib
+import GeoLean.Numerics.SignedIntervalScale
 
 /-!
 # Conservative clipped phase budgets
@@ -243,6 +244,83 @@ theorem retention_capacity_endpoint_enclosure {rLo r rHi iceLo ice iceHi : ℝ}
     (hil : iceLo ≤ ice) (hiu : ice ≤ iceHi) :
     rLo * iceLo ≤ r * ice ∧ r * ice ≤ rHi * iceHi :=
   ⟨mul_le_mul hrl hil hi₀ (hr₀.trans hrl), mul_le_mul hru hiu (hi₀.trans hil) ((hr₀.trans hrl).trans hru)⟩
+
+/-- Stationary mass plus the retained part of the mobile phase shares a single capacity. -/
+theorem stationary_add_retained_eq_min (stationary mobile retention : ℝ) :
+    stationary + retainedLiquid mobile (retention * stationary) =
+      min (stationary + mobile) ((1 + retention) * stationary) := by
+  unfold retainedLiquid
+  by_cases h : mobile ≤ retention * stationary
+  · have htotal : stationary + mobile ≤ (1 + retention) * stationary := calc
+      stationary + mobile ≤ stationary + retention * stationary := add_le_add_left h _
+      _ = (1 + retention) * stationary := by ring
+    rw [min_eq_left h, min_eq_left htotal]
+  · have h' : retention * stationary ≤ mobile := le_of_not_ge h
+    have hcap : (1 + retention) * stationary ≤ stationary + mobile := calc
+      (1 + retention) * stationary = stationary + retention * stationary := by ring
+      _ ≤ stationary + mobile := add_le_add_left h' _
+    rw [min_eq_right h', min_eq_right hcap]
+
+/-- Mass left in the solid phase and in the pore storage after equilibrium. -/
+def retainedPhaseMass (total heat retention : ℝ) : ℝ :=
+  phaseSolid total heat +
+    retainedLiquid (phaseLiquid total heat) (retention * phaseSolid total heat)
+
+theorem retainedPhaseMass_eq_min (total heat retention : ℝ) :
+    retainedPhaseMass total heat retention =
+      min total ((1 + retention) * phaseSolid total heat) := by
+  rw [retainedPhaseMass, stationary_add_retained_eq_min, phase_mass_conservation]
+
+/-- Endpoints when total mass, stationary mass and retention each range over a box. -/
+theorem retainedPhaseMass_endpoint_enclosure
+    {totalLo total totalHi heat solidLo solidHi rLo r rHi : ℝ}
+    (solidNonnegative : 0 ≤ solidLo) (retentionNonnegative : 0 ≤ rLo)
+    (totalFloor : totalLo ≤ total) (totalCeiling : total ≤ totalHi)
+    (solidFloor : solidLo ≤ phaseSolid total heat) (solidCeiling : phaseSolid total heat ≤ solidHi)
+    (retentionFloor : rLo ≤ r) (retentionCeiling : r ≤ rHi) :
+    min totalLo ((1 + rLo) * solidLo) ≤ retainedPhaseMass total heat r ∧
+      retainedPhaseMass total heat r ≤ min totalHi ((1 + rHi) * solidHi) := by
+  have hcoef : 0 ≤ 1 + rLo := add_nonneg zero_le_one retentionNonnegative
+  obtain ⟨lower, upper⟩ := retention_capacity_endpoint_enclosure hcoef solidNonnegative
+    (add_le_add_left retentionFloor 1) (add_le_add_left retentionCeiling 1) solidFloor solidCeiling
+  rw [retainedPhaseMass_eq_min]
+  exact ⟨min_le_min totalFloor lower, min_le_min totalCeiling upper⟩
+
+/-- Intersect the linked capacity image with an independently obtained mass interval. -/
+theorem retainedPhaseMass_intersection_enclosure
+    {totalLo total totalHi heat solidLo solidHi rLo r rHi massLo massHi : ℝ}
+    (solidNonnegative : 0 ≤ solidLo) (retentionNonnegative : 0 ≤ rLo)
+    (totalFloor : totalLo ≤ total) (totalCeiling : total ≤ totalHi)
+    (solidFloor : solidLo ≤ phaseSolid total heat) (solidCeiling : phaseSolid total heat ≤ solidHi)
+    (retentionFloor : rLo ≤ r) (retentionCeiling : r ≤ rHi)
+    (massFloor : massLo ≤ retainedPhaseMass total heat r)
+    (massCeiling : retainedPhaseMass total heat r ≤ massHi) :
+    max massLo (min totalLo ((1 + rLo) * solidLo)) ≤ retainedPhaseMass total heat r ∧
+      retainedPhaseMass total heat r ≤ min massHi (min totalHi ((1 + rHi) * solidHi)) := by
+  obtain ⟨lower, upper⟩ := retainedPhaseMass_endpoint_enclosure solidNonnegative retentionNonnegative
+    totalFloor totalCeiling solidFloor solidCeiling retentionFloor retentionCeiling
+  exact ⟨max_le massFloor lower, le_min massCeiling upper⟩
+
+/-- Dividing the intersected band by positive density reverses its density endpoints. -/
+theorem retainedPhaseMass_quotient_enclosure
+    {totalLo total totalHi heat solidLo solidHi rLo r rHi massLo massHi
+      densityLo density densityHi : ℝ}
+    (totalNonnegative : 0 ≤ totalLo) (solidNonnegative : 0 ≤ solidLo) (retentionNonnegative : 0 ≤ rLo)
+    (totalFloor : totalLo ≤ total) (totalCeiling : total ≤ totalHi)
+    (solidFloor : solidLo ≤ phaseSolid total heat) (solidCeiling : phaseSolid total heat ≤ solidHi)
+    (retentionFloor : rLo ≤ r) (retentionCeiling : r ≤ rHi)
+    (massFloor : massLo ≤ retainedPhaseMass total heat r)
+    (massCeiling : retainedPhaseMass total heat r ≤ massHi)
+    (densityPositive : 0 < densityLo) (densityFloor : densityLo ≤ density) (densityCeiling : density ≤ densityHi) :
+    max massLo (min totalLo ((1 + rLo) * solidLo)) / densityHi ≤ retainedPhaseMass total heat r / density ∧
+      retainedPhaseMass total heat r / density ≤ min massHi (min totalHi ((1 + rHi) * solidHi)) / densityLo := by
+  obtain ⟨lower, upper⟩ := retainedPhaseMass_intersection_enclosure solidNonnegative retentionNonnegative
+    totalFloor totalCeiling solidFloor solidCeiling retentionFloor retentionCeiling massFloor massCeiling
+  have hcoef : 0 ≤ 1 + rLo := add_nonneg zero_le_one retentionNonnegative
+  have hmass : 0 ≤ max massLo (min totalLo ((1 + rLo) * solidLo)) :=
+    (le_min totalNonnegative (mul_nonneg hcoef solidNonnegative)).trans (le_max_right _ _)
+  exact GeoLean.Numerics.SignedIntervalScale.quotient_bound hmass lower upper
+    densityPositive densityFloor densityCeiling
 
 /-- A sharper drainage expression in which available ice controls both clipping and retention. -/
 def linkedDrain (ice liquid t retention : ℝ) : ℝ :=
