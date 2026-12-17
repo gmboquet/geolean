@@ -52,6 +52,15 @@ theorem rankAvailable (n : ℕ) :
   · intro h
     exact ⟨n, le_rfl, by omega⟩
 
+/-- The retained 95 percent target needs nineteen independent units. -/
+theorem primaryRankAvailable (n : ℕ) :
+    (∃ k : ℕ, k ≤ n ∧ 19 * (n+1) ≤ 20*k) ↔ 19 ≤ n := by
+  constructor
+  · rintro ⟨k,hk,ht⟩
+    omega
+  · intro h
+    exact ⟨n, le_rfl, by omega⟩
+
 /-- The pairwise spread in an empirical CRPS is constant in the reading.
 Its remaining term is a weighted mean of absolute errors. -/
 theorem meanShift {ι : Type} (s : Finset ι) (w x : ι → ℝ)
