@@ -413,6 +413,27 @@ theorem finite_interval_candidates_enclose {ι : Type*} (samples : Finset ι)
   · simp only [interval_upper_sum_as_paired]
     exact add_le_add_right (highBounds reading within).2 _
 
+
+/-- Enclosing every pair of interval alternatives encloses the loss on the
+two unions. An observation is shared across both forecasts and the bound
+does not require the forecast alternatives to occur independently. -/
+theorem interval_alternatives_loss_enclosed (oldAlternatives newAlternatives : Set ForecastInterval)
+    (observation : ForecastInterval) {old new reading weight lower upper : ℝ}
+    (oldAvailable : ∃ band ∈ oldAlternatives, band.Contains old)
+    (newAvailable : ∃ band ∈ newAlternatives, band.Contains new)
+    (observed : observation.Contains reading)
+    (enclosed : ∀ oldBand ∈ oldAlternatives, ∀ newBand ∈ newAlternatives,
+      ∀ y, observation.Contains y →
+        lower ≤ (IntervalLossPair.mk oldBand newBand weight).lowerEnvelope y ∧
+        (IntervalLossPair.mk oldBand newBand weight).upperEnvelope y ≤ upper) :
+    lower ≤ weight * (|old - reading| - |new - reading|) ∧
+      weight * (|old - reading| - |new - reading|) ≤ upper := by
+  obtain ⟨oldBand, registeredOld, withinOld⟩ := oldAvailable
+  obtain ⟨newBand, registeredNew, withinNew⟩ := newAvailable
+  have outer := enclosed oldBand registeredOld newBand registeredNew reading observed
+  have cell := (IntervalLossPair.mk oldBand newBand weight).encloses reading withinOld withinNew
+  exact ⟨outer.1.trans cell.1, cell.2.trans outer.2⟩
+
 end
 
 end IntervalForecasts
