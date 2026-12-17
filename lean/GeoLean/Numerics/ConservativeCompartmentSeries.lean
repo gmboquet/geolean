@@ -70,8 +70,60 @@ theorem finite_tail_budget (initial sourcePerIteration mean : ℝ)
         (sourcePerIteration * mean) * ∑ k ∈ omittedPredecessors, weight k := by
   simp_rw [omitted_term_budget _ _ _ _ _ _ (poissonStep _), Finset.sum_add_distrib, Finset.mul_sum]
 
+/-- The decrease of the squared complement across the unit interval is
+bounded by twice the change in the normalized argument. -/
+theorem squared_complement_decrease {a b : ℝ}
+    (left : 0 ≤ a) (ordered : a ≤ b) (right : b ≤ 1) :
+    0 ≤ (1-a)^2 - (1-b)^2 ∧ (1-a)^2 - (1-b)^2 ≤ 2 * (b-a) := by
+  have factor : (1-a)^2 - (1-b)^2 = (b-a) * (2-a-b) := by ring
+  have separation : 0 ≤ b-a := sub_nonneg.mpr ordered
+  have lowerFactor : 0 ≤ 2-a-b := by linarith only [ordered, right]
+  have upperFactor : 2-a-b ≤ 2 := by linarith only [left, ordered]
+  rw [factor]
+  exact ⟨mul_nonneg separation lowerFactor,
+    (mul_le_mul_of_nonneg_left upperFactor separation).trans_eq (mul_comm (b-a) 2)⟩
+
+/-- A monotone update preserves the order when the lower path is projected
+downward after each update. -/
+theorem downward_projection_preserves_order
+    (step : ℕ → (Cell → ℝ) → Cell → ℝ) (exactState projected : ℕ → Cell → ℝ)
+    (orderedStep : ∀ k, Monotone (step k))
+    (upperStep : ∀ k, exactState (k+1) = step k (exactState k))
+    (lowerStep : ∀ k, projected (k+1) ≤ step k (projected k))
+    (opening : projected 0 ≤ exactState 0) (n : ℕ) :
+    projected n ≤ exactState n := by
+  induction n with
+  | zero => exact opening
+  | succ n ih =>
+    rw [upperStep n]
+    exact (lowerStep n).trans (orderedStep n ih)
+
+/-- For two ordered paths with identical supplies, the output gap is
+bounded by the initial inventory gap plus actual discarded inventory.
+The balance is at the exact update, prior to the lower path's projection. -/
+theorem output_gap_le_projected_mass
+    (massGap outputGap otherLossGap discarded : ℕ → ℝ)
+    (balance : ∀ k, massGap (k+1) + outputGap k + otherLossGap k = massGap k + discarded k)
+    (inventory : ∀ k, 0 ≤ massGap k) (output : ∀ k, 0 ≤ outputGap k)
+    (loss : ∀ k, 0 ≤ otherLossGap k) (n : ℕ) :
+    0 ≤ (∑ k ∈ Finset.range n, outputGap k) ∧
+      (∑ k ∈ Finset.range n, outputGap k) ≤ massGap 0 + ∑ k ∈ Finset.range n, discarded k := by
+  have telescoped : ∀ j, massGap j + (∑ k ∈ Finset.range j, outputGap k) +
+      (∑ k ∈ Finset.range j, otherLossGap k) = massGap 0 + ∑ k ∈ Finset.range j, discarded k := by
+    intro j
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      simp only [Finset.sum_range_succ]
+      linarith only [ih, balance j]
+  refine ⟨Finset.sum_nonneg (fun k _ => output k), ?_⟩
+  have lost : 0 ≤ ∑ k ∈ Finset.range n, otherLossGap k := Finset.sum_nonneg (fun k _ => loss k)
+  linarith only [telescoped n, inventory n, lost]
+
 #print axioms iterate_inventory
 #print axioms iterate_nonnegative
 #print axioms finite_tail_budget
+#print axioms squared_complement_decrease
+#print axioms output_gap_le_projected_mass
 
 end GeoLean.Numerics.ConservativeCompartmentSeries
