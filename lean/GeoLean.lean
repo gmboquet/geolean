@@ -228,6 +228,7 @@ import GeoLean.FEM.ConservativeCellTransfer
 import GeoLean.FEM.ConservativeCellTransferError
 import GeoLean.FEM.FiniteVolumeTransport
 import GeoLean.Dynamics.CenteredWaveEnergy
+import GeoLean.Dynamics.DepthIntegratedMomentumSplit
 import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.VectorQuadraticTrajectory
 import GeoLean.Dynamics.CoupledExchangeHistory
