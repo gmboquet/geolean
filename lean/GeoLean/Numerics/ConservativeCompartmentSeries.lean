@@ -120,6 +120,44 @@ theorem output_gap_le_projected_mass
   have lost : 0 ≤ ∑ k ∈ Finset.range n, otherLossGap k := Finset.sum_nonneg (fun k _ => loss k)
   linarith only [telescoped n, inventory n, lost]
 
+/-- The same balance bounds retained inventory when external losses
+are ordered and projection only discards mass. -/
+theorem inventory_gap_le_projected_mass
+    (massGap outputGap otherLossGap discarded : ℕ → ℝ)
+    (balance : ∀ k, massGap (k+1) + outputGap k + otherLossGap k = massGap k + discarded k)
+    (output : ∀ k, 0 ≤ outputGap k) (loss : ∀ k, 0 ≤ otherLossGap k) (n : ℕ) :
+    massGap n ≤ massGap 0 + ∑ k ∈ Finset.range n, discarded k := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ]
+    linarith only [ih, balance n, output n, loss n]
+
+/-- A discard budget contributes to the upper error only. A separate
+two-sided error covers the continuum relative to the unprojected step. -/
+theorem stock_outer_with_downward_projection
+    (rounded unprojected trueStock continuumError projectionError physicalCap : ℝ)
+    (ordered : rounded ≤ unprojected) (discard : unprojected - rounded ≤ projectionError)
+    (continuum : |trueStock - unprojected| ≤ continuumError)
+    (nonnegative : 0 ≤ trueStock) (physicalUpper : trueStock ≤ physicalCap) :
+    max 0 (rounded - continuumError) ≤ trueStock ∧
+      trueStock ≤ min physicalCap (rounded + continuumError + projectionError) := by
+  obtain ⟨lo, hi⟩ := abs_le.mp continuum
+  exact ⟨max_le nonnegative (by linarith only [ordered, lo]),
+    le_min physicalUpper (by linarith only [discard, hi])⟩
+
+/-- Enclose a signed change using endpoints from the same realized path. -/
+theorem signed_stock_change
+    (opening closing openingLower openingUpper closingLower closingUpper : ℝ)
+    (openingLo : openingLower ≤ opening) (openingHi : opening ≤ openingUpper)
+    (closingLo : closingLower ≤ closing) (closingHi : closing ≤ closingUpper) :
+    closingLower - openingUpper ≤ closing - opening ∧
+      closing - opening ≤ closingUpper - openingLower :=
+  ⟨sub_le_sub closingLo openingHi, sub_le_sub closingHi openingLo⟩
+
+#print axioms inventory_gap_le_projected_mass
+#print axioms stock_outer_with_downward_projection
+#print axioms signed_stock_change
 #print axioms iterate_inventory
 #print axioms iterate_nonnegative
 #print axioms finite_tail_budget
