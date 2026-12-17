@@ -239,6 +239,7 @@ import GeoLean.Dynamics.CenteredWaveEnergy
 import GeoLean.Dynamics.DepthIntegratedMomentumSplit
 import GeoLean.Dynamics.VacuumMomentumFluxSecant
 import GeoLean.Dynamics.HydrostaticMechanicalEnergyFlux
+import GeoLean.Dynamics.DryInflowFaceEntropy
 import GeoLean.Numerics.RealizedRusanovStencil
 import GeoLean.Numerics.DonorSupportPropagation
 import GeoLean.Numerics.PrismaticTransverseTransport
