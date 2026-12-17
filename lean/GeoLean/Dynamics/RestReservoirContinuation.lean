@@ -73,8 +73,40 @@ theorem right_velocity_monotone_on {gravity receivingDepth receivingVelocity upp
     ((mul_le_mul_of_nonneg_right factor (Real.sqrt_nonneg _)).trans
       (mul_le_mul_of_nonneg_left root bFactor)) _
 
-/-- The intersecting depth is unique when the two signs bracket zero
-between the receiving depth and the exterior sonic depth. -/
+/-- A receiving curve and exterior rarefaction have a unique intersection
+on any admitted positive-depth bracket above the receiving depth. -/
+theorem continuation_velocity_bracket
+    {gravity reservoirWave receivingDepth receivingVelocity lowerDepth upperDepth : ℝ}
+    (gravityPositive : 0 < gravity) (receiverPositive : 0 < receivingDepth)
+    (receiverBelow : receivingDepth ≤ lowerDepth) (ordered : lowerDepth ≤ upperDepth)
+    (lower : rightVelocity gravity receivingDepth receivingVelocity lowerDepth ≤
+      leftVelocity gravity reservoirWave lowerDepth)
+    (upper : leftVelocity gravity reservoirWave upperDepth ≤
+      rightVelocity gravity receivingDepth receivingVelocity upperDepth) :
+    ∃! depth, depth ∈ Icc lowerDepth upperDepth ∧
+      leftVelocity gravity reservoirWave depth = rightVelocity gravity receivingDepth receivingVelocity depth := by
+  let difference := fun depth => leftVelocity gravity reservoirWave depth -
+    rightVelocity gravity receivingDepth receivingVelocity depth
+  have rightContinuous : ContinuousOn (rightVelocity gravity receivingDepth receivingVelocity)
+      (Icc receivingDepth upperDepth) := right_velocity_continuous_on receiverPositive
+  have subset : Icc lowerDepth upperDepth ⊆ Icc receivingDepth upperDepth :=
+    fun _ hd => ⟨receiverBelow.trans hd.1, hd.2⟩
+  have continuous : ContinuousOn difference (Icc lowerDepth upperDepth) :=
+    (left_velocity_continuous gravity reservoirWave).continuousOn.sub (rightContinuous.mono subset)
+  have decreasing : StrictAntiOn difference (Icc lowerDepth upperDepth) := by
+    intro a ha b hb order
+    have depthNonnegative : 0 ≤ a := (receiverPositive.trans_le (receiverBelow.trans ha.1)).le
+    have leftWave : Real.sqrt (gravity * a) < Real.sqrt (gravity * b) :=
+      Real.sqrt_lt_sqrt (mul_nonneg gravityPositive.le depthNonnegative)
+        (mul_lt_mul_of_pos_left order gravityPositive)
+    have right := right_velocity_monotone_on gravityPositive.le receiverPositive (subset ha) (subset hb) order.le
+    unfold difference leftVelocity
+    linarith only [leftWave, right]
+  have bound := existsUnique_zero_of_decreasing_bracket ordered continuous decreasing
+    (sub_nonneg.mpr lower) (sub_nonpos.mpr upper)
+  simpa only [difference, sub_eq_zero] using bound
+
+/-- The receiving-to-sonic bracket selects the critical-face branch. -/
 theorem wet_continuation_unique {gravity height reservoirWave receivingDepth receivingVelocity : ℝ}
     (gravityPositive : 0 < gravity) (receiverPositive : 0 < receivingDepth)
     (ordered : receivingDepth ≤ 4 * height / 9)
@@ -82,25 +114,9 @@ theorem wet_continuation_unique {gravity height reservoirWave receivingDepth rec
     (upper : leftVelocity gravity reservoirWave (4 * height / 9) ≤
       rightVelocity gravity receivingDepth receivingVelocity (4 * height / 9)) :
     ∃! depth, depth ∈ Icc receivingDepth (4 * height / 9) ∧
-      leftVelocity gravity reservoirWave depth = rightVelocity gravity receivingDepth receivingVelocity depth := by
-  let difference := fun depth => leftVelocity gravity reservoirWave depth -
-    rightVelocity gravity receivingDepth receivingVelocity depth
-  have continuous : ContinuousOn difference (Icc receivingDepth (4 * height / 9)) :=
-    (left_velocity_continuous gravity reservoirWave).continuousOn.sub (right_velocity_continuous_on receiverPositive)
-  have decreasing : StrictAntiOn difference (Icc receivingDepth (4 * height / 9)) := by
-    intro a ha b hb order
-    have leftWave : Real.sqrt (gravity * a) < Real.sqrt (gravity * b) :=
-      Real.sqrt_lt_sqrt (mul_nonneg gravityPositive.le (receiverPositive.trans_le ha.1).le)
-        (mul_lt_mul_of_pos_left order gravityPositive)
-    have right := right_velocity_monotone_on gravityPositive.le receiverPositive ha hb order.le
-    unfold difference leftVelocity
-    linarith only [leftWave, right]
-  have low : 0 ≤ difference receivingDepth := by
-    unfold difference
-    exact sub_nonneg.mpr (by simpa only [rightVelocity, sub_self, zero_mul, add_zero] using lower)
-  have high : difference (4 * height / 9) ≤ 0 := sub_nonpos.mpr upper
-  obtain bound := existsUnique_zero_of_decreasing_bracket ordered continuous decreasing low high
-  simpa only [difference, sub_eq_zero] using bound
+      leftVelocity gravity reservoirWave depth = rightVelocity gravity receivingDepth receivingVelocity depth :=
+  continuation_velocity_bracket gravityPositive receiverPositive le_rfl ordered
+    (by simpa only [rightVelocity, sub_self, zero_mul, add_zero] using lower) upper
 
 theorem sonic_depth_wave {gravity height reservoirWave : ℝ} (waveNonnegative : 0 ≤ reservoirWave)
     (reservoir : reservoirWave ^ 2 = gravity * height) :
@@ -142,6 +158,7 @@ theorem downstream_shock_speed_bound {gravity receivingDepth depth reservoirWave
     linarith only [wave]
   exact ⟨upper, upper.trans (sub_le_self _ (Real.sqrt_nonneg _))⟩
 
+#print axioms continuation_velocity_bracket
 #print axioms wet_continuation_unique
 #print axioms sonic_depth_wave
 #print axioms rarefaction_tail_nonnegative

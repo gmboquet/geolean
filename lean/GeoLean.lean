@@ -90,6 +90,7 @@ import GeoLean.Numerics.OrientedTransverseBalance
 import GeoLean.Numerics.CartesianJunctionBalance
 import GeoLean.Numerics.ProjectedBalance2D
 import GeoLean.Numerics.ReflectingNormalFlux
+import GeoLean.Dynamics.ShallowWaterRiemannWaves
 import GeoLean.Numerics.FaceEntropyBudget
 import GeoLean.Validation.ClockedLowHistory
 import GeoLean.Numerics.RK4ClippedResidual
@@ -242,6 +243,7 @@ import GeoLean.Dynamics.VacuumMomentumFluxSecant
 import GeoLean.Dynamics.HydrostaticMechanicalEnergyFlux
 import GeoLean.Dynamics.DryInflowFaceEntropy
 import GeoLean.Dynamics.RestReservoirContinuation
+import GeoLean.Dynamics.WetRestReservoirStar
 import GeoLean.Numerics.RealizedRusanovStencil
 import GeoLean.Numerics.DonorSupportPropagation
 import GeoLean.Numerics.PrismaticTransverseTransport
