@@ -85,10 +85,10 @@ theorem covered_branch_first_high_timing {Branch : Type*} {n : ℕ}
       minLead ≤ sample first - issue ∧ sample first - issue ≤ maxLead := by
   obtain ⟨b, hb⟩ := covered
   obtain ⟨witness, hw⟩ := guaranteed b hb
-  obtain ⟨first, _, high, prefix⟩ := first_high_exists value threshold witness hw
-  have window := timing b hb first (census b hb first high prefix)
+  obtain ⟨first, _, high, earlierLow⟩ := first_high_exists value threshold witness hw
+  have window := timing b hb first (census b hb first high earlierLow)
   have enclosure := sample_lead_bounds issueClock (sampleClock first)
-  exact ⟨first, high, prefix, window.1.trans enclosure.1, enclosure.2.trans window.2⟩
+  exact ⟨first, high, earlierLow, window.1.trans enclosure.1, enclosure.2.trans window.2⟩
 
 theorem rising_inverse_error {x y valueAtX valueAtY amplitude slope : ℝ}
     (mpos : 0 < slope) (hxy : x ≤ y)
