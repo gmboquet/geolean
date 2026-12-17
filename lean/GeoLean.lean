@@ -102,6 +102,7 @@ import GeoLean.Numerics.SupportFrontTransfer
 import GeoLean.Numerics.ClockedTailFront
 import GeoLean.Numerics.ConservativeTailDifference
 import GeoLean.Numerics.SignedGeometricTail
+import GeoLean.Numerics.CommonTailOverlay
 import GeoLean.Numerics.WaterTailModulus
 import GeoLean.Validation.ClockedLowHistory
 import GeoLean.Numerics.RK4ClippedResidual
