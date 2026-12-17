@@ -51,4 +51,26 @@ theorem convexity_defect_bound {area before mixture endpoint outward : ℝ}
     area * (endpoint - before) + outward ≤ area * (mixture - before) + outward := by
   exact add_le_add_right (mul_le_mul_of_nonneg_left (sub_le_sub_right convex before) area_nonnegative) outward
 
+/-- A stored quantity with affine head has exactly one linear work
+term and one quadratic term under a held signed rate. -/
+theorem affine_storage_work {g area z volume rate dt : ℝ} (positiveArea : 0 < area) :
+    let after := volume + dt * rate
+    g * after * (z + after / (2 * area)) - g * volume * (z + volume / (2 * area)) =
+      dt * (g * rate * (z + volume / area)) + dt ^ 2 * (g * rate ^ 2 / (2 * area)) := by
+  dsimp only
+  field_simp [positiveArea.ne']
+  <;> ring
+
+/-- A held step within the linear-work cap cannot gain total energy
+when mixing has a nonnegative dissipation. -/
+theorem held_quadratic_step_nonincrease {dt linear quadratic mixing : ℝ}
+    (nonnegativeTime : 0 ≤ dt) (cap : dt * quadratic ≤ linear) (dissipation : 0 ≤ mixing) :
+    dt ^ 2 * quadratic - dt * linear - mixing ≤ 0 := by
+  have held : dt ^ 2 * quadratic ≤ dt * linear := by
+    simpa [pow_two, mul_assoc] using mul_le_mul_of_nonneg_left cap nonnegativeTime
+  linarith
+
+#print axioms affine_storage_work
+#print axioms held_quadratic_step_nonincrease
+
 end GeoLean.Numerics.FaceEntropyBudget
