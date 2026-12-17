@@ -93,6 +93,7 @@ import GeoLean.Numerics.ReflectingNormalFlux
 import GeoLean.Dynamics.ShallowWaterRiemannWaves
 import GeoLean.Numerics.FaceEntropyBudget
 import GeoLean.Numerics.SignedReachEntropy
+import GeoLean.Numerics.HeldTransportEntropy
 import GeoLean.Numerics.SupportFrontTransfer
 import GeoLean.Numerics.ClockedTailFront
 import GeoLean.Validation.ClockedLowHistory
