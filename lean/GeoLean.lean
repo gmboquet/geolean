@@ -83,6 +83,7 @@ import GeoLean.Numerics.ConservativeInputSupport
 import GeoLean.Numerics.CompartmentCoefficientEnvelope
 import GeoLean.Numerics.PointOutletEnvelope
 import GeoLean.Numerics.FirstHighIncrementChain
+import GeoLean.Numerics.OneSidedPathClosure
 import GeoLean.Validation.ClockedLowHistory
 import GeoLean.Numerics.RK4ClippedResidual
 import GeoLean.Numerics.ExplicitEulerAccumulation
