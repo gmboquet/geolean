@@ -52,6 +52,7 @@ import GeoLean.Geochemistry.MtSimonCarbonBudget
 import GeoLean.Geochemistry.ProfetaCrustalThickness
 import GeoLean.Statistics.ProductionForecastConstraints
 import GeoLean.Statistics.ProductionScores
+import GeoLean.Statistics.SuccessiveAbsoluteLoss
 import GeoLean.ComputationalGeoscience
 import GeoLean.Continuum.SpatialEntropyBalance
 import GeoLean.Continuum.OpenSystemMomentum
