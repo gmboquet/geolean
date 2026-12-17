@@ -286,6 +286,7 @@ import GeoLean.UQ.PilotUtilityEvidence
 import GeoLean.Validation.SharedBiasSource
 import GeoLean.Validation.DiscrepancyTransferSource
 import GeoLean.Validation.SameSupportMeanDiscrepancy
+import GeoLean.Validation.ClockedFirstSample
 import GeoLean.Validation.StructuralStockTransport
 import GeoLean.Validation.StrictBalanceFeasibility
 import GeoLean.Statistics.MixedAffineFeasibility
