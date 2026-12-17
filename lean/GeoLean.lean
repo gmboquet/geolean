@@ -88,6 +88,7 @@ import GeoLean.Numerics.OneSidedPathClosure
 import GeoLean.Numerics.LinearBalanceExchange
 import GeoLean.Numerics.OrientedTransverseBalance
 import GeoLean.Numerics.CartesianJunctionBalance
+import GeoLean.Numerics.ProjectedBalance2D
 import GeoLean.Numerics.ReflectingNormalFlux
 import GeoLean.Numerics.FaceEntropyBudget
 import GeoLean.Validation.ClockedLowHistory
