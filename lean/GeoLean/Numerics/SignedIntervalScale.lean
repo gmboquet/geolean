@@ -47,4 +47,35 @@ theorem negated_product_widened
   · simpa only [sub_eq_add_neg] using add_le_add (neg_le_neg upper) errorLower
   · exact add_le_add (neg_le_neg lower) errorUpper
 
+
+/-- A positive uncertain denominator reverses the endpoint order when
+dividing a nonnegative uncertain numerator. -/
+theorem quotient_bound
+    {numeratorLower numerator numeratorUpper denominatorLower denominator denominatorUpper : ℝ}
+    (numeratorNonnegative : 0 ≤ numeratorLower)
+    (numeratorFloor : numeratorLower ≤ numerator) (numeratorCeiling : numerator ≤ numeratorUpper)
+    (denominatorPositive : 0 < denominatorLower)
+    (denominatorFloor : denominatorLower ≤ denominator) (denominatorCeiling : denominator ≤ denominatorUpper) :
+    numeratorLower / denominatorUpper ≤ numerator / denominator ∧
+      numerator / denominator ≤ numeratorUpper / denominatorLower := by
+  have positive := denominatorPositive.trans_le denominatorFloor
+  constructor
+  · exact (div_le_div_of_nonneg_left numeratorNonnegative positive denominatorCeiling).trans
+      (div_le_div_of_nonneg_right numeratorFloor positive.le)
+  · exact (div_le_div_of_nonneg_right numeratorCeiling positive.le).trans
+      (div_le_div_of_nonneg_left (numeratorNonnegative.trans (numeratorFloor.trans numeratorCeiling))
+        denominatorPositive denominatorFloor)
+
+/-- Balanced transfer adds the signed amount to the recipient and subtracts
+it from the donor. The same signed interval must be used on both sides. -/
+theorem transfer_endpoints
+    {donorLow donor donorHigh recipientLow recipient recipientHigh amountLow amount amountHigh : ℝ}
+    (donorBounds : donorLow ≤ donor ∧ donor ≤ donorHigh)
+    (recipientBounds : recipientLow ≤ recipient ∧ recipient ≤ recipientHigh)
+    (amountBounds : amountLow ≤ amount ∧ amount ≤ amountHigh) :
+    (donorLow - amountHigh ≤ donor - amount ∧ donor - amount ≤ donorHigh - amountLow) ∧
+      (recipientLow + amountLow ≤ recipient + amount ∧ recipient + amount ≤ recipientHigh + amountHigh) :=
+  ⟨⟨sub_le_sub donorBounds.1 amountBounds.2, sub_le_sub donorBounds.2 amountBounds.1⟩,
+    ⟨add_le_add recipientBounds.1 amountBounds.1, add_le_add recipientBounds.2 amountBounds.2⟩⟩
+
 end GeoLean.Numerics.SignedIntervalScale
