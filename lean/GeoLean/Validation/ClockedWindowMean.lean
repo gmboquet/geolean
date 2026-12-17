@@ -1,4 +1,4 @@
-import Mathlib.Algebra.BigOperators.Order
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic
 
 /-! Integrate piecewise constant bounds on a window with a single,
@@ -38,11 +38,14 @@ theorem positive_part_affine {shift left right fraction : ℝ}
     unfold interpolate
     nlinarith only [mul_nonneg (sub_nonneg.mpr fractionHigh) (sub_nonneg.mpr ordered)]
   rcases noInteriorZero with notPositive | notNegative
-  · rw [max_eq_left (by linarith only [insideHigh, notPositive]),
-        max_eq_left (by linarith only [ordered, notPositive]), max_eq_left notPositive]
-    simp [interpolate]
-  · rw [max_eq_right (by linarith only [insideLow, notNegative]),
-        max_eq_right notNegative, max_eq_right (by linarith only [ordered, notNegative])]
+  · have interpolated : shift + interpolate left right fraction ≤ 0 := by
+      linarith only [insideHigh, notPositive]
+    have leftBound : shift + left ≤ 0 := by linarith only [ordered, notPositive]
+    simp [max_eq_left interpolated, max_eq_left leftBound, max_eq_left notPositive, interpolate]
+  · have interpolated : 0 ≤ shift + interpolate left right fraction := by
+      linarith only [insideLow, notNegative]
+    have rightBound : 0 ≤ shift + right := by linarith only [ordered, notNegative]
+    simp only [max_eq_right interpolated, max_eq_right notNegative, max_eq_right rightBound]
     unfold interpolate
     ring
 
