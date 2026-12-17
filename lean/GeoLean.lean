@@ -237,6 +237,7 @@ import GeoLean.Dynamics.VacuumMomentumFluxSecant
 import GeoLean.Dynamics.HydrostaticMechanicalEnergyFlux
 import GeoLean.Numerics.RealizedRusanovStencil
 import GeoLean.Numerics.DonorSupportPropagation
+import GeoLean.Numerics.PrismaticTransverseTransport
 import GeoLean.Numerics.BoundedCirculationCut
 import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.VectorQuadraticTrajectory
