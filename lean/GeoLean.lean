@@ -85,6 +85,7 @@ import GeoLean.Numerics.PointOutletEnvelope
 import GeoLean.Numerics.FirstHighIncrementChain
 import GeoLean.Numerics.OneSidedPathClosure
 import GeoLean.Numerics.LinearBalanceExchange
+import GeoLean.Numerics.OrientedTransverseBalance
 import GeoLean.Numerics.FaceEntropyBudget
 import GeoLean.Validation.ClockedLowHistory
 import GeoLean.Numerics.RK4ClippedResidual
