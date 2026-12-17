@@ -232,7 +232,7 @@ theorem quadratic_soil_step_invariant {duration capacity uptake evaporation drai
         rw [full]
         exact sub_le_self _ (mul_nonneg clock (add_nonneg evaporates (mul_nonneg drains positiveCapacity.le)))
 
-private theorem weightedGap_triangle (weights x y z : Cell → ℝ) (nonnegative : ∀ cell, 0 ≤ weights cell) :
+theorem weightedGap_triangle (weights x y z : Cell → ℝ) (nonnegative : ∀ cell, 0 ≤ weights cell) :
     weightedGap weights x z ≤ weightedGap weights x y + weightedGap weights y z := by
   simp only [weightedGap, ← Finset.sum_add_distrib]
   apply Finset.sum_le_sum
