@@ -190,4 +190,96 @@ theorem two_deadline_policy_iff_consistent_assignments {Cycle EarlyInfo LateInfo
 #print axioms opposite_action_columns_iff_agreement
 #print axioms two_deadline_policy_iff_consistent_assignments
 
+/-- An unrecorded information history has its own diagnostic class. A
+warranted common missing-input status can instead be a recorded class. -/
+def optimisticClass {Cycle Recorded : Type} (recorded : Cycle → Option Recorded) (cycle : Cycle) :
+    Recorded ⊕ Cycle :=
+  match recorded cycle with
+  | some name => .inl name
+  | none => .inr cycle
+
+/-- Preserve only equalities independently established between recorded
+histories. This permits extra policies in the optimistic problem. -/
+theorem optimisticClass_refines {Cycle Recorded Actual : Type} (recorded : Cycle → Option Recorded)
+    (visible : Cycle → Actual)
+    (certified : ∀ a b name, recorded a = some name → recorded b = some name → visible a = visible b) :
+    ∀ a b, optimisticClass recorded a = optimisticClass recorded b → visible a = visible b := by
+  intro a b same
+  cases first : recorded a with
+  | none =>
+    cases second : recorded b with
+    | none =>
+      have identical : a = b := by simpa [optimisticClass, first, second] using same
+      exact congrArg visible identical
+    | some name => simp [optimisticClass, first, second] at same
+  | some name =>
+    cases second : recorded b with
+    | none => simp [optimisticClass, first, second] at same
+    | some other =>
+      have identical : name = other := by simpa [optimisticClass, first, second] using same
+      exact certified a b name first (by simpa only [identical] using second)
+
+structure CapacityAssignment (Cycle Event : Type) where
+  early : Cycle → Bool
+  late : Cycle → Bool
+  target : Cycle × Bool → Option Event
+
+/-- Every effective send covers one permitted registered event. Every event
+is covered at most once. The objective may leave some events uncovered. -/
+structure CapacityFeasible {Cycle Event Early Late : Type} (targets : Finset Event)
+    (earlyClass : Cycle → Early) (lateClass : Cycle → Late)
+    (timely : Cycle × Bool → Event → Prop) (candidate : CapacityAssignment Cycle Event) : Prop where
+  early_agrees : ClassConsistent earlyClass candidate.early
+  late_agrees : ClassConsistent lateClass candidate.late
+  send_valid : ∀ slot, twoDeadlineSend candidate.early candidate.late slot = true →
+    ∃ event ∈ targets, candidate.target slot = some event ∧ timely slot event
+  no_repeat : ∀ first second event,
+    twoDeadlineSend candidate.early candidate.late first = true →
+    twoDeadlineSend candidate.early candidate.late second = true →
+    candidate.target first = some event → candidate.target second = some event → first = second
+
+noncomputable def CapacityAssignment.covered {Cycle Event : Type} (candidate : CapacityAssignment Cycle Event)
+    (targets : Finset Event) : Finset Event := by
+  classical
+  exact targets.filter fun event =>
+    ∃ slot, twoDeadlineSend candidate.early candidate.late slot = true ∧ candidate.target slot = some event
+
+/-- Retaining every genuinely timely target in the censoring envelope and
+restricting class equalities to proved equalities preserves every exact
+feasible assignment and its coverage. -/
+theorem CapacityFeasible.relax {Cycle Event Early Late RecordedEarly RecordedLate : Type}
+    {targets : Finset Event} {earlyClass : Cycle → Early} {lateClass : Cycle → Late}
+    {earlyRecorded : Cycle → Option RecordedEarly} {lateRecorded : Cycle → Option RecordedLate}
+    {timely possible : Cycle × Bool → Event → Prop} {candidate : CapacityAssignment Cycle Event}
+    (checked : CapacityFeasible targets earlyClass lateClass timely candidate)
+    (earlyCertified : ∀ a b name, earlyRecorded a = some name → earlyRecorded b = some name → earlyClass a = earlyClass b)
+    (lateCertified : ∀ a b name, lateRecorded a = some name → lateRecorded b = some name → lateClass a = lateClass b)
+    (timingEnclosed : ∀ slot event, timely slot event → possible slot event) :
+    CapacityFeasible targets (optimisticClass earlyRecorded) (optimisticClass lateRecorded) possible candidate := by
+  refine ⟨?_, ?_, ?_, checked.no_repeat⟩
+  · exact fun a b same => checked.early_agrees a b (optimisticClass_refines earlyRecorded earlyClass earlyCertified a b same)
+  · exact fun a b same => checked.late_agrees a b (optimisticClass_refines lateRecorded lateClass lateCertified a b same)
+  · intro slot sent
+    obtain ⟨event, registered, matched, exactTiming⟩ := checked.send_valid slot sent
+    exact ⟨event, registered, matched, timingEnclosed slot event exactTiming⟩
+
+/-- An upper bound independently proved for the relaxed problem is also
+an upper bound for causal policies on the exact registered cycle type. -/
+theorem CapacityFeasible.capacity_le_optimistic_upper {Cycle Event Early Late RecordedEarly RecordedLate : Type}
+    {targets : Finset Event} {earlyClass : Cycle → Early} {lateClass : Cycle → Late}
+    {earlyRecorded : Cycle → Option RecordedEarly} {lateRecorded : Cycle → Option RecordedLate}
+    {timely possible : Cycle × Bool → Event → Prop} {candidate : CapacityAssignment Cycle Event}
+    (checked : CapacityFeasible targets earlyClass lateClass timely candidate)
+    (earlyCertified : ∀ a b name, earlyRecorded a = some name → earlyRecorded b = some name → earlyClass a = earlyClass b)
+    (lateCertified : ∀ a b name, lateRecorded a = some name → lateRecorded b = some name → lateClass a = lateClass b)
+    (timingEnclosed : ∀ slot event, timely slot event → possible slot event) {upper : ℕ}
+    (optimisticUpper : ∀ proposed, CapacityFeasible targets (optimisticClass earlyRecorded)
+      (optimisticClass lateRecorded) possible proposed → (proposed.covered targets).card ≤ upper) :
+    (candidate.covered targets).card ≤ upper :=
+  optimisticUpper candidate (checked.relax earlyCertified lateCertified timingEnclosed)
+
+#print axioms optimisticClass_refines
+#print axioms CapacityFeasible.relax
+#print axioms CapacityFeasible.capacity_le_optimistic_upper
+
 end GeoLean.Validation.ForecastInformation
