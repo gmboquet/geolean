@@ -97,6 +97,7 @@ import GeoLean.Numerics.SignedReachEntropy
 import GeoLean.Numerics.HeldTransportEntropy
 import GeoLean.Numerics.SupportFrontTransfer
 import GeoLean.Numerics.ClockedTailFront
+import GeoLean.Numerics.ConservativeTailDifference
 import GeoLean.Validation.ClockedLowHistory
 import GeoLean.Numerics.RK4ClippedResidual
 import GeoLean.Numerics.ExplicitEulerAccumulation
