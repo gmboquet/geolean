@@ -122,10 +122,72 @@ theorem no_exact_class_cover_of_forced_overlap {Info Event : Type}
   exact distinct ((unique first ⟨firstSelected, firstShared⟩).trans
     (unique second ⟨secondSelected, secondShared⟩).symm)
 
+/-- The second deadline can send only after the first stays quiet. Its
+information class refers to that hypothetical quiet state. -/
+def twoDeadlineSend {Cycle : Type} (early late : Cycle → Bool) : Cycle × Bool → Bool
+  | (cycle, false) => early cycle
+  | (cycle, true) => !(early cycle) && late cycle
+
+@[simp]
+theorem late_send_iff_early_quiet {Cycle : Type} (early late : Cycle → Bool) (cycle : Cycle) :
+    twoDeadlineSend early late (cycle, true) = true ↔ early cycle = false ∧ late cycle = true := by
+  cases he : early cycle <;> cases hl : late cycle <;> simp [twoDeadlineSend, he, hl]
+
+/-- The chosen cycle state and complementary class state cover each
+Boolean column once if and only if the actions agree. -/
+theorem opposite_action_columns_iff_agreement (cycleAction classAction : Bool) :
+    (∀ state : Bool, (cycleAction = state ∨ classAction ≠ state) ∧
+      ¬ (cycleAction = state ∧ classAction ≠ state)) ↔ cycleAction = classAction := by
+  constructor
+  · intro covered
+    by_contra disagree
+    exact (covered cycleAction).2 ⟨rfl, Ne.symm disagree⟩
+  · rintro rfl state
+    exact ⟨Classical.em _, fun both => both.2 both.1⟩
+
+def ClassConsistent {Cycle Info : Type} (visible : Cycle → Info) (action : Cycle → Bool) : Prop :=
+  ∀ a b, visible a = visible b → action a = action b
+
+private noncomputable def recoverClassPolicy {Cycle Info : Type} (visible : Cycle → Info)
+    (action : Cycle → Bool) (info : Info) : Bool := by
+  classical
+  exact if witness : ∃ c, visible c = info then action (Classical.choose witness) else false
+
+private theorem recovered_policy_at {Cycle Info : Type} (visible : Cycle → Info)
+    (action : Cycle → Bool) (consistent : ClassConsistent visible action) (cycle : Cycle) :
+    recoverClassPolicy visible action (visible cycle) = action cycle := by
+  classical
+  have found : ∃ c, visible c = visible cycle := ⟨cycle, rfl⟩
+  simpa only [recoverClassPolicy, dif_pos found] using
+    consistent (Classical.choose found) cycle (Classical.choose_spec found)
+
+/-- A class-consistent assignment on the two deadlines represents a
+policy. Measured targets and timing enter only the evaluation predicate. -/
+theorem two_deadline_policy_iff_consistent_assignments {Cycle EarlyInfo LateInfo Event : Type}
+    (visibleEarly : Cycle → EarlyInfo) (visibleLate : Cycle → LateInfo)
+    (target : Cycle × Bool → Option Event) (timely : Cycle × Bool → Prop) :
+    (∃ (early : EarlyInfo → Bool) (late : LateInfo → Bool),
+      TimelyZeroError id target timely (twoDeadlineSend (early ∘ visibleEarly) (late ∘ visibleLate))) ↔
+    (∃ (early late : Cycle → Bool), ClassConsistent visibleEarly early ∧
+      ClassConsistent visibleLate late ∧ TimelyZeroError id target timely (twoDeadlineSend early late)) := by
+  constructor
+  · rintro ⟨early, late, success⟩
+    exact ⟨early ∘ visibleEarly, late ∘ visibleLate,
+      fun _ _ same => congrArg early same, fun _ _ same => congrArg late same, success⟩
+  · rintro ⟨early, late, earlyConsistent, lateConsistent, success⟩
+    have earlyEq : recoverClassPolicy visibleEarly early ∘ visibleEarly = early :=
+      funext (recovered_policy_at visibleEarly early earlyConsistent)
+    have lateEq : recoverClassPolicy visibleLate late ∘ visibleLate = late :=
+      funext (recovered_policy_at visibleLate late lateConsistent)
+    refine ⟨recoverClassPolicy visibleEarly early, recoverClassPolicy visibleLate late, ?_⟩
+    simpa only [earlyEq, lateEq] using success
+
 #print axioms infeasible_timely_zero_error
 #print axioms duplicate_on_equal_information
 #print axioms timely_zero_error_iff_exact_class_cover
 #print axioms exists_timely_zero_error_iff_exact_class_cover
 #print axioms no_exact_class_cover_of_forced_overlap
+#print axioms opposite_action_columns_iff_agreement
+#print axioms two_deadline_policy_iff_consistent_assignments
 
 end GeoLean.Validation.ForecastInformation
