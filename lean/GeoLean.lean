@@ -87,6 +87,7 @@ import GeoLean.Numerics.VectorExplicitEulerAccumulation
 import GeoLean.Numerics.VectorExplicitEulerConvergence
 import GeoLean.Numerics.VectorExplicitEulerLimit
 import GeoLean.Numerics.VectorNonuniformExplicitEulerAccumulation
+import GeoLean.Numerics.QuadraticEndpointDerivative
 import GeoLean.Numerics.NonlinearCompartmentStability
 import GeoLean.Numerics.CompartmentDisturbance
 import GeoLean.Numerics.VectorNonuniformExplicitEulerLimit
