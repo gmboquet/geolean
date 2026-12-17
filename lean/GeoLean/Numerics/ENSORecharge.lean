@@ -16,7 +16,7 @@ theorem eliminate (t k e r h n prev nextHeat nextN : ℚ)
     (heat : (t+1)*nextHeat = t*h-k*nextN)
     (closeIndex : nextN = r*n+e*nextHeat) :
     (t+1+k*e)*nextN = (t+(t+1)*r)*n-t*r*prev := by
-  linear_combination t * openIndex + e * heat + (t+1) * closeIndex
+  linear_combination e * heat + (t+1) * closeIndex - t * openIndex
 
 def energy (a b x y : ℚ) : ℚ := x^2-a*x*y+b*y^2
 
