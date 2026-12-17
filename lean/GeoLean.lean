@@ -235,6 +235,7 @@ import GeoLean.Dynamics.CenteredWaveEnergy
 import GeoLean.Dynamics.DepthIntegratedMomentumSplit
 import GeoLean.Dynamics.VacuumMomentumFluxSecant
 import GeoLean.Numerics.RealizedRusanovStencil
+import GeoLean.Numerics.DonorSupportPropagation
 import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.VectorQuadraticTrajectory
 import GeoLean.Dynamics.CoupledExchangeHistory
