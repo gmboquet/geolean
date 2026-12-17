@@ -62,6 +62,7 @@ import GeoLean.Numerics.ContinuousToNumericalResidual
 import GeoLean.Numerics.FiniteSumError
 import GeoLean.Numerics.TimeDependentBoxResidual
 import GeoLean.Numerics.IntegerSubcycling
+import GeoLean.Numerics.UniformSubsteps
 import GeoLean.Numerics.TimeIntegratedInventoryResidual
 import GeoLean.Numerics.TimeIntegratedBoxResidual
 import GeoLean.Numerics.TrapezoidalError
