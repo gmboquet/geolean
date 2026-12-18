@@ -70,7 +70,7 @@ theorem saturating_front_after_steps (wall : ℕ) (front : ℕ → ℕ)
   induction steps with
   | zero => simpa using (Nat.min_eq_right initial).symm
   | succ k ih =>
-    rw [show Nat.succ k = k + 1 by omega, advance, ih]
+    rw [advance k, ih]
     by_cases h : front 0 + k ≤ wall
     · simp only [Nat.min_eq_right h, Nat.add_assoc]
     · have before : wall ≤ front 0 + k := by omega

@@ -148,7 +148,9 @@ theorem donor_state_gap (weights first second : Cell → ℝ) (donor : Cell)
     |first donor - second donor| ≤ weightedGap weights first second / weights donor := by
   apply (le_div_iff₀ donorPositive).mpr
   rw [mul_comm]
-  exact Finset.single_le_sum (fun cell _ => mul_nonneg (nonnegative cell) (abs_nonneg _)) (Finset.mem_univ donor)
+  exact Finset.single_le_sum
+    (fun cell _ => mul_nonneg (nonnegative cell) (abs_nonneg (first cell - second cell)))
+    (Finset.mem_univ donor)
 
 /-- A signed coefficient error evaluated at the actual donor stock stays
 separate from the stock error under the reference rate and the readout's

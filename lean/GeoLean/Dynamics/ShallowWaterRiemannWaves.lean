@@ -138,9 +138,9 @@ decreases the signed wave curve, including across the zero branch. -/
 theorem wave_curve_antitone_base {gravity starDepth : ℝ}
     (gravityNonnegative : 0 ≤ gravity) (_starPositive : 0 < starDepth) :
     AntitoneOn (fun baseDepth => waveCurve gravity baseDepth starDepth) (Ioi 0) := by
-  intro a ha b hb ordered
+  intro a ha b _hb ordered
   have aPositive : 0 < a := ha
-  have bPositive : 0 < b := hb
+  change waveCurve gravity b starDepth ≤ waveCurve gravity a starDepth
   unfold waveCurve
   by_cases left : starDepth ≤ a
   · rw [if_pos left, if_pos (left.trans ordered)]

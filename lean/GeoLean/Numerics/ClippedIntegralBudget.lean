@@ -89,16 +89,16 @@ theorem nonnegative_clipped_integral_bounds
     (nonnegative : ∀ u ∈ Set.Icc a b, 0 ≤ rate u)
     (whole : (∫ u in a..b, rate u) ≤ wholeHigh) :
     0 ≤ (∫ u in start..stop, rate u) ∧ (∫ u in start..stop, rate u) ≤ wholeHigh := by
-  have prefix := intervalIntegral.integral_nonneg before
+  have prefixNonneg := intervalIntegral.integral_nonneg (μ := volume) before
     (fun u hu => nonnegative u ⟨hu.1, hu.2.trans (during.trans after)⟩)
-  have suffix := intervalIntegral.integral_nonneg after
+  have suffixNonneg := intervalIntegral.integral_nonneg (μ := volume) after
     (fun u hu => nonnegative u ⟨before.trans (during.trans hu.1), hu.2⟩)
   refine ⟨intervalIntegral.integral_nonneg during
     (fun u hu => nonnegative u ⟨before.trans hu.1, hu.2.trans after⟩), ?_⟩
   calc
     (∫ u in start..stop, rate u) ≤
         (∫ u in start..stop, rate u) + ((∫ u in a..start, rate u) + ∫ u in stop..b, rate u) :=
-      le_add_of_nonneg_right (add_nonneg prefix suffix)
+      le_add_of_nonneg_right (add_nonneg prefixNonneg suffixNonneg)
     _ = ∫ u in a..b, rate u := split_clipped_integral rate pre kept post
     _ ≤ wholeHigh := whole
 

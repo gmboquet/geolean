@@ -158,9 +158,8 @@ theorem critical_face_entropy (gravity bed depth speed transverse weight : ℝ)
 private theorem reciprocal_face_weight {speed alpha : ℝ}
     (alphaPositive : 0 < alpha) (speedBound : 2 * speed ≤ alpha) :
     (1 / alpha) * speed ≤ 1 / 2 := by
-  have half : speed / alpha ≤ (1 : ℝ) / 2 :=
-    (div_le_iff₀ alphaPositive).2 (by linarith only [speedBound])
-  simpa only [one_div, div_eq_mul_inv, mul_comm] using half
+  rw [div_mul_eq_mul_div, one_mul]
+  exact (div_le_iff₀ alphaPositive).2 (by linarith only [speedBound])
 
 /-- A squared guard keeps the rounded speed from losing the pressure
 margin in the entropy certificate. Both conditions are rational tests. -/

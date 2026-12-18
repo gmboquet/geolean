@@ -134,7 +134,7 @@ theorem affineOnMesh_sum {Term : Type*} {edges : Finset ℝ} (terms : Finset Ter
       ∃ slope : ℝ, ∀ x ∈ Icc left right,
         value term x = value term left + slope * (x - left) :=
     fun term => affine term term.property cell
-  choose slope with laws using localLaws
+  choose slope laws using localLaws
   refine ⟨∑ term ∈ terms.attach, slope term, fun x hx => ?_⟩
   have pointwise : ∀ term ∈ terms.attach,
       value term x = value term left + slope term * (x - left) :=
@@ -323,7 +323,9 @@ theorem threshold_overlay_enclosure_at_east_edge {edges : Finset ℝ} {west east
   let upper := (edges.image (fun cut => fine cut - coarse cut)).max' edgeNonempty
   have boundedEdges : ∀ cut ∈ edges, lower ≤ fine cut - coarse cut ∧ fine cut - coarse cut ≤ upper := by
     intro cut member
-    exact ⟨edgeBounds cut member, Finset.le_max' _ _ (Finset.mem_image.mpr ⟨cut, member, rfl⟩)⟩
+    have inImage : fine cut - coarse cut ∈ edges.image (fun x => fine x - coarse x) :=
+      Finset.mem_image.mpr ⟨cut, member, rfl⟩
+    exact ⟨edgeBounds cut member, Finset.le_max' _ _ inImage⟩
   exact signed_threshold_enclosure_at_domain_end
     (fun cut member => (bounds_from_overlay_edges westEdge eastEdge differenceAffine boundedEdges cut member).1)
     leftLeast fineLeast (fun _ member => member.2)

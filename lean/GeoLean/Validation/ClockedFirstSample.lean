@@ -109,9 +109,9 @@ theorem rectangular_timely_first_iff {n : ℕ} (branch : Branch n) (nominalIssue
 
 theorem Branch.AdmitsRealization.actualFirstPossible {n : ℕ} {branch : Branch n} {values : Fin n → ℝ}
     {threshold issueOffset gaugeOffset : ℝ} (admitted : branch.AdmitsRealization values threshold issueOffset gaugeOffset)
-    {first : Fin n} (high : threshold ≤ values first) (prefix : ∀ earlier < first, values earlier < threshold) :
+    {first : Fin n} (high : threshold ≤ values first) (earlierLow : ∀ earlier < first, values earlier < threshold) :
     FirstPossible branch.cells branch.threshold.lower branch.threshold.upper first :=
-  ⟨threshold, values, admitted.thresholdFit.1, admitted.thresholdFit.2, admitted.valuesFit, prefix, high⟩
+  ⟨threshold, values, admitted.thresholdFit.1, admitted.thresholdFit.2, admitted.valuesFit, earlierLow, high⟩
 
 theorem Branch.AdmitsRealization.noActualHighImpliesPossible {n : ℕ} {branch : Branch n} {values : Fin n → ℝ}
     {threshold issueOffset gaugeOffset : ℝ} (admitted : branch.AdmitsRealization values threshold issueOffset gaugeOffset)
@@ -124,12 +124,12 @@ image and exact lead membership using the relative branch. -/
 theorem Branch.AdmitsRealization.actualFirstLeadMem {n : ℕ} {branch : Branch n} {values label : Fin n → ℝ}
     {threshold nominalIssue issueOffset gaugeOffset : ℝ}
     (admitted : branch.AdmitsRealization values threshold issueOffset gaugeOffset)
-    {first : Fin n} (high : threshold ≤ values first) (prefix : ∀ earlier < first, values earlier < threshold) :
+    {first : Fin n} (high : threshold ≤ values first) (earlierLow : ∀ earlier < first, values earlier < threshold) :
     FirstPossible branch.cells branch.threshold.lower branch.threshold.upper first ∧
       (label first + gaugeOffset) - (nominalIssue + issueOffset) ∈
         Icc (leadBand nominalIssue (label first) branch.relative).lower
           (leadBand nominalIssue (label first) branch.relative).upper := by
-  exact ⟨admitted.actualFirstPossible high prefix,
+  exact ⟨admitted.actualFirstPossible high earlierLow,
     by rw [realized_lead]; exact lead_mem nominalIssue (label first) branch.relative admitted.relativeFit⟩
 
 /-- For a covered complete branch roster, rule out no-hit worlds and check
@@ -150,12 +150,12 @@ theorem Branch.AdmitsRealization.guaranteed_first_lead {n : ℕ} {branch : Branc
     by_contra! low
     exact excludesNoHit (admitted.noActualHighImpliesPossible low)
   obtain ⟨hit, high⟩ := highExists
-  obtain ⟨first, _, high, prefix⟩ := first_high_exists values threshold hit high
-  have actual := admitted.actualFirstLeadMem (label := label) (nominalIssue := nominalIssue) high prefix
+  obtain ⟨first, _, high, earlierLow⟩ := first_high_exists values threshold hit high
+  have actual := admitted.actualFirstLeadMem (label := label) (nominalIssue := nominalIssue) high earlierLow
   have window := timing first actual.1
   refine ⟨first, high, ?_, ⟨window.1.trans actual.2.1, actual.2.2.trans window.2⟩⟩
   intro earlier chronological
-  exact prefix earlier ((shifted_earlier_iff_index ordered gaugeOffset earlier first).mp chronological)
+  exact earlierLow earlier ((shifted_earlier_iff_index ordered gaugeOffset earlier first).mp chronological)
 
 #print axioms relative_lead_possible_iff
 #print axioms translated_point_cells

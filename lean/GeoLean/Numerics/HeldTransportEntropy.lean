@@ -62,8 +62,7 @@ theorem wet_to_vacuum_energy_increment
     span * (wetEnergySlope gravity bed depth axial transverse depthRate
       (axial * depthRate) (transverse * depthRate) + span * hydrostaticCurvature gravity depthRate) := by
   rw [energy_from_velocity gravity bed depth axial transverse]
-  simp only [stateEnergy, mechanicalEnergy, kineticEnergy, if_pos rfl, zero_pow (by decide : (2 : ℕ) ≠ 0),
-    mul_zero, zero_mul, zero_div, zero_add]
+  simp [stateEnergy, mechanicalEnergy, kineticEnergy]
   unfold wetEnergySlope hydrostaticCurvature
   linear_combination
     (-(axial ^ 2 + transverse ^ 2) / 2 - gravity * bed - gravity * (depth + span * depthRate) / 2) * dry

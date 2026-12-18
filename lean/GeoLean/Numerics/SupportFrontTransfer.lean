@@ -9,7 +9,7 @@ the reference tail has a quantitative lower bound near its support edge. -/
 namespace GeoLean.Numerics.SupportFrontTransfer
 
 open Set Filter MeasureTheory
-open scoped Interval
+open scoped Interval Topology
 
 /-- The uniform tail error is bounded by the whole-domain integrated absolute
 error. Apply this to the transported density per unit coordinate, including

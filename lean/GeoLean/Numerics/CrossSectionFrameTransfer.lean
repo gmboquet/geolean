@@ -76,12 +76,12 @@ theorem local_cell_update_projects_to_global
 
 /-- The section need not align with either neighboring cell. Its single signed
 transfer has opposite Cartesian contributions to the two cell inventories. -/
-theorem shared_face_cancels (section upstream downstream impulse : Plane)
+theorem shared_face_cancels (faceAxis upstream downstream impulse : Plane)
     (upstreamUnit : UnitAxis upstream) (downstreamUnit : UnitAxis downstream) :
-    toGlobal upstream (-reframe section upstream impulse) +
-      toGlobal downstream (reframe section downstream impulse) = 0 := by
-  rw [global_neg, reframe_projects_to_global section upstream impulse upstreamUnit,
-    reframe_projects_to_global section downstream impulse downstreamUnit, neg_add_cancel]
+    toGlobal upstream (-reframe faceAxis upstream impulse) +
+      toGlobal downstream (reframe faceAxis downstream impulse) = 0 := by
+  rw [global_neg, reframe_projects_to_global faceAxis upstream impulse upstreamUnit,
+    reframe_projects_to_global faceAxis downstream impulse downstreamUnit, neg_add_cancel]
 
 theorem finite_shared_face_incidence_cancel {Cell Face : Type*} [DecidableEq Cell]
     (cells : Finset Cell) (faces : Finset Face)
@@ -109,7 +109,8 @@ theorem locally_unit_tangent_derivatives {tx ty : ℝ → ℝ} {x dx dy : ℝ}
     change tx y ^ 2 + ty y ^ 2 = 1 at len
     simpa only [pow_two] using len
   have normDerivative :=
-    ((txDerivative.fun_mul txDerivative).add (tyDerivative.fun_mul tyDerivative)).congr_of_eventuallyEq unitLaw
+    ((txDerivative.fun_mul txDerivative).fun_add
+      (tyDerivative.fun_mul tyDerivative)).congr_of_eventuallyEq unitLaw.symm
   have normRate := normDerivative.unique (hasDerivAt_const x (1 : ℝ))
   have orthogonal : tx x * dx + ty x * dy = 0 := by nlinarith only [normRate]
   have coordinates : toLocal (tx x, ty x) (dx, dy) = (0, cross (tx x, ty x) (dx, dy)) := by

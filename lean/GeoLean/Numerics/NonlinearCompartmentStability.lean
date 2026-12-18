@@ -130,6 +130,7 @@ theorem box_weighted_nonexpansive (step : (Cell → ℝ) → Cell → ℝ) (weig
     _ ≤ weightedMass weights hi - weightedMass weights lo := inventory
     _ = _ := by
       simp only [weightedMass, weightedGap, ← Finset.sum_sub_distrib, ← mul_sub, lo, hi, max_sub_min_eq_abs]
+      exact Finset.sum_congr rfl (fun cell _ => by rw [abs_sub_comm (y cell) (x cell)])
 
 theorem Law.step_gap_nonexpansive (law : Law Cell Edge) {duration : ℝ} {lower upper x y : Cell → ℝ}
     (clock : 0 ≤ duration)
@@ -165,7 +166,7 @@ theorem retention_from_slope (withdrawal : ℝ → ℝ) {lower upper duration sl
 
 /-- Book the eligible rainfall as a fixed soil supply and send the
 complement of quadratic infiltration from soil to the fast reservoir. -/
-def quadraticRunoff (capacity uptake stock : ℝ) : ℝ := uptake * (1 - (1 - stock / capacity) ^ 2)
+noncomputable def quadraticRunoff (capacity uptake stock : ℝ) : ℝ := uptake * (1 - (1 - stock / capacity) ^ 2)
 
 theorem quadratic_runoff_increment {capacity uptake a b : ℝ}
     (positiveCapacity : 0 < capacity) (supply : 0 ≤ uptake)
@@ -185,7 +186,7 @@ theorem quadratic_runoff_monotone {capacity uptake : ℝ} (positiveCapacity : 0 
   intro a aa b bb ordered
   exact sub_nonneg.mp (quadratic_runoff_increment positiveCapacity supply aa.1 ordered bb.2).1
 
-def quadraticSoilWithdrawal (capacity uptake evaporation drain stock : ℝ) : ℝ :=
+noncomputable def quadraticSoilWithdrawal (capacity uptake evaporation drain stock : ℝ) : ℝ :=
   quadraticRunoff capacity uptake stock + (evaporation / capacity + drain) * stock
 
 theorem quadratic_soil_retention {duration capacity uptake evaporation drain : ℝ}
@@ -251,8 +252,10 @@ theorem trace_gap (weights : Cell → ℝ) (exactTrace discreteTrace : ℕ → C
     (rounding : ∀ i < n, weightedGap weights (step i (discreteTrace i)) (discreteTrace (i + 1)) ≤ projection i) :
     weightedGap weights (exactTrace n) (discreteTrace n) ≤ weightedGap weights (exactTrace 0) (discreteTrace 0) +
       ∑ i ∈ Finset.range n, (temporal i + projection i) := by
-  apply accumulated_defects
+  refine accumulated_defects (fun i => weightedGap weights (exactTrace i) (discreteTrace i))
+    (fun i => temporal i + projection i) n ?_
   intro i hi
+  dsimp only
   have first := weightedGap_triangle weights (exactTrace (i + 1)) (step i (exactTrace i))
     (discreteTrace (i + 1)) nonnegative
   have second := weightedGap_triangle weights (step i (exactTrace i)) (step i (discreteTrace i))

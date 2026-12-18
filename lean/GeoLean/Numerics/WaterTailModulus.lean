@@ -20,7 +20,7 @@ quantity below is a scalar water tail, not the full depth and momentum field.
 namespace GeoLean.Numerics.WaterTailModulus
 
 open Filter Set
-open scoped BigOperators Interval Topology
+open scoped BigOperators BoundedContinuousFunction Interval Topology
 
 /-- A ramp that begins at the cut and reaches one a radius downstream. -/
 noncomputable def downstreamRamp (cut radius coordinate : ℝ) : ℝ :=
@@ -331,11 +331,12 @@ noncomputable def powerModulus (spatial temporal exchange distance : ℝ) : ℝ 
 theorem powerModulus_tendsto_zero (spatial temporal exchange : ℝ) :
     Tendsto (powerModulus spatial temporal exchange) (𝓝 0) (𝓝 0) := by
   have h : Continuous (powerModulus spatial temporal exchange) :=
-    ((Real.continuous_sqrt.const_mul spatial).add
-      ((Real.continuous_rpow_const (by norm_num : (0 : ℝ) ≤ 1 / 3)).const_mul temporal)).add
-      (continuous_id.const_mul exchange)
+    (((continuous_const (y := spatial)).mul Real.continuous_sqrt).add
+      ((continuous_const (y := temporal)).mul
+        (Real.continuous_rpow_const (by norm_num : (0 : ℝ) ≤ 1 / 3)))).add
+      ((continuous_const (y := exchange)).mul continuous_id)
   have atZero : powerModulus spatial temporal exchange 0 = 0 := by
-    simp [powerModulus, Real.zero_rpow (by norm_num : (1 / 3 : ℝ) ≠ 0)]
+    simp [powerModulus]
   have tends : Tendsto (powerModulus spatial temporal exchange)
       (𝓝 0) (𝓝 (powerModulus spatial temporal exchange 0)) := h.continuousAt
   rwa [atZero] at tends

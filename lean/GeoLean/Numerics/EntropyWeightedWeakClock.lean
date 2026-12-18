@@ -230,10 +230,11 @@ theorem dissipationClockModulus_tendsto_zero (leading advective exchange : ℝ) 
   have rootContinuous : Continuous (fun t : ℝ => t ^ (1 / 6 : ℝ)) :=
     Real.continuous_rpow_const (by norm_num)
   have c : Continuous (dissipationClockModulus leading advective exchange) :=
-    ((rootContinuous.const_mul leading).add ((rootContinuous.pow 4).const_mul advective)).add
-      (continuous_id.const_mul exchange)
+    (((continuous_const (y := leading)).mul rootContinuous).add
+      ((continuous_const (y := advective)).mul (rootContinuous.pow 4))).add
+      ((continuous_const (y := exchange)).mul continuous_id)
   have zero : dissipationClockModulus leading advective exchange 0 = 0 := by
-    simp [dissipationClockModulus, Real.zero_rpow (by norm_num : (1 / 6 : ℝ) ≠ 0)]
+    simp [dissipationClockModulus]
   have h : Tendsto (dissipationClockModulus leading advective exchange)
       (𝓝 0) (𝓝 (dissipationClockModulus leading advective exchange 0)) := c.continuousAt
   rwa [zero] at h

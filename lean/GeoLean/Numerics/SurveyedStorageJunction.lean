@@ -101,17 +101,17 @@ theorem finite_graph_inventory_balance {Port Node Reach : Type*}
       nodeOutlet n + nodeExternal n + nodeDrag n +
       (∑ p ∈ ports.filter (fun p => nodeOf p = n), nodePort (terminal p) (impulse p))) :
     (∑ r ∈ reaches, reachClosing r) + (∑ n ∈ nodes, nodeClosing n) =
-      ((∑ r ∈ reaches, reachOpening r + reachExternal r) +
-       (∑ n ∈ nodes, nodeOpening n + nodeExterior n + nodeOutlet n + nodeExternal n + nodeDrag n)) +
+      ((∑ r ∈ reaches, (reachOpening r + reachExternal r)) +
+       (∑ n ∈ nodes, (nodeOpening n + nodeExterior n + nodeOutlet n + nodeExternal n + nodeDrag n))) +
       (∑ p ∈ ports, bedReaction (impulse p)) := by
   let reachImpulse := fun p => reachPort (terminal p) (impulse p)
   let nodeImpulse := fun p => nodePort (terminal p) (impulse p)
   have reachSum : (∑ r ∈ reaches, reachClosing r) =
-      (∑ r ∈ reaches, reachOpening r + reachExternal r) + (∑ p ∈ ports, reachImpulse p) := by
+      (∑ r ∈ reaches, (reachOpening r + reachExternal r)) + (∑ p ∈ ports, reachImpulse p) := by
     rw [Finset.sum_congr rfl reachUpdate, Finset.sum_add_distrib]
     rw [Finset.sum_fiberwise_of_maps_to reachIncluded reachImpulse]
   have nodeSum : (∑ n ∈ nodes, nodeClosing n) =
-      (∑ n ∈ nodes, nodeOpening n + nodeExterior n + nodeOutlet n + nodeExternal n + nodeDrag n) +
+      (∑ n ∈ nodes, (nodeOpening n + nodeExterior n + nodeOutlet n + nodeExternal n + nodeDrag n)) +
       (∑ p ∈ ports, nodeImpulse p) := by
     rw [Finset.sum_congr rfl nodeUpdate, Finset.sum_add_distrib]
     rw [Finset.sum_fiberwise_of_maps_to nodeIncluded nodeImpulse]
