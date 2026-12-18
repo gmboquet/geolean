@@ -257,6 +257,7 @@ import GeoLean.Dynamics.DryInflowFaceEntropy
 import GeoLean.Dynamics.RestReservoirContinuation
 import GeoLean.Dynamics.WetRestReservoirStar
 import GeoLean.Numerics.RealizedRusanovStencil
+import GeoLean.Numerics.AdaptiveMassFluxNearVacuum
 import GeoLean.Numerics.DonorSupportPropagation
 import GeoLean.Numerics.PrismaticTransverseTransport
 import GeoLean.Numerics.BoundedCirculationCut
