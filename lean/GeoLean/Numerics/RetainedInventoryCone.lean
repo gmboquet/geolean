@@ -62,6 +62,34 @@ theorem cone_concentration_and_dry {depth momentum cap : ℝ} (capNonnegative : 
     exact ⟨momentum_eq_zero_of_dry (by simpa only [mul_comm] using cone) dry,
       by simp [concentration, dry]⟩
 
+/-- A source charged per unit opening inventory can use a positive
+floor on total closing inventory, including when nothing is retained.
+The retained and arriving loads are signed independently. -/
+theorem mixture_cap_with_closing_floor
+    {opening openingUpper retained arriving closing floor
+      retainedLoad arrivingLoad impulse retainedCap arrivingCap localGain independentCap : ℝ}
+    (retainedNonnegative : 0 ≤ retained) (arrivingNonnegative : 0 ≤ arriving)
+    (closingBalance : closing = retained + arriving)
+    (openingBound : opening ≤ openingUpper) (gainNonnegative : 0 ≤ localGain)
+    (floorPositive : 0 < floor) (floorBelow : floor ≤ closing)
+    (retainedBound : |retainedLoad| ≤ retainedCap * retained)
+    (arrivingBound : |arrivingLoad| ≤ arrivingCap * arriving)
+    (sourceBound : |impulse| ≤ localGain * opening + independentCap) :
+    |concentration closing (retainedLoad + arrivingLoad + impulse)| ≤
+      max retainedCap arrivingCap + (localGain * openingUpper + independentCap) / floor := by
+  have transported : |retainedLoad + arrivingLoad| ≤ max retainedCap arrivingCap * closing := by
+    calc
+      _ ≤ |retainedLoad| + |arrivingLoad| := abs_add_le _ _
+      _ ≤ max retainedCap arrivingCap * retained + max retainedCap arrivingCap * arriving :=
+        add_le_add
+          (retainedBound.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) retainedNonnegative))
+          (arrivingBound.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) arrivingNonnegative))
+      _ = _ := by rw [closingBalance, mul_add]
+  have source : |impulse| ≤ localGain * openingUpper + independentCap :=
+    sourceBound.trans (add_le_add_right (mul_le_mul_of_nonneg_left openingBound gainNonnegative) _)
+  exact (wet_concentration_iff (floorPositive.trans_le floorBelow)).2
+    (add_source_with_positive_floor floorPositive floorBelow transported source)
+
 /-- A positive depth in the box realizes the stated velocity exactly when
 the conserved momentum is its product with that depth. -/
 theorem wet_quotient_eq {depth momentum velocity : ℝ} (wet : 0 < depth) :
