@@ -27,11 +27,11 @@ theorem time_shift :
 /-- A band's density and depth errors co-occur. Retain their product. -/
 theorem profile_bound (z rho dz dr : ℚ) :
     |(z + dz)*(rho + dr) - z*rho| ≤
-      |dz|*(|rho|+|dr|) + |z|*|dr| := by
+      |dz| *(|rho| + |dr|) + |z| * |dr| := by
   rw [show (z + dz)*(rho + dr) - z*rho = dz*(rho+dr) + z*dr by ring]
   calc
     _ ≤ |dz*(rho+dr)| + |z*dr| := abs_add_le _ _
-    _ = |dz|*|rho+dr| + |z|*|dr| := by rw [abs_mul, abs_mul]
+    _ = |dz| * |rho+dr| + |z| * |dr| := by rw [abs_mul, abs_mul]
     _ ≤ _ := by
       have h := mul_le_mul_of_nonneg_left (abs_add_le rho dr) (abs_nonneg dz)
       linarith
