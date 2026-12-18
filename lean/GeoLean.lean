@@ -91,6 +91,7 @@ import GeoLean.Numerics.CartesianJunctionBalance
 import GeoLean.Numerics.PlanarTurn
 import GeoLean.Numerics.CrossSectionFrameTransfer
 import GeoLean.Numerics.SurveyedPolygonHydrostatics
+import GeoLean.Numerics.PairedApertureCorrection
 import GeoLean.Numerics.ProjectedBalance2D
 import GeoLean.Numerics.CommonAxisProjectedBalance
 import GeoLean.Numerics.ReflectingNormalFlux
