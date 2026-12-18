@@ -90,6 +90,94 @@ private theorem donorFraction_mem {offset depth : ℝ}
       (div_le_iff₀ hwet).2 (by simpa only [one_mul] using reconstructedDepth_le_depth hoffset hdepth)⟩
   · simp [donorFraction, concentration, hwet]
 
+/-- At positive opening inventory the retained ratio is the clipped
+inventory divided by the original inventory. -/
+theorem donorFraction_of_wet {offset depth : ℝ} (wet : 0 < depth) :
+    donorFraction offset depth = max (depth - offset) 0 / depth := by
+  rw [donorFraction, concentration, if_pos wet, reconstructedDepth]
+
+theorem donorFraction_at_dry (offset : ℝ) : donorFraction offset 0 = 0 := by
+  simp [donorFraction, concentration]
+
+/-- No transported load is assigned to the zero-inventory state. -/
+theorem reconstructedMomentum_at_dry (offset amount : ℝ) :
+    reconstructedMomentum offset 0 amount = 0 := by
+  rw [reconstructedMomentum, donorFraction_at_dry, zero_mul]
+
+/-- A nonnegative removal produces a nondecreasing retained ratio as
+opening inventory increases, including across the clipping threshold. -/
+theorem donorFraction_monotone {offset : ℝ} (offsetNonnegative : 0 ≤ offset) :
+    Monotone (donorFraction offset) := by
+  intro low high ordered
+  by_cases lowWet : 0 < low
+  · have highWet := lowWet.trans_le ordered
+    rw [donorFraction_of_wet lowWet, donorFraction_of_wet highWet]
+    by_cases below : low ≤ offset
+    · rw [max_eq_right (sub_nonpos.mpr below), zero_div]
+      exact div_nonneg (le_max_right _ _) highWet.le
+    · have above : offset ≤ low := (lt_of_not_ge below).le
+      rw [max_eq_left (sub_nonneg.mpr above), max_eq_left (sub_nonneg.mpr (above.trans ordered))]
+      apply (div_le_div_iff₀ lowWet highWet).2
+      have removed := mul_le_mul_of_nonneg_left ordered offsetNonnegative
+      nlinarith only [removed]
+  · have ratioLow : donorFraction offset low = 0 := by simp [donorFraction, concentration, lowWet]
+    rw [ratioLow]
+    by_cases highWet : 0 < high
+    · rw [donorFraction_of_wet highWet]
+      exact div_nonneg (le_max_right _ _) highWet.le
+    · simp [donorFraction, concentration, highWet]
+
+/-- The endpoints of an opening-inventory interval enclose every
+admissible retained ratio on that interval. -/
+theorem donorFraction_depth_interval {offset low depth high : ℝ}
+    (offsetNonnegative : 0 ≤ offset) (inLower : low ≤ depth) (inUpper : depth ≤ high) :
+    donorFraction offset low ≤ donorFraction offset depth ∧
+      donorFraction offset depth ≤ donorFraction offset high :=
+  ⟨donorFraction_monotone offsetNonnegative inLower, donorFraction_monotone offsetNonnegative inUpper⟩
+
+/-- Signed load endpoints may reverse which ratio endpoint gives the extremum.
+The interval is valid for any subset of this input box, including a dry-load
+constraint that couples load and inventory. -/
+theorem reconstructedMomentum_box_bounds {offset low depth high loadLow amount loadHigh : ℝ}
+    (offsetNonnegative : 0 ≤ offset) (depthNonnegative : 0 ≤ depth)
+    (inLower : low ≤ depth) (inUpper : depth ≤ high) (amountLower : loadLow ≤ amount)
+    (amountUpper : amount ≤ loadHigh) :
+    min (donorFraction offset low * loadLow) (donorFraction offset high * loadLow) ≤
+        reconstructedMomentum offset depth amount ∧
+      reconstructedMomentum offset depth amount ≤
+        max (donorFraction offset low * loadHigh) (donorFraction offset high * loadHigh) := by
+  have range := donorFraction_depth_interval offsetNonnegative inLower inUpper
+  have ratioNonnegative := (donorFraction_mem offsetNonnegative depthNonnegative).1
+  unfold reconstructedMomentum
+  constructor
+  · calc
+      _ ≤ donorFraction offset depth * loadLow := by
+        by_cases nonnegative : 0 ≤ loadLow
+        · exact (min_le_left _ _).trans (mul_le_mul_of_nonneg_right range.1 nonnegative)
+        · exact (min_le_right _ _).trans (mul_le_mul_of_nonpos_right range.2 (le_of_not_ge nonnegative))
+      _ ≤ _ := mul_le_mul_of_nonneg_left amountLower ratioNonnegative
+  · calc
+      _ ≤ donorFraction offset depth * loadHigh :=
+        mul_le_mul_of_nonneg_left amountUpper ratioNonnegative
+      _ ≤ _ := by
+        by_cases nonnegative : 0 ≤ loadHigh
+        · exact (mul_le_mul_of_nonneg_right range.2 nonnegative).trans (le_max_right _ _)
+        · exact (mul_le_mul_of_nonpos_right range.1 (le_of_not_ge nonnegative)).trans (le_max_left _ _)
+
+theorem donorFraction_zero_offset_of_wet {depth : ℝ} (wet : 0 < depth) :
+    donorFraction 0 depth = 1 := by
+  rw [donorFraction_of_wet wet, sub_zero, max_eq_left wet.le, div_self wet.ne']
+
+/-- Removing zero inventory preserves an admissible load. Exact vacuum
+uses its zero-load convention instead of requiring the fraction to equal one. -/
+theorem reconstructedMomentum_zero_offset {depth amount : ℝ}
+    (depthNonnegative : 0 ≤ depth) (dryLoad : depth = 0 → amount = 0) :
+    reconstructedMomentum 0 depth amount = amount := by
+  by_cases wet : 0 < depth
+  · rw [reconstructedMomentum, donorFraction_zero_offset_of_wet wet, one_mul]
+  · have dry := le_antisymm (le_of_not_gt wet) depthNonnegative
+    rw [dry, reconstructedMomentum_at_dry, dryLoad dry]
+
 private theorem mul_donorFraction_eq {offset depth : ℝ}
     (hoffset : 0 ≤ offset) (hdepth : 0 ≤ depth) :
     depth * donorFraction offset depth = reconstructedDepth offset depth := by
