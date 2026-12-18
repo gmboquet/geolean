@@ -106,6 +106,7 @@ import GeoLean.Numerics.ConservativeTailDifference
 import GeoLean.Numerics.SignedGeometricTail
 import GeoLean.Numerics.CommonTailOverlay
 import GeoLean.Numerics.WaterTailModulus
+import GeoLean.Numerics.EntropyWeightedWeakClock
 import GeoLean.Validation.ClockedLowHistory
 import GeoLean.Numerics.RK4ClippedResidual
 import GeoLean.Numerics.ExplicitEulerAccumulation
