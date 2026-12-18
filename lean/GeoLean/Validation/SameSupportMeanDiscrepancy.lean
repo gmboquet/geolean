@@ -94,7 +94,7 @@ theorem Interpretation.continuous_enclosure {window : Window} (meaning : Interpr
     meaning.continuousMean ∈ realBand (addBand held (-numerical, numerical)) := by
   have result := GeoLean.Analysis.discrepancy_transport meaning.continuousMean meaning.heldMean
     (held.1 : ℝ) (held.2 : ℝ) (numerical : ℝ) numericalError enclosed
-  simpa only [realBand, Set.mem_Icc, addBand, Rat.cast_add, Rat.cast_neg, ← sub_eq_add_neg] using result
+  simpa only [realBand, Set.mem_Icc, addBand, Rat.cast_add, Rat.cast_neg, Rat.cast_sub, ← sub_eq_add_neg] using result
 
 def correctedObservation (reported rating clock : Band) : Band := addBand (addBand reported rating) clock
 

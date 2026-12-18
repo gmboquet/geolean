@@ -64,6 +64,7 @@ theorem conservative_box_nonexpansive (step : (Cell → ℝ) → Cell → ℝ)
     (conservative : ∀ stock ∈ Icc lower upper, (∑ i, step stock i) = ∑ i, stock i)
     (xBox : x ∈ Icc lower upper) (yBox : y ∈ Icc lower upper) :
     gap (step x) (step y) ≤ gap x y := by
+  classical
   have inventory (a b : Cell → ℝ) (ha : a ∈ Icc lower upper) (hb : b ∈ Icc lower upper)
       (_ordered : a ≤ b) :
       weightedMass (fun _ => 1) (step b) - weightedMass (fun _ => 1) (step a) ≤
@@ -88,6 +89,7 @@ theorem conservative_hold_prefix_error
     (sameOpening : ∀ i < n, gap (ideal (i + 1)) (step i (ideal i)) ≤ L * M / 2 * duration i ^ 2)
     (perturbation : ∀ i < n, gap (step i (native i)) (native (i + 1)) ≤ R * duration i) :
     gap (ideal n) (native n) ≤ gap (ideal 0) (native 0) + T * (L * M * H / 2 + R) := by
+  classical
   have accumulated := trace_gap (fun _ => (1 : ℝ)) ideal native step
     (fun i => L * M / 2 * duration i ^ 2) (fun i => R * duration i) n (fun _ => zero_le_one)
     (fun i hi => by

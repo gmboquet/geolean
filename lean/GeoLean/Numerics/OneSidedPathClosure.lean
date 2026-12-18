@@ -71,11 +71,11 @@ theorem span_bound (face localLo : ℕ → K) (first length : ℕ)
   induction length with
   | zero => simp [lowerSum]
   | succ n ih =>
-      have prefix := ih (fun i hi => steps i (Nat.lt_trans hi (Nat.lt_succ_self n)))
+      have prefixBound := ih (fun i hi => steps i (Nat.lt_trans hi (Nat.lt_succ_self n)))
       have tail := steps n (Nat.lt_succ_self n)
       unfold Admissible at tail
       rw [lowerSum, Nat.add_succ]
-      linarith
+      linarith only [prefixBound, tail]
 
 /-- One available left upper anchor and one available right lower anchor
 give an exact feasibility condition for a run with no other face bounds. -/
@@ -111,10 +111,10 @@ theorem finite_anchor_compatibility (localLo : ℕ → K) (first length : ℕ) (
 
 /-- Independently attainable prefix and suffix endpoints give the sharp
 cap on the local interval when joined by the one middle inequality. -/
-theorem local_cap_iff {prefix suffix : K → Prop} {upper lower lo hi d : K}
-    (prefixBound : ∀ x, prefix x → x ≤ upper) (suffixBound : ∀ y, suffix y → lower ≤ y)
-    (prefixAttained : prefix upper) (suffixAttained : suffix lower) :
-    (∃ x y : K, prefix x ∧ suffix y ∧ lo ≤ d ∧ d ≤ hi ∧ Admissible d x y) ↔
+theorem local_cap_iff {prefixSet suffixSet : K → Prop} {upper lower lo hi d : K}
+    (prefixBound : ∀ x, prefixSet x → x ≤ upper) (suffixBound : ∀ y, suffixSet y → lower ≤ y)
+    (prefixAttained : prefixSet upper) (suffixAttained : suffixSet lower) :
+    (∃ x y : K, prefixSet x ∧ suffixSet y ∧ lo ≤ d ∧ d ≤ hi ∧ Admissible d x y) ↔
       lo ≤ d ∧ d ≤ min hi (upper - lower) := by
   constructor
   · rintro ⟨x, y, px, sy, plo, phi, step⟩

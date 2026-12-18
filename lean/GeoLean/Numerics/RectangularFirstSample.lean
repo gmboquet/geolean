@@ -114,7 +114,8 @@ theorem firstPossible_iff {n : ℕ} (cells : Fin n → Option (Band K))
         simpa only [values, if_pos rfl] using high_admits
       · simpa only [values, if_neg same] using lowChoice_admits latest (cells i)
     · intro i before
-      simpa only [values, if_neg (ne_of_lt before)] using lowChoice_lt latest (cells i) (earlier i before)
+      simpa only [values, if_neg (Fin.ne_of_lt before)] using
+        lowChoice_lt latest (cells i) (earlier i before)
     · simpa only [values, if_pos rfl] using hits
 
 /-- One shared threshold can strictly exceed every chosen rectangular sample. -/

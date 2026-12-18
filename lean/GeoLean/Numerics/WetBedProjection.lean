@@ -18,7 +18,7 @@ namespace GeoLean.Numerics.WetBedProjection
 
 open MeasureTheory
 
-def pressure (gravity depth : ℝ) : ℝ := gravity * depth ^ 2 / 2
+noncomputable def pressure (gravity depth : ℝ) : ℝ := gravity * depth ^ 2 / 2
 
 /-- Factor pressure at the physical and reference depths through the signed
 difference in water levels at the same surveyed bed elevation. -/
@@ -36,9 +36,9 @@ theorem reference_pressure_derivative
     (survey : HasDerivAt bed slope s) :
     HasDerivAt (fun x => pressure gravity (referenceStage - bed x))
       (-(gravity * (referenceStage - bed s) * slope)) s := by
-  unfold pressure
+  simp only [pressure, pow_two]
   have equilibrium := survey.const_sub referenceStage
-  convert (((equilibrium.mul equilibrium).const_mul gravity).div_const 2) using 1 <;> ring
+  convert ((equilibrium.fun_mul equilibrium).const_mul gravity).div_const 2 using 1 <;> ring
 
 /-- This split is valid for any spatially fixed reference stage. Its
 use as a projected mean requires the survey and state data separately. -/

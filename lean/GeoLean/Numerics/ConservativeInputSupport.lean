@@ -51,6 +51,7 @@ theorem source_excess_inventory (kernel : Cell → ℝ → ℝ) (source : ℝ �
   apply intervalIntegral.integral_congr
   intro t ht
   rw [Set.uIcc_of_le ordered] at ht
+  change (∑ i, kernel i t * source t) = source t
   rw [← Finset.sum_mul, stochastic t ht, one_mul]
 
 theorem excess_coordinate_le_amount (state : Cell → ℝ) (amount : ℝ)

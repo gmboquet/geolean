@@ -64,11 +64,15 @@ theorem omitted_term_budget (k : ℕ) (initial sourcePerIteration mean weight ne
 
 theorem finite_tail_budget (initial sourcePerIteration mean : ℝ)
     (weight : ℕ → ℝ) (omittedPredecessors : Finset ℕ)
-    (poissonStep : ∀ k, (k + 1 : ℝ) * weight (k + 1) = mean * weight k) :
+    (poissonStep : ∀ k : ℕ, (k + 1 : ℝ) * weight (k + 1) = mean * weight k) :
     (∑ k ∈ omittedPredecessors, weight (k + 1) * (initial + (k + 1 : ℝ) * sourcePerIteration)) =
       initial * (∑ k ∈ omittedPredecessors, weight (k + 1)) +
         (sourcePerIteration * mean) * ∑ k ∈ omittedPredecessors, weight k := by
-  simp_rw [omitted_term_budget _ _ _ _ _ _ (poissonStep _), Finset.sum_add_distrib, Finset.mul_sum]
+  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro k _
+  exact omitted_term_budget k initial sourcePerIteration mean (weight k) (weight (k + 1))
+    (poissonStep k)
 
 /-- The decrease of the squared complement across the unit interval is
 bounded by twice the change in the normalized argument. -/

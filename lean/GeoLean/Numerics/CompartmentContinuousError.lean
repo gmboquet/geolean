@@ -11,7 +11,7 @@ do not establish an application's physical coefficients or dynamics.
 
 namespace GeoLean.Numerics.CompartmentContinuousError
 
-open MeasureTheory Set intervalIntegral ConservativeCompartmentSeries
+open MeasureTheory Set ConservativeCompartmentSeries
 open scoped BigOperators Interval
 
 variable {Cell : Type*} [Fintype Cell]
@@ -49,10 +49,10 @@ private theorem complete_nonnegative (kernel : Cell → Cell → ℝ)
 private theorem complete_column (kernel : Cell → Cell → ℝ) (j : Option Cell) :
     (∑ i, complete kernel i j) = 1 := by
   rw [Fintype.sum_option]
-  cases j <;> simp [complete] <;> ring
+  cases j <;> simp [complete]
 
 private theorem complete_live (kernel : Cell → Cell → ℝ) (x : Cell → ℝ) (i : Cell) :
-    transition (complete kernel) (Option.elim 0 x) (some i) = transition kernel x i := by
+    transition (complete kernel) (fun j => j.elim 0 x) (some i) = transition kernel x i := by
   unfold transition
   rw [Fintype.sum_option]
   simp [complete]
@@ -63,17 +63,18 @@ theorem substochastic_gap_nonexpansive (kernel : Cell → Cell → ℝ) (x y : C
     (positive : ∀ i j, 0 ≤ kernel i j) (column : ∀ j, (∑ i, kernel i j) ≤ 1) :
     gap (transition kernel x) (transition kernel y) ≤ gap x y := by
   have h := ConservativeUniformization.transition_l1_nonexpansive (complete kernel)
-    (Option.elim 0 x) (Option.elim 0 y) (complete_nonnegative kernel positive column) (complete_column kernel)
+    (fun j => j.elim 0 x) (fun j => j.elim 0 y)
+    (complete_nonnegative kernel positive column) (complete_column kernel)
   simp only [Fintype.sum_option, Option.elim_none, Option.elim_some, complete_live, sub_self,
     abs_zero, zero_add] at h
-  have exterior := abs_nonneg (transition (complete kernel) (Option.elim 0 x) none -
-    transition (complete kernel) (Option.elim 0 y) none)
+  have exterior := abs_nonneg (transition (complete kernel) (fun j => j.elim 0 x) none -
+    transition (complete kernel) (fun j => j.elim 0 y) none)
   unfold gap
   linarith only [h, exterior]
 
 /-- The source amount available by the closing instant does not imply a
 uniform rate. Keep both timing classes in the local defect. -/
-def localDefect (h L M uniform amountOnly : ℝ) : ℝ :=
+noncomputable def localDefect (h L M uniform amountOnly : ℝ) : ℝ :=
   h ^ 2 * L ^ 2 * M / 2 + h * L * (uniform / 2 + amountOnly)
 
 theorem uniform_backward_moment (h rate : ℝ) :
@@ -81,8 +82,11 @@ theorem uniform_backward_moment (h rate : ℝ) :
   have line : (fun t : ℝ => (h - t) * rate) = fun t => h * rate - rate * t := by
     funext t
     ring
-  rw [line, integral_sub intervalIntegrable_const ((continuous_id.const_mul rate).intervalIntegrable 0 h),
-    integral_const, smul_eq_mul, integral_const_mul, integral_id] <;> ring
+  have linear : IntervalIntegrable (fun t => rate * t) volume 0 h :=
+    (continuous_const.mul continuous_id).intervalIntegrable _ _
+  rw [line, intervalIntegral.integral_sub intervalIntegrable_const linear,
+    intervalIntegral.integral_const, smul_eq_mul, intervalIntegral.integral_const_mul, integral_id]
+  ring
 
 theorem amount_only_backward_moment (b : ℝ → ℝ) (h amount : ℝ) (clock : 0 ≤ h)
     (nonnegative : ∀ t ∈ Icc 0 h, 0 ≤ b t)
@@ -90,9 +94,9 @@ theorem amount_only_backward_moment (b : ℝ → ℝ) (h amount : ℝ) (clock : 
     (momentIntegrable : IntervalIntegrable (fun t => (h - t) * b t) volume 0 h)
     (total : (∫ t in (0 : ℝ)..h, b t) ≤ amount) :
     (∫ t in (0 : ℝ)..h, (h - t) * b t) ≤ h * amount := by
-  have upper := integral_mono_on clock momentIntegrable (integrable.const_mul h)
+  have upper := intervalIntegral.integral_mono_on clock momentIntegrable (integrable.const_mul h)
     (fun t ht => mul_le_mul_of_nonneg_right (sub_le_self _ ht.1) (nonnegative t ht))
-  rw [integral_const_mul] at upper
+  rw [intervalIntegral.integral_const_mul] at upper
   exact upper.trans (mul_le_mul_of_nonneg_left total clock)
 
 /-- The Duhamel and homogeneous propagator norm estimates enter through
@@ -146,8 +150,10 @@ theorem trace_error (physical held input : ℕ → Cell → ℝ) (kernel : ℕ �
       localDefect (h k) (L k) (M k) (uniform k) (amountOnly k)) :
     gap (physical n) (held n) ≤ gap (physical 0) (held 0) +
       ∑ k ∈ Finset.range n, localDefect (h k) (L k) (M k) (uniform k) (amountOnly k) := by
-  apply accumulated_defects
+  refine accumulated_defects (fun k => gap (physical k) (held k))
+    (fun k => localDefect (h k) (L k) (M k) (uniform k) (amountOnly k)) n ?_
   intro k hk
+  dsimp only
   rw [flowUpdate k hk]
   exact one_slab (kernel k) (physical k) (held k) (held (k + 1)) (input k)
     (positive k hk) (column k hk) _ (sameOpeningDefect k hk)
@@ -161,7 +167,7 @@ theorem defect_sum_le_max_step (h L M uniform amountOnly : ℕ → ℝ) (n : ℕ
         Lmax * ((∑ i ∈ Finset.range n, uniform i) / 2 + ∑ i ∈ Finset.range n, amountOnly i)) := by
   calc
     _ ≤ ∑ i ∈ Finset.range n,
-        (H * (Lmax ^ 2 * Mmax / 2)) * h i + (H * Lmax / 2) * uniform i + (H * Lmax) * amountOnly i := by
+        ((H * (Lmax ^ 2 * Mmax / 2)) * h i + (H * Lmax / 2) * uniform i + (H * Lmax) * amountOnly i) := by
       apply Finset.sum_le_sum
       intro i hi
       have earlier := Finset.mem_range.mp hi
@@ -176,7 +182,7 @@ theorem defect_sum_le_max_step (h L M uniform amountOnly : ℕ → ℝ) (n : ℕ
         (mul_le_mul hL Mle Mpos (mul_nonneg (mul_nonneg mesh hpos) (sq_nonneg _)))
         (by norm_num : (0 : ℝ) ≤ 2)
       have force := mul_le_mul_of_nonneg_right (mul_le_mul hle Lle Lpos mesh)
-        (add_nonneg (div_nonneg upos (by norm_num)) apos)
+        (add_nonneg (div_nonneg upos (by norm_num : (0 : ℝ) ≤ 2)) apos)
       unfold localDefect
       calc
         _ ≤ (H * h i * Lmax ^ 2) * Mmax / 2 +
@@ -208,6 +214,7 @@ theorem partial_movement (opening current : Cell → ℝ) (velocity : Cell → �
     (speed : ∀ t ∈ Icc 0 elapsed, (∑ i, |velocity i t|) ≤ slope + extraSpeed t)
     (extraTotal : (∫ t in (0 : ℝ)..elapsed, extraSpeed t) ≤ amountOnly) :
     gap current opening ≤ elapsed * slope + amountOnly := by
+  have fixed : IntervalIntegrable (fun _ => slope) volume 0 elapsed := intervalIntegrable_const
   have integrableSum (indices : Finset Cell) :
       IntervalIntegrable (fun t => ∑ i ∈ indices, |velocity i t|) volume 0 elapsed := by
     classical
@@ -220,13 +227,14 @@ theorem partial_movement (opening current : Cell → ℝ) (velocity : Cell → �
     _ = ∑ i, |∫ t in (0 : ℝ)..elapsed, velocity i t| := by
       simp only [gap, balance]
     _ ≤ ∑ i, ∫ t in (0 : ℝ)..elapsed, |velocity i t| :=
-      Finset.sum_le_sum (fun _ _ => abs_integral_le_integral_abs clock)
+      Finset.sum_le_sum (fun _ _ => intervalIntegral.abs_integral_le_integral_abs clock)
     _ = ∫ t in (0 : ℝ)..elapsed, ∑ i, |velocity i t| := by
-      rw [integral_finset_sum (fun i _ => (integrable i).abs)]
+      rw [intervalIntegral.integral_finset_sum (fun i _ => (integrable i).abs)]
     _ ≤ ∫ t in (0 : ℝ)..elapsed, slope + extraSpeed t :=
-      integral_mono_on clock (integrableSum Finset.univ) (intervalIntegrable_const.add extraIntegrable) speed
+      intervalIntegral.integral_mono_on clock (integrableSum Finset.univ) (fixed.add extraIntegrable) speed
     _ ≤ _ := by
-      rw [integral_add intervalIntegrable_const extraIntegrable, integral_const, smul_eq_mul, sub_zero]
+      rw [intervalIntegral.integral_add fixed extraIntegrable, intervalIntegral.integral_const,
+        smul_eq_mul, sub_zero]
       exact add_le_add_left extraTotal _
 
 /-- Same rate on the physical and held stock. The mathematical opening
@@ -261,20 +269,22 @@ theorem outlet_integral_bound (error : ℝ → ℝ) (a b rateUpper openingError 
   let cap : ℝ → ℝ := fun t => rateUpper * (openingError + (slope * t) + amountOnly)
   have continuous : Continuous cap := continuous_const.mul
     ((continuous_const.add (continuous_const.mul continuous_id)).add continuous_const)
-  have lower := integral_mono_on ordered (continuous.neg.intervalIntegrable a b) integrable
+  have lower := intervalIntegral.integral_mono_on ordered (continuous.neg.intervalIntegrable a b) integrable
     (fun t ht => (abs_le.mp (bounds t ht)).1)
-  have upper := integral_mono_on ordered integrable (continuous.intervalIntegrable a b)
+  have upper := intervalIntegral.integral_mono_on ordered integrable (continuous.intervalIntegrable a b)
     (fun t ht => (abs_le.mp (bounds t ht)).2)
-  rw [integral_neg] at lower
+  rw [intervalIntegral.integral_neg] at lower
   have capIntegral : (∫ t in a..b, cap t) =
       (b - a) * rateUpper * (openingError + slope * ((a + b) / 2) + amountOnly) := by
     have affine : cap = fun t => rateUpper * (openingError + amountOnly) + (rateUpper * slope) * t := by
       funext t
       dsimp [cap]
       ring
-    rw [affine, integral_add intervalIntegrable_const
-      ((continuous_id.const_mul (rateUpper * slope)).intervalIntegrable a b),
-      integral_const, smul_eq_mul, integral_const_mul, integral_id] <;> ring
+    have linear : IntervalIntegrable (fun t => (rateUpper * slope) * t) volume a b :=
+      (continuous_const.mul continuous_id).intervalIntegrable _ _
+    rw [affine, intervalIntegral.integral_add intervalIntegrable_const linear,
+      intervalIntegral.integral_const, smul_eq_mul, intervalIntegral.integral_const_mul, integral_id]
+    ring
   exact (abs_le.mpr ⟨lower, upper⟩).trans_eq capIntegral
 
 /-- Recombine the disjoint slab pieces of one mean using their exact

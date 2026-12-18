@@ -99,8 +99,9 @@ theorem continuation_velocity_bracket
     have leftWave : Real.sqrt (gravity * a) < Real.sqrt (gravity * b) :=
       Real.sqrt_lt_sqrt (mul_nonneg gravityPositive.le depthNonnegative)
         (mul_lt_mul_of_pos_left order gravityPositive)
-    have right := right_velocity_monotone_on gravityPositive.le receiverPositive (subset ha) (subset hb) order.le
-    unfold difference leftVelocity
+    have right := right_velocity_monotone_on (receivingVelocity := receivingVelocity)
+      gravityPositive.le receiverPositive (subset ha) (subset hb) order.le
+    dsimp only [difference, leftVelocity]
     linarith only [leftWave, right]
   have bound := existsUnique_zero_of_decreasing_bracket ordered continuous decreasing
     (sub_nonneg.mpr lower) (sub_nonpos.mpr upper)

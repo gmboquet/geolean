@@ -12,15 +12,15 @@ open ConservativeCompartmentSeries
 open scoped BigOperators Topology
 
 def InSplitBand
-    (prefixLower prefixUpper totalLower totalUpper prefix total : ℝ) : Prop :=
-  prefixLower ≤ prefix ∧ prefix ≤ prefixUpper ∧ totalLower ≤ total ∧
-    total ≤ totalUpper ∧ prefix ≤ total
+    (prefixLower prefixUpper totalLower totalUpper firstShare total : ℝ) : Prop :=
+  prefixLower ≤ firstShare ∧ firstShare ≤ prefixUpper ∧ totalLower ≤ total ∧
+    total ≤ totalUpper ∧ firstShare ≤ total
 
 theorem ordered_split_remainder_bounds
-    {prefixLower prefixUpper totalLower totalUpper prefix total : ℝ}
-    (admitted : InSplitBand prefixLower prefixUpper totalLower totalUpper prefix total) :
-    max 0 (totalLower - prefixUpper) ≤ total - prefix ∧
-      total - prefix ≤ totalUpper - prefixLower := by
+    {prefixLower prefixUpper totalLower totalUpper firstShare total : ℝ}
+    (admitted : InSplitBand prefixLower prefixUpper totalLower totalUpper firstShare total) :
+    max 0 (totalLower - prefixUpper) ≤ total - firstShare ∧
+      total - firstShare ≤ totalUpper - prefixLower := by
   rcases admitted with ⟨hp₀, hp₁, ht₀, ht₁, hp⟩
   exact ⟨max_le (sub_nonneg.mpr hp) (by linarith), by linarith⟩
 
@@ -43,18 +43,18 @@ theorem ordered_split_remainder_attained
     {prefixLower prefixUpper totalLower totalUpper : ℝ}
     (prefixOrdered : prefixLower ≤ prefixUpper) (totalOrdered : totalLower ≤ totalUpper)
     (feasible : prefixLower ≤ totalUpper) :
-    (∃ prefix total, InSplitBand prefixLower prefixUpper totalLower totalUpper prefix total ∧
-      total - prefix = max 0 (totalLower - prefixUpper)) ∧
-    (∃ prefix total, InSplitBand prefixLower prefixUpper totalLower totalUpper prefix total ∧
-      total - prefix = totalUpper - prefixLower) := by
+    (∃ firstShare total, InSplitBand prefixLower prefixUpper totalLower totalUpper firstShare total ∧
+      total - firstShare = max 0 (totalLower - prefixUpper)) ∧
+    (∃ firstShare total, InSplitBand prefixLower prefixUpper totalLower totalUpper firstShare total ∧
+      total - firstShare = totalUpper - prefixLower) := by
   constructor
-  · let prefix := min prefixUpper totalUpper
-    let total := max totalLower prefix
-    have hpUpper : prefix ≤ prefixUpper := min_le_left _ _
-    have hpTotal : prefix ≤ totalUpper := min_le_right _ _
-    refine ⟨prefix, total, ⟨le_min prefixOrdered feasible, hpUpper, le_max_left _ _,
+  · let firstShare := min prefixUpper totalUpper
+    let total := max totalLower firstShare
+    have hpUpper : firstShare ≤ prefixUpper := min_le_left _ _
+    have hpTotal : firstShare ≤ totalUpper := min_le_right _ _
+    refine ⟨firstShare, total, ⟨le_min prefixOrdered feasible, hpUpper, le_max_left _ _,
       max_le totalOrdered hpTotal, le_max_right _ _⟩, ?_⟩
-    dsimp [total, prefix]
+    dsimp [total, firstShare]
     rcases le_total prefixUpper totalUpper with hp | hp
     · rw [min_eq_left hp]
       rcases le_total totalLower prefixUpper with ht | ht
