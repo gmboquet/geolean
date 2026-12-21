@@ -1,6 +1,6 @@
 import GeoLean.Dynamics.ShallowWaterFlux
 import GeoLean.Language.V1.Parser
-import GeoLean.Proof.ExactDecimal
+import GeoLean.Wire.DecimalText
 import GeoLean.Wire.Fields
 import GeoLean.Wire.CanonicalValue
 import GeoLean.Wire.ValueEquality
@@ -228,7 +228,7 @@ private def sourceTemplate : String := r#"
 }
 "#
 
-private def decimal := GeoLean.Proof.ExactDecimal.decimalText?
+private def decimal := GeoLean.Wire.DecimalText.decimalText?
 
 private def takeSourceNumber : List Kind → Option (ℚ × List Kind)
   | .number text :: rest => (decimal text).map (·, rest)

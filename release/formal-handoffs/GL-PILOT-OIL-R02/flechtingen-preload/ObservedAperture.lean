@@ -1,10 +1,10 @@
-import GeoLean.Proof.ExactDecimal
+import GeoLean.Wire.DecimalText
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 namespace GeoLean.Oil.R02.FlechtingenPreload
 
-open GeoLean.Proof.ExactDecimal (decimalText?)
+open GeoLean.Wire.DecimalText (decimalText?)
 
 def lowOriginal : String := include_str "aperture-low.txt"
 def highOriginal : String := include_str "aperture-high.txt"

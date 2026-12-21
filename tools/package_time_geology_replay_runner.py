@@ -9,10 +9,11 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.package_oil_replay_runner import package
+from tools.render_time_geology_receiver_input import DONOR_PROFILE, donor_contract
 
 
 _SOURCES = (
-    "geolean/__init__.py",
+    "geolean/__init__.py", DONOR_PROFILE,
     *(f"geolean/core/{module}.py" for module in (
         "__init__", "budget", "codec", "errors", "lean_audit", "lean_bridge", "lean_imports", "proof_environment",
         "wire_document_native",
@@ -32,6 +33,7 @@ def main(argv=None):
     parser.add_argument("--python", type=Path, default=Path(sys.executable))
     args = parser.parse_args(argv)
     try:
+        donor_contract()  # Require the separately installed, pinned profile before packaging.
         print(package(Path(__file__).resolve().parents[1], args.output, args.python, sources=_SOURCES, entrypoint=_ENTRY))
     except (ValueError, OSError) as error:
         parser.exit(2, f"{error}\n")

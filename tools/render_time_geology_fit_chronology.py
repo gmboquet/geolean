@@ -14,7 +14,7 @@ from geolean.core.codec import decode
 from geolean.core.wire_document_native import render_document
 from tools.render_time_geology_receiver_input import (
     ARMS, LIMITS, MANIFEST, MAX_GENERATED, MAX_STAGED, PUBLICATION,
-    _open_directory, _pin, _read, _selection,
+    _open_directory, _pin, _read, _selection, donor_contract,
 )
 
 
@@ -61,7 +61,7 @@ def _receiver_pins(manifest):
             manifest["transfer"]["receiver_registration_sha256"]}
     for row in manifest["endpoints"].values():
         if row["role"] == "upstream":
-            pins.add(row["r04"]["fit_forecast_sha256"])
+            pins.add(row[donor_contract().endpoint_key]["fit_forecast_sha256"])
         elif row["role"] == "downstream":
             pins.update(row["input_sha256s"].values())
         else:

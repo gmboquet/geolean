@@ -1,5 +1,7 @@
 # GeoLean
 
+[Reusable mathematical modules and the scope of historical evidence](docs/mathematical-library.md)
+
 <img src="docs/assets/logos/geolean-logo.png" alt="GeoLean logo" width="440">
 
 GeoLean is a Lean 4 library for formal verification of scientific computations and claims. It provides definitions and theorems for numerical error, finite element methods, coupled dynamics, probability, uncertainty, and the correspondence between computational source and mathematical claims. The corresponding assumptions appear in the Lean statements.
